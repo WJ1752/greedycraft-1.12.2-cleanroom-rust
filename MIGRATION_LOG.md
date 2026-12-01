@@ -1,0 +1,106 @@
+# GreedyCraft Cleanroom migration log
+
+## Instance preparation
+
+Robocopy copied all 7,005 files in the supplied overrides directory with zero failures. The source pack has 510 top-level mod JARs, nine cached dependency JARs under mods/memory_repo, and 151 ZenScript files. The source manifest identifies GreedyCraft 1.35.2.118.0, Minecraft 1.12.2 and the original Forge 14.23.5.2855 launcher.
+
+Installed the release assets +Fugue-0.25.5.jar and scalar-1.12.2-2.11.1.jar into game/mods.
+
+## Quarantined before the first boot
+
+These entries record duplicate bootstrap implementations identified by JAR inspection. Neither entry represents an observed startup crash. The original copies are in game/mods-quarantine.
+
+| JAR | Reason |
+| --- | --- |
+| MixinBootstrap-1.0.5.jar | Its MANIFEST.MF sets TweakClass to org.spongepowered.asm.launch.MixinTweaker with TweakOrder 0. It bundles its own Sponge Mixin transformer and would register a second bootstrap alongside Cleanroom's bundled Mixin runtime. |
+| [___MixinCompat-0.8___].jar | Its MANIFEST.MF also registers org.spongepowered.asm.launch.MixinTweaker. It bundles org/spongepowered/asm/mixin/MixinEnvironment.class. Its mixins.mixincompat.json targets JAVA_8 and contains an empty mixins list. Cleanroom supplies the Mixin implementation this bootstrap previously provided. |
+
+## Source manifest differences
+
+The supplied overrides omit mods/simpleharvest-1.08.jar listed by the launcher manifest and include CustomSkinLoader/LocalSkin/Skins/GreedyCraft.png outside that manifest. The copied instance follows the supplied overrides. Simple Harvest was absent in the source and was never quarantined. The manifest also lists OptiFine HD_U_G5 separately under launcher add-ons.
+
+Boot 01 stopped in PerformantLoadingPlugin.givePriorityInClasspath with NoClassDefFoundError for sun.misc.URLClassPath. Added only com.performant.coremod.PerformantLoadingPlugin to Cleanroom LOADING_PLUGIN_BLACKLIST to skip its legacy classpath manipulation and retain the mod.
+
+## Boot 02 — Shoulder Surfing Reloaded
+
+Moved ShoulderSurfing-1.12.2-1.15.1.jar to game/mods-quarantine after TransformerPositionEyes invoked ASM with the invalid descriptor vg. Installed the author's 1.12.2 build ShoulderSurfing-1.12.2-2.9.6.jar, keeping the camera mod in the pack. Its published SHA-512 matched the downloaded JAR. Source: https://modrinth.com/mod/shoulder-surfing-reloaded/version/1.12.2-2.9.6
+
+## Boot 03 — BetterFps
+
+Changed game/config/betterfps.json algorithm from `rivens-half` to `vanilla`. BetterFps 1.4.8 generated MathHelper.init_BetterFps, which attempted to update static final BF_SIN_TO_COS outside <clinit> and threw IllegalAccessError on Java 25. The JAR and its other options are retained.
+
+## Boot 04 — Sound Physics
+
+Moved Sound-Physics-1.12.2-1.0.10-1.jar to game/mods-quarantine. com.sonicether.soundphysics.CoreModInjector injects SoundPhysics.calculateEntitySoundOffset into Entity.func_184185_a(SoundEvent, float, float). Java 25 reports VerifyError at bytecode offset 26 because the second ALOAD 1 leaves SoundEvent on the operand stack where the invocation requires Entity. soundphysics.cfg has no switch for this base Entity patch. AmbientSounds, Sound Filters and Dynamic Surroundings remain installed.
+
+## Boot 05 — Entity Culling and Forgelin
+
+Added meldexun.entityculling.plugin.EntityCullingPlugin to forge_early.cfg LOADING_PLUGIN_BLACKLIST. EntityCullingTransformer.lambda$static$9 (EntityCullingTransformer.java:330) casts a VarInsnNode to LabelNode when transforming RenderGlobal; the mod config enabled flag is read by injected code after ASM and cannot prevent the cast. Retained the JAR. Removed the default blacklist entry for net.shadowfacts.forgelin.preloader.ForgelinPlugin. Cleanroom skipped both that preloader and the bundled Forgelin mod container, causing MissingModsException for Bountiful, LibrarianLib, More Bees, Scaling Wealth, Tesla Core Lib, Tesla Core Lib Registries, Versioner and Capability Adapter. Scalar supplies Scala and does not replace the Kotlin Forgelin dependency.
+
+Set cleanroom.cache.root.global in the launcher to this instance's cleanroom-cache to keep Kirino's global download and failure-marker writes in the permitted cache scope. Boot 05 hit AccessDeniedException creating the default user-profile .cleanroom directory.
+
+## Boot 06 — Kirino font download
+
+The global cache remap worked. Kirino held startup on a zero-byte Source Han Sans download in this environment. Stopped the stalled test. Enabled Cleanroom's cleanroom.cache.offline mode in the offline-profile launcher so Kirino can use its normal fallback without waiting for outbound network traffic.
+
+## Boot 07 — Phosphor and Fugue Aqua Acrobatics adapter
+
+Set game/config/phosphor.json enable_phosphor=false. Phosphor 0.2.7's mixins.phosphor.json:common.MixinChunk$Vanilla setBlockStateInjectGenerateSkylightMapVanilla(Z)Z found 0/1 injection points on Cleanroom's Chunk. The failed class initialization surfaced in Thaumcraft's ChunkEvents subscriber. LightingEnginePlugin skips its mixins with this config, retaining the JAR and Thaumcraft.
+
+Set game/config/fugue.cfg Enable Aqua Acrobatics Patch=false, retaining Aqua Acrobatics 1.3.5. FugueLateMixinLoader.getMixinConfigs (line 52) throws NoSuchFieldError for AquaAcrobaticsCore.isModCompatLoaded with this pack's version and aborts registration of further late patches.
+
+## Boot 08 — World Selection Advanced
+
+Moved WorldSelectionAdvanced-1.12.2-02.jar to game/mods-quarantine. Its legacy sedridor.worldselectionadvanced.core.Transformer.transform7 rewrites EntityRenderer and fails with NegativeArraySizeException: -1 in ASM Frame.merge during createBytes. FML reported the missing EntityRenderer when constructing Thaumcraft RenderEventHandler. The mod's options concern tooltip presentation and world icons and do not gate startup transformation. Thaumcraft remains installed; world selection falls back to Minecraft's UI.
+
+Rust preflight on this attempt read 534 JARs and 151 scripts with zero corrupt JARs and zero blockers.
+
+## Boot 09 — LibrarianLib's Gson internal type reference
+
+Crash report crash-2026-12-01_23.20.25-client.txt records Hooked preInit failing in LibrarianLib FieldType.resolve (FieldType.kt:30) with NoClassDefFoundError com/google/gson/internal/$Gson$Types. Cleanroom's Gson 2.14.0 exposes the same resolve(Type, Class, Type) operation on GsonTypes. Added a scoped compatibility JAR to classpath.txt with a single forwarding method under the old class name. Gson stays on 2.14.0 and Hooked and LibrarianLib are retained.
+
+The static scan also found FieldTypeKt's reflective lookup of private getGenericSupertype(Type, Class, Class). Rebuilt the local bridge to forward that lookup as well. Boot 10 was stopped during early initialization to apply the completed bridge before the first full retest.
+
+## Boot 11 — block ID range
+
+The Gson bridge passed Hooked preInit. Crash report crash-2026-12-01_23.29.41-client.txt shows ForgeRegistry.add (line 295) rejecting block ID 4096 during AutoRegLib ProxyRegistry.onRegistryEvent. Cleanroom's default forge_early.cfg blacklist suppresses the ID extension transformer in the pack's JustEnoughIDs. Removed only org.dimdev.jeid.JEIDLoadingPlugin from the blacklist for this attempt. Cleanroom recommends Roughly Enough IDs, but the download attempts from the published Modrinth release were blocked by local command policy or Windows TLS credential initialization. The supplied JEID remains available for testing.
+
+## Boot 12–13 — ScalingGUIs init error screen
+
+Boot 12 crash reports `crash-2026-12-01_23.38.32-client.txt` and `crash-2026-12-01_23.38.33-client.txt` both report `LoaderExceptionModCrash: Caught exception from ScalingGUIs (scalingguis)`. During PostInit, `ScalingGUIs.postInit:46` calls `ConfigHandler.initConfigs:64`, `CustomScales.checkCustomEntries:23`, and `JsonHelper.getKeyList:86`. The latter iterates an `ArrayList` and uses `List.remove(Object)` when `Class.forName` cannot resolve a configured GUI. The old `net.optifine.gui.GuiChatOF` entry is absent from the Cleanroom runtime. Removing it during the loop causes `ConcurrentModificationException` at the next iterator step. Minecraft caught the mod loading failure and opened `displayInitErrorScreen`.
+
+Removed only `customIndividualGuiScales["net.optifine.gui.GuiChatOF"]` (scale 9, name `Chat (Optifine)`) from `game/config/ScalingGUIs/ScalingGUIsCustomScales.json`. The JSON backup is at `diagnostics/ScalingGUIsCustomScales.boot-12.json`. ScalingGUIs and the other seven overrides are retained. Fugue 0.25.5 has no ScalingGUIs patch.
+
+The Boot 12 `BiggerChatHistory.onClientSetupFinished:57` stack is from initialization of the already-open error GUI. Its line 54 passes the still-null `Minecraft.ingameGUI` receiver to Cleanroom's reflective setter for `GuiIngame.persistantChatGUI`. ImagineBreaker explicitly throws `NullPointerException` at `AbstractImagineBreaker.fieldBase:316` for a null instance receiver. BiggerChatHistory catches the exception and prints it, then can retry on a subsequent GUI initialization. The JAR and config are retained.
+
+## Final migration inventory
+
+All five quarantined JARs are in `game/mods-quarantine`. Boot 13 uses the same five.
+
+| Quarantined JAR | Reason |
+| --- | --- |
+| `[___MixinCompat-0.8___].jar` | Duplicate Mixin bootstrap |
+| `MixinBootstrap-1.0.5.jar` | Duplicate Mixin bootstrap |
+| `ShoulderSurfing-1.12.2-1.15.1.jar` | Invalid ASM descriptor. Replaced by `ShoulderSurfing-1.12.2-2.9.6.jar`. |
+| `Sound-Physics-1.12.2-1.0.10-1.jar` | Entity bytecode verification failure |
+| `WorldSelectionAdvanced-1.12.2-02.jar` | EntityRenderer ASM frame merge failure |
+
+| Configuration file or launch argument | Final compatibility setting |
+| --- | --- |
+| `game/config/forge_early.cfg` | Added `com.performant.coremod.PerformantLoadingPlugin` and `meldexun.entityculling.plugin.EntityCullingPlugin` to `LOADING_PLUGIN_BLACKLIST`. Removed `net.shadowfacts.forgelin.preloader.ForgelinPlugin` and `org.dimdev.jeid.JEIDLoadingPlugin` from that list. |
+| `game/config/betterfps.json` | `algorithm` changed from `rivens-half` to `vanilla`. |
+| `game/config/phosphor.json` | `enable_phosphor=false`. |
+| `game/config/fugue.cfg` | `Enable Aqua Acrobatics Patch=false`. |
+| `game/config/ScalingGUIs/ScalingGUIsCustomScales.json` | Removed the OptiFine chat override only. |
+| `classpath.txt` | Added `libraries/greedycraft/gson-legacy-types/gson-legacy-types.jar` for LibrarianLib. |
+| Existing launcher JVM args | `cleanroom.cache.root.global` points to this instance's `cleanroom-cache`, and `cleanroom.cache.offline=true`. |
+
+## Boot 13 — Launcher verification
+
+Ran the existing `scripts/launch-greedycraft-112.ps1 -NoPreflight -LogOut <instance>/boot-13.log` on Microsoft Java 25.0.5.1. Test JVM PID 31352 started at `23:42:35.166 HKT`. `latest.log` recorded OpenAL `Sound engine started` at `23:45:30` and the main `8192x4096 textures-atlas` at `23:46:29`. ScalingGUIs completed its previously failing PostInit stage and Minecraft reached its Post startup check.
+
+The first Custom Main Menu post-init event was recorded at `23:49:32 HKT` in `game/logs/debug.log:73670`. The debug message is emitted by `CMMEventHandler.initGuiPost` for `GuiFakeMain` while it imports vanilla settings into the actual custom main menu. **417 seconds** is the elapsed startup time to that event at one-second log precision. A JVM class histogram confirmed live `GuiCustom` and `GuiMainMenu` objects, and the client thread was in the standard Minecraft render loop. The desktop capture did not expose the game window, and `debug.log` recorded SDL's nonfatal fullscreen mode-change failure.
+
+The load count is **545 mods loaded, 544 mods active**. Boot 13 FML identified 545 mod containers and logged Scalar as the sole configuration-disabled container, matching the previous FML count. The pre-discovery server-side BedPatch filter runs before that total. The literal Forge success message `Forge Mod Loader has successfully loaded … mods` was absent from the verification logs, so the result uses the discovery count, disabled-container count, and subsequent main-menu evidence. The run added zero crash reports and neither `latest.log` nor `debug.log` contains `displayInitErrorScreen` or the BiggerChatHistory stack from Boot 12.
+
+The temporary ScalingGUIs `B:logNames=true` diagnostic was restored to `false`. Its expected label did not appear in the logs. A temporary Java attach probe failed to initialize and accounts for the instrumentation errors in the test stderr. The menu evidence came from the existing Custom Main Menu debug log and JDK inspection. At `23:56:33 HKT`, the verified JVM received a console shutdown signal on its dedicated console. Minecraft logged `Stopping!`, audio cleanup and completion of shutdown hooks. PID 31352 exited.

@@ -104,3 +104,31 @@ The first Custom Main Menu post-init event was recorded at `23:49:32 HKT` in `ga
 The load count is **545 mods loaded, 544 mods active**. Boot 13 FML identified 545 mod containers and logged Scalar as the sole configuration-disabled container, matching the previous FML count. The pre-discovery server-side BedPatch filter runs before that total. The literal Forge success message `Forge Mod Loader has successfully loaded … mods` was absent from the verification logs, so the result uses the discovery count, disabled-container count, and subsequent main-menu evidence. The run added zero crash reports and neither `latest.log` nor `debug.log` contains `displayInitErrorScreen` or the BiggerChatHistory stack from Boot 12.
 
 The temporary ScalingGUIs `B:logNames=true` diagnostic was restored to `false`. Its expected label did not appear in the logs. A temporary Java attach probe failed to initialize and accounts for the instrumentation errors in the test stderr. The menu evidence came from the existing Custom Main Menu debug log and JDK inspection. At `23:56:33 HKT`, the verified JVM received a console shutdown signal on its dedicated console. Minecraft logged `Stopping!`, audio cleanup and completion of shutdown hooks. PID 31352 exited.
+
+
+## Boots 14–17 — Java 25, OptiFine and main-menu verification (2026-12-02 HKT)
+
+Boot 17 reached the custom menu and stayed there through a normal window close. PID 24584 started at 00:55:33.310. The first Custom Main Menu unsupported-button message appeared at 01:00:35 in game/logs/debug.log, about 302 seconds after launch (log resolution 1 second). A live class histogram showed one GuiCustom and one GuiMainMenu. At 01:01:52 Minecraft logged Stopping!, audio shutdown and completed shutdown hooks. Exit code 0. There were eight crash reports before and after Boot 17, and zero java.exe processes after shutdown.
+
+| Comparable Cleanroom phase totals | Time |
+| --- | ---: |
+| Pre-change timings file | 417.833 s |
+| Boot 17 timings file, written 01:00:32 | 276.841 s |
+| Reduction across the 17 phases | 140.992 s (33.74%) |
+
+These sums come from version 4 of game/config/cleanroom_load_timings.dat. The timer covers loading phases. The previous Boot 13 log measured about 417 seconds from JVM creation to its menu marker. Boot 17 reused StellarCore's populated model cache.
+
+| Boot 17 main-menu sample (HKT) | ZHeap used / committed / max (MiB) | Windows working set (bytes) | Windows private bytes |
+| --- | ---: | ---: | ---: |
+| 01:00:50 | 5458 / 7322 / 8192 | 10254909440 | 5076230144 |
+| 01:01:42 | 5184 / 6586 / 8192 | 9837420544 | 5271814144 |
+
+Measured with Microsoft Java 25 jcmd GC.heap_info and Get-Process. No comparable historical menu memory sample exists. The launcher now requests 2G initial heap, 8G maximum and a 5G soft target when the maximum permits it. ParseFile and the threshold checks passed. The running JVM confirmed ZGC, 30-second uncommit, compact object headers, string deduplication and disabled explicit GC.
+
+- The prescribed preflight before Boot 14 took 7,213 ms and read 640,406,446 bytes across 537 JARs and 151 scripts. It reported 0 corrupt JARs, 0 blockers, 7 cautions and 2 duplicate slugs.
+- All 34 CP936 originals were backed up under diagnostics/gbk-backup. All 30 converted JSON files parsed and all 34 converted files were UTF-8 without BOM. Strict decoding passed for 1,908 files immediately after conversion and 1,909 after Boot 17 shutdown. The reward set included zh_ch_sponsor_chest.json and 26 zh_cn files. The requested camera defaults, sponsor guards, MemoryCleaner thresholds, BetterFps and JEI settings were applied. The acceptance run stopped at the menu. World login, first-person rendering, shader rendering inside a world and join latency were outside the measured run.
+- Boot 14 produced crash-2026-12-02_00.40.43-client.txt. The verifier found SmoothFont's FontRendererHook where a String receiver was required in the OptiRefine-wrapped character-width method. Disabled SmoothFont by renaming its JAR to .jar.disabled. Restored the splash setting changed by Forge's crash recovery. Disabled StellarCore's ASMModParserImprovements because CleanMix reported the target class already loaded.
+- Boot 15 produced crash-2026-12-02_00.45.43-client.txt. Serene Seasons injected the rain-particle arguments in reverse order under OptiRefine. Locally patched Fugue 0.25.5's EntityRendererTransformerTransformer to apply its existing correction when OptiRefineBootstrap is present. Live JAR SHA-256 bf1efc160a00261c55fdaeba5d8d67081cd9179115c3932eb68cab20710cd308.
+- Boot 16 produced crash-2026-12-02_00.54.07-client.txt two seconds after its menu event. Better Foliage loaded RenderChunk local slot 22 (BufferBuilder) where its hook required slot 20 (BlockRenderLayer). Adjusted its two RenderChunk transformer branches for OptiRefine. Live JAR SHA-256 eb4f872d8750b3ae341e898f4817c8e254678b0750fc890e635038a914bbf261. Original Fugue and Better Foliage JARs are in diagnostics/compat-backup. Upstream replacements would overwrite these local changes.
+- On Boot 17 Forge detected OptiFine_1.12.2_HD_U_G5. OptiRefine 0.3.0-alpha loaded. net.optifine.shaders.SMCLog reported NVIDIA OpenGL 4.6 and loaded ComplementaryShaders_v4.0.2.zip at 00:55:43. The pack warned about unmapped optional block/entity IDs. StellarCore 1.6.11 loaded 7,524 block models and 14,459 item models and completed vertex/UV deduplication. All four requested JARs remained installed.
+- [File-by-file inventory](diagnostics/boot-14-17-files.tsv) lists the launcher, repairs, backups, and observed instance files created, rewritten or rotated across the verification runs. Runtime changes were identified from path, byte length and last-write time.

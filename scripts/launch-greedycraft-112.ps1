@@ -2,7 +2,7 @@
     [ValidatePattern('^[A-Za-z0-9_]{1,16}$')]
     [string]$PlayerName = 'Wj0713',
     [ValidatePattern('^[1-9][0-9]*[mMgG]$')]
-    [string]$MinMem = '4G',
+    [string]$MinMem = '2G',
     [ValidatePattern('^[1-9][0-9]*[mMgG]$')]
     [string]$MaxMem = '8G',
     [string]$JavaExe = '',
@@ -20,6 +20,7 @@ $game = Join-Path $instance 'game'
 function Get-JavaCandidates {
     if ($JavaExe) { $JavaExe; return }
     if ($env:GC112_JAVA) { $env:GC112_JAVA }
+    Join-Path $root 'runtime\java-25\bin\java.exe'
     if ($env:APPDATA) {
         Join-Path $env:APPDATA 'sunrise\launcher\minecraft\runtime\java-runtime-epsilon\windows-x64\java-runtime-epsilon\bin\java.exe'
     }
@@ -32,7 +33,6 @@ function Get-JavaCandidates {
 }
 
 function Get-JavaVersion([string]$exe) {
-    # Windows PowerShell wraps native stderr as ErrorRecord objects.
     $ErrorActionPreference = 'Continue'
     $versionOutput = & $exe -version 2>&1
     if ($LASTEXITCODE -eq 0 -and ($versionOutput -join "`n") -match '(?m)^(?:openjdk|java) version "(\d+)([^"]*)"') {
@@ -54,7 +54,7 @@ foreach ($candidate in (Get-JavaCandidates)) {
     }
 }
 if (-not $java) {
-    throw '未找到可用的 Java 21+。请安装 Microsoft OpenJDK 或 Temurin Java 25 LTS，然后传入 -JavaExe 或设置 GC112_JAVA。 No usable Java 21+ found. Install Microsoft OpenJDK or Temurin Java 25 LTS and pass -JavaExe or set GC112_JAVA.'
+    throw '未找到可用的 Java 21+。请使用自带 runtime\java-25 的发行包，或安装 Microsoft OpenJDK / Temurin Java 25 LTS 后传入 -JavaExe 或设置 GC112_JAVA。 No usable Java 21+ found. Install Microsoft OpenJDK or Temurin Java 25 LTS and pass -JavaExe or set GC112_JAVA.'
 }
 $classpathFile = Join-Path $instance 'classpath.txt'
 $natives = Join-Path $instance 'natives'
@@ -104,9 +104,17 @@ $bytes[8] = ($bytes[8] -band 63) -bor 128
 $uuid = [BitConverter]::ToString($bytes).Replace('-', '').ToLowerInvariant()
 $tempDir = Join-Path $instance 'tmp'
 $cleanroomCache = Join-Path $instance 'cleanroom-cache'
+$maxMemUnit = $MaxMem.Substring($MaxMem.Length - 1)
+$maxMemAmount = [long]$MaxMem.Substring(0, $MaxMem.Length - 1)
 $jvmArgs = @(
-    "-Xms$MinMem", "-Xmx$MaxMem", '-XX:+UseZGC', '-XX:+AlwaysPreTouch',
-    '-XX:+UseStringDeduplication', '--enable-native-access=ALL-UNNAMED',
+    "-Xms$MinMem", "-Xmx$MaxMem"
+    if (($maxMemUnit -eq 'G' -and $maxMemAmount -ge 5) -or
+        ($maxMemUnit -eq 'M' -and $maxMemAmount -ge 5120)) {
+        '-XX:SoftMaxHeapSize=5G'
+    }
+    '-XX:+UseZGC', '-XX:+ZUncommit', '-XX:ZUncommitDelay=30',
+    '-XX:+UseCompactObjectHeaders', '-XX:+UseStringDeduplication', '-XX:+DisableExplicitGC',
+    '--enable-native-access=ALL-UNNAMED',
     "-Djava.io.tmpdir=$tempDir", "-Djava.library.path=$natives",
     "-Dcleanroom.cache.root.global=$cleanroomCache", '-Dcleanroom.cache.offline=true',
     '-cp', ($classpath -join ';'), 'top.outlands.foundation.boot.Foundation'
@@ -135,7 +143,7 @@ if ($LogOut) {
     $launch.NoNewWindow = $true
 }
 if ($DryRun) {
-    Write-Output "Java $javaMajor | working directory: $game"
+    Write-Output "Java $javaMajor ($java) | working directory: $game"
     Write-Output "Preflight: $preflight | skip on launch: $([bool]$NoPreflight)"
     Write-Output ('"{0}" {1}' -f $java, ($launch.ArgumentList -join ' '))
     exit 0

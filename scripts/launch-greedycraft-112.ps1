@@ -1,20 +1,30 @@
 ﻿param(
     [ValidatePattern('^[A-Za-z0-9_]{1,16}$')]
     [string]$PlayerName = 'Wj0713',
-    [ValidatePattern('^[1-9][0-9]*[mMgG]$')]
-    [string]$MinMem = '4G',
-    [ValidatePattern('^[1-9][0-9]*[mMgG]$')]
-    [string]$MaxMem = '10G',
+    [ValidatePattern('^$|^[1-9][0-9]*[mMgG]$')]
+    [string]$MinMem = '',
+    [ValidatePattern('^$|^[1-9][0-9]*[mMgG]$')]
+    [string]$MaxMem = '',
     [string]$JavaExe = '',
     [switch]$NoPreflight,
     [switch]$Wait,
     [string]$LogOut = '',
-    [switch]$DryRun
+    [switch]$DryRun,
+    [ValidateSet('auto', 'low', 'balanced', 'high')]
+    [string]$Profile = 'auto',
+    [ValidateSet('auto', 'g1', 'zgc')]
+    [string]$GC = 'auto',
+    [switch]$LowEndGraphics,
+    [string[]]$ExtraJvmArgs = @()
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $instance = Join-Path $root 'instance'
+if (-not (Test-Path -LiteralPath $instance -PathType Container)) {
+    $workspaceInstance = Join-Path $root '.cache\greedycraft-1.12.2-cleanroom'
+    if (Test-Path -LiteralPath $workspaceInstance -PathType Container) { $instance = $workspaceInstance }
+}
 $game = Join-Path $instance 'game'
 
 function Get-JavaCandidates {
@@ -65,6 +75,159 @@ foreach ($path in @($game, $natives)) {
     if (-not (Test-Path -LiteralPath $path -PathType Container)) { throw "Missing instance directory: $path" }
 }
 
+function Set-GraphicsOptions([string]$relativePath, [string]$separator, [string[]]$settings, [string]$section = '', [switch]$RemovePbrPacks) {
+    $path = Join-Path $game $relativePath
+    # All overrides are ASCII. Preserve BOMs and leave other bytes intact in files without a BOM.
+    $encoding = [Text.Encoding]::GetEncoding(28591)
+    $original = ''
+    if ([IO.File]::Exists($path)) {
+        $reader = [IO.StreamReader]::new($path, $encoding, $true)
+        try {
+            $original = $reader.ReadToEnd()
+            $encoding = $reader.CurrentEncoding
+        } finally {
+            $reader.Dispose()
+        }
+    }
+    $newline = if ($original.Contains("`n") -and -not $original.Contains("`r`n")) { "`n" } else { [Environment]::NewLine }
+    $text = $original
+    if ($RemovePbrPacks) {
+        $packs = [regex]::Match($text, '(?m)^resourcePacks:(?<json>[^\r\n]*)')
+        if ($packs.Success) {
+            $json = $packs.Groups['json']
+            # Keep the original JSON string tokens, including Unicode escapes and escaped quotes.
+            $token = '"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"'
+            if ($json.Value -match "^\s*\[\s*(?:$token(?:\s*,\s*$token)*)?\s*\]\s*$") {
+                $entries = [regex]::Matches($json.Value, $token)
+                $kept = @(foreach ($entry in $entries) {
+                    if ((ConvertFrom-Json -InputObject $entry.Value) -notmatch '^Default Improved PBR 1\.12.*\.zip$') { $entry.Value }
+                })
+                if ($kept.Count -lt $entries.Count) {
+                    $text = $text.Remove($json.Index, $json.Length).Insert($json.Index, '[' + ($kept -join ',') + ']')
+                }
+            }
+        }
+    }
+    if ($section) {
+        $pattern = '(?ms)^[ \t]*' + [regex]::Escape($section) + '[ \t]*\{[^\r\n]*\r?\n(?<body>.*?)(?=^[ \t]*\})'
+        $block = [regex]::Match($text, $pattern)
+        if (-not $block.Success) {
+            if ($text -and -not $text.EndsWith("`n")) { $text += $newline }
+            $text += "$section {$newline}$newline"
+            $block = [regex]::Match($text, $pattern)
+        }
+        $span = $block.Groups['body']
+        $body = $span.Value
+    } else {
+        $body = $text
+    }
+    foreach ($setting in $settings) {
+        $key = $setting.Substring(0, $setting.IndexOf($separator))
+        $pattern = '(?m)^([ \t]*)' + [regex]::Escape($key) + '[ \t]*' + $separator + '[^\r\n]*'
+        if ([regex]::IsMatch($body, $pattern)) {
+            $body = [regex]::Replace($body, $pattern, '$1' + $setting)
+        } else {
+            if ($body -and -not $body.EndsWith("`n")) { $body += $newline }
+            if ($section) { $body += '    ' }
+            $body += $setting + $newline
+        }
+    }
+    if ($section) { $text = $text.Remove($span.Index, $span.Length).Insert($span.Index, $body) } else { $text = $body }
+    if ($text -ceq $original) { return }
+
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
+    $pending = "$path.$([guid]::NewGuid().ToString('N')).tmp"
+    try {
+        [IO.File]::WriteAllText($pending, $text, $encoding)
+        if ([IO.File]::Exists($path)) {
+            [IO.File]::Replace($pending, $path, [System.Management.Automation.Language.NullString]::Value, $true)
+        } else {
+            [IO.File]::Move($pending, $path)
+        }
+    } finally {
+        [IO.File]::Delete($pending)
+    }
+}
+
+function Set-LowEndGraphicsPreset {
+    $files = @('options.txt', 'optionsof.txt', 'optionsshaders.txt', 'config\betterfoliage.cfg')
+    $gameFolder = (Get-Item -LiteralPath $game).FullName
+    $backup = Join-Path $gameFolder 'config-backup-standard'
+    if (-not [IO.Directory]::Exists($backup)) {
+        # Publish a complete backup before changing any settings, even on simultaneous launches.
+        $staging = Join-Path $gameFolder ('.config-backup-standard-' + [guid]::NewGuid().ToString('N'))
+        $stagingConfig = Join-Path $staging 'config'
+        try {
+            [void][IO.Directory]::CreateDirectory($stagingConfig)
+            foreach ($file in $files) {
+                $source = Join-Path $gameFolder $file
+                if ([IO.File]::Exists($source)) { [IO.File]::Copy($source, (Join-Path $staging $file)) }
+            }
+            try { [IO.Directory]::Move($staging, $backup) } catch [IO.IOException] {
+                if (-not [IO.Directory]::Exists($backup)) { throw }
+            }
+        } finally {
+            if ([IO.Directory]::Exists($staging)) {
+                foreach ($file in $files) { [IO.File]::Delete((Join-Path $staging $file)) }
+                if ([IO.Directory]::Exists($stagingConfig)) { [IO.Directory]::Delete($stagingConfig) }
+                [IO.Directory]::Delete($staging)
+            }
+        }
+    }
+
+    Set-GraphicsOptions 'optionsshaders.txt' '=' @('shaderPack=OFF', 'normalMapEnabled=false', 'specularMapEnabled=false')
+    Set-GraphicsOptions 'options.txt' ':' @(
+        'renderDistance:5', 'maxFps:260', 'enableVsync:false', 'mipmapLevels:0', 'fancyGraphics:false',
+        'entityShadows:false', 'particles:2', 'ao:0'
+    ) -RemovePbrPacks
+    Set-GraphicsOptions 'optionsof.txt' ':' @(
+        'ofRenderDistanceChunks:5', 'ofDynamicLights:3', 'ofConnectedTextures:3', 'ofBetterGrass:3',
+        'ofTrees:1', 'ofRain:1', 'ofCustomSky:false', 'ofChunkUpdates:2', 'ofChunkUpdatesDynamic:true',
+        'ofLazyChunkLoading:false', 'ofSmoothWorld:false'
+    )
+    Set-GraphicsOptions 'config\betterfoliage.cfg' '=' @('B:enabled=false') 'global'
+}
+
+function ConvertTo-HeapMiB([string]$size) {
+    $amount = [long]$size.Substring(0, $size.Length - 1)
+    if ($size -like '*G') { return $amount * 1024 }
+    return $amount
+}
+
+$ramBytes = try {
+    Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop
+    (New-Object Microsoft.VisualBasic.Devices.ComputerInfo).TotalPhysicalMemory
+} catch {
+    try { (Get-CimInstance Win32_ComputerSystem -ErrorAction SilentlyContinue).TotalPhysicalMemory } catch { $null }
+}
+$ramGiB = if ($ramBytes -gt 0) { $ramBytes / 1GB } else { 16 }
+$effectiveProfile = $Profile.ToLowerInvariant()
+if ($effectiveProfile -eq 'auto') {
+    $effectiveProfile = if ($ramGiB -le 10.5) { 'low' } else { 'balanced' }
+}
+$defaultMin, $defaultMax = if ($ramGiB -le 10.5) {
+    '2G', '5G'
+} elseif ($effectiveProfile -eq 'high') {
+    '4G', '10G'
+} elseif ($effectiveProfile -eq 'low' -or $ramGiB -le 14.5) {
+    '2G', '6G'
+} elseif ($ramGiB -le 20.5) {
+    '2G', '7G'
+} else {
+    '3G', '8G'
+}
+if (-not $MinMem) { $MinMem = $defaultMin }
+if (-not $MaxMem) { $MaxMem = $defaultMax }
+$minMemMiB = ConvertTo-HeapMiB $MinMem
+$maxMemMiB = ConvertTo-HeapMiB $MaxMem
+if ($minMemMiB -gt $maxMemMiB) { throw "Invalid heap range: -MinMem $MinMem exceeds -MaxMem $MaxMem." }
+$effectiveGC = $GC.ToLowerInvariant()
+if ($effectiveGC -eq 'auto') {
+    $effectiveGC = if ($effectiveProfile -eq 'high' -and $maxMemMiB -ge 9216) { 'zgc' } else { 'g1' }
+}
+$ramNote = if (-not $ramBytes) { ' (fallback)' } else { '' }
+Write-Host ('Host RAM {0:N1} GiB{1} | Profile={2} | GC={3} | -Xms{4} -Xmx{5}' -f $ramGiB, $ramNote, $effectiveProfile, $effectiveGC, $MinMem, $MaxMem)
+
 # Relative class paths keep the Windows command line short even under a long checkout path.
 $classpath = foreach ($entry in (Get-Content -LiteralPath $classpathFile -Encoding UTF8)) {
     if ($entry.Trim()) {
@@ -78,14 +241,15 @@ if (-not $classpath) { throw "Empty classpath: $classpathFile" }
 
 $preflight = $null
 if ($DryRun -or -not $NoPreflight) {
-    foreach ($relative in @('bin\gc112-preflight.exe', 'crates\gc112-native\target\release\gc112-preflight.exe')) {
+    foreach ($relative in @('bin\gc112-preflight.exe', 'crates\gc112-native\target\release\gc112-preflight.exe',
+            'native\crates\gc112-native\target\release\gc112-preflight.exe', 'native\target\release\gc112-preflight.exe')) {
         $path = Join-Path $root $relative
         if (Test-Path -LiteralPath $path -PathType Leaf) {
             $preflight = $path
             break
         }
     }
-    if (-not $preflight) { throw 'Missing gc112-preflight.exe in bin or crates\gc112-native\target\release.' }
+    if (-not $preflight) { throw 'Missing gc112-preflight.exe in bin or the native crate release directories.' }
     if (-not $DryRun) {
         & $preflight --game-dir $game
         if ($LASTEXITCODE -ne 0) { throw "Preflight exited with code $LASTEXITCODE" }
@@ -104,23 +268,45 @@ $bytes[8] = ($bytes[8] -band 63) -bor 128
 $uuid = [BitConverter]::ToString($bytes).Replace('-', '').ToLowerInvariant()
 $tempDir = Join-Path $instance 'tmp'
 $cleanroomCache = Join-Path $instance 'cleanroom-cache'
-$maxMemUnit = $MaxMem.Substring($MaxMem.Length - 1).ToUpperInvariant()
-$maxMemMiB = if ($maxMemUnit -eq 'G') { [long]$MaxMem.Substring(0, $MaxMem.Length - 1) * 1024 } else { [long]$MaxMem.Substring(0, $MaxMem.Length - 1) }
-$softMaxArg = if ($maxMemMiB -ge 9216) {
-    "-XX:SoftMaxHeapSize=$($maxMemMiB - 2048)M"
-} elseif ($maxMemMiB -ge 8192) {
-    "-XX:SoftMaxHeapSize=$($maxMemMiB - 1024)M"
-} else {
-    $null
-}
 $jvmArgs = @(
     "-Xms$MinMem", "-Xmx$MaxMem"
-    if ($softMaxArg) { $softMaxArg }
-    '-XX:+UseZGC', '-XX:+ZUncommit', '-XX:ZUncommitDelay=60',
-    '-XX:+UseCompactObjectHeaders', '-XX:+UseStringDeduplication', '-XX:+DisableExplicitGC',
+    if ($effectiveGC -eq 'g1' -or $javaMajor -eq 24) { '-XX:+UnlockExperimentalVMOptions' }
+    if ($effectiveGC -eq 'g1') {
+        $cpuCount = [Math]::Max(2, [Environment]::ProcessorCount)
+        if ($effectiveProfile -eq 'low') {
+            $ciThreads = [Math]::Min(4, $cpuCount)
+            $parGc = [Math]::Min(6, $cpuCount)
+            $refineGc = [Math]::Min(4, $parGc)
+            '-XX:ReservedCodeCacheSize=160M', '-XX:MinHeapFreeRatio=10', '-XX:MaxHeapFreeRatio=25', '-XX:G1PeriodicGCInterval=30000'
+        } else {
+            $ciThreads = [Math]::Min(6, $cpuCount)
+            $parGc = [Math]::Min(8, $cpuCount)
+            $refineGc = [Math]::Min(6, $parGc)
+            '-XX:ReservedCodeCacheSize=192M', '-XX:MinHeapFreeRatio=12', '-XX:MaxHeapFreeRatio=28', '-XX:G1PeriodicGCInterval=45000'
+        }
+        $concGc = [Math]::Max(1, [Math]::Min(2, [int][Math]::Floor($parGc / 2)))
+        $regionSize = if ($maxMemMiB -le 6144) { '8M' } else { '16M' }
+        "-XX:CICompilerCount=$ciThreads", "-XX:ParallelGCThreads=$parGc", "-XX:ConcGCThreads=$concGc", "-XX:G1ConcRefinementThreads=$refineGc"
+        '-XX:+UseG1GC', '-XX:+UseCompressedOops', '-XX:+ParallelRefProcEnabled',
+        '-XX:MaxGCPauseMillis=45', "-XX:G1HeapRegionSize=$regionSize",
+        '-XX:G1NewSizePercent=25', '-XX:G1MaxNewSizePercent=40', '-XX:G1ReservePercent=15',
+        '-XX:InitiatingHeapOccupancyPercent=35', '-XX:MinMetaspaceFreeRatio=15', '-XX:MaxMetaspaceFreeRatio=30'
+    } else {
+        '-XX:+UseZGC', '-XX:+ZUncommit', '-XX:ZUncommitDelay=30'
+        if ($maxMemMiB -ge 8192) {
+            $headroom = if ($maxMemMiB -ge 9216) { 2048 } else { 1024 }
+            $softMaxMiB = [Math]::Max($minMemMiB, $maxMemMiB - $headroom)
+            "-XX:SoftMaxHeapSize=$($softMaxMiB)M"
+        }
+    }
+    if ($javaMajor -ge 24) { '-XX:+UseCompactObjectHeaders' }
+    '-XX:+UseStringDeduplication', '-XX:+DisableExplicitGC',
     '--enable-native-access=ALL-UNNAMED',
     "-Djava.io.tmpdir=$tempDir", "-Djava.library.path=$natives",
-    "-Dcleanroom.cache.root.global=$cleanroomCache", '-Dcleanroom.cache.offline=true',
+    "-Dcleanroom.cache.root.global=$cleanroomCache", '-Dcleanroom.cache.offline=true'
+    foreach ($arg in $ExtraJvmArgs) {
+        if (-not [string]::IsNullOrWhiteSpace($arg)) { $arg }
+    }
     '-cp', ($classpath -join ';'), 'top.outlands.foundation.boot.Foundation'
 )
 $gameArgs = @(
@@ -152,6 +338,7 @@ if ($DryRun) {
     Write-Output ('"{0}" {1}' -f $java, ($launch.ArgumentList -join ' '))
     exit 0
 }
+if ($Profile -eq 'low' -or $LowEndGraphics) { Set-LowEndGraphicsPreset }
 [void][IO.Directory]::CreateDirectory($tempDir)
 $process = Start-Process @launch
 if ($Wait) {

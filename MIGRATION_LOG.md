@@ -141,3 +141,69 @@ Measured with Microsoft Java 25 jcmd GC.heap_info and Get-Process. No comparable
 - Smoothed frame pacing: optionsof.txt (ofSmoothWorld:true, ofChunkUpdatesDynamic:false), options.txt (maxFps:120), and StellarCore runtime switches (AlwaysDeferChunkUpdates=true, NoGLError=true, ChunkTileEntityCache=true, ChunkTileEntityMapImprovements=true, StitcherCache=true).
 - Boot 19 reached custom main menu with **0 new crash reports**, confirming Alfheim 1.6, Red Core 0.7.1, OptiFine_1.12.2_HD_U_G5, OptiRefine 0.3.0-alpha, ComplementaryShaders_v4.0.2.zip, and StellarCore 1.6.11 all loaded cleanly.
 - Profiling Boot 19 showed enabling StellarCore BakedQuadVertexDataCanonicalization/SimpleBakedModelCanonicalization/ModelBlockStringCanonicalization/ParallelTextureLoad alongside FoamFix + OptiFine doubled quad hashing and added +45s to RELOAD_ITEMS (351.5s vs Boot 17's 276.8s); those 4 switches were reverted back to alse while keeping all verified anti-stutter runtime flags active.
+
+## Boot 20 — World-join crash, main-menu GBK garbling, and startup freeze fixes (2026-12-02 HKT)
+
+- **BetterFoliage + OptiRefine world-join crash (`Hooks.renderWorldBlock` `blockAccess=null`)**: OptiRefine skips `rebuildWorldView` so `this.worldView` stays `null`, replacing `renderBlock` calls with a local `ChunkCacheOF`. Boot 16's premature replacement of `renderBlock` broke OptiRefine's match point. Rebuilt `BetterFoliage-MC1.12-2.3.2.jar` (SHA-256 `0cbb4729eb3d7547fa6b5db06dd39433d36e903bec60095967bcd8161c7805f3`) to preserve OptiRefine's `renderBlock` match point and route through the overlay wrapper with live `ChunkCacheOF` and `MinecraftForgeClient.getRenderLayer()`. Verified offline with Java 25 `-Xverify:all` against the full transformed `RenderChunk`.
+- **Main-menu GBK garbled announcements**: Replaced `web:http://json.tcreopargh.xyz/greedycraft-announcements.txt` (served as raw CP936/GBK without charset) in `config/CustomMainMenu/mainmenu.json` with inline UTF-8 Unicode-escaped text. Audited all 1,847 config/resource/script text files (0 UTF-8 decode failures).
+- **Startup freeze & network stalls**:
+  - Identified via live `jcmd Thread.print` during the 74.3s `(Not Responding)` stall that `BetterFpsResourcePack.resourceExists` lacked a `"betterfps"` domain guard, triggering `URLClassPath.findResource` across all 545 mod JARs on every StellarCore missing-resource probe (~39,830 TConstruct + BetterFoliage + SoundHandler probes). Added domain guard to `BetterFps-1.4.8.jar` (SHA-256 `6e7c251745c5104920bfc4629323e17e631d9929ef28c6c2aaeab99357076dee`).
+  - Quarantined obsolete `letsencryptcraft-1.10.2-1.2.0.jar` (~5s main-thread HTTPS stall removed), patched `MCA-1.12.2-6.1.0-universal.jar` `preInit` to skip blocking `minecraftcomesalive.com/api/supporters` GET (~14–21s stall removed), configured `ProjectIntelligence/options.json` to use local `ModDocs`, disabled `customloadingscreen.cfg` `smooth_init`, and restored Boot 18 `optionsof.txt`/`options.txt` settings.
+- **Measured live startup result**: Surge load time dropped from **299.5 s -> 204.7 s (-94.8 s, -31.6%)**, TextureStitch gap dropped from **44 s -> 15 s**, longest Windows `(Not Responding)` span dropped from **74.3 s -> 32.7 s**, SoundHandler 14 s gap & all startup network timeouts eliminated, **0 new crash reports**.
+
+## Boot 21
+
+On 2026-12-02 HKT the extracted Windows v1.2 package ran on Microsoft OpenJDK 25.0.5.1 with the standard graphics settings and `ComplementaryShaders_v4.0.2.zip`. CIM access was denied in the test session, so the launcher used its documented 16 GiB fallback. An independent Windows physical-memory query reported 31.82 GiB. The default launch selected `balanced`, G1GC, `-Xms2G` and `-Xmx7G`. At the menu, `jcmd VM.flags` confirmed G1GC, compressed object pointers, compact object headers, string deduplication, 16 MiB regions and a 60,000 ms periodic GC interval.
+
+| Menu sample or startup metric | Boot 17 · ZGC | Boot 20 · ZGC | Boot 21 · G1GC |
+| --- | ---: | ---: | ---: |
+| Heap used (MiB) | 5,458 | — | 5,078.43 |
+| Heap committed (MiB) | 7,322 | — | 7,168 |
+| Windows working set (GB, decimal) | 10.255 | — | 10.000 |
+| Windows private bytes (GB, decimal) | 5.076 | — | 12.073 |
+| Sum of 17 Cleanroom phases (s) | 276.841 | — | 226.263 |
+| Surge load time (s) | 285.855 | 204.749 | 236.960 |
+| JVM creation to first Custom Main Menu event (s, approximate) | 302 | — | 254 |
+| New crash reports | 0 | 0 | 0 |
+
+PID 32816 started at 15:17:03.554. At 15:21:18, `debug.log` recorded the first `[custommainmenu]: Found unsupported button` event from `CMMEventHandler.initGuiPost`. At 15:21:33.861, Windows reported a working set of **9,999,720,448 bytes** and **12,073,000,960 private bytes**. `jcmd GC.heap_info` reported **5,200,313 KiB used** and **7,340,032 KiB committed**. Both requested jcmd commands exited 0. The version 4 timing file was rewritten at 15:21:16. Boot 20's Surge value comes from its archived 14:31:31 log entry. Dashes indicate historical measurements unavailable for that run.
+
+Against the Boot 17 sample taken 15 seconds after its menu event, Boot 21 saved 379.57 MiB of used heap and 154 MiB of committed heap. The Windows working set fell by 2.49%, while private bytes rose by 6.997 GB. The whole 7 GiB G1 heap was committed at sampling time. The Cleanroom phase sum fell by 50.578 s versus Boot 17. Surge took 32.211 s longer than Boot 20. These values describe one standard-graphics menu run. In-world chunk throughput and low-preset memory use still require measurements during play.
+
+### Launcher and preflight checks
+
+The portable launcher produced the following dry-run selections. All five commands exited 0. The graphics files and backup directory state were identical before and after them.
+
+| Requested arguments | Effective profile | GC | Initial / maximum heap | Explicit ZGC soft max |
+| --- | --- | --- | --- | --- |
+| `-Profile auto` | balanced | G1 | 2G / 7G | — |
+| `-Profile low` | low | G1 | 2G / 6G | — |
+| `-Profile balanced` | balanced | G1 | 2G / 7G | — |
+| `-Profile high` | high | ZGC | 4G / 10G | 8192M |
+| `-GC zgc` | balanced | ZGC | 2G / 7G | — |
+
+The emitted G1 and high-profile ZGC flags each passed `java.exe … -version` with exit code 0. The standalone Rust preflight read 639,386,617 bytes across 536 JARs and 151 scripts in 1,350 ms. It exited 0 with 0 corrupt JARs, 0 blockers, 6 cautions and 2 duplicate slugs (`chunkgenlimiter` and `endercore`). The live launch then used `-NoPreflight -LogOut`.
+
+### Chunk settings and MAGE
+
+The three game trees now use a chunk generation limit of 6 and a 20 ms tick budget. The standard client uses six chunks of view distance, unlimited FPS (`maxFps:260`) and two mipmap levels. Dynamic chunk updates are enabled. OptiFine lazy chunk loading, Smooth World and StellarCore's forced chunk-update deferral are disabled. The separate low-end launcher applies the five-chunk, unlimited FPS (`maxFps:260`), shader-off preset and backs up the four graphics files on first use.
+
+The cache, portable package and repository mirror all contain `mods/MAGE-0.2.4.jar` with SHA-256 **`410935eeb22c48471606fa69a799737085e04673531b7ad4e8d575a1ac73c554`**. The original is saved at `.cache/greedycraft-1.12.2-cleanroom/diagnostics/compat-backup/MAGE-0.2.4.jar` in the build workspace, SHA-256 `09329e3b948f3f36a886550a9525fd2c0b5338b0be14a3c6c3425b3e135d54ba`. Java 25 compiled the hook with `--release 8` (class version 52). Bytecode comparison confirmed the original Minecraft tick interpolation and Forge event dispatch on every call. A repeated nonstandard size skips only the warning. The two signature files and manifest entry digests were removed. All 81 other archive entries and the main manifest attributes matched the original. The earlier world session logged 2,812 warnings for size 768. Boot 21 recorded zero lightmap-size warnings over its menu run.
+
+The initial `CloseMainWindow()` request left the SDL game window open. A normal `WM_CLOSE` addressed to the GreedyCraft SDL window at 15:23:33 produced Minecraft's `Stopping!` message and completed shutdown hooks at 15:23:34. The client exited 0. The crash-report directory contained the same single pre-existing report before and after the run. The final process check found zero `java.exe` or `javaw.exe` processes. Raw jcmd, Windows and shutdown samples are in `.cache/greedycraft-1.12.2-cleanroom/diagnostics/boot-21-metrics.txt` in the build workspace.
+
+## Boot 22
+
+The patched OptiRefine 0.3.0-alpha JAR includes the `CtmSpriteBridge` connected-texture fix (SHA-256 `4053ca60b9063b1409dd0ab5f0d13e2f7d1f969fa22366b24e4e9ada052c05d2`). Chisel entries containing `-ctm` rose from 84 to 419, including `cautiontape-ctm`. Surge reported 186.443 s, with zero new crash reports and zero MAGE lightmap warnings.
+
+With NMT enabled and a 2G / 6G low-profile heap, menu working set was 7.55 GB, private working set 7.48 GB and private bytes 7.86 GB. Java reported 4,960 MB of committed heap and 3,954 MB used. The JVM configured 12 compiler threads and 15 G1 refinement threads. Four Default Improved PBR packs and both material maps were still active at sampling time.
+
+Following that measurement, the G1 launcher caps compiler, parallel GC, concurrent GC and refinement threads at 4/6/2/4 for low and 6/8/2/6 for other G1 profiles, scaled down on smaller CPUs. G1 uses 8 MiB regions through a 6 GiB maximum heap and 16 MiB above it. Code cache reservations are 160 MiB (low) and 192 MiB (other G1). Both profiles tighten heap and metaspace free ratios and request periodic GC at 30 s and 45 s respectively. The low-end graphics preset disables normal and specular maps alongside shaders and removes the four Default Improved PBR packs from the active list.
+
+## Boot 23
+
+Boot 23 ran `-Profile low` (`-Xms2G -Xmx6G`, G1GC, no NMT) with the tuned launcher and updated low-end preset (shaders, normal/specular maps, Better Foliage and the 4 `Default Improved PBR 1.12*.zip` packs disabled; FPS unlocked at `maxFps:260` with VSync off).
+
+- Startup: Custom Main Menu reached in **196.8 s**; Surge reported **184.775 s** (vs 236.96 s in Boot 21 and 276.84 s in Boot 17).
+- Memory (35 s post-menu steady state): Windows Working Set **7.48 GB** (6.96 GiB, -25.2% vs Boot 21), Task Manager Private Working Set **7.41 GB** (6.90 GiB), Private Bytes **7.75 GB** (7.22 GiB, -35.8% vs Boot 21), Java heap **5,008 MiB** committed / **4,617 MiB** used with `G1HeapRegionSize=8M`, `CICompilerCount=4`, `ParallelGCThreads=6`, `ConcGCThreads=2`, `G1ConcRefinementThreads=4`, `ReservedCodeCacheSize=160M`.
+- CTM / Stability: Atlas `8192x8192` stitched **419** Chisel `-ctm` entries (`cautiontape-ctm=True`), **0** new crash reports, **0** MAGE lightmap warnings, graceful `WM_CLOSE` exit `0`, **0** remaining Java processes. Raw metrics are in `.cache/greedycraft-1.12.2-cleanroom/diagnostics/boot-23-metrics.txt` in the build workspace.

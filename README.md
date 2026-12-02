@@ -16,7 +16,7 @@
 - **Rust 启动前预热（`gc112-native`）**：多线程预读全部 536 个模组 JAR 与 151 个脚本（约 640 MB），仅需 ~1.35 秒即可完成坏包/阻断预检并预热系统页缓存
 - **完整光影与连接纹理支持**：**OptiFine `1.12.2 HD U G5`** + **OptiRefine `0.3.0-alpha`（含自研 `CtmSpriteBridge` 补丁）**，保留完整光影菜单（内置 `ComplementaryShaders_v4.0.2.zip`）并完整恢复 Chisel/CTM 419 张连接纹理
 - **内存与区块加载双优化**：
-  - 标准与低端档默认使用 1.5–5 GiB G1 堆、紧凑对象头、字符串去重和 1 GiB NIO 直接缓冲区上限。区块调度器默认最多保留 10 个池内构建器及 1 个同步构建器。
+  - 标准档的 G1 堆从 1.5 GiB 起步，最大堆随设备内存调整至 5–10 GiB。低端档保留 5 GiB 上限。两档均启用紧凑对象头和字符串去重，NIO 直接缓冲区上限为 1 GiB。区块调度器默认最多保留 10 个池内构建器及 1 个同步构建器。
   - 放开 `ChunkGenLimiter` 区块生成节流、优化 OptiFine/StellarCore/ChunkAnimator 区块刷新管线，消除高速移动时的虚空空洞
   - **全档位不锁帧**（`maxFps:260`、`enableVsync:false`）
 - **低端机开箱即用**：独立 `低端机流畅启动-GreedyCraft-112.2.bat` 一键关闭光影、Better Foliage、PBR 法线/高光贴图与 4 个 PBR 材质包，首次运行自动备份标准配置，随时可无损还原
@@ -61,17 +61,27 @@
 
 ---
 
+默认离线玩家名为 `Steve`。双击启动器时可用本机环境变量 `GC112_PLAYER_NAME` 设置自己的名字，命令行 `-PlayerName` 优先。旧存档按离线名生成的 UUID 识别玩家，升级后沿用原玩家名即可继续使用原背包和进度。
+
+### 构建便携包
+
+从独立 Git 仓库运行以下命令。打包器从当前提交导出发行文件，再加入指定的便携运行时，生成单个 7z 和 SHA-256 校验文件。需要 Python 3.8+、Git、tar 和 7-Zip。
+
+```powershell
+python .\scripts\package-greedycraft-112.py --runtime D:\GreedyCraft\runtime\java-25 --output D:\GreedyCraft-Releases
+```
+
 ## 启动器自适应内存档位与高级参数
 
-默认 `-Profile auto` 会自动探测主机物理内存（读取失败时按 16 GiB 回退）：
+默认 `-Profile auto` 会探测主机物理内存。标准档取物理内存的一半，四舍五入到整数 GiB，最低 5 GiB，最高 10 GiB。探测失败时标准档使用 5 GiB 上限。
 
 | 本机物理内存 | 自动档位 | 初始堆 / 最大堆 | 默认 GC | G1 Region / 代码缓存 |
 | --- | --- | --- | --- | --- |
 | ≤ 10.5 GiB 或显式 `-Profile low` | `low` | `1536M / 5G` | G1GC | `8M` / `160M` |
-| > 10.5 GiB | `balanced` | `1536M / 5G` | G1GC | `8M` / `192M` |
+| > 10.5 GiB | `balanced` | `1536M / 5–10G`（12 / 16 / 32 GiB 主机分别为 6 / 8 / 10G） | G1GC | 最大堆 ≤ 6G 用 `8M`，更高用 `16M` / `192M` |
 | > 10.5 GiB 且显式 `-Profile high` | `high` | `4G / 10G` | ZGC（`SoftMaxHeapSize=8192M`） | — |
 
-6 GB 目标按游戏进程的总工作集与专用工作集分别验收。上表为启动参数；Boot 17–23 为本次修改之前的菜单样本。
+Boot 27–28 的 6 GiB 工作集记录来自 5G 堆上限的实机配置。可用 `-MaxMem 5G` 在标准画质下复用该内存档。
 
 常用 PowerShell 命令行参数：
 

@@ -1,6 +1,6 @@
-﻿param(
+param(
     [ValidatePattern('^[A-Za-z0-9_]{1,16}$')]
-    [string]$PlayerName = 'Wj0713',
+    [string]$PlayerName = 'Steve',
     [ValidatePattern('^$|^[1-9][0-9]*[mMgG]$')]
     [string]$MinMem = '',
     [ValidatePattern('^$|^[1-9][0-9]*[mMgG]$')]
@@ -19,6 +19,9 @@
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $PSBoundParameters.ContainsKey('PlayerName') -and $env:GC112_PLAYER_NAME) {
+    $PlayerName = $env:GC112_PLAYER_NAME
+}
 $root = Split-Path $PSScriptRoot -Parent
 $instance = Join-Path $root 'instance'
 if (-not (Test-Path -LiteralPath $instance -PathType Container)) {
@@ -218,6 +221,10 @@ if ($effectiveProfile -eq 'auto') {
 }
 $defaultMin, $defaultMax = if ($effectiveProfile -eq 'high' -and $ramGiB -gt 10.5) {
     '4G', '10G'
+} elseif ($effectiveProfile -eq 'balanced' -and $ramBytes -gt 0) {
+    $halfRamGiB = [Math]::Round($ramGiB / 2, [MidpointRounding]::AwayFromZero)
+    $heapGiB = [Math]::Min(10, [Math]::Max(5, $halfRamGiB))
+    '1536M', "${heapGiB}G"
 } else {
     '1536M', '5G'
 }

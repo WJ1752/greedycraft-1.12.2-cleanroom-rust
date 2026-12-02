@@ -245,3 +245,74 @@ Following an in-world test that exposed `TileEntitySignRenderer` `ArrayIndexOutO
 - **Boot 28 实机验收（6 区块标准启动，`shaderPack=OFF`）**：
   - Windows Private Working Set：**`5.880 GiB`**（`6,314,033,152` bytes）；Working Set：**`5.938 GiB`**；Java Heap：`3,221 MiB used / 3,760 MiB committed`；
   - `foamfix_dedup_errors=0`，`mixin_or_verify_errors=0`，`crash_reports` 新增 `0`，Chisel CTM `419/419`（`cautiontape-ctm=True`），`graceful_window_exit=0`，Rust 预检 `536 JAR / 151 scripts / 0 corrupt / 0 blockers`。
+
+## Boot 29 — 自适应内存、暮色森林木门、搜索索引和便携包（2026-12-03 HKT）
+
+- 标准 G1 档取物理 GiB 的一半并四舍五入，最大堆在 5–10 GiB 之间。初始堆为 1536M。低端入口及自动探测失败时的标准档使用 5G。显式 `-MinMem` / `-MaxMem` 优先。DryRun 在 8 / 12 / 15.8 / 24 GiB 输入上分别给出 5 / 6 / 8 / 10G，实机还检查了 low、high 与手动 12G。
+- 暮色森林的八种木门使用普通 `ItemDoor`，原包提供方块状态和上下半门贴图，缺少物品模型及对应绑定。客户端在 Forge 的 `ModelRegistryEvent` 将八件物品绑定至各自的 inventory 模型，ResourceLoader 提供模型，复用原门材质。原模组的转化木门沿用暮色橡木纹理。Chisel 的五处 CTM 元数据改为引用包内实际存在的贴图路径。
+- 启动末段、集成服建图及退图均会重建搜索索引。FoamFix 现在仅在 JEI 自己的物品搜索适配器已安装、过滤器就绪且功能启用时，跳过原版创造栏的重复物品枚举。配方和其他索引照常刷新。Boot 29 在上述三个阶段各命中一次。
+- 修正 7–10 级附魔锁引用的四个无效技能键，使用本包已有的 `reskillable:attack`，维持等级 50。Mystical Agriculture 此配置中已关闭精华炉与终极种子加工机，但 JEI 错用终极炉开关来决定是否注册后者。将依赖精华炉的终极炉开关与已禁用的父项对齐，避免因注册空气物品而中断后续 JEI 配方。
+- 新分发包默认离线名为 `Steve`，保留本机环境变量及显式玩家名。移除模板中的个人 EULA 确认名，Git 排除登录信息、UUID/皮肤缓存、地图和世界备份。本地打包器使用当前提交和指定 Java 运行时构建单一 7z，并生成 SHA-256 校验文件。沿用旧离线名可继续使用既有角色身份。
+
+### 实机验收
+
+同一台 31.8 GiB 主机，6 区块标准画质、16 个材质包、光影关闭、无 NMT。实测 G1 使用 `-Xms1536M -Xmx10G` 及 1 GiB 直接内存上限。主菜单后 16 秒采样，任务管理器专用工作集 **5.769 GiB**（6,194,839,552 字节），总工作集 **5.837 GiB**，堆已用 **3,397 MiB**，已提交 **3,728 MiB**。
+
+| 指标 | Boot 28 | Boot 29 |
+| --- | ---: | ---: |
+| JVM 创建到首个主菜单事件 | 256.135 秒 | 286.524 秒 |
+| Surge 计时 | 243.839 秒 | 251.519 秒 |
+| Surge 完成至主菜单（日志精度 1 秒） | 约 9 秒 | 约 5 秒 |
+| 新建 BoP 世界至客户端可操作 | 未采集 | 43.028 秒 |
+
+本轮使用临时客户端验收模组及 `-NoPreflight`，直接从默认新建世界所用的集成服入口创建固定种子、开启结构的独立 BoP 创造世界。早期 JAR 枚举在两次记录中耗时差异约 19 秒，后续模组发现耗时约 1.3 / 7.9 秒。整段启动本次增加 30.389 秒，历史样本不足以量化新建世界整体加速幅度。发行启动器默认执行 Rust 预热。
+
+- 在新世界服务器端实际放置八种木门，客户端接收后检查八个物品模型和十六个上下半门模型。全部 24 个模型有可渲染面，并命中预期暮色门贴图。创造栏按当前语言搜索钻石命中原版钻石，JEI 搜索该模组命中 343 件物品。
+- Chisel 图集逐项比对保留 Boot 28 的全部 419 项，另新增 `chisel:blocks/blood_magic/bloodrunearranged-ctm`，合计 420 项。FoamFix 去重错误、Mixin/字节码验证错误、无效技能键和上述 JEI 插件失败均为 0。新增崩溃 0，游戏正常退出码 0。清除临时探针后的发行模组集通过 Rust 预检，537 个 JAR、151 个脚本、0 坏包、0 阻断。
+- 原始采样位于测试树 `diagnostics/boot-29-metrics.txt`。测试世界保存在同树 `diagnostics/`，便携包仅包含发行模板。
+
+### 补丁来源
+
+FoamFix 原始输入为测试树 `diagnostics/compat-backup/foamfix-0.10.14-1.12.2.jar`，SHA-256 为 `376aab403b393ec1b107d339ee48b758851d2f70c90c31d3de0753e7a7f89263`。用既有 `JeiFoamPatchIO`、ASM 9.10.1 分别对同一原件运行 `PatchFoamFixDedup` 和 `PatchCreativeSearch`，将产出的两个类及按 `--release 8` 编译的 `CreativeSearchReuse` 合入新 JAR，移除原签名与失效的条目摘要。Boot 28 的 Deduplicator 类逐字节匹配。木门注册器使用现有 SRG 参考 JAR 编译为 class 52，运行 JAR 仅含入口及事件订阅器。
+
+### 其他资源路径复核
+
+Boot 29 仍记录 28 条其他贴图加载告警。对其中七个能定位原图的错误路径作了定向修正。Thaumcraft 四个 MTL 含有开发机路径、反斜线或重复 PNG 扩展名，共涉及五张原图。Dungeons2 苔石饰面底面的资源名拼写错误，Ambience 的四个铃模型使用了新版深色橡木资源名。本包的 Forge MTL 解析器及原版 JSON 模型解析器离线验证了这九个覆盖文件。五份 Chisel 元数据及本轮模型均通过普通 ResourceLoader 层提供，用户材质包可覆盖。标准配置的 16 个材质包均未覆盖这些文件。其余 21 条涉及粒子、可选纹理和动态资源，实际画面影响尚未全部确认。四个进度错误来自脚本主动移除的原版配方，保留整合包定制的合成规则。
+
+### 本次交付文件 SHA-256
+
+| 相对独立仓库的路径 | SHA-256 |
+| --- | --- |
+| `instance/game/config/ichunutil.cfg` | `eba0ab995943450b4d43974ed361f46768decf3ba2451a03a7a534b1534074e0` |
+| `instance/game/config/mysticalagriculture.cfg` | `d40494a9ee984988871e31578e487fba901e0743ac2d451cb8e8fde200840fb1` |
+| `instance/game/mods/foamfix-0.10.14-1.12.2.jar` | `5305eb8f075c49e526ad416b8df7ca399162cb74ec9e1671cb80c4403276caf3` |
+| `instance/game/mods/gc112-twilight-door-models-1.0.jar` | `5553e032d0230df7966590bba7f015d02b810d64661e85d98379a84f41482d20` |
+| `instance/game/resources/ambience/models/custom/bell_between_walls.json` | `01dc8ae2cfebf99f68bb6ee7d3785f945d526a3f2135798d329cb7d14992264d` |
+| `instance/game/resources/ambience/models/custom/bell_ceiling.json` | `ac6cee6b55fe458691af0f1eaeb88463d968ebeca87515f5742024ca9287b774` |
+| `instance/game/resources/ambience/models/custom/bell_floor.json` | `78b7dab22d890898e7e2541215aa053156702f280874fb50f2712d853828db2e` |
+| `instance/game/resources/ambience/models/custom/bell_wall.json` | `cd38257705ca385201124d37927d05aad0b10c62bdd18ce142332bd3d50201a1` |
+| `instance/game/resources/chisel/textures/blocks/blood_magic/bloodrunearranged.png.mcmeta` | `5168e60747e76356f39fe4ffb1bdd8ea18b320c076edf44221667302e83f3c21` |
+| `instance/game/resources/chisel/textures/blocks/blood_magic/diagonal/runediagonalbricks-0.png.mcmeta` | `083f3be418c9e533bbcee65b8db184ed7eb1dae8cf0ef912d3b31efeb6b2cd18` |
+| `instance/game/resources/chisel/textures/blocks/blood_magic/diagonal/runediagonalbricks-1.png.mcmeta` | `f27f762544c59523e481b79cfb4a2c75133a1c1b1f8573aca6e6213745daaa8d` |
+| `instance/game/resources/chisel/textures/blocks/blood_magic/diagonal/runediagonalbricks-2.png.mcmeta` | `e0e04b96a4a430020e439f0913481bd3372d6fb5eedfce87bb86f8e989948cd3` |
+| `instance/game/resources/chisel/textures/blocks/blood_magic/diagonal/runediagonalbricks-3.png.mcmeta` | `f982985c0d945a7f036bece4d27e8a6656d06c55421025a1e5ee4b2de8152289` |
+| `instance/game/resources/dungeons2/models/block/quarter_facade_cobblestone_mossy.json` | `50f952a34a02c8dfd1c83a2dfa317fce6004e1a6d6ec69a35624f5f6d25d62a0` |
+| `instance/game/resources/thaumcraft/models/block/arcane_workbench_charger.mtl` | `d9a638396d0caf978540bc57f63aeb8757163db3601e36f130c26997afb8c96b` |
+| `instance/game/resources/thaumcraft/models/block/golembuilder.mtl` | `4add045aad044807c1d7b18614353f80a2db46a82e52c38ad95f7544c914fd63` |
+| `instance/game/resources/thaumcraft/models/block/thaumatorium.mtl` | `4459bfe2b4462b843f9006f4c0f97767346bbd70dd3b557071428618871095f1` |
+| `instance/game/resources/thaumcraft/models/item/scanner.mtl` | `076854e70d2e71d3565543ff9b87002dda27ec7cfc9134706e793a70feea7f91` |
+| `instance/game/resources/twilightforest/models/item/canopy_door.json` | `1c417dde88c89c4f2443d0ac13a219b62b3ec2cb761171f146678aafe8a01b54` |
+| `instance/game/resources/twilightforest/models/item/dark_door.json` | `2714a9a0a01c799fe2087cc3b06f7aca07661bbb767993126768948df61a7e8b` |
+| `instance/game/resources/twilightforest/models/item/mangrove_door.json` | `995c67e0da1ef5115bcc0e1b7ff313bc8be0487b54d27454618116e266885a29` |
+| `instance/game/resources/twilightforest/models/item/mine_door.json` | `5e8e1142460404917e5c363030ef25ad791349b573d5dd1f5ca028084b22cc63` |
+| `instance/game/resources/twilightforest/models/item/sort_door.json` | `55e5b99da11d379b1d469f613a8ff1cab836ece6a2775203cdcaa9caa443f522` |
+| `instance/game/resources/twilightforest/models/item/time_door.json` | `4c41a2f7653b854b2b35aeb1d0fcbd850725dcdb62b6f58a3d1f19db76bb926f` |
+| `instance/game/resources/twilightforest/models/item/trans_door.json` | `5a66316cb3aba777bd6381ea0cca67e375cd358478cff119f9e7e27516f0e7fe` |
+| `instance/game/resources/twilightforest/models/item/twilight_oak_door.json` | `5a66316cb3aba777bd6381ea0cca67e375cd358478cff119f9e7e27516f0e7fe` |
+| `instance/game/resources/twilightforest/models/item/wood_door.json` | `a3588c3557236ac2f312127f93d21bb1e29d713e4b92900291d26bc8440bcc6e` |
+| `instance/game/scripts/compat/compatskills/nbt_lock.zs` | `a42c9918ede22787ed741298947e4251e83d6d7fec8afc6bcb36cb49a2f7b099` |
+| `patches/foamfix-creative-search/CreativeSearchReuse.java` | `23590d372395959c1a26245f033771583e5391cbb484aacf066495ba0acef9be` |
+| `patches/foamfix-creative-search/PatchCreativeSearch.java` | `c1a0f126f4e6e8519d2f68656d4b4c8f6b3822cad0ce794782d6d2821574c67b` |
+| `patches/twilight-door-models/TwilightDoorModels.java` | `008d6c5f1a88e82ed8cf05786d714a18ab436930c537d0587f066341e3a91706` |
+| `scripts/launch-greedycraft-112.ps1` | `6b830bf33381f4c8d89aa373e9429fc7161013c39213137c797b2f3d59667fec` |
+| `scripts/package-greedycraft-112.py` | `7c712700040b8cbadcc704057d8b5fab7bb2480273aa2009f8a6b04df216a088` |

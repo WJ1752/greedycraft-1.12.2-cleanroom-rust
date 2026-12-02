@@ -207,3 +207,26 @@ Boot 23 ran `-Profile low` (`-Xms2G -Xmx6G`, G1GC, no NMT) with the tuned launch
 - Startup: Custom Main Menu reached in **196.8 s**; Surge reported **184.775 s** (vs 236.96 s in Boot 21 and 276.84 s in Boot 17).
 - Memory (35 s post-menu steady state): Windows Working Set **7.48 GB** (6.96 GiB, -25.2% vs Boot 21), Task Manager Private Working Set **7.41 GB** (6.90 GiB), Private Bytes **7.75 GB** (7.22 GiB, -35.8% vs Boot 21), Java heap **5,008 MiB** committed / **4,617 MiB** used with `G1HeapRegionSize=8M`, `CICompilerCount=4`, `ParallelGCThreads=6`, `ConcGCThreads=2`, `G1ConcRefinementThreads=4`, `ReservedCodeCacheSize=160M`.
 - CTM / Stability: Atlas `8192x8192` stitched **419** Chisel `-ctm` entries (`cautiontape-ctm=True`), **0** new crash reports, **0** MAGE lightmap warnings, graceful `WM_CLOSE` exit `0`, **0** remaining Java processes. Raw metrics are in `.cache/greedycraft-1.12.2-cleanroom/diagnostics/boot-23-metrics.txt` in the build workspace.
+
+## Boot 24 – Boot 27 (Sign Crash Fix, Off-Heap Pool Cap, Furniture Mirror Fix & HPROF <= 6 GiB Breakthrough)
+
+Following an in-world test that exposed `TileEntitySignRenderer` `ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 10` (`crash-2026-12-02_17.06.11-client.txt`) and a `12.95 GiB WS / 16.10 GiB Private` off-heap spike (`42` `ChunkRenderWorker`, `402` `BufferBuilder[]`, `1,622` `BufferBuilder`, `2,358,759` CQR `BlockInfo`), the following verified fixes were deployed across all three instances (patch sources archived under `patches/`):
+
+1. **`optirefine-0.3.0-alpha.jar`** (SHA-256 `a1672d318fa426c4605ae04470ee330a46c758d24a6997e023dd0ca54fa72079`):
+   - Added `@Slice` (`0.046666667f`..`90`, `require=1, allow=1`) to `MixinTileEntitySignRenderer.optiRefine$cullDistantSignText` so it never intercepts `DESTROY_STAGES` (line 54) or the texture-matrix pop (line 95); audited all 9 `@Expression` sites across all 328 classes.
+   - Added `@ModifyArg` in `MixinChunkRenderDispatcher` capping automatic `budget` at `10` (cutting default per-renderer direct buffer pools on 20-thread CPUs from `2,010 MiB` down to `110 MiB`).
+   - Preserved `CtmSpriteBridge` (419/419 Chisel `-ctm` sprites).
+2. **`furniture-6.3.1-1.12.2.jar`** (SHA-256 `91fac0f541bc8adf5553b30f0ee05edf707a60bb71dd28851cbafbd09972adc3`):
+   - Deferred `MirrorRenderer.mirrorGlobalRenderer` world binding until an eligible mirror renders, and added client-thread `WorldEvent.Unload` detachment + GL texture disposal (`MirrorWorldLifecycle`), eliminating the unconditional duplicate `RenderGlobal`/`ChunkRenderDispatcher` (`-3,910 MiB` combined initial direct-buffer pool vs original two-dispatcher baseline).
+3. **HPROF Dominator Fixes (`foundation-0.22.2.jar` + `StellarCore-1.6.11.jar`)**:
+   - Boot 26 live 5.04 GB HPROF dominator analysis (`68.89M` objects, `208.3M` edges) identified `552.9 MB` (`527.3 MiB`) permanently pinned in `ActualClassLoader`'s strong `.class` `byte[]` cache plus `30.3 MB` in `CustomLoadingScreen` (`ClsManager`).
+   - Added `FoundationFileCache` / `FileClassBytes` weak-value transition after mod init (offline unit-tested for GC eviction, JAR re-read, generated classes, and concurrency) and `PatchSplashLifecycle` cleanup.
+4. **Config & Launcher Polish**:
+   - Disabled CQR eager structure preloading (`cqrepoured.cfg` `cacheStructureFiles=false`, removing `2,358,759` `BlockInfo` objects), disabled global `fpsreducer` unfocused 5 FPS cap, lowered `concheckrmd.cfg` hard RAM check from `6144` to `4096` MB, defaulted `optionsshaders.txt` to `shaderPack=OFF` with normal/specular maps off (`ComplementaryShaders_v4.0.2.zip` remains selectable), and tuned 6-chunk G1GC (`-Xms1536M -Xmx5G`, `-XX:MaxDirectMemorySize=1024M`, `-XX:+ExplicitGCInvokesConcurrent`, `-XX:MinHeapFreeRatio=5`, `-XX:MaxHeapFreeRatio=15`, `-XX:G1PeriodicGCInterval=20000`, `maxFps:260`, `enableVsync:false`).
+
+### Boot 27 Verified Steady-State Results (6-Chunk Standard Launcher, No NMT)
+- **Windows Working Set**: **`5.704 GiB`** (`6,124,789,760` bytes)
+- **Task Manager Private Working Set**: **`5.645 GiB`** (`6,060,744,704` bytes = `5,780 MiB`)
+- **Windows Private Bytes**: **`5.964 GiB`** (`6,403,530,752` bytes)
+- **Java Heap**: **`3,264 MiB` (`3.19 GiB`) used / `3,744 MiB` (`3.66 GiB`) committed** (`G1HeapRegionSize=8M`)
+- **CTM & Stability**: `419` Chisel `-ctm` sprites (`cautiontape-ctm=True`), **0** new crash reports, **0** MAGE lightmap warnings, Surge load `241.7 s`, graceful exit `0`, **0** remaining Java processes. Raw metrics: `.cache/greedycraft-1.12.2-cleanroom/diagnostics/boot-27-metrics.txt`.

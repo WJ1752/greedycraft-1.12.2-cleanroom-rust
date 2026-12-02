@@ -135,6 +135,17 @@ function Set-GraphicsOptions([string]$relativePath, [string]$separator, [string[
     if ($section) { $text = $text.Remove($span.Index, $span.Length).Insert($span.Index, $body) } else { $text = $body }
     if ($text -ceq $original) { return }
 
+    if ($relativePath -eq 'options.txt') {
+        foreach ($atlasKey in @('mipmapLevels', 'resourcePacks')) {
+            $line = '(?m)^' + $atlasKey + ':[^\r\n]*'
+            if ([regex]::Match($original, $line).Value -cne [regex]::Match($text, $line).Value) {
+                $cache = Join-Path $game 'config\stellarcore_stitcher_cache_vanilla.dat'
+                if ([IO.File]::Exists($cache)) { [IO.File]::Delete($cache) }
+                break
+            }
+        }
+    }
+
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
     $pending = "$path.$([guid]::NewGuid().ToString('N')).tmp"
     try {
@@ -177,11 +188,11 @@ function Set-LowEndGraphicsPreset {
 
     Set-GraphicsOptions 'optionsshaders.txt' '=' @('shaderPack=OFF', 'normalMapEnabled=false', 'specularMapEnabled=false')
     Set-GraphicsOptions 'options.txt' ':' @(
-        'renderDistance:5', 'maxFps:260', 'enableVsync:false', 'mipmapLevels:0', 'fancyGraphics:false',
+        'renderDistance:6', 'maxFps:260', 'enableVsync:false', 'mipmapLevels:0', 'fancyGraphics:false',
         'entityShadows:false', 'particles:2', 'ao:0'
     ) -RemovePbrPacks
     Set-GraphicsOptions 'optionsof.txt' ':' @(
-        'ofRenderDistanceChunks:5', 'ofDynamicLights:3', 'ofConnectedTextures:3', 'ofBetterGrass:3',
+        'ofRenderDistanceChunks:6', 'ofDynamicLights:3', 'ofConnectedTextures:2', 'ofBetterGrass:3',
         'ofTrees:1', 'ofRain:1', 'ofCustomSky:false', 'ofChunkUpdates:2', 'ofChunkUpdatesDynamic:true',
         'ofLazyChunkLoading:false', 'ofSmoothWorld:false'
     )
@@ -205,16 +216,10 @@ $effectiveProfile = $Profile.ToLowerInvariant()
 if ($effectiveProfile -eq 'auto') {
     $effectiveProfile = if ($ramGiB -le 10.5) { 'low' } else { 'balanced' }
 }
-$defaultMin, $defaultMax = if ($ramGiB -le 10.5) {
-    '2G', '5G'
-} elseif ($effectiveProfile -eq 'high') {
+$defaultMin, $defaultMax = if ($effectiveProfile -eq 'high' -and $ramGiB -gt 10.5) {
     '4G', '10G'
-} elseif ($effectiveProfile -eq 'low' -or $ramGiB -le 14.5) {
-    '2G', '6G'
-} elseif ($ramGiB -le 20.5) {
-    '2G', '7G'
 } else {
-    '3G', '8G'
+    '1536M', '5G'
 }
 if (-not $MinMem) { $MinMem = $defaultMin }
 if (-not $MaxMem) { $MaxMem = $defaultMax }
@@ -270,6 +275,7 @@ $tempDir = Join-Path $instance 'tmp'
 $cleanroomCache = Join-Path $instance 'cleanroom-cache'
 $jvmArgs = @(
     "-Xms$MinMem", "-Xmx$MaxMem"
+    if ($effectiveProfile -ne 'high') { '-XX:MaxDirectMemorySize=1024M' }
     if ($effectiveGC -eq 'g1' -or $javaMajor -eq 24) { '-XX:+UnlockExperimentalVMOptions' }
     if ($effectiveGC -eq 'g1') {
         $cpuCount = [Math]::Max(2, [Environment]::ProcessorCount)
@@ -277,30 +283,35 @@ $jvmArgs = @(
             $ciThreads = [Math]::Min(4, $cpuCount)
             $parGc = [Math]::Min(6, $cpuCount)
             $refineGc = [Math]::Min(4, $parGc)
-            '-XX:ReservedCodeCacheSize=160M', '-XX:MinHeapFreeRatio=10', '-XX:MaxHeapFreeRatio=25', '-XX:G1PeriodicGCInterval=30000'
+            '-XX:ReservedCodeCacheSize=160M'
         } else {
             $ciThreads = [Math]::Min(6, $cpuCount)
             $parGc = [Math]::Min(8, $cpuCount)
             $refineGc = [Math]::Min(6, $parGc)
-            '-XX:ReservedCodeCacheSize=192M', '-XX:MinHeapFreeRatio=12', '-XX:MaxHeapFreeRatio=28', '-XX:G1PeriodicGCInterval=45000'
+            '-XX:ReservedCodeCacheSize=192M'
         }
         $concGc = [Math]::Max(1, [Math]::Min(2, [int][Math]::Floor($parGc / 2)))
         $regionSize = if ($maxMemMiB -le 6144) { '8M' } else { '16M' }
         "-XX:CICompilerCount=$ciThreads", "-XX:ParallelGCThreads=$parGc", "-XX:ConcGCThreads=$concGc", "-XX:G1ConcRefinementThreads=$refineGc"
-        '-XX:+UseG1GC', '-XX:+UseCompressedOops', '-XX:+ParallelRefProcEnabled',
+        '-XX:+UseG1GC', '-XX:+UseCompressedOops', '-XX:+ParallelRefProcEnabled', '-XX:+ExplicitGCInvokesConcurrent'
+        if ($effectiveProfile -eq 'high') {
+            '-XX:MinHeapFreeRatio=10', '-XX:MaxHeapFreeRatio=20', '-XX:G1PeriodicGCInterval=30000'
+        } else {
+            '-XX:MinHeapFreeRatio=5', '-XX:MaxHeapFreeRatio=15', '-XX:G1PeriodicGCInterval=20000'
+        }
         '-XX:MaxGCPauseMillis=45', "-XX:G1HeapRegionSize=$regionSize",
-        '-XX:G1NewSizePercent=25', '-XX:G1MaxNewSizePercent=40', '-XX:G1ReservePercent=15',
-        '-XX:InitiatingHeapOccupancyPercent=35', '-XX:MinMetaspaceFreeRatio=15', '-XX:MaxMetaspaceFreeRatio=30'
+        '-XX:G1MaxNewSizePercent=40', '-XX:G1ReservePercent=15',
+        '-XX:InitiatingHeapOccupancyPercent=30', '-XX:MinMetaspaceFreeRatio=15', '-XX:MaxMetaspaceFreeRatio=30'
     } else {
         '-XX:+UseZGC', '-XX:+ZUncommit', '-XX:ZUncommitDelay=30'
-        if ($maxMemMiB -ge 8192) {
+        if ($maxMemMiB -ge 5120) {
             $headroom = if ($maxMemMiB -ge 9216) { 2048 } else { 1024 }
             $softMaxMiB = [Math]::Max($minMemMiB, $maxMemMiB - $headroom)
             "-XX:SoftMaxHeapSize=$($softMaxMiB)M"
         }
     }
     if ($javaMajor -ge 24) { '-XX:+UseCompactObjectHeaders' }
-    '-XX:+UseStringDeduplication', '-XX:+DisableExplicitGC',
+    '-XX:+UseStringDeduplication',
     '--enable-native-access=ALL-UNNAMED',
     "-Djava.io.tmpdir=$tempDir", "-Djava.library.path=$natives",
     "-Dcleanroom.cache.root.global=$cleanroomCache", '-Dcleanroom.cache.offline=true'

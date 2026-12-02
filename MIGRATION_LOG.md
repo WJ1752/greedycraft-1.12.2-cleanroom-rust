@@ -315,4 +315,4 @@ Boot 29 仍记录 28 条其他贴图加载告警。对其中七个能定位原�
 | `patches/foamfix-creative-search/PatchCreativeSearch.java` | `c1a0f126f4e6e8519d2f68656d4b4c8f6b3822cad0ce794782d6d2821574c67b` |
 | `patches/twilight-door-models/TwilightDoorModels.java` | `008d6c5f1a88e82ed8cf05786d714a18ab436930c537d0587f066341e3a91706` |
 | `scripts/launch-greedycraft-112.ps1` | `6b830bf33381f4c8d89aa373e9429fc7161013c39213137c797b2f3d59667fec` |
-| `scripts/package-greedycraft-112.py` | `7c712700040b8cbadcc704057d8b5fab7bb2480273aa2009f8a6b04df216a088` |
+| `scripts/package-greedycraft-112.py` | `774466b9b4cfa4c54a7723a7f784451db2018fdeeadd7bbdcc31d8025bc78b48` |

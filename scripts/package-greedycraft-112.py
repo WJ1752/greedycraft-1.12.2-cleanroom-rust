@@ -20,7 +20,7 @@ def build(repo, runtime, output, tag):
         raise FileNotFoundError("7-Zip is required")
     output.mkdir(parents=True, exist_ok=True)
     name = f"GreedyCraft-1.12.2-Cleanroom-Rust-{tag}-Windows-x64"
-    git = ["git", "-C", str(repo)]
+    git = ["git", "-C", str(repo), "-c", "core.autocrlf=false"]
     paths = ["bin", "scripts", "patches", "*.bat", "README.md", "MIGRATION_LOG.md",
              "crates/gc112-native/LICENSE", "instance/assets", "instance/classpath.txt",
              "instance/libraries", "instance/natives", "instance/versions", "instance/cleanroom-cache"]

@@ -230,3 +230,18 @@ Following an in-world test that exposed `TileEntitySignRenderer` `ArrayIndexOutO
 - **Windows Private Bytes**: **`5.964 GiB`** (`6,403,530,752` bytes)
 - **Java Heap**: **`3,264 MiB` (`3.19 GiB`) used / `3,744 MiB` (`3.66 GiB`) committed** (`G1HeapRegionSize=8M`)
 - **CTM & Stability**: `419` Chisel `-ctm` sprites (`cautiontape-ctm=True`), **0** new crash reports, **0** MAGE lightmap warnings, Surge load `241.7 s`, graceful exit `0`, **0** remaining Java processes. Raw metrics: `.cache/greedycraft-1.12.2-cleanroom/diagnostics/boot-27-metrics.txt`.
+
+## Boot 28 — 冰面渲染、Windows 启动防未响应与切光影提速补丁（2026-12-02）
+
+- **冰面渲染修复（0 额外内存）**：
+  - `patches/PatchDeferredNS.java` -> `optirefine-0.3.0-alpha.jar`（`MixinShaders.optiRefine$restoreDeferredNS`）：在 `net.optifine.shaders.Shaders.renderDeferred()` 尾部，当 `configNormalMap=false` 或 `configSpecularMap=false` 时重置 `GL_TEXTURE2` / `GL_TEXTURE3` 为 `Shaders.defaultTexture` 的 1×1 平法线/零高光贴图，彻底修复 OptiFine G5 延迟渲染后 `colortex2` 屏幕缓冲残留在法线槽导致 `gbuffers_water` 中冰面每格重复错误法线/条纹的问题。
+  - `shaderpacks/ComplementaryShaders_v4.0.2.zip.txt` 新增 `NORMAL_MAPPING=false`；`optionsshaders.txt` 将 `shadowResMul` 恢复 `1.0`（匹配 `shadowMapResolution=1024`）。
+- **Windows / SDL3 启动与加载防“未响应”**：
+  - `patches/PatchWindowPump.java` -> `cleanroom-0.7.16-alpha-universal.jar` + `TConstruct-1.12.2-2.13.0.183.jar`：将 `CleanroomWindowBridge.pump()` 的 `SDL_IsMainThread()` 校验扩展至全平台（避免后台 `CustomLoadingScreen` 线程在 Windows 违规跨线程 `SDL_PollEvent`）；修复 `FMLClientHandler.processWindowMessages()` 原本仅放行 Linux (`platform == 1`) 导致 Windows 主线程全程不泵消息的 Bug，改为 50ms 节流主线程直泵；并在匠魂熔炼配方循环、`JEI IngredientFilter`、`TextureMap` 精灵加载与 `ShaderPackParser` 中注入轻量事件泵检查点。
+- **切光影卡顿大幅优化**：
+  - `patches/PatchJeiSelectiveReload.java` -> `jei_1.12.2-4.16.1.302.jar`：当选择性重载不包含 `VanillaResourceType.LANGUAGES`（如仅切换光影）时跳过 JEI 全量 24 秒重建。
+  - `patches/PatchFoamFixDedup.java` -> `foamfix-0.10.14-1.12.2.jar`：修复 Java 25 下 `Deduplicator` 对 `final` 字段与 `Reference` 字段反射写入失败导致的 9,804 行堆栈刷屏与耗时。
+  - `patches/PatchShaderPackParser.java` -> `OptiFine_1.12.2_HD_U_G5.jar`：对 `ShaderPackParser.collectShaderOptions` 做单次 `#ifdef` 宏名索引，消除 O(N×M) 重复正则扫描。
+- **Boot 28 实机验收（6 区块标准启动，`shaderPack=OFF`）**：
+  - Windows Private Working Set：**`5.880 GiB`**（`6,314,033,152` bytes）；Working Set：**`5.938 GiB`**；Java Heap：`3,221 MiB used / 3,760 MiB committed`；
+  - `foamfix_dedup_errors=0`，`mixin_or_verify_errors=0`，`crash_reports` 新增 `0`，Chisel CTM `419/419`（`cautiontape-ctm=True`），`graceful_window_exit=0`，Rust 预检 `536 JAR / 151 scripts / 0 corrupt / 0 blockers`。

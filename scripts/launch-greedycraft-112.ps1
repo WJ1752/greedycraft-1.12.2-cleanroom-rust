@@ -2,9 +2,9 @@
     [ValidatePattern('^[A-Za-z0-9_]{1,16}$')]
     [string]$PlayerName = 'Wj0713',
     [ValidatePattern('^[1-9][0-9]*[mMgG]$')]
-    [string]$MinMem = '2G',
+    [string]$MinMem = '4G',
     [ValidatePattern('^[1-9][0-9]*[mMgG]$')]
-    [string]$MaxMem = '8G',
+    [string]$MaxMem = '10G',
     [string]$JavaExe = '',
     [switch]$NoPreflight,
     [switch]$Wait,
@@ -104,15 +104,19 @@ $bytes[8] = ($bytes[8] -band 63) -bor 128
 $uuid = [BitConverter]::ToString($bytes).Replace('-', '').ToLowerInvariant()
 $tempDir = Join-Path $instance 'tmp'
 $cleanroomCache = Join-Path $instance 'cleanroom-cache'
-$maxMemUnit = $MaxMem.Substring($MaxMem.Length - 1)
-$maxMemAmount = [long]$MaxMem.Substring(0, $MaxMem.Length - 1)
+$maxMemUnit = $MaxMem.Substring($MaxMem.Length - 1).ToUpperInvariant()
+$maxMemMiB = if ($maxMemUnit -eq 'G') { [long]$MaxMem.Substring(0, $MaxMem.Length - 1) * 1024 } else { [long]$MaxMem.Substring(0, $MaxMem.Length - 1) }
+$softMaxArg = if ($maxMemMiB -ge 9216) {
+    "-XX:SoftMaxHeapSize=$($maxMemMiB - 2048)M"
+} elseif ($maxMemMiB -ge 8192) {
+    "-XX:SoftMaxHeapSize=$($maxMemMiB - 1024)M"
+} else {
+    $null
+}
 $jvmArgs = @(
     "-Xms$MinMem", "-Xmx$MaxMem"
-    if (($maxMemUnit -eq 'G' -and $maxMemAmount -ge 5) -or
-        ($maxMemUnit -eq 'M' -and $maxMemAmount -ge 5120)) {
-        '-XX:SoftMaxHeapSize=5G'
-    }
-    '-XX:+UseZGC', '-XX:+ZUncommit', '-XX:ZUncommitDelay=30',
+    if ($softMaxArg) { $softMaxArg }
+    '-XX:+UseZGC', '-XX:+ZUncommit', '-XX:ZUncommitDelay=60',
     '-XX:+UseCompactObjectHeaders', '-XX:+UseStringDeduplication', '-XX:+DisableExplicitGC',
     '--enable-native-access=ALL-UNNAMED',
     "-Djava.io.tmpdir=$tempDir", "-Djava.library.path=$natives",

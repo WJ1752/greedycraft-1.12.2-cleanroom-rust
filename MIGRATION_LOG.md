@@ -1,5 +1,20 @@
 # GreedyCraft Cleanroom migration log
 
+## v1.3.1 双档进图验收（2026-12-03）
+
+从发行仓导出的文件首次用低配档进入 BoP 测试世界后，区块构建线程在 Better Foliage 的 `renderWorldBlock` 收到了空的 `blockAccess`。发行仓误用了同名 Boot 16 JAR。现已换回 Boot 29 验收件（SHA-256 `0cbb4729eb3d7547fa6b5db06dd39433d36e903bec60095967bcd8161c7805f3`），本地及 CI 打包都会检查修复所需的 Mixin 描述文件和类。StellarCore 对 Ender IO 合金索引的注入目标在本包的 5.2.66 中不存在，现已关闭该项。两个档位都成功向 JEI 注册了 1,083 条合金炉配方。
+
+启动器依据最终选中的档位应用画质。低配启动前记录当前标准设置，切回时恢复托管选项与 PBR 材质包，保留用户按键、普通材质包的新选择和顺序。切换影响图集的选项时会清除旧的 vanilla 拼图缓存。Windows PowerShell 5.1 入口通过了低配往返、重复启动、旧版备份迁移和模拟 8/16 GiB 自动选档检查。
+
+两档依次运行于同一台 RTX 3070 Ti、31.8 GiB 主机。使用 Java 25、6 区块视距、854×480 窗口和同一既有 BoP 存档的独立副本。临时 Forge 探针在玩家进入世界 20 秒后记录 30 秒定点画面的渲染帧间隔与集成服 tick 开始到结束的耗时。探针仅在验收副本中启用。
+
+| 实测档位 | JVM 到主菜单 | 主菜单到出现玩家 | 帧间隔 P95 / P99 | 服务端 tick P95 / P99 |
+| --- | ---: | ---: | ---: | ---: |
+| 低配，5 GiB 堆上限，光影关闭 | 238.0 秒 | 35.6 秒 | 2.79 / 6.90 ms | 10.66 / 18.65 ms |
+| 标准，10 GiB 堆上限，16 个材质包，Complementary v4.0.2 | 199.3 秒 | 32.5 秒 | 8.73 / 11.50 ms | 11.75 / 19.43 ms |
+
+两个修复后进程都正常退出，区块渲染崩溃与合金索引注入失败均未再出现。低配与标准各取得 600 个 tick 样本。进图初期，集成服仍各有最高约 2.45 秒、5.57 秒的落后记录。两次启动的缓存条件有差异，启动数字仅记录本次运行。8 GiB 核显真机、1080p 跑图和后期自动化基地尚待独立测量。可用包内 Sampler 的帧时间图与 `/sampler tps` 区分客户端长帧和服务端负载，再按对应调用栈调整区块生成或机器更新。
+
 ## Instance preparation
 
 Robocopy copied all 7,005 files in the supplied overrides directory with zero failures. The source pack has 510 top-level mod JARs, nine cached dependency JARs under mods/memory_repo, and 151 ZenScript files. The source manifest identifies GreedyCraft 1.35.2.118.0, Minecraft 1.12.2 and the original Forge 14.23.5.2855 launcher.

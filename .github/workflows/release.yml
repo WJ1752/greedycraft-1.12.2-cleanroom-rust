@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.3)"
+        description: "Release tag (e.g. v1.3.1)"
         required: true
-        default: "v1.3"
+        default: "v1.3.1"
   push:
     tags:
       - "v*"
@@ -17,17 +17,14 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - name: Resolve release tag
         id: meta
         shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="${{ github.event.inputs.tag }}"
-          else
-            TAG="${GITHUB_REF_NAME}"
-          fi
-          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          [[ "$TAG" =~ ^v[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
           echo "pkg=GreedyCraft-1.12.2-Cleanroom-Rust-${TAG}-Windows-x64" >> "$GITHUB_OUTPUT"
 
       - name: Checkout repository
@@ -51,71 +48,30 @@ jobs:
           test -f "${JRE_DIR}/bin/java.exe"
           echo "JRE_DIR=${JRE_DIR}" >> "$GITHUB_ENV"
 
-      - name: Assemble clean portable staging directory
+      - name: Build and verify portable archive
         shell: bash
         run: |
-          PKG="${{ steps.meta.outputs.pkg }}"
-          STAGE="/tmp/stage/${PKG}"
-          rm -rf /tmp/stage
-          mkdir -p "${STAGE}/runtime"
-          cp -a "${JRE_DIR}" "${STAGE}/runtime/java-25"
-          cp -a bin instance patches scripts "${STAGE}/"
-          cp -a README.md MIGRATION_LOG.md launch-greedycraft-112.bat "双击启动-GreedyCraft-1.12.2.bat" "低端机流畅启动-GreedyCraft-112.2.bat" "${STAGE}/"
-          rm -rf \
-            "${STAGE}/instance/diagnostics" \
-            "${STAGE}/instance/game/saves" \
-            "${STAGE}/instance/game/logs" \
-            "${STAGE}/instance/game/crash-reports" \
-            "${STAGE}/instance/game/XaeroWaypoints" \
-            "${STAGE}/instance/game/XaeroWorldMap" \
-            "${STAGE}/instance/game/backups" \
-            "${STAGE}/instance/game/screenshots" \
-            "${STAGE}/instance/game/config/stellarcore_stitcher_cache_"*.dat
-          test -f "${STAGE}/runtime/java-25/bin/java.exe"
-          test -f "${STAGE}/bin/gc112-preflight.exe"
-          test -f "${STAGE}/instance/game/optionsshaders.txt"
-
-      - name: Build .7z archive and SHA-256
-        shell: bash
-        run: |
-          PKG="${{ steps.meta.outputs.pkg }}"
-          cd /tmp/stage
-          7z a -t7z -mx=5 -mmt=on "${PKG}.7z" "${PKG}"
-          sha256sum "${PKG}.7z" > "${PKG}.7z.sha256"
-          ls -lh "${PKG}.7z" "${PKG}.7z.sha256"
-          cat "${PKG}.7z.sha256"
+          test -f bin/gc112-preflight.exe
+          test -f instance/game/optionsshaders.txt
+          python3 scripts/package-greedycraft-112.py --runtime "$JRE_DIR" --output "$RUNNER_TEMP/release" --tag "$TAG"
 
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
-          TAG="${{ steps.meta.outputs.tag }}"
           PKG="${{ steps.meta.outputs.pkg }}"
-          SHA="$(awk '{print $1}' "/tmp/stage/${PKG}.7z.sha256")"
+          SHA="$(awk '{print $1}' "$RUNNER_TEMP/release/${PKG}.7z.sha256")"
           cat > /tmp/release-notes.md <<EOF
           ## GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust (\`${TAG}\`, Windows x64)
 
-          便携式整合包发行版，内置 **Java 25 (Eclipse Temurin JRE)**、**Cleanroom 0.7.16-alpha**、**Rust 预检工具 (\`gc112-preflight.exe\`)** 与全套实机验证补丁，解压即可双击启动。
+          便携式整合包发行版，内置 **Java 25 (Eclipse Temurin JRE)**、**Cleanroom 0.7.16-alpha**、**Rust 预检工具 (\`gc112-preflight.exe\`)** ，解压后双击启动。
 
-          ### 核心亮点与修复（${TAG}）
-          - **6 区块实机内存 ≤ 6.0 GB**：
-            - 限制 \`ChunkRenderDispatcher\` 自动构建池上限（\`PatchDispatcher\`），延迟初始化并在卸载世界时彻底回收 MrCrayfish 家具镜子独立渲染器（\`PatchFurnitureMirror\` / \`MirrorWorldLifecycle\`），消除高达 **3.82 GiB** 堆外直接内存膨胀；
-            - 弱化 Cleanroom \`ActualClassLoader\` 加载后 \`.class\` 字节缓存（\`foundation-resource-cache\`，释放 **527 MiB**）及启动画面后驻留对象（\`PatchSplashLifecycle\`），关闭 CQR 结构全量预加载缓存；
-            - 默认 G1GC \`-Xms1536M -Xmx5G\` + \`-XX:+UseCompactObjectHeaders\` + \`-XX:+UseStringDeduplication\`；实机 6 区块默认配置任务管理器 Private Working Set **\`5.880 GiB\`**（Working Set \`5.938 GiB\`）。
-          - **帧率全解锁**：默认 \`maxFps:260\`、\`enableVsync:false\`，关闭 FPS Reducer 后台/挂机 5 FPS 限帧。
-          - **画面与崩溃修复**：
-            - **Chisel / CTM 紫黑与纯黑贴图修复**：通过 \`CtmSpriteBridge\` 恢复 \`CTMCoreMethods.onSpriteRegister\`，Chisel \`-ctm\` 精灵完整加载 **419 / 419**；
-            - **告示牌进世界崩溃修复**：修复 OptiRefine \`MixinTileEntitySignRenderer\` 在开启光影或阴影 Pass 下误伤 \`DESTROY_STAGES[-1]\` 导致的 \`ArrayIndexOutOfBoundsException\`（\`PatchSignText\`）；
-            - **冰面渲染条纹/块跳变修复（0 额外内存）**：修复 OptiFine G5 \`renderDeferred()\` 在 \`normalMapEnabled=false\` 下未重置 \`GL_TEXTURE2\`/\`GL_TEXTURE3\` 导致 \`gbuffers_water\` 将 \`colortex2\` 屏幕缓冲误采为冰面法线的问题（\`PatchDeferredNS\`），同步更新 \`ComplementaryShaders_v4.0.2.zip.txt\` 与 \`shadowResMul=1.0\`。
-          - **启动防“未响应”与切光影大幅提速**：
-            - 修复 Cleanroom \`CleanroomWindowBridge.pump()\`（全平台主线程校验）与 \`FMLClientHandler.processWindowMessages()\`（放行 Windows 主线程并 50ms 节流直泵 SDL3 事件），并在匠魂熔炼配方、JEI 过滤器、图集加载与光影解析长循环注入事件泵检查点（\`PatchWindowPump\`）；
-            - 切光影时跳过 JEI 非必要 24 秒全量重建（\`PatchJeiSelectiveReload\`）、修复 FoamFix Java 25 反射 9,804 行堆栈刷屏（\`PatchFoamFixDedup\`）并优化 \`ShaderPackParser\` 单次宏索引（\`PatchShaderPackParser\`）。
+          ### 选择画质
 
-          ### 使用方式
-          1. 下载下方 \`${PKG}.7z\` 并使用 **7-Zip** 或 **Bandizip** 解压至推荐纯英文路径；
-          2. **标准 6 区块流畅版**：双击 \`双击启动-GreedyCraft-1.12.2.bat\`（默认关闭光影，实机内存 ≤ 6 GB；游戏内视频设置 → 光影中可随时开启自带 \`ComplementaryShaders_v4.0.2.zip\`）；
-          3. **低配机精简版**：双击 \`低端机流畅启动-GreedyCraft-112.2.bat\`（进一步精简 PBR 资源包与 JVM 线程占用）。
+          - 标准入口 \`双击启动-GreedyCraft-1.12.2.bat\` 自动选择档位。低内存设备采用低配画质，普通设备使用标准画质，可在光影菜单中打开随包的 ComplementaryShaders。
+          - 低配入口 \`低端机流畅启动-GreedyCraft-112.2.bat\` 关闭光影、Better Foliage 和 PBR 材质层。切回标准画质时，启动器恢复由低配档调整的标准设置。
+          - 本版包含 Better Foliage 与 OptiRefine 的区块渲染兼容补丁。历史实机测量的机器、画质与结果见包内 \`MIGRATION_LOG.md\`。
 
           ### SHA-256 校验
           \`\`\`text
@@ -127,8 +83,8 @@ jobs:
             gh release delete "${TAG}" --yes
           fi
           gh release create "${TAG}" \
-            "/tmp/stage/${PKG}.7z" \
-            "/tmp/stage/${PKG}.7z.sha256" \
+            "$RUNNER_TEMP/release/${PKG}.7z" \
+            "$RUNNER_TEMP/release/${PKG}.7z.sha256" \
             --target "${GITHUB_SHA}" \
             --title "GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust ${TAG} (Windows x64)" \
             --notes-file /tmp/release-notes.md \

@@ -78,8 +78,7 @@ foreach ($path in @($game, $natives)) {
     if (-not (Test-Path -LiteralPath $path -PathType Container)) { throw "Missing instance directory: $path" }
 }
 
-function Set-GraphicsOptions([string]$relativePath, [string]$separator, [string[]]$settings, [string]$section = '', [switch]$RemovePbrPacks) {
-    $path = Join-Path $game $relativePath
+function Read-GraphicsFile([string]$path) {
     # All overrides are ASCII. Preserve BOMs and leave other bytes intact in files without a BOM.
     $encoding = [Text.Encoding]::GetEncoding(28591)
     $original = ''
@@ -92,63 +91,10 @@ function Set-GraphicsOptions([string]$relativePath, [string]$separator, [string[
             $reader.Dispose()
         }
     }
-    $newline = if ($original.Contains("`n") -and -not $original.Contains("`r`n")) { "`n" } else { [Environment]::NewLine }
-    $text = $original
-    if ($RemovePbrPacks) {
-        $packs = [regex]::Match($text, '(?m)^resourcePacks:(?<json>[^\r\n]*)')
-        if ($packs.Success) {
-            $json = $packs.Groups['json']
-            # Keep the original JSON string tokens, including Unicode escapes and escaped quotes.
-            $token = '"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"'
-            if ($json.Value -match "^\s*\[\s*(?:$token(?:\s*,\s*$token)*)?\s*\]\s*$") {
-                $entries = [regex]::Matches($json.Value, $token)
-                $kept = @(foreach ($entry in $entries) {
-                    if ((ConvertFrom-Json -InputObject $entry.Value) -notmatch '^Default Improved PBR 1\.12.*\.zip$') { $entry.Value }
-                })
-                if ($kept.Count -lt $entries.Count) {
-                    $text = $text.Remove($json.Index, $json.Length).Insert($json.Index, '[' + ($kept -join ',') + ']')
-                }
-            }
-        }
-    }
-    if ($section) {
-        $pattern = '(?ms)^[ \t]*' + [regex]::Escape($section) + '[ \t]*\{[^\r\n]*\r?\n(?<body>.*?)(?=^[ \t]*\})'
-        $block = [regex]::Match($text, $pattern)
-        if (-not $block.Success) {
-            if ($text -and -not $text.EndsWith("`n")) { $text += $newline }
-            $text += "$section {$newline}$newline"
-            $block = [regex]::Match($text, $pattern)
-        }
-        $span = $block.Groups['body']
-        $body = $span.Value
-    } else {
-        $body = $text
-    }
-    foreach ($setting in $settings) {
-        $key = $setting.Substring(0, $setting.IndexOf($separator))
-        $pattern = '(?m)^([ \t]*)' + [regex]::Escape($key) + '[ \t]*' + $separator + '[^\r\n]*'
-        if ([regex]::IsMatch($body, $pattern)) {
-            $body = [regex]::Replace($body, $pattern, '$1' + $setting)
-        } else {
-            if ($body -and -not $body.EndsWith("`n")) { $body += $newline }
-            if ($section) { $body += '    ' }
-            $body += $setting + $newline
-        }
-    }
-    if ($section) { $text = $text.Remove($span.Index, $span.Length).Insert($span.Index, $body) } else { $text = $body }
-    if ($text -ceq $original) { return }
+    [pscustomobject]@{ Text = $original; Encoding = $encoding }
+}
 
-    if ($relativePath -eq 'options.txt') {
-        foreach ($atlasKey in @('mipmapLevels', 'resourcePacks')) {
-            $line = '(?m)^' + $atlasKey + ':[^\r\n]*'
-            if ([regex]::Match($original, $line).Value -cne [regex]::Match($text, $line).Value) {
-                $cache = Join-Path $game 'config\stellarcore_stitcher_cache_vanilla.dat'
-                if ([IO.File]::Exists($cache)) { [IO.File]::Delete($cache) }
-                break
-            }
-        }
-    }
-
+function Write-GraphicsFile([string]$path, [string]$text, [Text.Encoding]$encoding) {
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
     $pending = "$path.$([guid]::NewGuid().ToString('N')).tmp"
     try {
@@ -163,43 +109,182 @@ function Set-GraphicsOptions([string]$relativePath, [string]$separator, [string[
     }
 }
 
-function Set-LowEndGraphicsPreset {
-    $files = @('options.txt', 'optionsof.txt', 'optionsshaders.txt', 'config\betterfoliage.cfg')
-    $gameFolder = (Get-Item -LiteralPath $game).FullName
-    $backup = Join-Path $gameFolder 'config-backup-standard'
-    if (-not [IO.Directory]::Exists($backup)) {
-        # Publish a complete backup before changing any settings, even on simultaneous launches.
-        $staging = Join-Path $gameFolder ('.config-backup-standard-' + [guid]::NewGuid().ToString('N'))
-        $stagingConfig = Join-Path $staging 'config'
-        try {
-            [void][IO.Directory]::CreateDirectory($stagingConfig)
-            foreach ($file in $files) {
-                $source = Join-Path $gameFolder $file
-                if ([IO.File]::Exists($source)) { [IO.File]::Copy($source, (Join-Path $staging $file)) }
-            }
-            try { [IO.Directory]::Move($staging, $backup) } catch [IO.IOException] {
-                if (-not [IO.Directory]::Exists($backup)) { throw }
-            }
-        } finally {
-            if ([IO.Directory]::Exists($staging)) {
-                foreach ($file in $files) { [IO.File]::Delete((Join-Path $staging $file)) }
-                if ([IO.Directory]::Exists($stagingConfig)) { [IO.Directory]::Delete($stagingConfig) }
-                [IO.Directory]::Delete($staging)
+function Update-PbrSelection([string]$text, [string]$standard, [bool]$restore) {
+    $line = '(?m)^resourcePacks:(?<json>[^\r\n]*)'
+    $current = [regex]::Match($text, $line).Groups['json']
+    if (-not $current.Success) { return $text }
+    # Preserve original tokens, including escaped Unicode or quotes.
+    $token = '"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"'
+    $array = "^\s*\[\s*(?:$token(?:\s*,\s*$token)*)?\s*\]\s*$"
+    if ($current.Value -notmatch $array) { return $text }
+    $pbr = '^Default Improved PBR 1\.12.*\.zip$'
+    $tokens = [Collections.Generic.List[string]]::new()
+    $names = [Collections.Generic.List[string]]::new()
+    $changed = $false
+    foreach ($entry in [regex]::Matches($current.Value, $token)) {
+        $name = ConvertFrom-Json -InputObject $entry.Value
+        if (-not $restore -and $name -match $pbr) { $changed = $true; continue }
+        $names.Add($name)
+        $tokens.Add($entry.Value)
+    }
+    if ($restore) {
+        $saved = [regex]::Match($standard, $line).Groups['json'].Value
+        if ($saved -notmatch $array) { return $text }
+        $at = 0
+        foreach ($entry in [regex]::Matches($saved, $token)) {
+            $name = ConvertFrom-Json -InputObject $entry.Value
+            $index = $names.IndexOf($name)
+            if ($index -ge 0) { $at = $index + 1 }
+            elseif ($name -match $pbr) {
+                $names.Insert($at, $name)
+                $tokens.Insert($at, $entry.Value)
+                $at++
+                $changed = $true
             }
         }
     }
+    if (-not $changed) { return $text }
+    $text.Remove($current.Index, $current.Length).Insert($current.Index, '[' + ($tokens -join ',') + ']')
+}
 
-    Set-GraphicsOptions 'optionsshaders.txt' '=' @('shaderPack=OFF', 'normalMapEnabled=false', 'specularMapEnabled=false')
-    Set-GraphicsOptions 'options.txt' ':' @(
-        'renderDistance:6', 'maxFps:260', 'enableVsync:false', 'mipmapLevels:0', 'fancyGraphics:false',
-        'entityShadows:false', 'particles:2', 'ao:0'
-    ) -RemovePbrPacks
-    Set-GraphicsOptions 'optionsof.txt' ':' @(
-        'ofRenderDistanceChunks:6', 'ofDynamicLights:3', 'ofConnectedTextures:2', 'ofBetterGrass:3',
-        'ofTrees:1', 'ofRain:1', 'ofCustomSky:false', 'ofChunkUpdates:2', 'ofChunkUpdatesDynamic:true',
-        'ofLazyChunkLoading:false', 'ofSmoothWorld:false'
-    )
-    Set-GraphicsOptions 'config\betterfoliage.cfg' '=' @('B:enabled=false') 'global'
+function Set-GraphicsOptions([string]$relativePath, [string]$separator, [string[]]$settings, [string]$section = '',
+                             [switch]$RemovePbrPacks, [switch]$Restore, [string]$StandardText) {
+    $path = Join-Path $game $relativePath
+    $document = Read-GraphicsFile $path
+    $original = $document.Text
+    $newline = if ($original.Contains("`n") -and -not $original.Contains("`r`n")) { "`n" } else { [Environment]::NewLine }
+    $text = $original
+    if ($RemovePbrPacks) {
+        $text = Update-PbrSelection $text $StandardText $Restore.IsPresent
+    }
+    if ($section) {
+        $pattern = '(?ms)^[ \t]*' + [regex]::Escape($section) + '[ \t]*\{[^\r\n]*\r?\n(?<body>.*?)(?=^[ \t]*\})'
+        $block = [regex]::Match($text, $pattern)
+        $StandardText = [regex]::Match($StandardText, $pattern).Groups['body'].Value
+        if (-not $block.Success) {
+            if ($Restore) { return }
+            if ($text -and -not $text.EndsWith("`n")) { $text += $newline }
+            $text += "$section {$newline}$newline"
+            $block = [regex]::Match($text, $pattern)
+        }
+        $span = $block.Groups['body']
+        $body = $span.Value
+    } else {
+        $body = $text
+    }
+    foreach ($setting in $settings) {
+        $key = $setting.Substring(0, $setting.IndexOf($separator))
+        $pattern = '(?m)^([ \t]*)' + [regex]::Escape($key) + '[ \t]*' + $separator + '[^\r\n]*'
+        if ($Restore) {
+            $current = [regex]::Match($body, $pattern)
+            if (-not $current.Success -or $current.Value.TrimStart() -cne $setting) { continue }
+            $saved = [regex]::Match($StandardText, $pattern)
+            if ($saved.Success) {
+                $body = $body.Remove($current.Index, $current.Length).Insert($current.Index, $saved.Value)
+            } else {
+                $body = [regex]::Replace($body, $pattern + '(?:\r?\n|$)', '')
+            }
+        } elseif ([regex]::IsMatch($body, $pattern)) {
+            $body = [regex]::Replace($body, $pattern, '$1' + $setting)
+        } else {
+            if ($body -and -not $body.EndsWith("`n")) { $body += $newline }
+            if ($section) { $body += '    ' }
+            $body += $setting + $newline
+        }
+    }
+    if ($section) { $text = $text.Remove($span.Index, $span.Length).Insert($span.Index, $body) } else { $text = $body }
+    if ($text -ceq $original) { return }
+
+    $atlasInputs = switch ($relativePath) {
+        'options.txt' { '(?m)^(?:mipmapLevels|resourcePacks):[^\r\n]*' }
+        # OptiFine mode 3 disables connected-texture sprite registration.
+        'optionsof.txt' { '(?m)^ofConnectedTextures:3\r?$' }
+    }
+    if ($atlasInputs -and (([regex]::Matches($original, $atlasInputs).Value -join "`n") -cne
+                           ([regex]::Matches($text, $atlasInputs).Value -join "`n"))) {
+        $cache = Join-Path $game 'config\stellarcore_stitcher_cache_vanilla.dat'
+        if ([IO.File]::Exists($cache)) { [IO.File]::Delete($cache) }
+    }
+
+    Write-GraphicsFile $path $text $document.Encoding
+}
+
+function New-StandardGraphicsBackup($gameFolder, $backup, $files) {
+    # Publish a complete backup before changing any settings, even on simultaneous launches.
+    $staging = Join-Path $gameFolder ('.config-backup-standard-' + [guid]::NewGuid().ToString('N'))
+    $stagingConfig = Join-Path $staging 'config'
+    try {
+        [void][IO.Directory]::CreateDirectory($stagingConfig)
+        foreach ($file in $files) {
+            $source = Join-Path $gameFolder $file
+            if ([IO.File]::Exists($source)) { [IO.File]::Copy($source, (Join-Path $staging $file)) }
+        }
+        try { [IO.Directory]::Move($staging, $backup) } catch [IO.IOException] {
+            if (-not [IO.Directory]::Exists($backup)) { throw }
+        }
+    } finally {
+        if ([IO.Directory]::Exists($staging)) {
+            foreach ($file in $files) { [IO.File]::Delete((Join-Path $staging $file)) }
+            if ([IO.Directory]::Exists($stagingConfig)) { [IO.Directory]::Delete($stagingConfig) }
+            [IO.Directory]::Delete($staging)
+        }
+    }
+}
+
+function Set-GraphicsPreset([bool]$Low) {
+    $files = @('options.txt', 'optionsof.txt', 'optionsshaders.txt', 'config\betterfoliage.cfg')
+    $gameFolder = (Get-Item -LiteralPath $game).FullName
+    $backup = Join-Path $gameFolder 'config-backup-standard'
+    $legacy = [IO.Directory]::Exists($backup)
+    if (-not $legacy) {
+        if (-not $Low) { return }
+        New-StandardGraphicsBackup $gameFolder $backup $files
+    }
+    $state = Join-Path $backup 'profile-state.json'
+    $lock = [IO.File]::Open((Join-Path $backup 'profile.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+    try {
+        $snapshot = $null
+        $source = $gameFolder
+        if ([IO.File]::Exists($state)) {
+            $snapshot = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($state))
+        } elseif ($legacy -and [IO.File]::Exists((Join-Path $backup 'options.txt'))) {
+            # Old versions leave an unmarked backup even after manual restoration.
+            $options = (Read-GraphicsFile (Join-Path $gameFolder 'options.txt')).Text
+            $optifine = (Read-GraphicsFile (Join-Path $gameFolder 'optionsof.txt')).Text
+            if ($options -match '(?m)^mipmapLevels:0\r?$' -and $options -match '(?m)^fancyGraphics:false\r?$' -and
+                $options -match '(?m)^particles:2\r?$' -and $optifine -match '(?m)^ofCustomSky:false\r?$') {
+                $source = $backup
+            }
+        }
+        $utf8 = [Text.UTF8Encoding]::new($false)
+        if (-not $snapshot -and ($Low -or $source -eq $backup)) {
+            $snapshot = @{}
+            foreach ($file in $files) {
+                $snapshot[$file] = (Read-GraphicsFile (Join-Path $source $file)).Text
+            }
+            Write-GraphicsFile $state (ConvertTo-Json -InputObject $snapshot -Compress) $utf8
+        }
+        if (-not $snapshot) {
+            if (-not [IO.File]::Exists($state)) { Write-GraphicsFile $state 'null' $utf8 }
+            return
+        }
+
+        $restore = -not $Low
+        Set-GraphicsOptions 'optionsshaders.txt' '=' @('shaderPack=OFF', 'normalMapEnabled=false', 'specularMapEnabled=false') -Restore:$restore -StandardText $snapshot.'optionsshaders.txt'
+        Set-GraphicsOptions 'options.txt' ':' @(
+            'renderDistance:6', 'maxFps:260', 'enableVsync:false', 'mipmapLevels:0', 'fancyGraphics:false',
+            'entityShadows:false', 'particles:2', 'ao:0'
+        ) -RemovePbrPacks -Restore:$restore -StandardText $snapshot.'options.txt'
+        Set-GraphicsOptions 'optionsof.txt' ':' @(
+            'ofRenderDistanceChunks:6', 'ofDynamicLights:3', 'ofConnectedTextures:2', 'ofBetterGrass:3',
+            'ofTrees:1', 'ofRain:1', 'ofCustomSky:false', 'ofChunkUpdates:2', 'ofChunkUpdatesDynamic:true',
+            'ofLazyChunkLoading:false', 'ofSmoothWorld:false'
+        ) -Restore:$restore -StandardText $snapshot.'optionsof.txt'
+        Set-GraphicsOptions 'config\betterfoliage.cfg' '=' @('B:enabled=false') 'global' -Restore:$restore -StandardText $snapshot.'config\betterfoliage.cfg'
+        if (-not $Low) { Write-GraphicsFile $state 'null' $utf8 }
+    } finally {
+        $lock.Dispose()
+    }
 }
 
 function ConvertTo-HeapMiB([string]$size) {
@@ -243,7 +328,7 @@ Write-Host ('Host RAM {0:N1} GiB{1} | Profile={2} | GC={3} | -Xms{4} -Xmx{5}' -f
 # Relative class paths keep the Windows command line short even under a long checkout path.
 $classpath = foreach ($entry in (Get-Content -LiteralPath $classpathFile -Encoding UTF8)) {
     if ($entry.Trim()) {
-        if (-not (Test-Path -LiteralPath (Join-Path $instance $entry) -PathType Leaf)) {
+        if (-not [IO.File]::Exists([IO.Path]::Combine($instance, $entry))) {
             throw "Missing classpath entry: $entry"
         }
         '../' + $entry.Replace('\', '/')
@@ -356,7 +441,7 @@ if ($DryRun) {
     Write-Output ('"{0}" {1}' -f $java, ($launch.ArgumentList -join ' '))
     exit 0
 }
-if ($Profile -eq 'low' -or $LowEndGraphics) { Set-LowEndGraphicsPreset }
+Set-GraphicsPreset ($effectiveProfile -eq 'low' -or $LowEndGraphics)
 [void][IO.Directory]::CreateDirectory($tempDir)
 $process = Start-Process @launch
 if ($Wait) {

@@ -1,4 +1,4 @@
-# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3)
+# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.1)
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.12.2-62B47A?style=flat-square)](https://www.minecraft.net/)
 [![Cleanroom](https://img.shields.io/badge/Cleanroom-0.7.16--alpha-4C9AFF?style=flat-square)](https://github.com/CleanroomMC/Cleanroom)
@@ -43,8 +43,8 @@
 
 ### 方式一：下载便携整合包（推荐，解压即玩）
 
-1. 前往本仓库 **Releases** 页面下载最新 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3-Windows-x64.7z`（内置便携 Java 25.0.5.1 LTS，无需额外配置 Java）。
-2. 解压至**短英文/常见路径**（避免放进系统受保护目录）。
+1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.1-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
+2. 将解压目录放在自己有写入权限的位置。
 3. 根据你的电脑配置双击对应入口：
 
 | 启动入口 | 适用机型 | 内存与画质策略 |
@@ -52,8 +52,9 @@
 | **`双击启动-GreedyCraft-1.12.2.bat`**<br>（或 `launch-greedycraft-112.bat`） | 16 GB+ 内存 / 独立显卡 | **标准画质**：6 区块视距、默认关闭光影、法线和高光，保留 16 个材质包与可手动选择的 Complementary 光影，0 级 Mipmap，关闭垂直同步（`maxFps:260`） |
 | **`低端机流畅启动-GreedyCraft-112.2.bat`** | 8–16 GB 内存 / 核显或轻薄本 | **低端机流畅档**：`1536M–5G` 紧凑 G1GC（8M Region + 线程/代码缓存封顶）、6 区块视距、关闭光影/法线/高光/Better Foliage 并自动停用 4 个 PBR 材质包、0 级 Mipmap、不限帧率（`maxFps:260`） |
 
-> **如何从低端机画质还原回标准画质？**  
-> 首次运行低端机启动器时，脚本会自动将原始 `options.txt`、`optionsof.txt`、`optionsshaders.txt` 和 `config\betterfoliage.cfg` 备份到 `instance\game\config-backup-standard\`。退出游戏后把该目录内的文件按原结构覆盖回 `instance\game\`，再双击标准启动器即可恢复备份时的画质。光影可在游戏设置中启用。
+**当前 main 的画质切换。** 退出游戏后，在物理内存大于 10.5 GiB 的机器上双击标准启动器即可恢复上次的标准画质。小内存机器会自动应用低配画质和 5 GiB 堆上限，可用 `-Profile balanced` 主动选择标准档。独显玩家可在光影菜单选择内置的 ComplementaryShaders。玩家后来更改的按键、新选材质包和材质包之间的顺序都会保留。
+
+首次进入低配时，启动器会把当时的配置保存在 `instance\game\config-backup-standard\`。旧版安装若仍保留低配特征，升级后会从原备份恢复。手动调整过旧版低配配置的玩家，可以在该目录的四份原配置中找回自己的画质选项。
 
 ### 方式二：从 Git 源码克隆运行
 

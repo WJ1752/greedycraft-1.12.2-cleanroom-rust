@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from zipfile import ZipFile
 
 
 def build(repo, runtime, output, tag):
@@ -37,8 +38,15 @@ def build(repo, runtime, output, tag):
                               "HEAD", "--", *paths], check=True)
         subprocess.run(["tar", "-xf", str(snapshot), "-C", str(package)], check=True)
         game = package / "instance" / "game"
+        # Both the old and fixed JAR have the same filename and pass ZIP integrity checks.
+        with ZipFile(game / "mods" / "BetterFoliage-MC1.12-2.3.2.jar") as foliage:
+            for entry in ("mixins.betterfoliage.optirefine.json",
+                          "mods/betterfoliage/mixin/optirefine/RenderChunkMixin.class"):
+                if entry not in foliage.namelist():
+                    raise ValueError(f"Missing Better Foliage world-rendering fix: {entry}")
         for pattern in ("usercache.json", "usernamecache.json", ".ReAuth.cfg", "saves", "servers.dat*",
-                        "backups", "logs", "crash-reports", "screenshots", "XaeroWaypoints*",
+                        "backups", "config-backup-standard", ".config-backup-standard-*",
+                        "logs", "crash-reports", "screenshots", "XaeroWaypoints*",
                         "XaeroWorldMap", "CustomSkinLoader/ProfileCache", "CustomSkinLoader/caches",
                         "CustomSkinLoader/*ClientID", "CustomSkinLoader/*.log", "local/client/rtdata.json"):
             if any(game.glob(pattern)):
@@ -70,6 +78,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--tag", default="v1.3")
+    parser.add_argument("--tag", default="v1.3.1")
     args = parser.parse_args()
     build(Path(__file__).resolve().parents[1], args.runtime.resolve(), args.output.resolve(), args.tag)

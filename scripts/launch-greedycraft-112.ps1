@@ -10,7 +10,7 @@ param(
     [switch]$Wait,
     [string]$LogOut = '',
     [switch]$DryRun,
-    [ValidateSet('auto', 'low', 'balanced', 'high')]
+    [ValidateSet('auto', 'low', 'low60', 'balanced', 'high')]
     [string]$Profile = 'auto',
     [ValidateSet('auto', 'g1', 'zgc')]
     [string]$GC = 'auto',
@@ -231,7 +231,7 @@ function New-StandardGraphicsBackup($gameFolder, $backup, $files) {
     }
 }
 
-function Set-GraphicsPreset([bool]$Low) {
+function Set-GraphicsPreset([bool]$Low, [int]$LowCap = 260) {
     $files = @('options.txt', 'optionsof.txt', 'optionsshaders.txt', 'config\betterfoliage.cfg')
     $gameFolder = (Get-Item -LiteralPath $game).FullName
     $backup = Join-Path $gameFolder 'config-backup-standard'
@@ -258,9 +258,9 @@ function Set-GraphicsPreset([bool]$Low) {
         }
         $utf8 = [Text.UTF8Encoding]::new($false)
         if (-not $snapshot -and ($Low -or $source -eq $backup)) {
-            $snapshot = @{}
+            $snapshot = [pscustomobject]@{}
             foreach ($file in $files) {
-                $snapshot[$file] = (Read-GraphicsFile (Join-Path $source $file)).Text
+                $snapshot | Add-Member -NotePropertyName $file -NotePropertyValue (Read-GraphicsFile (Join-Path $source $file)).Text
             }
             Write-GraphicsFile $state (ConvertTo-Json -InputObject $snapshot -Compress) $utf8
         }
@@ -270,9 +270,18 @@ function Set-GraphicsPreset([bool]$Low) {
         }
 
         $restore = -not $Low
+        # Snapshots from older launchers always applied the unlimited setting (260).
+        $appliedCap = if ($snapshot.lowFrameLimit) { [int]$snapshot.lowFrameLimit } else { 260 }
+        if ($Low -and $LowCap -ne $appliedCap) {
+            # Restore the old override before recording the new one, so interruption is recoverable.
+            Set-GraphicsOptions 'options.txt' ':' @("maxFps:$appliedCap") -Restore -StandardText $snapshot.'options.txt'
+            $snapshot | Add-Member -NotePropertyName lowFrameLimit -NotePropertyValue $LowCap -Force
+            Write-GraphicsFile $state (ConvertTo-Json -InputObject $snapshot -Compress) $utf8
+            $appliedCap = $LowCap
+        }
         Set-GraphicsOptions 'optionsshaders.txt' '=' @('shaderPack=OFF', 'normalMapEnabled=false', 'specularMapEnabled=false') -Restore:$restore -StandardText $snapshot.'optionsshaders.txt'
         Set-GraphicsOptions 'options.txt' ':' @(
-            'renderDistance:6', 'maxFps:260', 'enableVsync:false', 'mipmapLevels:0', 'fancyGraphics:false',
+            'renderDistance:6', "maxFps:$appliedCap", 'enableVsync:false', 'mipmapLevels:0', 'fancyGraphics:false',
             'entityShadows:false', 'particles:2', 'ao:0'
         ) -RemovePbrPacks -Restore:$restore -StandardText $snapshot.'options.txt'
         Set-GraphicsOptions 'optionsof.txt' ':' @(
@@ -301,6 +310,11 @@ $ramBytes = try {
 }
 $ramGiB = if ($ramBytes -gt 0) { $ramBytes / 1GB } else { 16 }
 $effectiveProfile = $Profile.ToLowerInvariant()
+$lowCap = 260
+if ($effectiveProfile -eq 'low60') {
+    $lowCap = 60
+    $effectiveProfile = 'low'
+}
 if ($effectiveProfile -eq 'auto') {
     $effectiveProfile = if ($ramGiB -le 10.5) { 'low' } else { 'balanced' }
 }
@@ -324,6 +338,7 @@ if ($effectiveGC -eq 'auto') {
 }
 $ramNote = if (-not $ramBytes) { ' (fallback)' } else { '' }
 Write-Host ('Host RAM {0:N1} GiB{1} | Profile={2} | GC={3} | -Xms{4} -Xmx{5}' -f $ramGiB, $ramNote, $effectiveProfile, $effectiveGC, $MinMem, $MaxMem)
+if ($lowCap -eq 60) { Write-Host 'Low graphics frame limit: 60 FPS' }
 
 # Relative class paths keep the Windows command line short even under a long checkout path.
 $classpath = foreach ($entry in (Get-Content -LiteralPath $classpathFile -Encoding UTF8)) {
@@ -441,7 +456,7 @@ if ($DryRun) {
     Write-Output ('"{0}" {1}' -f $java, ($launch.ArgumentList -join ' '))
     exit 0
 }
-Set-GraphicsPreset ($effectiveProfile -eq 'low' -or $LowEndGraphics)
+Set-GraphicsPreset ($effectiveProfile -eq 'low' -or $LowEndGraphics) $lowCap
 [void][IO.Directory]::CreateDirectory($tempDir)
 $process = Start-Process @launch
 if ($Wait) {

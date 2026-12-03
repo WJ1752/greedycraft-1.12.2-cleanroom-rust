@@ -1,4 +1,4 @@
-# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.2)
+# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.3)
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.12.2-62B47A?style=flat-square)](https://www.minecraft.net/)
 [![Cleanroom](https://img.shields.io/badge/Cleanroom-0.7.16--alpha-4C9AFF?style=flat-square)](https://github.com/CleanroomMC/Cleanroom)
@@ -6,7 +6,7 @@
 [![Rust](https://img.shields.io/badge/Rust-gc112--native-DEA584?style=flat-square)](#目录结构)
 [![License](https://img.shields.io/badge/Original%20Code-MIT-blue?style=flat-square)](#致谢与许可说明)
 
-基于 **GreedyCraft 1.35.2.118.0-fix（Minecraft 1.12.2 / 545+ 模组）** 深度迁移至 **Cleanroom + Java 25 LTS + Rust 原生预热加速** 的完整优化发行版，重点解决原版 Java 8 启动慢、内存占用高、区块加载滞后、光影/CTM 贴图异常与常见崩溃问题，并提供**标准画质 / 低端机流畅双启动方案**。
+基于 **GreedyCraft 1.35.2.118.0-fix（Minecraft 1.12.2 / 545+ 模组）** 深度迁移至 **Cleanroom + Java 25 LTS + Rust 原生预热加速** 的完整优化发行版，重点解决原版 Java 8 启动慢、内存占用高、区块加载滞后、光影/CTM 贴图异常与常见崩溃问题，并提供**标准画质、低端机流畅及低配 60 FPS 三种启动方式**。
 
 ---
 
@@ -23,6 +23,10 @@
 - **低端机开箱即用**：独立 `低端机流畅启动-GreedyCraft-112.2.bat` 一键关闭光影、Better Foliage、PBR 法线/高光贴图与 4 个 PBR 材质包，首次运行自动备份标准配置，随时可无损还原
 
 ---
+
+## v1.3.3 工厂实测
+
+1080p 基准使用 40 座多方块机器与 10 台单方块加工设备，采集跨区块移动、物流堵塞和恢复时的客户端帧间隔、服务器 tick、能耗与实际入箱产量。见[本版实测记录](MIGRATION_LOG.md)与[可复现的混合工厂基准](https://github.com/WJ1752/greedycraft-1.12.2-cleanroom-rust/tree/main/benchmarks/mixed-factory)。
 
 ## 实测性能演进（Boot 13 → Boot 27）
 
@@ -44,7 +48,7 @@
 
 ### 方式一：下载便携整合包（推荐，解压即玩）
 
-1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.2-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
+1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.3-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
 2. 将解压目录放在自己有写入权限的位置。
 3. 根据你的电脑配置双击对应入口：
 
@@ -52,6 +56,7 @@
 | --- | --- | --- |
 | **`双击启动-GreedyCraft-1.12.2.bat`**<br>（或 `launch-greedycraft-112.bat`） | 16 GB+ 内存 / 独立显卡 | **标准画质**：6 区块视距、默认关闭光影、法线和高光，保留 16 个材质包与可手动选择的 Complementary 光影，0 级 Mipmap，关闭垂直同步（`maxFps:260`） |
 | **`低端机流畅启动-GreedyCraft-112.2.bat`** | 8–16 GB 内存 / 核显或轻薄本 | **低端机流畅档**：`1536M–5G` 紧凑 G1GC（8M Region + 线程/代码缓存封顶）、6 区块视距、关闭光影/法线/高光/Better Foliage 并自动停用 4 个 PBR 材质包、0 级 Mipmap、不限帧率（`maxFps:260`） |
+| **`低配稳定60帧-GreedyCraft-1.12.2.bat`** | 想限制帧率的低配玩家 | 与低端机流畅档使用相同的画质和堆设置，上限为 60 FPS。PowerShell 入口使用 `-Profile low60`。 |
 
 **当前 main 的画质切换。** 退出游戏后，在物理内存大于 10.5 GiB 的机器上双击标准启动器即可恢复上次的标准画质。小内存机器会自动应用低配画质和 5 GiB 堆上限，可用 `-Profile balanced` 主动选择标准档。独显玩家可在光影菜单选择内置的 ComplementaryShaders。玩家后来更改的按键、新选材质包和材质包之间的顺序都会保留。
 
@@ -79,11 +84,13 @@ python .\scripts\package-greedycraft-112.py --runtime D:\GreedyCraft\runtime\jav
 
 | 本机物理内存 | 自动档位 | 初始堆 / 最大堆 | 默认 GC | G1 Region / 代码缓存 |
 | --- | --- | --- | --- | --- |
-| ≤ 10.5 GiB 或显式 `-Profile low` | `low` | `1536M / 5G` | G1GC | `8M` / `160M` |
+| ≤ 10.5 GiB 或显式 `-Profile low`、`-Profile low60` | 低配 | `1536M / 5G` | G1GC | `8M` / `160M` |
 | > 10.5 GiB | `balanced` | `1536M / 5–10G`（12 / 16 / 32 GiB 主机分别为 6 / 8 / 10G） | G1GC | 最大堆 ≤ 6G 用 `8M`，更高用 `16M` / `192M` |
 | > 10.5 GiB 且显式 `-Profile high` | `high` | `4G / 10G` | ZGC（`SoftMaxHeapSize=8192M`） | — |
 
 Boot 27–28 的 6 GiB 工作集记录来自 5G 堆上限的实机配置。可用 `-MaxMem 5G` 在标准画质下复用该内存档。
+
+从 v1.3.3 起，游戏左上角的 RAM 显示「已用堆 / 最大堆 MiB」，百分比与加载画面使用同一上限。均衡档设为 10G 时，若当前已用 5 GiB，会显示约 50%。JVM 会按需申请内存；F3 的 `Allocated` 行显示已申请的堆，Windows 任务管理器的进程内存还包含堆外数据。旧版本左上角的百分比分母是当时已申请的堆，容易在 JVM 仍有扩展空间时接近 100%。
 
 常用 PowerShell 命令行参数：
 
@@ -128,6 +135,7 @@ Boot 27–28 的 6 GiB 工作集记录来自 5G 堆上限的实机配置。可�
 | --- | --- |
 | `双击启动-GreedyCraft-1.12.2.bat` / `launch-greedycraft-112.bat` | 标准画质自适应内存启动入口 |
 | `低端机流畅启动-GreedyCraft-112.2.bat` | 低端机流畅档一键启动入口 |
+| `低配稳定60帧-GreedyCraft-1.12.2.bat` | 低端机画质、60 FPS 上限 |
 | `scripts/launch-greedycraft-112.ps1` | 便携 PowerShell 核心启动器（支持 `-Profile` / `-GC` / `-DryRun` / `-ExtraJvmArgs`） |
 | `bin/` | 预编译 Rust 预热工具 `gc112-preflight.exe` 与原生库 `gc112_native.dll` |
 | `crates/gc112-native/` | 原创 MIT 许可 Rust 源码 |

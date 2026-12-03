@@ -80,6 +80,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--tag", default="v1.3.3")
+    parser.add_argument("--tag", default="v1.3.4")
     args = parser.parse_args()
     build(Path(__file__).resolve().parents[1], args.runtime.resolve(), args.output.resolve(), args.tag)

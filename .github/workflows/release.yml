@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.3.3)"
+        description: "Release tag (e.g. v1.3.4)"
         required: true
-        default: "v1.3.3"
+        default: "v1.3.4"
   push:
     tags:
       - "v*"
@@ -55,7 +55,7 @@ jobs:
           test -f instance/game/optionsshaders.txt
           python3 scripts/package-greedycraft-112.py --runtime "$JRE_DIR" --output "$RUNNER_TEMP/release" --tag "$TAG"
 
-      - name: Create or update GitHub Release
+      - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
@@ -71,7 +71,7 @@ jobs:
 
           - 标准入口 \`双击启动-GreedyCraft-1.12.2.bat\` 自动选择档位。低内存设备采用低配画质，普通设备使用标准画质，可在光影菜单中打开随包的 ComplementaryShaders。
           - 低配入口 \`低端机流畅启动-GreedyCraft-112.2.bat\` 关闭光影、Better Foliage 和 PBR 材质层。低配稳定60帧入口使用相同画质并将帧率上限设为 60。切回标准画质时，启动器恢复由低配档调整的标准设置。
-          - 后期基地的 Thermal Expansion 机器会错开空闲轮询，Mekanism 中继管会跳过无拉取面时的邻居扫描。测试阵列、产量和 tick 耗时见包内 \`MIGRATION_LOG.md\`。
+          - 客户端启动耗时、测试机型及加载优化见包内 \`MIGRATION_LOG.md\`。
 
           ### SHA-256 校验
           \`\`\`text
@@ -80,7 +80,8 @@ jobs:
           EOF
 
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release delete "${TAG}" --yes
+            echo "Release ${TAG} already exists; keeping its published assets."
+            exit 0
           fi
           gh release create "${TAG}" \
             "$RUNNER_TEMP/release/${PKG}.7z" \

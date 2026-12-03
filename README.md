@@ -1,4 +1,4 @@
-# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.3)
+# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.4)
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.12.2-62B47A?style=flat-square)](https://www.minecraft.net/)
 [![Cleanroom](https://img.shields.io/badge/Cleanroom-0.7.16--alpha-4C9AFF?style=flat-square)](https://github.com/CleanroomMC/Cleanroom)
@@ -24,6 +24,10 @@
 
 ---
 
+## v1.3.4 启动实测
+
+在 31.8 GiB 内存、RTX 3070 Ti 的 Windows 主机上，保留标准档的 16 个材质包、使用已有图集缓存并关闭光影，v1.3.3 从启动入口到主菜单响应耗时 189.986 秒。v1.3.4 候选包较快的一轮耗时 176.510 秒，比这个基线缩短 13.476 秒（约 7.1%）。相同补丁在负载较重的另一轮耗时 250.254 秒。首次启动和进入存档的耗时需要分别计算。[实测条件与改动](MIGRATION_LOG.md)
+
 ## v1.3.3 工厂实测
 
 1080p 基准使用 40 座多方块机器与 10 台单方块加工设备，采集跨区块移动、物流堵塞和恢复时的客户端帧间隔、服务器 tick、能耗与实际入箱产量。见[本版实测记录](MIGRATION_LOG.md)与[可复现的混合工厂基准](https://github.com/WJ1752/greedycraft-1.12.2-cleanroom-rust/tree/main/benchmarks/mixed-factory)。
@@ -48,7 +52,7 @@
 
 ### 方式一：下载便携整合包（推荐，解压即玩）
 
-1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.3-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
+1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.4-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
 2. 将解压目录放在自己有写入权限的位置。
 3. 根据你的电脑配置双击对应入口：
 

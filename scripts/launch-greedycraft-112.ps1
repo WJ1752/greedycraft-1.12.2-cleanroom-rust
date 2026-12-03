@@ -422,6 +422,11 @@ $jvmArgs = @(
     '--enable-native-access=ALL-UNNAMED',
     "-Djava.io.tmpdir=$tempDir", "-Djava.library.path=$natives",
     "-Dcleanroom.cache.root.global=$cleanroomCache", '-Dcleanroom.cache.offline=true'
+    # Cleanroom defaults to writing per-class DEBUG and per-event TRACE messages to disk.
+    # ExtraJvmArgs can restore trace when diagnosing a mod.
+    '-Dforge.logging.debugFile.level=info'
+    # latest.log keeps the full INFO stream. With -LogOut, also keep it on stdout for callers.
+    if (-not $LogOut) { '-Dforge.logging.console.level=warn' }
     foreach ($arg in $ExtraJvmArgs) {
         if (-not [string]::IsNullOrWhiteSpace($arg)) { $arg }
     }

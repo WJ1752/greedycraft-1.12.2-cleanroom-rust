@@ -33,10 +33,12 @@ def build(repo, runtime, output, tag):
         work = Path(temp)
         package = work / name
         package.mkdir()
-        snapshot = work / "source.tar"
-        subprocess.run(git + ["archive", "--format=tar", "--output", str(snapshot),
+        snapshot = work / "source.zip"
+        subprocess.run(git + ["archive", "--format=zip", "-0", "--output", str(snapshot),
                               "HEAD", "--", *paths], check=True)
-        subprocess.run(["tar", "-xf", str(snapshot), "-C", str(package)], check=True)
+        # Git marks non-ASCII ZIP names as UTF-8, independent of the Windows code page.
+        with ZipFile(snapshot) as source:
+            source.extractall(package)
         game = package / "instance" / "game"
         # Both the old and fixed JAR have the same filename and pass ZIP integrity checks.
         with ZipFile(game / "mods" / "BetterFoliage-MC1.12-2.3.2.jar") as foliage:
@@ -78,6 +80,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--tag", default="v1.3.1")
+    parser.add_argument("--tag", default="v1.3.2")
     args = parser.parse_args()
     build(Path(__file__).resolve().parents[1], args.runtime.resolve(), args.output.resolve(), args.tag)

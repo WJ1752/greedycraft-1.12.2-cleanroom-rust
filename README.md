@@ -1,4 +1,4 @@
-# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.1)
+# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.2)
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.12.2-62B47A?style=flat-square)](https://www.minecraft.net/)
 [![Cleanroom](https://img.shields.io/badge/Cleanroom-0.7.16--alpha-4C9AFF?style=flat-square)](https://github.com/CleanroomMC/Cleanroom)
@@ -19,6 +19,7 @@
   - 标准档的 G1 堆从 1.5 GiB 起步，最大堆随设备内存调整至 5–10 GiB。低端档保留 5 GiB 上限。两档均启用紧凑对象头和字符串去重，NIO 直接缓冲区上限为 1 GiB。区块调度器默认最多保留 10 个池内构建器及 1 个同步构建器。
   - 放开 `ChunkGenLimiter` 区块生成节流、优化 OptiFine/StellarCore/ChunkAnimator 区块刷新管线，消除高速移动时的虚空空洞
   - **全档位不锁帧**（`maxFps:260`、`enableVsync:false`）
+- **后期机器阵列**：Thermal Expansion 的空闲机器按位置分散进出货和开工检查。检查间隔仍为 32 和 4 tick；使用高、低电平红石控制的机器保留原来的检查时刻。Mekanism 的机械流体管和加压气体管只在有拉取面时检查相邻容器，适用于长距离输送和大量中继管道。
 - **低端机开箱即用**：独立 `低端机流畅启动-GreedyCraft-112.2.bat` 一键关闭光影、Better Foliage、PBR 法线/高光贴图与 4 个 PBR 材质包，首次运行自动备份标准配置，随时可无损还原
 
 ---
@@ -43,7 +44,7 @@
 
 ### 方式一：下载便携整合包（推荐，解压即玩）
 
-1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.1-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
+1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.2-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
 2. 将解压目录放在自己有写入权限的位置。
 3. 根据你的电脑配置双击对应入口：
 
@@ -66,7 +67,7 @@
 
 ### 构建便携包
 
-从独立 Git 仓库运行以下命令。打包器从当前提交导出发行文件，再加入指定的便携运行时，生成单个 7z 和 SHA-256 校验文件。需要 Python 3.8+、Git、tar 和 7-Zip。
+从独立 Git 仓库运行以下命令。打包器从当前提交导出发行文件，再加入指定的便携运行时，生成单个 7z 和 SHA-256 校验文件。需要 Python 3.8+、Git 和 7-Zip。
 
 ```powershell
 python .\scripts\package-greedycraft-112.py --runtime D:\GreedyCraft\runtime\java-25 --output D:\GreedyCraft-Releases

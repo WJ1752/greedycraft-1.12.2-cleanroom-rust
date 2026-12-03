@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.3.1)"
+        description: "Release tag (e.g. v1.3.2)"
         required: true
-        default: "v1.3.1"
+        default: "v1.3.2"
   push:
     tags:
       - "v*"
@@ -71,7 +71,7 @@ jobs:
 
           - 标准入口 \`双击启动-GreedyCraft-1.12.2.bat\` 自动选择档位。低内存设备采用低配画质，普通设备使用标准画质，可在光影菜单中打开随包的 ComplementaryShaders。
           - 低配入口 \`低端机流畅启动-GreedyCraft-112.2.bat\` 关闭光影、Better Foliage 和 PBR 材质层。切回标准画质时，启动器恢复由低配档调整的标准设置。
-          - 本版包含 Better Foliage 与 OptiRefine 的区块渲染兼容补丁。历史实机测量的机器、画质与结果见包内 \`MIGRATION_LOG.md\`。
+          - 后期基地的 Thermal Expansion 机器会错开空闲轮询，Mekanism 中继管会跳过无拉取面时的邻居扫描。测试阵列、产量和 tick 耗时见包内 \`MIGRATION_LOG.md\`。
 
           ### SHA-256 校验
           \`\`\`text

@@ -8,6 +8,7 @@ param(
     [string]$JavaExe = '',
     [switch]$NoPreflight,
     [switch]$Wait,
+    [switch]$VisibleWindow,
     [string]$LogOut = '',
     [switch]$DryRun,
     [ValidateSet('auto', 'low', 'low60', 'balanced', 'high')]
@@ -422,11 +423,13 @@ $jvmArgs = @(
     '--enable-native-access=ALL-UNNAMED',
     "-Djava.io.tmpdir=$tempDir", "-Djava.library.path=$natives",
     "-Dcleanroom.cache.root.global=$cleanroomCache", '-Dcleanroom.cache.offline=true'
+    # Bound legacy URLConnection calls that do not set their own socket timeouts.
+    '-Dsun.net.client.defaultConnectTimeout=2000', '-Dsun.net.client.defaultReadTimeout=2000'
     # Cleanroom defaults to writing per-class DEBUG and per-event TRACE messages to disk.
     # ExtraJvmArgs can restore trace when diagnosing a mod.
     '-Dforge.logging.debugFile.level=info'
-    # latest.log keeps the full INFO stream. With -LogOut, also keep it on stdout for callers.
-    if (-not $LogOut) { '-Dforge.logging.console.level=warn' }
+    # latest.log keeps the full INFO stream. Redirection uses the same console level as a normal launch.
+    '-Dforge.logging.console.level=warn'
     foreach ($arg in $ExtraJvmArgs) {
         if (-not [string]::IsNullOrWhiteSpace($arg)) { $arg }
     }
@@ -451,10 +454,11 @@ if ($LogOut) {
     $logPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($LogOut)
     $launch.RedirectStandardOutput = $logPath
     $launch.RedirectStandardError = "$logPath.stderr.log"
-    $launch.NoNewWindow = $true
-} elseif ($Wait) {
+    if (-not $VisibleWindow) { $launch.NoNewWindow = $true }
+} elseif ($Wait -and -not $VisibleWindow) {
     $launch.NoNewWindow = $true
 }
+if ($VisibleWindow) { $launch.WindowStyle = 'Normal' }
 if ($DryRun) {
     Write-Output "Java $javaMajor ($java) | working directory: $game"
     Write-Output "Preflight: $preflight | skip on launch: $([bool]$NoPreflight)"
@@ -463,9 +467,9 @@ if ($DryRun) {
 }
 Set-GraphicsPreset ($effectiveProfile -eq 'low' -or $LowEndGraphics) $lowCap
 [void][IO.Directory]::CreateDirectory($tempDir)
-$process = Start-Process @launch
 if ($Wait) {
-    $process.WaitForExit()
+    # Windows PowerShell 5.1 retains the child exit code when Start-Process waits.
+    $process = Start-Process @launch -Wait
     exit $process.ExitCode
 }
-$process
+Start-Process @launch

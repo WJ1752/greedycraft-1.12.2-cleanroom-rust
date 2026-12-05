@@ -58,11 +58,12 @@ def inputs(install):
     asm = [one((f for f in libs if re.fullmatch(name+r'-\d[^/]*\.jar', f.name)), name) for name in ('asm','asm-commons')]
     mods = list((instance / 'game/mods').glob('*.jar'))
     needed = [one((m for m in mods if m.name.lower().startswith(prefix)),prefix) for prefix in MOD_PREFIXES]
-    buildlibs = [f for f in libs if f.name.startswith(('guava-', 'log4j-api-'))]
+    buildlibs = [f for f in libs if f.name.startswith(('guava-', 'log4j-api-', 'authlib-', 'netty-buffer-', 'netty-common-'))]
     with zipfile.ZipFile(cleanroom) as jar:
         for required in ('deobf_data-1.12.2.tsrg','binpatches.zip','com/cleanroommc/util/patch/BinDelta.class'):
             jar.getinfo(required)
-    return vanilla, cleanroom, asm, needed, buildlibs
+    # The machine suites also compile against the installed providers' own APIs.
+    return vanilla, cleanroom, asm, needed + sorted(set(mods) - set(needed)), buildlibs
 
 
 def build(path, jdk, deps):
@@ -141,6 +142,8 @@ def main():
     parser.add_argument('--world',type=Path,help='optional world directory containing level.dat to copy')
     parser.add_argument('--output',type=Path,help='a new empty run location (must not exist)')
     parser.add_argument('--profile',choices=['balanced','low60','high'],default='balanced')
+    parser.add_argument('--suite',choices=['mixed','modular','technology','magic','altars','summoning-altars','ritual-variants','abyssal-life','networks','network-structures','storage','forestry-foundry','forestry-extra','forestry-modes','forestry-remaining','forestry-lifecycle','forestry-natural-swarm','transport','portal-structures','vanilla-structures','draconic-structures','linked-storage','automation-links','technical-functional','technical-coverage','extra-utilities','magic-functional','magic-coverage','astral-coverage','mirror-coverage','botanic-coverage','botanic-altars','flux-coverage','extra-utilities-rainbow','mekanism-transport-coverage','vanilla-end-coverage','xnet-coverage','astral-infrastructure','rftools-infrastructure','blood-infrastructure','ae2-infrastructure','thaumic-infrastructure','emc-infrastructure','thaumic-void','logistics-coverage','all'],default='mixed')
+    parser.add_argument('--case', action='append', default=[], help='full case ID to run, repeatable for targeted checks')
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--dry-run','-DryRun',action='store_true',help='read-only path and dependency validation')
     mode.add_argument('--build-only',action='store_true',help='compile the probe without running Minecraft')
@@ -167,10 +170,19 @@ def main():
     if not shell:
         raise ValueError('PowerShell is required to run the pack launcher')
     subprocess.run([shell,'-NoProfile','-ExecutionPolicy','Bypass','-File',out/'scripts/launch-greedycraft-112.ps1',
-                    '-JavaExe',jdk/'java.exe','-Profile',args.profile,'-PlayerName','Steve','-Wait',
-                    '-LogOut',out/'client.log'],cwd=out,env=dict(os.environ,GC112_FACTORY_BENCHMARK='1'),check=True)
+                    '-JavaExe',jdk/'java.exe','-Profile',args.profile,'-PlayerName','Steve','-Wait','-VisibleWindow',
+               '-LogOut',out/'client.log'],cwd=out,env=dict(os.environ,GC112_FACTORY_BENCHMARK='1',GC112_MACHINE_SUITE=args.suite,
+                                              GC112_MACHINE_CASES=','.join(args.case)),check=True)
     report=game/'mixed-factory-results.txt'
-    validate(report)
+    if args.suite == 'mixed':
+        validate(report)
+    else:
+        lines=report.read_text(encoding='utf-8').splitlines()
+        machines=[line for line in lines if line.startswith('MACHINE ')]
+        if 'END' not in lines or 'SUITES_FINISHED' not in lines or not machines:
+            raise ValueError(f'Incomplete machine suite, see {report}')
+        if any(line.split(maxsplit=3)[2] != 'PASS' for line in machines) or any(line.startswith('FAIL') for line in lines):
+            raise ValueError(f'Machine cases remain unresolved, see {report}')
     print(f'PASS {report}')
 
 

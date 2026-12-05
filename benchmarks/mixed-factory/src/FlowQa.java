@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.GameType;
@@ -29,11 +30,15 @@ import net.minecraftforge.fml.relauncher.Side;
 public final class FlowQa {
     private static final String SAVE="gc112-mixed-factory";
     private static final boolean ENABLED="1".equals(System.getenv("GC112_FACTORY_BENCHMARK")) && new File(".gc112-benchmark-instance").isFile();
+    private static final String SUITE=System.getenv("GC112_MACHINE_SUITE");
+    private static final String VISIBLE_GATE=System.getenv("GC112_QA_VISIBLE_GATE");
+    private static final String WORLD_GATE=System.getenv("GC112_QA_WORLD_GATE");
+    private static MachineSuite machines;
     private static final Map<String,ArrayList<Long>> frames=new LinkedHashMap<>(), ticks=new LinkedHashMap<>();
     private static volatile boolean ready, finished;
     private static volatile String stage="arrival";
     private static volatile float yaw;
-    private static boolean opened, reported;
+    private static boolean opened, reported, menuSeen;
     private static long openedAt, lastFrame, tickStart;
     private static String frameStage="", clientStage="";
     private static int age, work, checks, missing, inspect;
@@ -63,6 +68,20 @@ public final class FlowQa {
         if(phase.equals(frameStage) && lastFrame!=0) sample(frames,phase,now-lastFrame);
         frameStage=phase; lastFrame=now;
     }
+    private static void checkJei() {
+        mezz.jei.ingredients.IngredientFilter filter = mezz.jei.Internal.getIngredientFilter();
+        String previous = filter.getFilterText();
+        try {
+            filter.setFilterText("&diamond");
+            for (Object value : filter.getFilteredIngredients()) {
+                if (value instanceof net.minecraft.item.ItemStack && ((net.minecraft.item.ItemStack) value).func_77973_b() == net.minecraft.init.Items.field_151045_i) {
+                    log("JEI_SEARCH minecraft:diamond PASS");
+                    return;
+                }
+            }
+            throw new IllegalStateException("Expected JEI resource-id search to include minecraft:diamond");
+        } finally {filter.setFilterText(previous);}
+    }
     private static void fail(Throwable e){log("FAIL "+e);e.printStackTrace();finished=true;}
     private static void reportCoverage(Minecraft mc) {
         if(checks>0) log("COVERAGE "+clientStage+" chunks_missing="+missing+"/"+checks+" mesh="+mc.field_71438_f.func_72735_c());
@@ -77,9 +96,15 @@ public final class FlowQa {
         }
         try {
             if(!opened && mc.field_71441_e==null && mc.field_71462_r!=null && mc.field_71462_r.getClass().getName().toLowerCase(Locale.ROOT).contains("mainmenu")) {
-                opened=true; openedAt=System.nanoTime(); mc.field_71474_y.field_82881_y=false;
-                if(mc.field_71443_c!=1920 || mc.field_71440_d!=1080) throw new IllegalStateException("Expected 1920x1080 framebuffer, got "+mc.field_71443_c+"x"+mc.field_71440_d);
-                log("menu framebuffer=1920x1080 cap="+mc.field_71474_y.field_74350_i);
+                if (!menuSeen) {
+                    mc.field_71474_y.field_82881_y=false;
+                    if(mc.field_71443_c!=1920 || mc.field_71440_d!=1080) throw new IllegalStateException("Expected 1920x1080 framebuffer, got "+mc.field_71443_c+"x"+mc.field_71440_d);
+                    log("menu framebuffer=1920x1080 cap="+mc.field_71474_y.field_74350_i);
+                    menuSeen=true;
+                }
+                if (VISIBLE_GATE != null && !VISIBLE_GATE.trim().isEmpty() && !new File(VISIBLE_GATE).isFile()) return;
+                opened=true; openedAt=System.nanoTime();
+                if ("1".equals(System.getenv("GC112_QA_MENU_ONLY"))) { mc.func_71400_g(); return; }
                 WorldSettings settings=null;
                 if(!new File("saves/"+SAVE+"/level.dat").isFile()) {
                     WorldType type=WorldType.func_77130_a("BIOMESOP");
@@ -89,7 +114,16 @@ public final class FlowQa {
                 mc.func_71371_a(SAVE,SAVE,settings);
             }
             if(!opened || mc.field_71441_e==null || mc.field_71439_g==null) return;
-            if(!ready) {mc.func_147108_a(null); log("menu_to_player_ms="+(System.nanoTime()-openedAt)/1_000_000+" framebuffer="+mc.field_71443_c+"x"+mc.field_71440_d); ready=true;}
+            TransportStructures.clientTick(mc.field_71439_g);
+            PortalStructures.clientTick(mc.field_71439_g);
+            VanillaEndCoverage.clientTick(mc.field_71439_g);
+            if (!ready) {
+                mc.func_147108_a(null);
+                log("menu_to_player_ms=" + (System.nanoTime() - openedAt) / 1_000_000
+                        + " framebuffer=" + mc.field_71443_c + "x" + mc.field_71440_d);
+                checkJei();
+                ready = true;
+            }
             String phase=stage;
             if(!phase.equals(clientStage)) {
                 reportCoverage(mc); clientStage=phase; log("client phase "+phase+" cap="+mc.field_71474_y.field_74350_i);
@@ -124,9 +158,67 @@ public final class FlowQa {
         if(!ENABLED || !ready || finished) return;
         if(event.phase==TickEvent.Phase.START){tickStart=System.nanoTime();return;}
         try {
-            WorldServer world=FMLCommonHandler.instance().getMinecraftServerInstance().func_71218_a(0);
-            if(world.field_73010_i.isEmpty()) return;
-            EntityPlayerMP player=(EntityPlayerMP)world.field_73010_i.get(0);
+            MinecraftServer server=FMLCommonHandler.instance().getMinecraftServerInstance();
+            WorldServer world=server.func_71218_a(0);
+            if(server.func_184103_al().func_181057_v().isEmpty()) return;
+            EntityPlayerMP player=server.func_184103_al().func_181057_v().get(0);
+            if (WORLD_GATE != null && !WORLD_GATE.trim().isEmpty() && !new File(WORLD_GATE).isFile()) return;
+            if (SUITE != null && !"mixed".equals(SUITE)) {
+                if (machines == null) {
+                    String registryCases = System.getenv("GC112_QA_REGISTRY_CASES");
+                    if (registryCases != null && !registryCases.trim().isEmpty()) {
+                        RuntimeRegistryAudit.write(new File(registryCases), new File("runtime-registry-audit.xml"));
+                    }
+                    Map<String,MachineSuite.Scenario> catalog = new LinkedHashMap<>();
+                    catalog.put("modular", ModularAll::run);
+                    catalog.put("technology", TechAll::run);
+                    catalog.put("magic", MagicAll::run);
+                    catalog.put("altars", AdditionalAltars::run);
+                    catalog.put(SummoningAltars.GROUP, SummoningAltars::run);
+                    catalog.put(RitualVariantsCoverage.GROUP, RitualVariantsCoverage::run);
+                    catalog.put(AbyssalLifeCoverage.GROUP, AbyssalLifeCoverage::run);
+                    catalog.put("networks", NetworkAll::run);
+                    catalog.put(NetworkStructures.GROUP, NetworkStructures::run);
+                    catalog.put("storage", StorageAll::run);
+                    catalog.put("forestry-foundry", BioFoundryAll::run);
+                    catalog.put("forestry-extra", ForestryExtra::run);
+                    catalog.put(ForestryModesCoverage.GROUP, ForestryModesCoverage::run);
+                    catalog.put(ForestryRemainingCoverage.GROUP, ForestryRemainingCoverage::run);
+                    catalog.put(ForestryLifecycleCoverage.GROUP, ForestryLifecycleCoverage::run);
+                    catalog.put(ForestryLifecycleCoverage.SWARM_GROUP, ForestryLifecycleCoverage::runSwarm);
+                    catalog.put("transport", TransportAll::run);
+                    catalog.put(PortalStructures.GROUP, PortalStructures::run);
+                    catalog.put("vanilla-structures", VanillaStructures::run);
+                    catalog.put("draconic-structures", DraconicStructures::run);
+                    catalog.put(LinkedStorage.GROUP, LinkedStorage::run);
+                    catalog.put(AutomationLinks.GROUP, AutomationLinks::run);
+                    catalog.put(TechnicalFunctional.GROUP, TechnicalFunctional::run);
+                    catalog.put(TechnicalCoverage.GROUP, TechnicalCoverage::run);
+                    catalog.put(ExtraUtilitiesFunctional.GROUP, ExtraUtilitiesFunctional::run);
+                    catalog.put(MagicFunctional.GROUP, MagicFunctional::run);
+                    catalog.put(MagicCoverage.GROUP, MagicCoverage::run);
+                    catalog.put(AstralCoverage.GROUP, AstralCoverage::run);
+                    catalog.put(MirrorCoverage.GROUP, MirrorCoverage::run);
+                    catalog.put(BotanicCoverage.GROUP, BotanicCoverage::run);
+                    catalog.put(BotanicAltars.GROUP, BotanicAltars::run);
+                    catalog.put(FluxCoverage.GROUP, FluxCoverage::run);
+                    catalog.put(ExtraUtilitiesRainbow.GROUP, ExtraUtilitiesRainbow::run);
+                    catalog.put(MekanismTransportCoverage.GROUP, MekanismTransportCoverage::run);
+                    catalog.put(VanillaEndCoverage.GROUP, VanillaEndCoverage::run);
+                    catalog.put(XNetCoverage.GROUP, XNetCoverage::run);
+                    catalog.put(AstralInfrastructureCoverage.GROUP, AstralInfrastructureCoverage::run);
+                    catalog.put(RFToolsInfrastructureCoverage.GROUP, RFToolsInfrastructureCoverage::run);
+                    catalog.put(BloodInfrastructureCoverage.GROUP, BloodInfrastructureCoverage::run);
+                    catalog.put(AE2InfrastructureCoverage.GROUP, AE2InfrastructureCoverage::run);
+                    catalog.put(ThaumicInfrastructureCoverage.GROUP, ThaumicInfrastructureCoverage::run);
+                    catalog.put(EmcInfrastructureCoverage.GROUP, EmcInfrastructureCoverage::run);
+                    catalog.put(ThaumicVoidCoverage.GROUP, ThaumicVoidCoverage::run);
+                    catalog.put(LogisticsCoverage.GROUP, LogisticsCoverage::run);
+                    machines = new MachineSuite(SUITE, catalog);
+                }
+                if (machines.update(world, player)) {log("SUITES_FINISHED");finished=true;}
+                return;
+            }
             if(tickStart!=0)sample(ticks,stage,System.nanoTime()-tickStart);
             age++;
             switch(stage) {

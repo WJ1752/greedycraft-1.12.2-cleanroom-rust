@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.3.4)"
+        description: "Existing release tag to package (e.g. v1.3.5)"
         required: true
-        default: "v1.3.4"
+        default: "v1.3.5"
   push:
     tags:
       - "v*"
@@ -27,10 +27,22 @@ jobs:
           [[ "$TAG" =~ ^v[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
           echo "pkg=GreedyCraft-1.12.2-Cleanroom-Rust-${TAG}-Windows-x64" >> "$GITHUB_OUTPUT"
 
-      - name: Checkout repository
+      - name: Checkout release tag
         uses: actions/checkout@v4
         with:
+          ref: refs/tags/${{ env.TAG }}
           fetch-depth: 1
+
+      - name: Verify release commit
+        shell: bash
+        run: |
+          RELEASE_COMMIT="$(git rev-parse --verify "refs/tags/${TAG}^{commit}")"
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            test "$(git rev-parse --verify "${GITHUB_SHA}^{commit}")" = "$RELEASE_COMMIT"
+          fi
+          echo "RELEASE_COMMIT=${RELEASE_COMMIT}" >> "$GITHUB_ENV"
+          echo "Release ${TAG}: ${RELEASE_COMMIT}"
 
       - name: Install 7-Zip
         shell: bash
@@ -53,7 +65,7 @@ jobs:
         run: |
           test -f bin/gc112-preflight.exe
           test -f instance/game/optionsshaders.txt
-          python3 scripts/package-greedycraft-112.py --runtime "$JRE_DIR" --output "$RUNNER_TEMP/release" --tag "$TAG"
+          python3 scripts/package-greedycraft-112.py --runtime "$JRE_DIR" --output "$RUNNER_TEMP/release" --tag "$TAG" --revision "$RELEASE_COMMIT"
 
       - name: Create GitHub Release
         env:
@@ -80,13 +92,21 @@ jobs:
           EOF
 
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            echo "Release ${TAG} already exists; keeping its published assets."
-            exit 0
+            echo "::error::Release ${TAG} already exists; refusing to replace its published assets."
+            exit 1
+          fi
+          # Compare peeled commits for annotated tags as well as lightweight tags.
+          REMOTE_COMMIT="$(git ls-remote --exit-code origin "refs/tags/${TAG}" "refs/tags/${TAG}^{}" |
+            awk '$2 ~ /\^\{\}$/ { peeled = $1 } $2 !~ /\^\{\}$/ { direct = $1 } END { print (peeled ? peeled : direct) }')"
+          if [[ "$REMOTE_COMMIT" != "$RELEASE_COMMIT" ]]; then
+            echo "::error::Release tag ${TAG} moved after checkout; refusing to publish a different commit."
+            exit 1
           fi
           gh release create "${TAG}" \
             "$RUNNER_TEMP/release/${PKG}.7z" \
             "$RUNNER_TEMP/release/${PKG}.7z.sha256" \
-            --target "${GITHUB_SHA}" \
+            --target "${RELEASE_COMMIT}" \
+            --verify-tag \
             --title "GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust ${TAG} (Windows x64)" \
             --notes-file /tmp/release-notes.md \
             --latest

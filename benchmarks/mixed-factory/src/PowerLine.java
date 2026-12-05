@@ -36,6 +36,15 @@ public final class PowerLine {
         if (b==null || b==Blocks.field_150350_a) throw new IllegalStateException("Missing "+id);
         return b;
     }
+    static ItemStack fuelStack(int count) {
+        ItemStack stack = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bigreactors:ingotmetals")), count, 0);
+        if (stack.func_190926_b()) {
+            stack = OreDictionary.getOres("ingotYellorium").stream().filter(item -> !item.func_190926_b())
+                    .findFirst().orElseThrow(() -> new IllegalStateException("No registered yellorium ingot")).func_77946_l();
+            stack.func_190920_e(count);
+        }
+        return stack;
+    }
     public static void setup(WorldServer w,EntityPlayerMP player) {
         for (int i=0;i<plants.length;i++){
             plants[i]=new PowerLine(-150+i*13);
@@ -80,9 +89,7 @@ public final class PowerLine {
             if(t==1){
                 l.reactor=l.port.getReactorController();
                 if(l.reactor==null||!l.reactor.isAssembled())throw new IllegalStateException("Reactor formation "+l.x+" "+(l.reactor==null?"no controller":l.reactor.getLastError()));
-                ItemStack fuel=new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bigreactors:ingotmetals")),12,0);
-                if(fuel.func_190926_b())fuel=OreDictionary.getOres("ingotYellorium").get(0).func_77946_l();
-                fuel.func_190920_e(12);
+                ItemStack fuel = fuelStack(12);
                 if(!l.port.getItemStackHandler(true).insertItem(0,fuel,false).func_190926_b())throw new IllegalStateException("Reactor fuel rejected "+fuel);
                 l.reactor.setActive(true);
                 IInventory supply=(IInventory)w.func_175625_s(l.pos(0,4,3));

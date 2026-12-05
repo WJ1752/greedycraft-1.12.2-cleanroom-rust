@@ -1,4 +1,4 @@
-# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.4)
+# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.5)
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.12.2-62B47A?style=flat-square)](https://www.minecraft.net/)
 [![Cleanroom](https://img.shields.io/badge/Cleanroom-0.7.16--alpha-4C9AFF?style=flat-square)](https://github.com/CleanroomMC/Cleanroom)
@@ -23,6 +23,12 @@
 - **低端机开箱即用**：独立 `低端机流畅启动-GreedyCraft-112.2.bat` 一键关闭光影、Better Foliage、PBR 法线/高光贴图与 4 个 PBR 材质包，首次运行自动备份标准配置，随时可无损还原
 
 ---
+
+## v1.3.5 便携快照、内嵌图集与 AE2 修复
+
+- **便携模型快照 + 内嵌默认图集布局**：StellarCore 改为按文件相对路径、字节长度与 CRC32 计算便携模型指纹（不受解压路径与时间戳影响），并在 JAR 中内嵌默认贴图布局。新路径首次解压（无本地 stitcher 缓存）实测直接命中 `23,454` 个模型快照与 `6,653` 个方块状态快照，`47,472` 张纹理 `0 extra` 仅耗时 `284 ms` 完成拼接；同机入口至主菜单实测降至 **152.96–168.53 秒**（约 2 分 33 秒至 2 分 48 秒）。
+- **AE2 兼容与方向同步修复**：修复 `AEBaseTile.writeToStream` 同步未初始化方向字段导致新建 Sky Stone Chest 异常的问题，并关闭 `ChunkTileEntityMapImprovements` 以恢复 AE2 空间 IO 对原版 Chunk `HashMap` 的兼容。
+- **启动器与发布校验加固**：启动器新增 `-VisibleWindow`、默认 2 秒连接/读取超时以防止老模组联网卡顿，修复 PowerShell 5.1 `-Wait` 退出码捕获；打包器强制校验 514 个生产模组及内嵌图集 SHA-256。[详细改动与实测记录](MIGRATION_LOG.md)
 
 ## v1.3.4 启动实测
 
@@ -52,7 +58,7 @@
 
 ### 方式一：下载便携整合包（推荐，解压即玩）
 
-1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.4-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
+1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.5-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
 2. 将解压目录放在自己有写入权限的位置。
 3. 根据你的电脑配置双击对应入口：
 

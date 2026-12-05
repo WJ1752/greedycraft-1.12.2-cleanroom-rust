@@ -1,5 +1,12 @@
 # GreedyCraft Cleanroom migration log
 
+## v1.3.5 便携模型快照、内嵌图集与 AE2 兼容
+
+- **StellarCore 便携模型指纹与内嵌默认图集布局**（见 `patches/stellarcore-atlas/`）：将目录资源指纹从绝对路径和修改时间改为相对路径、字节长度与 CRC32，并随发行模板附带验证后的 `stellarcore_vanilla_model_cache_ec23b6ee0c3ae775.dat`（23,454 项）与 `stellarcore_blockstate_cache_ec23b6ee0c3ae775.dat`（6,653 项）；在 `StellarCore-1.6.11.jar` 中内嵌经校验的默认图集布局 `gc112-default-atlas.dat`。新路径隔离副本在移除本地 `stellarcore_stitcher_cache_*.dat` 后启动，实测零失效命中上述全部模型与方块状态快照，并命中内嵌布局以 `284 ms` 完成全部 `47,472` 张纹理拼接（`cached + 0 extra`）。在 RTX 3070 Ti / 31.8 GiB 主机上，可见窗口入口到主菜单计时降至 **152.961–168.525 秒**（仍待独立重启冷启动复测）。
+- **AE2 方向同步与空间 IO 修复**（见 `patches/ae2-orientation/`）：修补 `appliedenergistics2-rv6-stable-7.jar` 的 `AEBaseTile.writeToStream`，改为调用已有的 `getUp()` / `getForward()` 避免新建 Sky Stone Chest 同步时因空字段抛出异常；在 `instance/game/config/stellar_core.cfg` 中设置 `B:ChunkTileEntityMapImprovements=false`，满足 AE2 rv6 空间 IO 对原版 Chunk `HashMap` 的要求。
+- **启动器与打包发布加固**：`scripts/launch-greedycraft-112.ps1` 增加 `-VisibleWindow` 与 `sun.net.client.defaultConnectTimeout=2000` / `defaultReadTimeout=2000` 防止老模组无超时联网阻塞，并修正 PowerShell 5.1 `-Wait` 退出码返回；`scripts/package-greedycraft-112.py` 与 `.github/workflows/release.yml` 增加 514 生产模组完整性检查、内嵌图集 SHA-256 校验与固定提交 SHA 归档。
+- **静态与实机功能结构验收**：514 个生产模组及快照通过静态二进制审计（`benchmarks/mixed-factory/results/static-binaries-2026-12-05.json`）。在 05–07 轮 192 项（188 PASS）基础上，本版在全新可见隔离实例对 49 项增量/复测队列（含新接入的 `LogisticsCoverage` 6 项）完成实机运行（`benchmarks/mixed-factory/results/v1.3.5-targeted-qa.json`，退出码 0，`SUITES_FINISHED` 与 `END` 完整，`JEI_SEARCH` PASS），取得 **32 PASS / 17 FAIL**；剩余 17 项为新探针夹具或待补充验证项（见 `benchmarks/mixed-factory/结构验收清单.md`），其中 `patches/customloadingscreen-race/PatchTextFontPreload.java` 仅作为静态校验过的候选源码保留，本版未改动 `CustomLoadingScreen` 生产 JAR。
+
 ## v1.3.4 客户端启动
 
 在 Windows x64、31.8 GiB 内存、RTX 3070 Ti 的同一台主机上，标准画质使用 16 个材质包、默认关闭光影，并复用上次生成的图集。计时从启动入口到游戏主菜单首次响应客户端 tick，包含 Java 探测和 Rust 预检。v1.3.3 基线为 189.986 秒。v1.3.4 候选较快的一轮为 176.510 秒，相差 13.476 秒（约 7.1%）。

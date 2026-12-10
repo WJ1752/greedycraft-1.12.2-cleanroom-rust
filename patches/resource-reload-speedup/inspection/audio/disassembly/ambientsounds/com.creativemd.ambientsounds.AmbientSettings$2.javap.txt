@@ -1,0 +1,237 @@
+Source JAR: instance\game\mods\AmbientSounds_v3.1.5_mc1.12.2.jar
+Class input: com.creativemd.ambientsounds.AmbientSettings$2
+Command options: javap -c -p -s
+
+Compiled from "AmbientSettings.java"
+class com.creativemd.ambientsounds.AmbientSettings$2 implements net.minecraftforge.fml.client.config.IConfigElement {
+  double value;
+    descriptor: D
+
+  final com.creativemd.ambientsounds.AmbientSound val$sound;
+    descriptor: Lcom/creativemd/ambientsounds/AmbientSound;
+
+  final com.creativemd.ambientsounds.AmbientSettings this$0;
+    descriptor: Lcom/creativemd/ambientsounds/AmbientSettings;
+
+  com.creativemd.ambientsounds.AmbientSettings$2(com.creativemd.ambientsounds.AmbientSettings, com.creativemd.ambientsounds.AmbientSound);
+    descriptor: (Lcom/creativemd/ambientsounds/AmbientSettings;Lcom/creativemd/ambientsounds/AmbientSound;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #35                 // Field this$0:Lcom/creativemd/ambientsounds/AmbientSettings;
+       5: aload_0
+       6: aload_2
+       7: putfield      #37                 // Field val$sound:Lcom/creativemd/ambientsounds/AmbientSound;
+      10: aload_0
+      11: invokespecial #40                 // Method java/lang/Object."<init>":()V
+      14: aload_0
+      15: aload_0
+      16: getfield      #37                 // Field val$sound:Lcom/creativemd/ambientsounds/AmbientSound;
+      19: getfield      #45                 // Field com/creativemd/ambientsounds/AmbientSound.volumeSetting:D
+      22: putfield      #47                 // Field value:D
+      25: return
+
+  public boolean showInGui();
+    descriptor: ()Z
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public void setToDefault();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: dconst_1
+       2: putfield      #47                 // Field value:D
+       5: return
+
+  public void set(java.lang.Object[]);
+    descriptor: ([Ljava/lang/Object;)V
+    Code:
+       0: return
+
+  public void set(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field val$sound:Lcom/creativemd/ambientsounds/AmbientSound;
+       4: aload_1
+       5: checkcast     #59                 // class java/lang/Double
+       8: invokevirtual #63                 // Method java/lang/Double.doubleValue:()D
+      11: putfield      #45                 // Field com/creativemd/ambientsounds/AmbientSound.volumeSetting:D
+      14: getstatic     #69                 // Field com/creativemd/ambientsounds/AmbientSounds.config:Lnet/minecraftforge/common/config/Configuration;
+      17: invokevirtual #74                 // Method net/minecraftforge/common/config/Configuration.load:()V
+      20: getstatic     #69                 // Field com/creativemd/ambientsounds/AmbientSounds.config:Lnet/minecraftforge/common/config/Configuration;
+      23: ldc           #76                 // String volume
+      25: aload_0
+      26: getfield      #37                 // Field val$sound:Lcom/creativemd/ambientsounds/AmbientSound;
+      29: getfield      #80                 // Field com/creativemd/ambientsounds/AmbientSound.fullName:Ljava/lang/String;
+      32: iconst_1
+      33: invokevirtual #84                 // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;I)Lnet/minecraftforge/common/config/Property;
+      36: aload_0
+      37: getfield      #37                 // Field val$sound:Lcom/creativemd/ambientsounds/AmbientSound;
+      40: getfield      #45                 // Field com/creativemd/ambientsounds/AmbientSound.volumeSetting:D
+      43: invokevirtual #89                 // Method net/minecraftforge/common/config/Property.set:(D)V
+      46: getstatic     #69                 // Field com/creativemd/ambientsounds/AmbientSounds.config:Lnet/minecraftforge/common/config/Configuration;
+      49: invokevirtual #92                 // Method net/minecraftforge/common/config/Configuration.save:()V
+      52: aload_0
+      53: aload_1
+      54: checkcast     #59                 // class java/lang/Double
+      57: invokevirtual #63                 // Method java/lang/Double.doubleValue:()D
+      60: putfield      #47                 // Field value:D
+      63: return
+
+  public boolean requiresWorldRestart();
+    descriptor: ()Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean requiresMcRestart();
+    descriptor: ()Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean isProperty();
+    descriptor: ()Z
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public boolean isListLengthFixed();
+    descriptor: ()Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean isList();
+    descriptor: ()Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean isDefault();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field value:D
+       4: dconst_1
+       5: dcmpl
+       6: ifne          13
+       9: iconst_1
+      10: goto          14
+      13: iconst_0
+      14: ireturn
+
+  public java.util.regex.Pattern getValidationPattern();
+    descriptor: ()Ljava/util/regex/Pattern;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public java.lang.String[] getValidValues();
+    descriptor: ()[Ljava/lang/String;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public net.minecraftforge.fml.client.config.ConfigGuiType getType();
+    descriptor: ()Lnet/minecraftforge/fml/client/config/ConfigGuiType;
+    Code:
+       0: getstatic     #111                // Field net/minecraftforge/fml/client/config/ConfigGuiType.DOUBLE:Lnet/minecraftforge/fml/client/config/ConfigGuiType;
+       3: areturn
+
+  public java.lang.String getQualifiedName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field val$sound:Lcom/creativemd/ambientsounds/AmbientSound;
+       4: getfield      #80                 // Field com/creativemd/ambientsounds/AmbientSound.fullName:Ljava/lang/String;
+       7: areturn
+
+  public java.lang.Object getMinValue();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+       0: iconst_0
+       1: invokestatic  #122                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       4: areturn
+
+  public java.lang.Object getMaxValue();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+       0: iconst_1
+       1: invokestatic  #122                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       4: areturn
+
+  public int getMaxListLength();
+    descriptor: ()I
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public java.lang.Object[] getList();
+    descriptor: ()[Ljava/lang/Object;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public java.lang.String getLanguageKey();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field val$sound:Lcom/creativemd/ambientsounds/AmbientSound;
+       4: getfield      #80                 // Field com/creativemd/ambientsounds/AmbientSound.fullName:Ljava/lang/String;
+       7: areturn
+
+  public java.lang.Object[] getDefaults();
+    descriptor: ()[Ljava/lang/Object;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public java.lang.Object getDefault();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+       0: iconst_1
+       1: invokestatic  #122                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       4: areturn
+
+  public java.lang.Class<? extends net.minecraftforge.fml.client.config.GuiConfigEntries$IConfigEntry> getConfigEntryClass();
+    descriptor: ()Ljava/lang/Class;
+    Code:
+       0: ldc           #24                 // class net/minecraftforge/fml/client/config/GuiConfigEntries$NumberSliderEntry
+       2: areturn
+
+  public java.lang.String getComment();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: ldc           #135                // String
+       2: areturn
+
+  public java.util.List<net.minecraftforge.fml.client.config.IConfigElement> getChildElements();
+    descriptor: ()Ljava/util/List;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public java.lang.Class<? extends net.minecraftforge.fml.client.config.GuiEditArrayEntries$IArrayEntry> getArrayEntryClass();
+    descriptor: ()Ljava/lang/Class;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public java.lang.Object get();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field value:D
+       4: invokestatic  #141                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       7: areturn
+}

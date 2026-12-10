@@ -1,0 +1,266 @@
+Compiled from "EntityMirror.java"
+public class com.mrcrayfish.furniture.entity.EntityMirror extends net.minecraft.entity.Entity {
+  private net.minecraft.client.Minecraft mc;
+    descriptor: Lnet/minecraft/client/Minecraft;
+
+  private int facing;
+    descriptor: I
+
+  public boolean rendering;
+    descriptor: Z
+
+  public com.mrcrayfish.furniture.entity.EntityMirror(net.minecraft.world.World);
+    descriptor: (Lnet/minecraft/world/World;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #19                 // Method net/minecraft/entity/Entity."<init>":(Lnet/minecraft/world/World;)V
+       5: aload_0
+       6: invokestatic  #25                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       9: putfield      #27                 // Field mc:Lnet/minecraft/client/Minecraft;
+      12: return
+
+  public com.mrcrayfish.furniture.entity.EntityMirror(net.minecraft.world.World, double, double, double, net.minecraft.util.EnumFacing);
+    descriptor: (Lnet/minecraft/world/World;DDDLnet/minecraft/util/EnumFacing;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #19                 // Method net/minecraft/entity/Entity."<init>":(Lnet/minecraft/world/World;)V
+       5: aload_0
+       6: invokestatic  #25                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       9: putfield      #27                 // Field mc:Lnet/minecraft/client/Minecraft;
+      12: aload_0
+      13: aload         8
+      15: invokevirtual #38                 // Method net/minecraft/util/EnumFacing.func_176736_b:()I
+      18: putfield      #40                 // Field facing:I
+      21: aload_0
+      22: iconst_1
+      23: putfield      #43                 // Field field_70145_X:Z
+      26: aload_0
+      27: ldc           #44                 // float 0.001f
+      29: putfield      #48                 // Field field_70131_O:F
+      32: aload_0
+      33: ldc           #44                 // float 0.001f
+      35: putfield      #51                 // Field field_70130_N:F
+      38: aload_0
+      39: dload_2
+      40: dload         4
+      42: dload         6
+      44: aload         8
+      46: invokevirtual #38                 // Method net/minecraft/util/EnumFacing.func_176736_b:()I
+      49: invokevirtual #55                 // Method setPostionConsideringRotation:(DDDI)V
+      52: return
+
+  public void setPostionConsideringRotation(double, double, double, int);
+    descriptor: (DDDI)V
+    Code:
+       0: ldc2_w        #61                 // double -0.43d
+       3: dstore        8
+       5: iload         7
+       7: tableswitch   { // 0 to 3
+
+                     0: 46
+
+                     1: 64
+
+                     2: 36
+
+                     3: 56
+               default: 69
+          }
+      36: dload         5
+      38: dload         8
+      40: dadd
+      41: dstore        5
+      43: goto          69
+      46: dload         5
+      48: dload         8
+      50: dsub
+      51: dstore        5
+      53: goto          69
+      56: dload_1
+      57: dload         8
+      59: dsub
+      60: dstore_1
+      61: goto          69
+      64: dload_1
+      65: dload         8
+      67: dadd
+      68: dstore_1
+      69: aload_0
+      70: dload_1
+      71: ldc2_w        #63                 // double 0.5d
+      74: dadd
+      75: dload_3
+      76: ldc2_w        #63                 // double 0.5d
+      79: dadd
+      80: dload         5
+      82: ldc2_w        #63                 // double 0.5d
+      85: dadd
+      86: invokevirtual #68                 // Method func_70107_b:(DDD)V
+      89: return
+
+  protected void func_70088_a();
+    descriptor: ()V
+    Code:
+       0: return
+
+  public void func_70071_h_();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #75                 // Method net/minecraft/entity/Entity.func_70071_h_:()V
+       4: aload_0
+       5: getfield      #77                 // Field rendering:Z
+       8: ifeq          252
+      11: aload_0
+      12: getfield      #80                 // Field field_70161_v:D
+      15: aload_0
+      16: getfield      #27                 // Field mc:Lnet/minecraft/client/Minecraft;
+      19: getfield      #84                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+      22: getfield      #87                 // Field net/minecraft/client/entity/EntityPlayerSP.field_70161_v:D
+      25: dsub
+      26: dstore_1
+      27: aload_0
+      28: getfield      #90                 // Field field_70165_t:D
+      31: aload_0
+      32: getfield      #27                 // Field mc:Lnet/minecraft/client/Minecraft;
+      35: getfield      #84                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+      38: getfield      #91                 // Field net/minecraft/client/entity/EntityPlayerSP.field_70165_t:D
+      41: dsub
+      42: dstore_3
+      43: dload_1
+      44: dload_3
+      45: invokestatic  #97                 // Method java/lang/Math.atan2:(DD)D
+      48: ldc2_w        #98                 // double 57.29577951308232d
+      51: dmul
+      52: dstore        5
+      54: aload_0
+      55: getfield      #40                 // Field facing:I
+      58: iconst_1
+      59: if_icmpne     87
+      62: dload         5
+      64: ldc2_w        #100                // double 90.0d
+      67: dsub
+      68: dstore        5
+      70: dload         5
+      72: ldc2_w        #102                // double -180.0d
+      75: dcmpg
+      76: ifgt          87
+      79: ldc2_w        #104                // double 360.0d
+      82: dload         5
+      84: dadd
+      85: dstore        5
+      87: aload_0
+      88: getfield      #40                 // Field facing:I
+      91: iconst_1
+      92: if_icmple     113
+      95: dload         5
+      97: ldc2_w        #104                // double 360.0d
+     100: aload_0
+     101: getfield      #40                 // Field facing:I
+     104: i2d
+     105: ldc2_w        #100                // double 90.0d
+     108: dmul
+     109: dsub
+     110: dadd
+     111: dstore        5
+     113: dload         5
+     115: ldc2_w        #106                // double 135.0d
+     118: dcmpl
+     119: iflt          127
+     122: ldc2_w        #106                // double 135.0d
+     125: dstore        5
+     127: dload         5
+     129: ldc2_w        #108                // double 45.0d
+     132: dcmpg
+     133: ifgt          141
+     136: ldc2_w        #108                // double 45.0d
+     139: dstore        5
+     141: aload_0
+     142: ldc           #110                // float -90.0f
+     144: aload_0
+     145: getfield      #40                 // Field facing:I
+     148: i2f
+     149: ldc           #111                // float 90.0f
+     151: fmul
+     152: fadd
+     153: f2d
+     154: dload         5
+     156: dsub
+     157: d2f
+     158: putfield      #114                // Field field_70177_z:F
+     161: aload_0
+     162: aload_0
+     163: getfield      #27                 // Field mc:Lnet/minecraft/client/Minecraft;
+     166: getfield      #84                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     169: invokevirtual #118                // Method func_70032_d:(Lnet/minecraft/entity/Entity;)F
+     172: f2d
+     173: dstore        7
+     175: aload_0
+     176: getfield      #27                 // Field mc:Lnet/minecraft/client/Minecraft;
+     179: getfield      #84                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     182: invokevirtual #122                // Method net/minecraft/client/entity/EntityPlayerSP.func_70047_e:()F
+     185: f2d
+     186: aload_0
+     187: getfield      #27                 // Field mc:Lnet/minecraft/client/Minecraft;
+     190: getfield      #84                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     193: getfield      #125                // Field net/minecraft/client/entity/EntityPlayerSP.field_70163_u:D
+     196: dadd
+     197: aload_0
+     198: getfield      #126                // Field field_70163_u:D
+     201: dsub
+     202: dstore        9
+     204: dload         9
+     206: dload         7
+     208: invokestatic  #97                 // Method java/lang/Math.atan2:(DD)D
+     211: ldc2_w        #98                 // double 57.29577951308232d
+     214: dmul
+     215: dstore        11
+     217: dload         11
+     219: ldc2_w        #108                // double 45.0d
+     222: dcmpl
+     223: ifle          231
+     226: ldc2_w        #108                // double 45.0d
+     229: dstore        11
+     231: dload         11
+     233: ldc2_w        #127                // double -45.0d
+     236: dcmpg
+     237: ifge          245
+     240: ldc2_w        #127                // double -45.0d
+     243: dstore        11
+     245: aload_0
+     246: dload         11
+     248: d2f
+     249: putfield      #131                // Field field_70125_A:F
+     252: aload_0
+     253: getfield      #134                // Field field_70170_p:Lnet/minecraft/world/World;
+     256: aload_0
+     257: invokevirtual #138                // Method func_180425_c:()Lnet/minecraft/util/math/BlockPos;
+     260: invokevirtual #143                // Method net/minecraft/util/math/BlockPos.func_177977_b:()Lnet/minecraft/util/math/BlockPos;
+     263: invokevirtual #149                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+     266: invokeinterface #155,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+     271: instanceof    #157                // class com/mrcrayfish/furniture/blocks/BlockMirror
+     274: ifne          285
+     277: aload_0
+     278: invokestatic  #163                // Method com/mrcrayfish/furniture/render/tileentity/MirrorRenderer.removeRegisteredMirror:(Lcom/mrcrayfish/furniture/entity/EntityMirror;)V
+     281: aload_0
+     282: invokevirtual #166                // Method func_70106_y:()V
+     285: return
+
+  public boolean shouldRenderInPass(int);
+    descriptor: (I)Z
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  protected void func_70037_a(net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;)V
+    Code:
+       0: return
+
+  protected void func_70014_b(net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;)V
+    Code:
+       0: return
+}

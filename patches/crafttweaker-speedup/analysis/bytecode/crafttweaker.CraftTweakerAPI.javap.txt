@@ -1,0 +1,512 @@
+Compiled from "CraftTweakerAPI.java"
+public class crafttweaker.CraftTweakerAPI {
+  public static final crafttweaker.runtime.ITweaker tweaker;
+    descriptor: Lcrafttweaker/runtime/ITweaker;
+
+  public static final crafttweaker.api.event.IEventManager events;
+    descriptor: Lcrafttweaker/api/event/IEventManager;
+
+  public static crafttweaker.api.oredict.IOreDict oreDict;
+    descriptor: Lcrafttweaker/api/oredict/IOreDict;
+
+  public static crafttweaker.api.recipes.IRecipeManager recipes;
+    descriptor: Lcrafttweaker/api/recipes/IRecipeManager;
+
+  public static crafttweaker.api.recipes.IFurnaceManager furnace;
+    descriptor: Lcrafttweaker/api/recipes/IFurnaceManager;
+
+  public static crafttweaker.api.server.IServer server;
+    descriptor: Lcrafttweaker/api/server/IServer;
+
+  public static crafttweaker.api.client.IClient client;
+    descriptor: Lcrafttweaker/api/client/IClient;
+
+  public static crafttweaker.api.game.IGame game;
+    descriptor: Lcrafttweaker/api/game/IGame;
+
+  public static crafttweaker.api.mods.ILoadedMods loadedMods;
+    descriptor: Lcrafttweaker/api/mods/ILoadedMods;
+
+  public static crafttweaker.api.formatting.IFormatter format;
+    descriptor: Lcrafttweaker/api/formatting/IFormatter;
+
+  public static crafttweaker.api.vanilla.IVanilla vanilla;
+    descriptor: Lcrafttweaker/api/vanilla/IVanilla;
+
+  public static crafttweaker.api.item.IItemUtils itemUtils;
+    descriptor: Lcrafttweaker/api/item/IItemUtils;
+
+  public static crafttweaker.api.recipes.IBrewingManager brewingManager;
+    descriptor: Lcrafttweaker/api/recipes/IBrewingManager;
+
+  private static crafttweaker.util.SuppressErrorFlag suppressErrorFlag;
+    descriptor: Lcrafttweaker/util/SuppressErrorFlag;
+
+  public static boolean ENABLE_SEARCH_TREE_RECALCULATION;
+    descriptor: Z
+
+  public static boolean profile;
+    descriptor: Z
+
+  private crafttweaker.CraftTweakerAPI();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static crafttweaker.runtime.ILogger getLogger();
+    descriptor: ()Lcrafttweaker/runtime/ILogger;
+    Code:
+         0: getstatic     #2                  // Field crafttweaker/CrafttweakerImplementationAPI.logger:Lcrafttweaker/api/logger/MTLogger;
+         3: areturn
+
+  public static void apply(crafttweaker.IAction);
+    descriptor: (Lcrafttweaker/IAction;)V
+    Code:
+         0: lconst_0
+         1: lstore_1
+         2: getstatic     #3                  // Field profile:Z
+         5: ifeq          12
+         8: invokestatic  #4                  // Method java/lang/System.nanoTime:()J
+        11: lstore_1
+        12: getstatic     #5                  // Field tweaker:Lcrafttweaker/runtime/ITweaker;
+        15: aload_0
+        16: invokeinterface #6,  2            // InterfaceMethod crafttweaker/runtime/ITweaker.apply:(Lcrafttweaker/IAction;)V
+        21: getstatic     #3                  // Field profile:Z
+        24: ifeq          63
+        27: new           #7                  // class java/lang/StringBuilder
+        30: dup
+        31: invokespecial #8                  // Method java/lang/StringBuilder."<init>":()V
+        34: ldc           #9                  // String Took
+        36: invokevirtual #10                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        39: invokestatic  #4                  // Method java/lang/System.nanoTime:()J
+        42: lload_1
+        43: lsub
+        44: l2d
+        45: ldc2_w        #11                 // double 1000000.0d
+        48: ddiv
+        49: invokevirtual #13                 // Method java/lang/StringBuilder.append:(D)Ljava/lang/StringBuilder;
+        52: ldc           #14                 // String  ms
+        54: invokevirtual #10                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        57: invokevirtual #15                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        60: invokestatic  #16                 // Method logInfo:(Ljava/lang/String;)V
+        63: return
+
+  public static void logCommand(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: invokestatic  #17                 // Method getLogger:()Lcrafttweaker/runtime/ILogger;
+         3: aload_0
+         4: invokeinterface #18,  2           // InterfaceMethod crafttweaker/runtime/ILogger.logCommand:(Ljava/lang/String;)V
+         9: return
+
+  public static void logInfo(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: invokestatic  #17                 // Method getLogger:()Lcrafttweaker/runtime/ILogger;
+         3: aload_0
+         4: invokeinterface #19,  2           // InterfaceMethod crafttweaker/runtime/ILogger.logInfo:(Ljava/lang/String;)V
+         9: return
+
+  public static void logWarning(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: invokestatic  #17                 // Method getLogger:()Lcrafttweaker/runtime/ILogger;
+         3: aload_0
+         4: invokeinterface #20,  2           // InterfaceMethod crafttweaker/runtime/ILogger.logWarning:(Ljava/lang/String;)V
+         9: return
+
+  public static void logError(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: invokestatic  #17                 // Method getLogger:()Lcrafttweaker/runtime/ILogger;
+         3: aload_0
+         4: invokeinterface #21,  2           // InterfaceMethod crafttweaker/runtime/ILogger.logError:(Ljava/lang/String;)V
+         9: return
+
+  public static void logError(java.lang.String, java.lang.Throwable);
+    descriptor: (Ljava/lang/String;Ljava/lang/Throwable;)V
+    Code:
+         0: invokestatic  #17                 // Method getLogger:()Lcrafttweaker/runtime/ILogger;
+         3: aload_0
+         4: aload_1
+         5: invokeinterface #22,  3           // InterfaceMethod crafttweaker/runtime/ILogger.logError:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        10: return
+
+  public static void logDefault(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: invokestatic  #17                 // Method getLogger:()Lcrafttweaker/runtime/ILogger;
+         3: aload_0
+         4: invokeinterface #23,  2           // InterfaceMethod crafttweaker/runtime/ILogger.logDefault:(Ljava/lang/String;)V
+         9: return
+
+  public static void setSuppressErrorFlag(crafttweaker.util.SuppressErrorFlag);
+    descriptor: (Lcrafttweaker/util/SuppressErrorFlag;)V
+    Code:
+         0: getstatic     #24                 // Field suppressErrorFlag:Lcrafttweaker/util/SuppressErrorFlag;
+         3: invokevirtual #25                 // Method crafttweaker/util/SuppressErrorFlag.isForced:()Z
+         6: ifeq          10
+         9: return
+        10: aload_0
+        11: putstatic     #24                 // Field suppressErrorFlag:Lcrafttweaker/util/SuppressErrorFlag;
+        14: return
+
+  public static boolean isSuppressingErrors();
+    descriptor: ()Z
+    Code:
+         0: getstatic     #24                 // Field suppressErrorFlag:Lcrafttweaker/util/SuppressErrorFlag;
+         3: invokevirtual #26                 // Method crafttweaker/util/SuppressErrorFlag.isSuppressingErrors:()Z
+         6: ireturn
+
+  public static boolean isSuppressingWarnings();
+    descriptor: ()Z
+    Code:
+         0: getstatic     #24                 // Field suppressErrorFlag:Lcrafttweaker/util/SuppressErrorFlag;
+         3: invokevirtual #27                 // Method crafttweaker/util/SuppressErrorFlag.isSuppressingWarnings:()Z
+         6: ireturn
+
+  public static void registerClass(java.lang.Class<?>);
+    descriptor: (Ljava/lang/Class;)V
+    Code:
+         0: iconst_0
+         1: istore_1
+         2: aload_0
+         3: invokevirtual #28                 // Method java/lang/Class.getAnnotations:()[Ljava/lang/annotation/Annotation;
+         6: astore_2
+         7: aload_2
+         8: arraylength
+         9: istore_3
+        10: iconst_0
+        11: istore        4
+        13: iload         4
+        15: iload_3
+        16: if_icmpge     114
+        19: aload_2
+        20: iload         4
+        22: aaload
+        23: astore        5
+        25: aload         5
+        27: instanceof    #29                 // class stanhebben/zenscript/annotations/ZenExpansion
+        30: ifeq          39
+        33: aload_0
+        34: invokestatic  #30                 // Method crafttweaker/zenscript/GlobalRegistry.registerExpansion:(Ljava/lang/Class;)V
+        37: iconst_1
+        38: istore_1
+        39: aload         5
+        41: instanceof    #31                 // class stanhebben/zenscript/annotations/ZenClass
+        44: ifeq          53
+        47: aload_0
+        48: invokestatic  #32                 // Method crafttweaker/zenscript/GlobalRegistry.registerNativeClass:(Ljava/lang/Class;)V
+        51: iconst_1
+        52: istore_1
+        53: aload         5
+        55: instanceof    #33                 // class crafttweaker/annotations/BracketHandler
+        58: ifeq          108
+        61: ldc           #34                 // class crafttweaker/zenscript/IBracketHandler
+        63: aload_0
+        64: invokevirtual #35                 // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+        67: ifeq          108
+        70: aload_0
+        71: invokevirtual #36                 // Method java/lang/Class.newInstance:()Ljava/lang/Object;
+        74: checkcast     #34                 // class crafttweaker/zenscript/IBracketHandler
+        77: astore        6
+        79: aload         6
+        81: invokestatic  #37                 // Method registerBracketHandler:(Lcrafttweaker/zenscript/IBracketHandler;)V
+        84: goto          106
+        87: astore        6
+        89: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+        91: invokevirtual #41                 // Method java/lang/Class.getName:()Ljava/lang/String;
+        94: invokestatic  #42                 // Method java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;
+        97: getstatic     #43                 // Field java/util/logging/Level.SEVERE:Ljava/util/logging/Level;
+       100: aconst_null
+       101: aload         6
+       103: invokevirtual #44                 // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Throwable;)V
+       106: iconst_1
+       107: istore_1
+       108: iinc          4, 1
+       111: goto          13
+       114: iload_1
+       115: ifeq          203
+       118: aload_0
+       119: invokevirtual #45                 // Method java/lang/Class.getDeclaredMethods:()[Ljava/lang/reflect/Method;
+       122: astore_2
+       123: aload_2
+       124: arraylength
+       125: istore_3
+       126: iconst_0
+       127: istore        4
+       129: iload         4
+       131: iload_3
+       132: if_icmpge     203
+       135: aload_2
+       136: iload         4
+       138: aaload
+       139: astore        5
+       141: aload         5
+       143: invokevirtual #46                 // Method java/lang/reflect/Method.getModifiers:()I
+       146: invokestatic  #47                 // Method java/lang/reflect/Modifier.isStatic:(I)Z
+       149: ifeq          197
+       152: aload         5
+       154: invokevirtual #46                 // Method java/lang/reflect/Method.getModifiers:()I
+       157: invokestatic  #48                 // Method java/lang/reflect/Modifier.isPublic:(I)Z
+       160: ifne          166
+       163: goto          197
+       166: aload         5
+       168: ldc           #49                 // class crafttweaker/annotations/OnRegister
+       170: invokevirtual #50                 // Method java/lang/reflect/Method.isAnnotationPresent:(Ljava/lang/Class;)Z
+       173: ifeq          197
+       176: aload         5
+       178: aconst_null
+       179: iconst_0
+       180: anewarray     #51                 // class java/lang/Object
+       183: invokevirtual #52                 // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+       186: pop
+       187: goto          197
+       190: astore        6
+       192: aload         6
+       194: invokevirtual #54                 // Method java/lang/ReflectiveOperationException.printStackTrace:()V
+       197: iinc          4, 1
+       200: goto          129
+       203: return
+      Exception table:
+         from    to  target type
+            70    84    87   Class java/lang/InstantiationException
+            70    84    87   Class java/lang/IllegalAccessException
+           176   187   190   Class java/lang/IllegalAccessException
+           176   187   190   Class java/lang/reflect/InvocationTargetException
+
+  public static void registerGlobalSymbol(java.lang.String, stanhebben.zenscript.symbols.IZenSymbol);
+    descriptor: (Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #55                 // Method crafttweaker/zenscript/GlobalRegistry.registerGlobal:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+         5: return
+
+  public static void registerBracketHandler(crafttweaker.zenscript.IBracketHandler);
+    descriptor: (Lcrafttweaker/zenscript/IBracketHandler;)V
+    Code:
+         0: aload_0
+         1: invokestatic  #56                 // Method crafttweaker/zenscript/GlobalRegistry.registerBracketHandler:(Lcrafttweaker/zenscript/IBracketHandler;)V
+         4: return
+
+  public static stanhebben.zenscript.symbols.IZenSymbol getJavaStaticMethodSymbol(java.lang.Class<?>, java.lang.String, java.lang.Class<?>...);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Lstanhebben/zenscript/symbols/IZenSymbol;
+    Code:
+         0: invokestatic  #57                 // Method crafttweaker/zenscript/GlobalRegistry.getTypes:()Lstanhebben/zenscript/compiler/TypeRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokestatic  #58                 // Method stanhebben/zenscript/type/natives/JavaMethod.get:(Lstanhebben/zenscript/compiler/ITypeRegistry;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+         9: astore_3
+        10: new           #59                 // class stanhebben/zenscript/symbols/SymbolJavaStaticMethod
+        13: dup
+        14: aload_3
+        15: invokespecial #60                 // Method stanhebben/zenscript/symbols/SymbolJavaStaticMethod."<init>":(Lstanhebben/zenscript/type/natives/IJavaMethod;)V
+        18: areturn
+
+  public static stanhebben.zenscript.symbols.IZenSymbol getJavaStaticGetterSymbol(java.lang.Class<? extends crafttweaker.CraftTweakerAPI>, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+    Code:
+         0: invokestatic  #57                 // Method crafttweaker/zenscript/GlobalRegistry.getTypes:()Lstanhebben/zenscript/compiler/TypeRegistry;
+         3: aload_0
+         4: aload_1
+         5: iconst_0
+         6: anewarray     #61                 // class java/lang/Class
+         9: invokestatic  #58                 // Method stanhebben/zenscript/type/natives/JavaMethod.get:(Lstanhebben/zenscript/compiler/ITypeRegistry;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+        12: astore_2
+        13: new           #62                 // class stanhebben/zenscript/symbols/SymbolJavaStaticGetter
+        16: dup
+        17: aload_2
+        18: invokespecial #63                 // Method stanhebben/zenscript/symbols/SymbolJavaStaticGetter."<init>":(Lstanhebben/zenscript/type/natives/IJavaMethod;)V
+        21: areturn
+
+  public static stanhebben.zenscript.symbols.IZenSymbol getJavaStaticFieldSymbol(java.lang.Class<?>, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #64                 // Method java/lang/Class.getField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+         5: astore_2
+         6: new           #65                 // class stanhebben/zenscript/symbols/SymbolJavaStaticField
+         9: dup
+        10: aload_0
+        11: aload_2
+        12: invokestatic  #57                 // Method crafttweaker/zenscript/GlobalRegistry.getTypes:()Lstanhebben/zenscript/compiler/TypeRegistry;
+        15: invokespecial #66                 // Method stanhebben/zenscript/symbols/SymbolJavaStaticField."<init>":(Ljava/lang/Class;Ljava/lang/reflect/Field;Lstanhebben/zenscript/compiler/ITypeRegistry;)V
+        18: areturn
+        19: astore_2
+        20: aconst_null
+        21: areturn
+      Exception table:
+         from    to  target type
+             0    18    19   Class java/lang/NoSuchFieldException
+             0    18    19   Class java/lang/SecurityException
+
+  public static stanhebben.zenscript.type.natives.IJavaMethod getJavaMethod(java.lang.Class<? extends crafttweaker.zenscript.IBracketHandler>, java.lang.String, java.lang.Class<?>...);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+    Code:
+         0: invokestatic  #57                 // Method crafttweaker/zenscript/GlobalRegistry.getTypes:()Lstanhebben/zenscript/compiler/TypeRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokestatic  #58                 // Method stanhebben/zenscript/type/natives/JavaMethod.get:(Lstanhebben/zenscript/compiler/ITypeRegistry;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+         9: areturn
+
+  public static java.lang.String getScriptFileAndLine();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: invokestatic  #69                 // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+         3: invokevirtual #70                 // Method java/lang/Thread.getStackTrace:()[Ljava/lang/StackTraceElement;
+         6: invokestatic  #71                 // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+         9: invokedynamic #72,  0             // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+        14: invokeinterface #73,  2           // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        19: invokeinterface #74,  1           // InterfaceMethod java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+        24: invokedynamic #75,  0             // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+        29: invokevirtual #76                 // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        32: ldc           #77                 // String <?>
+        34: invokevirtual #78                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        37: checkcast     #79                 // class java/lang/String
+        40: areturn
+
+  private static java.lang.String lambda$getScriptFileAndLine$1(java.lang.StackTraceElement);
+    descriptor: (Ljava/lang/StackTraceElement;)Ljava/lang/String;
+    Code:
+         0: new           #7                  // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #8                  // Method java/lang/StringBuilder."<init>":()V
+         7: aload_0
+         8: invokevirtual #80                 // Method java/lang/StackTraceElement.getFileName:()Ljava/lang/String;
+        11: invokevirtual #10                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        14: ldc           #81                 // String :
+        16: invokevirtual #10                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: aload_0
+        20: invokevirtual #82                 // Method java/lang/StackTraceElement.getLineNumber:()I
+        23: invokevirtual #83                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+        26: invokevirtual #15                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        29: areturn
+
+  private static boolean lambda$getScriptFileAndLine$0(java.lang.StackTraceElement);
+    descriptor: (Ljava/lang/StackTraceElement;)Z
+    Code:
+         0: aload_0
+         1: ifnull        27
+         4: aload_0
+         5: invokevirtual #80                 // Method java/lang/StackTraceElement.getFileName:()Ljava/lang/String;
+         8: ifnull        27
+        11: aload_0
+        12: invokevirtual #80                 // Method java/lang/StackTraceElement.getFileName:()Ljava/lang/String;
+        15: ldc           #84                 // String .zs
+        17: invokevirtual #85                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        20: ifeq          27
+        23: iconst_1
+        24: goto          28
+        27: iconst_0
+        28: ireturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #86                 // class crafttweaker/runtime/CrTTweaker
+         3: dup
+         4: invokespecial #87                 // Method crafttweaker/runtime/CrTTweaker."<init>":()V
+         7: putstatic     #5                  // Field tweaker:Lcrafttweaker/runtime/ITweaker;
+        10: getstatic     #88                 // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        13: putstatic     #89                 // Field events:Lcrafttweaker/api/event/IEventManager;
+        16: aconst_null
+        17: putstatic     #90                 // Field oreDict:Lcrafttweaker/api/oredict/IOreDict;
+        20: aconst_null
+        21: putstatic     #91                 // Field recipes:Lcrafttweaker/api/recipes/IRecipeManager;
+        24: aconst_null
+        25: putstatic     #92                 // Field furnace:Lcrafttweaker/api/recipes/IFurnaceManager;
+        28: aconst_null
+        29: putstatic     #93                 // Field server:Lcrafttweaker/api/server/IServer;
+        32: aconst_null
+        33: putstatic     #94                 // Field client:Lcrafttweaker/api/client/IClient;
+        36: aconst_null
+        37: putstatic     #95                 // Field game:Lcrafttweaker/api/game/IGame;
+        40: aconst_null
+        41: putstatic     #96                 // Field loadedMods:Lcrafttweaker/api/mods/ILoadedMods;
+        44: aconst_null
+        45: putstatic     #97                 // Field format:Lcrafttweaker/api/formatting/IFormatter;
+        48: aconst_null
+        49: putstatic     #98                 // Field vanilla:Lcrafttweaker/api/vanilla/IVanilla;
+        52: aconst_null
+        53: putstatic     #99                 // Field itemUtils:Lcrafttweaker/api/item/IItemUtils;
+        56: aconst_null
+        57: putstatic     #100                // Field brewingManager:Lcrafttweaker/api/recipes/IBrewingManager;
+        60: getstatic     #101                // Field crafttweaker/util/SuppressErrorFlag.DEFAULT:Lcrafttweaker/util/SuppressErrorFlag;
+        63: putstatic     #24                 // Field suppressErrorFlag:Lcrafttweaker/util/SuppressErrorFlag;
+        66: iconst_1
+        67: putstatic     #102                // Field ENABLE_SEARCH_TREE_RECALCULATION:Z
+        70: iconst_0
+        71: putstatic     #3                  // Field profile:Z
+        74: ldc           #103                // String logger
+        76: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+        78: ldc           #104                // String getLogger
+        80: invokestatic  #105                // Method getJavaStaticGetterSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+        83: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+        86: ldc           #107                // String recipes
+        88: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+        90: ldc           #107                // String recipes
+        92: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+        95: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+        98: ldc           #109                // String furnace
+       100: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       102: ldc           #109                // String furnace
+       104: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       107: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       110: ldc           #110                // String oreDict
+       112: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       114: ldc           #110                // String oreDict
+       116: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       119: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       122: ldc           #111                // String events
+       124: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       126: ldc           #111                // String events
+       128: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       131: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       134: ldc           #112                // String server
+       136: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       138: ldc           #112                // String server
+       140: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       143: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       146: ldc           #113                // String client
+       148: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       150: ldc           #113                // String client
+       152: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       155: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       158: ldc           #114                // String game
+       160: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       162: ldc           #114                // String game
+       164: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       167: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       170: ldc           #115                // String loadedMods
+       172: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       174: ldc           #115                // String loadedMods
+       176: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       179: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       182: ldc           #116                // String format
+       184: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       186: ldc           #116                // String format
+       188: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       191: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       194: ldc           #117                // String vanilla
+       196: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       198: ldc           #117                // String vanilla
+       200: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       203: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       206: ldc           #118                // String itemUtils
+       208: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       210: ldc           #118                // String itemUtils
+       212: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       215: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       218: ldc           #119                // String brewing
+       220: ldc           #40                 // class crafttweaker/CraftTweakerAPI
+       222: ldc           #120                // String brewingManager
+       224: invokestatic  #108                // Method getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+       227: invokestatic  #106                // Method registerGlobalSymbol:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;)V
+       230: return
+}

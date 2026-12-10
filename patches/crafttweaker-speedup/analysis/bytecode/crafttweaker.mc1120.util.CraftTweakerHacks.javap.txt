@@ -1,0 +1,339 @@
+Compiled from "CraftTweakerHacks.java"
+public class crafttweaker.mc1120.util.CraftTweakerHacks {
+  private static final java.lang.reflect.Field OREDICTIONARY_IDTOSTACK;
+    descriptor: Ljava/lang/reflect/Field;
+
+  private static final java.lang.reflect.Field OREDICTIONARY_IDTOSTACKUN;
+    descriptor: Ljava/lang/reflect/Field;
+
+  private static final java.lang.reflect.Field SEEDENTRY_SEED;
+    descriptor: Ljava/lang/reflect/Field;
+
+  private static final java.lang.reflect.Constructor<? extends net.minecraft.util.WeightedRandom$Item> SEEDENTRY_CONSTRUCTOR;
+    descriptor: Ljava/lang/reflect/Constructor;
+
+  private crafttweaker.mc1120.util.CraftTweakerHacks();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static java.util.List<net.minecraft.util.WeightedRandom$Item> getSeeds();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: ldc           #27                 // class net/minecraftforge/common/ForgeHooks
+         2: iconst_1
+         3: anewarray     #29                 // class java/lang/String
+         6: dup
+         7: iconst_0
+         8: ldc           #31                 // String seedList
+        10: aastore
+        11: invokestatic  #35                 // Method getPrivateStaticObject:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/Object;
+        14: checkcast     #37                 // class java/util/List
+        17: areturn
+
+  public static java.util.List<net.minecraft.util.NonNullList<net.minecraft.item.ItemStack>> getOreIdStacks();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: getstatic     #42                 // Field OREDICTIONARY_IDTOSTACK:Ljava/lang/reflect/Field;
+         3: aconst_null
+         4: invokevirtual #48                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #37                 // class java/util/List
+        10: areturn
+        11: astore_0
+        12: ldc           #50                 // String ERROR - could not load ore dictionary stacks!
+        14: invokestatic  #56                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        17: aconst_null
+        18: areturn
+      Exception table:
+         from    to  target type
+             0    10    11   Class java/lang/IllegalAccessException
+
+  public static java.util.List<net.minecraft.util.NonNullList<net.minecraft.item.ItemStack>> getOreIdStacksUn();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: getstatic     #61                 // Field OREDICTIONARY_IDTOSTACKUN:Ljava/lang/reflect/Field;
+         3: aconst_null
+         4: invokevirtual #48                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #37                 // class java/util/List
+        10: areturn
+        11: astore_0
+        12: ldc           #50                 // String ERROR - could not load ore dictionary stacks!
+        14: invokestatic  #56                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        17: aconst_null
+        18: areturn
+      Exception table:
+         from    to  target type
+             0    10    11   Class java/lang/IllegalAccessException
+
+  public static net.minecraft.item.ItemStack getSeedEntrySeed(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Lnet/minecraft/item/ItemStack;
+    Code:
+         0: getstatic     #65                 // Field SEEDENTRY_SEED:Ljava/lang/reflect/Field;
+         3: aload_0
+         4: invokevirtual #48                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #67                 // class net/minecraft/item/ItemStack
+        10: areturn
+        11: astore_1
+        12: ldc           #69                 // String could not get SeedEntry seed
+        14: invokestatic  #56                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        17: aconst_null
+        18: areturn
+      Exception table:
+         from    to  target type
+             0    10    11   Class java/lang/IllegalAccessException
+
+  public static net.minecraft.util.WeightedRandom$Item constructSeedEntry(crafttweaker.api.item.WeightedItemStack);
+    descriptor: (Lcrafttweaker/api/item/WeightedItemStack;)Lnet/minecraft/util/WeightedRandom$Item;
+    Code:
+         0: getstatic     #81                 // Field SEEDENTRY_CONSTRUCTOR:Ljava/lang/reflect/Constructor;
+         3: iconst_2
+         4: anewarray     #4                  // class java/lang/Object
+         7: dup
+         8: iconst_0
+         9: aload_0
+        10: invokevirtual #87                 // Method crafttweaker/api/item/WeightedItemStack.getStack:()Lcrafttweaker/api/item/IItemStack;
+        13: invokestatic  #93                 // Method crafttweaker/api/minecraft/CraftTweakerMC.getItemStack:(Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/item/ItemStack;
+        16: aastore
+        17: dup
+        18: iconst_1
+        19: aload_0
+        20: invokevirtual #97                 // Method crafttweaker/api/item/WeightedItemStack.getPercent:()F
+        23: f2i
+        24: invokestatic  #103                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        27: aastore
+        28: invokevirtual #109                // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+        31: checkcast     #7                  // class net/minecraft/util/WeightedRandom$Item
+        34: areturn
+        35: astore_1
+        36: ldc           #113                // String could not construct SeedEntry
+        38: invokestatic  #56                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        41: aconst_null
+        42: areturn
+      Exception table:
+         from    to  target type
+             0    34    35   Class java/lang/InstantiationException
+             0    34    35   Class java/lang/IllegalAccessException
+             0    34    35   Class java/lang/IllegalArgumentException
+             0    34    35   Class java/lang/reflect/InvocationTargetException
+
+  public static java.util.Map<java.lang.String, java.lang.String> getTranslations();
+    descriptor: ()Ljava/util/Map;
+    Code:
+         0: ldc           #120                // class net/minecraft/client/resources/I18n
+         2: iconst_2
+         3: anewarray     #29                 // class java/lang/String
+         6: dup
+         7: iconst_0
+         8: ldc           #122                // String localizedName
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: ldc           #124                // String field_74839_a
+        15: aastore
+        16: invokestatic  #35                 // Method getPrivateStaticObject:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/Object;
+        19: iconst_2
+        20: anewarray     #29                 // class java/lang/String
+        23: dup
+        24: iconst_0
+        25: ldc           #126                // String languageList
+        27: aastore
+        28: dup
+        29: iconst_1
+        30: ldc           #128                // String field_74816_c
+        32: aastore
+        33: invokestatic  #132                // Method getPrivateObject:(Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/Object;
+        36: checkcast     #134                // class java/util/Map
+        39: areturn
+
+  public static <T> T getPrivateObject(java.lang.Object, java.lang.String...);
+    descriptor: (Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokevirtual #142                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+         4: astore_2
+         5: aload_1
+         6: astore_3
+         7: aload_3
+         8: arraylength
+         9: istore        4
+        11: iconst_0
+        12: istore        5
+        14: iload         5
+        16: iload         4
+        18: if_icmpge     56
+        21: aload_3
+        22: iload         5
+        24: aaload
+        25: astore        6
+        27: aload_2
+        28: aload         6
+        30: invokevirtual #150                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+        33: astore        7
+        35: aload         7
+        37: iconst_1
+        38: invokevirtual #154                // Method java/lang/reflect/Field.setAccessible:(Z)V
+        41: aload         7
+        43: aload_0
+        44: invokevirtual #48                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        47: areturn
+        48: astore        7
+        50: iinc          5, 1
+        53: goto          14
+        56: aconst_null
+        57: areturn
+      Exception table:
+         from    to  target type
+            27    47    48   Class java/lang/NoSuchFieldException
+            27    47    48   Class java/lang/SecurityException
+            27    47    48   Class java/lang/IllegalAccessException
+
+  public static <T> T getPrivateStaticObject(java.lang.Class<?>, java.lang.String...);
+    descriptor: (Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/Object;
+    Code:
+         0: aload_1
+         1: astore_2
+         2: aload_2
+         3: arraylength
+         4: istore_3
+         5: iconst_0
+         6: istore        4
+         8: iload         4
+        10: iload_3
+        11: if_icmpge     49
+        14: aload_2
+        15: iload         4
+        17: aaload
+        18: astore        5
+        20: aload_0
+        21: aload         5
+        23: invokevirtual #150                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+        26: astore        6
+        28: aload         6
+        30: iconst_1
+        31: invokevirtual #154                // Method java/lang/reflect/Field.setAccessible:(Z)V
+        34: aload         6
+        36: aconst_null
+        37: invokevirtual #48                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        40: areturn
+        41: astore        6
+        43: iinc          4, 1
+        46: goto          8
+        49: aconst_null
+        50: areturn
+      Exception table:
+         from    to  target type
+            20    40    41   Class java/lang/NoSuchFieldException
+            20    40    41   Class java/lang/SecurityException
+            20    40    41   Class java/lang/IllegalAccessException
+
+  private static java.lang.reflect.Field getField(java.lang.Class<?>, java.lang.String...);
+    descriptor: (Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+    Code:
+         0: aload_1
+         1: astore_2
+         2: aload_2
+         3: arraylength
+         4: istore_3
+         5: iconst_0
+         6: istore        4
+         8: iload         4
+        10: iload_3
+        11: if_icmpge     45
+        14: aload_2
+        15: iload         4
+        17: aaload
+        18: astore        5
+        20: aload_0
+        21: aload         5
+        23: invokevirtual #150                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+        26: astore        6
+        28: aload         6
+        30: iconst_1
+        31: invokevirtual #154                // Method java/lang/reflect/Field.setAccessible:(Z)V
+        34: aload         6
+        36: areturn
+        37: astore        6
+        39: iinc          4, 1
+        42: goto          8
+        45: aconst_null
+        46: areturn
+      Exception table:
+         from    to  target type
+            20    36    37   Class java/lang/NoSuchFieldException
+            20    36    37   Class java/lang/SecurityException
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc           #171                // class net/minecraftforge/oredict/OreDictionary
+         2: iconst_1
+         3: anewarray     #29                 // class java/lang/String
+         6: dup
+         7: iconst_0
+         8: ldc           #173                // String idToStack
+        10: aastore
+        11: invokestatic  #175                // Method getField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+        14: putstatic     #42                 // Field OREDICTIONARY_IDTOSTACK:Ljava/lang/reflect/Field;
+        17: ldc           #171                // class net/minecraftforge/oredict/OreDictionary
+        19: iconst_1
+        20: anewarray     #29                 // class java/lang/String
+        23: dup
+        24: iconst_0
+        25: ldc           #177                // String idToStackUn
+        27: aastore
+        28: invokestatic  #175                // Method getField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+        31: putstatic     #61                 // Field OREDICTIONARY_IDTOSTACKUN:Ljava/lang/reflect/Field;
+        34: aconst_null
+        35: astore_0
+        36: ldc           #179                // String net.minecraftforge.common.ForgeHooks$SeedEntry
+        38: invokestatic  #183                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+        41: astore_0
+        42: goto          46
+        45: astore_1
+        46: aload_0
+        47: iconst_1
+        48: anewarray     #29                 // class java/lang/String
+        51: dup
+        52: iconst_0
+        53: ldc           #185                // String seed
+        55: aastore
+        56: invokestatic  #175                // Method getField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+        59: putstatic     #65                 // Field SEEDENTRY_SEED:Ljava/lang/reflect/Field;
+        62: aconst_null
+        63: astore_1
+        64: aload_0
+        65: iconst_2
+        66: anewarray     #146                // class java/lang/Class
+        69: dup
+        70: iconst_0
+        71: ldc           #67                 // class net/minecraft/item/ItemStack
+        73: aastore
+        74: dup
+        75: iconst_1
+        76: getstatic     #188                // Field java/lang/Integer.TYPE:Ljava/lang/Class;
+        79: aastore
+        80: invokevirtual #192                // Method java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+        83: astore_1
+        84: aload_1
+        85: iconst_1
+        86: invokevirtual #193                // Method java/lang/reflect/Constructor.setAccessible:(Z)V
+        89: goto          109
+        92: astore_2
+        93: ldc           #2                  // class crafttweaker/mc1120/util/CraftTweakerHacks
+        95: invokevirtual #197                // Method java/lang/Class.getName:()Ljava/lang/String;
+        98: invokestatic  #203                // Method java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;
+       101: getstatic     #209                // Field java/util/logging/Level.SEVERE:Ljava/util/logging/Level;
+       104: aconst_null
+       105: aload_2
+       106: invokevirtual #213                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Throwable;)V
+       109: aload_1
+       110: putstatic     #81                 // Field SEEDENTRY_CONSTRUCTOR:Ljava/lang/reflect/Constructor;
+       113: return
+      Exception table:
+         from    to  target type
+            36    42    45   Class java/lang/ClassNotFoundException
+            64    89    92   Class java/lang/NoSuchMethodException
+            64    89    92   Class java/lang/SecurityException
+}

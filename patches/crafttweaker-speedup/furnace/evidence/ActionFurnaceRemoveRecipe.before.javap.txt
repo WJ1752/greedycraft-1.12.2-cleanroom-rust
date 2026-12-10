@@ -1,0 +1,171 @@
+Compiled from "ActionFurnaceRemoveRecipe.java"
+public class crafttweaker.mc1120.actions.ActionFurnaceRemoveRecipe implements crafttweaker.mc1120.actions.IActionFurnaceRemoval {
+  private crafttweaker.api.item.IIngredient output;
+    descriptor: Lcrafttweaker/api/item/IIngredient;
+
+  private crafttweaker.api.item.IIngredient input;
+    descriptor: Lcrafttweaker/api/item/IIngredient;
+
+  java.util.Map<net.minecraft.item.ItemStack, net.minecraft.item.ItemStack> smeltingMap;
+    descriptor: Ljava/util/Map;
+
+  public crafttweaker.mc1120.actions.ActionFurnaceRemoveRecipe(crafttweaker.api.item.IIngredient, crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/item/IIngredient;)V
+    Code:
+         0: aload_0
+         1: invokespecial #28                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #30                 // class java/util/HashMap
+         8: dup
+         9: invokespecial #31                 // Method java/util/HashMap."<init>":()V
+        12: putfield      #33                 // Field smeltingMap:Ljava/util/Map;
+        15: aload_0
+        16: aload_1
+        17: putfield      #35                 // Field output:Lcrafttweaker/api/item/IIngredient;
+        20: aload_0
+        21: aload_2
+        22: putfield      #37                 // Field input:Lcrafttweaker/api/item/IIngredient;
+        25: return
+
+  public void apply();
+    descriptor: ()V
+    Code:
+         0: invokestatic  #46                 // Method net/minecraft/item/crafting/FurnaceRecipes.func_77602_a:()Lnet/minecraft/item/crafting/FurnaceRecipes;
+         3: invokevirtual #50                 // Method net/minecraft/item/crafting/FurnaceRecipes.func_77599_b:()Ljava/util/Map;
+         6: astore_1
+         7: aload_0
+         8: getfield      #37                 // Field input:Lcrafttweaker/api/item/IIngredient;
+        11: ifnonnull     97
+        14: aload_1
+        15: invokeinterface #54,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        20: invokeinterface #60,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        25: astore_2
+        26: aload_2
+        27: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        32: ifeq          94
+        35: aload_2
+        36: invokeinterface #70,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        41: checkcast     #9                  // class java/util/Map$Entry
+        44: astore_3
+        45: aload_0
+        46: getfield      #35                 // Field output:Lcrafttweaker/api/item/IIngredient;
+        49: aload_3
+        50: invokeinterface #73,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        55: checkcast     #75                 // class net/minecraft/item/ItemStack
+        58: invokestatic  #81                 // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        61: invokeinterface #87,  2           // InterfaceMethod crafttweaker/api/item/IIngredient.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+        66: ifeq          91
+        69: aload_0
+        70: getfield      #33                 // Field smeltingMap:Ljava/util/Map;
+        73: aload_3
+        74: invokeinterface #90,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        79: aload_3
+        80: invokeinterface #73,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        85: invokeinterface #94,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        90: pop
+        91: goto          26
+        94: goto          201
+        97: aload_1
+        98: invokeinterface #54,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       103: invokeinterface #60,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       108: astore_2
+       109: aload_2
+       110: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       115: ifeq          201
+       118: aload_2
+       119: invokeinterface #70,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       124: checkcast     #9                  // class java/util/Map$Entry
+       127: astore_3
+       128: aload_0
+       129: getfield      #35                 // Field output:Lcrafttweaker/api/item/IIngredient;
+       132: aload_3
+       133: invokeinterface #73,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       138: checkcast     #75                 // class net/minecraft/item/ItemStack
+       141: invokestatic  #81                 // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+       144: invokeinterface #87,  2           // InterfaceMethod crafttweaker/api/item/IIngredient.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+       149: ifeq          198
+       152: aload_0
+       153: getfield      #37                 // Field input:Lcrafttweaker/api/item/IIngredient;
+       156: aload_3
+       157: invokeinterface #90,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       162: checkcast     #75                 // class net/minecraft/item/ItemStack
+       165: invokestatic  #81                 // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+       168: invokeinterface #87,  2           // InterfaceMethod crafttweaker/api/item/IIngredient.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+       173: ifeq          198
+       176: aload_0
+       177: getfield      #33                 // Field smeltingMap:Ljava/util/Map;
+       180: aload_3
+       181: invokeinterface #90,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       186: aload_3
+       187: invokeinterface #73,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       192: invokeinterface #94,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       197: pop
+       198: goto          109
+       201: aload_0
+       202: getfield      #33                 // Field smeltingMap:Ljava/util/Map;
+       205: invokeinterface #54,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       210: invokeinterface #60,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       215: astore_2
+       216: aload_2
+       217: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       222: ifeq          285
+       225: aload_2
+       226: invokeinterface #70,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       231: checkcast     #9                  // class java/util/Map$Entry
+       234: astore_3
+       235: invokestatic  #46                 // Method net/minecraft/item/crafting/FurnaceRecipes.func_77602_a:()Lnet/minecraft/item/crafting/FurnaceRecipes;
+       238: invokevirtual #50                 // Method net/minecraft/item/crafting/FurnaceRecipes.func_77599_b:()Ljava/util/Map;
+       241: aload_3
+       242: invokeinterface #90,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       247: aload_3
+       248: invokeinterface #73,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       253: invokeinterface #98,  3           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;Ljava/lang/Object;)Z
+       258: pop
+       259: invokestatic  #46                 // Method net/minecraft/item/crafting/FurnaceRecipes.func_77602_a:()Lnet/minecraft/item/crafting/FurnaceRecipes;
+       262: getfield      #101                // Field net/minecraft/item/crafting/FurnaceRecipes.field_77605_c:Ljava/util/Map;
+       265: invokeinterface #104,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+       270: aload_0
+       271: invokedynamic #123,  0            // InvokeDynamic #0:test:(Lcrafttweaker/mc1120/actions/ActionFurnaceRemoveRecipe;)Ljava/util/function/Predicate;
+       276: invokeinterface #127,  2          // InterfaceMethod java/util/Set.removeIf:(Ljava/util/function/Predicate;)Z
+       281: pop
+       282: goto          216
+       285: new           #129                // class java/lang/StringBuilder
+       288: dup
+       289: invokespecial #130                // Method java/lang/StringBuilder."<init>":()V
+       292: aload_0
+       293: getfield      #33                 // Field smeltingMap:Ljava/util/Map;
+       296: invokeinterface #134,  1          // InterfaceMethod java/util/Map.size:()I
+       301: invokevirtual #138                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       304: ldc           #140                // String  recipes removed for:
+       306: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       309: aload_0
+       310: getfield      #35                 // Field output:Lcrafttweaker/api/item/IIngredient;
+       313: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       316: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       319: invokestatic  #156                // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+       322: return
+
+  public java.lang.String describe();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: new           #129                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #130                // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #163                // String Removing furnace recipes for:
+         9: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: aload_0
+        13: getfield      #35                 // Field output:Lcrafttweaker/api/item/IIngredient;
+        16: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        19: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        22: areturn
+
+  private boolean lambda$apply$0(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)Z
+    Code:
+         0: aload_0
+         1: getfield      #35                 // Field output:Lcrafttweaker/api/item/IIngredient;
+         4: aload_1
+         5: invokestatic  #81                 // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+         8: invokeinterface #87,  2           // InterfaceMethod crafttweaker/api/item/IIngredient.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+        13: ireturn
+}

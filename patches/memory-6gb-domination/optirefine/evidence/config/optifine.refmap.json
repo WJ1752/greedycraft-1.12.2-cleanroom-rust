@@ -1,0 +1,726 @@
+{
+  "mappings": {
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/block/state/MixinBlockStateContainer$StateImplementation": {
+      "net.minecraft.block.state.BlockStateContainer$StateImplementation": "net/minecraft/block/state/BlockStateContainer$StateImplementation",
+      "getBoundingBox(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/util/math/AxisAlignedBB;": "Lnet/minecraft/block/state/BlockStateContainer$StateImplementation;func_185900_c(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/util/math/AxisAlignedBB;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/MixinLoadingScreenRenderer": {
+      "Lnet/minecraft/client/renderer/Tessellator;draw()V": "Lnet/minecraft/client/renderer/Tessellator;func_78381_a()V",
+      "setLoadingProgress": "Lnet/minecraft/client/LoadingScreenRenderer;func_73718_a(I)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/MixinMinecraftCrashReport": {
+      "Lnet/minecraft/crash/CrashReportCategory;addDetail(Ljava/lang/String;Lnet/minecraft/crash/ICrashReportDetail;)V": "Lnet/minecraft/crash/CrashReportCategory;func_189529_a(Ljava/lang/String;Lnet/minecraft/crash/ICrashReportDetail;)V",
+      "addGraphicsAndWorldToCrashReport": "Lnet/minecraft/client/Minecraft;func_71396_d(Lnet/minecraft/crash/CrashReport;)Lnet/minecraft/crash/CrashReport;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/MixinMinecraftFrameLighting": {
+      "Lnet/minecraft/client/shader/Framebuffer;framebufferRender(II)V": "Lnet/minecraft/client/shader/Framebuffer;func_147615_c(II)V",
+      "runGameLoop": "Lnet/minecraft/client/Minecraft;func_71411_J()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/MixinMinecraftShaderShutdown": {
+      "refreshResources": "Lnet/minecraft/client/Minecraft;func_110436_a()V",
+      "shutdownMinecraftApplet": "Lnet/minecraft/client/Minecraft;func_71405_e()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/entity/MixinAbstractClientPlayer": {
+      "getLocationCape": "Lnet/minecraft/client/entity/AbstractClientPlayer;func_110303_q()Lnet/minecraft/util/ResourceLocation;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/gui/MixinFontRenderer": {
+      "Lnet/minecraft/client/gui/FontRenderer;bindTexture(Lnet/minecraft/util/ResourceLocation;)V": "Lnet/minecraft/client/gui/FontRenderer;bindTexture(Lnet/minecraft/util/ResourceLocation;)V",
+      "onResourceManagerReload(Lnet/minecraft/client/resources/IResourceManager;)V": "Lnet/minecraft/client/gui/FontRenderer;func_110549_a(Lnet/minecraft/client/resources/IResourceManager;)V",
+      "readFontTexture": "Lnet/minecraft/client/gui/FontRenderer;func_111272_d()V",
+      "Lnet/minecraft/client/gui/FontRenderer;charWidth:[I": "Lnet/minecraft/client/gui/FontRenderer;field_78286_d:[I",
+      "getUnicodePageLocation": "Lnet/minecraft/client/gui/FontRenderer;func_111271_a(I)Lnet/minecraft/util/ResourceLocation;",
+      "renderStringAtPos": "Lnet/minecraft/client/gui/FontRenderer;func_78255_a(Ljava/lang/String;Z)V",
+      "Lnet/minecraft/client/gui/FontRenderer;colorCode:[I": "Lnet/minecraft/client/gui/FontRenderer;field_78285_g:[I",
+      "renderDefaultChar": "Lnet/minecraft/client/gui/FontRenderer;func_78266_a(IZ)F",
+      "drawString(Ljava/lang/String;FFIZ)I": "Lnet/minecraft/client/gui/FontRenderer;func_175065_a(Ljava/lang/String;FFIZ)I",
+      "drawSplitString": "Lnet/minecraft/client/gui/FontRenderer;func_78279_b(Ljava/lang/String;IIII)V",
+      "Lnet/minecraft/client/gui/FontRenderer;sizeStringToWidth(Ljava/lang/String;I)I": "Lnet/minecraft/client/gui/FontRenderer;func_78259_e(Ljava/lang/String;I)I",
+      "wrapFormattedStringToWidth": "Lnet/minecraft/client/gui/FontRenderer;func_78280_d(Ljava/lang/String;I)Ljava/lang/String;",
+      "getCharWidth": "Lnet/minecraft/client/gui/FontRenderer;func_78263_a(C)I",
+      "getStringWidth": "Lnet/minecraft/client/gui/FontRenderer;func_78256_a(Ljava/lang/String;)I",
+      "trimStringToWidth(Ljava/lang/String;IZ)Ljava/lang/String;": "Lnet/minecraft/client/gui/FontRenderer;func_78262_a(Ljava/lang/String;IZ)Ljava/lang/String;",
+      "sizeStringToWidth": "Lnet/minecraft/client/gui/FontRenderer;func_78259_e(Ljava/lang/String;I)I",
+      "renderChar": "Lnet/minecraft/client/gui/FontRenderer;func_181559_a(CZ)F",
+      "doDraw": "Lnet/minecraft/client/gui/FontRenderer;doDraw(F)V",
+      "getColorCode": "Lnet/minecraft/client/gui/FontRenderer;func_175064_b(C)I"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/gui/MixinGuiCustomizeSkin": {
+      "initGui": "Lnet/minecraft/client/gui/GuiCustomizeSkin;func_73866_w_()V",
+      "actionPerformed": "Lnet/minecraft/client/gui/GuiCustomizeSkin;func_146284_a(Lnet/minecraft/client/gui/GuiButton;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/gui/MixinGuiDownloadTerrain": {
+      "Lnet/minecraft/client/gui/GuiDownloadTerrain;drawBackground(I)V": "Lnet/minecraft/client/gui/GuiDownloadTerrain;func_146278_c(I)V",
+      "drawScreen": "Lnet/minecraft/client/gui/GuiDownloadTerrain;func_73863_a(IIF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/gui/MixinGuiIngame": {
+      "updateTick": "Lnet/minecraft/client/gui/GuiIngame;func_73831_a()V",
+      "Lnet/minecraft/client/gui/GuiIngame;renderHotbarItem(IIFLnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/item/ItemStack;)V": "Lnet/minecraft/client/gui/GuiIngame;func_184044_a(IIFLnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/item/ItemStack;)V",
+      "renderHotbar": "Lnet/minecraft/client/gui/GuiIngame;func_180479_a(Lnet/minecraft/client/gui/ScaledResolution;F)V",
+      "Lnet/minecraft/item/ItemStack;isEmpty()Z": "Lnet/minecraft/item/ItemStack;func_190926_b()Z",
+      "Lnet/minecraft/client/gui/FontRenderer;drawString(Ljava/lang/String;III)I": "Lnet/minecraft/client/gui/FontRenderer;func_78276_b(Ljava/lang/String;III)I",
+      "renderExpBar": "Lnet/minecraft/client/gui/GuiIngame;func_175176_b(Lnet/minecraft/client/gui/ScaledResolution;I)V",
+      "renderVignette": "Lnet/minecraft/client/gui/GuiIngame;func_180480_a(FLnet/minecraft/client/gui/ScaledResolution;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/gui/MixinGuiMainMenu": {
+      "drawPanorama": "Lnet/minecraft/client/gui/GuiMainMenu;func_73970_b(IIF)V",
+      "Lnet/minecraft/client/gui/GuiMainMenu;TITLE_PANORAMA_PATHS:[Lnet/minecraft/util/ResourceLocation;": "Lnet/minecraft/client/gui/GuiMainMenu;field_73978_o:[Lnet/minecraft/util/ResourceLocation;",
+      "rotateAndBlurSkybox": "Lnet/minecraft/client/gui/GuiMainMenu;func_73968_a()V",
+      "renderSkybox": "Lnet/minecraft/client/gui/GuiMainMenu;func_73971_c(IIF)V",
+      "Lnet/minecraft/client/gui/GuiMainMenu;drawGradientRect(IIIIII)V": "Lnet/minecraft/client/gui/GuiMainMenu;func_73733_a(IIIIII)V",
+      "drawScreen": "Lnet/minecraft/client/gui/GuiMainMenu;func_73863_a(IIF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/gui/MixinGuiOverlayDebug": {
+      "call": "Lnet/minecraft/client/gui/GuiOverlayDebug;call()Ljava/util/List;",
+      "getDebugInfoRight": "Lnet/minecraft/client/gui/GuiOverlayDebug;func_175238_c()Ljava/util/List;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/gui/MixinGuiScreenWorking": {
+      "Lnet/minecraft/client/gui/GuiScreenWorking;drawDefaultBackground()V": "Lnet/minecraft/client/gui/GuiScreenWorking;func_146276_q_()V",
+      "drawScreen": "Lnet/minecraft/client/gui/GuiScreenWorking;func_73863_a(IIF)V",
+      "Lnet/minecraft/client/gui/GuiScreenWorking;drawCenteredString(Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;III)V": "Lnet/minecraft/client/gui/GuiScreenWorking;func_73732_a(Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;III)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/gui/MixinGuiSlot": {
+      "Lnet/minecraft/client/gui/GuiSlot;drawSlot(IIIIIIF)V": "Lnet/minecraft/client/gui/GuiSlot;func_192637_a(IIIIIIF)V",
+      "drawSelectionBox": "Lnet/minecraft/client/gui/GuiSlot;func_192638_a(IIIIF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/gui/MixinGuiVideoSettings": {
+      "initGui": "Lnet/minecraft/client/gui/GuiVideoSettings;func_73866_w_()V",
+      "actionPerformed": "Lnet/minecraft/client/gui/GuiVideoSettings;func_146284_a(Lnet/minecraft/client/gui/GuiButton;)V",
+      "drawScreen": "Lnet/minecraft/client/gui/GuiVideoSettings;func_73863_a(IIF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/model/MixinModelBox": {
+      "Lnet/minecraft/client/model/TexturedQuad;draw(Lnet/minecraft/client/renderer/BufferBuilder;F)V": "Lnet/minecraft/client/model/TexturedQuad;func_178765_a(Lnet/minecraft/client/renderer/BufferBuilder;F)V",
+      "render": "Lnet/minecraft/client/model/ModelBox;func_178780_a(Lnet/minecraft/client/renderer/BufferBuilder;F)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/model/MixinModelPlayer": {
+      "Lnet/minecraft/client/model/ModelRenderer;rotationPointY:F": "Lnet/minecraft/client/model/ModelRenderer;field_78797_d:F",
+      "setRotationAngles": "Lnet/minecraft/client/model/ModelPlayer;func_78087_a(FFFFFFLnet/minecraft/entity/Entity;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/model/MixinModelRenderer": {
+      "addChild": "Lnet/minecraft/client/model/ModelRenderer;func_78792_a(Lnet/minecraft/client/model/ModelRenderer;)V",
+      "render": "Lnet/minecraft/client/model/ModelRenderer;func_78785_a(F)V",
+      "renderWithRotation": "Lnet/minecraft/client/model/ModelRenderer;func_78791_b(F)V",
+      "postRender": "Lnet/minecraft/client/model/ModelRenderer;func_78794_c(F)V",
+      "Lnet/minecraft/client/renderer/GLAllocation;generateDisplayLists(I)I": "Lnet/minecraft/client/renderer/GLAllocation;func_74526_a(I)I",
+      "compileDisplayList": "Lnet/minecraft/client/model/ModelRenderer;func_78788_d(F)V",
+      "Lnet/minecraft/client/renderer/GlStateManager;glEndList()V": "Lnet/minecraft/client/renderer/GlStateManager;func_187415_K()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/model/MixinTexturedQuad": {
+      "Lnet/minecraft/client/renderer/vertex/DefaultVertexFormats;OLDMODEL_POSITION_TEX_NORMAL:Lnet/minecraft/client/renderer/vertex/VertexFormat;": "Lnet/minecraft/client/renderer/vertex/DefaultVertexFormats;field_181703_c:Lnet/minecraft/client/renderer/vertex/VertexFormat;",
+      "draw": "Lnet/minecraft/client/model/TexturedQuad;func_178765_a(Lnet/minecraft/client/renderer/BufferBuilder;F)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/multiplayer/MixinWorldClient": {
+      "refreshVisibleChunks": "Lnet/minecraft/client/multiplayer/WorldClient;func_184154_a()V",
+      "playMoodSoundAndCheckLight": "Lnet/minecraft/client/multiplayer/WorldClient;func_147467_a(IILnet/minecraft/world/chunk/Chunk;)V",
+      "Lnet/minecraft/client/entity/EntityPlayerSP;getHeldItemMainhand()Lnet/minecraft/item/ItemStack;": "Lnet/minecraft/client/entity/EntityPlayerSP;func_184614_ca()Lnet/minecraft/item/ItemStack;",
+      "doVoidFogParticles": "Lnet/minecraft/client/multiplayer/WorldClient;func_73029_E(III)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/particle/MixinParticleItemPickup": {
+      "renderParticle": "Lnet/minecraft/client/particle/ParticleItemPickup;func_180434_a(Lnet/minecraft/client/renderer/BufferBuilder;Lnet/minecraft/entity/Entity;FFFFFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/particle/MixinParticleManager": {
+      "addEffect": "Lnet/minecraft/client/particle/ParticleManager;func_78873_a(Lnet/minecraft/client/particle/Particle;)V",
+      "renderParticles": "Lnet/minecraft/client/particle/ParticleManager;func_78874_a(Lnet/minecraft/entity/Entity;F)V",
+      "Lnet/minecraft/client/particle/Particle;renderParticle(Lnet/minecraft/client/renderer/BufferBuilder;Lnet/minecraft/entity/Entity;FFFFFF)V": "Lnet/minecraft/client/particle/Particle;func_180434_a(Lnet/minecraft/client/renderer/BufferBuilder;Lnet/minecraft/entity/Entity;FFFFFF)V",
+      "tickParticleList": "Lnet/minecraft/client/particle/ParticleManager;func_187240_a(Ljava/util/Queue;)V",
+      "updateEffects": "Lnet/minecraft/client/particle/ParticleManager;func_78868_a()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBlockFluidRenderer": {
+      "renderFluid": "Lnet/minecraft/client/renderer/BlockFluidRenderer;func_178270_a(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/renderer/BufferBuilder;)Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBlockModelRender$AmbientOcclusionFace": {
+      "net.minecraft.client.renderer.BlockModelRenderer$AmbientOcclusionFace": "net/minecraft/client/renderer/BlockModelRenderer$AmbientOcclusionFace",
+      "Lnet/minecraft/block/state/IBlockState;getAmbientOcclusionLightValue()F": "Lnet/minecraft/block/state/IBlockState;func_185892_j()F",
+      "updateVertexBrightness": "Lnet/minecraft/client/renderer/BlockModelRenderer$AmbientOcclusionFace;func_187491_a(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/EnumFacing;[FLjava/util/BitSet;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBlockModelRenderer": {
+      "renderModel(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/renderer/BufferBuilder;ZJ)Z": "Lnet/minecraft/client/renderer/BlockModelRenderer;func_187493_a(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/renderer/BufferBuilder;ZJ)Z",
+      "renderModelSmooth": "Lnet/minecraft/client/renderer/BlockModelRenderer;func_187498_b(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/renderer/BufferBuilder;ZJ)Z",
+      "Lnet/minecraft/client/renderer/BlockModelRenderer;renderQuadsSmooth(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/renderer/BufferBuilder;Ljava/util/List;[FLjava/util/BitSet;Lnet/minecraft/client/renderer/BlockModelRenderer$AmbientOcclusionFace;)V": "Lnet/minecraft/client/renderer/BlockModelRenderer;func_187492_a(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/renderer/BufferBuilder;Ljava/util/List;[FLjava/util/BitSet;Lnet/minecraft/client/renderer/BlockModelRenderer$AmbientOcclusionFace;)V",
+      "Lnet/minecraft/client/renderer/block/model/IBakedModel;getQuads(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/EnumFacing;J)Ljava/util/List;": "Lnet/minecraft/client/renderer/block/model/IBakedModel;func_188616_a(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/EnumFacing;J)Ljava/util/List;",
+      "renderModelFlat": "Lnet/minecraft/client/renderer/BlockModelRenderer;func_187497_c(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/renderer/BufferBuilder;ZJ)Z",
+      "Lnet/minecraft/client/renderer/BlockModelRenderer;renderQuadsFlat(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;IZLnet/minecraft/client/renderer/BufferBuilder;Ljava/util/List;Ljava/util/BitSet;)V": "Lnet/minecraft/client/renderer/BlockModelRenderer;func_187496_a(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;IZLnet/minecraft/client/renderer/BufferBuilder;Ljava/util/List;Ljava/util/BitSet;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilder": {
+      "growBuffer": "Lnet/minecraft/client/renderer/BufferBuilder;func_181670_b(I)V",
+      "Lnet/minecraft/client/renderer/BufferBuilder;rawShortBuffer:Ljava/nio/ShortBuffer;": "Lnet/minecraft/client/renderer/BufferBuilder;field_181676_c:Ljava/nio/ShortBuffer;",
+      "getVertexState": "Lnet/minecraft/client/renderer/BufferBuilder;func_181672_a()Lnet/minecraft/client/renderer/BufferBuilder$State;",
+      "setVertexState": "Lnet/minecraft/client/renderer/BufferBuilder;func_178993_a(Lnet/minecraft/client/renderer/BufferBuilder$State;)V",
+      "reset": "Lnet/minecraft/client/renderer/BufferBuilder;func_178965_a()V",
+      "begin": "Lnet/minecraft/client/renderer/BufferBuilder;func_181668_a(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V",
+      "tex": "Lnet/minecraft/client/renderer/BufferBuilder;func_187315_a(DD)Lnet/minecraft/client/renderer/BufferBuilder;",
+      "addVertexData": "Lnet/minecraft/client/renderer/BufferBuilder;func_178981_a([I)V",
+      "endVertex": "Lnet/minecraft/client/renderer/BufferBuilder;func_181675_d()V",
+      "pos": "Lnet/minecraft/client/renderer/BufferBuilder;func_181662_b(DDD)Lnet/minecraft/client/renderer/BufferBuilder;",
+      "getByteBuffer": "Lnet/minecraft/client/renderer/BufferBuilder;func_178966_f()Ljava/nio/ByteBuffer;",
+      "getVertexCount": "Lnet/minecraft/client/renderer/BufferBuilder;func_178989_h()I",
+      "getDrawMode": "Lnet/minecraft/client/renderer/BufferBuilder;func_178979_i()I",
+      "putBulkData": "Lnet/minecraft/client/renderer/BufferBuilder;putBulkData(Ljava/nio/ByteBuffer;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderSortSprites": {
+      "sortVertexData": "Lnet/minecraft/client/renderer/BufferBuilder;func_181674_a(FFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinChunkRenderContainer": {
+      "initialize": "Lnet/minecraft/client/renderer/ChunkRenderContainer;func_178004_a(DDD)V",
+      "addRenderChunk": "Lnet/minecraft/client/renderer/ChunkRenderContainer;func_178002_a(Lnet/minecraft/client/renderer/chunk/RenderChunk;Lnet/minecraft/util/BlockRenderLayer;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinContainerLocalRenderInformation": {
+      "net.minecraft.client.renderer.RenderGlobal$ContainerLocalRenderInformation": "net/minecraft/client/renderer/RenderGlobal$ContainerLocalRenderInformation"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinEntityRenderer": {
+      "addRainParticles": "Lnet/minecraft/client/renderer/EntityRenderer;func_78484_h()V",
+      "Lnet/minecraft/client/settings/GameSettings;fancyGraphics:Z": "Lnet/minecraft/client/settings/GameSettings;field_74347_j:Z",
+      "Lnet/minecraft/client/multiplayer/WorldClient;getRainStrength(F)F": "Lnet/minecraft/client/multiplayer/WorldClient;func_72867_j(F)F",
+      "renderRainSnow": "Lnet/minecraft/client/renderer/EntityRenderer;func_78474_d(F)V",
+      "loadShader": "Lnet/minecraft/client/renderer/EntityRenderer;func_175069_a(Lnet/minecraft/util/ResourceLocation;)V",
+      "getFOVModifier": "Lnet/minecraft/client/renderer/EntityRenderer;func_78481_a(FZ)F",
+      "Lnet/minecraft/client/renderer/EntityRenderer;farPlaneDistance:F": "Lnet/minecraft/client/renderer/EntityRenderer;field_78530_s:F",
+      "setupCameraTransform": "Lnet/minecraft/client/renderer/EntityRenderer;func_78479_a(FI)V",
+      "Lnet/minecraft/client/renderer/GlStateManager;alphaFunc(IF)V": "Lnet/minecraft/client/renderer/GlStateManager;func_179092_a(IF)V",
+      "renderWorld": "Lnet/minecraft/client/renderer/EntityRenderer;func_78471_a(FJ)V",
+      "Lorg/lwjgl/util/glu/Project;gluPerspective(FFFF)V": "Lorg/lwjgl/util/glu/Project;gluPerspective(FFFF)V",
+      "renderHand(FI)V": "Lnet/minecraft/client/renderer/EntityRenderer;func_78476_b(FI)V",
+      "enableLightmap": "Lnet/minecraft/client/renderer/EntityRenderer;func_180436_i()V",
+      "disableLightmap": "Lnet/minecraft/client/renderer/EntityRenderer;func_175072_h()V",
+      "updateLightmap": "Lnet/minecraft/client/renderer/EntityRenderer;func_78472_g(F)V",
+      "updateCameraAndRender": "Lnet/minecraft/client/renderer/EntityRenderer;func_181560_a(FJ)V",
+      "Lnet/minecraft/client/gui/GuiIngame;renderGameOverlay(F)V": "Lnet/minecraft/client/gui/GuiIngame;func_175180_a(F)V",
+      "Lnet/minecraft/client/renderer/GlStateManager;enableDepth()V": "Lnet/minecraft/client/renderer/GlStateManager;func_179126_j()V",
+      "renderWorldPass": "Lnet/minecraft/client/renderer/EntityRenderer;func_175068_a(IFJ)V",
+      "Lnet/minecraft/client/settings/GameSettings;shouldRenderClouds()I": "Lnet/minecraft/client/settings/GameSettings;func_181147_e()I",
+      "renderCloudsCheck": "Lnet/minecraft/client/renderer/EntityRenderer;func_180437_a(Lnet/minecraft/client/renderer/RenderGlobal;FIDDD)V",
+      "Lnet/minecraft/world/World;getSkyColor(Lnet/minecraft/entity/Entity;F)Lnet/minecraft/util/math/Vec3d;": "Lnet/minecraft/world/World;func_72833_a(Lnet/minecraft/entity/Entity;F)Lnet/minecraft/util/math/Vec3d;",
+      "updateFogColor": "Lnet/minecraft/client/renderer/EntityRenderer;func_78466_h(F)V",
+      "Lnet/minecraft/world/World;getFogColor(F)Lnet/minecraft/util/math/Vec3d;": "Lnet/minecraft/world/World;func_72948_g(F)Lnet/minecraft/util/math/Vec3d;",
+      "Lnet/minecraft/client/renderer/EntityRenderer;fogColor2:F": "Lnet/minecraft/client/renderer/EntityRenderer;field_78535_ad:F",
+      "Lnet/minecraft/client/renderer/GlStateManager;clearColor(FFFF)V": "Lnet/minecraft/client/renderer/GlStateManager;func_179082_a(FFFF)V",
+      "setupFog": "Lnet/minecraft/client/renderer/EntityRenderer;func_78468_a(IF)V",
+      "setFogColorBuffer": "Lnet/minecraft/client/renderer/EntityRenderer;func_78469_a(FFFF)Ljava/nio/FloatBuffer;",
+      "resetData": "Lnet/minecraft/client/renderer/EntityRenderer;func_190564_k()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinGlStateManager": {
+      "disableAlpha": "Lnet/minecraft/client/renderer/GlStateManager;func_179118_c()V",
+      "enableAlpha": "Lnet/minecraft/client/renderer/GlStateManager;func_179141_d()V",
+      "alphaFunc": "Lnet/minecraft/client/renderer/GlStateManager;func_179092_a(IF)V",
+      "disableBlend": "Lnet/minecraft/client/renderer/GlStateManager;func_179084_k()V",
+      "enableBlend": "Lnet/minecraft/client/renderer/GlStateManager;func_179147_l()V",
+      "blendFunc(II)V": "Lnet/minecraft/client/renderer/GlStateManager;func_179112_b(II)V",
+      "tryBlendFuncSeparate(IIII)V": "Lnet/minecraft/client/renderer/GlStateManager;func_179120_a(IIII)V",
+      "setFog(I)V": "Lnet/minecraft/client/renderer/GlStateManager;func_179093_d(I)V",
+      "setFogDensity": "Lnet/minecraft/client/renderer/GlStateManager;func_179095_a(F)V",
+      "deleteTexture": "Lnet/minecraft/client/renderer/GlStateManager;func_179150_h(I)V",
+      "bindTexture": "Lnet/minecraft/client/renderer/GlStateManager;func_179144_i(I)V",
+      "clear": "Lnet/minecraft/client/renderer/GlStateManager;func_179086_m(I)V",
+      "glDrawArrays": "Lnet/minecraft/client/renderer/GlStateManager;func_187439_f(III)V",
+      "callList": "Lnet/minecraft/client/renderer/GlStateManager;func_179148_o(I)V",
+      "glNewList": "Lnet/minecraft/client/renderer/GlStateManager;func_187423_f(II)V",
+      "glEndList": "Lnet/minecraft/client/renderer/GlStateManager;func_187415_K()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinGlStateManager$BooleanState": {
+      "net.minecraft.client.renderer.GlStateManager$BooleanState": "net/minecraft/client/renderer/GlStateManager$BooleanState",
+      "Lorg/lwjgl/opengl/GL11;glEnable(I)V": "Lorg/lwjgl/opengl/GL11;glEnable(I)V",
+      "setState": "Lnet/minecraft/client/renderer/GlStateManager$BooleanState;func_179199_a(Z)V",
+      "Lorg/lwjgl/opengl/GL11;glDisable(I)V": "Lorg/lwjgl/opengl/GL11;glDisable(I)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinImageBufferDownload": {
+      "parseUserSkin": "Lnet/minecraft/client/renderer/ImageBufferDownload;func_78432_a(Ljava/awt/image/BufferedImage;)Ljava/awt/image/BufferedImage;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinItemRenderer": {
+      "Lnet/minecraft/client/renderer/GlStateManager;depthMask(Z)V": "Lnet/minecraft/client/renderer/GlStateManager;func_179132_a(Z)V",
+      "renderItemSide": "Lnet/minecraft/client/renderer/ItemRenderer;func_187462_a(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;Z)V",
+      "Lnet/minecraft/client/multiplayer/WorldClient;getCombinedLight(Lnet/minecraft/util/math/BlockPos;I)I": "Lnet/minecraft/client/multiplayer/WorldClient;func_175626_b(Lnet/minecraft/util/math/BlockPos;I)I",
+      "setLightmap": "Lnet/minecraft/client/renderer/ItemRenderer;func_187464_b()V",
+      "renderItemInFirstPerson(Lnet/minecraft/client/entity/AbstractClientPlayer;FFLnet/minecraft/util/EnumHand;FLnet/minecraft/item/ItemStack;F)V": "Lnet/minecraft/client/renderer/ItemRenderer;func_187457_a(Lnet/minecraft/client/entity/AbstractClientPlayer;FFLnet/minecraft/util/EnumHand;FLnet/minecraft/item/ItemStack;F)V",
+      "renderWaterOverlayTexture": "Lnet/minecraft/client/renderer/ItemRenderer;func_78448_c(F)V",
+      "Lnet/minecraft/client/renderer/BufferBuilder;begin(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V": "Lnet/minecraft/client/renderer/BufferBuilder;func_181668_a(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V",
+      "renderFireInFirstPerson": "Lnet/minecraft/client/renderer/ItemRenderer;func_78442_d()V",
+      "Lnet/minecraft/client/renderer/ItemRenderer;itemStackMainHand:Lnet/minecraft/item/ItemStack;": "Lnet/minecraft/client/renderer/ItemRenderer;field_187467_d:Lnet/minecraft/item/ItemStack;",
+      "updateEquippedItem": "Lnet/minecraft/client/renderer/ItemRenderer;func_78441_a()V",
+      "Lnet/minecraft/client/renderer/ItemRenderer;itemStackOffHand:Lnet/minecraft/item/ItemStack;": "Lnet/minecraft/client/renderer/ItemRenderer;field_187468_e:Lnet/minecraft/item/ItemStack;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinOpenGlHelper": {
+      "initializeTextures": "Lnet/minecraft/client/renderer/OpenGlHelper;func_77474_a()V",
+      "useVbo": "Lnet/minecraft/client/renderer/OpenGlHelper;func_176075_f()Z",
+      "isFramebufferEnabled": "Lnet/minecraft/client/renderer/OpenGlHelper;func_148822_b()Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinRenderGlobal": {
+      "onEntityAdded": "Lnet/minecraft/client/renderer/RenderGlobal;func_72703_a(Lnet/minecraft/entity/Entity;)V",
+      "onEntityRemoved": "Lnet/minecraft/client/renderer/RenderGlobal;func_72709_b(Lnet/minecraft/entity/Entity;)V",
+      "Lnet/minecraft/client/renderer/ChunkRenderContainer;initialize(DDD)V": "Lnet/minecraft/client/renderer/ChunkRenderContainer;func_178004_a(DDD)V",
+      "setupTerrain": "Lnet/minecraft/client/renderer/RenderGlobal;func_174970_a(Lnet/minecraft/entity/Entity;DLnet/minecraft/client/renderer/culling/ICamera;IZ)V",
+      "Lnet/minecraft/client/renderer/RenderGlobal;world:Lnet/minecraft/client/multiplayer/WorldClient;": "Lnet/minecraft/client/renderer/RenderGlobal;field_72769_h:Lnet/minecraft/client/multiplayer/WorldClient;",
+      "setWorldAndLoadRenderers": "Lnet/minecraft/client/renderer/RenderGlobal;func_72732_a(Lnet/minecraft/client/multiplayer/WorldClient;)V",
+      "loadRenderers": "Lnet/minecraft/client/renderer/RenderGlobal;func_72712_a()V",
+      "isRenderEntityOutlines": "Lnet/minecraft/client/renderer/RenderGlobal;func_174985_d()Z",
+      "preRenderDamagedBlocks": "Lnet/minecraft/client/renderer/RenderGlobal;func_180443_s()V",
+      "Lnet/minecraft/client/renderer/GlStateManager;pushMatrix()V": "Lnet/minecraft/client/renderer/GlStateManager;func_179094_E()V",
+      "renderBlockLayer(Lnet/minecraft/util/BlockRenderLayer;DILnet/minecraft/entity/Entity;)I": "Lnet/minecraft/client/renderer/RenderGlobal;func_174977_a(Lnet/minecraft/util/BlockRenderLayer;DILnet/minecraft/entity/Entity;)I",
+      "Lnet/minecraft/client/renderer/ChunkRenderContainer;renderChunkLayer(Lnet/minecraft/util/BlockRenderLayer;)V": "Lnet/minecraft/client/renderer/ChunkRenderContainer;func_178001_a(Lnet/minecraft/util/BlockRenderLayer;)V",
+      "renderBlockLayer(Lnet/minecraft/util/BlockRenderLayer;)V": "Lnet/minecraft/client/renderer/RenderGlobal;func_174982_a(Lnet/minecraft/util/BlockRenderLayer;)V",
+      "postRenderDamagedBlocks": "Lnet/minecraft/client/renderer/RenderGlobal;func_174969_t()V",
+      "Lnet/minecraft/client/renderer/entity/RenderManager;renderEntityStatic(Lnet/minecraft/entity/Entity;FZ)V": "Lnet/minecraft/client/renderer/entity/RenderManager;func_188388_a(Lnet/minecraft/entity/Entity;FZ)V",
+      "renderEntities": "Lnet/minecraft/client/renderer/RenderGlobal;func_180446_a(Lnet/minecraft/entity/Entity;Lnet/minecraft/client/renderer/culling/ICamera;F)V",
+      "renderSky(FI)V": "Lnet/minecraft/client/renderer/RenderGlobal;func_174976_a(FI)V",
+      "renderSkyEnd": "Lnet/minecraft/client/renderer/RenderGlobal;func_180448_r()V",
+      "spawnParticle0(IZZDDDDDD[I)Lnet/minecraft/client/particle/Particle;": "Lnet/minecraft/client/renderer/RenderGlobal;func_190571_b(IZZDDDDDD[I)Lnet/minecraft/client/particle/Particle;",
+      "drawSelectionBox": "Lnet/minecraft/client/renderer/RenderGlobal;func_72731_b(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/util/math/RayTraceResult;IF)V",
+      "renderWorldBorder": "Lnet/minecraft/client/renderer/RenderGlobal;func_180449_a(Lnet/minecraft/entity/Entity;F)V",
+      "updateClouds": "Lnet/minecraft/client/renderer/RenderGlobal;func_72734_e()V",
+      "getDebugInfoEntities": "Lnet/minecraft/client/renderer/RenderGlobal;func_72723_d()Ljava/lang/String;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinRenderItem": {
+      "renderModel(Lnet/minecraft/client/renderer/block/model/IBakedModel;ILnet/minecraft/item/ItemStack;)V": "Lnet/minecraft/client/renderer/RenderItem;func_191967_a(Lnet/minecraft/client/renderer/block/model/IBakedModel;ILnet/minecraft/item/ItemStack;)V",
+      "Lnet/minecraft/client/renderer/color/ItemColors;colorMultiplier(Lnet/minecraft/item/ItemStack;I)I": "Lnet/minecraft/client/renderer/color/ItemColors;func_186728_a(Lnet/minecraft/item/ItemStack;I)I",
+      "renderQuads": "Lnet/minecraft/client/renderer/RenderItem;func_191970_a(Lnet/minecraft/client/renderer/BufferBuilder;Ljava/util/List;ILnet/minecraft/item/ItemStack;)V",
+      "getItemModelWithOverrides": "Lnet/minecraft/client/renderer/RenderItem;func_184393_a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/entity/EntityLivingBase;)Lnet/minecraft/client/renderer/block/model/IBakedModel;",
+      "Lnet/minecraft/client/renderer/RenderItem;renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/block/model/IBakedModel;)V": "Lnet/minecraft/client/renderer/RenderItem;func_180454_a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/block/model/IBakedModel;)V",
+      "renderItemModelIntoGUI": "Lnet/minecraft/client/renderer/RenderItem;func_191962_a(Lnet/minecraft/item/ItemStack;IILnet/minecraft/client/renderer/block/model/IBakedModel;)V",
+      "Lnet/minecraft/client/renderer/RenderItem;renderModel(Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/item/ItemStack;)V": "Lnet/minecraft/client/renderer/RenderItem;func_191961_a(Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/item/ItemStack;)V",
+      "renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/block/model/IBakedModel;)V": "Lnet/minecraft/client/renderer/RenderItem;func_180454_a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/block/model/IBakedModel;)V",
+      "renderItemModel": "Lnet/minecraft/client/renderer/RenderItem;func_184394_a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;Z)V",
+      "Lnet/minecraft/item/ItemStack;hasEffect()Z": "Lnet/minecraft/item/ItemStack;func_77962_s()Z",
+      "renderEffect": "Lnet/minecraft/client/renderer/RenderItem;func_191966_a(Lnet/minecraft/client/renderer/block/model/IBakedModel;)V",
+      "renderItemOverlayIntoGUI(Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V": "Lnet/minecraft/client/renderer/RenderItem;func_180453_a(Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinRenderList": {
+      "renderChunkLayer": "Lnet/minecraft/client/renderer/RenderList;func_178001_a(Lnet/minecraft/util/BlockRenderLayer;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinTessellator": {
+      "draw": "Lnet/minecraft/client/renderer/Tessellator;func_78381_a()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinThreadDownloadImageData": {
+      "Lnet/minecraft/client/renderer/texture/TextureUtil;uploadTextureImage(ILjava/awt/image/BufferedImage;)I": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_110987_a(ILjava/awt/image/BufferedImage;)I",
+      "checkTextureUploaded": "Lnet/minecraft/client/renderer/ThreadDownloadImageData;func_147640_e()V",
+      "setBufferedImage": "Lnet/minecraft/client/renderer/ThreadDownloadImageData;func_147641_a(Ljava/awt/image/BufferedImage;)V",
+      "loadTextureFromServer": "Lnet/minecraft/client/renderer/ThreadDownloadImageData;func_152433_a()V",
+      "loadTexture": "Lnet/minecraft/client/renderer/ThreadDownloadImageData;func_110551_a(Lnet/minecraft/client/resources/IResourceManager;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinVboRenderList": {
+      "renderChunkLayer": "Lnet/minecraft/client/renderer/VboRenderList;func_178001_a(Lnet/minecraft/util/BlockRenderLayer;)V",
+      "setupArrayPointers": "Lnet/minecraft/client/renderer/VboRenderList;func_178010_a()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinVertexBufferUploader": {
+      "draw": "Lnet/minecraft/client/renderer/VertexBufferUploader;func_181679_a(Lnet/minecraft/client/renderer/BufferBuilder;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinViewFrustum": {
+      "Lnet/minecraft/client/renderer/chunk/RenderChunk;setPosition(III)V": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_189562_a(III)V",
+      "createRenderChunks": "Lnet/minecraft/client/renderer/ViewFrustum;func_178158_a(Lnet/minecraft/client/renderer/chunk/IRenderChunkFactory;)V",
+      "deleteGlResources": "Lnet/minecraft/client/renderer/ViewFrustum;func_178160_a()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinWorldVertexBufferUploader": {
+      "Lnet/minecraft/client/renderer/BufferBuilder;getVertexFormat()Lnet/minecraft/client/renderer/vertex/VertexFormat;": "Lnet/minecraft/client/renderer/BufferBuilder;func_178973_g()Lnet/minecraft/client/renderer/vertex/VertexFormat;",
+      "draw": "Lnet/minecraft/client/renderer/WorldVertexBufferUploader;func_181679_a(Lnet/minecraft/client/renderer/BufferBuilder;)V",
+      "Lnet/minecraft/client/renderer/GlStateManager;glDrawArrays(III)V": "Lnet/minecraft/client/renderer/GlStateManager;func_187439_f(III)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/block/model/MixinBakedQuad": {
+      "getFormat": "Lnet/minecraft/client/renderer/block/model/BakedQuad;getFormat()Lnet/minecraft/client/renderer/vertex/VertexFormat;",
+      "\u003cinit\u003e([IILnet/minecraft/util/EnumFacing;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;ZLnet/minecraft/client/renderer/vertex/VertexFormat;)V": "Lnet/minecraft/client/renderer/block/model/BakedQuad;\u003cinit\u003e([IILnet/minecraft/util/EnumFacing;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;ZLnet/minecraft/client/renderer/vertex/VertexFormat;)V",
+      "getSprite": "Lnet/minecraft/client/renderer/block/model/BakedQuad;func_187508_a()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;",
+      "getVertexData": "Lnet/minecraft/client/renderer/block/model/BakedQuad;func_178209_a()[I",
+      "getFace": "Lnet/minecraft/client/renderer/block/model/BakedQuad;func_178210_d()Lnet/minecraft/util/EnumFacing;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/block/model/MixinBakedQuadRetextured": {
+      "Lnet/minecraft/client/renderer/vertex/VertexFormat;getIntegerSize()I": "Lnet/minecraft/client/renderer/vertex/VertexFormat;func_181719_f()I",
+      "remapQuad": "Lnet/minecraft/client/renderer/block/model/BakedQuadRetextured;func_178217_e()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/block/model/MixinFaceBakery": {
+      "Lnet/minecraft/client/renderer/block/model/FaceBakery;storeVertexData([IIILorg/lwjgl/util/vector/Vector3f;ILnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/renderer/block/model/BlockFaceUV;)V": "Lnet/minecraft/client/renderer/block/model/FaceBakery;func_178404_a([IIILorg/lwjgl/util/vector/Vector3f;ILnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/renderer/block/model/BlockFaceUV;)V",
+      "fillVertexData([IILnet/minecraft/util/EnumFacing;Lnet/minecraft/client/renderer/block/model/BlockFaceUV;[FLnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraftforge/common/model/ITransformation;Lnet/minecraft/client/renderer/block/model/BlockPartRotation;Z)V": "Lnet/minecraft/client/renderer/block/model/FaceBakery;fillVertexData([IILnet/minecraft/util/EnumFacing;Lnet/minecraft/client/renderer/block/model/BlockFaceUV;[FLnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraftforge/common/model/ITransformation;Lnet/minecraft/client/renderer/block/model/BlockPartRotation;Z)V",
+      "getFaceBrightness": "Lnet/minecraft/client/renderer/block/model/FaceBakery;func_178412_b(Lnet/minecraft/util/EnumFacing;)F",
+      "storeVertexData": "Lnet/minecraft/client/renderer/block/model/FaceBakery;func_178404_a([IIILorg/lwjgl/util/vector/Vector3f;ILnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/renderer/block/model/BlockFaceUV;)V",
+      "applyFacing": "Lnet/minecraft/client/renderer/block/model/FaceBakery;func_178408_a([ILnet/minecraft/util/EnumFacing;)V",
+      "getFacingFromVertexData": "Lnet/minecraft/client/renderer/block/model/FaceBakery;func_178410_a([I)Lnet/minecraft/util/EnumFacing;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/block/model/MixinItemOverrideList": {
+      "\u003cinit\u003e(Ljava/util/List;)V": "Lnet/minecraft/client/renderer/block/model/ItemOverrideList;\u003cinit\u003e(Ljava/util/List;)V",
+      "applyOverride": "Lnet/minecraft/client/renderer/block/model/ItemOverrideList;func_188021_a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/entity/EntityLivingBase;)Lnet/minecraft/util/ResourceLocation;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/block/model/MixinModelBakery": {
+      "loadVariantItemModels": "Lnet/minecraft/client/renderer/block/model/ModelBakery;func_177577_b()V",
+      "getModelLocation": "Lnet/minecraft/client/renderer/block/model/ModelBakery;func_177580_d(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;",
+      "Lnet/minecraft/client/renderer/block/model/ModelBlock;name:Ljava/lang/String;": "Lnet/minecraft/client/renderer/block/model/ModelBlock;field_178317_b:Ljava/lang/String;",
+      "loadModel": "Lnet/minecraft/client/renderer/block/model/ModelBakery;func_177594_c(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/block/model/ModelBlock;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinCompiledChunk_1": {
+      "net.minecraft.client.renderer.chunk.CompiledChunk$1": "net/minecraft/client/renderer/chunk/CompiledChunk$1"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinRenderChunk": {
+      "Lnet/minecraft/util/EnumFacing;values()[Lnet/minecraft/util/EnumFacing;": "Lnet/minecraft/util/EnumFacing;values()[Lnet/minecraft/util/EnumFacing;",
+      "setPosition": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_189562_a(III)V",
+      "Lnet/minecraft/client/renderer/chunk/RenderChunk;initModelviewMatrix()V": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_178567_n()V",
+      "resortTransparency": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_178570_a(FFFLnet/minecraft/client/renderer/chunk/ChunkCompileTaskGenerator;)V",
+      "Lnet/minecraft/util/BlockRenderLayer;values()[Lnet/minecraft/util/BlockRenderLayer;": "Lnet/minecraft/util/BlockRenderLayer;values()[Lnet/minecraft/util/BlockRenderLayer;",
+      "rebuildChunk": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_178581_b(FFFLnet/minecraft/client/renderer/chunk/ChunkCompileTaskGenerator;)V",
+      "Lnet/minecraft/client/renderer/RegionRenderCacheBuilder;getWorldRendererByLayerId(I)Lnet/minecraft/client/renderer/BufferBuilder;": "Lnet/minecraft/client/renderer/RegionRenderCacheBuilder;func_179039_a(I)Lnet/minecraft/client/renderer/BufferBuilder;",
+      "Lnet/minecraft/client/renderer/BlockRendererDispatcher;renderBlock(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/BufferBuilder;)Z": "Lnet/minecraft/client/renderer/BlockRendererDispatcher;func_175018_a(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/BufferBuilder;)Z",
+      "Lnet/minecraft/client/renderer/chunk/RenderChunk;postRenderBlocks(Lnet/minecraft/util/BlockRenderLayer;FFFLnet/minecraft/client/renderer/BufferBuilder;Lnet/minecraft/client/renderer/chunk/CompiledChunk;)V": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_178584_a(Lnet/minecraft/util/BlockRenderLayer;FFFLnet/minecraft/client/renderer/BufferBuilder;Lnet/minecraft/client/renderer/chunk/CompiledChunk;)V",
+      "Lnet/minecraft/client/renderer/chunk/CompiledChunk;isLayerStarted(Lnet/minecraft/util/BlockRenderLayer;)Z": "Lnet/minecraft/client/renderer/chunk/CompiledChunk;func_178492_d(Lnet/minecraft/util/BlockRenderLayer;)Z",
+      "Lnet/minecraft/client/renderer/chunk/CompiledChunk;setLayerStarted(Lnet/minecraft/util/BlockRenderLayer;)V": "Lnet/minecraft/client/renderer/chunk/CompiledChunk;func_178493_c(Lnet/minecraft/util/BlockRenderLayer;)V",
+      "rebuildWorldView": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_189563_q()V",
+      "Lnet/minecraft/client/renderer/BufferBuilder;setTranslation(DDD)V": "Lnet/minecraft/client/renderer/BufferBuilder;func_178969_c(DDD)V",
+      "preRenderBlocks": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_178573_a(Lnet/minecraft/client/renderer/BufferBuilder;Lnet/minecraft/util/math/BlockPos;)V",
+      "setNeedsUpdate": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_178575_a(Z)V",
+      "clearNeedsUpdate": "Lnet/minecraft/client/renderer/chunk/RenderChunk;func_188282_m()V",
+      "Lnet/minecraft/world/ChunkCache;isEmpty()Z": "Lnet/minecraft/world/ChunkCache;func_72806_N()Z",
+      "Lnet/minecraft/world/ChunkCache;getBlockState(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;": "Lnet/minecraft/world/ChunkCache;func_180495_p(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;",
+      "Lnet/minecraft/world/ChunkCache;getTileEntity(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/chunk/Chunk$EnumCreateEntityType;)Lnet/minecraft/tileentity/TileEntity;": "Lnet/minecraft/world/ChunkCache;func_190300_a(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/chunk/Chunk$EnumCreateEntityType;)Lnet/minecraft/tileentity/TileEntity;",
+      "Lnet/minecraft/client/renderer/chunk/CompiledChunk;setVisibility(Lnet/minecraft/client/renderer/chunk/SetVisibility;)V": "Lnet/minecraft/client/renderer/chunk/CompiledChunk;func_178488_a(Lnet/minecraft/client/renderer/chunk/SetVisibility;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinVisGraph": {
+      "Lnet/minecraft/util/EnumFacing;values()[Lnet/minecraft/util/EnumFacing;": "Lnet/minecraft/util/EnumFacing;values()[Lnet/minecraft/util/EnumFacing;",
+      "floodFill": "Lnet/minecraft/client/renderer/chunk/VisGraph;func_178604_a(I)Ljava/util/Set;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/culling/MixinClippingHelper": {
+      "isBoxInFrustum": "Lnet/minecraft/client/renderer/culling/ClippingHelper;func_78553_b(DDDDDD)Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/debug/MixinDebugRendererChunkBorder": {
+      "render": "Lnet/minecraft/client/renderer/debug/DebugRendererChunkBorder;func_190060_a(FJ)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/MixinRender": {
+      "Lnet/minecraft/client/renderer/entity/Render;getEntityTexture(Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/ResourceLocation;": "Lnet/minecraft/client/renderer/entity/Render;func_110775_a(Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/ResourceLocation;",
+      "bindEntityTexture": "Lnet/minecraft/client/renderer/entity/Render;func_180548_c(Lnet/minecraft/entity/Entity;)Z",
+      "renderEntityOnFire": "Lnet/minecraft/client/renderer/entity/Render;func_76977_a(Lnet/minecraft/entity/Entity;DDDF)V",
+      "Lnet/minecraft/client/renderer/entity/Render;bindTexture(Lnet/minecraft/util/ResourceLocation;)V": "Lnet/minecraft/client/renderer/entity/Render;func_110776_a(Lnet/minecraft/util/ResourceLocation;)V",
+      "renderShadow": "Lnet/minecraft/client/renderer/entity/Render;func_76975_c(Lnet/minecraft/entity/Entity;DDDFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/MixinRenderFish": {
+      "Lnet/minecraft/client/renderer/Tessellator;draw()V": "Lnet/minecraft/client/renderer/Tessellator;func_78381_a()V",
+      "doRender(Lnet/minecraft/entity/projectile/EntityFishHook;DDDFF)V": "Lnet/minecraft/client/renderer/entity/RenderFish;func_76986_a(Lnet/minecraft/entity/projectile/EntityFishHook;DDDFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/MixinRenderItemFrame": {
+      "Lnet/minecraft/item/ItemStack;isEmpty()Z": "Lnet/minecraft/item/ItemStack;func_190926_b()Z",
+      "renderItem": "Lnet/minecraft/client/renderer/entity/RenderItemFrame;func_82402_b(Lnet/minecraft/entity/item/EntityItemFrame;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/MixinRenderLiving": {
+      "renderLeash": "Lnet/minecraft/client/renderer/entity/RenderLiving;func_110827_b(Lnet/minecraft/entity/EntityLiving;DDDFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/MixinRenderLivingBase": {
+      "Lnet/minecraft/client/renderer/GlStateManager;pushMatrix()V": "Lnet/minecraft/client/renderer/GlStateManager;func_179094_E()V",
+      "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V": "Lnet/minecraft/client/renderer/entity/RenderLivingBase;func_76986_a(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V",
+      "Lnet/minecraft/client/model/ModelBase;setRotationAngles(FFFFFFLnet/minecraft/entity/Entity;)V": "Lnet/minecraft/client/model/ModelBase;func_78087_a(FFFFFFLnet/minecraft/entity/Entity;)V",
+      "Lnet/minecraft/client/renderer/GlStateManager;enableOutlineMode(I)V": "Lnet/minecraft/client/renderer/GlStateManager;func_187431_e(I)V",
+      "Lnet/minecraft/client/renderer/GlStateManager;disableOutlineMode()V": "Lnet/minecraft/client/renderer/GlStateManager;func_187417_n()V",
+      "Lnet/minecraft/client/renderer/entity/RenderLivingBase;renderModel(Lnet/minecraft/entity/EntityLivingBase;FFFFFF)V": "Lnet/minecraft/client/renderer/entity/RenderLivingBase;func_77036_a(Lnet/minecraft/entity/EntityLivingBase;FFFFFF)V",
+      "unsetBrightness": "Lnet/minecraft/client/renderer/entity/RenderLivingBase;func_177091_f()V",
+      "Lnet/minecraft/client/renderer/entity/layers/LayerRenderer;doRenderLayer(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/LayerRenderer;func_177141_a(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V",
+      "renderLayers": "Lnet/minecraft/client/renderer/entity/RenderLivingBase;func_177093_a(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V",
+      "Lnet/minecraft/client/renderer/GlStateManager;glTexEnv(IILjava/nio/FloatBuffer;)V": "Lnet/minecraft/client/renderer/GlStateManager;func_187448_b(IILjava/nio/FloatBuffer;)V",
+      "setBrightness": "Lnet/minecraft/client/renderer/entity/RenderLivingBase;func_177092_a(Lnet/minecraft/entity/EntityLivingBase;FZ)Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/MixinRenderManager": {
+      "Lnet/minecraft/client/renderer/entity/Render;doRender(Lnet/minecraft/entity/Entity;DDDFF)V": "Lnet/minecraft/client/renderer/entity/Render;func_76986_a(Lnet/minecraft/entity/Entity;DDDFF)V",
+      "renderEntity": "Lnet/minecraft/client/renderer/entity/RenderManager;func_188391_a(Lnet/minecraft/entity/Entity;DDDFFZ)V",
+      "renderDebugBoundingBox": "Lnet/minecraft/client/renderer/entity/RenderManager;func_85094_b(Lnet/minecraft/entity/Entity;DDDFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/MixinRenderTNTPrimed": {
+      "Lnet/minecraft/client/renderer/BlockRendererDispatcher;renderBlockBrightness(Lnet/minecraft/block/state/IBlockState;F)V": "Lnet/minecraft/client/renderer/BlockRendererDispatcher;func_175016_a(Lnet/minecraft/block/state/IBlockState;F)V",
+      "doRender(Lnet/minecraft/entity/item/EntityTNTPrimed;DDDFF)V": "Lnet/minecraft/client/renderer/entity/RenderTNTPrimed;func_76986_a(Lnet/minecraft/entity/item/EntityTNTPrimed;DDDFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/MixinRenderXPOrb": {
+      "doRender(Lnet/minecraft/entity/item/EntityXPOrb;DDDFF)V": "Lnet/minecraft/client/renderer/entity/RenderXPOrb;func_76986_a(Lnet/minecraft/entity/item/EntityXPOrb;DDDFF)V",
+      "Lnet/minecraft/client/renderer/BufferBuilder;begin(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V": "Lnet/minecraft/client/renderer/BufferBuilder;func_181668_a(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V",
+      "Lnet/minecraft/client/renderer/BufferBuilder;color(IIII)Lnet/minecraft/client/renderer/BufferBuilder;": "Lnet/minecraft/client/renderer/BufferBuilder;func_181669_b(IIII)Lnet/minecraft/client/renderer/BufferBuilder;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinCemHeldItemLayer": {
+      "Lnet/minecraft/client/renderer/entity/layers/LayerHeldItem;translateToHand(Lnet/minecraft/util/EnumHandSide;)V": "Lnet/minecraft/client/renderer/entity/layers/LayerHeldItem;func_191361_a(Lnet/minecraft/util/EnumHandSide;)V",
+      "renderHeldItem": "Lnet/minecraft/client/renderer/entity/layers/LayerHeldItem;func_188358_a(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;Lnet/minecraft/util/EnumHandSide;)V",
+      "Lnet/minecraft/client/renderer/GlStateManager;translate(FFF)V": "Lnet/minecraft/client/renderer/GlStateManager;func_179109_b(FFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerArmorBase": {
+      "Lnet/minecraft/client/renderer/entity/layers/LayerArmorBase;getArmorResource(Lnet/minecraft/entity/Entity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/inventory/EntityEquipmentSlot;Ljava/lang/String;)Lnet/minecraft/util/ResourceLocation;": "Lnet/minecraft/client/renderer/entity/layers/LayerArmorBase;getArmorResource(Lnet/minecraft/entity/Entity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/inventory/EntityEquipmentSlot;Ljava/lang/String;)Lnet/minecraft/util/ResourceLocation;",
+      "renderArmorLayer": "Lnet/minecraft/client/renderer/entity/layers/LayerArmorBase;func_188361_a(Lnet/minecraft/entity/EntityLivingBase;FFFFFFFLnet/minecraft/inventory/EntityEquipmentSlot;)V",
+      "Lnet/minecraft/client/renderer/entity/RenderLivingBase;bindTexture(Lnet/minecraft/util/ResourceLocation;)V": "Lnet/minecraft/client/renderer/entity/RenderLivingBase;func_110776_a(Lnet/minecraft/util/ResourceLocation;)V",
+      "Lnet/minecraft/item/ItemStack;hasEffect()Z": "Lnet/minecraft/item/ItemStack;func_77962_s()Z",
+      "renderEnchantedGlint": "Lnet/minecraft/client/renderer/entity/layers/LayerArmorBase;func_188364_a(Lnet/minecraft/client/renderer/entity/RenderLivingBase;Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/client/model/ModelBase;FFFFFFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerCape": {
+      "doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/LayerCape;func_177141_a(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V",
+      "Lnet/minecraft/util/math/MathHelper;clamp(FFF)F": "Lnet/minecraft/util/math/MathHelper;func_76131_a(FFF)F"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerElytra": {
+      "Lnet/minecraft/client/renderer/entity/layers/LayerElytra;TEXTURE_ELYTRA:Lnet/minecraft/util/ResourceLocation;": "Lnet/minecraft/client/renderer/entity/layers/LayerElytra;field_188355_a:Lnet/minecraft/util/ResourceLocation;",
+      "doRenderLayer": "Lnet/minecraft/client/renderer/entity/layers/LayerElytra;func_177141_a(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V",
+      "Lnet/minecraft/client/entity/AbstractClientPlayer;hasPlayerInfo()Z": "Lnet/minecraft/client/entity/AbstractClientPlayer;func_152122_n()Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerEnderDragonEyes": {
+      "Lnet/minecraft/client/model/ModelBase;render(Lnet/minecraft/entity/Entity;FFFFFF)V": "Lnet/minecraft/client/model/ModelBase;func_78088_a(Lnet/minecraft/entity/Entity;FFFFFF)V",
+      "doRenderLayer(Lnet/minecraft/entity/boss/EntityDragon;FFFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/LayerEnderDragonEyes;func_177141_a(Lnet/minecraft/entity/boss/EntityDragon;FFFFFFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerEndermanEyes": {
+      "Lnet/minecraft/client/model/ModelEnderman;render(Lnet/minecraft/entity/Entity;FFFFFF)V": "Lnet/minecraft/client/model/ModelEnderman;func_78088_a(Lnet/minecraft/entity/Entity;FFFFFF)V",
+      "doRenderLayer(Lnet/minecraft/entity/monster/EntityEnderman;FFFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/LayerEndermanEyes;func_177141_a(Lnet/minecraft/entity/monster/EntityEnderman;FFFFFFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerEntityOnShoulder": {
+      "doRenderLayer(Lnet/minecraft/entity/player/EntityPlayer;FFFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/LayerEntityOnShoulder;func_177141_a(Lnet/minecraft/entity/player/EntityPlayer;FFFFFFF)V",
+      "renderEntityOnShoulder": "Lnet/minecraft/client/renderer/entity/layers/LayerEntityOnShoulder;func_192864_a(Lnet/minecraft/entity/player/EntityPlayer;Ljava/util/UUID;Lnet/minecraft/nbt/NBTTagCompound;Lnet/minecraft/client/renderer/entity/RenderLivingBase;Lnet/minecraft/client/model/ModelBase;Lnet/minecraft/util/ResourceLocation;Ljava/lang/Class;FFFFFFFZ)Lnet/minecraft/client/renderer/entity/layers/LayerEntityOnShoulder$DataHolder;",
+      "Lnet/minecraft/client/renderer/GlStateManager;pushMatrix()V": "Lnet/minecraft/client/renderer/GlStateManager;func_179094_E()V",
+      "Lnet/minecraft/client/renderer/GlStateManager;popMatrix()V": "Lnet/minecraft/client/renderer/GlStateManager;func_179121_F()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerMooshroomMushroom": {
+      "Lnet/minecraft/client/renderer/texture/TextureMap;LOCATION_BLOCKS_TEXTURE:Lnet/minecraft/util/ResourceLocation;": "Lnet/minecraft/client/renderer/texture/TextureMap;field_110575_b:Lnet/minecraft/util/ResourceLocation;",
+      "doRenderLayer(Lnet/minecraft/entity/passive/EntityMooshroom;FFFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/LayerMooshroomMushroom;func_177141_a(Lnet/minecraft/entity/passive/EntityMooshroom;FFFFFFF)V",
+      "Lnet/minecraft/client/renderer/BlockRendererDispatcher;renderBlockBrightness(Lnet/minecraft/block/state/IBlockState;F)V": "Lnet/minecraft/client/renderer/BlockRendererDispatcher;func_175016_a(Lnet/minecraft/block/state/IBlockState;F)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerSheepWool": {
+      "Lnet/minecraft/entity/passive/EntitySheep;getDyeRgb(Lnet/minecraft/item/EnumDyeColor;)[F": "Lnet/minecraft/entity/passive/EntitySheep;func_175513_a(Lnet/minecraft/item/EnumDyeColor;)[F",
+      "doRenderLayer(Lnet/minecraft/entity/passive/EntitySheep;FFFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/LayerSheepWool;func_177141_a(Lnet/minecraft/entity/passive/EntitySheep;FFFFFFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerSpiderEyes": {
+      "Lnet/minecraft/client/model/ModelBase;render(Lnet/minecraft/entity/Entity;FFFFFF)V": "Lnet/minecraft/client/model/ModelBase;func_78088_a(Lnet/minecraft/entity/Entity;FFFFFF)V",
+      "doRenderLayer(Lnet/minecraft/entity/monster/EntitySpider;FFFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/LayerSpiderEyes;func_177141_a(Lnet/minecraft/entity/monster/EntitySpider;FFFFFFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/entity/layers/MixinLayerWolfCollar": {
+      "Lnet/minecraft/item/EnumDyeColor;getColorComponentValues()[F": "Lnet/minecraft/item/EnumDyeColor;func_193349_f()[F",
+      "doRenderLayer(Lnet/minecraft/entity/passive/EntityWolf;FFFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/LayerWolfCollar;func_177141_a(Lnet/minecraft/entity/passive/EntityWolf;FFFFFFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinAbstractTexture": {
+      "deleteGlTexture": "Lnet/minecraft/client/renderer/texture/AbstractTexture;func_147631_c()V",
+      "Lnet/minecraft/client/renderer/GlStateManager;glTexParameteri(III)V": "Lnet/minecraft/client/renderer/GlStateManager;func_187421_b(III)V",
+      "setBlurMipmapDirect": "Lnet/minecraft/client/renderer/texture/AbstractTexture;func_174937_a(ZZ)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinDynamicTexture": {
+      "Lnet/minecraft/client/renderer/texture/TextureUtil;allocateTexture(III)V": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_110991_a(III)V",
+      "\u003cinit\u003e(II)V": "Lnet/minecraft/client/renderer/texture/DynamicTexture;\u003cinit\u003e(II)V",
+      "Lnet/minecraft/client/renderer/texture/TextureUtil;uploadTexture(I[III)V": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_110988_a(I[III)V",
+      "updateDynamicTexture": "Lnet/minecraft/client/renderer/texture/DynamicTexture;func_110564_a()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinLayeredColorMaskTexture": {
+      "Lnet/minecraft/client/renderer/texture/TextureUtil;uploadTextureImage(ILjava/awt/image/BufferedImage;)I": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_110987_a(ILjava/awt/image/BufferedImage;)I",
+      "loadTexture": "Lnet/minecraft/client/renderer/texture/LayeredColorMaskTexture;func_110551_a(Lnet/minecraft/client/resources/IResourceManager;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinLayeredTexture": {
+      "Lnet/minecraft/client/renderer/texture/TextureUtil;uploadTextureImage(ILjava/awt/image/BufferedImage;)I": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_110987_a(ILjava/awt/image/BufferedImage;)I",
+      "loadTexture": "Lnet/minecraft/client/renderer/texture/LayeredTexture;func_110551_a(Lnet/minecraft/client/resources/IResourceManager;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinSimpleTexture": {
+      "Lnet/minecraft/client/renderer/texture/TextureUtil;uploadTextureImageAllocate(ILjava/awt/image/BufferedImage;ZZ)I": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_110989_a(ILjava/awt/image/BufferedImage;ZZ)I",
+      "loadTexture": "Lnet/minecraft/client/renderer/texture/SimpleTexture;func_110551_a(Lnet/minecraft/client/resources/IResourceManager;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinStitcher": {
+      "addSprite": "Lnet/minecraft/client/renderer/texture/Stitcher;func_110934_a(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V",
+      "Lnet/minecraft/client/renderer/texture/Stitcher$Holder;rotate()V": "Lnet/minecraft/client/renderer/texture/Stitcher$Holder;func_94194_d()V",
+      "allocateSlot": "Lnet/minecraft/client/renderer/texture/Stitcher;func_94310_b(Lnet/minecraft/client/renderer/texture/Stitcher$Holder;)Z",
+      "expandAndAllocateSlot": "Lnet/minecraft/client/renderer/texture/Stitcher;func_94311_c(Lnet/minecraft/client/renderer/texture/Stitcher$Holder;)Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinTextureAtlasSprite": {
+      "\u003cinit\u003e(Ljava/lang/String;)V": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;\u003cinit\u003e(Ljava/lang/String;)V",
+      "initSprite": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_110971_a(IIIIZ)V",
+      "copyFrom": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_94217_a(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V",
+      "updateAnimation": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_94219_l()V",
+      "Lnet/minecraft/client/renderer/texture/TextureUtil;uploadTextureMipmap([[IIIIIZZ)V": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_147955_a([[IIIIIZZ)V",
+      "updateAnimationInterpolated": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_180599_n()V",
+      "setIconWidth": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_110966_b(I)V",
+      "setIconHeight": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_110969_c(I)V",
+      "Lnet/minecraft/client/renderer/texture/PngSizeInfo;pngHeight:I": "Lnet/minecraft/client/renderer/texture/PngSizeInfo;field_188534_b:I",
+      "loadSprite": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_188538_a(Lnet/minecraft/client/renderer/texture/PngSizeInfo;Z)V",
+      "loadSpriteFrames": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_188539_a(Lnet/minecraft/client/resources/IResource;I)V",
+      "Lnet/minecraft/client/renderer/texture/TextureUtil;generateMipmapData(II[[I)[[I": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_147949_a(II[[I)[[I",
+      "generateMipmaps": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_147963_d(I)V",
+      "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;setFramesTextureData(Ljava/util/List;)V": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_110968_a(Ljava/util/List;)V",
+      "allocateFrameTextureData": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_130099_d(I)V",
+      "clearFramesTextureData": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_130103_l()V",
+      "setFramesTextureData": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_110968_a(Ljava/util/List;)V",
+      "resetSprite": "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;func_130102_n()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinTextureManager": {
+      "bindTexture": "Lnet/minecraft/client/renderer/texture/TextureManager;func_110577_a(Lnet/minecraft/util/ResourceLocation;)V",
+      "Lnet/minecraft/client/renderer/texture/TextureUtil;bindTexture(I)V": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_94277_a(I)V",
+      "getDynamicTextureLocation": "Lnet/minecraft/client/renderer/texture/TextureManager;func_110578_a(Ljava/lang/String;Lnet/minecraft/client/renderer/texture/DynamicTexture;)Lnet/minecraft/util/ResourceLocation;",
+      "onResourceManagerReload(Lnet/minecraft/client/resources/IResourceManager;)V": "Lnet/minecraft/client/renderer/texture/TextureManager;func_110549_a(Lnet/minecraft/client/resources/IResourceManager;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinTextureMap": {
+      "initMissingImage": "Lnet/minecraft/client/renderer/texture/TextureMap;func_110569_e()V",
+      "loadSprites": "Lnet/minecraft/client/renderer/texture/TextureMap;func_174943_a(Lnet/minecraft/client/resources/IResourceManager;Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;)V",
+      "Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;registerSprites(Lnet/minecraft/client/renderer/texture/TextureMap;)V": "Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;func_177059_a(Lnet/minecraft/client/renderer/texture/TextureMap;)V",
+      "loadTextureAtlas": "Lnet/minecraft/client/renderer/texture/TextureMap;func_110571_b(Lnet/minecraft/client/resources/IResourceManager;)V",
+      "generateMipmaps": "Lnet/minecraft/client/renderer/texture/TextureMap;func_184397_a(Lnet/minecraft/client/resources/IResourceManager;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Z",
+      "getResourceLocation": "Lnet/minecraft/client/renderer/texture/TextureMap;func_184396_a(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Lnet/minecraft/util/ResourceLocation;",
+      "updateAnimations": "Lnet/minecraft/client/renderer/texture/TextureMap;func_94248_c()V",
+      "registerSprite": "Lnet/minecraft/client/renderer/texture/TextureMap;func_174942_a(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/texture/MixinTextureUtil": {
+      "setTextureClamped": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_110997_a(Z)V",
+      "setTextureBlurMipmap": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_147954_b(ZZ)V",
+      "uploadTextureImageSubImpl": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_110993_a(Ljava/awt/image/BufferedImage;IIZZ)V",
+      "blendColors": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_147943_a(IIIIZ)I",
+      "readBufferedImage": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_177053_a(Ljava/io/InputStream;)Ljava/awt/image/BufferedImage;",
+      "readImageData": "Lnet/minecraft/client/renderer/texture/TextureUtil;func_110986_a(Lnet/minecraft/client/resources/IResourceManager;Lnet/minecraft/util/ResourceLocation;)[I"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntityBeaconRenderer": {
+      "renderBeacon": "Lnet/minecraft/client/renderer/tileentity/TileEntityBeaconRenderer;func_188206_a(DDDDDLjava/util/List;D)V",
+      "Lnet/minecraft/client/renderer/GlStateManager;depthMask(Z)V": "Lnet/minecraft/client/renderer/GlStateManager;func_179132_a(Z)V",
+      "renderBeamSegment(DDDDDDII[FDD)V": "Lnet/minecraft/client/renderer/tileentity/TileEntityBeaconRenderer;func_188205_a(DDDDDDII[FDD)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntityEndPortalRenderer": {
+      "render(Lnet/minecraft/tileentity/TileEntityEndPortal;DDDFIF)V": "Lnet/minecraft/client/renderer/tileentity/TileEntityEndPortalRenderer;func_192841_a(Lnet/minecraft/tileentity/TileEntityEndPortal;DDDFIF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntityRendererDispatcher": {
+      "render(Lnet/minecraft/tileentity/TileEntity;DDDFIF)V": "Lnet/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher;func_192854_a(Lnet/minecraft/tileentity/TileEntity;DDDFIF)V",
+      "Lnet/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher;render(Lnet/minecraft/tileentity/TileEntity;DDDFIF)V": "Lnet/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher;func_192854_a(Lnet/minecraft/tileentity/TileEntity;DDDFIF)V",
+      "render(Lnet/minecraft/tileentity/TileEntity;FI)V": "Lnet/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher;func_180546_a(Lnet/minecraft/tileentity/TileEntity;FI)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer": {
+      "Lnet/minecraft/client/gui/FontRenderer;drawString(Ljava/lang/String;III)I": "Lnet/minecraft/client/gui/FontRenderer;func_78276_b(Ljava/lang/String;III)I",
+      "render(Lnet/minecraft/tileentity/TileEntitySign;DDDFIF)V": "Lnet/minecraft/client/renderer/tileentity/TileEntitySignRenderer;func_192841_a(Lnet/minecraft/tileentity/TileEntitySign;DDDFIF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/vertex/MixinVertexBuffer": {
+      "bufferData": "Lnet/minecraft/client/renderer/vertex/VertexBuffer;func_181722_a(Ljava/nio/ByteBuffer;)V",
+      "drawArrays": "Lnet/minecraft/client/renderer/vertex/VertexBuffer;func_177358_a(I)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/resources/MixinDefaultResourcePack": {
+      "getResourceStream": "Lnet/minecraft/client/resources/DefaultResourcePack;func_110605_c(Lnet/minecraft/util/ResourceLocation;)Ljava/io/InputStream;",
+      "Lnet/minecraft/client/resources/FolderResourcePack;validatePath(Ljava/io/File;Ljava/lang/String;)Z": "Lnet/minecraft/client/resources/FolderResourcePack;func_191384_a(Ljava/io/File;Ljava/lang/String;)Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/resources/MixinDefaultResourcePackProbe": {
+      "Lnet/minecraft/client/resources/DefaultResourcePack;getResourceStream(Lnet/minecraft/util/ResourceLocation;)Ljava/io/InputStream;": "Lnet/minecraft/client/resources/DefaultResourcePack;func_110605_c(Lnet/minecraft/util/ResourceLocation;)Ljava/io/InputStream;",
+      "resourceExists": "Lnet/minecraft/client/resources/DefaultResourcePack;func_110589_b(Lnet/minecraft/util/ResourceLocation;)Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/resources/MixinTexturePropertiesReload": {
+      "notifyReloadListeners": "Lnet/minecraft/client/resources/SimpleReloadableResourceManager;func_110544_b()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/client/settings/MixinGameSettings": {
+      "\u003cinit\u003e(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V": "Lnet/minecraft/client/settings/GameSettings;\u003cinit\u003e(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V",
+      "setOptionValue": "Lnet/minecraft/client/settings/GameSettings;func_74306_a(Lnet/minecraft/client/settings/GameSettings$Options;I)V",
+      "Lnet/minecraft/client/settings/GameSettings;guiScale:I": "Lnet/minecraft/client/settings/GameSettings;field_74335_Z:I",
+      "Lnet/minecraftforge/fml/client/FMLClientHandler;refreshResources([Lnet/minecraftforge/client/resource/IResourceType;)V": "Lnet/minecraftforge/fml/client/FMLClientHandler;refreshResources([Lnet/minecraftforge/client/resource/IResourceType;)V",
+      "Lnet/minecraft/client/settings/GameSettings;fancyGraphics:Z": "Lnet/minecraft/client/settings/GameSettings;field_74347_j:Z",
+      "loadOptions": "Lnet/minecraft/client/settings/GameSettings;func_74300_a()V",
+      "Lnet/minecraft/client/settings/GameSettings;sendSettingsToServer()V": "Lnet/minecraft/client/settings/GameSettings;func_82879_c()V",
+      "saveOptions": "Lnet/minecraft/client/settings/GameSettings;func_74303_b()V",
+      "setOptionFloatValue": "Lnet/minecraft/client/settings/GameSettings;func_74304_a(Lnet/minecraft/client/settings/GameSettings$Options;F)V",
+      "getOptionFloatValue": "Lnet/minecraft/client/settings/GameSettings;func_74296_a(Lnet/minecraft/client/settings/GameSettings$Options;)F",
+      "getKeyBinding": "Lnet/minecraft/client/settings/GameSettings;func_74297_c(Lnet/minecraft/client/settings/GameSettings$Options;)Ljava/lang/String;",
+      "\u003cinit\u003e()V": "Lnet/minecraft/client/settings/GameSettings;\u003cinit\u003e()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/crash/MixinCrashReport": {
+      "getCompleteReport": "Lnet/minecraft/crash/CrashReport;func_71502_e()Ljava/lang/String;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/entity/MixinEntityLiving": {
+      "onUpdate": "Lnet/minecraft/entity/EntityLiving;func_70071_h_()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/network/MixinPacketThreadUtil": {
+      "Lnet/minecraft/util/IThreadListener;isCallingFromMinecraftThread()Z": "Lnet/minecraft/util/IThreadListener;func_152345_ab()Z",
+      "checkThreadAndEnqueue": "Lnet/minecraft/network/PacketThreadUtil;func_180031_a(Lnet/minecraft/network/Packet;Lnet/minecraft/network/INetHandler;Lnet/minecraft/util/IThreadListener;)V",
+      "Lnet/minecraft/util/IThreadListener;addScheduledTask(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;": "Lnet/minecraft/util/IThreadListener;func_152344_a(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/potion/MixinPotionUtil": {
+      "Lnet/minecraft/potion/Potion;getLiquidColor()I": "Lnet/minecraft/potion/Potion;func_76401_j()I",
+      "getPotionColorFromEffectList": "Lnet/minecraft/potion/PotionUtils;func_185181_a(Ljava/util/Collection;)I"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/profiler/MixinProfiler": {
+      "clearProfiling": "Lnet/minecraft/profiler/Profiler;func_76317_a()V",
+      "startSection(Ljava/lang/String;)V": "Lnet/minecraft/profiler/Profiler;func_76320_a(Ljava/lang/String;)V",
+      "func_194340_a": "Lnet/minecraft/profiler/Profiler;func_194340_a(Ljava/util/function/Supplier;)V",
+      "endSection": "Lnet/minecraft/profiler/Profiler;func_76319_b()V",
+      "getProfilingData": "Lnet/minecraft/profiler/Profiler;func_76321_b(Ljava/lang/String;)Ljava/util/List;",
+      "endStartSection": "Lnet/minecraft/profiler/Profiler;func_76318_c(Ljava/lang/String;)V",
+      "func_194339_b": "Lnet/minecraft/profiler/Profiler;func_194339_b(Ljava/util/function/Supplier;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/server/integrated/MixinIntegratedServer": {
+      "tick": "Lnet/minecraft/server/integrated/IntegratedServer;func_71217_p()V",
+      "setDifficultyForAllWorlds": "Lnet/minecraft/server/integrated/IntegratedServer;func_147139_a(Lnet/minecraft/world/EnumDifficulty;)V",
+      "saveAllWorlds": "Lnet/minecraft/server/integrated/IntegratedServer;func_71267_a(Z)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/server/management/MixinPlayerChunkMap": {
+      "tick": "Lnet/minecraft/server/management/PlayerChunkMap;func_72693_b()V",
+      "removePlayer": "Lnet/minecraft/server/management/PlayerChunkMap;func_72695_c(Lnet/minecraft/entity/player/EntityPlayerMP;)V",
+      "addPlayer": "Lnet/minecraft/server/management/PlayerChunkMap;func_72683_a(Lnet/minecraft/entity/player/EntityPlayerMP;)V",
+      "Lnet/minecraft/server/management/PlayerChunkMap;getOrCreateEntry(II)Lnet/minecraft/server/management/PlayerChunkMapEntry;": "Lnet/minecraft/server/management/PlayerChunkMap;func_187302_c(II)Lnet/minecraft/server/management/PlayerChunkMapEntry;",
+      "Lnet/minecraft/server/management/PlayerChunkMapEntry;addPlayer(Lnet/minecraft/entity/player/EntityPlayerMP;)V": "Lnet/minecraft/server/management/PlayerChunkMapEntry;func_187276_a(Lnet/minecraft/entity/player/EntityPlayerMP;)V",
+      "updateMovingPlayer": "Lnet/minecraft/server/management/PlayerChunkMap;func_72685_d(Lnet/minecraft/entity/player/EntityPlayerMP;)V",
+      "Lnet/minecraft/server/management/PlayerChunkMap;getEntry(II)Lnet/minecraft/server/management/PlayerChunkMapEntry;": "Lnet/minecraft/server/management/PlayerChunkMap;func_187301_b(II)Lnet/minecraft/server/management/PlayerChunkMapEntry;",
+      "Lnet/minecraft/util/math/MathHelper;clamp(III)I": "Lnet/minecraft/util/math/MathHelper;func_76125_a(III)I",
+      "setPlayerViewRadius": "Lnet/minecraft/server/management/PlayerChunkMap;func_152622_a(I)V",
+      "Lnet/minecraft/server/management/PlayerChunkMapEntry;containsPlayer(Lnet/minecraft/entity/player/EntityPlayerMP;)Z": "Lnet/minecraft/server/management/PlayerChunkMapEntry;func_187275_d(Lnet/minecraft/entity/player/EntityPlayerMP;)Z",
+      "Lnet/minecraft/server/management/PlayerChunkMapEntry;removePlayer(Lnet/minecraft/entity/player/EntityPlayerMP;)V": "Lnet/minecraft/server/management/PlayerChunkMapEntry;func_187277_b(Lnet/minecraft/entity/player/EntityPlayerMP;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/util/MixinClassInheritanceMultiMap": {
+      "add": "Lnet/minecraft/util/ClassInheritanceMultiMap;add(Ljava/lang/Object;)Z",
+      "addForClass": "Lnet/minecraft/util/ClassInheritanceMultiMap;func_181743_a(Ljava/lang/Object;Ljava/lang/Class;)V",
+      "remove": "Lnet/minecraft/util/ClassInheritanceMultiMap;remove(Ljava/lang/Object;)Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/util/MixinEnumFacing": {
+      "getOpposite": "Lnet/minecraft/util/EnumFacing;func_176734_d()Lnet/minecraft/util/EnumFacing;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/util/MixinIntegerCache": {
+      "net.minecraft.util.IntegerCache": "net/minecraft/util/IntegerCache",
+      "getInteger": "Lnet/minecraft/util/IntegerCache;func_181756_a(I)Ljava/lang/Integer;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/util/MixinScreenShotHelper": {
+      "Lnet/minecraft/util/ScreenShotHelper;createScreenshot(IILnet/minecraft/client/shader/Framebuffer;)Ljava/awt/image/BufferedImage;": "Lnet/minecraft/util/ScreenShotHelper;func_186719_a(IILnet/minecraft/client/shader/Framebuffer;)Ljava/awt/image/BufferedImage;",
+      "saveScreenshot(Ljava/io/File;Ljava/lang/String;IILnet/minecraft/client/shader/Framebuffer;)Lnet/minecraft/util/text/ITextComponent;": "Lnet/minecraft/util/ScreenShotHelper;func_148259_a(Ljava/io/File;Ljava/lang/String;IILnet/minecraft/client/shader/Framebuffer;)Lnet/minecraft/util/text/ITextComponent;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/util/MixinUtil": {
+      "runTask": "Lnet/minecraft/util/Util;func_181617_a(Ljava/util/concurrent/FutureTask;Lorg/apache/logging/log4j/Logger;)Ljava/lang/Object;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/util/math/MixinMathHelper": {
+      "sin": "Lnet/minecraft/util/math/MathHelper;func_76126_a(F)F",
+      "cos": "Lnet/minecraft/util/math/MathHelper;func_76134_b(F)F"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/world/MixinGameRulesValues": {
+      "net.minecraft.world.GameRules$Value": "net/minecraft/world/GameRules$Value",
+      "setValue": "Lnet/minecraft/world/GameRules$Value;func_82757_a(Ljava/lang/String;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/world/MixinWorldEntitySpawner": {
+      "findChunksForSpawning": "Lnet/minecraft/world/WorldEntitySpawner;func_77192_a(Lnet/minecraft/world/WorldServer;ZZZ)I",
+      "Lnet/minecraft/world/WorldEntitySpawner;getRandomChunkPosition(Lnet/minecraft/world/World;II)Lnet/minecraft/util/math/BlockPos;": "Lnet/minecraft/world/WorldEntitySpawner;func_180621_a(Lnet/minecraft/world/World;II)Lnet/minecraft/util/math/BlockPos;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraft/world/gen/layer/MixinGenLayerZoom": {
+      "Lnet/minecraft/world/gen/layer/GenLayerZoom;selectRandom([I)I": "Lnet/minecraft/world/gen/layer/GenLayerZoom;func_151619_a([I)I",
+      "getInts": "Lnet/minecraft/world/gen/layer/GenLayerZoom;func_75904_a(IIII)[I"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraftforge/client/MixinCloudRenderer": {
+      "net.minecraftforge.client.CloudRenderer": "net/minecraftforge/client/CloudRenderer",
+      "Lnet/minecraft/client/settings/GameSettings;shouldRenderClouds()I": "Lnet/minecraft/client/settings/GameSettings;func_181147_e()I",
+      "checkSettings": "Lnet/minecraftforge/client/CloudRenderer;checkSettings()V",
+      "render": "Lnet/minecraftforge/client/CloudRenderer;render(IF)Z",
+      "Lnet/minecraft/world/WorldProvider;getCloudHeight()F": "Lnet/minecraft/world/WorldProvider;func_76571_f()F"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraftforge/client/MixinForgeHooksClient": {
+      "fillNormal": "Lnet/minecraftforge/client/ForgeHooksClient;fillNormal([ILnet/minecraft/util/EnumFacing;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraftforge/client/MixinGuiIngameForge": {
+      "Lnet/minecraft/client/gui/FontRenderer;drawString(Ljava/lang/String;III)I": "Lnet/minecraft/client/gui/FontRenderer;func_78276_b(Ljava/lang/String;III)I"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/minecraftforge/fml/MixinFMLClientHandler": {
+      "getAdditionalBrandingInformation": "Lnet/minecraftforge/fml/client/FMLClientHandler;getAdditionalBrandingInformation()Ljava/util/List;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinCemPartParser": {
+      "Lnet/minecraft/client/model/ModelRenderer;addBox(FFFIIIF)V": "Lnet/minecraft/client/model/ModelRenderer;func_78790_a(FFFIIIF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinChunkCacheOF": {
+      "getCombinedLight": "Lnet/optifine/override/ChunkCacheOF;func_175626_b(Lnet/minecraft/util/math/BlockPos;I)I"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinModernCemFrameClock": {
+      "updateCameraAndRender": "Lnet/minecraft/client/renderer/EntityRenderer;func_181560_a(FJ)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinModernCemGuiInventory": {
+      "Lnet/minecraft/client/renderer/entity/RenderManager;renderEntity(Lnet/minecraft/entity/Entity;DDDFFZ)V": "Lnet/minecraft/client/renderer/entity/RenderManager;func_188391_a(Lnet/minecraft/entity/Entity;DDDFFZ)V",
+      "drawEntityOnScreen": "Lnet/minecraft/client/gui/inventory/GuiInventory;func_147046_a(IIIFFLnet/minecraft/entity/EntityLivingBase;)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinModernCemLivingRenderer": {
+      "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V": "Lnet/minecraft/client/renderer/entity/RenderLivingBase;func_76986_a(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinModernCemRenderManager": {
+      "renderEntity": "Lnet/minecraft/client/renderer/entity/RenderManager;func_188391_a(Lnet/minecraft/entity/Entity;DDDFFZ)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinModernCemShoulderRenderer": {
+      "Lnet/minecraft/client/model/ModelBase;render(Lnet/minecraft/entity/Entity;FFFFFF)V": "Lnet/minecraft/client/model/ModelBase;func_78088_a(Lnet/minecraft/entity/Entity;FFFFFF)V",
+      "renderEntityOnShoulder": "Lnet/minecraft/client/renderer/entity/layers/LayerEntityOnShoulder;func_192864_a(Lnet/minecraft/entity/player/EntityPlayer;Ljava/util/UUID;Lnet/minecraft/nbt/NBTTagCompound;Lnet/minecraft/client/renderer/entity/RenderLivingBase;Lnet/minecraft/client/model/ModelBase;Lnet/minecraft/util/ResourceLocation;Ljava/lang/Class;FFFFFFFZ)Lnet/minecraft/client/renderer/entity/layers/LayerEntityOnShoulder$DataHolder;"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinModernCemTileEntityRenderer": {
+      "render(Lnet/minecraft/tileentity/TileEntity;DDDFIF)V": "Lnet/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher;func_192854_a(Lnet/minecraft/tileentity/TileEntity;DDDFIF)V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinModernResourcePack": {
+      "getInputStream": "Lnet/minecraft/client/resources/AbstractResourcePack;func_110590_a(Lnet/minecraft/util/ResourceLocation;)Ljava/io/InputStream;",
+      "resourceExists": "Lnet/minecraft/client/resources/AbstractResourcePack;func_110589_b(Lnet/minecraft/util/ResourceLocation;)Z"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinShaders": {
+      "net.optifine.shaders.Shaders": "net/optifine/shaders/Shaders",
+      "Lnet/minecraft/client/Minecraft;scheduleResourcesRefresh()Lcom/google/common/util/concurrent/ListenableFuture;": "Lnet/minecraft/client/Minecraft;func_175603_A()Lcom/google/common/util/concurrent/ListenableFuture;",
+      "loadShaderPack": "Lnet/optifine/shaders/Shaders;loadShaderPack()V"
+    },
+    "mods/Hileb/optirefine/mixin/defaults/optifine/MixinVboRegion": {
+      "net.optifine.render.VboRegion": "net/optifine/render/VboRegion"
+    }
+  }
+}

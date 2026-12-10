@@ -1,0 +1,329 @@
+Source JAR: instance\game\mods\CustomMainMenu-MC1.12.2-2.0.9.1.jar
+Class input: lumien.custommainmenu.handler.CMMEventHandler
+Command options: javap -c -p -s
+
+Compiled from "CMMEventHandler.java"
+public class lumien.custommainmenu.handler.CMMEventHandler {
+  public long displayMs;
+    descriptor: J
+
+  java.lang.reflect.Field guiField;
+    descriptor: Ljava/lang/reflect/Field;
+
+  lumien.custommainmenu.gui.GuiCustom actualGui;
+    descriptor: Llumien/custommainmenu/gui/GuiCustom;
+
+  public lumien.custommainmenu.handler.CMMEventHandler();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #40                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: ldc2_w        #41                 // long -1l
+       8: putfield      #44                 // Field displayMs:J
+      11: aload_0
+      12: ldc           #9                  // class net/minecraftforge/client/event/GuiScreenEvent
+      14: ldc           #46                 // String gui
+      16: invokevirtual #52                 // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+      19: putfield      #54                 // Field guiField:Ljava/lang/reflect/Field;
+      22: aload_0
+      23: getfield      #54                 // Field guiField:Ljava/lang/reflect/Field;
+      26: iconst_1
+      27: invokevirtual #60                 // Method java/lang/reflect/Field.setAccessible:(Z)V
+      30: goto          46
+      33: astore_1
+      34: aload_1
+      35: invokevirtual #63                 // Method java/lang/NoSuchFieldException.printStackTrace:()V
+      38: goto          46
+      41: astore_1
+      42: aload_1
+      43: invokevirtual #64                 // Method java/lang/SecurityException.printStackTrace:()V
+      46: return
+    Exception table:
+       from    to  target type
+          11    30    33   Class java/lang/NoSuchFieldException
+          11    30    41   Class java/lang/SecurityException
+
+  public void openGui(net.minecraftforge.client.event.GuiOpenEvent);
+    descriptor: (Lnet/minecraftforge/client/event/GuiOpenEvent;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #81                 // Method net/minecraftforge/client/event/GuiOpenEvent.getGui:()Lnet/minecraft/client/gui/GuiScreen;
+       4: instanceof    #83                 // class net/minecraft/client/gui/GuiMainMenu
+       7: ifeq          34
+      10: getstatic     #89                 // Field lumien/custommainmenu/CustomMainMenu.INSTANCE:Llumien/custommainmenu/CustomMainMenu;
+      13: getfield      #93                 // Field lumien/custommainmenu/CustomMainMenu.config:Llumien/custommainmenu/configuration/Config;
+      16: ldc           #95                 // String mainmenu
+      18: invokevirtual #101                // Method lumien/custommainmenu/configuration/Config.getGUI:(Ljava/lang/String;)Llumien/custommainmenu/gui/GuiCustom;
+      21: astore_2
+      22: aload_2
+      23: ifnull        31
+      26: aload_1
+      27: aload_2
+      28: invokevirtual #105                // Method net/minecraftforge/client/event/GuiOpenEvent.setGui:(Lnet/minecraft/client/gui/GuiScreen;)V
+      31: goto          79
+      34: aload_1
+      35: invokevirtual #81                 // Method net/minecraftforge/client/event/GuiOpenEvent.getGui:()Lnet/minecraft/client/gui/GuiScreen;
+      38: instanceof    #107                // class lumien/custommainmenu/gui/GuiCustom
+      41: ifeq          79
+      44: aload_1
+      45: invokevirtual #81                 // Method net/minecraftforge/client/event/GuiOpenEvent.getGui:()Lnet/minecraft/client/gui/GuiScreen;
+      48: checkcast     #107                // class lumien/custommainmenu/gui/GuiCustom
+      51: astore_2
+      52: getstatic     #89                 // Field lumien/custommainmenu/CustomMainMenu.INSTANCE:Llumien/custommainmenu/CustomMainMenu;
+      55: getfield      #93                 // Field lumien/custommainmenu/CustomMainMenu.config:Llumien/custommainmenu/configuration/Config;
+      58: aload_2
+      59: getfield      #111                // Field lumien/custommainmenu/gui/GuiCustom.guiConfig:Llumien/custommainmenu/configuration/GuiConfig;
+      62: getfield      #117                // Field lumien/custommainmenu/configuration/GuiConfig.name:Ljava/lang/String;
+      65: invokevirtual #101                // Method lumien/custommainmenu/configuration/Config.getGUI:(Ljava/lang/String;)Llumien/custommainmenu/gui/GuiCustom;
+      68: astore_3
+      69: aload_3
+      70: aload_2
+      71: if_acmpeq     79
+      74: aload_1
+      75: aload_3
+      76: invokevirtual #105                // Method net/minecraftforge/client/event/GuiOpenEvent.setGui:(Lnet/minecraft/client/gui/GuiScreen;)V
+      79: return
+
+  public void initGuiPostEarly(net.minecraftforge.client.event.GuiScreenEvent$InitGuiEvent$Post);
+    descriptor: (Lnet/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Post;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #130                // Method net/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Post.getGui:()Lnet/minecraft/client/gui/GuiScreen;
+       4: instanceof    #107                // class lumien/custommainmenu/gui/GuiCustom
+       7: ifeq          80
+      10: aload_1
+      11: invokevirtual #130                // Method net/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Post.getGui:()Lnet/minecraft/client/gui/GuiScreen;
+      14: checkcast     #107                // class lumien/custommainmenu/gui/GuiCustom
+      17: astore_2
+      18: aload_2
+      19: getfield      #111                // Field lumien/custommainmenu/gui/GuiCustom.guiConfig:Llumien/custommainmenu/configuration/GuiConfig;
+      22: getfield      #117                // Field lumien/custommainmenu/configuration/GuiConfig.name:Ljava/lang/String;
+      25: ldc           #95                 // String mainmenu
+      27: invokevirtual #136                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      30: ifeq          80
+      33: aload_1
+      34: new           #138                // class java/util/ArrayList
+      37: dup
+      38: invokespecial #139                // Method java/util/ArrayList."<init>":()V
+      41: invokevirtual #143                // Method net/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Post.setButtonList:(Ljava/util/List;)V
+      44: aload_0
+      45: aload_2
+      46: putfield      #145                // Field actualGui:Llumien/custommainmenu/gui/GuiCustom;
+      49: aload_0
+      50: getfield      #54                 // Field guiField:Ljava/lang/reflect/Field;
+      53: aload_1
+      54: new           #147                // class lumien/custommainmenu/gui/GuiFakeMain
+      57: dup
+      58: invokespecial #148                // Method lumien/custommainmenu/gui/GuiFakeMain."<init>":()V
+      61: invokevirtual #152                // Method java/lang/reflect/Field.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+      64: goto          80
+      67: astore_3
+      68: aload_3
+      69: invokevirtual #153                // Method java/lang/IllegalArgumentException.printStackTrace:()V
+      72: goto          80
+      75: astore_3
+      76: aload_3
+      77: invokevirtual #154                // Method java/lang/IllegalAccessException.printStackTrace:()V
+      80: return
+    Exception table:
+       from    to  target type
+          49    64    67   Class java/lang/IllegalArgumentException
+          49    64    75   Class java/lang/IllegalAccessException
+
+  public void initGuiPost(net.minecraftforge.client.event.GuiScreenEvent$InitGuiEvent$Post);
+    descriptor: (Lnet/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Post;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #130                // Method net/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Post.getGui:()Lnet/minecraft/client/gui/GuiScreen;
+       4: instanceof    #147                // class lumien/custommainmenu/gui/GuiFakeMain
+       7: ifeq          398
+      10: aload_1
+      11: invokevirtual #130                // Method net/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Post.getGui:()Lnet/minecraft/client/gui/GuiScreen;
+      14: checkcast     #147                // class lumien/custommainmenu/gui/GuiFakeMain
+      17: astore_2
+      18: new           #160                // class java/util/HashMap
+      21: dup
+      22: invokespecial #161                // Method java/util/HashMap."<init>":()V
+      25: astore_3
+      26: aload_1
+      27: invokevirtual #165                // Method net/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Post.getButtonList:()Ljava/util/List;
+      30: invokeinterface #171,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      35: astore        4
+      37: aload         4
+      39: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      44: ifeq          266
+      47: aload         4
+      49: invokeinterface #181,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      54: astore        5
+      56: aload         5
+      58: checkcast     #183                // class net/minecraft/client/gui/GuiButton
+      61: astore        6
+      63: aload         6
+      65: instanceof    #185                // class lumien/custommainmenu/gui/GuiCustomButton
+      68: ifne          263
+      71: aload         4
+      73: invokeinterface #188,  1          // InterfaceMethod java/util/Iterator.remove:()V
+      78: aload_3
+      79: aload         6
+      81: getfield      #192                // Field net/minecraft/client/gui/GuiButton.field_146127_k:I
+      84: invokestatic  #198                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      87: aload         6
+      89: invokevirtual #202                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      92: pop
+      93: aload         6
+      95: getfield      #192                // Field net/minecraft/client/gui/GuiButton.field_146127_k:I
+      98: sipush        666
+     101: if_icmpne     157
+     104: ldc           #204                // String OpenEye
+     106: invokestatic  #210                // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+     109: ifeq          157
+     112: getstatic     #89                 // Field lumien/custommainmenu/CustomMainMenu.INSTANCE:Llumien/custommainmenu/CustomMainMenu;
+     115: getfield      #214                // Field lumien/custommainmenu/CustomMainMenu.logger:Lorg/apache/logging/log4j/Logger;
+     118: getstatic     #220                // Field org/apache/logging/log4j/Level.DEBUG:Lorg/apache/logging/log4j/Level;
+     121: new           #222                // class java/lang/StringBuilder
+     124: dup
+     125: invokespecial #223                // Method java/lang/StringBuilder."<init>":()V
+     128: ldc           #225                // String Found OpenEye button, use a wrapped button to config this. (
+     130: invokevirtual #229                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     133: aload         6
+     135: getfield      #192                // Field net/minecraft/client/gui/GuiButton.field_146127_k:I
+     138: invokevirtual #232                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     141: ldc           #234                // String )
+     143: invokevirtual #229                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     146: invokevirtual #238                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     149: invokeinterface #244,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     154: goto          263
+     157: aload         6
+     159: getfield      #192                // Field net/minecraft/client/gui/GuiButton.field_146127_k:I
+     162: sipush        404
+     165: if_icmpne     221
+     168: ldc           #246                // String VersionChecker
+     170: invokestatic  #210                // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+     173: ifeq          221
+     176: getstatic     #89                 // Field lumien/custommainmenu/CustomMainMenu.INSTANCE:Llumien/custommainmenu/CustomMainMenu;
+     179: getfield      #214                // Field lumien/custommainmenu/CustomMainMenu.logger:Lorg/apache/logging/log4j/Logger;
+     182: getstatic     #220                // Field org/apache/logging/log4j/Level.DEBUG:Lorg/apache/logging/log4j/Level;
+     185: new           #222                // class java/lang/StringBuilder
+     188: dup
+     189: invokespecial #223                // Method java/lang/StringBuilder."<init>":()V
+     192: ldc           #248                // String Found VersionChecker button, use a wrapped button to config this. (
+     194: invokevirtual #229                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     197: aload         6
+     199: getfield      #192                // Field net/minecraft/client/gui/GuiButton.field_146127_k:I
+     202: invokevirtual #232                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     205: ldc           #234                // String )
+     207: invokevirtual #229                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     210: invokevirtual #238                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     213: invokeinterface #244,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     218: goto          263
+     221: getstatic     #89                 // Field lumien/custommainmenu/CustomMainMenu.INSTANCE:Llumien/custommainmenu/CustomMainMenu;
+     224: getfield      #214                // Field lumien/custommainmenu/CustomMainMenu.logger:Lorg/apache/logging/log4j/Logger;
+     227: getstatic     #220                // Field org/apache/logging/log4j/Level.DEBUG:Lorg/apache/logging/log4j/Level;
+     230: new           #222                // class java/lang/StringBuilder
+     233: dup
+     234: invokespecial #223                // Method java/lang/StringBuilder."<init>":()V
+     237: ldc           #250                // String Found unsupported button, use a wrapped button to config this. (
+     239: invokevirtual #229                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     242: aload         6
+     244: getfield      #192                // Field net/minecraft/client/gui/GuiButton.field_146127_k:I
+     247: invokevirtual #232                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     250: ldc           #234                // String )
+     252: invokevirtual #229                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     255: invokevirtual #238                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     258: invokeinterface #244,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     263: goto          37
+     266: aload_0
+     267: getfield      #145                // Field actualGui:Llumien/custommainmenu/gui/GuiCustom;
+     270: invokevirtual #251                // Method lumien/custommainmenu/gui/GuiCustom.getButtonList:()Ljava/util/List;
+     273: invokeinterface #171,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     278: astore        5
+     280: aload         5
+     282: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     287: ifeq          398
+     290: aload         5
+     292: invokeinterface #181,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     297: checkcast     #183                // class net/minecraft/client/gui/GuiButton
+     300: astore        6
+     302: aload         6
+     304: instanceof    #253                // class lumien/custommainmenu/gui/GuiCustomWrappedButton
+     307: ifeq          395
+     310: aload         6
+     312: checkcast     #253                // class lumien/custommainmenu/gui/GuiCustomWrappedButton
+     315: astore        7
+     317: getstatic     #89                 // Field lumien/custommainmenu/CustomMainMenu.INSTANCE:Llumien/custommainmenu/CustomMainMenu;
+     320: getfield      #214                // Field lumien/custommainmenu/CustomMainMenu.logger:Lorg/apache/logging/log4j/Logger;
+     323: getstatic     #220                // Field org/apache/logging/log4j/Level.DEBUG:Lorg/apache/logging/log4j/Level;
+     326: new           #222                // class java/lang/StringBuilder
+     329: dup
+     330: invokespecial #223                // Method java/lang/StringBuilder."<init>":()V
+     333: ldc           #255                // String Initiating Wrapped Button
+     335: invokevirtual #229                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     338: aload         7
+     340: getfield      #258                // Field lumien/custommainmenu/gui/GuiCustomWrappedButton.wrappedButtonID:I
+     343: invokevirtual #232                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     346: ldc_w         #260                // String  with
+     349: invokevirtual #229                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     352: aload_3
+     353: aload         7
+     355: getfield      #258                // Field lumien/custommainmenu/gui/GuiCustomWrappedButton.wrappedButtonID:I
+     358: invokestatic  #198                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     361: invokevirtual #264                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     364: invokevirtual #267                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     367: invokevirtual #238                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     370: invokeinterface #244,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     375: aload         7
+     377: aload_3
+     378: aload         7
+     380: getfield      #258                // Field lumien/custommainmenu/gui/GuiCustomWrappedButton.wrappedButtonID:I
+     383: invokestatic  #198                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     386: invokevirtual #264                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     389: checkcast     #183                // class net/minecraft/client/gui/GuiButton
+     392: invokevirtual #271                // Method lumien/custommainmenu/gui/GuiCustomWrappedButton.init:(Lnet/minecraft/client/gui/GuiButton;)V
+     395: goto          280
+     398: return
+
+  public void renderScreenPost(net.minecraftforge.client.event.GuiScreenEvent$DrawScreenEvent$Post);
+    descriptor: (Lnet/minecraftforge/client/event/GuiScreenEvent$DrawScreenEvent$Post;)V
+    Code:
+       0: aload_0
+       1: getfield      #44                 // Field displayMs:J
+       4: ldc2_w        #41                 // long -1l
+       7: lcmp
+       8: ifeq          56
+      11: invokestatic  #291                // Method java/lang/System.currentTimeMillis:()J
+      14: aload_0
+      15: getfield      #44                 // Field displayMs:J
+      18: lsub
+      19: ldc2_w        #292                // long 5000l
+      22: lcmp
+      23: ifge          49
+      26: invokestatic  #299                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      29: getfield      #303                // Field net/minecraft/client/Minecraft.field_71466_p:Lnet/minecraft/client/gui/FontRenderer;
+      32: ldc_w         #305                // String Error loading config file, see console for more information
+      35: fconst_0
+      36: ldc_w         #306                // float 80.0f
+      39: ldc_w         #307                // int 16711680
+      42: invokevirtual #313                // Method net/minecraft/client/gui/FontRenderer.func_175063_a:(Ljava/lang/String;FFI)I
+      45: pop
+      46: goto          56
+      49: aload_0
+      50: ldc2_w        #41                 // long -1l
+      53: putfield      #44                 // Field displayMs:J
+      56: return
+
+  public void tick(net.minecraftforge.fml.common.gameevent.TickEvent$ClientTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent;)V
+    Code:
+       0: aload_1
+       1: getfield      #320                // Field net/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent.phase:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+       4: getstatic     #323                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+       7: if_acmpne     28
+      10: getstatic     #89                 // Field lumien/custommainmenu/CustomMainMenu.INSTANCE:Llumien/custommainmenu/CustomMainMenu;
+      13: getfield      #93                 // Field lumien/custommainmenu/CustomMainMenu.config:Llumien/custommainmenu/configuration/Config;
+      16: ifnull        28
+      19: getstatic     #89                 // Field lumien/custommainmenu/CustomMainMenu.INSTANCE:Llumien/custommainmenu/CustomMainMenu;
+      22: getfield      #93                 // Field lumien/custommainmenu/CustomMainMenu.config:Llumien/custommainmenu/configuration/Config;
+      25: invokevirtual #325                // Method lumien/custommainmenu/configuration/Config.tick:()V
+      28: return
+}

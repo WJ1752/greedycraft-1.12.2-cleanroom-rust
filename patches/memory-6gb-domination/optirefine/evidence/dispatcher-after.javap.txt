@@ -1,0 +1,345 @@
+Classfile /F:/反重力项目/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/patches/memory-6gb-domination/optirefine/.work/patched/mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher.class
+  Last modified Dec 10, 2026; size 3103 bytes
+  SHA-256 checksum 29275eace8489cd6e92d9ba8766000bfdf053dd144190400bef866f01a66e566
+  Compiled from "MixinChunkRenderDispatcher.java"
+public abstract class mods.Hileb.optirefine.mixin.defaults.minecraft.client.renderer.chunk.MixinChunkRenderDispatcher
+  minor version: 0
+  major version: 52
+  flags: (0x0421) ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+  this_class: #2                          // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 3, methods: 7, attributes: 2
+Constant pool:
+    #1 = Utf8               mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher
+    #2 = Class              #1            // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               MixinChunkRenderDispatcher.java
+    #6 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+    #7 = Utf8               value
+    #8 = Utf8               Lnet/minecraft/client/renderer/chunk/ChunkRenderDispatcher;
+    #9 = Utf8               listPausedBuilders
+   #10 = Utf8               Ljava/util/List;
+   #11 = Utf8               Ljava/util/List<Lnet/minecraft/client/renderer/RegionRenderCacheBuilder;>;
+   #12 = Utf8               Lorg/spongepowered/asm/mixin/Unique;
+   #13 = Utf8               field_188249_c
+   #14 = Utf8               I
+   #15 = Utf8               Lorg/spongepowered/asm/mixin/Shadow;
+   #16 = Utf8               Lorg/spongepowered/asm/mixin/Final;
+   #17 = Utf8               field_178520_e
+   #18 = Utf8               Ljava/util/concurrent/BlockingQueue;
+   #19 = Utf8               Ljava/util/concurrent/BlockingQueue<Lnet/minecraft/client/renderer/RegionRenderCacheBuilder;>;
+   #20 = Utf8               <init>
+   #21 = Utf8               ()V
+   #22 = NameAndType        #20:#21       // "<init>":()V
+   #23 = Methodref          #4.#22        // java/lang/Object."<init>":()V
+   #24 = Utf8               this
+   #25 = Utf8               Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher;
+   #26 = Utf8               func_178516_a
+   #27 = Utf8               (J)Z
+   #28 = Utf8               pauseChunkUpdates
+   #29 = Utf8               java/lang/InterruptedException
+   #30 = Class              #29           // java/lang/InterruptedException
+   #31 = NameAndType        #9:#10        // listPausedBuilders:Ljava/util/List;
+   #32 = Fieldref           #2.#31        // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher.listPausedBuilders:Ljava/util/List;
+   #33 = Utf8               java/util/List
+   #34 = Class              #33           // java/util/List
+   #35 = Utf8               size
+   #36 = Utf8               ()I
+   #37 = NameAndType        #35:#36       // size:()I
+   #38 = InterfaceMethodref #34.#37       // java/util/List.size:()I
+   #39 = NameAndType        #13:#14       // field_188249_c:I
+   #40 = Fieldref           #2.#39        // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher.field_188249_c:I
+   #41 = Long               9223372036854775807l
+   #43 = NameAndType        #26:#27       // func_178516_a:(J)Z
+   #44 = Methodref          #2.#43        // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher.func_178516_a:(J)Z
+   #45 = NameAndType        #17:#18       // field_178520_e:Ljava/util/concurrent/BlockingQueue;
+   #46 = Fieldref           #2.#45        // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher.field_178520_e:Ljava/util/concurrent/BlockingQueue;
+   #47 = Long               100l
+   #49 = Utf8               java/util/concurrent/TimeUnit
+   #50 = Class              #49           // java/util/concurrent/TimeUnit
+   #51 = Utf8               MILLISECONDS
+   #52 = Utf8               Ljava/util/concurrent/TimeUnit;
+   #53 = NameAndType        #51:#52       // MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+   #54 = Fieldref           #50.#53       // java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+   #55 = Utf8               java/util/concurrent/BlockingQueue
+   #56 = Class              #55           // java/util/concurrent/BlockingQueue
+   #57 = Utf8               poll
+   #58 = Utf8               (JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+   #59 = NameAndType        #57:#58       // poll:(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+   #60 = InterfaceMethodref #56.#59       // java/util/concurrent/BlockingQueue.poll:(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+   #61 = Utf8               net/minecraft/client/renderer/RegionRenderCacheBuilder
+   #62 = Class              #61           // net/minecraft/client/renderer/RegionRenderCacheBuilder
+   #63 = Utf8               add
+   #64 = Utf8               (Ljava/lang/Object;)Z
+   #65 = NameAndType        #63:#64       // add:(Ljava/lang/Object;)Z
+   #66 = InterfaceMethodref #34.#65       // java/util/List.add:(Ljava/lang/Object;)Z
+   #67 = Utf8               builder
+   #68 = Utf8               Lnet/minecraft/client/renderer/RegionRenderCacheBuilder;
+   #69 = Utf8               resumeChunkUpdates
+   #70 = Utf8               addAll
+   #71 = Utf8               (Ljava/util/Collection;)Z
+   #72 = NameAndType        #70:#71       // addAll:(Ljava/util/Collection;)Z
+   #73 = InterfaceMethodref #56.#72       // java/util/concurrent/BlockingQueue.addAll:(Ljava/util/Collection;)Z
+   #74 = Utf8               clear
+   #75 = NameAndType        #74:#21       // clear:()V
+   #76 = InterfaceMethodref #34.#75       // java/util/List.clear:()V
+   #77 = Utf8               optiRefine$initializePausedBuilderQueue
+   #78 = Utf8               (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+   #79 = Utf8               Lorg/spongepowered/asm/mixin/injection/Inject;
+   #80 = Utf8               method
+   #81 = Utf8               <init>*
+   #82 = Utf8               at
+   #83 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+   #84 = Utf8               RETURN
+   #85 = Utf8               java/util/ArrayList
+   #86 = Class              #85           // java/util/ArrayList
+   #87 = Methodref          #86.#22       // java/util/ArrayList."<init>":()V
+   #88 = Utf8               ci
+   #89 = Utf8               Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+   #90 = Utf8               Signature
+   #91 = Utf8               RuntimeVisibleAnnotations
+   #92 = Utf8               Code
+   #93 = Utf8               LineNumberTable
+   #94 = Utf8               LocalVariableTable
+   #95 = Utf8               StackMapTable
+   #96 = Utf8               SourceFile
+   #97 = Utf8               RuntimeInvisibleAnnotations
+   #98 = Utf8               optiRefine$limitAutomaticBuilderBudget
+   #99 = Utf8               (I)I
+  #100 = Utf8               Lorg/spongepowered/asm/mixin/injection/ModifyArg;
+  #101 = Utf8               <init>(I)V
+  #102 = Utf8               INVOKE
+  #103 = Utf8               target
+  #104 = Utf8               Ljava/lang/Math;max(II)I
+  #105 = Utf8               ordinal
+  #106 = Integer            0
+  #107 = Utf8               remap
+  #108 = Utf8               index
+  #109 = Integer            1
+  #110 = Utf8               require
+  #111 = Utf8               allow
+  #112 = Utf8               java/lang/Math
+  #113 = Class              #112          // java/lang/Math
+  #114 = Utf8               min
+  #115 = Utf8               (II)I
+  #116 = NameAndType        #114:#115     // min:(II)I
+  #117 = Methodref          #113.#116     // java/lang/Math.min:(II)I
+  #118 = Utf8               optiRefine$limitAutomaticBuilderPool
+  #119 = Utf8               Lnet/minecraft/util/math/MathHelper;func_76125_a(III)I
+  #120 = Integer            2
+{
+  private java.util.List<net.minecraft.client.renderer.RegionRenderCacheBuilder> listPausedBuilders;
+    descriptor: Ljava/util/List;
+    flags: (0x0002) ACC_PRIVATE
+    Signature: #11                          // Ljava/util/List<Lnet/minecraft/client/renderer/RegionRenderCacheBuilder;>;
+    RuntimeVisibleAnnotations:
+      0: #12()
+        org.spongepowered.asm.mixin.Unique
+
+  private int field_188249_c;
+    descriptor: I
+    flags: (0x0002) ACC_PRIVATE
+    RuntimeVisibleAnnotations:
+      0: #15()
+        org.spongepowered.asm.mixin.Shadow
+      1: #16()
+        org.spongepowered.asm.mixin.Final
+
+  private java.util.concurrent.BlockingQueue<net.minecraft.client.renderer.RegionRenderCacheBuilder> field_178520_e;
+    descriptor: Ljava/util/concurrent/BlockingQueue;
+    flags: (0x0002) ACC_PRIVATE
+    Signature: #19                          // Ljava/util/concurrent/BlockingQueue<Lnet/minecraft/client/renderer/RegionRenderCacheBuilder;>;
+    RuntimeVisibleAnnotations:
+      0: #15()
+        org.spongepowered.asm.mixin.Shadow
+      1: #16()
+        org.spongepowered.asm.mixin.Final
+
+  public mods.Hileb.optirefine.mixin.defaults.minecraft.client.renderer.chunk.MixinChunkRenderDispatcher();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #23                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 19: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher;
+
+  public abstract boolean func_178516_a(long);
+    descriptor: (J)Z
+    flags: (0x0401) ACC_PUBLIC, ACC_ABSTRACT
+    RuntimeVisibleAnnotations:
+      0: #15()
+        org.spongepowered.asm.mixin.Shadow
+
+  public void pauseChunkUpdates();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=2, args_size=1
+         0: aload_0
+         1: getfield      #32                 // Field listPausedBuilders:Ljava/util/List;
+         4: invokeinterface #38,  1           // InterfaceMethod java/util/List.size:()I
+         9: aload_0
+        10: getfield      #40                 // Field field_188249_c:I
+        13: if_icmpeq     65
+        16: aload_0
+        17: ldc2_w        #41                 // long 9223372036854775807l
+        20: invokevirtual #44                 // Method func_178516_a:(J)Z
+        23: pop
+        24: aload_0
+        25: getfield      #46                 // Field field_178520_e:Ljava/util/concurrent/BlockingQueue;
+        28: ldc2_w        #47                 // long 100l
+        31: getstatic     #54                 // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+        34: invokeinterface #60,  4           // InterfaceMethod java/util/concurrent/BlockingQueue.poll:(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+        39: checkcast     #62                 // class net/minecraft/client/renderer/RegionRenderCacheBuilder
+        42: astore_1
+        43: aload_1
+        44: ifnull        58
+        47: aload_0
+        48: getfield      #32                 // Field listPausedBuilders:Ljava/util/List;
+        51: aload_1
+        52: invokeinterface #66,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        57: pop
+        58: goto          0
+        61: astore_1
+        62: goto          0
+        65: return
+      Exception table:
+         from    to  target type
+            16    58    61   Class java/lang/InterruptedException
+      StackMapTable: number_of_entries = 4
+        frame_type = 0 /* same */
+        frame_type = 57 /* same */
+        frame_type = 66 /* same_locals_1_stack_item */
+          stack = [ class java/lang/InterruptedException ]
+        frame_type = 3 /* same */
+      LineNumberTable:
+        line 39: 0
+        line 41: 16
+        line 42: 24
+        line 43: 43
+        line 44: 47
+        line 47: 58
+        line 46: 61
+        line 47: 62
+        line 49: 65
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           43      15     1 builder   Lnet/minecraft/client/renderer/RegionRenderCacheBuilder;
+            0      66     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher;
+
+  public void resumeChunkUpdates();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #46                 // Field field_178520_e:Ljava/util/concurrent/BlockingQueue;
+         4: aload_0
+         5: getfield      #32                 // Field listPausedBuilders:Ljava/util/List;
+         8: invokeinterface #73,  2           // InterfaceMethod java/util/concurrent/BlockingQueue.addAll:(Ljava/util/Collection;)Z
+        13: pop
+        14: aload_0
+        15: getfield      #32                 // Field listPausedBuilders:Ljava/util/List;
+        18: invokeinterface #76,  1           // InterfaceMethod java/util/List.clear:()V
+        23: return
+      LineNumberTable:
+        line 55: 0
+        line 56: 14
+        line 57: 23
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      24     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher;
+    RuntimeVisibleAnnotations:
+      0: #12()
+        org.spongepowered.asm.mixin.Unique
+
+  private void optiRefine$initializePausedBuilderQueue(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    descriptor: (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: new           #86                 // class java/util/ArrayList
+         4: dup
+         5: invokespecial #87                 // Method java/util/ArrayList."<init>":()V
+         8: putfield      #32                 // Field listPausedBuilders:Ljava/util/List;
+        11: return
+      LineNumberTable:
+        line 63: 0
+        line 64: 11
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/chunk/MixinChunkRenderDispatcher;
+            0      12     1    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+    RuntimeVisibleAnnotations:
+      0: #79(#80=[s#81],#82=[@#83(#7=s#84)])
+        org.spongepowered.asm.mixin.injection.Inject(
+          method=["<init>*"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="RETURN"
+          )]
+        )
+
+  private int optiRefine$limitAutomaticBuilderBudget(int);
+    descriptor: (I)I
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=2, args_size=2
+         0: iload_1
+         1: bipush        10
+         3: invokestatic  #117                // Method java/lang/Math.min:(II)I
+         6: ireturn
+    RuntimeVisibleAnnotations:
+      0: #100(#80=[s#101],#82=@#83(#7=s#102,#103=s#104,#105=I#106,#107=Z#106),#108=I#109,#107=Z#106,#110=I#109,#111=I#109)
+        org.spongepowered.asm.mixin.injection.ModifyArg(
+          method=["<init>(I)V"]
+          at=@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Ljava/lang/Math;max(II)I"
+            ordinal=0
+            remap=false
+          )
+          index=1
+          remap=false
+          require=1
+          allow=1
+        )
+
+  private int optiRefine$limitAutomaticBuilderPool(int);
+    descriptor: (I)I
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=2, args_size=2
+         0: iload_1
+         1: bipush        6
+         3: invokestatic  #117                // Method java/lang/Math.min:(II)I
+         6: ireturn
+    RuntimeVisibleAnnotations:
+      0: #100(#80=[s#101],#82=@#83(#7=s#102,#103=s#119,#105=I#109,#107=Z#106),#108=I#120,#107=Z#106,#110=I#109,#111=I#109)
+        org.spongepowered.asm.mixin.injection.ModifyArg(
+          method=["<init>(I)V"]
+          at=@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Lnet/minecraft/util/math/MathHelper;func_76125_a(III)I"
+            ordinal=1
+            remap=false
+          )
+          index=2
+          remap=false
+          require=1
+          allow=1
+        )
+}
+SourceFile: "MixinChunkRenderDispatcher.java"
+RuntimeInvisibleAnnotations:
+  0: #6(#7=[c#8])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/renderer/chunk/ChunkRenderDispatcher;]
+    )

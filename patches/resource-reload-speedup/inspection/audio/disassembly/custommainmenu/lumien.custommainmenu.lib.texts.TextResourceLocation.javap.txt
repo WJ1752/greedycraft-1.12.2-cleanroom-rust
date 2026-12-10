@@ -1,0 +1,125 @@
+Source JAR: instance\game\mods\CustomMainMenu-MC1.12.2-2.0.9.1.jar
+Class input: lumien.custommainmenu.lib.texts.TextResourceLocation
+Command options: javap -c -p -s
+
+Compiled from "TextResourceLocation.java"
+public class lumien.custommainmenu.lib.texts.TextResourceLocation implements lumien.custommainmenu.lib.texts.IText {
+  java.lang.String string;
+    descriptor: Ljava/lang/String;
+
+  net.minecraft.util.ResourceLocation resourceLocation;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  public lumien.custommainmenu.lib.texts.TextResourceLocation(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #18                 // class net/minecraft/util/ResourceLocation
+       8: dup
+       9: aload_1
+      10: invokespecial #20                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+      13: putfield      #22                 // Field resourceLocation:Lnet/minecraft/util/ResourceLocation;
+      16: aload_0
+      17: ldc           #24                 // String
+      19: putfield      #26                 // Field string:Ljava/lang/String;
+      22: return
+
+  public java.lang.String get();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field string:Ljava/lang/String;
+       4: ifnonnull     10
+       7: ldc           #24                 // String
+       9: areturn
+      10: aload_0
+      11: getfield      #26                 // Field string:Ljava/lang/String;
+      14: ldc           #24                 // String
+      16: invokevirtual #39                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      19: ifeq          178
+      22: aconst_null
+      23: astore_1
+      24: invokestatic  #45                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      27: invokevirtual #49                 // Method net/minecraft/client/Minecraft.func_110442_L:()Lnet/minecraft/client/resources/IResourceManager;
+      30: aload_0
+      31: getfield      #22                 // Field resourceLocation:Lnet/minecraft/util/ResourceLocation;
+      34: invokeinterface #55,  2           // InterfaceMethod net/minecraft/client/resources/IResourceManager.func_110536_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/resources/IResource;
+      39: astore_1
+      40: goto          48
+      43: astore_2
+      44: aload_2
+      45: invokevirtual #60                 // Method java/io/IOException.printStackTrace:()V
+      48: aload_1
+      49: ifnull        170
+      52: aconst_null
+      53: astore_2
+      54: new           #62                 // class java/io/BufferedReader
+      57: dup
+      58: new           #64                 // class java/io/InputStreamReader
+      61: dup
+      62: aload_1
+      63: invokeinterface #68,  1           // InterfaceMethod net/minecraft/client/resources/IResource.func_110527_b:()Ljava/io/InputStream;
+      68: invokespecial #71                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+      71: invokespecial #74                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+      74: astore_2
+      75: new           #76                 // class java/lang/StringBuilder
+      78: dup
+      79: invokespecial #77                 // Method java/lang/StringBuilder."<init>":()V
+      82: astore_3
+      83: aconst_null
+      84: astore        4
+      86: aload_2
+      87: invokevirtual #80                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+      90: astore        4
+      92: goto          102
+      95: astore        5
+      97: aload         5
+      99: invokevirtual #60                 // Method java/io/IOException.printStackTrace:()V
+     102: aload_3
+     103: aload         4
+     105: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     108: pop
+     109: aload_2
+     110: invokevirtual #80                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+     113: astore        4
+     115: goto          128
+     118: astore        5
+     120: aload         5
+     122: invokevirtual #60                 // Method java/io/IOException.printStackTrace:()V
+     125: goto          145
+     128: aload         4
+     130: ifnull        140
+     133: aload_3
+     134: ldc           #86                 // String \n
+     136: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     139: pop
+     140: aload         4
+     142: ifnonnull     102
+     145: aload_2
+     146: invokevirtual #89                 // Method java/io/BufferedReader.close:()V
+     149: goto          159
+     152: astore        5
+     154: aload         5
+     156: invokevirtual #60                 // Method java/io/IOException.printStackTrace:()V
+     159: aload_0
+     160: aload_3
+     161: invokevirtual #92                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     164: putfield      #26                 // Field string:Ljava/lang/String;
+     167: goto          178
+     170: aload_0
+     171: aconst_null
+     172: putfield      #26                 // Field string:Ljava/lang/String;
+     175: ldc           #24                 // String
+     177: areturn
+     178: aload_0
+     179: getfield      #26                 // Field string:Ljava/lang/String;
+     182: areturn
+    Exception table:
+       from    to  target type
+          24    40    43   Class java/io/IOException
+          86    92    95   Class java/io/IOException
+         109   115   118   Class java/io/IOException
+         145   149   152   Class java/io/IOException
+}

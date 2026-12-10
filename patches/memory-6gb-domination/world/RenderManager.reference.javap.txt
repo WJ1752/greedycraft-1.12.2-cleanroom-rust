@@ -1,0 +1,1852 @@
+Compiled from "RenderManager.java"
+public class net.minecraft.client.renderer.entity.RenderManager {
+  public final java.util.Map<java.lang.Class<? extends net.minecraft.entity.Entity>, net.minecraft.client.renderer.entity.Render<? extends net.minecraft.entity.Entity>> field_78729_o;
+    descriptor: Ljava/util/Map;
+
+  private final java.util.Map<java.lang.String, net.minecraft.client.renderer.entity.RenderPlayer> field_178636_l;
+    descriptor: Ljava/util/Map;
+
+  private final net.minecraft.client.renderer.entity.RenderPlayer field_178637_m;
+    descriptor: Lnet/minecraft/client/renderer/entity/RenderPlayer;
+
+  private net.minecraft.client.gui.FontRenderer field_78736_p;
+    descriptor: Lnet/minecraft/client/gui/FontRenderer;
+
+  private double field_78725_b;
+    descriptor: D
+
+  private double field_78726_c;
+    descriptor: D
+
+  private double field_78723_d;
+    descriptor: D
+
+  public net.minecraft.client.renderer.texture.TextureManager field_78724_e;
+    descriptor: Lnet/minecraft/client/renderer/texture/TextureManager;
+
+  public net.minecraft.world.World field_78722_g;
+    descriptor: Lnet/minecraft/world/World;
+
+  public net.minecraft.entity.Entity field_78734_h;
+    descriptor: Lnet/minecraft/entity/Entity;
+
+  public net.minecraft.entity.Entity field_147941_i;
+    descriptor: Lnet/minecraft/entity/Entity;
+
+  public float field_78735_i;
+    descriptor: F
+
+  public float field_78732_j;
+    descriptor: F
+
+  public net.minecraft.client.settings.GameSettings field_78733_k;
+    descriptor: Lnet/minecraft/client/settings/GameSettings;
+
+  public double field_78730_l;
+    descriptor: D
+
+  public double field_78731_m;
+    descriptor: D
+
+  public double field_78728_n;
+    descriptor: D
+
+  private boolean field_178639_r;
+    descriptor: Z
+
+  private boolean field_178638_s;
+    descriptor: Z
+
+  private boolean field_85095_o;
+    descriptor: Z
+
+  public net.minecraft.client.renderer.entity.RenderManager(net.minecraft.client.renderer.texture.TextureManager, net.minecraft.client.renderer.RenderItem);
+    descriptor: (Lnet/minecraft/client/renderer/texture/TextureManager;Lnet/minecraft/client/renderer/RenderItem;)V
+    Code:
+       0: aload_0
+       1: invokespecial #42                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #48                 // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+       8: putfield      #50                 // Field field_78729_o:Ljava/util/Map;
+      11: aload_0
+      12: invokestatic  #48                 // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+      15: putfield      #52                 // Field field_178636_l:Ljava/util/Map;
+      18: aload_0
+      19: iconst_1
+      20: putfield      #54                 // Field field_178638_s:Z
+      23: aload_0
+      24: aload_1
+      25: putfield      #56                 // Field field_78724_e:Lnet/minecraft/client/renderer/texture/TextureManager;
+      28: aload_0
+      29: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+      32: ldc           #58                 // class net/minecraft/entity/monster/EntityCaveSpider
+      34: new           #60                 // class net/minecraft/client/renderer/entity/RenderCaveSpider
+      37: dup
+      38: aload_0
+      39: invokespecial #63                 // Method net/minecraft/client/renderer/entity/RenderCaveSpider."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+      42: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      47: pop
+      48: aload_0
+      49: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+      52: ldc           #71                 // class net/minecraft/entity/monster/EntitySpider
+      54: new           #73                 // class net/minecraft/client/renderer/entity/RenderSpider
+      57: dup
+      58: aload_0
+      59: invokespecial #74                 // Method net/minecraft/client/renderer/entity/RenderSpider."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+      62: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      67: pop
+      68: aload_0
+      69: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+      72: ldc           #76                 // class net/minecraft/entity/passive/EntityPig
+      74: new           #78                 // class net/minecraft/client/renderer/entity/RenderPig
+      77: dup
+      78: aload_0
+      79: invokespecial #79                 // Method net/minecraft/client/renderer/entity/RenderPig."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+      82: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      87: pop
+      88: aload_0
+      89: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+      92: ldc           #81                 // class net/minecraft/entity/passive/EntitySheep
+      94: new           #83                 // class net/minecraft/client/renderer/entity/RenderSheep
+      97: dup
+      98: aload_0
+      99: invokespecial #84                 // Method net/minecraft/client/renderer/entity/RenderSheep."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     102: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     107: pop
+     108: aload_0
+     109: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     112: ldc           #86                 // class net/minecraft/entity/passive/EntityCow
+     114: new           #88                 // class net/minecraft/client/renderer/entity/RenderCow
+     117: dup
+     118: aload_0
+     119: invokespecial #89                 // Method net/minecraft/client/renderer/entity/RenderCow."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     122: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     127: pop
+     128: aload_0
+     129: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     132: ldc           #91                 // class net/minecraft/entity/passive/EntityMooshroom
+     134: new           #93                 // class net/minecraft/client/renderer/entity/RenderMooshroom
+     137: dup
+     138: aload_0
+     139: invokespecial #94                 // Method net/minecraft/client/renderer/entity/RenderMooshroom."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     142: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     147: pop
+     148: aload_0
+     149: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     152: ldc           #96                 // class net/minecraft/entity/passive/EntityWolf
+     154: new           #98                 // class net/minecraft/client/renderer/entity/RenderWolf
+     157: dup
+     158: aload_0
+     159: invokespecial #99                 // Method net/minecraft/client/renderer/entity/RenderWolf."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     162: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     167: pop
+     168: aload_0
+     169: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     172: ldc           #101                // class net/minecraft/entity/passive/EntityChicken
+     174: new           #103                // class net/minecraft/client/renderer/entity/RenderChicken
+     177: dup
+     178: aload_0
+     179: invokespecial #104                // Method net/minecraft/client/renderer/entity/RenderChicken."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     182: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     187: pop
+     188: aload_0
+     189: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     192: ldc           #106                // class net/minecraft/entity/passive/EntityOcelot
+     194: new           #108                // class net/minecraft/client/renderer/entity/RenderOcelot
+     197: dup
+     198: aload_0
+     199: invokespecial #109                // Method net/minecraft/client/renderer/entity/RenderOcelot."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     202: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     207: pop
+     208: aload_0
+     209: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     212: ldc           #111                // class net/minecraft/entity/passive/EntityRabbit
+     214: new           #113                // class net/minecraft/client/renderer/entity/RenderRabbit
+     217: dup
+     218: aload_0
+     219: invokespecial #114                // Method net/minecraft/client/renderer/entity/RenderRabbit."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     222: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     227: pop
+     228: aload_0
+     229: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     232: ldc           #116                // class net/minecraft/entity/passive/EntityParrot
+     234: new           #118                // class net/minecraft/client/renderer/entity/RenderParrot
+     237: dup
+     238: aload_0
+     239: invokespecial #119                // Method net/minecraft/client/renderer/entity/RenderParrot."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     242: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     247: pop
+     248: aload_0
+     249: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     252: ldc           #121                // class net/minecraft/entity/monster/EntitySilverfish
+     254: new           #123                // class net/minecraft/client/renderer/entity/RenderSilverfish
+     257: dup
+     258: aload_0
+     259: invokespecial #124                // Method net/minecraft/client/renderer/entity/RenderSilverfish."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     262: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     267: pop
+     268: aload_0
+     269: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     272: ldc           #126                // class net/minecraft/entity/monster/EntityEndermite
+     274: new           #128                // class net/minecraft/client/renderer/entity/RenderEndermite
+     277: dup
+     278: aload_0
+     279: invokespecial #129                // Method net/minecraft/client/renderer/entity/RenderEndermite."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     282: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     287: pop
+     288: aload_0
+     289: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     292: ldc           #131                // class net/minecraft/entity/monster/EntityCreeper
+     294: new           #133                // class net/minecraft/client/renderer/entity/RenderCreeper
+     297: dup
+     298: aload_0
+     299: invokespecial #134                // Method net/minecraft/client/renderer/entity/RenderCreeper."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     302: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     307: pop
+     308: aload_0
+     309: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     312: ldc           #136                // class net/minecraft/entity/monster/EntityEnderman
+     314: new           #138                // class net/minecraft/client/renderer/entity/RenderEnderman
+     317: dup
+     318: aload_0
+     319: invokespecial #139                // Method net/minecraft/client/renderer/entity/RenderEnderman."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     322: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     327: pop
+     328: aload_0
+     329: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     332: ldc           #141                // class net/minecraft/entity/monster/EntitySnowman
+     334: new           #143                // class net/minecraft/client/renderer/entity/RenderSnowMan
+     337: dup
+     338: aload_0
+     339: invokespecial #144                // Method net/minecraft/client/renderer/entity/RenderSnowMan."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     342: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     347: pop
+     348: aload_0
+     349: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     352: ldc           #146                // class net/minecraft/entity/monster/EntitySkeleton
+     354: new           #148                // class net/minecraft/client/renderer/entity/RenderSkeleton
+     357: dup
+     358: aload_0
+     359: invokespecial #149                // Method net/minecraft/client/renderer/entity/RenderSkeleton."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     362: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     367: pop
+     368: aload_0
+     369: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     372: ldc           #151                // class net/minecraft/entity/monster/EntityWitherSkeleton
+     374: new           #153                // class net/minecraft/client/renderer/entity/RenderWitherSkeleton
+     377: dup
+     378: aload_0
+     379: invokespecial #154                // Method net/minecraft/client/renderer/entity/RenderWitherSkeleton."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     382: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     387: pop
+     388: aload_0
+     389: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     392: ldc           #156                // class net/minecraft/entity/monster/EntityStray
+     394: new           #158                // class net/minecraft/client/renderer/entity/RenderStray
+     397: dup
+     398: aload_0
+     399: invokespecial #159                // Method net/minecraft/client/renderer/entity/RenderStray."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     402: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     407: pop
+     408: aload_0
+     409: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     412: ldc           #161                // class net/minecraft/entity/monster/EntityWitch
+     414: new           #163                // class net/minecraft/client/renderer/entity/RenderWitch
+     417: dup
+     418: aload_0
+     419: invokespecial #164                // Method net/minecraft/client/renderer/entity/RenderWitch."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     422: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     427: pop
+     428: aload_0
+     429: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     432: ldc           #166                // class net/minecraft/entity/monster/EntityBlaze
+     434: new           #168                // class net/minecraft/client/renderer/entity/RenderBlaze
+     437: dup
+     438: aload_0
+     439: invokespecial #169                // Method net/minecraft/client/renderer/entity/RenderBlaze."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     442: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     447: pop
+     448: aload_0
+     449: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     452: ldc           #171                // class net/minecraft/entity/monster/EntityPigZombie
+     454: new           #173                // class net/minecraft/client/renderer/entity/RenderPigZombie
+     457: dup
+     458: aload_0
+     459: invokespecial #174                // Method net/minecraft/client/renderer/entity/RenderPigZombie."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     462: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     467: pop
+     468: aload_0
+     469: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     472: ldc           #176                // class net/minecraft/entity/monster/EntityZombie
+     474: new           #178                // class net/minecraft/client/renderer/entity/RenderZombie
+     477: dup
+     478: aload_0
+     479: invokespecial #179                // Method net/minecraft/client/renderer/entity/RenderZombie."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     482: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     487: pop
+     488: aload_0
+     489: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     492: ldc           #181                // class net/minecraft/entity/monster/EntityZombieVillager
+     494: new           #183                // class net/minecraft/client/renderer/entity/RenderZombieVillager
+     497: dup
+     498: aload_0
+     499: invokespecial #184                // Method net/minecraft/client/renderer/entity/RenderZombieVillager."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     502: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     507: pop
+     508: aload_0
+     509: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     512: ldc           #186                // class net/minecraft/entity/monster/EntityHusk
+     514: new           #188                // class net/minecraft/client/renderer/entity/RenderHusk
+     517: dup
+     518: aload_0
+     519: invokespecial #189                // Method net/minecraft/client/renderer/entity/RenderHusk."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     522: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     527: pop
+     528: aload_0
+     529: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     532: ldc           #191                // class net/minecraft/entity/monster/EntitySlime
+     534: new           #193                // class net/minecraft/client/renderer/entity/RenderSlime
+     537: dup
+     538: aload_0
+     539: invokespecial #194                // Method net/minecraft/client/renderer/entity/RenderSlime."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     542: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     547: pop
+     548: aload_0
+     549: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     552: ldc           #196                // class net/minecraft/entity/monster/EntityMagmaCube
+     554: new           #198                // class net/minecraft/client/renderer/entity/RenderMagmaCube
+     557: dup
+     558: aload_0
+     559: invokespecial #199                // Method net/minecraft/client/renderer/entity/RenderMagmaCube."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     562: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     567: pop
+     568: aload_0
+     569: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     572: ldc           #201                // class net/minecraft/entity/monster/EntityGiantZombie
+     574: new           #203                // class net/minecraft/client/renderer/entity/RenderGiantZombie
+     577: dup
+     578: aload_0
+     579: ldc           #204                // float 6.0f
+     581: invokespecial #207                // Method net/minecraft/client/renderer/entity/RenderGiantZombie."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;F)V
+     584: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     589: pop
+     590: aload_0
+     591: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     594: ldc           #209                // class net/minecraft/entity/monster/EntityGhast
+     596: new           #211                // class net/minecraft/client/renderer/entity/RenderGhast
+     599: dup
+     600: aload_0
+     601: invokespecial #212                // Method net/minecraft/client/renderer/entity/RenderGhast."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     604: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     609: pop
+     610: aload_0
+     611: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     614: ldc           #214                // class net/minecraft/entity/passive/EntitySquid
+     616: new           #216                // class net/minecraft/client/renderer/entity/RenderSquid
+     619: dup
+     620: aload_0
+     621: invokespecial #217                // Method net/minecraft/client/renderer/entity/RenderSquid."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     624: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     629: pop
+     630: aload_0
+     631: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     634: ldc           #219                // class net/minecraft/entity/passive/EntityVillager
+     636: new           #221                // class net/minecraft/client/renderer/entity/RenderVillager
+     639: dup
+     640: aload_0
+     641: invokespecial #222                // Method net/minecraft/client/renderer/entity/RenderVillager."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     644: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     649: pop
+     650: aload_0
+     651: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     654: ldc           #224                // class net/minecraft/entity/monster/EntityIronGolem
+     656: new           #226                // class net/minecraft/client/renderer/entity/RenderIronGolem
+     659: dup
+     660: aload_0
+     661: invokespecial #227                // Method net/minecraft/client/renderer/entity/RenderIronGolem."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     664: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     669: pop
+     670: aload_0
+     671: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     674: ldc           #229                // class net/minecraft/entity/passive/EntityBat
+     676: new           #231                // class net/minecraft/client/renderer/entity/RenderBat
+     679: dup
+     680: aload_0
+     681: invokespecial #232                // Method net/minecraft/client/renderer/entity/RenderBat."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     684: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     689: pop
+     690: aload_0
+     691: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     694: ldc           #234                // class net/minecraft/entity/monster/EntityGuardian
+     696: new           #236                // class net/minecraft/client/renderer/entity/RenderGuardian
+     699: dup
+     700: aload_0
+     701: invokespecial #237                // Method net/minecraft/client/renderer/entity/RenderGuardian."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     704: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     709: pop
+     710: aload_0
+     711: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     714: ldc           #239                // class net/minecraft/entity/monster/EntityElderGuardian
+     716: new           #241                // class net/minecraft/client/renderer/entity/RenderElderGuardian
+     719: dup
+     720: aload_0
+     721: invokespecial #242                // Method net/minecraft/client/renderer/entity/RenderElderGuardian."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     724: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     729: pop
+     730: aload_0
+     731: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     734: ldc           #244                // class net/minecraft/entity/monster/EntityShulker
+     736: new           #246                // class net/minecraft/client/renderer/entity/RenderShulker
+     739: dup
+     740: aload_0
+     741: invokespecial #247                // Method net/minecraft/client/renderer/entity/RenderShulker."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     744: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     749: pop
+     750: aload_0
+     751: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     754: ldc           #249                // class net/minecraft/entity/monster/EntityPolarBear
+     756: new           #251                // class net/minecraft/client/renderer/entity/RenderPolarBear
+     759: dup
+     760: aload_0
+     761: invokespecial #252                // Method net/minecraft/client/renderer/entity/RenderPolarBear."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     764: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     769: pop
+     770: aload_0
+     771: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     774: ldc           #254                // class net/minecraft/entity/monster/EntityEvoker
+     776: new           #256                // class net/minecraft/client/renderer/entity/RenderEvoker
+     779: dup
+     780: aload_0
+     781: invokespecial #257                // Method net/minecraft/client/renderer/entity/RenderEvoker."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     784: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     789: pop
+     790: aload_0
+     791: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     794: ldc_w         #259                // class net/minecraft/entity/monster/EntityVindicator
+     797: new           #261                // class net/minecraft/client/renderer/entity/RenderVindicator
+     800: dup
+     801: aload_0
+     802: invokespecial #262                // Method net/minecraft/client/renderer/entity/RenderVindicator."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     805: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     810: pop
+     811: aload_0
+     812: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     815: ldc_w         #264                // class net/minecraft/entity/monster/EntityVex
+     818: new           #266                // class net/minecraft/client/renderer/entity/RenderVex
+     821: dup
+     822: aload_0
+     823: invokespecial #267                // Method net/minecraft/client/renderer/entity/RenderVex."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     826: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     831: pop
+     832: aload_0
+     833: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     836: ldc_w         #269                // class net/minecraft/entity/monster/EntityIllusionIllager
+     839: new           #271                // class net/minecraft/client/renderer/entity/RenderIllusionIllager
+     842: dup
+     843: aload_0
+     844: invokespecial #272                // Method net/minecraft/client/renderer/entity/RenderIllusionIllager."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     847: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     852: pop
+     853: aload_0
+     854: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     857: ldc_w         #274                // class net/minecraft/entity/boss/EntityDragon
+     860: new           #276                // class net/minecraft/client/renderer/entity/RenderDragon
+     863: dup
+     864: aload_0
+     865: invokespecial #277                // Method net/minecraft/client/renderer/entity/RenderDragon."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     868: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     873: pop
+     874: aload_0
+     875: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     878: ldc_w         #279                // class net/minecraft/entity/item/EntityEnderCrystal
+     881: new           #281                // class net/minecraft/client/renderer/entity/RenderEnderCrystal
+     884: dup
+     885: aload_0
+     886: invokespecial #282                // Method net/minecraft/client/renderer/entity/RenderEnderCrystal."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     889: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     894: pop
+     895: aload_0
+     896: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     899: ldc_w         #284                // class net/minecraft/entity/boss/EntityWither
+     902: new           #286                // class net/minecraft/client/renderer/entity/RenderWither
+     905: dup
+     906: aload_0
+     907: invokespecial #287                // Method net/minecraft/client/renderer/entity/RenderWither."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     910: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     915: pop
+     916: aload_0
+     917: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     920: ldc_w         #289                // class net/minecraft/entity/Entity
+     923: new           #291                // class net/minecraft/client/renderer/entity/RenderEntity
+     926: dup
+     927: aload_0
+     928: invokespecial #292                // Method net/minecraft/client/renderer/entity/RenderEntity."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     931: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     936: pop
+     937: aload_0
+     938: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     941: ldc_w         #294                // class net/minecraft/entity/item/EntityPainting
+     944: new           #296                // class net/minecraft/client/renderer/entity/RenderPainting
+     947: dup
+     948: aload_0
+     949: invokespecial #297                // Method net/minecraft/client/renderer/entity/RenderPainting."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     952: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     957: pop
+     958: aload_0
+     959: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     962: ldc_w         #299                // class net/minecraft/entity/item/EntityItemFrame
+     965: new           #301                // class net/minecraft/client/renderer/entity/RenderItemFrame
+     968: dup
+     969: aload_0
+     970: aload_2
+     971: invokespecial #304                // Method net/minecraft/client/renderer/entity/RenderItemFrame."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/client/renderer/RenderItem;)V
+     974: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     979: pop
+     980: aload_0
+     981: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+     984: ldc_w         #306                // class net/minecraft/entity/EntityLeashKnot
+     987: new           #308                // class net/minecraft/client/renderer/entity/RenderLeashKnot
+     990: dup
+     991: aload_0
+     992: invokespecial #309                // Method net/minecraft/client/renderer/entity/RenderLeashKnot."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+     995: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1000: pop
+    1001: aload_0
+    1002: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1005: ldc_w         #311                // class net/minecraft/entity/projectile/EntityTippedArrow
+    1008: new           #313                // class net/minecraft/client/renderer/entity/RenderTippedArrow
+    1011: dup
+    1012: aload_0
+    1013: invokespecial #314                // Method net/minecraft/client/renderer/entity/RenderTippedArrow."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1016: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1021: pop
+    1022: aload_0
+    1023: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1026: ldc_w         #316                // class net/minecraft/entity/projectile/EntitySpectralArrow
+    1029: new           #318                // class net/minecraft/client/renderer/entity/RenderSpectralArrow
+    1032: dup
+    1033: aload_0
+    1034: invokespecial #319                // Method net/minecraft/client/renderer/entity/RenderSpectralArrow."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1037: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1042: pop
+    1043: aload_0
+    1044: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1047: ldc_w         #321                // class net/minecraft/entity/projectile/EntitySnowball
+    1050: new           #323                // class net/minecraft/client/renderer/entity/RenderSnowball
+    1053: dup
+    1054: aload_0
+    1055: getstatic     #329                // Field net/minecraft/init/Items.field_151126_ay:Lnet/minecraft/item/Item;
+    1058: aload_2
+    1059: invokespecial #332                // Method net/minecraft/client/renderer/entity/RenderSnowball."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/item/Item;Lnet/minecraft/client/renderer/RenderItem;)V
+    1062: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1067: pop
+    1068: aload_0
+    1069: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1072: ldc_w         #334                // class net/minecraft/entity/item/EntityEnderPearl
+    1075: new           #323                // class net/minecraft/client/renderer/entity/RenderSnowball
+    1078: dup
+    1079: aload_0
+    1080: getstatic     #337                // Field net/minecraft/init/Items.field_151079_bi:Lnet/minecraft/item/Item;
+    1083: aload_2
+    1084: invokespecial #332                // Method net/minecraft/client/renderer/entity/RenderSnowball."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/item/Item;Lnet/minecraft/client/renderer/RenderItem;)V
+    1087: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1092: pop
+    1093: aload_0
+    1094: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1097: ldc_w         #339                // class net/minecraft/entity/item/EntityEnderEye
+    1100: new           #323                // class net/minecraft/client/renderer/entity/RenderSnowball
+    1103: dup
+    1104: aload_0
+    1105: getstatic     #342                // Field net/minecraft/init/Items.field_151061_bv:Lnet/minecraft/item/Item;
+    1108: aload_2
+    1109: invokespecial #332                // Method net/minecraft/client/renderer/entity/RenderSnowball."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/item/Item;Lnet/minecraft/client/renderer/RenderItem;)V
+    1112: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1117: pop
+    1118: aload_0
+    1119: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1122: ldc_w         #344                // class net/minecraft/entity/projectile/EntityEgg
+    1125: new           #323                // class net/minecraft/client/renderer/entity/RenderSnowball
+    1128: dup
+    1129: aload_0
+    1130: getstatic     #347                // Field net/minecraft/init/Items.field_151110_aK:Lnet/minecraft/item/Item;
+    1133: aload_2
+    1134: invokespecial #332                // Method net/minecraft/client/renderer/entity/RenderSnowball."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/item/Item;Lnet/minecraft/client/renderer/RenderItem;)V
+    1137: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1142: pop
+    1143: aload_0
+    1144: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1147: ldc_w         #349                // class net/minecraft/entity/projectile/EntityPotion
+    1150: new           #351                // class net/minecraft/client/renderer/entity/RenderPotion
+    1153: dup
+    1154: aload_0
+    1155: aload_2
+    1156: invokespecial #352                // Method net/minecraft/client/renderer/entity/RenderPotion."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/client/renderer/RenderItem;)V
+    1159: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1164: pop
+    1165: aload_0
+    1166: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1169: ldc_w         #354                // class net/minecraft/entity/item/EntityExpBottle
+    1172: new           #323                // class net/minecraft/client/renderer/entity/RenderSnowball
+    1175: dup
+    1176: aload_0
+    1177: getstatic     #357                // Field net/minecraft/init/Items.field_151062_by:Lnet/minecraft/item/Item;
+    1180: aload_2
+    1181: invokespecial #332                // Method net/minecraft/client/renderer/entity/RenderSnowball."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/item/Item;Lnet/minecraft/client/renderer/RenderItem;)V
+    1184: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1189: pop
+    1190: aload_0
+    1191: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1194: ldc_w         #359                // class net/minecraft/entity/item/EntityFireworkRocket
+    1197: new           #323                // class net/minecraft/client/renderer/entity/RenderSnowball
+    1200: dup
+    1201: aload_0
+    1202: getstatic     #362                // Field net/minecraft/init/Items.field_151152_bP:Lnet/minecraft/item/Item;
+    1205: aload_2
+    1206: invokespecial #332                // Method net/minecraft/client/renderer/entity/RenderSnowball."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/item/Item;Lnet/minecraft/client/renderer/RenderItem;)V
+    1209: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1214: pop
+    1215: aload_0
+    1216: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1219: ldc_w         #364                // class net/minecraft/entity/projectile/EntityLargeFireball
+    1222: new           #366                // class net/minecraft/client/renderer/entity/RenderFireball
+    1225: dup
+    1226: aload_0
+    1227: fconst_2
+    1228: invokespecial #367                // Method net/minecraft/client/renderer/entity/RenderFireball."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;F)V
+    1231: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1236: pop
+    1237: aload_0
+    1238: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1241: ldc_w         #369                // class net/minecraft/entity/projectile/EntitySmallFireball
+    1244: new           #366                // class net/minecraft/client/renderer/entity/RenderFireball
+    1247: dup
+    1248: aload_0
+    1249: ldc_w         #370                // float 0.5f
+    1252: invokespecial #367                // Method net/minecraft/client/renderer/entity/RenderFireball."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;F)V
+    1255: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1260: pop
+    1261: aload_0
+    1262: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1265: ldc_w         #372                // class net/minecraft/entity/projectile/EntityDragonFireball
+    1268: new           #374                // class net/minecraft/client/renderer/entity/RenderDragonFireball
+    1271: dup
+    1272: aload_0
+    1273: invokespecial #375                // Method net/minecraft/client/renderer/entity/RenderDragonFireball."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1276: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1281: pop
+    1282: aload_0
+    1283: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1286: ldc_w         #377                // class net/minecraft/entity/projectile/EntityWitherSkull
+    1289: new           #379                // class net/minecraft/client/renderer/entity/RenderWitherSkull
+    1292: dup
+    1293: aload_0
+    1294: invokespecial #380                // Method net/minecraft/client/renderer/entity/RenderWitherSkull."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1297: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1302: pop
+    1303: aload_0
+    1304: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1307: ldc_w         #382                // class net/minecraft/entity/projectile/EntityShulkerBullet
+    1310: new           #384                // class net/minecraft/client/renderer/entity/RenderShulkerBullet
+    1313: dup
+    1314: aload_0
+    1315: invokespecial #385                // Method net/minecraft/client/renderer/entity/RenderShulkerBullet."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1318: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1323: pop
+    1324: aload_0
+    1325: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1328: ldc_w         #387                // class net/minecraft/entity/item/EntityItem
+    1331: new           #389                // class net/minecraft/client/renderer/entity/RenderEntityItem
+    1334: dup
+    1335: aload_0
+    1336: aload_2
+    1337: invokespecial #390                // Method net/minecraft/client/renderer/entity/RenderEntityItem."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/client/renderer/RenderItem;)V
+    1340: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1345: pop
+    1346: aload_0
+    1347: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1350: ldc_w         #392                // class net/minecraft/entity/item/EntityXPOrb
+    1353: new           #394                // class net/minecraft/client/renderer/entity/RenderXPOrb
+    1356: dup
+    1357: aload_0
+    1358: invokespecial #395                // Method net/minecraft/client/renderer/entity/RenderXPOrb."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1361: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1366: pop
+    1367: aload_0
+    1368: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1371: ldc_w         #397                // class net/minecraft/entity/item/EntityTNTPrimed
+    1374: new           #399                // class net/minecraft/client/renderer/entity/RenderTNTPrimed
+    1377: dup
+    1378: aload_0
+    1379: invokespecial #400                // Method net/minecraft/client/renderer/entity/RenderTNTPrimed."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1382: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1387: pop
+    1388: aload_0
+    1389: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1392: ldc_w         #402                // class net/minecraft/entity/item/EntityFallingBlock
+    1395: new           #404                // class net/minecraft/client/renderer/entity/RenderFallingBlock
+    1398: dup
+    1399: aload_0
+    1400: invokespecial #405                // Method net/minecraft/client/renderer/entity/RenderFallingBlock."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1403: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1408: pop
+    1409: aload_0
+    1410: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1413: ldc_w         #407                // class net/minecraft/entity/item/EntityArmorStand
+    1416: new           #409                // class net/minecraft/client/renderer/entity/RenderArmorStand
+    1419: dup
+    1420: aload_0
+    1421: invokespecial #410                // Method net/minecraft/client/renderer/entity/RenderArmorStand."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1424: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1429: pop
+    1430: aload_0
+    1431: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1434: ldc_w         #412                // class net/minecraft/entity/projectile/EntityEvokerFangs
+    1437: new           #414                // class net/minecraft/client/renderer/entity/RenderEvokerFangs
+    1440: dup
+    1441: aload_0
+    1442: invokespecial #415                // Method net/minecraft/client/renderer/entity/RenderEvokerFangs."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1445: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1450: pop
+    1451: aload_0
+    1452: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1455: ldc_w         #417                // class net/minecraft/entity/item/EntityMinecartTNT
+    1458: new           #419                // class net/minecraft/client/renderer/entity/RenderTntMinecart
+    1461: dup
+    1462: aload_0
+    1463: invokespecial #420                // Method net/minecraft/client/renderer/entity/RenderTntMinecart."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1466: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1471: pop
+    1472: aload_0
+    1473: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1476: ldc_w         #422                // class net/minecraft/entity/item/EntityMinecartMobSpawner
+    1479: new           #424                // class net/minecraft/client/renderer/entity/RenderMinecartMobSpawner
+    1482: dup
+    1483: aload_0
+    1484: invokespecial #425                // Method net/minecraft/client/renderer/entity/RenderMinecartMobSpawner."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1487: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1492: pop
+    1493: aload_0
+    1494: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1497: ldc_w         #427                // class net/minecraft/entity/item/EntityMinecart
+    1500: new           #429                // class net/minecraft/client/renderer/entity/RenderMinecart
+    1503: dup
+    1504: aload_0
+    1505: invokespecial #430                // Method net/minecraft/client/renderer/entity/RenderMinecart."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1508: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1513: pop
+    1514: aload_0
+    1515: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1518: ldc_w         #432                // class net/minecraft/entity/item/EntityBoat
+    1521: new           #434                // class net/minecraft/client/renderer/entity/RenderBoat
+    1524: dup
+    1525: aload_0
+    1526: invokespecial #435                // Method net/minecraft/client/renderer/entity/RenderBoat."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1529: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1534: pop
+    1535: aload_0
+    1536: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1539: ldc_w         #437                // class net/minecraft/entity/projectile/EntityFishHook
+    1542: new           #439                // class net/minecraft/client/renderer/entity/RenderFish
+    1545: dup
+    1546: aload_0
+    1547: invokespecial #440                // Method net/minecraft/client/renderer/entity/RenderFish."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1550: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1555: pop
+    1556: aload_0
+    1557: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1560: ldc_w         #442                // class net/minecraft/entity/EntityAreaEffectCloud
+    1563: new           #444                // class net/minecraft/client/renderer/entity/RenderAreaEffectCloud
+    1566: dup
+    1567: aload_0
+    1568: invokespecial #445                // Method net/minecraft/client/renderer/entity/RenderAreaEffectCloud."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1571: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1576: pop
+    1577: aload_0
+    1578: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1581: ldc_w         #447                // class net/minecraft/entity/passive/EntityHorse
+    1584: new           #449                // class net/minecraft/client/renderer/entity/RenderHorse
+    1587: dup
+    1588: aload_0
+    1589: invokespecial #450                // Method net/minecraft/client/renderer/entity/RenderHorse."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1592: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1597: pop
+    1598: aload_0
+    1599: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1602: ldc_w         #452                // class net/minecraft/entity/passive/EntitySkeletonHorse
+    1605: new           #454                // class net/minecraft/client/renderer/entity/RenderAbstractHorse
+    1608: dup
+    1609: aload_0
+    1610: invokespecial #455                // Method net/minecraft/client/renderer/entity/RenderAbstractHorse."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1613: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1618: pop
+    1619: aload_0
+    1620: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1623: ldc_w         #457                // class net/minecraft/entity/passive/EntityZombieHorse
+    1626: new           #454                // class net/minecraft/client/renderer/entity/RenderAbstractHorse
+    1629: dup
+    1630: aload_0
+    1631: invokespecial #455                // Method net/minecraft/client/renderer/entity/RenderAbstractHorse."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1634: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1639: pop
+    1640: aload_0
+    1641: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1644: ldc_w         #459                // class net/minecraft/entity/passive/EntityMule
+    1647: new           #454                // class net/minecraft/client/renderer/entity/RenderAbstractHorse
+    1650: dup
+    1651: aload_0
+    1652: ldc_w         #460                // float 0.92f
+    1655: invokespecial #461                // Method net/minecraft/client/renderer/entity/RenderAbstractHorse."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;F)V
+    1658: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1663: pop
+    1664: aload_0
+    1665: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1668: ldc_w         #463                // class net/minecraft/entity/passive/EntityDonkey
+    1671: new           #454                // class net/minecraft/client/renderer/entity/RenderAbstractHorse
+    1674: dup
+    1675: aload_0
+    1676: ldc_w         #464                // float 0.87f
+    1679: invokespecial #461                // Method net/minecraft/client/renderer/entity/RenderAbstractHorse."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;F)V
+    1682: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1687: pop
+    1688: aload_0
+    1689: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1692: ldc_w         #466                // class net/minecraft/entity/passive/EntityLlama
+    1695: new           #468                // class net/minecraft/client/renderer/entity/RenderLlama
+    1698: dup
+    1699: aload_0
+    1700: invokespecial #469                // Method net/minecraft/client/renderer/entity/RenderLlama."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1703: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1708: pop
+    1709: aload_0
+    1710: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1713: ldc_w         #471                // class net/minecraft/entity/projectile/EntityLlamaSpit
+    1716: new           #473                // class net/minecraft/client/renderer/entity/RenderLlamaSpit
+    1719: dup
+    1720: aload_0
+    1721: invokespecial #474                // Method net/minecraft/client/renderer/entity/RenderLlamaSpit."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1724: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1729: pop
+    1730: aload_0
+    1731: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1734: ldc_w         #476                // class net/minecraft/entity/effect/EntityLightningBolt
+    1737: new           #478                // class net/minecraft/client/renderer/entity/RenderLightningBolt
+    1740: dup
+    1741: aload_0
+    1742: invokespecial #479                // Method net/minecraft/client/renderer/entity/RenderLightningBolt."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1745: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1750: pop
+    1751: aload_0
+    1752: new           #481                // class net/minecraft/client/renderer/entity/RenderPlayer
+    1755: dup
+    1756: aload_0
+    1757: invokespecial #482                // Method net/minecraft/client/renderer/entity/RenderPlayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;)V
+    1760: putfield      #484                // Field field_178637_m:Lnet/minecraft/client/renderer/entity/RenderPlayer;
+    1763: aload_0
+    1764: getfield      #52                 // Field field_178636_l:Ljava/util/Map;
+    1767: ldc_w         #486                // String default
+    1770: aload_0
+    1771: getfield      #484                // Field field_178637_m:Lnet/minecraft/client/renderer/entity/RenderPlayer;
+    1774: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1779: pop
+    1780: aload_0
+    1781: getfield      #52                 // Field field_178636_l:Ljava/util/Map;
+    1784: ldc_w         #488                // String slim
+    1787: new           #481                // class net/minecraft/client/renderer/entity/RenderPlayer
+    1790: dup
+    1791: aload_0
+    1792: iconst_1
+    1793: invokespecial #491                // Method net/minecraft/client/renderer/entity/RenderPlayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Z)V
+    1796: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1801: pop
+    1802: aload_0
+    1803: aload_0
+    1804: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+    1807: invokestatic  #497                // Method net/minecraftforge/fml/client/registry/RenderingRegistry.loadEntityRenderers:(Lnet/minecraft/client/renderer/entity/RenderManager;Ljava/util/Map;)V
+    1810: return
+
+  public java.util.Map<java.lang.String, net.minecraft.client.renderer.entity.RenderPlayer> getSkinMap();
+    descriptor: ()Ljava/util/Map;
+    Code:
+       0: aload_0
+       1: getfield      #52                 // Field field_178636_l:Ljava/util/Map;
+       4: invokestatic  #511                // Method java/util/Collections.unmodifiableMap:(Ljava/util/Map;)Ljava/util/Map;
+       7: areturn
+
+  public void func_178628_a(double, double, double);
+    descriptor: (DDD)V
+    Code:
+       0: aload_0
+       1: dload_1
+       2: putfield      #515                // Field field_78725_b:D
+       5: aload_0
+       6: dload_3
+       7: putfield      #517                // Field field_78726_c:D
+      10: aload_0
+      11: dload         5
+      13: putfield      #519                // Field field_78723_d:D
+      16: return
+
+  public <T extends net.minecraft.entity.Entity> net.minecraft.client.renderer.entity.Render<T> func_78715_a(java.lang.Class<? extends net.minecraft.entity.Entity>);
+    descriptor: (Ljava/lang/Class;)Lnet/minecraft/client/renderer/entity/Render;
+    Code:
+       0: aload_0
+       1: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #529,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #531                // class net/minecraft/client/renderer/entity/Render
+      13: astore_2
+      14: aload_2
+      15: ifnonnull     46
+      18: aload_1
+      19: ldc_w         #289                // class net/minecraft/entity/Entity
+      22: if_acmpeq     46
+      25: aload_0
+      26: aload_1
+      27: invokevirtual #537                // Method java/lang/Class.getSuperclass:()Ljava/lang/Class;
+      30: invokevirtual #539                // Method func_78715_a:(Ljava/lang/Class;)Lnet/minecraft/client/renderer/entity/Render;
+      33: astore_2
+      34: aload_0
+      35: getfield      #50                 // Field field_78729_o:Ljava/util/Map;
+      38: aload_1
+      39: aload_2
+      40: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      45: pop
+      46: aload_2
+      47: areturn
+
+  public <T extends net.minecraft.entity.Entity> net.minecraft.client.renderer.entity.Render<T> func_78713_a(net.minecraft.entity.Entity);
+    descriptor: (Lnet/minecraft/entity/Entity;)Lnet/minecraft/client/renderer/entity/Render;
+    Code:
+       0: aload_1
+       1: instanceof    #551                // class net/minecraft/client/entity/AbstractClientPlayer
+       4: ifeq          42
+       7: aload_1
+       8: checkcast     #551                // class net/minecraft/client/entity/AbstractClientPlayer
+      11: invokevirtual #555                // Method net/minecraft/client/entity/AbstractClientPlayer.func_175154_l:()Ljava/lang/String;
+      14: astore_2
+      15: aload_0
+      16: getfield      #52                 // Field field_178636_l:Ljava/util/Map;
+      19: aload_2
+      20: invokeinterface #529,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      25: checkcast     #481                // class net/minecraft/client/renderer/entity/RenderPlayer
+      28: astore_3
+      29: aload_3
+      30: ifnull        37
+      33: aload_3
+      34: goto          41
+      37: aload_0
+      38: getfield      #484                // Field field_178637_m:Lnet/minecraft/client/renderer/entity/RenderPlayer;
+      41: areturn
+      42: aload_0
+      43: aload_1
+      44: invokevirtual #560                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      47: invokevirtual #539                // Method func_78715_a:(Ljava/lang/Class;)Lnet/minecraft/client/renderer/entity/Render;
+      50: areturn
+
+  public void func_180597_a(net.minecraft.world.World, net.minecraft.client.gui.FontRenderer, net.minecraft.entity.Entity, net.minecraft.entity.Entity, net.minecraft.client.settings.GameSettings, float);
+    descriptor: (Lnet/minecraft/world/World;Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;Lnet/minecraft/client/settings/GameSettings;F)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #568                // Field field_78722_g:Lnet/minecraft/world/World;
+       5: aload_0
+       6: aload         5
+       8: putfield      #570                // Field field_78733_k:Lnet/minecraft/client/settings/GameSettings;
+      11: aload_0
+      12: aload_3
+      13: putfield      #572                // Field field_78734_h:Lnet/minecraft/entity/Entity;
+      16: aload_0
+      17: aload         4
+      19: putfield      #574                // Field field_147941_i:Lnet/minecraft/entity/Entity;
+      22: aload_0
+      23: aload_2
+      24: putfield      #576                // Field field_78736_p:Lnet/minecraft/client/gui/FontRenderer;
+      27: aload_3
+      28: instanceof    #578                // class net/minecraft/entity/EntityLivingBase
+      31: ifeq          133
+      34: aload_3
+      35: checkcast     #578                // class net/minecraft/entity/EntityLivingBase
+      38: invokevirtual #582                // Method net/minecraft/entity/EntityLivingBase.func_70608_bn:()Z
+      41: ifeq          133
+      44: aload_1
+      45: new           #584                // class net/minecraft/util/math/BlockPos
+      48: dup
+      49: aload_3
+      50: invokespecial #587                // Method net/minecraft/util/math/BlockPos."<init>":(Lnet/minecraft/entity/Entity;)V
+      53: invokevirtual #593                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+      56: astore        7
+      58: aload         7
+      60: invokeinterface #599,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+      65: astore        8
+      67: aload         8
+      69: aload         7
+      71: aload_1
+      72: new           #584                // class net/minecraft/util/math/BlockPos
+      75: dup
+      76: aload_3
+      77: invokespecial #587                // Method net/minecraft/util/math/BlockPos."<init>":(Lnet/minecraft/entity/Entity;)V
+      80: aload_3
+      81: checkcast     #578                // class net/minecraft/entity/EntityLivingBase
+      84: invokevirtual #605                // Method net/minecraft/block/Block.isBed:(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/Entity;)Z
+      87: ifeq          130
+      90: aload         8
+      92: aload         7
+      94: aload_1
+      95: new           #584                // class net/minecraft/util/math/BlockPos
+      98: dup
+      99: aload_3
+     100: invokespecial #587                // Method net/minecraft/util/math/BlockPos."<init>":(Lnet/minecraft/entity/Entity;)V
+     103: invokevirtual #609                // Method net/minecraft/block/Block.getBedDirection:(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/util/EnumFacing;
+     106: invokevirtual #615                // Method net/minecraft/util/EnumFacing.func_176736_b:()I
+     109: istore        9
+     111: aload_0
+     112: iload         9
+     114: bipush        90
+     116: imul
+     117: sipush        180
+     120: iadd
+     121: i2f
+     122: putfield      #617                // Field field_78735_i:F
+     125: aload_0
+     126: fconst_0
+     127: putfield      #619                // Field field_78732_j:F
+     130: goto          175
+     133: aload_0
+     134: aload_3
+     135: getfield      #622                // Field net/minecraft/entity/Entity.field_70126_B:F
+     138: aload_3
+     139: getfield      #625                // Field net/minecraft/entity/Entity.field_70177_z:F
+     142: aload_3
+     143: getfield      #622                // Field net/minecraft/entity/Entity.field_70126_B:F
+     146: fsub
+     147: fload         6
+     149: fmul
+     150: fadd
+     151: putfield      #617                // Field field_78735_i:F
+     154: aload_0
+     155: aload_3
+     156: getfield      #628                // Field net/minecraft/entity/Entity.field_70127_C:F
+     159: aload_3
+     160: getfield      #631                // Field net/minecraft/entity/Entity.field_70125_A:F
+     163: aload_3
+     164: getfield      #628                // Field net/minecraft/entity/Entity.field_70127_C:F
+     167: fsub
+     168: fload         6
+     170: fmul
+     171: fadd
+     172: putfield      #619                // Field field_78732_j:F
+     175: aload         5
+     177: getfield      #637                // Field net/minecraft/client/settings/GameSettings.field_74320_O:I
+     180: iconst_2
+     181: if_icmpne     196
+     184: aload_0
+     185: dup
+     186: getfield      #617                // Field field_78735_i:F
+     189: ldc_w         #638                // float 180.0f
+     192: fadd
+     193: putfield      #617                // Field field_78735_i:F
+     196: aload_0
+     197: aload_3
+     198: getfield      #641                // Field net/minecraft/entity/Entity.field_70142_S:D
+     201: aload_3
+     202: getfield      #644                // Field net/minecraft/entity/Entity.field_70165_t:D
+     205: aload_3
+     206: getfield      #641                // Field net/minecraft/entity/Entity.field_70142_S:D
+     209: dsub
+     210: fload         6
+     212: f2d
+     213: dmul
+     214: dadd
+     215: putfield      #646                // Field field_78730_l:D
+     218: aload_0
+     219: aload_3
+     220: getfield      #649                // Field net/minecraft/entity/Entity.field_70137_T:D
+     223: aload_3
+     224: getfield      #652                // Field net/minecraft/entity/Entity.field_70163_u:D
+     227: aload_3
+     228: getfield      #649                // Field net/minecraft/entity/Entity.field_70137_T:D
+     231: dsub
+     232: fload         6
+     234: f2d
+     235: dmul
+     236: dadd
+     237: putfield      #654                // Field field_78731_m:D
+     240: aload_0
+     241: aload_3
+     242: getfield      #657                // Field net/minecraft/entity/Entity.field_70136_U:D
+     245: aload_3
+     246: getfield      #660                // Field net/minecraft/entity/Entity.field_70161_v:D
+     249: aload_3
+     250: getfield      #657                // Field net/minecraft/entity/Entity.field_70136_U:D
+     253: dsub
+     254: fload         6
+     256: f2d
+     257: dmul
+     258: dadd
+     259: putfield      #662                // Field field_78728_n:D
+     262: return
+
+  public void func_178631_a(float);
+    descriptor: (F)V
+    Code:
+       0: aload_0
+       1: fload_1
+       2: putfield      #617                // Field field_78735_i:F
+       5: return
+
+  public boolean func_178627_a();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field field_178638_s:Z
+       4: ireturn
+
+  public void func_178633_a(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #54                 // Field field_178638_s:Z
+       5: return
+
+  public void func_178629_b(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #683                // Field field_85095_o:Z
+       5: return
+
+  public boolean func_178634_b();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #683                // Field field_85095_o:Z
+       4: ireturn
+
+  public boolean func_188390_b(net.minecraft.entity.Entity);
+    descriptor: (Lnet/minecraft/entity/Entity;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #689                // Method func_78713_a:(Lnet/minecraft/entity/Entity;)Lnet/minecraft/client/renderer/entity/Render;
+       5: invokevirtual #692                // Method net/minecraft/client/renderer/entity/Render.func_188295_H_:()Z
+       8: ireturn
+
+  public boolean func_178635_a(net.minecraft.entity.Entity, net.minecraft.client.renderer.culling.ICamera, double, double, double);
+    descriptor: (Lnet/minecraft/entity/Entity;Lnet/minecraft/client/renderer/culling/ICamera;DDD)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #689                // Method func_78713_a:(Lnet/minecraft/entity/Entity;)Lnet/minecraft/client/renderer/entity/Render;
+       5: astore        9
+       7: aload         9
+       9: ifnull        31
+      12: aload         9
+      14: aload_1
+      15: aload_2
+      16: dload_3
+      17: dload         5
+      19: dload         7
+      21: invokevirtual #697                // Method net/minecraft/client/renderer/entity/Render.func_177071_a:(Lnet/minecraft/entity/Entity;Lnet/minecraft/client/renderer/culling/ICamera;DDD)Z
+      24: ifeq          31
+      27: iconst_1
+      28: goto          32
+      31: iconst_0
+      32: ireturn
+
+  public void func_188388_a(net.minecraft.entity.Entity, float, boolean);
+    descriptor: (Lnet/minecraft/entity/Entity;FZ)V
+    Code:
+       0: aload_1
+       1: getfield      #708                // Field net/minecraft/entity/Entity.field_70173_aa:I
+       4: ifne          31
+       7: aload_1
+       8: aload_1
+       9: getfield      #644                // Field net/minecraft/entity/Entity.field_70165_t:D
+      12: putfield      #641                // Field net/minecraft/entity/Entity.field_70142_S:D
+      15: aload_1
+      16: aload_1
+      17: getfield      #652                // Field net/minecraft/entity/Entity.field_70163_u:D
+      20: putfield      #649                // Field net/minecraft/entity/Entity.field_70137_T:D
+      23: aload_1
+      24: aload_1
+      25: getfield      #660                // Field net/minecraft/entity/Entity.field_70161_v:D
+      28: putfield      #657                // Field net/minecraft/entity/Entity.field_70136_U:D
+      31: aload_1
+      32: getfield      #641                // Field net/minecraft/entity/Entity.field_70142_S:D
+      35: aload_1
+      36: getfield      #644                // Field net/minecraft/entity/Entity.field_70165_t:D
+      39: aload_1
+      40: getfield      #641                // Field net/minecraft/entity/Entity.field_70142_S:D
+      43: dsub
+      44: fload_2
+      45: f2d
+      46: dmul
+      47: dadd
+      48: dstore        4
+      50: aload_1
+      51: getfield      #649                // Field net/minecraft/entity/Entity.field_70137_T:D
+      54: aload_1
+      55: getfield      #652                // Field net/minecraft/entity/Entity.field_70163_u:D
+      58: aload_1
+      59: getfield      #649                // Field net/minecraft/entity/Entity.field_70137_T:D
+      62: dsub
+      63: fload_2
+      64: f2d
+      65: dmul
+      66: dadd
+      67: dstore        6
+      69: aload_1
+      70: getfield      #657                // Field net/minecraft/entity/Entity.field_70136_U:D
+      73: aload_1
+      74: getfield      #660                // Field net/minecraft/entity/Entity.field_70161_v:D
+      77: aload_1
+      78: getfield      #657                // Field net/minecraft/entity/Entity.field_70136_U:D
+      81: dsub
+      82: fload_2
+      83: f2d
+      84: dmul
+      85: dadd
+      86: dstore        8
+      88: aload_1
+      89: getfield      #622                // Field net/minecraft/entity/Entity.field_70126_B:F
+      92: aload_1
+      93: getfield      #625                // Field net/minecraft/entity/Entity.field_70177_z:F
+      96: aload_1
+      97: getfield      #622                // Field net/minecraft/entity/Entity.field_70126_B:F
+     100: fsub
+     101: fload_2
+     102: fmul
+     103: fadd
+     104: fstore        10
+     106: aload_1
+     107: invokevirtual #711                // Method net/minecraft/entity/Entity.func_70070_b:()I
+     110: istore        11
+     112: aload_1
+     113: invokevirtual #714                // Method net/minecraft/entity/Entity.func_70027_ad:()Z
+     116: ifeq          124
+     119: ldc_w         #715                // int 15728880
+     122: istore        11
+     124: iload         11
+     126: ldc_w         #716                // int 65536
+     129: irem
+     130: istore        12
+     132: iload         11
+     134: ldc_w         #716                // int 65536
+     137: idiv
+     138: istore        13
+     140: getstatic     #721                // Field net/minecraft/client/renderer/OpenGlHelper.field_77476_b:I
+     143: iload         12
+     145: i2f
+     146: iload         13
+     148: i2f
+     149: invokestatic  #725                // Method net/minecraft/client/renderer/OpenGlHelper.func_77475_a:(IFF)V
+     152: fconst_1
+     153: fconst_1
+     154: fconst_1
+     155: fconst_1
+     156: invokestatic  #731                // Method net/minecraft/client/renderer/GlStateManager.func_179131_c:(FFFF)V
+     159: aload_0
+     160: aload_1
+     161: dload         4
+     163: aload_0
+     164: getfield      #515                // Field field_78725_b:D
+     167: dsub
+     168: dload         6
+     170: aload_0
+     171: getfield      #517                // Field field_78726_c:D
+     174: dsub
+     175: dload         8
+     177: aload_0
+     178: getfield      #519                // Field field_78723_d:D
+     181: dsub
+     182: fload         10
+     184: fload_2
+     185: iload_3
+     186: invokevirtual #735                // Method func_188391_a:(Lnet/minecraft/entity/Entity;DDDFFZ)V
+     189: return
+
+  public void func_188391_a(net.minecraft.entity.Entity, double, double, double, float, float, boolean);
+    descriptor: (Lnet/minecraft/entity/Entity;DDDFFZ)V
+    Code:
+       0: aconst_null
+       1: astore        11
+       3: aload_0
+       4: aload_1
+       5: invokevirtual #689                // Method func_78713_a:(Lnet/minecraft/entity/Entity;)Lnet/minecraft/client/renderer/entity/Render;
+       8: astore        11
+      10: aload         11
+      12: ifnull        173
+      15: aload_0
+      16: getfield      #56                 // Field field_78724_e:Lnet/minecraft/client/renderer/texture/TextureManager;
+      19: ifnull        173
+      22: aload         11
+      24: aload_0
+      25: getfield      #746                // Field field_178639_r:Z
+      28: invokevirtual #749                // Method net/minecraft/client/renderer/entity/Render.func_188297_a:(Z)V
+      31: aload         11
+      33: aload_1
+      34: dload_2
+      35: dload         4
+      37: dload         6
+      39: fload         8
+      41: fload         9
+      43: invokevirtual #753                // Method net/minecraft/client/renderer/entity/Render.func_76986_a:(Lnet/minecraft/entity/Entity;DDDFF)V
+      46: goto          67
+      49: astore        12
+      51: new           #755                // class net/minecraft/util/ReportedException
+      54: dup
+      55: aload         12
+      57: ldc_w         #757                // String Rendering entity in world
+      60: invokestatic  #763                // Method net/minecraft/crash/CrashReport.func_85055_a:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/crash/CrashReport;
+      63: invokespecial #766                // Method net/minecraft/util/ReportedException."<init>":(Lnet/minecraft/crash/CrashReport;)V
+      66: athrow
+      67: aload_0
+      68: getfield      #746                // Field field_178639_r:Z
+      71: ifne          89
+      74: aload         11
+      76: aload_1
+      77: dload_2
+      78: dload         4
+      80: dload         6
+      82: fload         8
+      84: fload         9
+      86: invokevirtual #769                // Method net/minecraft/client/renderer/entity/Render.func_76979_b:(Lnet/minecraft/entity/Entity;DDDFF)V
+      89: goto          110
+      92: astore        12
+      94: new           #755                // class net/minecraft/util/ReportedException
+      97: dup
+      98: aload         12
+     100: ldc_w         #771                // String Post-rendering entity in world
+     103: invokestatic  #763                // Method net/minecraft/crash/CrashReport.func_85055_a:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/crash/CrashReport;
+     106: invokespecial #766                // Method net/minecraft/util/ReportedException."<init>":(Lnet/minecraft/crash/CrashReport;)V
+     109: athrow
+     110: aload_0
+     111: getfield      #683                // Field field_85095_o:Z
+     114: ifeq          173
+     117: aload_1
+     118: invokevirtual #774                // Method net/minecraft/entity/Entity.func_82150_aj:()Z
+     121: ifne          173
+     124: iload         10
+     126: ifne          173
+     129: invokestatic  #780                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+     132: invokevirtual #783                // Method net/minecraft/client/Minecraft.func_189648_am:()Z
+     135: ifne          173
+     138: aload_0
+     139: aload_1
+     140: dload_2
+     141: dload         4
+     143: dload         6
+     145: fload         8
+     147: fload         9
+     149: invokevirtual #786                // Method func_85094_b:(Lnet/minecraft/entity/Entity;DDDFF)V
+     152: goto          173
+     155: astore        12
+     157: new           #755                // class net/minecraft/util/ReportedException
+     160: dup
+     161: aload         12
+     163: ldc_w         #788                // String Rendering entity hitbox in world
+     166: invokestatic  #763                // Method net/minecraft/crash/CrashReport.func_85055_a:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/crash/CrashReport;
+     169: invokespecial #766                // Method net/minecraft/util/ReportedException."<init>":(Lnet/minecraft/crash/CrashReport;)V
+     172: athrow
+     173: goto          276
+     176: astore        12
+     178: aload         12
+     180: ldc_w         #757                // String Rendering entity in world
+     183: invokestatic  #763                // Method net/minecraft/crash/CrashReport.func_85055_a:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/crash/CrashReport;
+     186: astore        13
+     188: aload         13
+     190: ldc_w         #790                // String Entity being rendered
+     193: invokevirtual #794                // Method net/minecraft/crash/CrashReport.func_85058_a:(Ljava/lang/String;)Lnet/minecraft/crash/CrashReportCategory;
+     196: astore        14
+     198: aload_1
+     199: aload         14
+     201: invokevirtual #798                // Method net/minecraft/entity/Entity.func_85029_a:(Lnet/minecraft/crash/CrashReportCategory;)V
+     204: aload         13
+     206: ldc_w         #800                // String Renderer details
+     209: invokevirtual #794                // Method net/minecraft/crash/CrashReport.func_85058_a:(Ljava/lang/String;)Lnet/minecraft/crash/CrashReportCategory;
+     212: astore        15
+     214: aload         15
+     216: ldc_w         #802                // String Assigned renderer
+     219: aload         11
+     221: invokevirtual #808                // Method net/minecraft/crash/CrashReportCategory.func_71507_a:(Ljava/lang/String;Ljava/lang/Object;)V
+     224: aload         15
+     226: ldc_w         #810                // String Location
+     229: dload_2
+     230: dload         4
+     232: dload         6
+     234: invokestatic  #814                // Method net/minecraft/crash/CrashReportCategory.func_85074_a:(DDD)Ljava/lang/String;
+     237: invokevirtual #808                // Method net/minecraft/crash/CrashReportCategory.func_71507_a:(Ljava/lang/String;Ljava/lang/Object;)V
+     240: aload         15
+     242: ldc_w         #816                // String Rotation
+     245: fload         8
+     247: invokestatic  #822                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+     250: invokevirtual #808                // Method net/minecraft/crash/CrashReportCategory.func_71507_a:(Ljava/lang/String;Ljava/lang/Object;)V
+     253: aload         15
+     255: ldc_w         #824                // String Delta
+     258: fload         9
+     260: invokestatic  #822                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+     263: invokevirtual #808                // Method net/minecraft/crash/CrashReportCategory.func_71507_a:(Ljava/lang/String;Ljava/lang/Object;)V
+     266: new           #755                // class net/minecraft/util/ReportedException
+     269: dup
+     270: aload         13
+     272: invokespecial #766                // Method net/minecraft/util/ReportedException."<init>":(Lnet/minecraft/crash/CrashReport;)V
+     275: athrow
+     276: return
+    Exception table:
+       from    to  target type
+          22    46    49   Class java/lang/Throwable
+          67    89    92   Class java/lang/Throwable
+         138   152   155   Class java/lang/Throwable
+           3   173   176   Class java/lang/Throwable
+
+  public void func_188389_a(net.minecraft.entity.Entity, float);
+    descriptor: (Lnet/minecraft/entity/Entity;F)V
+    Code:
+       0: aload_1
+       1: getfield      #708                // Field net/minecraft/entity/Entity.field_70173_aa:I
+       4: ifne          31
+       7: aload_1
+       8: aload_1
+       9: getfield      #644                // Field net/minecraft/entity/Entity.field_70165_t:D
+      12: putfield      #641                // Field net/minecraft/entity/Entity.field_70142_S:D
+      15: aload_1
+      16: aload_1
+      17: getfield      #652                // Field net/minecraft/entity/Entity.field_70163_u:D
+      20: putfield      #649                // Field net/minecraft/entity/Entity.field_70137_T:D
+      23: aload_1
+      24: aload_1
+      25: getfield      #660                // Field net/minecraft/entity/Entity.field_70161_v:D
+      28: putfield      #657                // Field net/minecraft/entity/Entity.field_70136_U:D
+      31: aload_1
+      32: getfield      #641                // Field net/minecraft/entity/Entity.field_70142_S:D
+      35: aload_1
+      36: getfield      #644                // Field net/minecraft/entity/Entity.field_70165_t:D
+      39: aload_1
+      40: getfield      #641                // Field net/minecraft/entity/Entity.field_70142_S:D
+      43: dsub
+      44: fload_2
+      45: f2d
+      46: dmul
+      47: dadd
+      48: dstore_3
+      49: aload_1
+      50: getfield      #649                // Field net/minecraft/entity/Entity.field_70137_T:D
+      53: aload_1
+      54: getfield      #652                // Field net/minecraft/entity/Entity.field_70163_u:D
+      57: aload_1
+      58: getfield      #649                // Field net/minecraft/entity/Entity.field_70137_T:D
+      61: dsub
+      62: fload_2
+      63: f2d
+      64: dmul
+      65: dadd
+      66: dstore        5
+      68: aload_1
+      69: getfield      #657                // Field net/minecraft/entity/Entity.field_70136_U:D
+      72: aload_1
+      73: getfield      #660                // Field net/minecraft/entity/Entity.field_70161_v:D
+      76: aload_1
+      77: getfield      #657                // Field net/minecraft/entity/Entity.field_70136_U:D
+      80: dsub
+      81: fload_2
+      82: f2d
+      83: dmul
+      84: dadd
+      85: dstore        7
+      87: aload_1
+      88: getfield      #622                // Field net/minecraft/entity/Entity.field_70126_B:F
+      91: aload_1
+      92: getfield      #625                // Field net/minecraft/entity/Entity.field_70177_z:F
+      95: aload_1
+      96: getfield      #622                // Field net/minecraft/entity/Entity.field_70126_B:F
+      99: fsub
+     100: fload_2
+     101: fmul
+     102: fadd
+     103: fstore        9
+     105: aload_1
+     106: invokevirtual #711                // Method net/minecraft/entity/Entity.func_70070_b:()I
+     109: istore        10
+     111: aload_1
+     112: invokevirtual #714                // Method net/minecraft/entity/Entity.func_70027_ad:()Z
+     115: ifeq          123
+     118: ldc_w         #715                // int 15728880
+     121: istore        10
+     123: iload         10
+     125: ldc_w         #716                // int 65536
+     128: irem
+     129: istore        11
+     131: iload         10
+     133: ldc_w         #716                // int 65536
+     136: idiv
+     137: istore        12
+     139: getstatic     #721                // Field net/minecraft/client/renderer/OpenGlHelper.field_77476_b:I
+     142: iload         11
+     144: i2f
+     145: iload         12
+     147: i2f
+     148: invokestatic  #725                // Method net/minecraft/client/renderer/OpenGlHelper.func_77475_a:(IFF)V
+     151: fconst_1
+     152: fconst_1
+     153: fconst_1
+     154: fconst_1
+     155: invokestatic  #731                // Method net/minecraft/client/renderer/GlStateManager.func_179131_c:(FFFF)V
+     158: aload_0
+     159: aload_1
+     160: invokevirtual #689                // Method func_78713_a:(Lnet/minecraft/entity/Entity;)Lnet/minecraft/client/renderer/entity/Render;
+     163: astore        13
+     165: aload         13
+     167: ifnull        206
+     170: aload_0
+     171: getfield      #56                 // Field field_78724_e:Lnet/minecraft/client/renderer/texture/TextureManager;
+     174: ifnull        206
+     177: aload         13
+     179: aload_1
+     180: dload_3
+     181: aload_0
+     182: getfield      #515                // Field field_78725_b:D
+     185: dsub
+     186: dload         5
+     188: aload_0
+     189: getfield      #517                // Field field_78726_c:D
+     192: dsub
+     193: dload         7
+     195: aload_0
+     196: getfield      #519                // Field field_78723_d:D
+     199: dsub
+     200: fload         9
+     202: fload_2
+     203: invokevirtual #844                // Method net/minecraft/client/renderer/entity/Render.func_188300_b:(Lnet/minecraft/entity/Entity;DDDFF)V
+     206: return
+
+  private void func_85094_b(net.minecraft.entity.Entity, double, double, double, float, float);
+    descriptor: (Lnet/minecraft/entity/Entity;DDDFF)V
+    Code:
+       0: iconst_0
+       1: invokestatic  #847                // Method net/minecraft/client/renderer/GlStateManager.func_179132_a:(Z)V
+       4: invokestatic  #850                // Method net/minecraft/client/renderer/GlStateManager.func_179090_x:()V
+       7: invokestatic  #853                // Method net/minecraft/client/renderer/GlStateManager.func_179140_f:()V
+      10: invokestatic  #856                // Method net/minecraft/client/renderer/GlStateManager.func_179129_p:()V
+      13: invokestatic  #859                // Method net/minecraft/client/renderer/GlStateManager.func_179084_k:()V
+      16: aload_1
+      17: getfield      #862                // Field net/minecraft/entity/Entity.field_70130_N:F
+      20: fconst_2
+      21: fdiv
+      22: fstore        10
+      24: aload_1
+      25: invokevirtual #866                // Method net/minecraft/entity/Entity.func_174813_aQ:()Lnet/minecraft/util/math/AxisAlignedBB;
+      28: astore        11
+      30: aload         11
+      32: getfield      #871                // Field net/minecraft/util/math/AxisAlignedBB.field_72340_a:D
+      35: aload_1
+      36: getfield      #644                // Field net/minecraft/entity/Entity.field_70165_t:D
+      39: dsub
+      40: dload_2
+      41: dadd
+      42: aload         11
+      44: getfield      #874                // Field net/minecraft/util/math/AxisAlignedBB.field_72338_b:D
+      47: aload_1
+      48: getfield      #652                // Field net/minecraft/entity/Entity.field_70163_u:D
+      51: dsub
+      52: dload         4
+      54: dadd
+      55: aload         11
+      57: getfield      #877                // Field net/minecraft/util/math/AxisAlignedBB.field_72339_c:D
+      60: aload_1
+      61: getfield      #660                // Field net/minecraft/entity/Entity.field_70161_v:D
+      64: dsub
+      65: dload         6
+      67: dadd
+      68: aload         11
+      70: getfield      #880                // Field net/minecraft/util/math/AxisAlignedBB.field_72336_d:D
+      73: aload_1
+      74: getfield      #644                // Field net/minecraft/entity/Entity.field_70165_t:D
+      77: dsub
+      78: dload_2
+      79: dadd
+      80: aload         11
+      82: getfield      #883                // Field net/minecraft/util/math/AxisAlignedBB.field_72337_e:D
+      85: aload_1
+      86: getfield      #652                // Field net/minecraft/entity/Entity.field_70163_u:D
+      89: dsub
+      90: dload         4
+      92: dadd
+      93: aload         11
+      95: getfield      #886                // Field net/minecraft/util/math/AxisAlignedBB.field_72334_f:D
+      98: aload_1
+      99: getfield      #660                // Field net/minecraft/entity/Entity.field_70161_v:D
+     102: dsub
+     103: dload         6
+     105: dadd
+     106: fconst_1
+     107: fconst_1
+     108: fconst_1
+     109: fconst_1
+     110: invokestatic  #892                // Method net/minecraft/client/renderer/RenderGlobal.func_189694_a:(DDDDDDFFFF)V
+     113: aload_1
+     114: invokevirtual #896                // Method net/minecraft/entity/Entity.func_70021_al:()[Lnet/minecraft/entity/Entity;
+     117: astore        12
+     119: aload         12
+     121: ifnull        301
+     124: aload         12
+     126: astore        13
+     128: aload         13
+     130: arraylength
+     131: istore        14
+     133: iconst_0
+     134: istore        15
+     136: iload         15
+     138: iload         14
+     140: if_icmpge     301
+     143: aload         13
+     145: iload         15
+     147: aaload
+     148: astore        16
+     150: aload         16
+     152: getfield      #644                // Field net/minecraft/entity/Entity.field_70165_t:D
+     155: aload         16
+     157: getfield      #901                // Field net/minecraft/entity/Entity.field_70169_q:D
+     160: dsub
+     161: fload         9
+     163: f2d
+     164: dmul
+     165: dstore        17
+     167: aload         16
+     169: getfield      #652                // Field net/minecraft/entity/Entity.field_70163_u:D
+     172: aload         16
+     174: getfield      #904                // Field net/minecraft/entity/Entity.field_70167_r:D
+     177: dsub
+     178: fload         9
+     180: f2d
+     181: dmul
+     182: dstore        19
+     184: aload         16
+     186: getfield      #660                // Field net/minecraft/entity/Entity.field_70161_v:D
+     189: aload         16
+     191: getfield      #907                // Field net/minecraft/entity/Entity.field_70166_s:D
+     194: dsub
+     195: fload         9
+     197: f2d
+     198: dmul
+     199: dstore        21
+     201: aload         16
+     203: invokevirtual #866                // Method net/minecraft/entity/Entity.func_174813_aQ:()Lnet/minecraft/util/math/AxisAlignedBB;
+     206: astore        23
+     208: aload         23
+     210: getfield      #871                // Field net/minecraft/util/math/AxisAlignedBB.field_72340_a:D
+     213: aload_0
+     214: getfield      #515                // Field field_78725_b:D
+     217: dsub
+     218: dload         17
+     220: dadd
+     221: aload         23
+     223: getfield      #874                // Field net/minecraft/util/math/AxisAlignedBB.field_72338_b:D
+     226: aload_0
+     227: getfield      #517                // Field field_78726_c:D
+     230: dsub
+     231: dload         19
+     233: dadd
+     234: aload         23
+     236: getfield      #877                // Field net/minecraft/util/math/AxisAlignedBB.field_72339_c:D
+     239: aload_0
+     240: getfield      #519                // Field field_78723_d:D
+     243: dsub
+     244: dload         21
+     246: dadd
+     247: aload         23
+     249: getfield      #880                // Field net/minecraft/util/math/AxisAlignedBB.field_72336_d:D
+     252: aload_0
+     253: getfield      #515                // Field field_78725_b:D
+     256: dsub
+     257: dload         17
+     259: dadd
+     260: aload         23
+     262: getfield      #883                // Field net/minecraft/util/math/AxisAlignedBB.field_72337_e:D
+     265: aload_0
+     266: getfield      #517                // Field field_78726_c:D
+     269: dsub
+     270: dload         19
+     272: dadd
+     273: aload         23
+     275: getfield      #886                // Field net/minecraft/util/math/AxisAlignedBB.field_72334_f:D
+     278: aload_0
+     279: getfield      #519                // Field field_78723_d:D
+     282: dsub
+     283: dload         21
+     285: dadd
+     286: ldc_w         #908                // float 0.25f
+     289: fconst_1
+     290: fconst_0
+     291: fconst_1
+     292: invokestatic  #892                // Method net/minecraft/client/renderer/RenderGlobal.func_189694_a:(DDDDDDFFFF)V
+     295: iinc          15, 1
+     298: goto          136
+     301: aload_1
+     302: instanceof    #578                // class net/minecraft/entity/EntityLivingBase
+     305: ifeq          366
+     308: ldc_w         #909                // float 0.01f
+     311: fstore        13
+     313: dload_2
+     314: fload         10
+     316: f2d
+     317: dsub
+     318: dload         4
+     320: aload_1
+     321: invokevirtual #913                // Method net/minecraft/entity/Entity.func_70047_e:()F
+     324: f2d
+     325: dadd
+     326: ldc2_w        #914                // double 0.009999999776482582d
+     329: dsub
+     330: dload         6
+     332: fload         10
+     334: f2d
+     335: dsub
+     336: dload_2
+     337: fload         10
+     339: f2d
+     340: dadd
+     341: dload         4
+     343: aload_1
+     344: invokevirtual #913                // Method net/minecraft/entity/Entity.func_70047_e:()F
+     347: f2d
+     348: dadd
+     349: ldc2_w        #914                // double 0.009999999776482582d
+     352: dadd
+     353: dload         6
+     355: fload         10
+     357: f2d
+     358: dadd
+     359: fconst_1
+     360: fconst_0
+     361: fconst_0
+     362: fconst_1
+     363: invokestatic  #892                // Method net/minecraft/client/renderer/RenderGlobal.func_189694_a:(DDDDDDFFFF)V
+     366: invokestatic  #921                // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+     369: astore        13
+     371: aload         13
+     373: invokevirtual #925                // Method net/minecraft/client/renderer/Tessellator.func_178180_c:()Lnet/minecraft/client/renderer/BufferBuilder;
+     376: astore        14
+     378: aload_1
+     379: fload         9
+     381: invokevirtual #929                // Method net/minecraft/entity/Entity.func_70676_i:(F)Lnet/minecraft/util/math/Vec3d;
+     384: astore        15
+     386: aload         14
+     388: iconst_3
+     389: getstatic     #935                // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181706_f:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+     392: invokevirtual #941                // Method net/minecraft/client/renderer/BufferBuilder.func_181668_a:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+     395: aload         14
+     397: dload_2
+     398: dload         4
+     400: aload_1
+     401: invokevirtual #913                // Method net/minecraft/entity/Entity.func_70047_e:()F
+     404: f2d
+     405: dadd
+     406: dload         6
+     408: invokevirtual #945                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+     411: iconst_0
+     412: iconst_0
+     413: sipush        255
+     416: sipush        255
+     419: invokevirtual #949                // Method net/minecraft/client/renderer/BufferBuilder.func_181669_b:(IIII)Lnet/minecraft/client/renderer/BufferBuilder;
+     422: invokevirtual #952                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+     425: aload         14
+     427: dload_2
+     428: aload         15
+     430: getfield      #957                // Field net/minecraft/util/math/Vec3d.field_72450_a:D
+     433: ldc2_w        #958                // double 2.0d
+     436: dmul
+     437: dadd
+     438: dload         4
+     440: aload_1
+     441: invokevirtual #913                // Method net/minecraft/entity/Entity.func_70047_e:()F
+     444: f2d
+     445: dadd
+     446: aload         15
+     448: getfield      #962                // Field net/minecraft/util/math/Vec3d.field_72448_b:D
+     451: ldc2_w        #958                // double 2.0d
+     454: dmul
+     455: dadd
+     456: dload         6
+     458: aload         15
+     460: getfield      #965                // Field net/minecraft/util/math/Vec3d.field_72449_c:D
+     463: ldc2_w        #958                // double 2.0d
+     466: dmul
+     467: dadd
+     468: invokevirtual #945                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+     471: iconst_0
+     472: iconst_0
+     473: sipush        255
+     476: sipush        255
+     479: invokevirtual #949                // Method net/minecraft/client/renderer/BufferBuilder.func_181669_b:(IIII)Lnet/minecraft/client/renderer/BufferBuilder;
+     482: invokevirtual #952                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+     485: aload         13
+     487: invokevirtual #968                // Method net/minecraft/client/renderer/Tessellator.func_78381_a:()V
+     490: invokestatic  #971                // Method net/minecraft/client/renderer/GlStateManager.func_179098_w:()V
+     493: invokestatic  #974                // Method net/minecraft/client/renderer/GlStateManager.func_179145_e:()V
+     496: invokestatic  #977                // Method net/minecraft/client/renderer/GlStateManager.func_179089_o:()V
+     499: invokestatic  #859                // Method net/minecraft/client/renderer/GlStateManager.func_179084_k:()V
+     502: iconst_1
+     503: invokestatic  #847                // Method net/minecraft/client/renderer/GlStateManager.func_179132_a:(Z)V
+     506: return
+
+  public void func_78717_a(net.minecraft.world.World);
+    descriptor: (Lnet/minecraft/world/World;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #568                // Field field_78722_g:Lnet/minecraft/world/World;
+       5: aload_1
+       6: ifnonnull     14
+       9: aload_0
+      10: aconst_null
+      11: putfield      #572                // Field field_78734_h:Lnet/minecraft/entity/Entity;
+      14: return
+
+  public double func_78714_a(double, double, double);
+    descriptor: (DDD)D
+    Code:
+       0: dload_1
+       1: aload_0
+       2: getfield      #646                // Field field_78730_l:D
+       5: dsub
+       6: dstore        7
+       8: dload_3
+       9: aload_0
+      10: getfield      #654                // Field field_78731_m:D
+      13: dsub
+      14: dstore        9
+      16: dload         5
+      18: aload_0
+      19: getfield      #662                // Field field_78728_n:D
+      22: dsub
+      23: dstore        11
+      25: dload         7
+      27: dload         7
+      29: dmul
+      30: dload         9
+      32: dload         9
+      34: dmul
+      35: dadd
+      36: dload         11
+      38: dload         11
+      40: dmul
+      41: dadd
+      42: dreturn
+
+  public net.minecraft.client.gui.FontRenderer func_78716_a();
+    descriptor: ()Lnet/minecraft/client/gui/FontRenderer;
+    Code:
+       0: aload_0
+       1: getfield      #576                // Field field_78736_p:Lnet/minecraft/client/gui/FontRenderer;
+       4: areturn
+
+  public void func_178632_c(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #746                // Field field_178639_r:Z
+       5: return
+}

@@ -1,0 +1,320 @@
+=== forge-lifecycle.javap.txt:1-85 ===
+1: Compiled from "ModelLoader.java"
+2: public final class net.minecraftforge.client.model.ModelLoader extends cgb {
+3:   private final java.util.Map<cgd, net.minecraftforge.client.model.IModel> stateModels;
+4: 
+5:   private final java.util.Map<cgd, bvv> multipartDefinitions;
+6: 
+7:   private final java.util.Map<bvv, net.minecraftforge.client.model.IModel> multipartModels;
+8: 
+9:   private final java.util.Set<cgd> missingVariants;
+10: 
+11:   private final java.util.Map<nf, java.lang.Exception> loadingExceptions;
+12: 
+13:   private net.minecraftforge.client.model.IModel missingModel;
+14: 
+15:   private boolean isLoading;
+16: 
+17:   private final boolean enableVerboseMissingInfo;
+18: 
+19:   private final int verboseMissingInfoCount;
+20: 
+21:   private static final java.util.Map<net.minecraftforge.registries.IRegistryDelegate<aow>, bws> customStateMappers;
+22: 
+23:   private static final java.util.Map<net.minecraftforge.registries.IRegistryDelegate<ain>, buw> customMeshDefinitions;
+24: 
+25:   private static final java.util.Map<org.apache.commons.lang3.tuple.Pair<net.minecraftforge.registries.IRegistryDelegate<ain>, java.lang.Integer>, cgd> customModels;
+26: 
+27:   public boolean isLoading();
+28:     Code:
+29:          0: aload_0
+30:          1: getfield      #89                 // Field isLoading:Z
+31:          4: ireturn
+32: 
+33:   public net.minecraftforge.client.model.ModelLoader(cep, cdp, bvl);
+34:     Code:
+35:          0: aload_0
+36:          1: aload_1
+37:          2: aload_2
+38:          3: aload_3
+39:          4: invokespecial #95                 // Method cgb."<init>":(Lcep;Lcdp;Lbvl;)V
+40:          7: aload_0
+41:          8: invokestatic  #101                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+42:         11: putfield      #103                // Field stateModels:Ljava/util/Map;
+43:         14: aload_0
+44:         15: invokestatic  #101                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+45:         18: putfield      #105                // Field multipartDefinitions:Ljava/util/Map;
+46:         21: aload_0
+47:         22: invokestatic  #101                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+48:         25: putfield      #107                // Field multipartModels:Ljava/util/Map;
+49:         28: aload_0
+50:         29: invokestatic  #113                // Method com/google/common/collect/Sets.newHashSet:()Ljava/util/HashSet;
+51:         32: putfield      #115                // Field missingVariants:Ljava/util/Set;
+52:         35: aload_0
+53:         36: invokestatic  #101                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+54:         39: putfield      #117                // Field loadingExceptions:Ljava/util/Map;
+55:         42: aload_0
+56:         43: aconst_null
+57:         44: putfield      #119                // Field missingModel:Lnet/minecraftforge/client/model/IModel;
+58:         47: aload_0
+59:         48: iconst_0
+60:         49: putfield      #89                 // Field isLoading:Z
+61:         52: aload_0
+62:         53: invokestatic  #124                // Method net/minecraftforge/fml/relauncher/FMLLaunchHandler.isDeobfuscatedEnvironment:()Z
+63:         56: ifne          72
+64:         59: ldc           #126                // String forge.verboseMissingModelLogging
+65:         61: ldc           #128                // String false
+66:         63: invokestatic  #134                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+67:         66: invokestatic  #140                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+68:         69: ifeq          76
+69:         72: iconst_1
+70:         73: goto          77
+71:         76: iconst_0
+72:         77: putfield      #148                // Field enableVerboseMissingInfo:Z
+73:         80: aload_0
+74:         81: ldc           #150                // String forge.verboseMissingModelLoggingCount
+75:         83: ldc           #152                // String 5
+76:         85: invokestatic  #134                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+77:         88: invokestatic  #158                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+78:         91: putfield      #160                // Field verboseMissingInfoCount:I
+79:         94: getstatic     #164                // Field net/minecraftforge/client/model/ModelLoader$VanillaLoader.INSTANCE:Lnet/minecraftforge/client/model/ModelLoader$VanillaLoader;
+80:         97: aload_0
+81:         98: invokevirtual #168                // Method net/minecraftforge/client/model/ModelLoader$VanillaLoader.setLoader:(Lnet/minecraftforge/client/model/ModelLoader;)V
+82:        101: getstatic     #171                // Field net/minecraftforge/client/model/ModelLoader$VariantLoader.INSTANCE:Lnet/minecraftforge/client/model/ModelLoader$VariantLoader;
+83:        104: aload_0
+84:        105: invokevirtual #172                // Method net/minecraftforge/client/model/ModelLoader$VariantLoader.setLoader:(Lnet/minecraftforge/client/model/ModelLoader;)V
+85:        108: aload_1
+
+=== forge-lifecycle.javap.txt:1717-1775 ===
+1717: Compiled from "ModelLoader.java"
+1718: public final class net.minecraftforge.client.model.ModelLoader$VanillaLoader extends java.lang.Enum<net.minecraftforge.client.model.ModelLoader$VanillaLoader> implements net.minecraftforge.client.model.ICustomModelLoader {
+1719:   public static final net.minecraftforge.client.model.ModelLoader$VanillaLoader INSTANCE;
+1720: 
+1721:   private net.minecraftforge.client.model.ModelLoader loader;
+1722: 
+1723:   private com.google.common.cache.LoadingCache<net.minecraftforge.client.model.ModelLoader$BakedModelCacheKey, cfy> modelCache;
+1724: 
+1725:   private static final net.minecraftforge.client.model.ModelLoader$VanillaLoader[] $VALUES;
+1726: 
+1727:   public static net.minecraftforge.client.model.ModelLoader$VanillaLoader[] values();
+1728:     Code:
+1729:          0: getstatic     #38                 // Field $VALUES:[Lnet/minecraftforge/client/model/ModelLoader$VanillaLoader;
+1730:          3: invokevirtual #43                 // Method "[Lnet/minecraftforge/client/model/ModelLoader$VanillaLoader;".clone:()Ljava/lang/Object;
+1731:          6: checkcast     #39                 // class "[Lnet/minecraftforge/client/model/ModelLoader$VanillaLoader;"
+1732:          9: areturn
+1733: 
+1734:   public static net.minecraftforge.client.model.ModelLoader$VanillaLoader valueOf(java.lang.String);
+1735:     Code:
+1736:          0: ldc           #2                  // class net/minecraftforge/client/model/ModelLoader$VanillaLoader
+1737:          2: aload_0
+1738:          3: invokestatic  #48                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+1739:          6: checkcast     #2                  // class net/minecraftforge/client/model/ModelLoader$VanillaLoader
+1740:          9: areturn
+1741: 
+1742:   private net.minecraftforge.client.model.ModelLoader$VanillaLoader();
+1743:     Code:
+1744:          0: aload_0
+1745:          1: aload_1
+1746:          2: iload_2
+1747:          3: invokespecial #55                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+1748:          6: aload_0
+1749:          7: invokestatic  #61                 // Method com/google/common/cache/CacheBuilder.newBuilder:()Lcom/google/common/cache/CacheBuilder;
+1750:         10: ldc2_w        #62                 // long 50l
+1751:         13: invokevirtual #67                 // Method com/google/common/cache/CacheBuilder.maximumSize:(J)Lcom/google/common/cache/CacheBuilder;
+1752:         16: ldc2_w        #68                 // long 100l
+1753:         19: getstatic     #75                 // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+1754:         22: invokevirtual #79                 // Method com/google/common/cache/CacheBuilder.expireAfterWrite:(JLjava/util/concurrent/TimeUnit;)Lcom/google/common/cache/CacheBuilder;
+1755:         25: new           #13                 // class net/minecraftforge/client/model/ModelLoader$VanillaLoader$1
+1756:         28: dup
+1757:         29: aload_0
+1758:         30: invokespecial #82                 // Method net/minecraftforge/client/model/ModelLoader$VanillaLoader$1."<init>":(Lnet/minecraftforge/client/model/ModelLoader$VanillaLoader;)V
+1759:         33: invokevirtual #86                 // Method com/google/common/cache/CacheBuilder.build:(Lcom/google/common/cache/CacheLoader;)Lcom/google/common/cache/LoadingCache;
+1760:         36: putfield      #88                 // Field modelCache:Lcom/google/common/cache/LoadingCache;
+1761:         39: return
+1762: 
+1763:   void setLoader(net.minecraftforge.client.model.ModelLoader);
+1764:     Code:
+1765:          0: aload_0
+1766:          1: aload_1
+1767:          2: putfield      #93                 // Field loader:Lnet/minecraftforge/client/model/ModelLoader;
+1768:          5: return
+1769: 
+1770:   net.minecraftforge.client.model.ModelLoader getLoader();
+1771:     Code:
+1772:          0: aload_0
+1773:          1: getfield      #93                 // Field loader:Lnet/minecraftforge/client/model/ModelLoader;
+1774:          4: areturn
+1775: 
+
+=== forge-lifecycle.javap.txt:1886-1926 ===
+1886: Compiled from "ModelBakeEvent.java"
+1887: public class net.minecraftforge.client.event.ModelBakeEvent extends net.minecraftforge.fml.common.eventhandler.Event {
+1888:   private final cgc modelManager;
+1889: 
+1890:   private final fm<cgd, cfy> modelRegistry;
+1891: 
+1892:   private final net.minecraftforge.client.model.ModelLoader modelLoader;
+1893: 
+1894:   public net.minecraftforge.client.event.ModelBakeEvent(cgc, fm<cgd, cfy>, net.minecraftforge.client.model.ModelLoader);
+1895:     Code:
+1896:          0: aload_0
+1897:          1: invokespecial #18                 // Method net/minecraftforge/fml/common/eventhandler/Event."<init>":()V
+1898:          4: aload_0
+1899:          5: aload_1
+1900:          6: putfield      #20                 // Field modelManager:Lcgc;
+1901:          9: aload_0
+1902:         10: aload_2
+1903:         11: putfield      #22                 // Field modelRegistry:Lfm;
+1904:         14: aload_0
+1905:         15: aload_3
+1906:         16: putfield      #24                 // Field modelLoader:Lnet/minecraftforge/client/model/ModelLoader;
+1907:         19: return
+1908: 
+1909:   public cgc getModelManager();
+1910:     Code:
+1911:          0: aload_0
+1912:          1: getfield      #20                 // Field modelManager:Lcgc;
+1913:          4: areturn
+1914: 
+1915:   public fm<cgd, cfy> getModelRegistry();
+1916:     Code:
+1917:          0: aload_0
+1918:          1: getfield      #22                 // Field modelRegistry:Lfm;
+1919:          4: areturn
+1920: 
+1921:   public net.minecraftforge.client.model.ModelLoader getModelLoader();
+1922:     Code:
+1923:          0: aload_0
+1924:          1: getfield      #24                 // Field modelLoader:Lnet/minecraftforge/client/model/ModelLoader;
+1925:          4: areturn
+1926: }
+
+=== forge-lifecycle.javap.txt:2023-2063 ===
+2023:        213: invokespecial #110                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+2024:        216: invokevirtual #101                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+2025:        219: goto          252
+2026:        222: aload         8
+2027:        224: invokevirtual #75                 // Method org/objectweb/asm/tree/AbstractInsnNode.getOpcode:()I
+2028:        227: sipush        177
+2029:        230: if_icmpne     252
+2030:        233: aload         4
+2031:        235: ifnull        252
+2032:        238: aload_3
+2033:        239: getfield      #58                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+2034:        242: aload         8
+2035:        244: aload         4
+2036:        246: invokevirtual #114                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/InsnList;)V
+2037:        249: iinc          6, 1
+2038:        252: goto          59
+2039:        255: getstatic     #120                // Field java/lang/System.out:Ljava/io/PrintStream;
+2040:        258: new           #122                // class java/lang/StringBuilder
+2041:        261: dup
+2042:        262: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+2043:        265: ldc           #125                // String Added ModelLoader cleanup patch (
+2044:        267: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2045:        270: iload         6
+2046:        272: invokevirtual #132                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+2047:        275: ldc           #134                // String  occurences).
+2048:        277: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2049:        280: invokevirtual #138                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+2050:        283: invokevirtual #144                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+2051:        286: goto          10
+2052:        289: aload_1
+2053:        290: areturn
+2054: 
+2055:   public java.lang.Object apply(java.lang.Object);
+2056:     Code:
+2057:          0: aload_0
+2058:          1: aload_1
+2059:          2: checkcast     #21                 // class org/objectweb/asm/tree/ClassNode
+2060:          5: invokevirtual #159                // Method apply:(Lorg/objectweb/asm/tree/ClassNode;)Lorg/objectweb/asm/tree/ClassNode;
+2061:          8: areturn
+2062: 
+2063:   static {};
+
+=== forge-lifecycle.javap.txt:2104-2129 ===
+2104: Compiled from "WorldNuller.java"
+2105: class pl.asie.foamfix.common.WorldNuller$UnloadEntry {
+2106:   java.lang.ref.WeakReference<net.minecraft.world.World> worldRef;
+2107: 
+2108:   long timeOfUnload;
+2109: 
+2110:   java.lang.String name;
+2111: 
+2112:   static boolean spam;
+2113: 
+2114:   pl.asie.foamfix.common.WorldNuller$UnloadEntry(net.minecraft.world.World);
+2115:     Code:
+2116:          0: aload_0
+2117:          1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+2118:          4: aload_0
+2119:          5: new           #24                 // class java/lang/ref/WeakReference
+2120:          8: dup
+2121:          9: aload_1
+2122:         10: invokespecial #27                 // Method java/lang/ref/WeakReference."<init>":(Ljava/lang/Object;)V
+2123:         13: putfield      #29                 // Field worldRef:Ljava/lang/ref/WeakReference;
+2124:         16: aload_0
+2125:         17: invokestatic  #35                 // Method java/lang/System.currentTimeMillis:()J
+2126:         20: putfield      #37                 // Field timeOfUnload:J
+2127:         23: aload_0
+2128:         24: new           #39                 // class java/lang/StringBuilder
+2129:         27: dup
+
+=== forge-lifecycle.javap.txt:2172-2187 ===
+2172:         17: istore        5
+2173:         19: lload_3
+2174:         20: iload         5
+2175:         22: i2l
+2176:         23: lcmp
+2177:         24: ifge          29
+2178:         27: iconst_0
+2179:         28: ireturn
+2180:         29: aload_0
+2181:         30: getfield      #29                 // Field worldRef:Ljava/lang/ref/WeakReference;
+2182:         33: invokevirtual #117                // Method java/lang/ref/WeakReference.get:()Ljava/lang/Object;
+2183:         36: checkcast     #54                 // class net/minecraft/world/World
+2184:         39: astore        6
+2185:         41: aload         6
+2186:         43: ifnull        103
+2187:         46: getstatic     #107                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+
+=== forge-lifecycle.javap.txt:2349-2387 ===
+2349: 
+2350:   public static java.lang.invoke.MethodHandle findFieldGetter(java.lang.Class, java.lang.String...);
+2351:     Code:
+2352:          0: invokestatic  #26                 // Method java/lang/invoke/MethodHandles.lookup:()Ljava/lang/invoke/MethodHandles$Lookup;
+2353:          3: aload_0
+2354:          4: aload_1
+2355:          5: invokestatic  #74                 // Method net/minecraftforge/fml/relauncher/ReflectionHelper.findField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+2356:          8: invokevirtual #78                 // Method java/lang/invoke/MethodHandles$Lookup.unreflectGetter:(Ljava/lang/reflect/Field;)Ljava/lang/invoke/MethodHandle;
+2357:         11: areturn
+2358:         12: astore_2
+2359:         13: aload_2
+2360:         14: invokevirtual #63                 // Method java/lang/IllegalAccessException.printStackTrace:()V
+2361:         17: aconst_null
+2362:         18: areturn
+2363:       Exception table:
+2364:          from    to  target type
+2365:              0    11    12   Class java/lang/IllegalAccessException
+2366: 
+2367:   public static java.lang.invoke.MethodHandle findFieldSetter(java.lang.Class, java.lang.String...);
+2368:     Code:
+2369:          0: invokestatic  #26                 // Method java/lang/invoke/MethodHandles.lookup:()Ljava/lang/invoke/MethodHandles$Lookup;
+2370:          3: aload_0
+2371:          4: aload_1
+2372:          5: invokestatic  #74                 // Method net/minecraftforge/fml/relauncher/ReflectionHelper.findField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+2373:          8: invokevirtual #84                 // Method java/lang/invoke/MethodHandles$Lookup.unreflectSetter:(Ljava/lang/reflect/Field;)Ljava/lang/invoke/MethodHandle;
+2374:         11: areturn
+2375:         12: astore_2
+2376:         13: aload_2
+2377:         14: invokevirtual #63                 // Method java/lang/IllegalAccessException.printStackTrace:()V
+2378:         17: aconst_null
+2379:         18: areturn
+2380:       Exception table:
+2381:          from    to  target type
+2382:              0    11    12   Class java/lang/IllegalAccessException
+2383: 
+2384:   public static java.lang.invoke.MethodHandle findFieldGetter(java.lang.String, java.lang.String...);
+2385:     Code:
+2386:          0: aload_0
+2387:          1: invokestatic  #32                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;

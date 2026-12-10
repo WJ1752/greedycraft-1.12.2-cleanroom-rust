@@ -1,0 +1,32 @@
+Source JAR: instance\game\mods\CustomMainMenu-MC1.12.2-2.0.9.1.jar
+Class input: lumien.custommainmenu.lib.textures.TextureResourceLocation
+Command options: javap -c -p -s
+
+Compiled from "TextureResourceLocation.java"
+public class lumien.custommainmenu.lib.textures.TextureResourceLocation extends net.minecraft.util.ResourceLocation implements lumien.custommainmenu.lib.textures.ITexture {
+  public lumien.custommainmenu.lib.textures.TextureResourceLocation(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #11                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       5: return
+
+  public void bind();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #23                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #27                 // Field net/minecraft/client/Minecraft.field_71446_o:Lnet/minecraft/client/renderer/texture/TextureManager;
+       6: aload_0
+       7: invokevirtual #33                 // Method net/minecraft/client/renderer/texture/TextureManager.func_110577_a:(Lnet/minecraft/util/ResourceLocation;)V
+      10: return
+
+  public int compareTo(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)I
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #4                  // class net/minecraft/util/ResourceLocation
+       5: invokespecial #38                 // Method net/minecraft/util/ResourceLocation.compareTo:(Lnet/minecraft/util/ResourceLocation;)I
+       8: ireturn
+}

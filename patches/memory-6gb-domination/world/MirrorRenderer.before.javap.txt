@@ -1,0 +1,447 @@
+Compiled from "MirrorRenderer.java"
+public class com.mrcrayfish.furniture.render.tileentity.MirrorRenderer extends net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer<com.mrcrayfish.furniture.tileentity.TileEntityMirror> {
+  private static net.minecraft.client.Minecraft mc;
+    descriptor: Lnet/minecraft/client/Minecraft;
+
+  public static net.minecraft.client.renderer.RenderGlobal mirrorGlobalRenderer;
+    descriptor: Lnet/minecraft/client/renderer/RenderGlobal;
+
+  private int quality;
+    descriptor: I
+
+  private long renderEndNanoTime;
+    descriptor: J
+
+  private static java.util.Map<com.mrcrayfish.furniture.entity.EntityMirror, java.lang.Integer> registerMirrors;
+    descriptor: Ljava/util/Map;
+
+  private static java.util.List<java.lang.Integer> pendingRemoval;
+    descriptor: Ljava/util/List;
+
+  public com.mrcrayfish.furniture.render.tileentity.MirrorRenderer();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #32                 // Method net/minecraft/client/renderer/tileentity/TileEntitySpecialRenderer."<init>":()V
+       4: aload_0
+       5: getstatic     #37                 // Field com/mrcrayfish/furniture/handler/ConfigurationHandler.mirrorQuality:I
+       8: putfield      #39                 // Field quality:I
+      11: return
+
+  public static void removeRegisteredMirror(com.mrcrayfish.furniture.entity.EntityMirror);
+    descriptor: (Lcom/mrcrayfish/furniture/entity/EntityMirror;)V
+    Code:
+       0: aload_0
+       1: getstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+       4: getstatic     #45                 // Field pendingRemoval:Ljava/util/List;
+       7: invokestatic  #429                // Method com/mrcrayfish/furniture/client/MirrorWorldLifecycle.remove:(Lcom/mrcrayfish/furniture/entity/EntityMirror;Ljava/util/Map;Ljava/util/List;)V
+      10: return
+
+  public static void clearRegisteredMirrors();
+    descriptor: ()V
+    Code:
+       0: getstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+       3: invokeinterface #68,  1           // InterfaceMethod java/util/Map.clear:()V
+       8: return
+
+  public void render(com.mrcrayfish.furniture.tileentity.TileEntityMirror, double, double, double, float, int, float);
+    descriptor: (Lcom/mrcrayfish/furniture/tileentity/TileEntityMirror;DDDFIF)V
+    Code:
+       0: getstatic     #74                 // Field com/mrcrayfish/furniture/handler/ConfigurationHandler.mirrorEnabled:Z
+       3: ifne          7
+       6: return
+       7: getstatic     #80                 // Field net/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher.field_147556_a:Lnet/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher;
+      10: getfield      #84                 // Field net/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher.field_147551_g:Lnet/minecraft/entity/Entity;
+      13: instanceof    #86                 // class com/mrcrayfish/furniture/entity/EntityMirror
+      16: ifeq          20
+      19: return
+      20: aload_1
+      21: invokevirtual #92                 // Method com/mrcrayfish/furniture/tileentity/TileEntityMirror.getMirror:()Lcom/mrcrayfish/furniture/entity/EntityMirror;
+      24: astore        11
+      26: aload         11
+      28: ifnonnull     32
+      31: return
+      32: getstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+      35: aload         11
+      37: invokeinterface #95,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      42: ifne          137
+      45: invokestatic  #101                // Method org/lwjgl/opengl/GL11.glGenTextures:()I
+      48: istore        12
+      50: iload         12
+      52: invokestatic  #107                // Method net/minecraft/client/renderer/GlStateManager.func_179144_i:(I)V
+      55: sipush        3553
+      58: iconst_0
+      59: sipush        6407
+      62: aload_0
+      63: getfield      #39                 // Field quality:I
+      66: aload_0
+      67: getfield      #39                 // Field quality:I
+      70: iconst_0
+      71: sipush        6407
+      74: sipush        5121
+      77: iconst_3
+      78: aload_0
+      79: getfield      #39                 // Field quality:I
+      82: imul
+      83: aload_0
+      84: getfield      #39                 // Field quality:I
+      87: imul
+      88: invokestatic  #113                // Method org/lwjgl/BufferUtils.createByteBuffer:(I)Ljava/nio/ByteBuffer;
+      91: invokestatic  #117                // Method org/lwjgl/opengl/GL11.glTexImage2D:(IIIIIIIILjava/nio/ByteBuffer;)V
+      94: sipush        3553
+      97: sipush        10240
+     100: sipush        9728
+     103: invokestatic  #121                // Method org/lwjgl/opengl/GL11.glTexParameteri:(III)V
+     106: sipush        3553
+     109: sipush        10241
+     112: sipush        9728
+     115: invokestatic  #121                // Method org/lwjgl/opengl/GL11.glTexParameteri:(III)V
+     118: getstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+     121: aload_1
+     122: invokevirtual #92                 // Method com/mrcrayfish/furniture/tileentity/TileEntityMirror.getMirror:()Lcom/mrcrayfish/furniture/entity/EntityMirror;
+     125: iload         12
+     127: invokestatic  #127                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     130: invokeinterface #131,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     135: pop
+     136: return
+     137: aload         11
+     139: iconst_1
+     140: putfield      #134                // Field com/mrcrayfish/furniture/entity/EntityMirror.rendering:Z
+     143: aload_1
+     144: invokevirtual #137                // Method com/mrcrayfish/furniture/tileentity/TileEntityMirror.func_145832_p:()I
+     147: invokestatic  #143                // Method net/minecraft/util/EnumFacing.func_176731_b:(I)Lnet/minecraft/util/EnumFacing;
+     150: astore        12
+     152: invokestatic  #146                // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+     155: invokestatic  #149                // Method net/minecraft/client/renderer/GlStateManager.func_179147_l:()V
+     158: sipush        770
+     161: sipush        771
+     164: iconst_1
+     165: iconst_0
+     166: invokestatic  #155                // Method net/minecraft/client/renderer/OpenGlHelper.func_148821_a:(IIII)V
+     169: invokestatic  #158                // Method net/minecraft/client/renderer/GlStateManager.func_179140_f:()V
+     172: fconst_1
+     173: fconst_1
+     174: fconst_1
+     175: fconst_1
+     176: invokestatic  #162                // Method net/minecraft/client/renderer/GlStateManager.func_179131_c:(FFFF)V
+     179: getstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+     182: aload         11
+     184: invokeinterface #53,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     189: checkcast     #123                // class java/lang/Integer
+     192: invokevirtual #165                // Method java/lang/Integer.intValue:()I
+     195: invokestatic  #107                // Method net/minecraft/client/renderer/GlStateManager.func_179144_i:(I)V
+     198: sipush        3553
+     201: sipush        10241
+     204: sipush        9728
+     207: invokestatic  #121                // Method org/lwjgl/opengl/GL11.glTexParameteri:(III)V
+     210: sipush        3553
+     213: sipush        10240
+     216: sipush        9728
+     219: invokestatic  #121                // Method org/lwjgl/opengl/GL11.glTexParameteri:(III)V
+     222: dload_2
+     223: ldc2_w        #166                // double 0.5d
+     226: dadd
+     227: dload         4
+     229: dload         6
+     231: ldc2_w        #166                // double 0.5d
+     234: dadd
+     235: invokestatic  #171                // Method net/minecraft/client/renderer/GlStateManager.func_179137_b:(DDD)V
+     238: ldc           #172                // float -90.0f
+     240: aload         12
+     242: invokevirtual #175                // Method net/minecraft/util/EnumFacing.func_176736_b:()I
+     245: i2f
+     246: fmul
+     247: ldc           #176                // float 180.0f
+     249: fadd
+     250: fconst_0
+     251: fconst_1
+     252: fconst_0
+     253: invokestatic  #179                // Method net/minecraft/client/renderer/GlStateManager.func_179114_b:(FFFF)V
+     256: ldc           #180                // float -0.5f
+     258: fconst_0
+     259: ldc           #181                // float -0.43f
+     261: invokestatic  #185                // Method net/minecraft/client/renderer/GlStateManager.func_179109_b:(FFF)V
+     264: invokestatic  #188                // Method net/minecraft/client/renderer/GlStateManager.func_179091_B:()V
+     267: bipush        7
+     269: invokestatic  #191                // Method org/lwjgl/opengl/GL11.glBegin:(I)V
+     272: dconst_1
+     273: dconst_0
+     274: invokestatic  #195                // Method org/lwjgl/opengl/GL11.glTexCoord2d:(DD)V
+     277: ldc2_w        #196                // double 0.0625d
+     280: ldc2_w        #196                // double 0.0625d
+     283: dconst_0
+     284: invokestatic  #200                // Method org/lwjgl/opengl/GL11.glVertex3d:(DDD)V
+     287: dconst_0
+     288: dconst_0
+     289: invokestatic  #195                // Method org/lwjgl/opengl/GL11.glTexCoord2d:(DD)V
+     292: ldc2_w        #201                // double 0.9375d
+     295: ldc2_w        #196                // double 0.0625d
+     298: dconst_0
+     299: invokestatic  #200                // Method org/lwjgl/opengl/GL11.glVertex3d:(DDD)V
+     302: dconst_0
+     303: dconst_1
+     304: invokestatic  #195                // Method org/lwjgl/opengl/GL11.glTexCoord2d:(DD)V
+     307: ldc2_w        #201                // double 0.9375d
+     310: ldc2_w        #201                // double 0.9375d
+     313: dconst_0
+     314: invokestatic  #200                // Method org/lwjgl/opengl/GL11.glVertex3d:(DDD)V
+     317: dconst_1
+     318: dconst_1
+     319: invokestatic  #195                // Method org/lwjgl/opengl/GL11.glTexCoord2d:(DD)V
+     322: ldc2_w        #196                // double 0.0625d
+     325: ldc2_w        #201                // double 0.9375d
+     328: dconst_0
+     329: invokestatic  #200                // Method org/lwjgl/opengl/GL11.glVertex3d:(DDD)V
+     332: invokestatic  #205                // Method org/lwjgl/opengl/GL11.glEnd:()V
+     335: invokestatic  #208                // Method net/minecraft/client/renderer/GlStateManager.func_179101_C:()V
+     338: invokestatic  #211                // Method net/minecraft/client/renderer/GlStateManager.func_179084_k:()V
+     341: invokestatic  #214                // Method net/minecraft/client/renderer/GlStateManager.func_179145_e:()V
+     344: invokestatic  #217                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+     347: return
+
+  public void onTick(net.minecraftforge.fml.common.gameevent.TickEvent$RenderTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent;)V
+    Code:
+       0: aload_1
+       1: getfield      #238                // Field net/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent.phase:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+       4: getstatic     #241                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+       7: invokevirtual #244                // Method net/minecraftforge/fml/common/gameevent/TickEvent$Phase.equals:(Ljava/lang/Object;)Z
+      10: ifeq          14
+      13: return
+      14: getstatic     #74                 // Field com/mrcrayfish/furniture/handler/ConfigurationHandler.mirrorEnabled:Z
+      17: ifne          21
+      20: return
+      21: getstatic     #45                 // Field pendingRemoval:Ljava/util/List;
+      24: invokeinterface #248,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      29: ifne          78
+      32: getstatic     #45                 // Field pendingRemoval:Ljava/util/List;
+      35: invokeinterface #252,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      40: astore_2
+      41: aload_2
+      42: invokeinterface #257,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      47: ifeq          70
+      50: aload_2
+      51: invokeinterface #261,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      56: checkcast     #123                // class java/lang/Integer
+      59: astore_3
+      60: aload_3
+      61: invokevirtual #165                // Method java/lang/Integer.intValue:()I
+      64: invokestatic  #264                // Method net/minecraft/client/renderer/GlStateManager.func_179150_h:(I)V
+      67: goto          41
+      70: getstatic     #45                 // Field pendingRemoval:Ljava/util/List;
+      73: invokeinterface #265,  1          // InterfaceMethod java/util/List.clear:()V
+      78: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+      81: getfield      #272                // Field net/minecraft/client/Minecraft.field_71415_G:Z
+      84: ifeq          489
+      87: getstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+      90: invokeinterface #276,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+      95: invokeinterface #279,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     100: astore_2
+     101: aload_2
+     102: invokeinterface #257,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     107: ifeq          489
+     110: aload_2
+     111: invokeinterface #261,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     116: checkcast     #86                 // class com/mrcrayfish/furniture/entity/EntityMirror
+     119: astore_3
+     120: aload_3
+     121: ifnonnull     137
+     124: getstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+     127: aload_3
+     128: invokeinterface #62,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     133: pop
+     134: goto          101
+     137: aload_3
+     138: getfield      #134                // Field com/mrcrayfish/furniture/entity/EntityMirror.rendering:Z
+     141: ifne          147
+     144: goto          101
+     147: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     150: getfield      #283                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     153: aload_3
+     154: invokevirtual #289                // Method net/minecraft/client/entity/EntityPlayerSP.func_70685_l:(Lnet/minecraft/entity/Entity;)Z
+     157: ifne          163
+     160: goto          101
+     163: aload_3
+     164: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     167: getfield      #283                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     170: invokevirtual #293                // Method com/mrcrayfish/furniture/entity/EntityMirror.func_70032_d:(Lnet/minecraft/entity/Entity;)F
+     173: ldc_w         #294                // float 5.0f
+     176: fcmpg
+     177: ifge          481
+     180: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     183: getfield      #298                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     186: astore        4
+     188: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     191: getfield      #301                // Field net/minecraft/client/Minecraft.field_71438_f:Lnet/minecraft/client/renderer/RenderGlobal;
+     194: astore        5
+     196: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     199: invokevirtual #305                // Method net/minecraft/client/Minecraft.func_175606_aa:()Lnet/minecraft/entity/Entity;
+     202: astore        6
+     204: aload         4
+     206: getfield      #310                // Field net/minecraft/client/settings/GameSettings.field_74320_O:I
+     209: istore        7
+     211: aload         4
+     213: getfield      #313                // Field net/minecraft/client/settings/GameSettings.field_74319_N:Z
+     216: istore        8
+     218: aload         4
+     220: getfield      #316                // Field net/minecraft/client/settings/GameSettings.field_151442_I:I
+     223: istore        9
+     225: aload         4
+     227: getfield      #319                // Field net/minecraft/client/settings/GameSettings.field_74334_X:F
+     230: fstore        10
+     232: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     235: getfield      #322                // Field net/minecraft/client/Minecraft.field_71443_c:I
+     238: istore        11
+     240: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     243: getfield      #325                // Field net/minecraft/client/Minecraft.field_71440_d:I
+     246: istore        12
+     248: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     251: getstatic     #327                // Field mirrorGlobalRenderer:Lnet/minecraft/client/renderer/RenderGlobal;
+     254: invokestatic  #433                // Method com/mrcrayfish/furniture/client/MirrorWorldLifecycle.forRender:(Lnet/minecraft/client/renderer/RenderGlobal;)Lnet/minecraft/client/renderer/RenderGlobal;
+     257: putfield      #301                // Field net/minecraft/client/Minecraft.field_71438_f:Lnet/minecraft/client/renderer/RenderGlobal;
+     260: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     263: aload_3
+     264: invokevirtual #331                // Method net/minecraft/client/Minecraft.func_175607_a:(Lnet/minecraft/entity/Entity;)V
+     267: aload         4
+     269: getstatic     #334                // Field com/mrcrayfish/furniture/handler/ConfigurationHandler.mirrorFov:F
+     272: putfield      #319                // Field net/minecraft/client/settings/GameSettings.field_74334_X:F
+     275: aload         4
+     277: iconst_0
+     278: putfield      #310                // Field net/minecraft/client/settings/GameSettings.field_74320_O:I
+     281: aload         4
+     283: iconst_1
+     284: putfield      #313                // Field net/minecraft/client/settings/GameSettings.field_74319_N:Z
+     287: aload         4
+     289: iconst_3
+     290: putfield      #316                // Field net/minecraft/client/settings/GameSettings.field_151442_I:I
+     293: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     296: aload_0
+     297: getfield      #39                 // Field quality:I
+     300: putfield      #322                // Field net/minecraft/client/Minecraft.field_71443_c:I
+     303: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     306: aload_0
+     307: getfield      #39                 // Field quality:I
+     310: putfield      #325                // Field net/minecraft/client/Minecraft.field_71440_d:I
+     313: iconst_1
+     314: putstatic     #337                // Field com/mrcrayfish/furniture/proxy/ClientProxy.rendering:Z
+     317: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     320: getfield      #283                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     323: putstatic     #340                // Field com/mrcrayfish/furniture/proxy/ClientProxy.renderEntity:Lnet/minecraft/entity/Entity;
+     326: bipush        30
+     328: aload         4
+     330: getfield      #343                // Field net/minecraft/client/settings/GameSettings.field_74350_i:I
+     333: invokestatic  #349                // Method java/lang/Math.max:(II)I
+     336: istore        13
+     338: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     341: getfield      #353                // Field net/minecraft/client/Minecraft.field_71460_t:Lnet/minecraft/client/renderer/EntityRenderer;
+     344: astore        14
+     346: aload         14
+     348: aload_1
+     349: getfield      #356                // Field net/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent.renderTickTime:F
+     352: aload_0
+     353: getfield      #358                // Field renderEndNanoTime:J
+     356: ldc_w         #359                // int 1000000000
+     359: iload         13
+     361: idiv
+     362: i2l
+     363: ladd
+     364: invokevirtual #365                // Method net/minecraft/client/renderer/EntityRenderer.func_78471_a:(FJ)V
+     367: getstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+     370: aload_3
+     371: invokeinterface #53,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     376: checkcast     #123                // class java/lang/Integer
+     379: invokevirtual #165                // Method java/lang/Integer.intValue:()I
+     382: invokestatic  #107                // Method net/minecraft/client/renderer/GlStateManager.func_179144_i:(I)V
+     385: sipush        3553
+     388: iconst_0
+     389: sipush        6407
+     392: iconst_0
+     393: iconst_0
+     394: aload_0
+     395: getfield      #39                 // Field quality:I
+     398: aload_0
+     399: getfield      #39                 // Field quality:I
+     402: iconst_0
+     403: invokestatic  #369                // Method org/lwjgl/opengl/GL11.glCopyTexImage2D:(IIIIIIII)V
+     406: aload_0
+     407: invokestatic  #375                // Method java/lang/System.nanoTime:()J
+     410: putfield      #358                // Field renderEndNanoTime:J
+     413: aconst_null
+     414: putstatic     #340                // Field com/mrcrayfish/furniture/proxy/ClientProxy.renderEntity:Lnet/minecraft/entity/Entity;
+     417: iconst_0
+     418: putstatic     #337                // Field com/mrcrayfish/furniture/proxy/ClientProxy.rendering:Z
+     421: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     424: aload         5
+     426: putfield      #301                // Field net/minecraft/client/Minecraft.field_71438_f:Lnet/minecraft/client/renderer/RenderGlobal;
+     429: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     432: aload         6
+     434: invokevirtual #331                // Method net/minecraft/client/Minecraft.func_175607_a:(Lnet/minecraft/entity/Entity;)V
+     437: aload         4
+     439: fload         10
+     441: putfield      #319                // Field net/minecraft/client/settings/GameSettings.field_74334_X:F
+     444: aload         4
+     446: iload         7
+     448: putfield      #310                // Field net/minecraft/client/settings/GameSettings.field_74320_O:I
+     451: aload         4
+     453: iload         8
+     455: putfield      #313                // Field net/minecraft/client/settings/GameSettings.field_74319_N:Z
+     458: aload         4
+     460: iload         9
+     462: putfield      #316                // Field net/minecraft/client/settings/GameSettings.field_151442_I:I
+     465: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     468: iload         11
+     470: putfield      #322                // Field net/minecraft/client/Minecraft.field_71443_c:I
+     473: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+     476: iload         12
+     478: putfield      #325                // Field net/minecraft/client/Minecraft.field_71440_d:I
+     481: aload_3
+     482: iconst_0
+     483: putfield      #134                // Field com/mrcrayfish/furniture/entity/EntityMirror.rendering:Z
+     486: goto          101
+     489: return
+
+  public void func_192841_a(net.minecraft.tileentity.TileEntity, double, double, double, float, int, float);
+    descriptor: (Lnet/minecraft/tileentity/TileEntity;DDDFIF)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #88                 // class com/mrcrayfish/furniture/tileentity/TileEntityMirror
+       5: dload_2
+       6: dload         4
+       8: dload         6
+      10: fload         8
+      12: iload         9
+      14: fload         10
+      16: invokevirtual #394                // Method render:(Lcom/mrcrayfish/furniture/tileentity/TileEntityMirror;DDDFIF)V
+      19: return
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: invokestatic  #399                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       3: putstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+       6: new           #401                // class com/mrcrayfish/furniture/client/MirrorRenderGlobal
+       9: dup
+      10: getstatic     #267                // Field mc:Lnet/minecraft/client/Minecraft;
+      13: invokespecial #404                // Method com/mrcrayfish/furniture/client/MirrorRenderGlobal."<init>":(Lnet/minecraft/client/Minecraft;)V
+      16: putstatic     #327                // Field mirrorGlobalRenderer:Lnet/minecraft/client/renderer/RenderGlobal;
+      19: new           #406                // class java/util/concurrent/ConcurrentHashMap
+      22: dup
+      23: invokespecial #407                // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+      26: putstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+      29: new           #409                // class java/util/ArrayList
+      32: dup
+      33: invokespecial #410                // Method java/util/ArrayList."<init>":()V
+      36: invokestatic  #416                // Method java/util/Collections.synchronizedList:(Ljava/util/List;)Ljava/util/List;
+      39: putstatic     #45                 // Field pendingRemoval:Ljava/util/List;
+      42: return
+
+  public static void gcr$unloadMirrorWorld(net.minecraft.world.World);
+    descriptor: (Lnet/minecraft/world/World;)V
+    Code:
+       0: aload_0
+       1: getstatic     #327                // Field mirrorGlobalRenderer:Lnet/minecraft/client/renderer/RenderGlobal;
+       4: getstatic     #47                 // Field registerMirrors:Ljava/util/Map;
+       7: invokestatic  #439                // Method com/mrcrayfish/furniture/client/MirrorWorldLifecycle.unload:(Lnet/minecraft/world/World;Lnet/minecraft/client/renderer/RenderGlobal;Ljava/util/Map;)V
+      10: return
+}

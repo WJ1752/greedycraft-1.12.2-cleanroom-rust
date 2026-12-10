@@ -1,0 +1,175 @@
+Compiled from "BracketHandlerOre.java"
+public class crafttweaker.mc1120.brackets.BracketHandlerOre implements crafttweaker.zenscript.IBracketHandler {
+  public crafttweaker.mc1120.brackets.BracketHandlerOre();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static crafttweaker.api.oredict.IOreDictEntry getOre(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcrafttweaker/api/oredict/IOreDictEntry;
+    Code:
+         0: new           #26                 // class crafttweaker/mc1120/oredict/MCOreDictEntry
+         3: dup
+         4: aload_0
+         5: invokespecial #29                 // Method crafttweaker/mc1120/oredict/MCOreDictEntry."<init>":(Ljava/lang/String;)V
+         8: areturn
+
+  public static java.util.List<crafttweaker.api.oredict.IOreDictEntry> getOreList(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/List;
+    Code:
+         0: new           #35                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #36                 // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: ldc           #38                 // String \\*
+        11: ldc           #40                 // String .+
+        13: invokevirtual #46                 // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        16: invokestatic  #52                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+        19: astore_2
+        20: getstatic     #58                 // Field crafttweaker/CraftTweakerAPI.oreDict:Lcrafttweaker/api/oredict/IOreDict;
+        23: invokeinterface #64,  1           // InterfaceMethod crafttweaker/api/oredict/IOreDict.getEntries:()Ljava/util/List;
+        28: invokeinterface #70,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        33: astore_3
+        34: aload_3
+        35: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        40: ifeq          90
+        43: aload_3
+        44: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        49: checkcast     #82                 // class crafttweaker/api/oredict/IOreDictEntry
+        52: astore        4
+        54: aload         4
+        56: invokeinterface #86,  1           // InterfaceMethod crafttweaker/api/oredict/IOreDictEntry.getName:()Ljava/lang/String;
+        61: astore        5
+        63: aload_2
+        64: aload         5
+        66: invokevirtual #90                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+        69: invokevirtual #95                 // Method java/util/regex/Matcher.matches:()Z
+        72: ifeq          87
+        75: aload_1
+        76: aload         5
+        78: invokestatic  #97                 // Method getOre:(Ljava/lang/String;)Lcrafttweaker/api/oredict/IOreDictEntry;
+        81: invokeinterface #101,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        86: pop
+        87: goto          34
+        90: aload_1
+        91: areturn
+
+  public stanhebben.zenscript.symbols.IZenSymbol resolve(stanhebben.zenscript.compiler.IEnvironmentGlobal, java.util.List<stanhebben.zenscript.parser.Token>);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/util/List;)Lstanhebben/zenscript/symbols/IZenSymbol;
+    Code:
+         0: aload_2
+         1: invokeinterface #116,  1          // InterfaceMethod java/util/List.size:()I
+         6: iconst_2
+         7: if_icmple     66
+        10: aload_2
+        11: iconst_0
+        12: invokeinterface #120,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        17: checkcast     #122                // class stanhebben/zenscript/parser/Token
+        20: invokevirtual #125                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        23: ldc           #127                // String ore
+        25: invokevirtual #130                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        28: ifeq          66
+        31: aload_2
+        32: iconst_1
+        33: invokeinterface #120,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        38: checkcast     #122                // class stanhebben/zenscript/parser/Token
+        41: invokevirtual #125                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        44: ldc           #132                // String :
+        46: invokevirtual #130                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        49: ifeq          66
+        52: aload_0
+        53: aload_1
+        54: aload_2
+        55: iconst_2
+        56: aload_2
+        57: invokeinterface #116,  1          // InterfaceMethod java/util/List.size:()I
+        62: invokespecial #136                // Method find:(Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/util/List;II)Lstanhebben/zenscript/symbols/IZenSymbol;
+        65: areturn
+        66: aconst_null
+        67: areturn
+
+  private stanhebben.zenscript.symbols.IZenSymbol find(stanhebben.zenscript.compiler.IEnvironmentGlobal, java.util.List<stanhebben.zenscript.parser.Token>, int, int);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/util/List;II)Lstanhebben/zenscript/symbols/IZenSymbol;
+    Code:
+         0: new           #142                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #143                // Method java/lang/StringBuilder."<init>":()V
+         7: astore        5
+         9: iload_3
+        10: istore        6
+        12: iload         6
+        14: iload         4
+        16: if_icmpge     49
+        19: aload_2
+        20: iload         6
+        22: invokeinterface #120,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        27: checkcast     #122                // class stanhebben/zenscript/parser/Token
+        30: astore        7
+        32: aload         5
+        34: aload         7
+        36: invokevirtual #125                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        39: invokevirtual #147                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: pop
+        43: iinc          6, 1
+        46: goto          12
+        49: invokestatic  #153                // Method crafttweaker/zenscript/GlobalRegistry.getTypes:()Lstanhebben/zenscript/compiler/TypeRegistry;
+        52: ldc           #2                  // class crafttweaker/mc1120/brackets/BracketHandlerOre
+        54: aload         5
+        56: invokevirtual #156                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        59: ldc           #158                // String *
+        61: invokevirtual #162                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        64: ifeq          72
+        67: ldc           #163                // String getOreList
+        69: goto          74
+        72: ldc           #170                // String getOre
+        74: iconst_1
+        75: anewarray     #169                // class java/lang/Class
+        78: dup
+        79: iconst_0
+        80: ldc           #42                 // class java/lang/String
+        82: aastore
+        83: invokestatic  #175                // Method stanhebben/zenscript/type/natives/JavaMethod.get:(Lstanhebben/zenscript/compiler/ITypeRegistry;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+        86: astore        6
+        88: aload_1
+        89: aload         6
+        91: aload         5
+        93: invokedynamic #193,  0            // InvokeDynamic #0:instance:(Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/natives/IJavaMethod;Ljava/lang/StringBuilder;)Lstanhebben/zenscript/symbols/IZenSymbol;
+        98: areturn
+
+  public java.lang.Class<?> getReturnedClass();
+    descriptor: ()Ljava/lang/Class;
+    Code:
+         0: ldc           #82                 // class crafttweaker/api/oredict/IOreDictEntry
+         2: areturn
+
+  public java.lang.String getRegexMatchingString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #208                // String ore:.*
+         2: areturn
+
+  private static stanhebben.zenscript.expression.partial.IPartialExpression lambda$find$0(stanhebben.zenscript.compiler.IEnvironmentGlobal, stanhebben.zenscript.type.natives.IJavaMethod, java.lang.StringBuilder, stanhebben.zenscript.util.ZenPosition);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/natives/IJavaMethod;Ljava/lang/StringBuilder;Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/partial/IPartialExpression;
+    Code:
+         0: new           #210                // class stanhebben/zenscript/expression/ExpressionCallStatic
+         3: dup
+         4: aload_3
+         5: aload_0
+         6: aload_1
+         7: iconst_1
+         8: anewarray     #212                // class stanhebben/zenscript/expression/Expression
+        11: dup
+        12: iconst_0
+        13: new           #214                // class stanhebben/zenscript/expression/ExpressionString
+        16: dup
+        17: aload_3
+        18: aload_2
+        19: invokevirtual #156                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        22: invokespecial #217                // Method stanhebben/zenscript/expression/ExpressionString."<init>":(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+        25: aastore
+        26: invokespecial #220                // Method stanhebben/zenscript/expression/ExpressionCallStatic."<init>":(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/natives/IJavaMethod;[Lstanhebben/zenscript/expression/Expression;)V
+        29: areturn
+}

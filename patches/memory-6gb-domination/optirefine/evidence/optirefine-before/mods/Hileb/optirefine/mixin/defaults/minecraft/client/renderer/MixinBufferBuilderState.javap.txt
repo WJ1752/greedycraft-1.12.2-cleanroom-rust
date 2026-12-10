@@ -1,0 +1,170 @@
+Classfile /F:/反重力项目/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/patches/memory-6gb-domination/optirefine/evidence/optirefine-before/mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState.class
+  Last modified 2026年12月10日; size 1996 bytes
+  SHA-256 checksum 4fca1b32a23cddd8272d25b121567e0420113153c68f94f8a1d2d0ce3a654db2
+  Compiled from "MixinBufferBuilderState.java"
+public abstract class mods.Hileb.optirefine.mixin.defaults.minecraft.client.renderer.MixinBufferBuilderState
+  minor version: 0
+  major version: 69
+  flags: (0x0421) ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+  this_class: #2                          // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 3, methods: 3, attributes: 3
+Constant pool:
+   #1 = Utf8               mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState
+   #2 = Class              #1             // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               MixinBufferBuilderState.java
+   #6 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+   #7 = Utf8               value
+   #8 = Utf8               Lnet/minecraft/client/renderer/BufferBuilder$State;
+   #9 = Utf8               net/minecraft/client/renderer/BufferBuilder$State
+  #10 = Class              #9             // net/minecraft/client/renderer/BufferBuilder$State
+  #11 = Utf8               net/minecraft/client/renderer/BufferBuilder
+  #12 = Class              #11            // net/minecraft/client/renderer/BufferBuilder
+  #13 = Utf8               State
+  #14 = Utf8               field_179019_b
+  #15 = Utf8               [I
+  #16 = Utf8               Lorg/spongepowered/asm/mixin/Mutable;
+  #17 = Utf8               Lorg/spongepowered/asm/mixin/Shadow;
+  #18 = Utf8               Lorg/spongepowered/asm/mixin/Final;
+  #19 = Utf8               field_179018_e
+  #20 = Utf8               Lnet/minecraft/client/renderer/vertex/VertexFormat;
+  #21 = Utf8               stateQuadSprites
+  #22 = Utf8               [Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+  #23 = Utf8               Lorg/spongepowered/asm/mixin/Unique;
+  #24 = Utf8               Lmods/Hileb/optirefine/library/cursedmixinextensions/annotations/Public;
+  #25 = Utf8               <init>
+  #26 = Utf8               ()V
+  #27 = NameAndType        #25:#26        // "<init>":()V
+  #28 = Methodref          #4.#27         // java/lang/Object."<init>":()V
+  #29 = Utf8               this
+  #30 = Utf8               Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState;
+  #31 = Utf8               optiRefine$initializeVertexStateWithSprites
+  #32 = Utf8               (Lnet/minecraft/client/renderer/BufferBuilder;[ILnet/minecraft/client/renderer/vertex/VertexFormat;[Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+  #33 = Utf8               Lmods/Hileb/optirefine/library/cursedmixinextensions/annotations/NewConstructor;
+  #34 = Utf8               optiRefine$invokeObjectConstructor
+  #35 = NameAndType        #34:#26        // optiRefine$invokeObjectConstructor:()V
+  #36 = Methodref          #2.#35         // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState.optiRefine$invokeObjectConstructor:()V
+  #37 = NameAndType        #14:#15        // field_179019_b:[I
+  #38 = Fieldref           #2.#37         // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState.field_179019_b:[I
+  #39 = NameAndType        #19:#20        // field_179018_e:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+  #40 = Fieldref           #2.#39         // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState.field_179018_e:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+  #41 = NameAndType        #21:#22        // stateQuadSprites:[Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+  #42 = Fieldref           #2.#41         // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState.stateQuadSprites:[Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+  #43 = Utf8               bufferBuilder
+  #44 = Utf8               Lnet/minecraft/client/renderer/BufferBuilder;
+  #45 = Utf8               buffer
+  #46 = Utf8               format
+  #47 = Utf8               quadSprites
+  #48 = Utf8               Lmods/Hileb/optirefine/library/cursedmixinextensions/annotations/ShadowSuperConstructor;
+  #49 = Utf8               RuntimeVisibleAnnotations
+  #50 = Utf8               Code
+  #51 = Utf8               LineNumberTable
+  #52 = Utf8               LocalVariableTable
+  #53 = Utf8               InnerClasses
+  #54 = Utf8               SourceFile
+  #55 = Utf8               RuntimeInvisibleAnnotations
+{
+  private int[] field_179019_b;
+    descriptor: [I
+    flags: (0x0002) ACC_PRIVATE
+    RuntimeVisibleAnnotations:
+      0: #16()
+        org.spongepowered.asm.mixin.Mutable
+      1: #17()
+        org.spongepowered.asm.mixin.Shadow
+      2: #18()
+        org.spongepowered.asm.mixin.Final
+
+  private net.minecraft.client.renderer.vertex.VertexFormat field_179018_e;
+    descriptor: Lnet/minecraft/client/renderer/vertex/VertexFormat;
+    flags: (0x0002) ACC_PRIVATE
+    RuntimeVisibleAnnotations:
+      0: #16()
+        org.spongepowered.asm.mixin.Mutable
+      1: #17()
+        org.spongepowered.asm.mixin.Shadow
+      2: #18()
+        org.spongepowered.asm.mixin.Final
+
+  private net.minecraft.client.renderer.texture.TextureAtlasSprite[] stateQuadSprites;
+    descriptor: [Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    flags: (0x0002) ACC_PRIVATE
+    RuntimeVisibleAnnotations:
+      0: #23()
+        org.spongepowered.asm.mixin.Unique
+      1: #24()
+        mods.Hileb.optirefine.library.cursedmixinextensions.annotations.Public
+
+  public mods.Hileb.optirefine.mixin.defaults.minecraft.client.renderer.MixinBufferBuilderState();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #28                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 12: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState;
+
+  public void optiRefine$initializeVertexStateWithSprites(net.minecraft.client.renderer.BufferBuilder, int[], net.minecraft.client.renderer.vertex.VertexFormat, net.minecraft.client.renderer.texture.TextureAtlasSprite[]);
+    descriptor: (Lnet/minecraft/client/renderer/BufferBuilder;[ILnet/minecraft/client/renderer/vertex/VertexFormat;[Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=5, args_size=5
+         0: aload_0
+         1: invokevirtual #36                 // Method optiRefine$invokeObjectConstructor:()V
+         4: aload_0
+         5: aload_2
+         6: putfield      #38                 // Field field_179019_b:[I
+         9: aload_0
+        10: aload_3
+        11: putfield      #40                 // Field field_179018_e:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+        14: aload_0
+        15: aload         4
+        17: putfield      #42                 // Field stateQuadSprites:[Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        20: return
+      LineNumberTable:
+        line 40: 0
+        line 41: 4
+        line 42: 9
+        line 43: 14
+        line 44: 20
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      21     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState;
+            0      21     1 bufferBuilder   Lnet/minecraft/client/renderer/BufferBuilder;
+            0      21     2 buffer   [I
+            0      21     3 format   Lnet/minecraft/client/renderer/vertex/VertexFormat;
+            0      21     4 quadSprites   [Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    RuntimeVisibleAnnotations:
+      0: #33()
+        mods.Hileb.optirefine.library.cursedmixinextensions.annotations.NewConstructor
+
+  public void optiRefine$invokeObjectConstructor();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=0, locals=1, args_size=1
+         0: return
+      LineNumberTable:
+        line 47: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       1     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/MixinBufferBuilderState;
+    RuntimeVisibleAnnotations:
+      0: #48()
+        mods.Hileb.optirefine.library.cursedmixinextensions.annotations.ShadowSuperConstructor
+}
+InnerClasses:
+  public #13= #10 of #12;                 // State=class net/minecraft/client/renderer/BufferBuilder$State of class net/minecraft/client/renderer/BufferBuilder
+SourceFile: "MixinBufferBuilderState.java"
+RuntimeInvisibleAnnotations:
+  0: #6(#7=[c#8])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/renderer/BufferBuilder$State;]
+    )

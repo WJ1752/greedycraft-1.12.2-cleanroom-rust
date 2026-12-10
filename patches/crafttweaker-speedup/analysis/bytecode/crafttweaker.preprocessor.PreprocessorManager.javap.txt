@@ -1,0 +1,317 @@
+Compiled from "PreprocessorManager.java"
+public class crafttweaker.preprocessor.PreprocessorManager {
+  public static final crafttweaker.preprocessor.PreprocessorManager$ScriptFileComparator SCRIPT_FILE_COMPARATOR;
+    descriptor: Lcrafttweaker/preprocessor/PreprocessorManager$ScriptFileComparator;
+
+  private final crafttweaker.util.EventList<crafttweaker.preprocessor.CrTScriptLoadEvent> SCRIPT_LOAD_EVENT_EVENT_LIST;
+    descriptor: Lcrafttweaker/util/EventList;
+
+  private java.util.HashMap<java.lang.String, crafttweaker.preprocessor.PreprocessorFactory<?>> registeredPreprocessorActions;
+    descriptor: Ljava/util/HashMap;
+
+  public java.util.HashMap<java.lang.String, java.util.List<crafttweaker.preprocessor.IPreprocessor>> preprocessorActionsPerFile;
+    descriptor: Ljava/util/HashMap;
+
+  public crafttweaker.preprocessor.PreprocessorManager();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #2                  // class crafttweaker/util/EventList
+         8: dup
+         9: invokespecial #3                  // Method crafttweaker/util/EventList."<init>":()V
+        12: putfield      #4                  // Field SCRIPT_LOAD_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+        15: aload_0
+        16: new           #5                  // class java/util/HashMap
+        19: dup
+        20: invokespecial #6                  // Method java/util/HashMap."<init>":()V
+        23: putfield      #7                  // Field registeredPreprocessorActions:Ljava/util/HashMap;
+        26: aload_0
+        27: new           #5                  // class java/util/HashMap
+        30: dup
+        31: invokespecial #6                  // Method java/util/HashMap."<init>":()V
+        34: putfield      #8                  // Field preprocessorActionsPerFile:Ljava/util/HashMap;
+        37: return
+
+  public void registerPreprocessorAction(java.lang.String, crafttweaker.preprocessor.PreprocessorFactory<?>);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field registeredPreprocessorActions:Ljava/util/HashMap;
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #9                  // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+         9: pop
+        10: return
+
+  public void clean();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #8                  // Field preprocessorActionsPerFile:Ljava/util/HashMap;
+         4: invokevirtual #10                 // Method java/util/HashMap.clear:()V
+         7: return
+
+  private crafttweaker.preprocessor.IPreprocessor checkLine(crafttweaker.runtime.ScriptFile, java.lang.String, int);
+    descriptor: (Lcrafttweaker/runtime/ScriptFile;Ljava/lang/String;I)Lcrafttweaker/preprocessor/IPreprocessor;
+    Code:
+         0: aload_2
+         1: invokevirtual #11                 // Method java/lang/String.trim:()Ljava/lang/String;
+         4: astore        4
+         6: aload         4
+         8: invokevirtual #12                 // Method java/lang/String.toCharArray:()[C
+        11: arraylength
+        12: ifle          107
+        15: aload         4
+        17: invokevirtual #12                 // Method java/lang/String.toCharArray:()[C
+        20: iconst_0
+        21: caload
+        22: bipush        35
+        24: if_icmpne     107
+        27: aload         4
+        29: iconst_1
+        30: invokevirtual #13                 // Method java/lang/String.substring:(I)Ljava/lang/String;
+        33: astore        4
+        35: aload         4
+        37: ldc           #14                 // String
+        39: invokevirtual #15                 // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        42: astore        5
+        44: aload         5
+        46: arraylength
+        47: ifle          107
+        50: aload_0
+        51: getfield      #7                  // Field registeredPreprocessorActions:Ljava/util/HashMap;
+        54: aload         5
+        56: iconst_0
+        57: aaload
+        58: invokevirtual #16                 // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        61: checkcast     #17                 // class crafttweaker/preprocessor/PreprocessorFactory
+        64: astore        6
+        66: aload         6
+        68: ifnull        107
+        71: aload         6
+        73: aload_1
+        74: invokevirtual #18                 // Method crafttweaker/runtime/ScriptFile.getName:()Ljava/lang/String;
+        77: aload_2
+        78: iload_3
+        79: invokeinterface #19,  4           // InterfaceMethod crafttweaker/preprocessor/PreprocessorFactory.createPreprocessor:(Ljava/lang/String;Ljava/lang/String;I)Lcrafttweaker/preprocessor/IPreprocessor;
+        84: astore        7
+        86: aload         7
+        88: aload_1
+        89: invokeinterface #20,  2           // InterfaceMethod crafttweaker/preprocessor/IPreprocessor.executeActionOnFind:(Lcrafttweaker/runtime/ScriptFile;)V
+        94: aload_0
+        95: aload_1
+        96: invokevirtual #18                 // Method crafttweaker/runtime/ScriptFile.getName:()Ljava/lang/String;
+        99: aload         7
+       101: invokespecial #21                 // Method addPreprocessorToFileMap:(Ljava/lang/String;Lcrafttweaker/preprocessor/IPreprocessor;)V
+       104: aload         7
+       106: areturn
+       107: aconst_null
+       108: areturn
+
+  private void addPreprocessorToFileMap(java.lang.String, crafttweaker.preprocessor.IPreprocessor);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/preprocessor/IPreprocessor;)V
+    Code:
+         0: aload_0
+         1: getfield      #8                  // Field preprocessorActionsPerFile:Ljava/util/HashMap;
+         4: aload_1
+         5: invokevirtual #22                 // Method java/util/HashMap.containsKey:(Ljava/lang/Object;)Z
+         8: ifeq          32
+        11: aload_0
+        12: getfield      #8                  // Field preprocessorActionsPerFile:Ljava/util/HashMap;
+        15: aload_1
+        16: invokevirtual #16                 // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        19: checkcast     #23                 // class java/util/List
+        22: aload_2
+        23: invokeinterface #24,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        28: pop
+        29: goto          58
+        32: new           #25                 // class java/util/ArrayList
+        35: dup
+        36: invokespecial #26                 // Method java/util/ArrayList."<init>":()V
+        39: astore_3
+        40: aload_3
+        41: aload_2
+        42: invokeinterface #24,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        47: pop
+        48: aload_0
+        49: getfield      #8                  // Field preprocessorActionsPerFile:Ljava/util/HashMap;
+        52: aload_1
+        53: aload_3
+        54: invokevirtual #9                  // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        57: pop
+        58: return
+
+  public java.util.List<crafttweaker.preprocessor.IPreprocessor> checkFileForPreprocessors(crafttweaker.runtime.ScriptFile);
+    descriptor: (Lcrafttweaker/runtime/ScriptFile;)Ljava/util/List;
+    Code:
+         0: new           #25                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #26                 // Method java/util/ArrayList."<init>":()V
+         7: astore_2
+         8: aload_1
+         9: invokevirtual #18                 // Method crafttweaker/runtime/ScriptFile.getName:()Ljava/lang/String;
+        12: astore_3
+        13: new           #27                 // class java/io/BufferedReader
+        16: dup
+        17: new           #28                 // class java/io/InputStreamReader
+        20: dup
+        21: aload_1
+        22: invokevirtual #29                 // Method crafttweaker/runtime/ScriptFile.open:()Ljava/io/InputStream;
+        25: ldc           #30                 // String UTF-8
+        27: invokespecial #31                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+        30: invokespecial #32                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        33: astore        4
+        35: iconst_m1
+        36: istore        6
+        38: aload         4
+        40: invokevirtual #33                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        43: dup
+        44: astore        5
+        46: ifnull        80
+        49: iinc          6, 1
+        52: aload_0
+        53: aload_1
+        54: aload         5
+        56: iload         6
+        58: invokespecial #34                 // Method checkLine:(Lcrafttweaker/runtime/ScriptFile;Ljava/lang/String;I)Lcrafttweaker/preprocessor/IPreprocessor;
+        61: astore        7
+        63: aload         7
+        65: ifnull        77
+        68: aload_2
+        69: aload         7
+        71: invokeinterface #24,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        76: pop
+        77: goto          38
+        80: aload         4
+        82: invokevirtual #35                 // Method java/io/BufferedReader.close:()V
+        85: goto          117
+        88: astore        5
+        90: new           #37                 // class java/lang/StringBuilder
+        93: dup
+        94: invokespecial #38                 // Method java/lang/StringBuilder."<init>":()V
+        97: ldc           #39                 // String Could not read preprocessor functions in
+        99: invokevirtual #40                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       102: aload_3
+       103: invokevirtual #40                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       106: invokevirtual #41                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       109: invokestatic  #42                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+       112: aload         5
+       114: invokevirtual #43                 // Method java/io/IOException.printStackTrace:()V
+       117: aload_0
+       118: aload_1
+       119: invokespecial #44                 // Method executePostActions:(Lcrafttweaker/runtime/ScriptFile;)V
+       122: aload_2
+       123: areturn
+      Exception table:
+         from    to  target type
+            13    85    88   Class java/io/IOException
+
+  private void executePostActions(crafttweaker.runtime.ScriptFile);
+    descriptor: (Lcrafttweaker/runtime/ScriptFile;)V
+    Code:
+         0: aload_0
+         1: getfield      #8                  // Field preprocessorActionsPerFile:Ljava/util/HashMap;
+         4: invokevirtual #45                 // Method java/util/HashMap.entrySet:()Ljava/util/Set;
+         7: invokeinterface #46,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        12: astore_2
+        13: aload_2
+        14: invokeinterface #47,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        19: ifeq          84
+        22: aload_2
+        23: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        28: checkcast     #49                 // class java/util/Map$Entry
+        31: astore_3
+        32: aload_3
+        33: invokeinterface #50,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        38: checkcast     #23                 // class java/util/List
+        41: invokeinterface #51,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        46: astore        4
+        48: aload         4
+        50: invokeinterface #47,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        55: ifeq          81
+        58: aload         4
+        60: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        65: checkcast     #52                 // class crafttweaker/preprocessor/IPreprocessor
+        68: astore        5
+        70: aload         5
+        72: aload_1
+        73: invokeinterface #53,  2           // InterfaceMethod crafttweaker/preprocessor/IPreprocessor.executeActionOnFinish:(Lcrafttweaker/runtime/ScriptFile;)V
+        78: goto          48
+        81: goto          13
+        84: return
+
+  public static void registerOwnPreprocessors(crafttweaker.preprocessor.PreprocessorManager);
+    descriptor: (Lcrafttweaker/preprocessor/PreprocessorManager;)V
+    Code:
+         0: aload_0
+         1: ldc           #54                 // String debug
+         3: invokedynamic #55,  0             // InvokeDynamic #0:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+         8: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+        11: aload_0
+        12: ldc           #57                 // String ignoreBracketErrors
+        14: invokedynamic #58,  0             // InvokeDynamic #1:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+        19: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+        22: aload_0
+        23: ldc           #59                 // String norun
+        25: invokedynamic #60,  0             // InvokeDynamic #2:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+        30: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+        33: aload_0
+        34: ldc           #61                 // String loader
+        36: invokedynamic #62,  0             // InvokeDynamic #3:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+        41: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+        44: aload_0
+        45: ldc           #63                 // String priority
+        47: invokedynamic #64,  0             // InvokeDynamic #4:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+        52: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+        55: aload_0
+        56: ldc           #65                 // String ikwid
+        58: invokedynamic #66,  0             // InvokeDynamic #5:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+        63: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+        66: aload_0
+        67: ldc           #67                 // String profile
+        69: invokedynamic #68,  0             // InvokeDynamic #6:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+        74: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+        77: aload_0
+        78: ldc           #70                 // String disable_search_tree
+        80: invokedynamic #71,  0             // InvokeDynamic #7:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+        85: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+        88: aload_0
+        89: ldc           #73                 // String nowarn
+        91: invokedynamic #74,  0             // InvokeDynamic #8:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+        96: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+        99: aload_0
+       100: ldc           #76                 // String sideonly
+       102: invokedynamic #77,  0             // InvokeDynamic #9:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+       107: invokevirtual #56                 // Method registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+       110: return
+
+  public void registerLoadEventHandler(crafttweaker.util.IEventHandler<crafttweaker.preprocessor.CrTScriptLoadEvent>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+    Code:
+         0: aload_0
+         1: getfield      #4                  // Field SCRIPT_LOAD_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+         4: aload_1
+         5: invokevirtual #78                 // Method crafttweaker/util/EventList.add:(Lcrafttweaker/util/IEventHandler;)Lcrafttweaker/api/event/IEventHandle;
+         8: pop
+         9: return
+
+  public void postLoadEvent(crafttweaker.preprocessor.CrTScriptLoadEvent);
+    descriptor: (Lcrafttweaker/preprocessor/CrTScriptLoadEvent;)V
+    Code:
+         0: aload_0
+         1: getfield      #4                  // Field SCRIPT_LOAD_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+         4: aload_1
+         5: invokevirtual #79                 // Method crafttweaker/util/EventList.publish:(Ljava/lang/Object;)V
+         8: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #80                 // class crafttweaker/preprocessor/PreprocessorManager$ScriptFileComparator
+         3: dup
+         4: invokespecial #81                 // Method crafttweaker/preprocessor/PreprocessorManager$ScriptFileComparator."<init>":()V
+         7: putstatic     #82                 // Field SCRIPT_FILE_COMPARATOR:Lcrafttweaker/preprocessor/PreprocessorManager$ScriptFileComparator;
+        10: return
+}

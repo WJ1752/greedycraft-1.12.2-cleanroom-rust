@@ -1,0 +1,45 @@
+Source JAR: instance\game\mods\CustomMainMenu-MC1.12.2-2.0.9.1.jar
+Class input: lumien.custommainmenu.handler.LoadTextureURL
+Command options: javap -c -p -s
+
+Compiled from "LoadTextureURL.java"
+public class lumien.custommainmenu.handler.LoadTextureURL extends java.lang.Thread {
+  lumien.custommainmenu.lib.textures.TextureURL texture;
+    descriptor: Llumien/custommainmenu/lib/textures/TextureURL;
+
+  public lumien.custommainmenu.handler.LoadTextureURL(lumien.custommainmenu.lib.textures.TextureURL);
+    descriptor: (Llumien/custommainmenu/lib/textures/TextureURL;)V
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Thread."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #14                 // Field texture:Llumien/custommainmenu/lib/textures/TextureURL;
+       9: aload_0
+      10: iconst_1
+      11: invokevirtual #18                 // Method setDaemon:(Z)V
+      14: return
+
+  public void run();
+    descriptor: ()V
+    Code:
+       0: aconst_null
+       1: astore_1
+       2: aload_0
+       3: getfield      #14                 // Field texture:Llumien/custommainmenu/lib/textures/TextureURL;
+       6: invokevirtual #29                 // Method lumien/custommainmenu/lib/textures/TextureURL.getURL:()Ljava/net/URL;
+       9: invokestatic  #35                 // Method javax/imageio/ImageIO.read:(Ljava/net/URL;)Ljava/awt/image/BufferedImage;
+      12: astore_1
+      13: goto          17
+      16: astore_2
+      17: aload_1
+      18: ifnull        29
+      21: aload_0
+      22: getfield      #14                 // Field texture:Llumien/custommainmenu/lib/textures/TextureURL;
+      25: aload_1
+      26: invokevirtual #41                 // Method lumien/custommainmenu/lib/textures/TextureURL.finishLoading:(Ljava/awt/image/BufferedImage;)V
+      29: return
+    Exception table:
+       from    to  target type
+           2    13    16   Class java/io/IOException
+}

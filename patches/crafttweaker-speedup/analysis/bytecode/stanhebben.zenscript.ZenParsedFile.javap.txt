@@ -1,0 +1,486 @@
+Compiled from "ZenParsedFile.java"
+public class stanhebben.zenscript.ZenParsedFile {
+  private final java.lang.String filename;
+    descriptor: Ljava/lang/String;
+
+  private final java.lang.String classname;
+    descriptor: Ljava/lang/String;
+
+  private final java.util.List<stanhebben.zenscript.definitions.Import> imports;
+    descriptor: Ljava/util/List;
+
+  private final java.util.Map<java.lang.String, stanhebben.zenscript.definitions.ParsedFunction> functions;
+    descriptor: Ljava/util/Map;
+
+  private final java.util.Map<java.lang.String, stanhebben.zenscript.definitions.ParsedGlobalValue> globals;
+    descriptor: Ljava/util/Map;
+
+  private final java.util.Map<java.lang.String, stanhebben.zenscript.definitions.zenclasses.ParsedZenClass> classes;
+    descriptor: Ljava/util/Map;
+
+  private final java.util.List<stanhebben.zenscript.statements.Statement> statements;
+    descriptor: Ljava/util/List;
+
+  private final stanhebben.zenscript.compiler.IEnvironmentGlobal environmentScript;
+    descriptor: Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+
+  public stanhebben.zenscript.ZenParsedFile(java.lang.String, java.lang.String, stanhebben.zenscript.ZenTokener, stanhebben.zenscript.compiler.IEnvironmentGlobal);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Lstanhebben/zenscript/ZenTokener;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)V
+    Code:
+         0: aload_0
+         1: invokespecial #2                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #3                  // class java/util/LinkedHashMap
+         8: dup
+         9: invokespecial #4                  // Method java/util/LinkedHashMap."<init>":()V
+        12: putfield      #5                  // Field globals:Ljava/util/Map;
+        15: aload_0
+        16: new           #6                  // class java/util/HashMap
+        19: dup
+        20: invokespecial #7                  // Method java/util/HashMap."<init>":()V
+        23: putfield      #8                  // Field classes:Ljava/util/Map;
+        26: aload_0
+        27: aload_1
+        28: putfield      #9                  // Field filename:Ljava/lang/String;
+        31: aload_0
+        32: aload_2
+        33: putfield      #10                 // Field classname:Ljava/lang/String;
+        36: aload_0
+        37: new           #11                 // class java/util/ArrayList
+        40: dup
+        41: invokespecial #12                 // Method java/util/ArrayList."<init>":()V
+        44: putfield      #13                 // Field imports:Ljava/util/List;
+        47: aload_0
+        48: new           #6                  // class java/util/HashMap
+        51: dup
+        52: invokespecial #7                  // Method java/util/HashMap."<init>":()V
+        55: putfield      #14                 // Field functions:Ljava/util/Map;
+        58: aload_0
+        59: new           #11                 // class java/util/ArrayList
+        62: dup
+        63: invokespecial #12                 // Method java/util/ArrayList."<init>":()V
+        66: putfield      #15                 // Field statements:Ljava/util/List;
+        69: aload_0
+        70: new           #16                 // class stanhebben/zenscript/compiler/EnvironmentScript
+        73: dup
+        74: aload         4
+        76: invokespecial #17                 // Method stanhebben/zenscript/compiler/EnvironmentScript."<init>":(Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)V
+        79: putfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+        82: aload_3
+        83: aload_0
+        84: invokevirtual #19                 // Method stanhebben/zenscript/ZenTokener.setFile:(Lstanhebben/zenscript/ZenParsedFile;)V
+        87: aload_3
+        88: invokevirtual #20                 // Method stanhebben/zenscript/ZenTokener.peek:()Lstanhebben/zenscript/parser/Token;
+        91: ifnull        244
+        94: aload_3
+        95: invokevirtual #20                 // Method stanhebben/zenscript/ZenTokener.peek:()Lstanhebben/zenscript/parser/Token;
+        98: invokevirtual #21                 // Method stanhebben/zenscript/parser/Token.getType:()I
+       101: sipush        160
+       104: if_icmpne     244
+       107: aload_3
+       108: invokevirtual #22                 // Method stanhebben/zenscript/ZenTokener.next:()Lstanhebben/zenscript/parser/Token;
+       111: astore        5
+       113: new           #11                 // class java/util/ArrayList
+       116: dup
+       117: invokespecial #12                 // Method java/util/ArrayList."<init>":()V
+       120: astore        6
+       122: aload_3
+       123: iconst_1
+       124: ldc           #23                 // String identifier expected
+       126: invokevirtual #24                 // Method stanhebben/zenscript/ZenTokener.required:(ILjava/lang/String;)Lstanhebben/zenscript/parser/Token;
+       129: astore        7
+       131: aload         6
+       133: aload         7
+       135: invokevirtual #25                 // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+       138: invokeinterface #26,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       143: pop
+       144: aload_3
+       145: bipush        10
+       147: invokevirtual #27                 // Method stanhebben/zenscript/ZenTokener.optional:(I)Lstanhebben/zenscript/parser/Token;
+       150: ifnull        178
+       153: aload_3
+       154: iconst_1
+       155: ldc           #23                 // String identifier expected
+       157: invokevirtual #24                 // Method stanhebben/zenscript/ZenTokener.required:(ILjava/lang/String;)Lstanhebben/zenscript/parser/Token;
+       160: astore        8
+       162: aload         6
+       164: aload         8
+       166: invokevirtual #25                 // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+       169: invokeinterface #26,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       174: pop
+       175: goto          144
+       178: aconst_null
+       179: astore        8
+       181: aload_3
+       182: bipush        120
+       184: invokevirtual #27                 // Method stanhebben/zenscript/ZenTokener.optional:(I)Lstanhebben/zenscript/parser/Token;
+       187: ifnull        206
+       190: aload_3
+       191: iconst_1
+       192: ldc           #23                 // String identifier expected
+       194: invokevirtual #24                 // Method stanhebben/zenscript/ZenTokener.required:(ILjava/lang/String;)Lstanhebben/zenscript/parser/Token;
+       197: astore        9
+       199: aload         9
+       201: invokevirtual #25                 // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+       204: astore        8
+       206: aload_3
+       207: bipush        33
+       209: ldc           #28                 // String ; expected
+       211: invokevirtual #24                 // Method stanhebben/zenscript/ZenTokener.required:(ILjava/lang/String;)Lstanhebben/zenscript/parser/Token;
+       214: pop
+       215: aload_0
+       216: getfield      #13                 // Field imports:Ljava/util/List;
+       219: new           #29                 // class stanhebben/zenscript/definitions/Import
+       222: dup
+       223: aload         5
+       225: invokevirtual #30                 // Method stanhebben/zenscript/parser/Token.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       228: aload         6
+       230: aload         8
+       232: invokespecial #31                 // Method stanhebben/zenscript/definitions/Import."<init>":(Lstanhebben/zenscript/util/ZenPosition;Ljava/util/List;Ljava/lang/String;)V
+       235: invokeinterface #26,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       240: pop
+       241: goto          87
+       244: aload_0
+       245: getfield      #13                 // Field imports:Ljava/util/List;
+       248: invokeinterface #32,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       253: astore        5
+       255: aload         5
+       257: invokeinterface #33,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       262: ifeq          569
+       265: aload         5
+       267: invokeinterface #34,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       272: checkcast     #29                 // class stanhebben/zenscript/definitions/Import
+       275: astore        6
+       277: aload         6
+       279: invokevirtual #35                 // Method stanhebben/zenscript/definitions/Import.getName:()Ljava/util/List;
+       282: astore        7
+       284: aconst_null
+       285: astore        8
+       287: new           #36                 // class java/lang/StringBuilder
+       290: dup
+       291: invokespecial #37                 // Method java/lang/StringBuilder."<init>":()V
+       294: astore        9
+       296: aload         7
+       298: invokeinterface #32,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       303: astore        10
+       305: aload         10
+       307: invokeinterface #33,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       312: ifeq          470
+       315: aload         10
+       317: invokeinterface #34,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       322: checkcast     #38                 // class java/lang/String
+       325: astore        11
+       327: aload         8
+       329: ifnonnull     396
+       332: aload         9
+       334: aload         11
+       336: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       339: pop
+       340: aload         4
+       342: aload         11
+       344: aload         6
+       346: invokevirtual #40                 // Method stanhebben/zenscript/definitions/Import.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       349: invokeinterface #41,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.getValue:(Ljava/lang/String;Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/partial/IPartialExpression;
+       354: astore        8
+       356: aload         8
+       358: ifnonnull     467
+       361: aload         4
+       363: aload         6
+       365: invokevirtual #40                 // Method stanhebben/zenscript/definitions/Import.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       368: new           #36                 // class java/lang/StringBuilder
+       371: dup
+       372: invokespecial #37                 // Method java/lang/StringBuilder."<init>":()V
+       375: ldc           #42                 // String could not find package
+       377: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       380: aload         8
+       382: invokevirtual #43                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       385: invokevirtual #44                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       388: invokeinterface #45,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       393: goto          470
+       396: aload         9
+       398: bipush        46
+       400: invokevirtual #46                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       403: aload         11
+       405: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       408: pop
+       409: aload         8
+       411: aload         6
+       413: invokevirtual #40                 // Method stanhebben/zenscript/definitions/Import.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       416: aload         4
+       418: aload         11
+       420: invokeinterface #47,  4           // InterfaceMethod stanhebben/zenscript/expression/partial/IPartialExpression.getMember:(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/lang/String;)Lstanhebben/zenscript/expression/partial/IPartialExpression;
+       425: astore        8
+       427: aload         8
+       429: ifnonnull     467
+       432: aload         4
+       434: aload         6
+       436: invokevirtual #40                 // Method stanhebben/zenscript/definitions/Import.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       439: new           #36                 // class java/lang/StringBuilder
+       442: dup
+       443: invokespecial #37                 // Method java/lang/StringBuilder."<init>":()V
+       446: ldc           #48                 // String could not find type or package
+       448: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       451: aload         9
+       453: invokevirtual #43                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       456: invokevirtual #44                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       459: invokeinterface #45,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       464: goto          470
+       467: goto          305
+       470: aload         8
+       472: ifnull        537
+       475: aload         8
+       477: invokeinterface #49,  1           // InterfaceMethod stanhebben/zenscript/expression/partial/IPartialExpression.toSymbol:()Lstanhebben/zenscript/symbols/IZenSymbol;
+       482: astore        10
+       484: aload         10
+       486: ifnonnull     508
+       489: aload_0
+       490: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       493: aload         6
+       495: invokevirtual #40                 // Method stanhebben/zenscript/definitions/Import.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       498: ldc           #50                 // String Not a valid type
+       500: invokeinterface #45,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       505: goto          534
+       508: aload_0
+       509: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       512: aload         6
+       514: invokevirtual #51                 // Method stanhebben/zenscript/definitions/Import.getRename:()Ljava/lang/String;
+       517: aload         8
+       519: invokeinterface #49,  1           // InterfaceMethod stanhebben/zenscript/expression/partial/IPartialExpression.toSymbol:()Lstanhebben/zenscript/symbols/IZenSymbol;
+       524: aload         6
+       526: invokevirtual #40                 // Method stanhebben/zenscript/definitions/Import.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       529: invokeinterface #52,  4           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.putValue:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;Lstanhebben/zenscript/util/ZenPosition;)V
+       534: goto          566
+       537: aload_0
+       538: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       541: aload         6
+       543: invokevirtual #51                 // Method stanhebben/zenscript/definitions/Import.getRename:()Ljava/lang/String;
+       546: new           #53                 // class stanhebben/zenscript/symbols/SymbolType
+       549: dup
+       550: getstatic     #54                 // Field stanhebben/zenscript/type/ZenType.ANY:Lstanhebben/zenscript/type/ZenTypeAny;
+       553: invokespecial #55                 // Method stanhebben/zenscript/symbols/SymbolType."<init>":(Lstanhebben/zenscript/type/ZenType;)V
+       556: aload         6
+       558: invokevirtual #40                 // Method stanhebben/zenscript/definitions/Import.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       561: invokeinterface #52,  4           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.putValue:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;Lstanhebben/zenscript/util/ZenPosition;)V
+       566: goto          255
+       569: aload_3
+       570: invokevirtual #56                 // Method stanhebben/zenscript/ZenTokener.hasNext:()Z
+       573: ifeq          962
+       576: aload_3
+       577: invokevirtual #20                 // Method stanhebben/zenscript/ZenTokener.peek:()Lstanhebben/zenscript/parser/Token;
+       580: astore        5
+       582: aload         5
+       584: invokevirtual #21                 // Method stanhebben/zenscript/parser/Token.getType:()I
+       587: sipush        666
+       590: if_icmpeq     604
+       593: aload         5
+       595: invokevirtual #21                 // Method stanhebben/zenscript/parser/Token.getType:()I
+       598: sipush        667
+       601: if_icmpne     703
+       604: aload_3
+       605: aload_0
+       606: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       609: aload_2
+       610: aload         5
+       612: invokevirtual #21                 // Method stanhebben/zenscript/parser/Token.getType:()I
+       615: sipush        666
+       618: if_icmpne     625
+       621: iconst_1
+       622: goto          626
+       625: iconst_0
+       626: invokestatic  #57                 // Method stanhebben/zenscript/definitions/ParsedGlobalValue.parse:(Lstanhebben/zenscript/ZenTokener;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/lang/String;Z)Lstanhebben/zenscript/definitions/ParsedGlobalValue;
+       629: astore        6
+       631: aload_0
+       632: getfield      #5                  // Field globals:Ljava/util/Map;
+       635: aload         6
+       637: invokevirtual #58                 // Method stanhebben/zenscript/definitions/ParsedGlobalValue.getName:()Ljava/lang/String;
+       640: invokeinterface #59,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       645: ifeq          683
+       648: aload         4
+       650: aload         6
+       652: invokevirtual #60                 // Method stanhebben/zenscript/definitions/ParsedGlobalValue.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       655: new           #36                 // class java/lang/StringBuilder
+       658: dup
+       659: invokespecial #37                 // Method java/lang/StringBuilder."<init>":()V
+       662: ldc           #61                 // String Global already defined:
+       664: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       667: aload         6
+       669: invokevirtual #58                 // Method stanhebben/zenscript/definitions/ParsedGlobalValue.getName:()Ljava/lang/String;
+       672: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       675: invokevirtual #44                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       678: invokeinterface #62,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.warning:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       683: aload_0
+       684: getfield      #5                  // Field globals:Ljava/util/Map;
+       687: aload         6
+       689: invokevirtual #58                 // Method stanhebben/zenscript/definitions/ParsedGlobalValue.getName:()Ljava/lang/String;
+       692: aload         6
+       694: invokeinterface #63,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       699: pop
+       700: goto          959
+       703: aload         5
+       705: invokevirtual #21                 // Method stanhebben/zenscript/parser/Token.getType:()I
+       708: bipush        108
+       710: if_icmpne     800
+       713: aload_3
+       714: aload_0
+       715: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       718: invokestatic  #64                 // Method stanhebben/zenscript/definitions/ParsedFunction.parse:(Lstanhebben/zenscript/ZenTokener;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)Lstanhebben/zenscript/definitions/ParsedFunction;
+       721: astore        6
+       723: aload_0
+       724: getfield      #14                 // Field functions:Ljava/util/Map;
+       727: aload         6
+       729: invokevirtual #65                 // Method stanhebben/zenscript/definitions/ParsedFunction.getName:()Ljava/lang/String;
+       732: invokeinterface #59,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       737: ifeq          780
+       740: aload         4
+       742: aload         6
+       744: invokevirtual #66                 // Method stanhebben/zenscript/definitions/ParsedFunction.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+       747: new           #36                 // class java/lang/StringBuilder
+       750: dup
+       751: invokespecial #37                 // Method java/lang/StringBuilder."<init>":()V
+       754: ldc           #67                 // String function
+       756: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       759: aload         6
+       761: invokevirtual #65                 // Method stanhebben/zenscript/definitions/ParsedFunction.getName:()Ljava/lang/String;
+       764: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       767: ldc           #68                 // String  already exists
+       769: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       772: invokevirtual #44                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       775: invokeinterface #45,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       780: aload_0
+       781: getfield      #14                 // Field functions:Ljava/util/Map;
+       784: aload         6
+       786: invokevirtual #65                 // Method stanhebben/zenscript/definitions/ParsedFunction.getName:()Ljava/lang/String;
+       789: aload         6
+       791: invokeinterface #63,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       796: pop
+       797: goto          959
+       800: aload         5
+       802: invokevirtual #21                 // Method stanhebben/zenscript/parser/Token.getType:()I
+       805: ldc           #69                 // int 123456789
+       807: if_icmpne     940
+       810: aload_3
+       811: aload_0
+       812: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       815: invokestatic  #70                 // Method stanhebben/zenscript/definitions/zenclasses/ParsedZenClass.parse:(Lstanhebben/zenscript/ZenTokener;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)Lstanhebben/zenscript/definitions/zenclasses/ParsedZenClass;
+       818: astore        6
+       820: aload_0
+       821: getfield      #8                  // Field classes:Ljava/util/Map;
+       824: aload         6
+       826: getfield      #71                 // Field stanhebben/zenscript/definitions/zenclasses/ParsedZenClass.name:Ljava/lang/String;
+       829: invokeinterface #59,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       834: ifeq          880
+       837: aload         4
+       839: aload         6
+       841: getfield      #72                 // Field stanhebben/zenscript/definitions/zenclasses/ParsedZenClass.position:Lstanhebben/zenscript/util/ZenPosition;
+       844: new           #36                 // class java/lang/StringBuilder
+       847: dup
+       848: invokespecial #37                 // Method java/lang/StringBuilder."<init>":()V
+       851: ldc           #73                 // String Class
+       853: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       856: aload         6
+       858: getfield      #71                 // Field stanhebben/zenscript/definitions/zenclasses/ParsedZenClass.name:Ljava/lang/String;
+       861: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       864: ldc           #74                 // String  already exists!
+       866: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       869: invokevirtual #44                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       872: invokeinterface #45,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       877: goto          928
+       880: aload_0
+       881: getfield      #8                  // Field classes:Ljava/util/Map;
+       884: aload         6
+       886: getfield      #71                 // Field stanhebben/zenscript/definitions/zenclasses/ParsedZenClass.name:Ljava/lang/String;
+       889: aload         6
+       891: invokeinterface #63,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       896: pop
+       897: aload_0
+       898: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       901: aload         6
+       903: getfield      #71                 // Field stanhebben/zenscript/definitions/zenclasses/ParsedZenClass.name:Ljava/lang/String;
+       906: new           #75                 // class stanhebben/zenscript/symbols/SymbolZenClass
+       909: dup
+       910: aload         6
+       912: getfield      #76                 // Field stanhebben/zenscript/definitions/zenclasses/ParsedZenClass.type:Lstanhebben/zenscript/type/ZenTypeZenClass;
+       915: invokespecial #77                 // Method stanhebben/zenscript/symbols/SymbolZenClass."<init>":(Lstanhebben/zenscript/type/ZenTypeZenClass;)V
+       918: aload         6
+       920: getfield      #72                 // Field stanhebben/zenscript/definitions/zenclasses/ParsedZenClass.position:Lstanhebben/zenscript/util/ZenPosition;
+       923: invokeinterface #52,  4           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.putValue:(Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;Lstanhebben/zenscript/util/ZenPosition;)V
+       928: aload         6
+       930: aload_0
+       931: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       934: invokevirtual #78                 // Method stanhebben/zenscript/definitions/zenclasses/ParsedZenClass.writeClass:(Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)V
+       937: goto          959
+       940: aload_0
+       941: getfield      #15                 // Field statements:Ljava/util/List;
+       944: aload_3
+       945: aload_0
+       946: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       949: aconst_null
+       950: invokestatic  #79                 // Method stanhebben/zenscript/statements/Statement.read:(Lstanhebben/zenscript/ZenTokener;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/ZenType;)Lstanhebben/zenscript/statements/Statement;
+       953: invokeinterface #26,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       958: pop
+       959: goto          569
+       962: return
+
+  public stanhebben.zenscript.compiler.IEnvironmentGlobal getEnvironment();
+    descriptor: ()Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+    Code:
+         0: aload_0
+         1: getfield      #18                 // Field environmentScript:Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+         4: areturn
+
+  public java.lang.String getClassName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field classname:Ljava/lang/String;
+         4: areturn
+
+  public java.lang.String getFileName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #9                  // Field filename:Ljava/lang/String;
+         4: areturn
+
+  public java.util.List<stanhebben.zenscript.definitions.Import> getImports();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field imports:Ljava/util/List;
+         4: areturn
+
+  public java.util.List<stanhebben.zenscript.statements.Statement> getStatements();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: aload_0
+         1: getfield      #15                 // Field statements:Ljava/util/List;
+         4: areturn
+
+  public java.util.Map<java.lang.String, stanhebben.zenscript.definitions.ParsedFunction> getFunctions();
+    descriptor: ()Ljava/util/Map;
+    Code:
+         0: aload_0
+         1: getfield      #14                 // Field functions:Ljava/util/Map;
+         4: areturn
+
+  public java.util.Map<java.lang.String, stanhebben.zenscript.definitions.ParsedGlobalValue> getGlobals();
+    descriptor: ()Ljava/util/Map;
+    Code:
+         0: aload_0
+         1: getfield      #5                  // Field globals:Ljava/util/Map;
+         4: areturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #9                  // Field filename:Ljava/lang/String;
+         4: areturn
+
+  public java.util.Map<java.lang.String, stanhebben.zenscript.definitions.zenclasses.ParsedZenClass> getClasses();
+    descriptor: ()Ljava/util/Map;
+    Code:
+         0: aload_0
+         1: getfield      #8                  // Field classes:Ljava/util/Map;
+         4: areturn
+}

@@ -1,0 +1,94 @@
+Compiled from "WorldNuller.java"
+public class pl.asie.foamfix.common.WorldNuller {
+  private final java.util.List<pl.asie.foamfix.common.WorldNuller$UnloadEntry> unload_queue_client;
+    descriptor: Ljava/util/List;
+
+  private pl.asie.foamfix.common.WorldNuller();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #38                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #44                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+       8: putfield      #46                 // Field unload_queue_client:Ljava/util/List;
+      11: return
+
+  public static void init();
+    descriptor: ()V
+    Code:
+       0: return
+
+  public static void initClient();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #56                 // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: ldc           #58                 // String Registered client-side world unload notifier!
+       5: invokeinterface #64,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      10: getstatic     #70                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      13: new           #9                  // class pl/asie/foamfix/common/WorldNuller$ClientNuller
+      16: dup
+      17: invokespecial #71                 // Method pl/asie/foamfix/common/WorldNuller$ClientNuller."<init>":()V
+      20: invokevirtual #77                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+      23: return
+
+  public void queueWorldNull(net.minecraftforge.event.world.WorldEvent$Unload);
+    descriptor: (Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #84                 // Method net/minecraftforge/event/world/WorldEvent$Unload.getWorld:()Lnet/minecraft/world/World;
+       4: getfield      #90                 // Field net/minecraft/world/World.field_72995_K:Z
+       7: ifeq          31
+      10: aload_0
+      11: getfield      #46                 // Field unload_queue_client:Ljava/util/List;
+      14: new           #15                 // class pl/asie/foamfix/common/WorldNuller$UnloadEntry
+      17: dup
+      18: aload_1
+      19: invokevirtual #84                 // Method net/minecraftforge/event/world/WorldEvent$Unload.getWorld:()Lnet/minecraft/world/World;
+      22: invokespecial #93                 // Method pl/asie/foamfix/common/WorldNuller$UnloadEntry."<init>":(Lnet/minecraft/world/World;)V
+      25: invokeinterface #99,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      30: pop
+      31: return
+
+  void tick(net.minecraftforge.fml.common.gameevent.TickEvent, boolean);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent;Z)V
+    Code:
+       0: aload_1
+       1: getfield      #107                // Field net/minecraftforge/fml/common/gameevent/TickEvent.phase:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+       4: getstatic     #110                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+       7: if_acmpeq     11
+      10: return
+      11: iload_2
+      12: ifeq          21
+      15: invokestatic  #116                // Method java/util/Collections.emptyList:()Ljava/util/List;
+      18: goto          25
+      21: aload_0
+      22: getfield      #46                 // Field unload_queue_client:Ljava/util/List;
+      25: astore_3
+      26: aload_3
+      27: invokeinterface #120,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      32: ifeq          36
+      35: return
+      36: invokestatic  #126                // Method java/lang/System.currentTimeMillis:()J
+      39: lstore        4
+      41: aload_3
+      42: lload         4
+      44: invokedynamic #145,  0            // InvokeDynamic #0:test:(J)Ljava/util/function/Predicate;
+      49: invokeinterface #149,  2          // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+      54: pop
+      55: return
+
+  private static boolean lambda$tick$0(long, pl.asie.foamfix.common.WorldNuller$UnloadEntry);
+    descriptor: (JLpl/asie/foamfix/common/WorldNuller$UnloadEntry;)Z
+    Code:
+       0: aload_2
+       1: lload_0
+       2: invokevirtual #157                // Method pl/asie/foamfix/common/WorldNuller$UnloadEntry.tick:(J)Z
+       5: ireturn
+
+  pl.asie.foamfix.common.WorldNuller(pl.asie.foamfix.common.WorldNuller$1);
+    descriptor: (Lpl/asie/foamfix/common/WorldNuller$1;)V
+    Code:
+       0: aload_0
+       1: invokespecial #161                // Method "<init>":()V
+       4: return
+}

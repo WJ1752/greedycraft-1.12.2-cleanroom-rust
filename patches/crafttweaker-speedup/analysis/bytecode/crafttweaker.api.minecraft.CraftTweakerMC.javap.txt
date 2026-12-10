@@ -1,0 +1,2382 @@
+Compiled from "CraftTweakerMC.java"
+public class crafttweaker.api.minecraft.CraftTweakerMC {
+  public static final crafttweaker.api.world.IBiome[] biomes;
+    descriptor: [Lcrafttweaker/api/world/IBiome;
+
+  public static final java.util.Map<java.lang.String, crafttweaker.api.creativetabs.ICreativeTab> creativeTabs;
+    descriptor: Ljava/util/Map;
+
+  private static final java.util.Map<net.minecraft.block.Block, crafttweaker.mc1120.block.MCBlockDefinition> blockDefinitions;
+    descriptor: Ljava/util/Map;
+
+  private static final java.util.HashMap<java.util.List, crafttweaker.api.oredict.IOreDictEntry> oreDictArrays;
+    descriptor: Ljava/util/HashMap;
+
+  private crafttweaker.api.minecraft.CraftTweakerMC();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #33                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static net.minecraft.item.ItemStack getItemStack(crafttweaker.api.item.IItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/item/ItemStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: getstatic     #43                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+         7: areturn
+         8: aload_0
+         9: invokeinterface #49,  1           // InterfaceMethod crafttweaker/api/item/IItemStack.getInternal:()Ljava/lang/Object;
+        14: astore_1
+        15: aload_1
+        16: instanceof    #39                 // class net/minecraft/item/ItemStack
+        19: ifne          71
+        22: new           #51                 // class java/lang/StringBuilder
+        25: dup
+        26: invokespecial #52                 // Method java/lang/StringBuilder."<init>":()V
+        29: ldc           #54                 // String Not a valid item stack:
+        31: invokevirtual #58                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        34: aload_0
+        35: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        38: invokevirtual #65                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        41: invokestatic  #71                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        44: new           #73                 // class java/lang/IllegalArgumentException
+        47: dup
+        48: new           #51                 // class java/lang/StringBuilder
+        51: dup
+        52: invokespecial #52                 // Method java/lang/StringBuilder."<init>":()V
+        55: ldc           #54                 // String Not a valid item stack:
+        57: invokevirtual #58                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        60: aload_0
+        61: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        64: invokevirtual #65                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        67: invokespecial #75                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        70: athrow
+        71: aload_1
+        72: checkcast     #39                 // class net/minecraft/item/ItemStack
+        75: invokevirtual #79                 // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+        78: areturn
+
+  public static net.minecraft.item.ItemStack getItemStack(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Lnet/minecraft/item/ItemStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: getstatic     #43                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+         7: areturn
+         8: aload_0
+         9: invokeinterface #90,  1           // InterfaceMethod crafttweaker/api/item/IIngredient.getItems:()Ljava/util/List;
+        14: astore_1
+        15: aload_1
+        16: invokeinterface #96,  1           // InterfaceMethod java/util/List.size:()I
+        21: iconst_1
+        22: if_icmpeq     47
+        25: new           #51                 // class java/lang/StringBuilder
+        28: dup
+        29: invokespecial #52                 // Method java/lang/StringBuilder."<init>":()V
+        32: ldc           #98                 // String Not an ingredient with a single item:
+        34: invokevirtual #58                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        37: aload_0
+        38: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        41: invokevirtual #65                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        44: invokestatic  #71                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        47: aload_1
+        48: invokeinterface #102,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        53: ifeq          60
+        56: getstatic     #43                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+        59: areturn
+        60: aload_1
+        61: iconst_0
+        62: invokeinterface #106,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        67: checkcast     #45                 // class crafttweaker/api/item/IItemStack
+        70: invokestatic  #108                // Method getItemStack:(Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/item/ItemStack;
+        73: areturn
+
+  public static crafttweaker.api.item.IItemStack getIItemStack(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_0
+         1: ifnull        11
+         4: aload_0
+         5: invokevirtual #118                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+         8: ifeq          13
+        11: aconst_null
+        12: areturn
+        13: new           #120                // class crafttweaker/mc1120/item/MCItemStack
+        16: dup
+        17: aload_0
+        18: invokespecial #123                // Method crafttweaker/mc1120/item/MCItemStack."<init>":(Lnet/minecraft/item/ItemStack;)V
+        21: areturn
+
+  public static crafttweaker.api.item.IItemStack getIItemStackWildcardSize(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_0
+         1: invokevirtual #118                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+         4: ifeq          9
+         7: aconst_null
+         8: areturn
+         9: new           #120                // class crafttweaker/mc1120/item/MCItemStack
+        12: dup
+        13: aload_0
+        14: iconst_1
+        15: invokespecial #127                // Method crafttweaker/mc1120/item/MCItemStack."<init>":(Lnet/minecraft/item/ItemStack;Z)V
+        18: areturn
+
+  public static crafttweaker.api.item.IItemStack getIItemStackWildcardSize(net.minecraft.item.Item, int);
+    descriptor: (Lnet/minecraft/item/Item;I)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: new           #120                // class crafttweaker/mc1120/item/MCItemStack
+         9: dup
+        10: new           #39                 // class net/minecraft/item/ItemStack
+        13: dup
+        14: aload_0
+        15: iconst_1
+        16: iload_1
+        17: invokespecial #131                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        20: iconst_1
+        21: invokespecial #127                // Method crafttweaker/mc1120/item/MCItemStack."<init>":(Lnet/minecraft/item/ItemStack;Z)V
+        24: areturn
+
+  public static crafttweaker.api.item.IItemStack getIItemStackWildcard(net.minecraft.item.Item, int);
+    descriptor: (Lnet/minecraft/item/Item;I)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: new           #120                // class crafttweaker/mc1120/item/MCItemStack
+         9: dup
+        10: new           #39                 // class net/minecraft/item/ItemStack
+        13: dup
+        14: aload_0
+        15: iconst_1
+        16: sipush        32767
+        19: invokespecial #131                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        22: invokespecial #123                // Method crafttweaker/mc1120/item/MCItemStack."<init>":(Lnet/minecraft/item/ItemStack;)V
+        25: areturn
+
+  public static net.minecraft.item.ItemStack[] getExamples(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)[Lnet/minecraft/item/ItemStack;
+    Code:
+         0: aload_0
+         1: invokeinterface #90,  1           // InterfaceMethod crafttweaker/api/item/IIngredient.getItems:()Ljava/util/List;
+         6: astore_1
+         7: aload_1
+         8: invokeinterface #96,  1           // InterfaceMethod java/util/List.size:()I
+        13: anewarray     #39                 // class net/minecraft/item/ItemStack
+        16: astore_2
+        17: iconst_0
+        18: istore_3
+        19: iload_3
+        20: aload_1
+        21: invokeinterface #96,  1           // InterfaceMethod java/util/List.size:()I
+        26: if_icmpge     51
+        29: aload_2
+        30: iload_3
+        31: aload_1
+        32: iload_3
+        33: invokeinterface #106,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        38: checkcast     #45                 // class crafttweaker/api/item/IItemStack
+        41: invokestatic  #108                // Method getItemStack:(Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/item/ItemStack;
+        44: aastore
+        45: iinc          3, 1
+        48: goto          19
+        51: aload_2
+        52: areturn
+
+  public static crafttweaker.api.item.IItemStack getItemStack(net.minecraft.item.Item, int, int);
+    descriptor: (Lnet/minecraft/item/Item;II)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: new           #120                // class crafttweaker/mc1120/item/MCItemStack
+         9: dup
+        10: new           #39                 // class net/minecraft/item/ItemStack
+        13: dup
+        14: aload_0
+        15: iload_1
+        16: iload_2
+        17: invokespecial #131                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        20: invokespecial #123                // Method crafttweaker/mc1120/item/MCItemStack."<init>":(Lnet/minecraft/item/ItemStack;)V
+        23: areturn
+
+  public static net.minecraft.item.ItemStack[] getItemStacks(crafttweaker.api.item.IItemStack...);
+    descriptor: ([Lcrafttweaker/api/item/IItemStack;)[Lnet/minecraft/item/ItemStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: arraylength
+         8: anewarray     #39                 // class net/minecraft/item/ItemStack
+        11: astore_1
+        12: iconst_0
+        13: istore_2
+        14: iload_2
+        15: aload_0
+        16: arraylength
+        17: if_icmpge     74
+        20: aload_0
+        21: iload_2
+        22: aaload
+        23: ifnonnull     35
+        26: aload_1
+        27: iload_2
+        28: getstatic     #43                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+        31: aastore
+        32: goto          68
+        35: aload_0
+        36: iload_2
+        37: aaload
+        38: invokeinterface #49,  1           // InterfaceMethod crafttweaker/api/item/IItemStack.getInternal:()Ljava/lang/Object;
+        43: astore_3
+        44: aload_3
+        45: instanceof    #39                 // class net/minecraft/item/ItemStack
+        48: ifeq          68
+        51: aload_3
+        52: checkcast     #39                 // class net/minecraft/item/ItemStack
+        55: invokevirtual #118                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        58: ifne          68
+        61: aload_1
+        62: iload_2
+        63: aload_3
+        64: checkcast     #39                 // class net/minecraft/item/ItemStack
+        67: aastore
+        68: iinc          2, 1
+        71: goto          14
+        74: aload_1
+        75: areturn
+
+  public static net.minecraft.item.ItemStack[] getItemStacks(java.util.List<crafttweaker.api.item.IItemStack>);
+    descriptor: (Ljava/util/List;)[Lnet/minecraft/item/ItemStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: invokeinterface #96,  1           // InterfaceMethod java/util/List.size:()I
+        12: anewarray     #39                 // class net/minecraft/item/ItemStack
+        15: astore_1
+        16: iconst_0
+        17: istore_2
+        18: iload_2
+        19: aload_0
+        20: invokeinterface #96,  1           // InterfaceMethod java/util/List.size:()I
+        25: if_icmpge     124
+        28: aload_0
+        29: iload_2
+        30: invokeinterface #106,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        35: ifnonnull     47
+        38: aload_1
+        39: iload_2
+        40: getstatic     #43                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+        43: aastore
+        44: goto          118
+        47: aload_0
+        48: iload_2
+        49: invokeinterface #106,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        54: checkcast     #45                 // class crafttweaker/api/item/IItemStack
+        57: invokeinterface #49,  1           // InterfaceMethod crafttweaker/api/item/IItemStack.getInternal:()Ljava/lang/Object;
+        62: astore_3
+        63: aload_3
+        64: instanceof    #39                 // class net/minecraft/item/ItemStack
+        67: ifeq          90
+        70: aload_3
+        71: checkcast     #39                 // class net/minecraft/item/ItemStack
+        74: invokevirtual #118                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        77: ifne          90
+        80: aload_1
+        81: iload_2
+        82: aload_3
+        83: checkcast     #39                 // class net/minecraft/item/ItemStack
+        86: aastore
+        87: goto          118
+        90: new           #51                 // class java/lang/StringBuilder
+        93: dup
+        94: invokespecial #52                 // Method java/lang/StringBuilder."<init>":()V
+        97: ldc           #152                // String Invalid item stack:
+        99: invokevirtual #58                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       102: aload_0
+       103: iload_2
+       104: invokeinterface #106,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       109: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       112: invokevirtual #65                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       115: invokestatic  #71                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+       118: iinc          2, 1
+       121: goto          18
+       124: aload_1
+       125: areturn
+
+  public static crafttweaker.api.item.IItemStack[] getIItemStacks(net.minecraft.item.ItemStack...);
+    descriptor: ([Lnet/minecraft/item/ItemStack;)[Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: arraylength
+         8: anewarray     #45                 // class crafttweaker/api/item/IItemStack
+        11: astore_1
+        12: iconst_0
+        13: istore_2
+        14: iload_2
+        15: aload_0
+        16: arraylength
+        17: if_icmpge     54
+        20: aload_0
+        21: iload_2
+        22: aaload
+        23: astore_3
+        24: aload_3
+        25: ifnull        48
+        28: aload_3
+        29: invokevirtual #118                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        32: ifne          48
+        35: aload_1
+        36: iload_2
+        37: new           #120                // class crafttweaker/mc1120/item/MCItemStack
+        40: dup
+        41: aload_0
+        42: iload_2
+        43: aaload
+        44: invokespecial #123                // Method crafttweaker/mc1120/item/MCItemStack."<init>":(Lnet/minecraft/item/ItemStack;)V
+        47: aastore
+        48: iinc          2, 1
+        51: goto          14
+        54: aload_1
+        55: areturn
+
+  public static crafttweaker.api.item.IItemStack[] getIItemStacks(java.util.List<net.minecraft.item.ItemStack>);
+    descriptor: (Ljava/util/List;)[Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: invokeinterface #96,  1           // InterfaceMethod java/util/List.size:()I
+        12: anewarray     #45                 // class crafttweaker/api/item/IItemStack
+        15: astore_1
+        16: iconst_0
+        17: istore_2
+        18: iload_2
+        19: aload_1
+        20: arraylength
+        21: if_icmpge     63
+        24: aload_0
+        25: iload_2
+        26: invokeinterface #106,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        31: checkcast     #39                 // class net/minecraft/item/ItemStack
+        34: astore_3
+        35: aload_3
+        36: ifnull        57
+        39: aload_3
+        40: invokevirtual #118                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        43: ifne          57
+        46: aload_1
+        47: iload_2
+        48: new           #120                // class crafttweaker/mc1120/item/MCItemStack
+        51: dup
+        52: aload_3
+        53: invokespecial #123                // Method crafttweaker/mc1120/item/MCItemStack."<init>":(Lnet/minecraft/item/ItemStack;)V
+        56: aastore
+        57: iinc          2, 1
+        60: goto          18
+        63: aload_1
+        64: areturn
+
+  public static crafttweaker.api.oredict.IOreDictEntry getOreDict(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcrafttweaker/api/oredict/IOreDictEntry;
+    Code:
+         0: new           #162                // class crafttweaker/mc1120/oredict/MCOreDictEntry
+         3: dup
+         4: aload_0
+         5: invokespecial #163                // Method crafttweaker/mc1120/oredict/MCOreDictEntry."<init>":(Ljava/lang/String;)V
+         8: areturn
+
+  public static crafttweaker.api.player.IPlayer getIPlayer(net.minecraft.entity.player.EntityPlayer);
+    descriptor: (Lnet/minecraft/entity/player/EntityPlayer;)Lcrafttweaker/api/player/IPlayer;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: new           #169                // class crafttweaker/mc1120/player/MCPlayer
+         9: dup
+        10: aload_0
+        11: invokespecial #172                // Method crafttweaker/mc1120/player/MCPlayer."<init>":(Lnet/minecraft/entity/player/EntityPlayer;)V
+        14: areturn
+
+  public static net.minecraft.entity.player.EntityPlayer getPlayer(crafttweaker.api.player.IPlayer);
+    descriptor: (Lcrafttweaker/api/player/IPlayer;)Lnet/minecraft/entity/player/EntityPlayer;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: instanceof    #169                // class crafttweaker/mc1120/player/MCPlayer
+        10: ifne          37
+        13: new           #51                 // class java/lang/StringBuilder
+        16: dup
+        17: invokespecial #52                 // Method java/lang/StringBuilder."<init>":()V
+        20: ldc           #178                // String Invalid player:
+        22: invokevirtual #58                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        25: aload_0
+        26: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        29: invokevirtual #65                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        32: invokestatic  #71                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        35: aconst_null
+        36: areturn
+        37: aload_0
+        38: checkcast     #169                // class crafttweaker/mc1120/player/MCPlayer
+        41: invokevirtual #181                // Method crafttweaker/mc1120/player/MCPlayer.getInternal:()Lnet/minecraft/entity/player/EntityPlayer;
+        44: areturn
+
+  public static crafttweaker.api.data.IData getIData(net.minecraft.nbt.NBTBase);
+    descriptor: (Lnet/minecraft/nbt/NBTBase;)Lcrafttweaker/api/data/IData;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: iconst_1
+         8: invokestatic  #190                // Method crafttweaker/mc1120/data/NBTConverter.from:(Lnet/minecraft/nbt/NBTBase;Z)Lcrafttweaker/api/data/IData;
+        11: areturn
+
+  public static crafttweaker.api.data.IData getIDataModifyable(net.minecraft.nbt.NBTBase);
+    descriptor: (Lnet/minecraft/nbt/NBTBase;)Lcrafttweaker/api/data/IData;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: iconst_0
+         8: invokestatic  #190                // Method crafttweaker/mc1120/data/NBTConverter.from:(Lnet/minecraft/nbt/NBTBase;Z)Lcrafttweaker/api/data/IData;
+        11: areturn
+
+  public static net.minecraft.nbt.NBTBase getNBT(crafttweaker.api.data.IData);
+    descriptor: (Lcrafttweaker/api/data/IData;)Lnet/minecraft/nbt/NBTBase;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: invokestatic  #197                // Method crafttweaker/mc1120/data/NBTConverter.from:(Lcrafttweaker/api/data/IData;)Lnet/minecraft/nbt/NBTBase;
+        10: areturn
+
+  public static net.minecraft.nbt.NBTTagCompound getNBTCompound(crafttweaker.api.data.IData);
+    descriptor: (Lcrafttweaker/api/data/IData;)Lnet/minecraft/nbt/NBTTagCompound;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: invokestatic  #197                // Method crafttweaker/mc1120/data/NBTConverter.from:(Lcrafttweaker/api/data/IData;)Lnet/minecraft/nbt/NBTBase;
+        10: checkcast     #203                // class net/minecraft/nbt/NBTTagCompound
+        13: areturn
+
+  public static crafttweaker.api.block.IBlock getBlock(net.minecraft.world.IBlockAccess, int, int, int);
+    descriptor: (Lnet/minecraft/world/IBlockAccess;III)Lcrafttweaker/api/block/IBlock;
+    Code:
+         0: new           #207                // class crafttweaker/mc1120/block/MCWorldBlock
+         3: dup
+         4: aload_0
+         5: iload_1
+         6: iload_2
+         7: iload_3
+         8: invokespecial #210                // Method crafttweaker/mc1120/block/MCWorldBlock."<init>":(Lnet/minecraft/world/IBlockAccess;III)V
+        11: areturn
+
+  public static crafttweaker.api.block.IBlockDefinition getBlockDefinition(net.minecraft.block.Block);
+    descriptor: (Lnet/minecraft/block/Block;)Lcrafttweaker/api/block/IBlockDefinition;
+    Code:
+         0: getstatic     #219                // Field blockDefinitions:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #225,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+         9: ifne          30
+        12: getstatic     #219                // Field blockDefinitions:Ljava/util/Map;
+        15: aload_0
+        16: new           #227                // class crafttweaker/mc1120/block/MCBlockDefinition
+        19: dup
+        20: aload_0
+        21: invokespecial #230                // Method crafttweaker/mc1120/block/MCBlockDefinition."<init>":(Lnet/minecraft/block/Block;)V
+        24: invokeinterface #234,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        29: pop
+        30: getstatic     #219                // Field blockDefinitions:Ljava/util/Map;
+        33: aload_0
+        34: invokeinterface #237,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        39: checkcast     #239                // class crafttweaker/api/block/IBlockDefinition
+        42: areturn
+
+  public static crafttweaker.api.block.IBlock getBlockAnyMeta(net.minecraft.block.Block);
+    descriptor: (Lnet/minecraft/block/Block;)Lcrafttweaker/api/block/IBlock;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: new           #245                // class crafttweaker/mc1120/block/MCSpecificBlock
+         9: dup
+        10: aload_0
+        11: sipush        32767
+        14: invokespecial #248                // Method crafttweaker/mc1120/block/MCSpecificBlock."<init>":(Lnet/minecraft/block/Block;I)V
+        17: areturn
+
+  public static crafttweaker.api.block.IBlock getBlock(net.minecraft.block.Block, int);
+    descriptor: (Lnet/minecraft/block/Block;I)Lcrafttweaker/api/block/IBlock;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: new           #245                // class crafttweaker/mc1120/block/MCSpecificBlock
+         9: dup
+        10: aload_0
+        11: iload_1
+        12: invokespecial #248                // Method crafttweaker/mc1120/block/MCSpecificBlock."<init>":(Lnet/minecraft/block/Block;I)V
+        15: areturn
+
+  public static net.minecraft.block.Block getBlock(crafttweaker.api.item.IItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/block/Block;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: invokeinterface #254,  1          // InterfaceMethod crafttweaker/api/item/IItemStack.asBlock:()Lcrafttweaker/api/block/IBlock;
+        12: invokeinterface #260,  1          // InterfaceMethod crafttweaker/api/block/IBlock.getDefinition:()Lcrafttweaker/api/block/IBlockDefinition;
+        17: checkcast     #227                // class crafttweaker/mc1120/block/MCBlockDefinition
+        20: invokevirtual #264                // Method crafttweaker/mc1120/block/MCBlockDefinition.getInternalBlock:()Lnet/minecraft/block/Block;
+        23: areturn
+
+  public static net.minecraft.block.Block getBlock(crafttweaker.api.block.IBlock);
+    descriptor: (Lcrafttweaker/api/block/IBlock;)Lnet/minecraft/block/Block;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: invokeinterface #260,  1          // InterfaceMethod crafttweaker/api/block/IBlock.getDefinition:()Lcrafttweaker/api/block/IBlockDefinition;
+        12: checkcast     #227                // class crafttweaker/mc1120/block/MCBlockDefinition
+        15: invokevirtual #264                // Method crafttweaker/mc1120/block/MCBlockDefinition.getInternalBlock:()Lnet/minecraft/block/Block;
+        18: areturn
+
+  public static net.minecraft.block.Block getBlock(crafttweaker.api.block.IBlockDefinition);
+    descriptor: (Lcrafttweaker/api/block/IBlockDefinition;)Lnet/minecraft/block/Block;
+    Code:
+         0: aload_0
+         1: instanceof    #227                // class crafttweaker/mc1120/block/MCBlockDefinition
+         4: ifeq          15
+         7: aload_0
+         8: checkcast     #227                // class crafttweaker/mc1120/block/MCBlockDefinition
+        11: invokevirtual #264                // Method crafttweaker/mc1120/block/MCBlockDefinition.getInternalBlock:()Lnet/minecraft/block/Block;
+        14: areturn
+        15: aload_0
+        16: invokeinterface #268,  1          // InterfaceMethod crafttweaker/api/block/IBlockDefinition.getInternal:()Ljava/lang/Object;
+        21: astore_1
+        22: aload_1
+        23: instanceof    #270                // class net/minecraft/block/Block
+        26: ifeq          36
+        29: aload_1
+        30: checkcast     #270                // class net/minecraft/block/Block
+        33: goto          37
+        36: aconst_null
+        37: areturn
+
+  public static net.minecraftforge.fluids.FluidStack getLiquidStack(crafttweaker.api.liquid.ILiquidStack);
+    descriptor: (Lcrafttweaker/api/liquid/ILiquidStack;)Lnet/minecraftforge/fluids/FluidStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: invokeinterface #277,  1          // InterfaceMethod crafttweaker/api/liquid/ILiquidStack.getInternal:()Ljava/lang/Object;
+        12: checkcast     #279                // class net/minecraftforge/fluids/FluidStack
+        15: areturn
+
+  public static net.minecraftforge.fluids.FluidStack[] getLiquidStacks(crafttweaker.api.liquid.ILiquidStack[]);
+    descriptor: ([Lcrafttweaker/api/liquid/ILiquidStack;)[Lnet/minecraftforge/fluids/FluidStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: arraylength
+         8: anewarray     #279                // class net/minecraftforge/fluids/FluidStack
+        11: astore_1
+        12: iconst_0
+        13: istore_2
+        14: iload_2
+        15: aload_0
+        16: arraylength
+        17: if_icmpge     37
+        20: aload_0
+        21: iload_2
+        22: aaload
+        23: astore_3
+        24: aload_1
+        25: iload_2
+        26: aload_3
+        27: invokestatic  #287                // Method getLiquidStack:(Lcrafttweaker/api/liquid/ILiquidStack;)Lnet/minecraftforge/fluids/FluidStack;
+        30: aastore
+        31: iinc          2, 1
+        34: goto          14
+        37: aload_1
+        38: areturn
+
+  public static crafttweaker.api.liquid.ILiquidStack getILiquidStack(net.minecraftforge.fluids.FluidStack);
+    descriptor: (Lnet/minecraftforge/fluids/FluidStack;)Lcrafttweaker/api/liquid/ILiquidStack;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: new           #295                // class crafttweaker/mc1120/liquid/MCLiquidStack
+         9: dup
+        10: aload_0
+        11: invokespecial #298                // Method crafttweaker/mc1120/liquid/MCLiquidStack."<init>":(Lnet/minecraftforge/fluids/FluidStack;)V
+        14: areturn
+
+  public static crafttweaker.api.oredict.IOreDictEntry getOreDictEntryFromArray(java.util.List);
+    descriptor: (Ljava/util/List;)Lcrafttweaker/api/oredict/IOreDictEntry;
+    Code:
+         0: getstatic     #303                // Field oreDictArrays:Ljava/util/HashMap;
+         3: aload_0
+         4: invokevirtual #306                // Method java/util/HashMap.containsKey:(Ljava/lang/Object;)Z
+         7: ifne          62
+        10: invokestatic  #312                // Method net/minecraftforge/oredict/OreDictionary.getOreNames:()[Ljava/lang/String;
+        13: astore_1
+        14: aload_1
+        15: arraylength
+        16: istore_2
+        17: iconst_0
+        18: istore_3
+        19: iload_3
+        20: iload_2
+        21: if_icmpge     62
+        24: aload_1
+        25: iload_3
+        26: aaload
+        27: astore        4
+        29: aload         4
+        31: invokestatic  #318                // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;)Lnet/minecraft/util/NonNullList;
+        34: aload_0
+        35: if_acmpne     56
+        38: getstatic     #303                // Field oreDictArrays:Ljava/util/HashMap;
+        41: aload_0
+        42: getstatic     #322                // Field crafttweaker/CraftTweakerAPI.oreDict:Lcrafttweaker/api/oredict/IOreDict;
+        45: aload         4
+        47: invokeinterface #326,  2          // InterfaceMethod crafttweaker/api/oredict/IOreDict.get:(Ljava/lang/String;)Lcrafttweaker/api/oredict/IOreDictEntry;
+        52: invokevirtual #327                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        55: pop
+        56: iinc          3, 1
+        59: goto          19
+        62: getstatic     #303                // Field oreDictArrays:Ljava/util/HashMap;
+        65: aload_0
+        66: invokevirtual #328                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        69: checkcast     #330                // class crafttweaker/api/oredict/IOreDictEntry
+        72: areturn
+
+  public static crafttweaker.api.item.IIngredient getIIngredient(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: instanceof    #336                // class java/lang/String
+        10: ifeq          26
+        13: getstatic     #322                // Field crafttweaker/CraftTweakerAPI.oreDict:Lcrafttweaker/api/oredict/IOreDict;
+        16: aload_0
+        17: checkcast     #336                // class java/lang/String
+        20: invokeinterface #326,  2          // InterfaceMethod crafttweaker/api/oredict/IOreDict.get:(Ljava/lang/String;)Lcrafttweaker/api/oredict/IOreDictEntry;
+        25: areturn
+        26: aload_0
+        27: instanceof    #338                // class net/minecraft/item/Item
+        30: ifeq          50
+        33: new           #39                 // class net/minecraft/item/ItemStack
+        36: dup
+        37: aload_0
+        38: checkcast     #338                // class net/minecraft/item/Item
+        41: iconst_1
+        42: iconst_0
+        43: invokespecial #131                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        46: invokestatic  #340                // Method getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        49: areturn
+        50: aload_0
+        51: instanceof    #39                 // class net/minecraft/item/ItemStack
+        54: ifeq          65
+        57: aload_0
+        58: checkcast     #39                 // class net/minecraft/item/ItemStack
+        61: invokestatic  #340                // Method getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        64: areturn
+        65: aload_0
+        66: instanceof    #92                 // class java/util/List
+        69: ifeq          90
+        72: aload_0
+        73: checkcast     #92                 // class java/util/List
+        76: invokestatic  #342                // Method getOreDictEntryFromArray:(Ljava/util/List;)Lcrafttweaker/api/oredict/IOreDictEntry;
+        79: astore_1
+        80: aload_1
+        81: ifnonnull     88
+        84: getstatic     #348                // Field crafttweaker/api/item/IngredientUnknown.INSTANCE:Lcrafttweaker/api/item/IngredientUnknown;
+        87: areturn
+        88: aload_1
+        89: areturn
+        90: aload_0
+        91: instanceof    #279                // class net/minecraftforge/fluids/FluidStack
+        94: ifeq          109
+        97: new           #295                // class crafttweaker/mc1120/liquid/MCLiquidStack
+       100: dup
+       101: aload_0
+       102: checkcast     #279                // class net/minecraftforge/fluids/FluidStack
+       105: invokespecial #298                // Method crafttweaker/mc1120/liquid/MCLiquidStack."<init>":(Lnet/minecraftforge/fluids/FluidStack;)V
+       108: areturn
+       109: aload_0
+       110: instanceof    #350                // class net/minecraft/item/crafting/Ingredient
+       113: ifeq          220
+       116: aload_0
+       117: instanceof    #352                // class net/minecraftforge/oredict/OreIngredient
+       120: ifeq          131
+       123: aload_0
+       124: checkcast     #352                // class net/minecraftforge/oredict/OreIngredient
+       127: invokestatic  #355                // Method getOreDict:(Lnet/minecraftforge/oredict/OreIngredient;)Lcrafttweaker/api/oredict/IOreDictEntry;
+       130: areturn
+       131: aload_0
+       132: instanceof    #357                // class net/minecraftforge/common/crafting/CompoundIngredient
+       135: ifeq          177
+       138: aload_0
+       139: checkcast     #357                // class net/minecraftforge/common/crafting/CompoundIngredient
+       142: invokevirtual #361                // Method net/minecraftforge/common/crafting/CompoundIngredient.getChildren:()Ljava/util/Collection;
+       145: invokeinterface #367,  1          // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+       150: invokedynamic #384,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       155: invokeinterface #390,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       160: invokedynamic #400,  0            // InvokeDynamic #1:apply:()Ljava/util/function/IntFunction;
+       165: invokeinterface #404,  2          // InterfaceMethod java/util/stream/Stream.toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+       170: checkcast     #406                // class "[Lcrafttweaker/api/item/IIngredient;"
+       173: invokestatic  #410                // Method mergeIngredients:([Lcrafttweaker/api/item/IIngredient;)Lcrafttweaker/api/item/IIngredient;
+       176: areturn
+       177: aload_0
+       178: checkcast     #350                // class net/minecraft/item/crafting/Ingredient
+       181: getfield      #413                // Field net/minecraft/item/crafting/Ingredient.field_193371_b:[Lnet/minecraft/item/ItemStack;
+       184: astore_1
+       185: aload_0
+       186: getstatic     #417                // Field net/minecraft/item/crafting/Ingredient.field_193370_a:Lnet/minecraft/item/crafting/Ingredient;
+       189: if_acmpeq     210
+       192: aload_1
+       193: arraylength
+       194: ifle          210
+       197: aload_0
+       198: checkcast     #350                // class net/minecraft/item/crafting/Ingredient
+       201: getstatic     #43                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+       204: invokevirtual #420                // Method net/minecraft/item/crafting/Ingredient.apply:(Lnet/minecraft/item/ItemStack;)Z
+       207: ifeq          212
+       210: aconst_null
+       211: areturn
+       212: aload_1
+       213: invokestatic  #422                // Method getIItemStacks:([Lnet/minecraft/item/ItemStack;)[Lcrafttweaker/api/item/IItemStack;
+       216: invokestatic  #410                // Method mergeIngredients:([Lcrafttweaker/api/item/IIngredient;)Lcrafttweaker/api/item/IIngredient;
+       219: areturn
+       220: new           #73                 // class java/lang/IllegalArgumentException
+       223: dup
+       224: new           #51                 // class java/lang/StringBuilder
+       227: dup
+       228: invokespecial #52                 // Method java/lang/StringBuilder."<init>":()V
+       231: ldc_w         #424                // String Not a valid ingredient:
+       234: invokevirtual #58                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       237: aload_0
+       238: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       241: invokevirtual #65                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       244: invokespecial #75                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+       247: athrow
+
+  public static crafttweaker.api.item.IIngredient mergeIngredients(crafttweaker.api.item.IIngredient...);
+    descriptor: ([Lcrafttweaker/api/item/IIngredient;)Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: aload_0
+         1: ifnull        9
+         4: aload_0
+         5: arraylength
+         6: ifne          11
+         9: aconst_null
+        10: areturn
+        11: aload_0
+        12: invokestatic  #432                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+        15: invokedynamic #443,  0            // InvokeDynamic #2:test:()Ljava/util/function/Predicate;
+        20: invokeinterface #447,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        25: invokedynamic #452,  0            // InvokeDynamic #3:apply:()Ljava/util/function/IntFunction;
+        30: invokeinterface #404,  2          // InterfaceMethod java/util/stream/Stream.toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+        35: checkcast     #406                // class "[Lcrafttweaker/api/item/IIngredient;"
+        38: astore_1
+        39: aload_1
+        40: arraylength
+        41: ifne          46
+        44: aconst_null
+        45: areturn
+        46: aload_1
+        47: arraylength
+        48: iconst_1
+        49: if_icmpne     56
+        52: aload_1
+        53: iconst_0
+        54: aaload
+        55: areturn
+        56: new           #454                // class crafttweaker/api/item/IngredientOr
+        59: dup
+        60: aload_1
+        61: invokespecial #457                // Method crafttweaker/api/item/IngredientOr."<init>":([Lcrafttweaker/api/item/IIngredient;)V
+        64: areturn
+
+  public static net.minecraft.item.crafting.Ingredient getIngredient(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Lnet/minecraft/item/crafting/Ingredient;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: getstatic     #417                // Field net/minecraft/item/crafting/Ingredient.field_193370_a:Lnet/minecraft/item/crafting/Ingredient;
+         7: areturn
+         8: aload_0
+         9: instanceof    #330                // class crafttweaker/api/oredict/IOreDictEntry
+        12: ifeq          32
+        15: new           #352                // class net/minecraftforge/oredict/OreIngredient
+        18: dup
+        19: aload_0
+        20: checkcast     #330                // class crafttweaker/api/oredict/IOreDictEntry
+        23: invokeinterface #464,  1          // InterfaceMethod crafttweaker/api/oredict/IOreDictEntry.getName:()Ljava/lang/String;
+        28: invokespecial #465                // Method net/minecraftforge/oredict/OreIngredient."<init>":(Ljava/lang/String;)V
+        31: areturn
+        32: aload_0
+        33: instanceof    #45                 // class crafttweaker/api/item/IItemStack
+        36: ifeq          93
+        39: aload_0
+        40: checkcast     #45                 // class crafttweaker/api/item/IItemStack
+        43: invokeinterface #468,  1          // InterfaceMethod crafttweaker/api/item/IItemStack.hasTag:()Z
+        48: ifeq          75
+        51: aload_0
+        52: checkcast     #45                 // class crafttweaker/api/item/IItemStack
+        55: invokeinterface #471,  1          // InterfaceMethod crafttweaker/api/item/IItemStack.getMatchTagExact:()Z
+        60: ifeq          75
+        63: new           #9                  // class crafttweaker/api/minecraft/CraftTweakerMC$1
+        66: dup
+        67: aload_0
+        68: invokestatic  #473                // Method getItemStack:(Lcrafttweaker/api/item/IIngredient;)Lnet/minecraft/item/ItemStack;
+        71: invokespecial #474                // Method crafttweaker/api/minecraft/CraftTweakerMC$1."<init>":(Lnet/minecraft/item/ItemStack;)V
+        74: areturn
+        75: iconst_1
+        76: anewarray     #39                 // class net/minecraft/item/ItemStack
+        79: dup
+        80: iconst_0
+        81: aload_0
+        82: checkcast     #45                 // class crafttweaker/api/item/IItemStack
+        85: invokestatic  #108                // Method getItemStack:(Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/item/ItemStack;
+        88: aastore
+        89: invokestatic  #478                // Method net/minecraft/item/crafting/Ingredient.func_193369_a:([Lnet/minecraft/item/ItemStack;)Lnet/minecraft/item/crafting/Ingredient;
+        92: areturn
+        93: new           #480                // class crafttweaker/mc1120/item/VanillaIngredient
+        96: dup
+        97: aload_0
+        98: invokespecial #483                // Method crafttweaker/mc1120/item/VanillaIngredient."<init>":(Lcrafttweaker/api/item/IIngredient;)V
+       101: areturn
+
+  private static crafttweaker.api.oredict.IOreDictEntry getOreDict(net.minecraftforge.oredict.OreIngredient);
+    descriptor: (Lnet/minecraftforge/oredict/OreIngredient;)Lcrafttweaker/api/oredict/IOreDictEntry;
+    Code:
+         0: aload_0
+         1: invokestatic  #487                // Method crafttweaker/mc1120/oredict/MCOreDictEntry.getFromIngredient:(Lnet/minecraftforge/oredict/OreIngredient;)Lcrafttweaker/mc1120/oredict/MCOreDictEntry;
+         4: areturn
+
+  public static crafttweaker.api.world.IWorld getWorldByID(int);
+    descriptor: (I)Lcrafttweaker/api/world/IWorld;
+    Code:
+         0: new           #493                // class crafttweaker/mc1120/world/MCWorld
+         3: dup
+         4: iload_0
+         5: invokestatic  #499                // Method net/minecraftforge/common/DimensionManager.getWorld:(I)Lnet/minecraft/world/WorldServer;
+         8: invokespecial #502                // Method crafttweaker/mc1120/world/MCWorld."<init>":(Lnet/minecraft/world/World;)V
+        11: areturn
+
+  public static crafttweaker.api.world.IWorld getIWorld(net.minecraft.world.World);
+    descriptor: (Lnet/minecraft/world/World;)Lcrafttweaker/api/world/IWorld;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #493                // class crafttweaker/mc1120/world/MCWorld
+        11: dup
+        12: aload_0
+        13: invokespecial #502                // Method crafttweaker/mc1120/world/MCWorld."<init>":(Lnet/minecraft/world/World;)V
+        16: areturn
+
+  public static net.minecraft.world.World getWorld(crafttweaker.api.world.IWorld);
+    descriptor: (Lcrafttweaker/api/world/IWorld;)Lnet/minecraft/world/World;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #511,  1          // InterfaceMethod crafttweaker/api/world/IWorld.getInternal:()Ljava/lang/Object;
+        14: checkcast     #513                // class net/minecraft/world/World
+        17: areturn
+
+  public static boolean matches(crafttweaker.api.item.IItemStack, net.minecraft.item.ItemStack, boolean);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;Lnet/minecraft/item/ItemStack;Z)Z
+    Code:
+         0: getstatic     #43                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+         3: astore_3
+         4: aload_0
+         5: ifnull        31
+         8: aload_0
+         9: invokeinterface #49,  1           // InterfaceMethod crafttweaker/api/item/IItemStack.getInternal:()Ljava/lang/Object;
+        14: checkcast     #39                 // class net/minecraft/item/ItemStack
+        17: astore_3
+        18: aload_1
+        19: invokevirtual #519                // Method net/minecraft/item/ItemStack.func_77942_o:()Z
+        22: ifeq          31
+        25: aload_0
+        26: aload_1
+        27: invokestatic  #523                // Method matchesExact:(Lcrafttweaker/api/item/IItemStack;Lnet/minecraft/item/ItemStack;)Z
+        30: ireturn
+        31: aload_3
+        32: invokevirtual #118                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        35: ifne          113
+        38: aload_1
+        39: invokevirtual #118                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        42: ifne          113
+        45: aload_3
+        46: invokevirtual #527                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        49: aload_1
+        50: invokevirtual #527                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        53: if_acmpne     113
+        56: iload_2
+        57: ifne          71
+        60: aload_3
+        61: invokevirtual #530                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+        64: aload_1
+        65: invokevirtual #530                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+        68: if_icmplt     113
+        71: aload_1
+        72: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_77952_i:()I
+        75: sipush        32767
+        78: if_icmpeq     109
+        81: aload_1
+        82: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_77952_i:()I
+        85: aload_3
+        86: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_77952_i:()I
+        89: if_icmpeq     109
+        92: aload_1
+        93: invokevirtual #536                // Method net/minecraft/item/ItemStack.func_77981_g:()Z
+        96: ifne          113
+        99: aload_1
+       100: invokevirtual #527                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+       103: invokevirtual #539                // Method net/minecraft/item/Item.func_77645_m:()Z
+       106: ifne          113
+       109: iconst_1
+       110: goto          114
+       113: iconst_0
+       114: ireturn
+
+  public static boolean matches(crafttweaker.api.item.IItemStack, net.minecraft.item.ItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;Lnet/minecraft/item/ItemStack;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iconst_1
+         3: invokestatic  #544                // Method matches:(Lcrafttweaker/api/item/IItemStack;Lnet/minecraft/item/ItemStack;Z)Z
+         6: ireturn
+
+  public static boolean matchesExact(crafttweaker.api.item.IItemStack, net.minecraft.item.ItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;Lnet/minecraft/item/ItemStack;)Z
+    Code:
+         0: aload_0
+         1: invokestatic  #108                // Method getItemStack:(Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/item/ItemStack;
+         4: astore_2
+         5: aload_2
+         6: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+         9: ifnull        21
+        12: aload_1
+        13: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+        16: ifnonnull     21
+        19: iconst_0
+        20: ireturn
+        21: aload_2
+        22: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+        25: ifnonnull     37
+        28: aload_1
+        29: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+        32: ifnull        37
+        35: iconst_0
+        36: ireturn
+        37: aload_2
+        38: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+        41: ifnonnull     82
+        44: aload_1
+        45: invokevirtual #527                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        48: aload_2
+        49: invokevirtual #527                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        52: if_acmpne     80
+        55: aload_2
+        56: invokevirtual #551                // Method net/minecraft/item/ItemStack.func_77960_j:()I
+        59: sipush        32767
+        62: if_icmpeq     76
+        65: aload_1
+        66: invokevirtual #551                // Method net/minecraft/item/ItemStack.func_77960_j:()I
+        69: aload_2
+        70: invokevirtual #551                // Method net/minecraft/item/ItemStack.func_77960_j:()I
+        73: if_icmpne     80
+        76: iconst_1
+        77: goto          81
+        80: iconst_0
+        81: ireturn
+        82: aload_2
+        83: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+        86: invokevirtual #555                // Method net/minecraft/nbt/NBTTagCompound.func_150296_c:()Ljava/util/Set;
+        89: aload_1
+        90: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+        93: invokevirtual #555                // Method net/minecraft/nbt/NBTTagCompound.func_150296_c:()Ljava/util/Set;
+        96: invokeinterface #560,  2          // InterfaceMethod java/util/Set.equals:(Ljava/lang/Object;)Z
+       101: ifeq          166
+       104: aload_2
+       105: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+       108: invokevirtual #555                // Method net/minecraft/nbt/NBTTagCompound.func_150296_c:()Ljava/util/Set;
+       111: invokeinterface #564,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       116: astore_3
+       117: aload_3
+       118: invokeinterface #569,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       123: ifeq          166
+       126: aload_3
+       127: invokeinterface #572,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       132: checkcast     #336                // class java/lang/String
+       135: astore        4
+       137: aload_2
+       138: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+       141: aload         4
+       143: invokevirtual #576                // Method net/minecraft/nbt/NBTTagCompound.func_74781_a:(Ljava/lang/String;)Lnet/minecraft/nbt/NBTBase;
+       146: aload_1
+       147: invokevirtual #548                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+       150: aload         4
+       152: invokevirtual #576                // Method net/minecraft/nbt/NBTTagCompound.func_74781_a:(Ljava/lang/String;)Lnet/minecraft/nbt/NBTBase;
+       155: invokevirtual #579                // Method net/minecraft/nbt/NBTBase.equals:(Ljava/lang/Object;)Z
+       158: ifne          163
+       161: iconst_0
+       162: ireturn
+       163: goto          117
+       166: aload_1
+       167: invokevirtual #527                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+       170: aload_2
+       171: invokevirtual #527                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+       174: if_acmpne     202
+       177: aload_2
+       178: invokevirtual #551                // Method net/minecraft/item/ItemStack.func_77960_j:()I
+       181: sipush        32767
+       184: if_icmpeq     198
+       187: aload_1
+       188: invokevirtual #551                // Method net/minecraft/item/ItemStack.func_77960_j:()I
+       191: aload_2
+       192: invokevirtual #551                // Method net/minecraft/item/ItemStack.func_77960_j:()I
+       195: if_icmpne     202
+       198: iconst_1
+       199: goto          203
+       202: iconst_0
+       203: ireturn
+
+  public static crafttweaker.api.block.IBlockState getBlockState(net.minecraft.block.state.IBlockState);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;)Lcrafttweaker/api/block/IBlockState;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #584                // class crafttweaker/mc1120/block/MCBlockState
+        11: dup
+        12: aload_0
+        13: invokespecial #587                // Method crafttweaker/mc1120/block/MCBlockState."<init>":(Lnet/minecraft/block/state/IBlockState;)V
+        16: areturn
+
+  public static net.minecraft.block.state.IBlockState getBlockState(crafttweaker.api.block.IBlockState);
+    descriptor: (Lcrafttweaker/api/block/IBlockState;)Lnet/minecraft/block/state/IBlockState;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #592,  1          // InterfaceMethod crafttweaker/api/block/IBlockState.getInternal:()Ljava/lang/Object;
+        14: checkcast     #594                // class net/minecraft/block/state/IBlockState
+        17: areturn
+
+  public static crafttweaker.api.entity.IEntity getIEntity(net.minecraft.entity.Entity);
+    descriptor: (Lnet/minecraft/entity/Entity;)Lcrafttweaker/api/entity/IEntity;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: instanceof    #599                // class net/minecraft/entity/EntityLivingBase
+        10: ifeq          21
+        13: aload_0
+        14: checkcast     #599                // class net/minecraft/entity/EntityLivingBase
+        17: invokestatic  #603                // Method getIEntityLivingBase:(Lnet/minecraft/entity/EntityLivingBase;)Lcrafttweaker/api/entity/IEntityLivingBase;
+        20: areturn
+        21: aload_0
+        22: instanceof    #605                // class net/minecraft/entity/item/EntityItem
+        25: ifeq          40
+        28: new           #607                // class crafttweaker/mc1120/entity/MCEntityItem
+        31: dup
+        32: aload_0
+        33: checkcast     #605                // class net/minecraft/entity/item/EntityItem
+        36: invokespecial #610                // Method crafttweaker/mc1120/entity/MCEntityItem."<init>":(Lnet/minecraft/entity/item/EntityItem;)V
+        39: areturn
+        40: aload_0
+        41: instanceof    #612                // class net/minecraft/entity/item/EntityXPOrb
+        44: ifeq          59
+        47: new           #614                // class crafttweaker/mc1120/entity/MCEntityXp
+        50: dup
+        51: aload_0
+        52: checkcast     #612                // class net/minecraft/entity/item/EntityXPOrb
+        55: invokespecial #617                // Method crafttweaker/mc1120/entity/MCEntityXp."<init>":(Lnet/minecraft/entity/item/EntityXPOrb;)V
+        58: areturn
+        59: aload_0
+        60: instanceof    #619                // class net/minecraft/entity/projectile/EntityFishHook
+        63: ifeq          78
+        66: new           #621                // class crafttweaker/mc1120/entity/MCEntityFishHook
+        69: dup
+        70: aload_0
+        71: checkcast     #619                // class net/minecraft/entity/projectile/EntityFishHook
+        74: invokespecial #624                // Method crafttweaker/mc1120/entity/MCEntityFishHook."<init>":(Lnet/minecraft/entity/projectile/EntityFishHook;)V
+        77: areturn
+        78: aload_0
+        79: instanceof    #626                // class net/minecraft/entity/projectile/EntityArrow
+        82: ifeq          93
+        85: aload_0
+        86: checkcast     #626                // class net/minecraft/entity/projectile/EntityArrow
+        89: invokestatic  #630                // Method getIEntityArrow:(Lnet/minecraft/entity/projectile/EntityArrow;)Lcrafttweaker/api/entity/IEntityArrow;
+        92: areturn
+        93: aload_0
+        94: instanceof    #632                // class net/minecraft/entity/projectile/EntityThrowable
+        97: ifeq          112
+       100: new           #634                // class crafttweaker/mc1120/entity/MCEntityThrowable
+       103: dup
+       104: aload_0
+       105: checkcast     #632                // class net/minecraft/entity/projectile/EntityThrowable
+       108: invokespecial #637                // Method crafttweaker/mc1120/entity/MCEntityThrowable."<init>":(Lnet/minecraft/entity/projectile/EntityThrowable;)V
+       111: areturn
+       112: new           #639                // class crafttweaker/mc1120/entity/MCEntity
+       115: dup
+       116: aload_0
+       117: invokespecial #642                // Method crafttweaker/mc1120/entity/MCEntity."<init>":(Lnet/minecraft/entity/Entity;)V
+       120: areturn
+
+  public static crafttweaker.api.entity.IEntityXp getIEntityXp(net.minecraft.entity.item.EntityXPOrb);
+    descriptor: (Lnet/minecraft/entity/item/EntityXPOrb;)Lcrafttweaker/api/entity/IEntityXp;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #614                // class crafttweaker/mc1120/entity/MCEntityXp
+        11: dup
+        12: aload_0
+        13: invokespecial #617                // Method crafttweaker/mc1120/entity/MCEntityXp."<init>":(Lnet/minecraft/entity/item/EntityXPOrb;)V
+        16: areturn
+
+  public static crafttweaker.api.entity.IEntityItem getIEntityItem(net.minecraft.entity.item.EntityItem);
+    descriptor: (Lnet/minecraft/entity/item/EntityItem;)Lcrafttweaker/api/entity/IEntityItem;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #607                // class crafttweaker/mc1120/entity/MCEntityItem
+        11: dup
+        12: aload_0
+        13: invokespecial #610                // Method crafttweaker/mc1120/entity/MCEntityItem."<init>":(Lnet/minecraft/entity/item/EntityItem;)V
+        16: areturn
+
+  public static net.minecraft.entity.Entity getEntity(crafttweaker.api.entity.IEntity);
+    descriptor: (Lcrafttweaker/api/entity/IEntity;)Lnet/minecraft/entity/Entity;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #661,  1          // InterfaceMethod crafttweaker/api/entity/IEntity.getInternal:()Ljava/lang/Object;
+        14: checkcast     #663                // class net/minecraft/entity/Entity
+        17: areturn
+
+  public static crafttweaker.api.entity.IEntityLivingBase getIEntityLivingBase(net.minecraft.entity.EntityLivingBase);
+    descriptor: (Lnet/minecraft/entity/EntityLivingBase;)Lcrafttweaker/api/entity/IEntityLivingBase;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: instanceof    #666                // class net/minecraft/entity/player/EntityPlayer
+        10: ifeq          21
+        13: aload_0
+        14: checkcast     #666                // class net/minecraft/entity/player/EntityPlayer
+        17: invokestatic  #668                // Method getIPlayer:(Lnet/minecraft/entity/player/EntityPlayer;)Lcrafttweaker/api/player/IPlayer;
+        20: areturn
+        21: aload_0
+        22: instanceof    #670                // class net/minecraft/entity/EntityLiving
+        25: ifeq          36
+        28: aload_0
+        29: checkcast     #670                // class net/minecraft/entity/EntityLiving
+        32: invokestatic  #674                // Method getIEntityLiving:(Lnet/minecraft/entity/EntityLiving;)Lcrafttweaker/api/entity/IEntityLiving;
+        35: areturn
+        36: new           #676                // class crafttweaker/mc1120/entity/MCEntityLivingBase
+        39: dup
+        40: aload_0
+        41: invokespecial #679                // Method crafttweaker/mc1120/entity/MCEntityLivingBase."<init>":(Lnet/minecraft/entity/EntityLivingBase;)V
+        44: areturn
+
+  public static crafttweaker.api.entity.IEntityLiving getIEntityLiving(net.minecraft.entity.EntityLiving);
+    descriptor: (Lnet/minecraft/entity/EntityLiving;)Lcrafttweaker/api/entity/IEntityLiving;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: instanceof    #683                // class net/minecraft/entity/EntityCreature
+        10: ifeq          21
+        13: aload_0
+        14: checkcast     #683                // class net/minecraft/entity/EntityCreature
+        17: invokestatic  #687                // Method getIEntityCreature:(Lnet/minecraft/entity/EntityCreature;)Lcrafttweaker/api/entity/IEntityCreature;
+        20: areturn
+        21: new           #689                // class crafttweaker/mc1120/entity/MCEntityLiving
+        24: dup
+        25: aload_0
+        26: invokespecial #692                // Method crafttweaker/mc1120/entity/MCEntityLiving."<init>":(Lnet/minecraft/entity/EntityLiving;)V
+        29: areturn
+
+  public static crafttweaker.api.entity.IEntityCreature getIEntityCreature(net.minecraft.entity.EntityCreature);
+    descriptor: (Lnet/minecraft/entity/EntityCreature;)Lcrafttweaker/api/entity/IEntityCreature;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: instanceof    #696                // class net/minecraft/entity/EntityAgeable
+        10: ifeq          21
+        13: aload_0
+        14: checkcast     #696                // class net/minecraft/entity/EntityAgeable
+        17: invokestatic  #700                // Method getIEntityAgeable:(Lnet/minecraft/entity/EntityAgeable;)Lcrafttweaker/api/entity/IEntityAgeable;
+        20: areturn
+        21: aload_0
+        22: instanceof    #702                // class net/minecraft/entity/monster/EntityMob
+        25: ifeq          36
+        28: aload_0
+        29: checkcast     #702                // class net/minecraft/entity/monster/EntityMob
+        32: invokestatic  #706                // Method getIEntityMob:(Lnet/minecraft/entity/monster/EntityMob;)Lcrafttweaker/api/entity/IEntityMob;
+        35: areturn
+        36: new           #708                // class crafttweaker/mc1120/entity/MCEntityCreature
+        39: dup
+        40: aload_0
+        41: invokespecial #711                // Method crafttweaker/mc1120/entity/MCEntityCreature."<init>":(Lnet/minecraft/entity/EntityCreature;)V
+        44: areturn
+
+  public static crafttweaker.api.entity.IEntityAgeable getIEntityAgeable(net.minecraft.entity.EntityAgeable);
+    descriptor: (Lnet/minecraft/entity/EntityAgeable;)Lcrafttweaker/api/entity/IEntityAgeable;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: instanceof    #715                // class net/minecraft/entity/passive/EntityAnimal
+        10: ifeq          21
+        13: aload_0
+        14: checkcast     #715                // class net/minecraft/entity/passive/EntityAnimal
+        17: invokestatic  #719                // Method getIEntityAnimal:(Lnet/minecraft/entity/passive/EntityAnimal;)Lcrafttweaker/api/entity/IEntityAnimal;
+        20: areturn
+        21: new           #721                // class crafttweaker/mc1120/entity/MCEntityAgeable
+        24: dup
+        25: aload_0
+        26: invokespecial #724                // Method crafttweaker/mc1120/entity/MCEntityAgeable."<init>":(Lnet/minecraft/entity/EntityAgeable;)V
+        29: areturn
+
+  public static crafttweaker.api.entity.IEntityAnimal getIEntityAnimal(net.minecraft.entity.passive.EntityAnimal);
+    descriptor: (Lnet/minecraft/entity/passive/EntityAnimal;)Lcrafttweaker/api/entity/IEntityAnimal;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #728                // class crafttweaker/mc1120/entity/MCEntityAnimal
+        11: dup
+        12: aload_0
+        13: invokespecial #731                // Method crafttweaker/mc1120/entity/MCEntityAnimal."<init>":(Lnet/minecraft/entity/passive/EntityAnimal;)V
+        16: areturn
+
+  public static crafttweaker.api.entity.IEntityMob getIEntityMob(net.minecraft.entity.monster.EntityMob);
+    descriptor: (Lnet/minecraft/entity/monster/EntityMob;)Lcrafttweaker/api/entity/IEntityMob;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #737                // class crafttweaker/mc1120/entity/MCEntityMob
+        11: dup
+        12: aload_0
+        13: invokespecial #740                // Method crafttweaker/mc1120/entity/MCEntityMob."<init>":(Lnet/minecraft/entity/monster/EntityMob;)V
+        16: areturn
+
+  public static crafttweaker.api.world.IBlockPos getIBlockPos(net.minecraft.util.math.BlockPos);
+    descriptor: (Lnet/minecraft/util/math/BlockPos;)Lcrafttweaker/api/world/IBlockPos;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #748                // class crafttweaker/mc1120/world/MCBlockPos
+        11: dup
+        12: aload_0
+        13: invokespecial #751                // Method crafttweaker/mc1120/world/MCBlockPos."<init>":(Lnet/minecraft/util/math/BlockPos;)V
+        16: areturn
+
+  public static net.minecraft.util.math.BlockPos getBlockPos(crafttweaker.api.world.IBlockPos);
+    descriptor: (Lcrafttweaker/api/world/IBlockPos;)Lnet/minecraft/util/math/BlockPos;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #758,  1          // InterfaceMethod crafttweaker/api/world/IBlockPos.getInternal:()Ljava/lang/Object;
+        14: checkcast     #760                // class net/minecraft/util/math/BlockPos
+        17: areturn
+
+  public static crafttweaker.api.game.ITeam getITeam(net.minecraft.scoreboard.Team);
+    descriptor: (Lnet/minecraft/scoreboard/Team;)Lcrafttweaker/api/game/ITeam;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #765                // class crafttweaker/mc1120/game/MCTeam
+        11: dup
+        12: aload_0
+        13: invokespecial #768                // Method crafttweaker/mc1120/game/MCTeam."<init>":(Lnet/minecraft/scoreboard/Team;)V
+        16: areturn
+
+  public static net.minecraft.scoreboard.Team getTeam(crafttweaker.api.game.ITeam);
+    descriptor: (Lcrafttweaker/api/game/ITeam;)Lnet/minecraft/scoreboard/Team;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #775,  1          // InterfaceMethod crafttweaker/api/game/ITeam.getInternal:()Ljava/lang/Object;
+        14: checkcast     #777                // class net/minecraft/scoreboard/Team
+        17: areturn
+
+  public static crafttweaker.api.damage.IDamageSource getIDamageSource(net.minecraft.util.DamageSource);
+    descriptor: (Lnet/minecraft/util/DamageSource;)Lcrafttweaker/api/damage/IDamageSource;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #782                // class crafttweaker/mc1120/damage/MCDamageSource
+        11: dup
+        12: aload_0
+        13: invokespecial #785                // Method crafttweaker/mc1120/damage/MCDamageSource."<init>":(Lnet/minecraft/util/DamageSource;)V
+        16: areturn
+
+  public static net.minecraft.util.DamageSource getDamageSource(crafttweaker.api.damage.IDamageSource);
+    descriptor: (Lcrafttweaker/api/damage/IDamageSource;)Lnet/minecraft/util/DamageSource;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #792,  1          // InterfaceMethod crafttweaker/api/damage/IDamageSource.getInternal:()Ljava/lang/Object;
+        14: checkcast     #794                // class net/minecraft/util/DamageSource
+        17: areturn
+
+  public static crafttweaker.api.block.IMaterial getIMaterial(net.minecraft.block.material.Material);
+    descriptor: (Lnet/minecraft/block/material/Material;)Lcrafttweaker/api/block/IMaterial;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #799                // class crafttweaker/mc1120/block/MCMaterial
+        11: dup
+        12: aload_0
+        13: invokespecial #802                // Method crafttweaker/mc1120/block/MCMaterial."<init>":(Lnet/minecraft/block/material/Material;)V
+        16: areturn
+
+  public static net.minecraft.block.material.Material getMaterial(crafttweaker.api.block.IMaterial);
+    descriptor: (Lcrafttweaker/api/block/IMaterial;)Lnet/minecraft/block/material/Material;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #809,  1          // InterfaceMethod crafttweaker/api/block/IMaterial.getInternal:()Ljava/lang/Object;
+        14: checkcast     #811                // class net/minecraft/block/material/Material
+        17: areturn
+
+  public static net.minecraft.entity.passive.EntityAnimal getEntityAnimal(crafttweaker.api.entity.IEntityAnimal);
+    descriptor: (Lcrafttweaker/api/entity/IEntityAnimal;)Lnet/minecraft/entity/passive/EntityAnimal;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #815,  1          // InterfaceMethod crafttweaker/api/entity/IEntityAnimal.getInternal:()Ljava/lang/Object;
+        14: checkcast     #715                // class net/minecraft/entity/passive/EntityAnimal
+        17: areturn
+
+  public static crafttweaker.api.entity.IEntityEquipmentSlot getIEntityEquipmentSlot(net.minecraft.inventory.EntityEquipmentSlot);
+    descriptor: (Lnet/minecraft/inventory/EntityEquipmentSlot;)Lcrafttweaker/api/entity/IEntityEquipmentSlot;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #820                // class crafttweaker/mc1120/entity/MCEntityEquipmentSlot
+        11: dup
+        12: aload_0
+        13: invokespecial #823                // Method crafttweaker/mc1120/entity/MCEntityEquipmentSlot."<init>":(Lnet/minecraft/inventory/EntityEquipmentSlot;)V
+        16: areturn
+
+  public static net.minecraft.inventory.EntityEquipmentSlot getEntityEquipmentSlot(crafttweaker.api.entity.IEntityEquipmentSlot);
+    descriptor: (Lcrafttweaker/api/entity/IEntityEquipmentSlot;)Lnet/minecraft/inventory/EntityEquipmentSlot;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #830,  1          // InterfaceMethod crafttweaker/api/entity/IEntityEquipmentSlot.getInternal:()Ljava/lang/Object;
+        14: checkcast     #832                // class net/minecraft/inventory/EntityEquipmentSlot
+        17: areturn
+
+  public static net.minecraft.entity.EntityLivingBase getEntityLivingBase(crafttweaker.api.entity.IEntityLivingBase);
+    descriptor: (Lcrafttweaker/api/entity/IEntityLivingBase;)Lnet/minecraft/entity/EntityLivingBase;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #838,  1          // InterfaceMethod crafttweaker/api/entity/IEntityLivingBase.getInternal:()Ljava/lang/Object;
+        14: checkcast     #599                // class net/minecraft/entity/EntityLivingBase
+        17: areturn
+
+  public static crafttweaker.api.potions.IPotion getIPotion(net.minecraft.potion.Potion);
+    descriptor: (Lnet/minecraft/potion/Potion;)Lcrafttweaker/api/potions/IPotion;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #843                // class crafttweaker/mc1120/potions/MCPotion
+        11: dup
+        12: aload_0
+        13: invokespecial #846                // Method crafttweaker/mc1120/potions/MCPotion."<init>":(Lnet/minecraft/potion/Potion;)V
+        16: areturn
+
+  public static net.minecraft.potion.Potion getPotion(crafttweaker.api.potions.IPotion);
+    descriptor: (Lcrafttweaker/api/potions/IPotion;)Lnet/minecraft/potion/Potion;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #853,  1          // InterfaceMethod crafttweaker/api/potions/IPotion.getInternal:()Ljava/lang/Object;
+        14: checkcast     #855                // class net/minecraft/potion/Potion
+        17: areturn
+
+  public static crafttweaker.api.potions.IPotionEffect getIPotionEffect(net.minecraft.potion.PotionEffect);
+    descriptor: (Lnet/minecraft/potion/PotionEffect;)Lcrafttweaker/api/potions/IPotionEffect;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #860                // class crafttweaker/mc1120/potions/MCPotionEffect
+        11: dup
+        12: aload_0
+        13: invokespecial #863                // Method crafttweaker/mc1120/potions/MCPotionEffect."<init>":(Lnet/minecraft/potion/PotionEffect;)V
+        16: areturn
+
+  public static net.minecraft.potion.PotionEffect getPotionEffect(crafttweaker.api.potions.IPotionEffect);
+    descriptor: (Lcrafttweaker/api/potions/IPotionEffect;)Lnet/minecraft/potion/PotionEffect;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #870,  1          // InterfaceMethod crafttweaker/api/potions/IPotionEffect.getInternal:()Ljava/lang/Object;
+        14: checkcast     #872                // class net/minecraft/potion/PotionEffect
+        17: areturn
+
+  public static crafttweaker.api.item.IIngredient[] getIIngredients(java.util.List<net.minecraft.item.crafting.Ingredient>);
+    descriptor: (Ljava/util/List;)[Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: aload_0
+         1: ifnonnull     9
+         4: iconst_0
+         5: anewarray     #86                 // class crafttweaker/api/item/IIngredient
+         8: areturn
+         9: aload_0
+        10: invokeinterface #96,  1           // InterfaceMethod java/util/List.size:()I
+        15: anewarray     #86                 // class crafttweaker/api/item/IIngredient
+        18: astore_1
+        19: iconst_0
+        20: istore_2
+        21: iload_2
+        22: aload_1
+        23: arraylength
+        24: if_icmpge     46
+        27: aload_1
+        28: iload_2
+        29: aload_0
+        30: iload_2
+        31: invokeinterface #106,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        36: invokestatic  #377                // Method getIIngredient:(Ljava/lang/Object;)Lcrafttweaker/api/item/IIngredient;
+        39: aastore
+        40: iinc          2, 1
+        43: goto          21
+        46: aload_1
+        47: areturn
+
+  public static net.minecraft.entity.item.EntityItem getEntityItem(crafttweaker.api.entity.IEntityItem);
+    descriptor: (Lcrafttweaker/api/entity/IEntityItem;)Lnet/minecraft/entity/item/EntityItem;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #882,  1          // InterfaceMethod crafttweaker/api/entity/IEntityItem.getInternal:()Ljava/lang/Object;
+        14: checkcast     #605                // class net/minecraft/entity/item/EntityItem
+        17: areturn
+
+  public static crafttweaker.api.world.IRayTraceResult getIRayTraceResult(net.minecraft.util.math.RayTraceResult);
+    descriptor: (Lnet/minecraft/util/math/RayTraceResult;)Lcrafttweaker/api/world/IRayTraceResult;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #887                // class crafttweaker/mc1120/block/MCRayTraceResult
+        11: dup
+        12: aload_0
+        13: invokespecial #890                // Method crafttweaker/mc1120/block/MCRayTraceResult."<init>":(Lnet/minecraft/util/math/RayTraceResult;)V
+        16: areturn
+
+  public static net.minecraft.util.math.RayTraceResult getRayTraceResult(crafttweaker.api.world.IRayTraceResult);
+    descriptor: (Lcrafttweaker/api/world/IRayTraceResult;)Lnet/minecraft/util/math/RayTraceResult;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #897,  1          // InterfaceMethod crafttweaker/api/world/IRayTraceResult.getInternal:()Ljava/lang/Object;
+        14: checkcast     #899                // class net/minecraft/util/math/RayTraceResult
+        17: areturn
+
+  public static crafttweaker.api.container.IContainer getIContainer(net.minecraft.inventory.Container);
+    descriptor: (Lnet/minecraft/inventory/Container;)Lcrafttweaker/api/container/IContainer;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #904                // class crafttweaker/mc1120/container/MCContainer
+        11: dup
+        12: aload_0
+        13: invokespecial #907                // Method crafttweaker/mc1120/container/MCContainer."<init>":(Lnet/minecraft/inventory/Container;)V
+        16: areturn
+
+  public static net.minecraft.inventory.Container getContainer(crafttweaker.api.container.IContainer);
+    descriptor: (Lcrafttweaker/api/container/IContainer;)Lnet/minecraft/inventory/Container;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #914,  1          // InterfaceMethod crafttweaker/api/container/IContainer.getInternal:()Ljava/lang/Object;
+        14: checkcast     #916                // class net/minecraft/inventory/Container
+        17: areturn
+
+  public static crafttweaker.api.world.IFacing getIFacing(net.minecraft.util.EnumFacing);
+    descriptor: (Lnet/minecraft/util/EnumFacing;)Lcrafttweaker/api/world/IFacing;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #921                // class crafttweaker/mc1120/world/MCFacing
+        11: dup
+        12: aload_0
+        13: invokespecial #924                // Method crafttweaker/mc1120/world/MCFacing."<init>":(Lnet/minecraft/util/EnumFacing;)V
+        16: areturn
+
+  public static net.minecraft.creativetab.CreativeTabs getCreativeTabs(crafttweaker.api.creativetabs.ICreativeTab);
+    descriptor: (Lcrafttweaker/api/creativetabs/ICreativeTab;)Lnet/minecraft/creativetab/CreativeTabs;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #933,  1          // InterfaceMethod crafttweaker/api/creativetabs/ICreativeTab.getInternal:()Ljava/lang/Object;
+        14: checkcast     #935                // class net/minecraft/creativetab/CreativeTabs
+        17: areturn
+
+  public static net.minecraft.command.ICommandSender getICommandSender(crafttweaker.api.command.ICommandSender);
+    descriptor: (Lcrafttweaker/api/command/ICommandSender;)Lnet/minecraft/command/ICommandSender;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #942,  1          // InterfaceMethod crafttweaker/api/command/ICommandSender.getInternal:()Ljava/lang/Object;
+        14: checkcast     #944                // class net/minecraft/command/ICommandSender
+        17: areturn
+
+  public static crafttweaker.api.command.ICommandSender getICommandSender(net.minecraft.command.ICommandSender);
+    descriptor: (Lnet/minecraft/command/ICommandSender;)Lcrafttweaker/api/command/ICommandSender;
+    Code:
+         0: aload_0
+         1: instanceof    #663                // class net/minecraft/entity/Entity
+         4: ifeq          15
+         7: aload_0
+         8: checkcast     #663                // class net/minecraft/entity/Entity
+        11: invokestatic  #949                // Method getIEntity:(Lnet/minecraft/entity/Entity;)Lcrafttweaker/api/entity/IEntity;
+        14: areturn
+        15: aload_0
+        16: ifnonnull     23
+        19: aconst_null
+        20: goto          31
+        23: new           #951                // class crafttweaker/mc1120/command/MCCommandSender
+        26: dup
+        27: aload_0
+        28: invokespecial #954                // Method crafttweaker/mc1120/command/MCCommandSender."<init>":(Lnet/minecraft/command/ICommandSender;)V
+        31: areturn
+
+  public static crafttweaker.api.command.ICommand getICommand(net.minecraft.command.ICommand);
+    descriptor: (Lnet/minecraft/command/ICommand;)Lcrafttweaker/api/command/ICommand;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #959                // class crafttweaker/mc1120/command/MCCommand
+        11: dup
+        12: aload_0
+        13: invokespecial #962                // Method crafttweaker/mc1120/command/MCCommand."<init>":(Lnet/minecraft/command/ICommand;)V
+        16: areturn
+
+  public static net.minecraft.command.ICommand getICommand(crafttweaker.api.command.ICommand);
+    descriptor: (Lcrafttweaker/api/command/ICommand;)Lnet/minecraft/command/ICommand;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #968,  1          // InterfaceMethod crafttweaker/api/command/ICommand.getInternal:()Ljava/lang/Object;
+        14: checkcast     #970                // class net/minecraft/command/ICommand
+        17: areturn
+
+  public static net.minecraft.server.MinecraftServer getMCServer(crafttweaker.api.server.IServer);
+    descriptor: (Lcrafttweaker/api/server/IServer;)Lnet/minecraft/server/MinecraftServer;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #977,  1          // InterfaceMethod crafttweaker/api/server/IServer.getInternal:()Ljava/lang/Object;
+        14: checkcast     #979                // class net/minecraft/server/MinecraftServer
+        17: areturn
+
+  public static net.minecraft.util.math.Vec3d getVec3d(crafttweaker.api.world.IVector3d);
+    descriptor: (Lcrafttweaker/api/world/IVector3d;)Lnet/minecraft/util/math/Vec3d;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #986,  1          // InterfaceMethod crafttweaker/api/world/IVector3d.getInternal:()Ljava/lang/Object;
+        14: checkcast     #988                // class net/minecraft/util/math/Vec3d
+        17: areturn
+
+  public static crafttweaker.api.world.IVector3d getIVector3d(net.minecraft.util.math.Vec3d);
+    descriptor: (Lnet/minecraft/util/math/Vec3d;)Lcrafttweaker/api/world/IVector3d;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #994                // class crafttweaker/mc1120/world/MCVector3d
+        11: dup
+        12: aload_0
+        13: invokespecial #997                // Method crafttweaker/mc1120/world/MCVector3d."<init>":(Lnet/minecraft/util/math/Vec3d;)V
+        16: areturn
+
+  public static java.util.List<crafttweaker.api.item.IItemStack> getIItemStackList(java.util.List<net.minecraft.item.ItemStack>);
+    descriptor: (Ljava/util/List;)Ljava/util/List;
+    Code:
+         0: new           #1003               // class java/util/ArrayList
+         3: dup
+         4: invokespecial #1004               // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: ifnull        21
+        12: aload_0
+        13: invokeinterface #102,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        18: ifeq          23
+        21: aload_1
+        22: areturn
+        23: aload_0
+        24: invokeinterface #1005,  1         // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        29: astore_2
+        30: aload_2
+        31: invokeinterface #569,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        36: ifeq          72
+        39: aload_2
+        40: invokeinterface #572,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        45: checkcast     #39                 // class net/minecraft/item/ItemStack
+        48: astore_3
+        49: aload_3
+        50: invokestatic  #340                // Method getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        53: astore        4
+        55: aload         4
+        57: ifnull        69
+        60: aload_1
+        61: aload         4
+        63: invokeinterface #1008,  2         // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        68: pop
+        69: goto          30
+        72: aload_1
+        73: areturn
+
+  public static java.util.List<crafttweaker.api.item.IItemStack> getIItemStacks(java.util.Collection<net.minecraft.item.ItemStack>);
+    descriptor: (Ljava/util/Collection;)Ljava/util/List;
+    Code:
+         0: new           #1003               // class java/util/ArrayList
+         3: dup
+         4: invokespecial #1004               // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: ifnull        80
+        12: aload_0
+        13: invokeinterface #1010,  1         // InterfaceMethod java/util/Collection.isEmpty:()Z
+        18: ifne          80
+        21: aload_0
+        22: invokeinterface #1011,  1         // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        27: astore_2
+        28: aload_2
+        29: invokeinterface #569,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        34: ifeq          80
+        37: aload_2
+        38: invokeinterface #572,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        43: checkcast     #39                 // class net/minecraft/item/ItemStack
+        46: astore_3
+        47: aload_3
+        48: invokestatic  #340                // Method getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        51: astore        4
+        53: aload         4
+        55: ifnull        77
+        58: aload         4
+        60: invokeinterface #1012,  1         // InterfaceMethod crafttweaker/api/item/IItemStack.isEmpty:()Z
+        65: ifne          77
+        68: aload_1
+        69: aload         4
+        71: invokeinterface #1008,  2         // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        76: pop
+        77: goto          28
+        80: aload_1
+        81: areturn
+
+  public static java.util.List<crafttweaker.api.item.WeightedItemStack> getWeightedItemStackList(java.util.List<net.minecraft.item.ItemStack>);
+    descriptor: (Ljava/util/List;)Ljava/util/List;
+    Code:
+         0: new           #1003               // class java/util/ArrayList
+         3: dup
+         4: invokespecial #1004               // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: ifnull        21
+        12: aload_0
+        13: invokeinterface #102,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        18: ifeq          23
+        21: aload_1
+        22: areturn
+        23: aload_0
+        24: invokeinterface #1005,  1         // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        29: astore_2
+        30: aload_2
+        31: invokeinterface #569,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        36: ifeq          82
+        39: aload_2
+        40: invokeinterface #572,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        45: checkcast     #39                 // class net/minecraft/item/ItemStack
+        48: astore_3
+        49: aload_3
+        50: invokestatic  #340                // Method getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        53: astore        4
+        55: aload         4
+        57: ifnull        79
+        60: aload_1
+        61: new           #1018               // class crafttweaker/api/item/WeightedItemStack
+        64: dup
+        65: aload         4
+        67: ldc_w         #1019               // float 100.0f
+        70: invokespecial #1022               // Method crafttweaker/api/item/WeightedItemStack."<init>":(Lcrafttweaker/api/item/IItemStack;F)V
+        73: invokeinterface #1008,  2         // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        78: pop
+        79: goto          30
+        82: aload_1
+        83: areturn
+
+  public static net.minecraftforge.fluids.Fluid getFluid(crafttweaker.api.liquid.ILiquidDefinition);
+    descriptor: (Lcrafttweaker/api/liquid/ILiquidDefinition;)Lnet/minecraftforge/fluids/Fluid;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #1028,  1         // InterfaceMethod crafttweaker/api/liquid/ILiquidDefinition.getInternal:()Ljava/lang/Object;
+        14: checkcast     #1030               // class net/minecraftforge/fluids/Fluid
+        17: areturn
+
+  public static crafttweaker.api.liquid.ILiquidDefinition getILiquidDefinition(net.minecraftforge.fluids.Fluid);
+    descriptor: (Lnet/minecraftforge/fluids/Fluid;)Lcrafttweaker/api/liquid/ILiquidDefinition;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1036               // class crafttweaker/mc1120/liquid/MCLiquidDefinition
+        11: dup
+        12: aload_0
+        13: invokespecial #1039               // Method crafttweaker/mc1120/liquid/MCLiquidDefinition."<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+        16: areturn
+
+  public static net.minecraft.world.biome.Biome getBiome(crafttweaker.api.world.IBiome);
+    descriptor: (Lcrafttweaker/api/world/IBiome;)Lnet/minecraft/world/biome/Biome;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          47
+         8: aload_0
+         9: instanceof    #1045               // class crafttweaker/mc1120/world/MCBiome
+        12: ifeq          25
+        15: aload_0
+        16: checkcast     #1045               // class crafttweaker/mc1120/world/MCBiome
+        19: invokevirtual #1048               // Method crafttweaker/mc1120/world/MCBiome.getInternal:()Lnet/minecraft/world/biome/Biome;
+        22: goto          47
+        25: getstatic     #1054               // Field net/minecraft/world/biome/Biome.field_185377_q:Lnet/minecraft/util/registry/RegistryNamespaced;
+        28: new           #1056               // class net/minecraft/util/ResourceLocation
+        31: dup
+        32: aload_0
+        33: invokeinterface #1061,  1         // InterfaceMethod crafttweaker/api/world/IBiome.getId:()Ljava/lang/String;
+        38: invokespecial #1062               // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        41: invokevirtual #1067               // Method net/minecraft/util/registry/RegistryNamespaced.func_82594_a:(Ljava/lang/Object;)Ljava/lang/Object;
+        44: checkcast     #1050               // class net/minecraft/world/biome/Biome
+        47: areturn
+
+  public static crafttweaker.api.world.IExplosion getIExplosion(net.minecraft.world.Explosion);
+    descriptor: (Lnet/minecraft/world/Explosion;)Lcrafttweaker/api/world/IExplosion;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1073               // class crafttweaker/mc1120/world/MCExplosion
+        11: dup
+        12: aload_0
+        13: invokespecial #1076               // Method crafttweaker/mc1120/world/MCExplosion."<init>":(Lnet/minecraft/world/Explosion;)V
+        16: areturn
+
+  public static net.minecraft.world.Explosion getExplosion(crafttweaker.api.world.IExplosion);
+    descriptor: (Lcrafttweaker/api/world/IExplosion;)Lnet/minecraft/world/Explosion;
+    Code:
+         0: aload_0
+         1: instanceof    #1073               // class crafttweaker/mc1120/world/MCExplosion
+         4: ifeq          19
+         7: aload_0
+         8: invokeinterface #1083,  1         // InterfaceMethod crafttweaker/api/world/IExplosion.getInternal:()Ljava/lang/Object;
+        13: checkcast     #1085               // class net/minecraft/world/Explosion
+        16: goto          20
+        19: aconst_null
+        20: areturn
+
+  public static crafttweaker.api.entity.IEntityFishHook getIEntityFishHook(net.minecraft.entity.projectile.EntityFishHook);
+    descriptor: (Lnet/minecraft/entity/projectile/EntityFishHook;)Lcrafttweaker/api/entity/IEntityFishHook;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #621                // class crafttweaker/mc1120/entity/MCEntityFishHook
+        11: dup
+        12: aload_0
+        13: invokespecial #624                // Method crafttweaker/mc1120/entity/MCEntityFishHook."<init>":(Lnet/minecraft/entity/projectile/EntityFishHook;)V
+        16: areturn
+
+  public static net.minecraft.entity.ai.attributes.AttributeModifier getAttributeModifier(crafttweaker.api.entity.attribute.IEntityAttributeModifier);
+    descriptor: (Lcrafttweaker/api/entity/attribute/IEntityAttributeModifier;)Lnet/minecraft/entity/ai/attributes/AttributeModifier;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #1096,  1         // InterfaceMethod crafttweaker/api/entity/attribute/IEntityAttributeModifier.getInternal:()Ljava/lang/Object;
+        14: checkcast     #1098               // class net/minecraft/entity/ai/attributes/AttributeModifier
+        17: areturn
+
+  public static crafttweaker.api.entity.attribute.IEntityAttributeModifier getIEntityAttributeModifier(net.minecraft.entity.ai.attributes.AttributeModifier);
+    descriptor: (Lnet/minecraft/entity/ai/attributes/AttributeModifier;)Lcrafttweaker/api/entity/attribute/IEntityAttributeModifier;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1104               // class crafttweaker/mc1120/entity/attribute/MCEntityAttributeModifier
+        11: dup
+        12: aload_0
+        13: invokespecial #1107               // Method crafttweaker/mc1120/entity/attribute/MCEntityAttributeModifier."<init>":(Lnet/minecraft/entity/ai/attributes/AttributeModifier;)V
+        16: areturn
+
+  public static crafttweaker.api.entity.IEntityArrow getIEntityArrow(net.minecraft.entity.projectile.EntityArrow);
+    descriptor: (Lnet/minecraft/entity/projectile/EntityArrow;)Lcrafttweaker/api/entity/IEntityArrow;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: instanceof    #1110               // class net/minecraft/entity/projectile/EntityTippedArrow
+        10: ifeq          25
+        13: new           #1112               // class crafttweaker/mc1120/entity/MCEntityArrowTipped
+        16: dup
+        17: aload_0
+        18: checkcast     #1110               // class net/minecraft/entity/projectile/EntityTippedArrow
+        21: invokespecial #1115               // Method crafttweaker/mc1120/entity/MCEntityArrowTipped."<init>":(Lnet/minecraft/entity/projectile/EntityTippedArrow;)V
+        24: areturn
+        25: new           #1117               // class crafttweaker/mc1120/entity/MCEntityArrow
+        28: dup
+        29: aload_0
+        30: invokespecial #1120               // Method crafttweaker/mc1120/entity/MCEntityArrow."<init>":(Lnet/minecraft/entity/projectile/EntityArrow;)V
+        33: areturn
+
+  public static crafttweaker.api.entity.IEntityArrowTipped getIEntityArrowTipped(net.minecraft.entity.projectile.EntityTippedArrow);
+    descriptor: (Lnet/minecraft/entity/projectile/EntityTippedArrow;)Lcrafttweaker/api/entity/IEntityArrowTipped;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1112               // class crafttweaker/mc1120/entity/MCEntityArrowTipped
+        11: dup
+        12: aload_0
+        13: invokespecial #1115               // Method crafttweaker/mc1120/entity/MCEntityArrowTipped."<init>":(Lnet/minecraft/entity/projectile/EntityTippedArrow;)V
+        16: areturn
+
+  public static crafttweaker.api.entity.IEntityThrowable getIEntityThrowable(net.minecraft.entity.projectile.EntityThrowable);
+    descriptor: (Lnet/minecraft/entity/projectile/EntityThrowable;)Lcrafttweaker/api/entity/IEntityThrowable;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #634                // class crafttweaker/mc1120/entity/MCEntityThrowable
+        11: dup
+        12: aload_0
+        13: invokespecial #637                // Method crafttweaker/mc1120/entity/MCEntityThrowable."<init>":(Lnet/minecraft/entity/projectile/EntityThrowable;)V
+        16: areturn
+
+  public static crafttweaker.api.potions.IPotionEffect[] getIPotionEffects(java.util.List<net.minecraft.potion.PotionEffect>);
+    descriptor: (Ljava/util/List;)[Lcrafttweaker/api/potions/IPotionEffect;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: invokeinterface #96,  1           // InterfaceMethod java/util/List.size:()I
+        12: anewarray     #865                // class crafttweaker/api/potions/IPotionEffect
+        15: astore_1
+        16: iconst_0
+        17: istore_2
+        18: iload_2
+        19: aload_1
+        20: arraylength
+        21: if_icmpge     56
+        24: aload_0
+        25: iload_2
+        26: invokeinterface #106,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        31: checkcast     #872                // class net/minecraft/potion/PotionEffect
+        34: astore_3
+        35: aload_3
+        36: ifnull        50
+        39: aload_1
+        40: iload_2
+        41: new           #860                // class crafttweaker/mc1120/potions/MCPotionEffect
+        44: dup
+        45: aload_3
+        46: invokespecial #863                // Method crafttweaker/mc1120/potions/MCPotionEffect."<init>":(Lnet/minecraft/potion/PotionEffect;)V
+        49: aastore
+        50: iinc          2, 1
+        53: goto          18
+        56: aload_1
+        57: areturn
+
+  public static net.minecraft.potion.PotionType getPotionType(crafttweaker.api.potions.IPotionType);
+    descriptor: (Lcrafttweaker/api/potions/IPotionType;)Lnet/minecraft/potion/PotionType;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #1142,  1         // InterfaceMethod crafttweaker/api/potions/IPotionType.getInternal:()Ljava/lang/Object;
+        14: checkcast     #1144               // class net/minecraft/potion/PotionType
+        17: areturn
+
+  public static crafttweaker.api.potions.IPotionType getIPotionType(net.minecraft.potion.PotionType);
+    descriptor: (Lnet/minecraft/potion/PotionType;)Lcrafttweaker/api/potions/IPotionType;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1150               // class crafttweaker/mc1120/potions/MCPotionType
+        11: dup
+        12: aload_0
+        13: invokespecial #1153               // Method crafttweaker/mc1120/potions/MCPotionType."<init>":(Lnet/minecraft/potion/PotionType;)V
+        16: areturn
+
+  public static net.minecraft.util.math.AxisAlignedBB getAxisAlignedBB(crafttweaker.api.util.IAxisAlignedBB);
+    descriptor: (Lcrafttweaker/api/util/IAxisAlignedBB;)Lnet/minecraft/util/math/AxisAlignedBB;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #1159,  1         // InterfaceMethod crafttweaker/api/util/IAxisAlignedBB.getInternal:()Ljava/lang/Object;
+        14: checkcast     #1161               // class net/minecraft/util/math/AxisAlignedBB
+        17: areturn
+
+  public static crafttweaker.api.util.IAxisAlignedBB getIAxisAlignedBB(net.minecraft.util.math.AxisAlignedBB);
+    descriptor: (Lnet/minecraft/util/math/AxisAlignedBB;)Lcrafttweaker/api/util/IAxisAlignedBB;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1167               // class crafttweaker/mc1120/util/MCAxisAlignedBB
+        11: dup
+        12: aload_0
+        13: invokespecial #1170               // Method crafttweaker/mc1120/util/MCAxisAlignedBB."<init>":(Lnet/minecraft/util/math/AxisAlignedBB;)V
+        16: areturn
+
+  public static crafttweaker.api.entity.attribute.IEntityAttribute getIEntityAttribute(net.minecraft.entity.ai.attributes.IAttribute);
+    descriptor: (Lnet/minecraft/entity/ai/attributes/IAttribute;)Lcrafttweaker/api/entity/attribute/IEntityAttribute;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1175               // class crafttweaker/mc1120/entity/attribute/MCEntityAttribute
+        11: dup
+        12: aload_0
+        13: invokespecial #1178               // Method crafttweaker/mc1120/entity/attribute/MCEntityAttribute."<init>":(Lnet/minecraft/entity/ai/attributes/IAttribute;)V
+        16: areturn
+
+  public static crafttweaker.api.entity.attribute.IEntityAttributeInstance getIEntityAttributeInstance(net.minecraft.entity.ai.attributes.IAttributeInstance);
+    descriptor: (Lnet/minecraft/entity/ai/attributes/IAttributeInstance;)Lcrafttweaker/api/entity/attribute/IEntityAttributeInstance;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1186               // class crafttweaker/mc1120/entity/attribute/MCEntityAttributeInstance
+        11: dup
+        12: aload_0
+        13: invokespecial #1189               // Method crafttweaker/mc1120/entity/attribute/MCEntityAttributeInstance."<init>":(Lnet/minecraft/entity/ai/attributes/IAttributeInstance;)V
+        16: areturn
+
+  public static net.minecraft.util.EnumHand getHand(crafttweaker.api.entity.IEntityEquipmentSlot);
+    descriptor: (Lcrafttweaker/api/entity/IEntityEquipmentSlot;)Lnet/minecraft/util/EnumHand;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: getstatic     #1198               // Field crafttweaker/api/minecraft/CraftTweakerMC$2.$SwitchMap$net$minecraft$inventory$EntityEquipmentSlot:[I
+         9: aload_0
+        10: invokestatic  #1200               // Method getEntityEquipmentSlot:(Lcrafttweaker/api/entity/IEntityEquipmentSlot;)Lnet/minecraft/inventory/EntityEquipmentSlot;
+        13: invokevirtual #1203               // Method net/minecraft/inventory/EntityEquipmentSlot.ordinal:()I
+        16: iaload
+        17: lookupswitch  { // 2
+                       1: 44
+                       2: 48
+                 default: 52
+            }
+        44: getstatic     #1209               // Field net/minecraft/util/EnumHand.MAIN_HAND:Lnet/minecraft/util/EnumHand;
+        47: areturn
+        48: getstatic     #1212               // Field net/minecraft/util/EnumHand.OFF_HAND:Lnet/minecraft/util/EnumHand;
+        51: areturn
+        52: aconst_null
+        53: areturn
+
+  public static crafttweaker.api.entity.IEntityEquipmentSlot getIEntityEquipmentSlot(net.minecraft.util.EnumHand);
+    descriptor: (Lnet/minecraft/util/EnumHand;)Lcrafttweaker/api/entity/IEntityEquipmentSlot;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: getstatic     #1217               // Field crafttweaker/api/minecraft/CraftTweakerMC$2.$SwitchMap$net$minecraft$util$EnumHand:[I
+         9: aload_0
+        10: invokevirtual #1218               // Method net/minecraft/util/EnumHand.ordinal:()I
+        13: iaload
+        14: lookupswitch  { // 2
+                       1: 40
+                       2: 44
+                 default: 48
+            }
+        40: invokestatic  #1224               // Method crafttweaker/mc1120/entity/expand/ExpandEntityEquipmentSlot.mainHand:()Lcrafttweaker/api/entity/IEntityEquipmentSlot;
+        43: areturn
+        44: invokestatic  #1227               // Method crafttweaker/mc1120/entity/expand/ExpandEntityEquipmentSlot.offhand:()Lcrafttweaker/api/entity/IEntityEquipmentSlot;
+        47: areturn
+        48: aconst_null
+        49: areturn
+
+  public static net.minecraft.util.EnumFacing getFacing(crafttweaker.api.world.IFacing);
+    descriptor: (Lcrafttweaker/api/world/IFacing;)Lnet/minecraft/util/EnumFacing;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #1230,  1         // InterfaceMethod crafttweaker/api/world/IFacing.getInternal:()Ljava/lang/Object;
+        14: checkcast     #1232               // class net/minecraft/util/EnumFacing
+        17: areturn
+
+  public static net.minecraft.item.Item getItem(crafttweaker.api.item.IItemDefinition);
+    descriptor: (Lcrafttweaker/api/item/IItemDefinition;)Lnet/minecraft/item/Item;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #1239,  1         // InterfaceMethod crafttweaker/api/item/IItemDefinition.getInternal:()Ljava/lang/Object;
+        14: checkcast     #338                // class net/minecraft/item/Item
+        17: areturn
+
+  public static net.minecraftforge.common.BiomeDictionary$Type getBiomeType(crafttweaker.api.world.IBiomeType);
+    descriptor: (Lcrafttweaker/api/world/IBiomeType;)Lnet/minecraftforge/common/BiomeDictionary$Type;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #1246,  1         // InterfaceMethod crafttweaker/api/world/IBiomeType.getInternal:()Ljava/lang/Object;
+        14: checkcast     #11                 // class net/minecraftforge/common/BiomeDictionary$Type
+        17: areturn
+
+  public static crafttweaker.api.text.IStyle getIStyle(net.minecraft.util.text.Style);
+    descriptor: (Lnet/minecraft/util/text/Style;)Lcrafttweaker/api/text/IStyle;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1252               // class crafttweaker/mc1120/text/MCStyle
+        11: dup
+        12: aload_0
+        13: invokespecial #1255               // Method crafttweaker/mc1120/text/MCStyle."<init>":(Lnet/minecraft/util/text/Style;)V
+        16: areturn
+
+  public static net.minecraft.util.text.Style getStyle(crafttweaker.api.text.IStyle);
+    descriptor: (Lcrafttweaker/api/text/IStyle;)Lnet/minecraft/util/text/Style;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #1262,  1         // InterfaceMethod crafttweaker/api/text/IStyle.getInternal:()Ljava/lang/Object;
+        14: checkcast     #1264               // class net/minecraft/util/text/Style
+        17: areturn
+
+  public static crafttweaker.api.text.ITextComponent getITextComponent(net.minecraft.util.text.ITextComponent);
+    descriptor: (Lnet/minecraft/util/text/ITextComponent;)Lcrafttweaker/api/text/ITextComponent;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: new           #1269               // class crafttweaker/mc1120/text/MCTextComponent
+        11: dup
+        12: aload_0
+        13: invokespecial #1272               // Method crafttweaker/mc1120/text/MCTextComponent."<init>":(Lnet/minecraft/util/text/ITextComponent;)V
+        16: areturn
+
+  public static net.minecraft.util.text.ITextComponent getITextComponent(crafttweaker.api.text.ITextComponent);
+    descriptor: (Lcrafttweaker/api/text/ITextComponent;)Lnet/minecraft/util/text/ITextComponent;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          17
+         8: aload_0
+         9: invokeinterface #1278,  1         // InterfaceMethod crafttweaker/api/text/ITextComponent.getInternal:()Ljava/lang/Object;
+        14: checkcast     #1280               // class net/minecraft/util/text/ITextComponent
+        17: areturn
+
+  private static crafttweaker.api.item.IIngredient[] lambda$mergeIngredients$2(int);
+    descriptor: (I)[Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: iload_0
+         1: anewarray     #86                 // class crafttweaker/api/item/IIngredient
+         4: areturn
+
+  private static boolean lambda$mergeIngredients$1(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Z
+    Code:
+         0: aload_0
+         1: getstatic     #348                // Field crafttweaker/api/item/IngredientUnknown.INSTANCE:Lcrafttweaker/api/item/IngredientUnknown;
+         4: if_acmpeq     11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  private static crafttweaker.api.item.IIngredient[] lambda$getIIngredient$0(int);
+    descriptor: (I)[Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: iload_0
+         1: anewarray     #86                 // class crafttweaker/api/item/IIngredient
+         4: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #305                // class java/util/HashMap
+         3: dup
+         4: invokespecial #1284               // Method java/util/HashMap."<init>":()V
+         7: putstatic     #1286               // Field creativeTabs:Ljava/util/Map;
+        10: new           #305                // class java/util/HashMap
+        13: dup
+        14: invokespecial #1284               // Method java/util/HashMap."<init>":()V
+        17: putstatic     #219                // Field blockDefinitions:Ljava/util/Map;
+        20: new           #305                // class java/util/HashMap
+        23: dup
+        24: invokespecial #1284               // Method java/util/HashMap."<init>":()V
+        27: putstatic     #303                // Field oreDictArrays:Ljava/util/HashMap;
+        30: getstatic     #1054               // Field net/minecraft/world/biome/Biome.field_185377_q:Lnet/minecraft/util/registry/RegistryNamespaced;
+        33: invokevirtual #1289               // Method net/minecraft/util/registry/RegistryNamespaced.func_148742_b:()Ljava/util/Set;
+        36: invokeinterface #1290,  1         // InterfaceMethod java/util/Set.size:()I
+        41: anewarray     #1058               // class crafttweaker/api/world/IBiome
+        44: putstatic     #1292               // Field biomes:[Lcrafttweaker/api/world/IBiome;
+        47: iconst_0
+        48: istore_0
+        49: iload_0
+        50: getstatic     #1054               // Field net/minecraft/world/biome/Biome.field_185377_q:Lnet/minecraft/util/registry/RegistryNamespaced;
+        53: invokevirtual #1289               // Method net/minecraft/util/registry/RegistryNamespaced.func_148742_b:()Ljava/util/Set;
+        56: invokeinterface #1290,  1         // InterfaceMethod java/util/Set.size:()I
+        61: if_icmpge     102
+        64: getstatic     #1054               // Field net/minecraft/world/biome/Biome.field_185377_q:Lnet/minecraft/util/registry/RegistryNamespaced;
+        67: iload_0
+        68: invokevirtual #1295               // Method net/minecraft/util/registry/RegistryNamespaced.func_148754_a:(I)Ljava/lang/Object;
+        71: ifnull        96
+        74: getstatic     #1292               // Field biomes:[Lcrafttweaker/api/world/IBiome;
+        77: iload_0
+        78: new           #1045               // class crafttweaker/mc1120/world/MCBiome
+        81: dup
+        82: getstatic     #1054               // Field net/minecraft/world/biome/Biome.field_185377_q:Lnet/minecraft/util/registry/RegistryNamespaced;
+        85: iload_0
+        86: invokevirtual #1295               // Method net/minecraft/util/registry/RegistryNamespaced.func_148754_a:(I)Ljava/lang/Object;
+        89: checkcast     #1050               // class net/minecraft/world/biome/Biome
+        92: invokespecial #1298               // Method crafttweaker/mc1120/world/MCBiome."<init>":(Lnet/minecraft/world/biome/Biome;)V
+        95: aastore
+        96: iinc          0, 1
+        99: goto          49
+       102: getstatic     #1302               // Field net/minecraft/creativetab/CreativeTabs.field_78032_a:[Lnet/minecraft/creativetab/CreativeTabs;
+       105: astore_0
+       106: aload_0
+       107: arraylength
+       108: istore_1
+       109: iconst_0
+       110: istore_2
+       111: iload_2
+       112: iload_1
+       113: if_icmpge     160
+       116: aload_0
+       117: iload_2
+       118: aaload
+       119: astore_3
+       120: aload_3
+       121: ifnonnull     127
+       124: goto          154
+       127: aload_3
+       128: getfield      #1306               // Field net/minecraft/creativetab/CreativeTabs.field_78034_o:Ljava/lang/String;
+       131: astore        4
+       133: getstatic     #1286               // Field creativeTabs:Ljava/util/Map;
+       136: aload         4
+       138: new           #1308               // class crafttweaker/mc1120/creativetabs/MCCreativeTab
+       141: dup
+       142: aload_3
+       143: aload         4
+       145: invokespecial #1311               // Method crafttweaker/mc1120/creativetabs/MCCreativeTab."<init>":(Lnet/minecraft/creativetab/CreativeTabs;Ljava/lang/String;)V
+       148: invokeinterface #234,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       153: pop
+       154: iinc          2, 1
+       157: goto          111
+       160: return
+}

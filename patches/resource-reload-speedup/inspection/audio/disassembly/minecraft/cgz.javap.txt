@@ -1,0 +1,692 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: cgz
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class cgz<T> {
+  private static final boolean b;
+    descriptor: Z
+
+  private static final boolean c;
+    descriptor: Z
+
+  private static final org.apache.logging.log4j.Logger d;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  protected final java.util.List<T> a;
+    descriptor: Ljava/util/List;
+
+  private final it.unimi.dsi.fastutil.ints.IntList e;
+    descriptor: Lit/unimi/dsi/fastutil/ints/IntList;
+
+  private final it.unimi.dsi.fastutil.ints.IntList f;
+    descriptor: Lit/unimi/dsi/fastutil/ints/IntList;
+
+  private it.unimi.dsi.fastutil.ints.IntList g;
+    descriptor: Lit/unimi/dsi/fastutil/ints/IntList;
+
+  private it.unimi.dsi.fastutil.ints.IntList h;
+    descriptor: Lit/unimi/dsi/fastutil/ints/IntList;
+
+  private int i;
+    descriptor: I
+
+  public cgz();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #32                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #38                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+       8: putfield      #40                 // Field a:Ljava/util/List;
+      11: aload_0
+      12: new           #42                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+      15: dup
+      16: invokespecial #43                 // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":()V
+      19: putfield      #45                 // Field e:Lit/unimi/dsi/fastutil/ints/IntList;
+      22: aload_0
+      23: new           #42                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+      26: dup
+      27: invokespecial #43                 // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":()V
+      30: putfield      #47                 // Field f:Lit/unimi/dsi/fastutil/ints/IntList;
+      33: aload_0
+      34: new           #42                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+      37: dup
+      38: invokespecial #43                 // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":()V
+      41: putfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+      44: aload_0
+      45: new           #42                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+      48: dup
+      49: invokespecial #43                 // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":()V
+      52: putfield      #51                 // Field h:Lit/unimi/dsi/fastutil/ints/IntList;
+      55: return
+
+  public void a(T, java.lang.String);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #57                 // Field i:I
+       5: aload_2
+       6: invokevirtual #63                 // Method java/lang/String.length:()I
+       9: invokestatic  #69                 // Method java/lang/Math.max:(II)I
+      12: putfield      #57                 // Field i:I
+      15: aload_0
+      16: getfield      #40                 // Field a:Ljava/util/List;
+      19: invokeinterface #74,  1           // InterfaceMethod java/util/List.size:()I
+      24: istore_3
+      25: aload_0
+      26: getfield      #40                 // Field a:Ljava/util/List;
+      29: aload_1
+      30: invokeinterface #78,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      35: pop
+      36: aload_0
+      37: getfield      #47                 // Field f:Lit/unimi/dsi/fastutil/ints/IntList;
+      40: aload_0
+      41: getfield      #45                 // Field e:Lit/unimi/dsi/fastutil/ints/IntList;
+      44: invokeinterface #81,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+      49: invokeinterface #84,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+      54: pop
+      55: iconst_0
+      56: istore        4
+      58: iload         4
+      60: aload_2
+      61: invokevirtual #63                 // Method java/lang/String.length:()I
+      64: if_icmpge     112
+      67: aload_0
+      68: getfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+      71: iload_3
+      72: invokeinterface #84,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+      77: pop
+      78: aload_0
+      79: getfield      #51                 // Field h:Lit/unimi/dsi/fastutil/ints/IntList;
+      82: iload         4
+      84: invokeinterface #84,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+      89: pop
+      90: aload_0
+      91: getfield      #45                 // Field e:Lit/unimi/dsi/fastutil/ints/IntList;
+      94: aload_2
+      95: iload         4
+      97: invokevirtual #88                 // Method java/lang/String.charAt:(I)C
+     100: invokeinterface #84,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+     105: pop
+     106: iinc          4, 1
+     109: goto          58
+     112: aload_0
+     113: getfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+     116: iload_3
+     117: invokeinterface #84,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+     122: pop
+     123: aload_0
+     124: getfield      #51                 // Field h:Lit/unimi/dsi/fastutil/ints/IntList;
+     127: aload_2
+     128: invokevirtual #63                 // Method java/lang/String.length:()I
+     131: invokeinterface #84,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+     136: pop
+     137: aload_0
+     138: getfield      #45                 // Field e:Lit/unimi/dsi/fastutil/ints/IntList;
+     141: iconst_m1
+     142: invokeinterface #84,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+     147: pop
+     148: return
+
+  public void a();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #45                 // Field e:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: invokeinterface #81,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+       9: istore_1
+      10: iload_1
+      11: newarray       int
+      13: astore_2
+      14: iload_1
+      15: newarray       int
+      17: astore_3
+      18: iload_1
+      19: newarray       int
+      21: astore        4
+      23: iload_1
+      24: newarray       int
+      26: astore        5
+      28: new           #8                  // class cgz$1
+      31: dup
+      32: aload_0
+      33: aload_3
+      34: aload         4
+      36: invokespecial #95                 // Method cgz$1."<init>":(Lcgz;[I[I)V
+      39: astore        6
+      41: aload_3
+      42: aload         4
+      44: aload         5
+      46: invokedynamic #112,  0            // InvokeDynamic #0:swap:([I[I[I)Lit/unimi/dsi/fastutil/Swapper;
+      51: astore        7
+      53: iconst_0
+      54: istore        8
+      56: iload         8
+      58: iload_1
+      59: if_icmpge     83
+      62: aload_2
+      63: iload         8
+      65: aload_0
+      66: getfield      #45                 // Field e:Lit/unimi/dsi/fastutil/ints/IntList;
+      69: iload         8
+      71: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      76: iastore
+      77: iinc          8, 1
+      80: goto          56
+      83: iconst_1
+      84: istore        8
+      86: iload_1
+      87: aload_0
+      88: getfield      #57                 // Field i:I
+      91: invokestatic  #123                // Method java/lang/Math.min:(II)I
+      94: istore        9
+      96: iload         8
+      98: iconst_2
+      99: imul
+     100: iload         9
+     102: if_icmpge     255
+     105: iconst_0
+     106: istore        10
+     108: iload         10
+     110: iload_1
+     111: if_icmpge     161
+     114: aload_3
+     115: iload         10
+     117: aload_2
+     118: iload         10
+     120: iaload
+     121: iastore
+     122: aload         4
+     124: iload         10
+     126: iload         10
+     128: iload         8
+     130: iadd
+     131: iload_1
+     132: if_icmpge     145
+     135: aload_2
+     136: iload         10
+     138: iload         8
+     140: iadd
+     141: iaload
+     142: goto          147
+     145: bipush        -2
+     147: iastore
+     148: aload         5
+     150: iload         10
+     152: iload         10
+     154: iastore
+     155: iinc          10, 1
+     158: goto          108
+     161: iconst_0
+     162: iload_1
+     163: aload         6
+     165: aload         7
+     167: invokestatic  #129                // Method it/unimi/dsi/fastutil/Arrays.quickSort:(IILit/unimi/dsi/fastutil/ints/IntComparator;Lit/unimi/dsi/fastutil/Swapper;)V
+     170: iconst_0
+     171: istore        10
+     173: iload         10
+     175: iload_1
+     176: if_icmpge     246
+     179: iload         10
+     181: ifle          231
+     184: aload_3
+     185: iload         10
+     187: iaload
+     188: aload_3
+     189: iload         10
+     191: iconst_1
+     192: isub
+     193: iaload
+     194: if_icmpne     231
+     197: aload         4
+     199: iload         10
+     201: iaload
+     202: aload         4
+     204: iload         10
+     206: iconst_1
+     207: isub
+     208: iaload
+     209: if_icmpne     231
+     212: aload_2
+     213: aload         5
+     215: iload         10
+     217: iaload
+     218: aload_2
+     219: aload         5
+     221: iload         10
+     223: iconst_1
+     224: isub
+     225: iaload
+     226: iaload
+     227: iastore
+     228: goto          240
+     231: aload_2
+     232: aload         5
+     234: iload         10
+     236: iaload
+     237: iload         10
+     239: iastore
+     240: iinc          10, 1
+     243: goto          173
+     246: iload         8
+     248: iconst_2
+     249: imul
+     250: istore        8
+     252: goto          96
+     255: aload_0
+     256: getfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+     259: astore        10
+     261: aload_0
+     262: getfield      #51                 // Field h:Lit/unimi/dsi/fastutil/ints/IntList;
+     265: astore        11
+     267: aload_0
+     268: new           #42                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+     271: dup
+     272: aload         10
+     274: invokeinterface #81,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+     279: invokespecial #132                // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":(I)V
+     282: putfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+     285: aload_0
+     286: new           #42                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+     289: dup
+     290: aload         11
+     292: invokeinterface #81,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+     297: invokespecial #132                // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":(I)V
+     300: putfield      #51                 // Field h:Lit/unimi/dsi/fastutil/ints/IntList;
+     303: iconst_0
+     304: istore        12
+     306: iload         12
+     308: iload_1
+     309: if_icmpge     363
+     312: aload         5
+     314: iload         12
+     316: iaload
+     317: istore        13
+     319: aload_0
+     320: getfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+     323: aload         10
+     325: iload         13
+     327: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+     332: invokeinterface #84,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+     337: pop
+     338: aload_0
+     339: getfield      #51                 // Field h:Lit/unimi/dsi/fastutil/ints/IntList;
+     342: aload         11
+     344: iload         13
+     346: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+     351: invokeinterface #84,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+     356: pop
+     357: iinc          12, 1
+     360: goto          306
+     363: getstatic     #134                // Field c:Z
+     366: ifeq          373
+     369: aload_0
+     370: invokespecial #136                // Method b:()V
+     373: return
+
+  private void b();
+    descriptor: ()V
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: iload_1
+       3: aload_0
+       4: getfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+       7: invokeinterface #81,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+      12: if_icmpge     40
+      15: getstatic     #140                // Field d:Lorg/apache/logging/log4j/Logger;
+      18: ldc           #142                // String {} {}
+      20: iload_1
+      21: invokestatic  #148                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      24: aload_0
+      25: iload_1
+      26: invokespecial #151                // Method a:(I)Ljava/lang/String;
+      29: invokeinterface #157,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      34: iinc          1, 1
+      37: goto          2
+      40: getstatic     #140                // Field d:Lorg/apache/logging/log4j/Logger;
+      43: ldc           #159                // String
+      45: invokeinterface #162,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+      50: return
+
+  private java.lang.String a(int);
+    descriptor: (I)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #51                 // Field h:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: iload_1
+       5: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      10: istore_2
+      11: aload_0
+      12: getfield      #47                 // Field f:Lit/unimi/dsi/fastutil/ints/IntList;
+      15: aload_0
+      16: getfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+      19: iload_1
+      20: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      25: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      30: istore_3
+      31: new           #164                // class java/lang/StringBuilder
+      34: dup
+      35: invokespecial #165                // Method java/lang/StringBuilder."<init>":()V
+      38: astore        4
+      40: iconst_0
+      41: istore        5
+      43: iload_3
+      44: iload         5
+      46: iadd
+      47: aload_0
+      48: getfield      #45                 // Field e:Lit/unimi/dsi/fastutil/ints/IntList;
+      51: invokeinterface #81,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+      56: if_icmpge     118
+      59: iload         5
+      61: iload_2
+      62: if_icmpne     73
+      65: aload         4
+      67: bipush        94
+      69: invokevirtual #169                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      72: pop
+      73: aload_0
+      74: getfield      #45                 // Field e:Lit/unimi/dsi/fastutil/ints/IntList;
+      77: iload_3
+      78: iload         5
+      80: iadd
+      81: invokeinterface #173,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.get:(I)Ljava/lang/Object;
+      86: checkcast     #144                // class java/lang/Integer
+      89: invokevirtual #176                // Method java/lang/Integer.intValue:()I
+      92: istore        6
+      94: iload         6
+      96: iconst_m1
+      97: if_icmpne     103
+     100: goto          118
+     103: aload         4
+     105: iload         6
+     107: i2c
+     108: invokevirtual #169                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+     111: pop
+     112: iinc          5, 1
+     115: goto          43
+     118: aload         4
+     120: invokevirtual #180                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     123: areturn
+
+  private int a(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)I
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field f:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: aload_0
+       5: getfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+       8: iload_2
+       9: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      14: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      19: istore_3
+      20: aload_0
+      21: getfield      #51                 // Field h:Lit/unimi/dsi/fastutil/ints/IntList;
+      24: iload_2
+      25: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      30: istore        4
+      32: iconst_0
+      33: istore        5
+      35: iload         5
+      37: aload_1
+      38: invokevirtual #63                 // Method java/lang/String.length:()I
+      41: if_icmpge     107
+      44: aload_0
+      45: getfield      #45                 // Field e:Lit/unimi/dsi/fastutil/ints/IntList;
+      48: iload_3
+      49: iload         4
+      51: iadd
+      52: iload         5
+      54: iadd
+      55: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      60: istore        6
+      62: iload         6
+      64: iconst_m1
+      65: if_icmpne     70
+      68: iconst_1
+      69: ireturn
+      70: aload_1
+      71: iload         5
+      73: invokevirtual #88                 // Method java/lang/String.charAt:(I)C
+      76: istore        7
+      78: iload         6
+      80: i2c
+      81: istore        8
+      83: iload         7
+      85: iload         8
+      87: if_icmpge     92
+      90: iconst_m1
+      91: ireturn
+      92: iload         7
+      94: iload         8
+      96: if_icmple     101
+      99: iconst_1
+     100: ireturn
+     101: iinc          5, 1
+     104: goto          35
+     107: iconst_0
+     108: ireturn
+
+  public java.util.List<T> a(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/List;
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: invokeinterface #81,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+       9: istore_2
+      10: iconst_0
+      11: istore_3
+      12: iload_2
+      13: istore        4
+      15: iload_3
+      16: iload         4
+      18: if_icmpge     93
+      21: iload_3
+      22: iload         4
+      24: iload_3
+      25: isub
+      26: iconst_2
+      27: idiv
+      28: iadd
+      29: istore        5
+      31: aload_0
+      32: aload_1
+      33: iload         5
+      35: invokespecial #186                // Method a:(Ljava/lang/String;I)I
+      38: istore        6
+      40: getstatic     #188                // Field b:Z
+      43: ifeq          73
+      46: getstatic     #140                // Field d:Lorg/apache/logging/log4j/Logger;
+      49: ldc           #190                // String comparing lower \"{}\" with {} \"{}\": {}
+      51: aload_1
+      52: iload         5
+      54: invokestatic  #148                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      57: aload_0
+      58: iload         5
+      60: invokespecial #151                // Method a:(I)Ljava/lang/String;
+      63: iload         6
+      65: invokestatic  #148                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      68: invokeinterface #193,  6          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+      73: iload         6
+      75: ifle          86
+      78: iload         5
+      80: iconst_1
+      81: iadd
+      82: istore_3
+      83: goto          90
+      86: iload         5
+      88: istore        4
+      90: goto          15
+      93: iload_3
+      94: iflt          102
+      97: iload_3
+      98: iload_2
+      99: if_icmplt     106
+     102: invokestatic  #199                // Method java/util/Collections.emptyList:()Ljava/util/List;
+     105: areturn
+     106: iload_3
+     107: istore        5
+     109: iload_2
+     110: istore        4
+     112: iload_3
+     113: iload         4
+     115: if_icmpge     190
+     118: iload_3
+     119: iload         4
+     121: iload_3
+     122: isub
+     123: iconst_2
+     124: idiv
+     125: iadd
+     126: istore        6
+     128: aload_0
+     129: aload_1
+     130: iload         6
+     132: invokespecial #186                // Method a:(Ljava/lang/String;I)I
+     135: istore        7
+     137: getstatic     #188                // Field b:Z
+     140: ifeq          170
+     143: getstatic     #140                // Field d:Lorg/apache/logging/log4j/Logger;
+     146: ldc           #201                // String comparing upper \"{}\" with {} \"{}\": {}
+     148: aload_1
+     149: iload         6
+     151: invokestatic  #148                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     154: aload_0
+     155: iload         6
+     157: invokespecial #151                // Method a:(I)Ljava/lang/String;
+     160: iload         7
+     162: invokestatic  #148                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     165: invokeinterface #193,  6          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+     170: iload         7
+     172: iflt          183
+     175: iload         6
+     177: iconst_1
+     178: iadd
+     179: istore_3
+     180: goto          187
+     183: iload         6
+     185: istore        4
+     187: goto          112
+     190: iload_3
+     191: istore        6
+     193: new           #203                // class it/unimi/dsi/fastutil/ints/IntOpenHashSet
+     196: dup
+     197: invokespecial #204                // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet."<init>":()V
+     200: astore        7
+     202: iload         5
+     204: istore        8
+     206: iload         8
+     208: iload         6
+     210: if_icmpge     238
+     213: aload         7
+     215: aload_0
+     216: getfield      #49                 // Field g:Lit/unimi/dsi/fastutil/ints/IntList;
+     219: iload         8
+     221: invokeinterface #120,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+     226: invokeinterface #207,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.add:(I)Z
+     231: pop
+     232: iinc          8, 1
+     235: goto          206
+     238: aload         7
+     240: invokeinterface #211,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.toIntArray:()[I
+     245: astore        8
+     247: aload         8
+     249: invokestatic  #217                // Method java/util/Arrays.sort:([I)V
+     252: invokestatic  #223                // Method com/google/common/collect/Sets.newLinkedHashSet:()Ljava/util/LinkedHashSet;
+     255: astore        9
+     257: aload         8
+     259: astore        10
+     261: aload         10
+     263: arraylength
+     264: istore        11
+     266: iconst_0
+     267: istore        12
+     269: iload         12
+     271: iload         11
+     273: if_icmpge     308
+     276: aload         10
+     278: iload         12
+     280: iaload
+     281: istore        13
+     283: aload         9
+     285: aload_0
+     286: getfield      #40                 // Field a:Ljava/util/List;
+     289: iload         13
+     291: invokeinterface #226,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     296: invokeinterface #229,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     301: pop
+     302: iinc          12, 1
+     305: goto          269
+     308: aload         9
+     310: invokestatic  #232                // Method com/google/common/collect/Lists.newArrayList:(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+     313: areturn
+
+  private static void a(int[], int[], int[], int, int);
+    descriptor: ([I[I[III)V
+    Code:
+       0: iload_3
+       1: iload         4
+       3: if_icmpeq     60
+       6: aload_0
+       7: iload_3
+       8: iaload
+       9: istore        5
+      11: aload_0
+      12: iload_3
+      13: aload_0
+      14: iload         4
+      16: iaload
+      17: iastore
+      18: aload_0
+      19: iload         4
+      21: iload         5
+      23: iastore
+      24: aload_1
+      25: iload_3
+      26: iaload
+      27: istore        5
+      29: aload_1
+      30: iload_3
+      31: aload_1
+      32: iload         4
+      34: iaload
+      35: iastore
+      36: aload_1
+      37: iload         4
+      39: iload         5
+      41: iastore
+      42: aload_2
+      43: iload_3
+      44: iaload
+      45: istore        5
+      47: aload_2
+      48: iload_3
+      49: aload_2
+      50: iload         4
+      52: iaload
+      53: iastore
+      54: aload_2
+      55: iload         4
+      57: iload         5
+      59: iastore
+      60: return
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: ldc           #238                // String SuffixArray.printComparisons
+       2: ldc           #240                // String false
+       4: invokestatic  #246                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       7: invokestatic  #252                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+      10: putstatic     #188                // Field b:Z
+      13: ldc           #254                // String SuffixArray.printArray
+      15: ldc           #240                // String false
+      17: invokestatic  #246                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      20: invokestatic  #252                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+      23: putstatic     #134                // Field c:Z
+      26: invokestatic  #260                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+      29: putstatic     #140                // Field d:Lorg/apache/logging/log4j/Logger;
+      32: return
+}

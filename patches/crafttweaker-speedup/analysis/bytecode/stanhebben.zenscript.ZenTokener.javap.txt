@@ -1,0 +1,964 @@
+Compiled from "ZenTokener.java"
+public class stanhebben.zenscript.ZenTokener extends stanhebben.zenscript.parser.TokenStream {
+  public static final int T_ID;
+    descriptor: I
+
+  public static final int T_INTVALUE;
+    descriptor: I
+
+  public static final int T_FLOATVALUE;
+    descriptor: I
+
+  public static final int T_STRINGVALUE;
+    descriptor: I
+
+  public static final int T_AOPEN;
+    descriptor: I
+
+  public static final int T_ACLOSE;
+    descriptor: I
+
+  public static final int T_SQBROPEN;
+    descriptor: I
+
+  public static final int T_SQBRCLOSE;
+    descriptor: I
+
+  public static final int T_DOT2;
+    descriptor: I
+
+  public static final int T_DOT;
+    descriptor: I
+
+  public static final int T_COMMA;
+    descriptor: I
+
+  public static final int T_PLUSASSIGN;
+    descriptor: I
+
+  public static final int T_PLUS;
+    descriptor: I
+
+  public static final int T_MINUSASSIGN;
+    descriptor: I
+
+  public static final int T_MINUS;
+    descriptor: I
+
+  public static final int T_MULASSIGN;
+    descriptor: I
+
+  public static final int T_MUL;
+    descriptor: I
+
+  public static final int T_DIVASSIGN;
+    descriptor: I
+
+  public static final int T_DIV;
+    descriptor: I
+
+  public static final int T_MODASSIGN;
+    descriptor: I
+
+  public static final int T_MOD;
+    descriptor: I
+
+  public static final int T_ORASSIGN;
+    descriptor: I
+
+  public static final int T_OR;
+    descriptor: I
+
+  public static final int T_OR2;
+    descriptor: I
+
+  public static final int T_ANDASSIGN;
+    descriptor: I
+
+  public static final int T_AND2;
+    descriptor: I
+
+  public static final int T_AND;
+    descriptor: I
+
+  public static final int T_XORASSIGN;
+    descriptor: I
+
+  public static final int T_XOR;
+    descriptor: I
+
+  public static final int T_QUEST;
+    descriptor: I
+
+  public static final int T_COLON;
+    descriptor: I
+
+  public static final int T_BROPEN;
+    descriptor: I
+
+  public static final int T_BRCLOSE;
+    descriptor: I
+
+  public static final int T_TILDEASSIGN;
+    descriptor: I
+
+  public static final int T_TILDE;
+    descriptor: I
+
+  public static final int T_SEMICOLON;
+    descriptor: I
+
+  public static final int T_LTEQ;
+    descriptor: I
+
+  public static final int T_LT;
+    descriptor: I
+
+  public static final int T_GTEQ;
+    descriptor: I
+
+  public static final int T_GT;
+    descriptor: I
+
+  public static final int T_EQ;
+    descriptor: I
+
+  public static final int T_ASSIGN;
+    descriptor: I
+
+  public static final int T_NOTEQ;
+    descriptor: I
+
+  public static final int T_NOT;
+    descriptor: I
+
+  public static final int T_DOLLAR;
+    descriptor: I
+
+  public static final int T_ANY;
+    descriptor: I
+
+  public static final int T_BOOL;
+    descriptor: I
+
+  public static final int T_BYTE;
+    descriptor: I
+
+  public static final int T_SHORT;
+    descriptor: I
+
+  public static final int T_INT;
+    descriptor: I
+
+  public static final int T_LONG;
+    descriptor: I
+
+  public static final int T_FLOAT;
+    descriptor: I
+
+  public static final int T_DOUBLE;
+    descriptor: I
+
+  public static final int T_STRING;
+    descriptor: I
+
+  public static final int T_FUNCTION;
+    descriptor: I
+
+  public static final int T_IN;
+    descriptor: I
+
+  public static final int T_VOID;
+    descriptor: I
+
+  public static final int T_AS;
+    descriptor: I
+
+  public static final int T_VERSION;
+    descriptor: I
+
+  public static final int T_IF;
+    descriptor: I
+
+  public static final int T_ELSE;
+    descriptor: I
+
+  public static final int T_FOR;
+    descriptor: I
+
+  public static final int T_RETURN;
+    descriptor: I
+
+  public static final int T_VAR;
+    descriptor: I
+
+  public static final int T_VAL;
+    descriptor: I
+
+  public static final int T_WHILE;
+    descriptor: I
+
+  public static final int T_BREAK;
+    descriptor: I
+
+  public static final int T_CONTINUE;
+    descriptor: I
+
+  public static final int T_NULL;
+    descriptor: I
+
+  public static final int T_TRUE;
+    descriptor: I
+
+  public static final int T_FALSE;
+    descriptor: I
+
+  public static final int T_IMPORT;
+    descriptor: I
+
+  public static final int T_GLOBAL;
+    descriptor: I
+
+  public static final int T_STATIC;
+    descriptor: I
+
+  public static final int T_INSTANCEOF;
+    descriptor: I
+
+  public static final int T_ZEN_CLASS;
+    descriptor: I
+
+  public static final int T_ZEN_CONSTRUCTOR;
+    descriptor: I
+
+  private static final java.util.HashMap<java.lang.String, java.lang.Integer> KEYWORDS;
+    descriptor: Ljava/util/HashMap;
+
+  private static final java.lang.String[] REGEXPS;
+    descriptor: [Ljava/lang/String;
+
+  private static final int[] FINALS;
+    descriptor: [I
+
+  private static final stanhebben.zenscript.parser.CompiledDFA DFA;
+    descriptor: Lstanhebben/zenscript/parser/CompiledDFA;
+
+  public final boolean ignoreBracketErrors;
+    descriptor: Z
+
+  private final stanhebben.zenscript.IZenCompileEnvironment environment;
+    descriptor: Lstanhebben/zenscript/IZenCompileEnvironment;
+
+  public stanhebben.zenscript.ZenTokener(java.io.Reader, stanhebben.zenscript.IZenCompileEnvironment, java.lang.String, boolean) throws java.io.IOException;
+    descriptor: (Ljava/io/Reader;Lstanhebben/zenscript/IZenCompileEnvironment;Ljava/lang/String;Z)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #1                  // Field DFA:Lstanhebben/zenscript/parser/CompiledDFA;
+         5: aload_3
+         6: invokespecial #2                  // Method stanhebben/zenscript/parser/TokenStream."<init>":(Ljava/io/Reader;Lstanhebben/zenscript/parser/CompiledDFA;Ljava/lang/String;)V
+         9: aload_0
+        10: iload         4
+        12: putfield      #3                  // Field ignoreBracketErrors:Z
+        15: aload_0
+        16: aload_2
+        17: putfield      #4                  // Field environment:Lstanhebben/zenscript/IZenCompileEnvironment;
+        20: return
+
+  public stanhebben.zenscript.ZenTokener(java.lang.String, stanhebben.zenscript.IZenCompileEnvironment, java.lang.String, boolean) throws java.io.IOException;
+    descriptor: (Ljava/lang/String;Lstanhebben/zenscript/IZenCompileEnvironment;Ljava/lang/String;Z)V
+    Code:
+         0: aload_0
+         1: new           #5                  // class java/io/StringReader
+         4: dup
+         5: aload_1
+         6: invokespecial #6                  // Method java/io/StringReader."<init>":(Ljava/lang/String;)V
+         9: getstatic     #1                  // Field DFA:Lstanhebben/zenscript/parser/CompiledDFA;
+        12: ldc           #7                  // String
+        14: invokespecial #2                  // Method stanhebben/zenscript/parser/TokenStream."<init>":(Ljava/io/Reader;Lstanhebben/zenscript/parser/CompiledDFA;Ljava/lang/String;)V
+        17: aload_0
+        18: iload         4
+        20: putfield      #3                  // Field ignoreBracketErrors:Z
+        23: aload_0
+        24: aload_2
+        25: putfield      #4                  // Field environment:Lstanhebben/zenscript/IZenCompileEnvironment;
+        28: return
+
+  public stanhebben.zenscript.IZenCompileEnvironment getEnvironment();
+    descriptor: ()Lstanhebben/zenscript/IZenCompileEnvironment;
+    Code:
+         0: aload_0
+         1: getfield      #4                  // Field environment:Lstanhebben/zenscript/IZenCompileEnvironment;
+         4: areturn
+
+  public stanhebben.zenscript.parser.Token process(stanhebben.zenscript.parser.Token);
+    descriptor: (Lstanhebben/zenscript/parser/Token;)Lstanhebben/zenscript/parser/Token;
+    Code:
+         0: aload_1
+         1: invokevirtual #8                  // Method stanhebben/zenscript/parser/Token.getType:()I
+         4: iconst_1
+         5: if_icmpne     53
+         8: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+        11: aload_1
+        12: invokevirtual #11                 // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        15: invokevirtual #12                 // Method java/util/HashMap.containsKey:(Ljava/lang/Object;)Z
+        18: ifeq          53
+        21: new           #13                 // class stanhebben/zenscript/parser/Token
+        24: dup
+        25: aload_1
+        26: invokevirtual #11                 // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        29: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+        32: aload_1
+        33: invokevirtual #11                 // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        36: invokevirtual #14                 // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        39: checkcast     #15                 // class java/lang/Integer
+        42: invokevirtual #16                 // Method java/lang/Integer.intValue:()I
+        45: aload_1
+        46: invokevirtual #17                 // Method stanhebben/zenscript/parser/Token.getPosition:()Lstanhebben/zenscript/util/ZenPosition;
+        49: invokespecial #18                 // Method stanhebben/zenscript/parser/Token."<init>":(Ljava/lang/String;ILstanhebben/zenscript/util/ZenPosition;)V
+        52: areturn
+        53: aload_1
+        54: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: bipush        51
+         2: anewarray     #19                 // class java/lang/String
+         5: dup
+         6: iconst_0
+         7: ldc           #20                 // String #[^\n]*[\n\\e]
+         9: aastore
+        10: dup
+        11: iconst_1
+        12: ldc           #21                 // String //[^\n]*[\n\\e]
+        14: aastore
+        15: dup
+        16: iconst_2
+        17: ldc           #22                 // String /\\*[^\\*]*(\\*|\\*[^/\\*][^\\*]*)*\\*/
+        19: aastore
+        20: dup
+        21: iconst_3
+        22: ldc           #23                 // String [ \t\r\n]*
+        24: aastore
+        25: dup
+        26: iconst_4
+        27: ldc           #24                 // String [a-zA-Z_][a-zA-Z_0-9]*
+        29: aastore
+        30: dup
+        31: iconst_5
+        32: ldc           #25                 // String \\-?(0|[1-9][0-9]*)\\.[0-9]+([eE][\\+\\-]?[0-9]+)?[fFdD]?
+        34: aastore
+        35: dup
+        36: bipush        6
+        38: ldc           #26                 // String \\-?(0|[1-9][0-9]*)
+        40: aastore
+        41: dup
+        42: bipush        7
+        44: ldc           #27                 // String 0x[A-Fa-f0-9]*
+        46: aastore
+        47: dup
+        48: bipush        8
+        50: ldc           #28                 // String \"([^\"\\\\]|\\\\([\'\"\\\\/bfnrt]|u[0-9a-fA-F]{4}))*\"
+        52: aastore
+        53: dup
+        54: bipush        9
+        56: ldc           #29                 // String \'([^\'\\\\]|\\\\([\'\"\\\\/bfnrt]|u[0-9a-fA-F]{4}))*\'
+        58: aastore
+        59: dup
+        60: bipush        10
+        62: ldc           #30                 // String \\{
+        64: aastore
+        65: dup
+        66: bipush        11
+        68: ldc           #31                 // String \\}
+        70: aastore
+        71: dup
+        72: bipush        12
+        74: ldc           #32                 // String \\[
+        76: aastore
+        77: dup
+        78: bipush        13
+        80: ldc           #33                 // String \\]
+        82: aastore
+        83: dup
+        84: bipush        14
+        86: ldc           #34                 // String \\.\\.
+        88: aastore
+        89: dup
+        90: bipush        15
+        92: ldc           #35                 // String \\.
+        94: aastore
+        95: dup
+        96: bipush        16
+        98: ldc           #36                 // String ,
+       100: aastore
+       101: dup
+       102: bipush        17
+       104: ldc           #37                 // String \\+=
+       106: aastore
+       107: dup
+       108: bipush        18
+       110: ldc           #38                 // String \\+
+       112: aastore
+       113: dup
+       114: bipush        19
+       116: ldc           #39                 // String \\-=
+       118: aastore
+       119: dup
+       120: bipush        20
+       122: ldc           #40                 // String \\-
+       124: aastore
+       125: dup
+       126: bipush        21
+       128: ldc           #41                 // String \\*=
+       130: aastore
+       131: dup
+       132: bipush        22
+       134: ldc           #42                 // String \\*
+       136: aastore
+       137: dup
+       138: bipush        23
+       140: ldc           #43                 // String /=
+       142: aastore
+       143: dup
+       144: bipush        24
+       146: ldc           #44                 // String /
+       148: aastore
+       149: dup
+       150: bipush        25
+       152: ldc           #45                 // String %=
+       154: aastore
+       155: dup
+       156: bipush        26
+       158: ldc           #46                 // String %
+       160: aastore
+       161: dup
+       162: bipush        27
+       164: ldc           #47                 // String \\|=
+       166: aastore
+       167: dup
+       168: bipush        28
+       170: ldc           #48                 // String \\|\\|
+       172: aastore
+       173: dup
+       174: bipush        29
+       176: ldc           #49                 // String \\|
+       178: aastore
+       179: dup
+       180: bipush        30
+       182: ldc           #50                 // String &=
+       184: aastore
+       185: dup
+       186: bipush        31
+       188: ldc           #51                 // String &&
+       190: aastore
+       191: dup
+       192: bipush        32
+       194: ldc           #52                 // String &
+       196: aastore
+       197: dup
+       198: bipush        33
+       200: ldc           #53                 // String \\^=
+       202: aastore
+       203: dup
+       204: bipush        34
+       206: ldc           #54                 // String \\^
+       208: aastore
+       209: dup
+       210: bipush        35
+       212: ldc           #55                 // String \\?
+       214: aastore
+       215: dup
+       216: bipush        36
+       218: ldc           #56                 // String :
+       220: aastore
+       221: dup
+       222: bipush        37
+       224: ldc           #57                 // String \\(
+       226: aastore
+       227: dup
+       228: bipush        38
+       230: ldc           #58                 // String \\)
+       232: aastore
+       233: dup
+       234: bipush        39
+       236: ldc           #59                 // String ~=
+       238: aastore
+       239: dup
+       240: bipush        40
+       242: ldc           #60                 // String ~
+       244: aastore
+       245: dup
+       246: bipush        41
+       248: ldc           #61                 // String ;
+       250: aastore
+       251: dup
+       252: bipush        42
+       254: ldc           #62                 // String <=
+       256: aastore
+       257: dup
+       258: bipush        43
+       260: ldc           #63                 // String <
+       262: aastore
+       263: dup
+       264: bipush        44
+       266: ldc           #64                 // String >=
+       268: aastore
+       269: dup
+       270: bipush        45
+       272: ldc           #65                 // String >
+       274: aastore
+       275: dup
+       276: bipush        46
+       278: ldc           #66                 // String ==
+       280: aastore
+       281: dup
+       282: bipush        47
+       284: ldc           #67                 // String =
+       286: aastore
+       287: dup
+       288: bipush        48
+       290: ldc           #68                 // String !=
+       292: aastore
+       293: dup
+       294: bipush        49
+       296: ldc           #69                 // String !
+       298: aastore
+       299: dup
+       300: bipush        50
+       302: ldc           #70                 // String $
+       304: aastore
+       305: putstatic     #71                 // Field REGEXPS:[Ljava/lang/String;
+       308: bipush        51
+       310: newarray       int
+       312: dup
+       313: iconst_0
+       314: iconst_m1
+       315: iastore
+       316: dup
+       317: iconst_1
+       318: iconst_m1
+       319: iastore
+       320: dup
+       321: iconst_2
+       322: iconst_m1
+       323: iastore
+       324: dup
+       325: iconst_3
+       326: iconst_m1
+       327: iastore
+       328: dup
+       329: iconst_4
+       330: iconst_1
+       331: iastore
+       332: dup
+       333: iconst_5
+       334: iconst_3
+       335: iastore
+       336: dup
+       337: bipush        6
+       339: iconst_2
+       340: iastore
+       341: dup
+       342: bipush        7
+       344: iconst_2
+       345: iastore
+       346: dup
+       347: bipush        8
+       349: iconst_4
+       350: iastore
+       351: dup
+       352: bipush        9
+       354: iconst_4
+       355: iastore
+       356: dup
+       357: bipush        10
+       359: iconst_5
+       360: iastore
+       361: dup
+       362: bipush        11
+       364: bipush        6
+       366: iastore
+       367: dup
+       368: bipush        12
+       370: bipush        7
+       372: iastore
+       373: dup
+       374: bipush        13
+       376: bipush        8
+       378: iastore
+       379: dup
+       380: bipush        14
+       382: bipush        9
+       384: iastore
+       385: dup
+       386: bipush        15
+       388: bipush        10
+       390: iastore
+       391: dup
+       392: bipush        16
+       394: bipush        11
+       396: iastore
+       397: dup
+       398: bipush        17
+       400: bipush        12
+       402: iastore
+       403: dup
+       404: bipush        18
+       406: bipush        13
+       408: iastore
+       409: dup
+       410: bipush        19
+       412: bipush        14
+       414: iastore
+       415: dup
+       416: bipush        20
+       418: bipush        15
+       420: iastore
+       421: dup
+       422: bipush        21
+       424: bipush        16
+       426: iastore
+       427: dup
+       428: bipush        22
+       430: bipush        17
+       432: iastore
+       433: dup
+       434: bipush        23
+       436: bipush        18
+       438: iastore
+       439: dup
+       440: bipush        24
+       442: bipush        19
+       444: iastore
+       445: dup
+       446: bipush        25
+       448: bipush        20
+       450: iastore
+       451: dup
+       452: bipush        26
+       454: bipush        21
+       456: iastore
+       457: dup
+       458: bipush        27
+       460: bipush        22
+       462: iastore
+       463: dup
+       464: bipush        28
+       466: bipush        40
+       468: iastore
+       469: dup
+       470: bipush        29
+       472: bipush        23
+       474: iastore
+       475: dup
+       476: bipush        30
+       478: bipush        24
+       480: iastore
+       481: dup
+       482: bipush        31
+       484: bipush        41
+       486: iastore
+       487: dup
+       488: bipush        32
+       490: bipush        25
+       492: iastore
+       493: dup
+       494: bipush        33
+       496: bipush        26
+       498: iastore
+       499: dup
+       500: bipush        34
+       502: bipush        27
+       504: iastore
+       505: dup
+       506: bipush        35
+       508: bipush        28
+       510: iastore
+       511: dup
+       512: bipush        36
+       514: bipush        29
+       516: iastore
+       517: dup
+       518: bipush        37
+       520: bipush        30
+       522: iastore
+       523: dup
+       524: bipush        38
+       526: bipush        31
+       528: iastore
+       529: dup
+       530: bipush        39
+       532: bipush        45
+       534: iastore
+       535: dup
+       536: bipush        40
+       538: bipush        32
+       540: iastore
+       541: dup
+       542: bipush        41
+       544: bipush        33
+       546: iastore
+       547: dup
+       548: bipush        42
+       550: bipush        34
+       552: iastore
+       553: dup
+       554: bipush        43
+       556: bipush        35
+       558: iastore
+       559: dup
+       560: bipush        44
+       562: bipush        36
+       564: iastore
+       565: dup
+       566: bipush        45
+       568: bipush        37
+       570: iastore
+       571: dup
+       572: bipush        46
+       574: bipush        38
+       576: iastore
+       577: dup
+       578: bipush        47
+       580: bipush        39
+       582: iastore
+       583: dup
+       584: bipush        48
+       586: bipush        42
+       588: iastore
+       589: dup
+       590: bipush        49
+       592: bipush        43
+       594: iastore
+       595: dup
+       596: bipush        50
+       598: bipush        44
+       600: iastore
+       601: putstatic     #72                 // Field FINALS:[I
+       604: new           #73                 // class stanhebben/zenscript/parser/NFA
+       607: dup
+       608: getstatic     #71                 // Field REGEXPS:[Ljava/lang/String;
+       611: getstatic     #72                 // Field FINALS:[I
+       614: invokespecial #74                 // Method stanhebben/zenscript/parser/NFA."<init>":([Ljava/lang/String;[I)V
+       617: invokevirtual #75                 // Method stanhebben/zenscript/parser/NFA.toDFA:()Lstanhebben/zenscript/parser/DFA;
+       620: invokevirtual #76                 // Method stanhebben/zenscript/parser/DFA.optimize:()Lstanhebben/zenscript/parser/DFA;
+       623: invokevirtual #77                 // Method stanhebben/zenscript/parser/DFA.compile:()Lstanhebben/zenscript/parser/CompiledDFA;
+       626: putstatic     #1                  // Field DFA:Lstanhebben/zenscript/parser/CompiledDFA;
+       629: new           #78                 // class java/util/HashMap
+       632: dup
+       633: invokespecial #79                 // Method java/util/HashMap."<init>":()V
+       636: putstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       639: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       642: ldc           #80                 // String any
+       644: bipush        99
+       646: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       649: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       652: pop
+       653: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       656: ldc           #83                 // String bool
+       658: bipush        100
+       660: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       663: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       666: pop
+       667: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       670: ldc           #84                 // String byte
+       672: bipush        101
+       674: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       677: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       680: pop
+       681: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       684: ldc           #85                 // String short
+       686: bipush        102
+       688: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       691: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       694: pop
+       695: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       698: ldc           #86                 // String int
+       700: bipush        103
+       702: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       705: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       708: pop
+       709: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       712: ldc           #87                 // String long
+       714: bipush        104
+       716: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       719: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       722: pop
+       723: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       726: ldc           #88                 // String float
+       728: bipush        105
+       730: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       733: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       736: pop
+       737: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       740: ldc           #89                 // String double
+       742: bipush        106
+       744: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       747: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       750: pop
+       751: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       754: ldc           #90                 // String string
+       756: bipush        107
+       758: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       761: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       764: pop
+       765: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       768: ldc           #91                 // String function
+       770: bipush        108
+       772: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       775: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       778: pop
+       779: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       782: ldc           #92                 // String in
+       784: bipush        109
+       786: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       789: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       792: pop
+       793: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       796: ldc           #93                 // String has
+       798: bipush        109
+       800: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       803: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       806: pop
+       807: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       810: ldc           #94                 // String void
+       812: bipush        110
+       814: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       817: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       820: pop
+       821: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       824: ldc           #95                 // String as
+       826: bipush        120
+       828: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       831: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       834: pop
+       835: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       838: ldc           #96                 // String version
+       840: bipush        121
+       842: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       845: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       848: pop
+       849: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       852: ldc           #97                 // String if
+       854: bipush        122
+       856: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       859: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       862: pop
+       863: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       866: ldc           #98                 // String else
+       868: bipush        123
+       870: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       873: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       876: pop
+       877: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       880: ldc           #99                 // String for
+       882: bipush        124
+       884: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       887: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       890: pop
+       891: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       894: ldc           #100                // String return
+       896: bipush        125
+       898: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       901: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       904: pop
+       905: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       908: ldc           #101                // String var
+       910: bipush        126
+       912: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       915: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       918: pop
+       919: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       922: ldc           #102                // String val
+       924: bipush        127
+       926: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       929: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       932: pop
+       933: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       936: ldc           #103                // String global
+       938: sipush        666
+       941: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       944: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       947: pop
+       948: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       951: ldc           #104                // String static
+       953: sipush        667
+       956: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       959: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       962: pop
+       963: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       966: ldc           #105                // String instanceof
+       968: sipush        668
+       971: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       974: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       977: pop
+       978: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       981: ldc           #106                // String while
+       983: sipush        128
+       986: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       989: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       992: pop
+       993: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+       996: ldc           #107                // String break
+       998: sipush        129
+      1001: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1004: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1007: pop
+      1008: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+      1011: ldc           #108                // String continue
+      1013: sipush        130
+      1016: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1019: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1022: pop
+      1023: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+      1026: ldc           #109                // String null
+      1028: sipush        140
+      1031: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1034: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1037: pop
+      1038: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+      1041: ldc           #110                // String true
+      1043: sipush        141
+      1046: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1049: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1052: pop
+      1053: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+      1056: ldc           #111                // String false
+      1058: sipush        142
+      1061: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1064: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1067: pop
+      1068: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+      1071: ldc           #112                // String import
+      1073: sipush        160
+      1076: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1079: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1082: pop
+      1083: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+      1086: ldc           #113                // String frigginClass
+      1088: ldc           #114                // int 123456789
+      1090: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1093: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1096: pop
+      1097: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+      1100: ldc           #115                // String frigginConstructor
+      1102: ldc           #116                // int 987654321
+      1104: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1107: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1110: pop
+      1111: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+      1114: ldc           #117                // String zenClass
+      1116: ldc           #114                // int 123456789
+      1118: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1121: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1124: pop
+      1125: getstatic     #10                 // Field KEYWORDS:Ljava/util/HashMap;
+      1128: ldc           #118                // String zenConstructor
+      1130: ldc           #116                // int 987654321
+      1132: invokestatic  #81                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      1135: invokevirtual #82                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1138: pop
+      1139: return
+}

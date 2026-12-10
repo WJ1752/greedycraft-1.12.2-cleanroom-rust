@@ -1,0 +1,675 @@
+Compiled from "ClassPatchManager.java"
+public final class com.cleanroommc.util.patch.ClassPatchManager {
+  public static final boolean DUMP_PATCHED;
+    descriptor: Z
+
+  public static final boolean DEBUG;
+    descriptor: Z
+
+  public static final com.cleanroommc.util.patch.ClassPatchManager INSTANCE;
+    descriptor: Lcom/cleanroommc/util/patch/ClassPatchManager;
+
+  private static final int SHA256_LENGTH;
+    descriptor: I
+
+  private static final java.lang.String RESOURCE_NAME;
+    descriptor: Ljava/lang/String;
+
+  private static final java.lang.String REMOVED_ENTRY;
+    descriptor: Ljava/lang/String;
+
+  private final java.util.Map<java.lang.String, byte[]> patchedClasses;
+    descriptor: Ljava/util/Map;
+
+  private com.google.common.collect.ListMultimap<java.lang.String, com.cleanroommc.util.patch.ClassPatchManager$ClassPatch> patches;
+    descriptor: Lcom/google/common/collect/ListMultimap;
+
+  private java.util.Set<java.lang.String> removedClasses;
+    descriptor: Ljava/util/Set;
+
+  private java.io.File tempDir;
+    descriptor: Ljava/io/File;
+
+  private com.cleanroommc.util.patch.ClassPatchManager();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #38                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #44                 // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+       8: putfield      #46                 // Field patchedClasses:Ljava/util/Map;
+      11: aload_0
+      12: invokestatic  #52                 // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+      15: putfield      #54                 // Field removedClasses:Ljava/util/Set;
+      18: getstatic     #56                 // Field DUMP_PATCHED:Z
+      21: ifeq          48
+      24: aload_0
+      25: invokestatic  #62                 // Method com/google/common/io/Files.createTempDir:()Ljava/io/File;
+      28: putfield      #64                 // Field tempDir:Ljava/io/File;
+      31: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+      34: ldc           #72                 // String Dumping patched classes to {}
+      36: aload_0
+      37: getfield      #64                 // Field tempDir:Ljava/io/File;
+      40: invokevirtual #78                 // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      43: invokeinterface #84,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+      48: return
+
+  private static java.lang.String stripClassExtension(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: ldc           #89                 // String .class
+       3: invokevirtual #95                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       6: ifeq          27
+       9: aload_0
+      10: iconst_0
+      11: aload_0
+      12: invokevirtual #99                 // Method java/lang/String.length:()I
+      15: ldc           #89                 // String .class
+      17: invokevirtual #99                 // Method java/lang/String.length:()I
+      20: isub
+      21: invokevirtual #103                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      24: goto          28
+      27: aload_0
+      28: areturn
+
+  private static byte[] sha256(byte[]);
+    descriptor: ([B)[B
+    Code:
+       0: ldc           #110                // String SHA-256
+       2: invokestatic  #116                // Method java/security/MessageDigest.getInstance:(Ljava/lang/String;)Ljava/security/MessageDigest;
+       5: aload_0
+       6: invokevirtual #119                // Method java/security/MessageDigest.digest:([B)[B
+       9: areturn
+      10: astore_1
+      11: new           #121                // class java/lang/IllegalStateException
+      14: dup
+      15: ldc           #123                // String SHA-256 is unavailable
+      17: aload_1
+      18: invokespecial #126                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      21: athrow
+    Exception table:
+       from    to  target type
+           0     9    10   Class java/security/NoSuchAlgorithmException
+
+  public byte[] getPatchedResource(java.lang.String, java.lang.String, net.minecraft.launchwrapper.LaunchClassLoader) throws java.io.IOException;
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/launchwrapper/LaunchClassLoader;)[B
+    Code:
+       0: aload_3
+       1: aload_1
+       2: invokevirtual #140                // Method net/minecraft/launchwrapper/LaunchClassLoader.getClassBytes:(Ljava/lang/String;)[B
+       5: astore        4
+       7: aload_0
+       8: aload_1
+       9: aload_2
+      10: aload         4
+      12: invokevirtual #144                // Method applyPatch:(Ljava/lang/String;Ljava/lang/String;[B)[B
+      15: areturn
+
+  public byte[] applyPatch(java.lang.String, java.lang.String, byte[]);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;[B)[B
+    Code:
+       0: aload_0
+       1: getfield      #152                // Field patches:Lcom/google/common/collect/ListMultimap;
+       4: ifnonnull     9
+       7: aload_3
+       8: areturn
+       9: aload_0
+      10: getfield      #46                 // Field patchedClasses:Ljava/util/Map;
+      13: aload_1
+      14: invokeinterface #158,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      19: ifeq          36
+      22: aload_0
+      23: getfield      #46                 // Field patchedClasses:Ljava/util/Map;
+      26: aload_1
+      27: invokeinterface #161,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      32: checkcast     #162                // class "[B"
+      35: areturn
+      36: aload_0
+      37: getfield      #54                 // Field removedClasses:Ljava/util/Set;
+      40: aload_1
+      41: invokeinterface #165,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      46: ifeq          81
+      49: getstatic     #167                // Field DEBUG:Z
+      52: ifeq          67
+      55: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+      58: ldc           #169                // String Refusing to load {} ({}), the binary patch set removes it
+      60: aload_2
+      61: aload_1
+      62: invokeinterface #173,  4          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      67: aload_0
+      68: getfield      #46                 // Field patchedClasses:Ljava/util/Map;
+      71: aload_1
+      72: aconst_null
+      73: invokeinterface #177,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      78: pop
+      79: aconst_null
+      80: areturn
+      81: aload_0
+      82: getfield      #152                // Field patches:Lcom/google/common/collect/ListMultimap;
+      85: aload_1
+      86: invokeinterface #182,  2          // InterfaceMethod com/google/common/collect/ListMultimap.get:(Ljava/lang/Object;)Ljava/util/List;
+      91: astore        4
+      93: aload         4
+      95: invokeinterface #188,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     100: ifeq          105
+     103: aload_3
+     104: areturn
+     105: iconst_0
+     106: istore        5
+     108: getstatic     #167                // Field DEBUG:Z
+     111: ifeq          182
+     114: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     117: ldc           #190                // String Runtime patching class {} (input size {}), found {} patch{}
+     119: iconst_4
+     120: anewarray     #4                  // class java/lang/Object
+     123: dup
+     124: iconst_0
+     125: aload_2
+     126: aastore
+     127: dup
+     128: iconst_1
+     129: aload_3
+     130: ifnonnull     137
+     133: iconst_0
+     134: goto          139
+     137: aload_3
+     138: arraylength
+     139: invokestatic  #198                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     142: aastore
+     143: dup
+     144: iconst_2
+     145: aload         4
+     147: invokeinterface #201,  1          // InterfaceMethod java/util/List.size:()I
+     152: invokestatic  #198                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     155: aastore
+     156: dup
+     157: iconst_3
+     158: aload         4
+     160: invokeinterface #201,  1          // InterfaceMethod java/util/List.size:()I
+     165: iconst_1
+     166: if_icmpeq     174
+     169: ldc           #203                // String es
+     171: goto          176
+     174: ldc           #205                // String
+     176: aastore
+     177: invokeinterface #208,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+     182: aload         4
+     184: invokeinterface #212,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     189: astore        6
+     191: aload         6
+     193: invokeinterface #217,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     198: ifeq          460
+     201: aload         6
+     203: invokeinterface #221,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     208: checkcast     #7                  // class com/cleanroommc/util/patch/ClassPatchManager$ClassPatch
+     211: astore        7
+     213: aload         7
+     215: invokevirtual #224                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch.existsAtTarget:()Z
+     218: ifne          239
+     221: aload_3
+     222: ifnull        230
+     225: aload_3
+     226: arraylength
+     227: ifne          239
+     230: aload         7
+     232: invokevirtual #228                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch.patch:()[B
+     235: astore_3
+     236: goto          457
+     239: aload         7
+     241: invokevirtual #224                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch.existsAtTarget:()Z
+     244: ifne          267
+     247: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     250: ldc           #230                // String Patcher expecting empty class data file for {}, but received non-empty
+     252: aload_1
+     253: invokeinterface #233,  3          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+     258: aload         7
+     260: invokevirtual #228                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch.patch:()[B
+     263: astore_3
+     264: goto          457
+     267: aload_3
+     268: ifnull        276
+     271: aload_3
+     272: arraylength
+     273: ifne          308
+     276: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     279: ldc           #235                // String Patcher expecting non-empty class data file for {}, but received empty.
+     281: aload_1
+     282: invokeinterface #238,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+     287: new           #240                // class java/lang/RuntimeException
+     290: dup
+     291: ldc           #242                // String Patcher expecting non-empty class data file for %s, but received empty, your vanilla jar may be corrupt.
+     293: iconst_1
+     294: anewarray     #4                  // class java/lang/Object
+     297: dup
+     298: iconst_0
+     299: aload_1
+     300: aastore
+     301: invokevirtual #246                // Method java/lang/String.formatted:([Ljava/lang/Object;)Ljava/lang/String;
+     304: invokespecial #249                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+     307: athrow
+     308: aload_3
+     309: invokestatic  #251                // Method sha256:([B)[B
+     312: astore        8
+     314: aload         8
+     316: aload         7
+     318: invokevirtual #254                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch.expectedHash:()[B
+     321: invokestatic  #260                // Method java/util/Arrays.equals:([B[B)Z
+     324: ifne          425
+     327: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     330: ldc_w         #262                // String There is a binary discrepancy between the expected input class {} ({}) and the actual class. Hash on disk is {}, in patch {}. Things are probably about to go very wrong. Did you put something into the jar file?
+     333: iconst_4
+     334: anewarray     #4                  // class java/lang/Object
+     337: dup
+     338: iconst_0
+     339: aload_2
+     340: aastore
+     341: dup
+     342: iconst_1
+     343: aload_1
+     344: aastore
+     345: dup
+     346: iconst_2
+     347: invokestatic  #267                // Method java/util/HexFormat.of:()Ljava/util/HexFormat;
+     350: aload         8
+     352: invokevirtual #271                // Method java/util/HexFormat.formatHex:([B)Ljava/lang/String;
+     355: aastore
+     356: dup
+     357: iconst_3
+     358: invokestatic  #267                // Method java/util/HexFormat.of:()Ljava/util/HexFormat;
+     361: aload         7
+     363: invokevirtual #254                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch.expectedHash:()[B
+     366: invokevirtual #271                // Method java/util/HexFormat.formatHex:([B)Ljava/lang/String;
+     369: aastore
+     370: invokeinterface #273,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+     375: ldc_w         #275                // String fml.ignorePatchDiscrepancies
+     378: ldc_w         #277                // String false
+     381: invokestatic  #283                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     384: invokestatic  #288                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+     387: ifne          408
+     390: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     393: ldc_w         #290                // String The game is going to exit, because this is a critical error, and it is very improbable that the modded game will work, please obtain clean jar files.
+     396: invokeinterface #292,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+     401: iconst_1
+     402: invokestatic  #296                // Method java/lang/System.exit:(I)V
+     405: goto          425
+     408: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     411: ldc_w         #298                // String FML is going to ignore this error, note that the patch will not be applied, and there is likely to be a malfunctioning behaviour, including not running at all
+     414: invokeinterface #292,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+     419: iconst_1
+     420: istore        5
+     422: goto          191
+     425: aload_3
+     426: aload         7
+     428: invokevirtual #228                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch.patch:()[B
+     431: invokestatic  #304                // Method com/cleanroommc/util/patch/BinDelta.decode:([B[B)[B
+     434: astore_3
+     435: goto          457
+     438: astore        9
+     440: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     443: ldc_w         #306                // String Encountered problem runtime patching class {}
+     446: aload_1
+     447: aload         9
+     449: invokeinterface #308,  4          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     454: goto          191
+     457: goto          191
+     460: iload         5
+     462: ifne          488
+     465: getstatic     #167                // Field DEBUG:Z
+     468: ifeq          488
+     471: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     474: ldc_w         #310                // String Successfully applied runtime patches for {} (new size {})
+     477: aload_2
+     478: aload_3
+     479: arraylength
+     480: invokestatic  #198                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     483: invokeinterface #173,  4          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     488: getstatic     #56                 // Field DUMP_PATCHED:Z
+     491: ifeq          549
+     494: aload_3
+     495: new           #74                 // class java/io/File
+     498: dup
+     499: aload_0
+     500: getfield      #64                 // Field tempDir:Ljava/io/File;
+     503: aload_2
+     504: invokespecial #313                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     507: invokestatic  #317                // Method com/google/common/io/Files.write:([BLjava/io/File;)V
+     510: goto          549
+     513: astore        6
+     515: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     518: ldc_w         #319                // String Failed to write {} to {}
+     521: iconst_3
+     522: anewarray     #4                  // class java/lang/Object
+     525: dup
+     526: iconst_0
+     527: aload_2
+     528: aastore
+     529: dup
+     530: iconst_1
+     531: aload_0
+     532: getfield      #64                 // Field tempDir:Ljava/io/File;
+     535: invokevirtual #78                 // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     538: aastore
+     539: dup
+     540: iconst_2
+     541: aload         6
+     543: aastore
+     544: invokeinterface #273,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+     549: aload_0
+     550: getfield      #46                 // Field patchedClasses:Ljava/util/Map;
+     553: aload_1
+     554: aload_3
+     555: invokeinterface #177,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     560: pop
+     561: aload_3
+     562: areturn
+    Exception table:
+       from    to  target type
+         425   435   438   Class java/lang/Exception
+         494   510   513   Class java/io/IOException
+
+  public void setup();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #336                // Method com/cleanroommc/common/CleanroomEnvironment.isDev:()Z
+       3: ifeq          18
+       6: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+       9: ldc_w         #338                // String Skipping the binary patch set, as this is a development environment.
+      12: invokeinterface #340,  2          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      17: return
+      18: ldc_w         #342                // String binpatch/%s/
+      21: iconst_1
+      22: anewarray     #4                  // class java/lang/Object
+      25: dup
+      26: iconst_0
+      27: invokestatic  #346                // Method com/cleanroommc/common/CleanroomEnvironment.side:()Lnet/minecraftforge/fml/relauncher/Side;
+      30: invokevirtual #351                // Method net/minecraftforge/fml/relauncher/Side.toString:()Ljava/lang/String;
+      33: getstatic     #357                // Field java/util/Locale.ENGLISH:Ljava/util/Locale;
+      36: invokevirtual #361                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      39: aastore
+      40: invokevirtual #246                // Method java/lang/String.formatted:([Ljava/lang/Object;)Ljava/lang/String;
+      43: astore_1
+      44: aload_0
+      45: invokevirtual #365                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      48: ldc           #20                 // String /binpatches.zip
+      50: invokevirtual #371                // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      53: astore_2
+      54: aload_2
+      55: ifnonnull     78
+      58: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+      61: ldc_w         #373                // String The binary patch set is missing, things are not going to work!
+      64: invokeinterface #292,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      69: aload_2
+      70: ifnull        77
+      73: aload_2
+      74: invokevirtual #378                // Method java/io/InputStream.close:()V
+      77: return
+      78: aload_0
+      79: invokestatic  #384                // Method com/google/common/collect/ArrayListMultimap.create:()Lcom/google/common/collect/ArrayListMultimap;
+      82: putfield      #152                // Field patches:Lcom/google/common/collect/ListMultimap;
+      85: new           #386                // class java/util/HashSet
+      88: dup
+      89: invokespecial #387                // Method java/util/HashSet."<init>":()V
+      92: astore_3
+      93: new           #389                // class java/util/zip/ZipInputStream
+      96: dup
+      97: aload_2
+      98: invokespecial #392                // Method java/util/zip/ZipInputStream."<init>":(Ljava/io/InputStream;)V
+     101: astore        4
+     103: aload         4
+     105: invokevirtual #396                // Method java/util/zip/ZipInputStream.getNextEntry:()Ljava/util/zip/ZipEntry;
+     108: dup
+     109: astore        5
+     111: ifnull        469
+     114: aload         5
+     116: invokevirtual #401                // Method java/util/zip/ZipEntry.getName:()Ljava/lang/String;
+     119: astore        6
+     121: aload         5
+     123: invokevirtual #404                // Method java/util/zip/ZipEntry.isDirectory:()Z
+     126: ifne          103
+     129: aload         6
+     131: aload_1
+     132: invokevirtual #407                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     135: ifne          141
+     138: goto          103
+     141: aload         6
+     143: aload_1
+     144: invokevirtual #99                 // Method java/lang/String.length:()I
+     147: invokevirtual #410                // Method java/lang/String.substring:(I)Ljava/lang/String;
+     150: astore        7
+     152: aload         7
+     154: ldc           #23                 // String META-INF/binpatch-removed.txt
+     156: invokevirtual #412                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     159: ifeq          248
+     162: new           #91                 // class java/lang/String
+     165: dup
+     166: aload         4
+     168: invokestatic  #418                // Method com/google/common/io/ByteStreams.toByteArray:(Ljava/io/InputStream;)[B
+     171: getstatic     #424                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+     174: invokespecial #427                // Method java/lang/String."<init>":([BLjava/nio/charset/Charset;)V
+     177: ldc_w         #429                // String \n
+     180: invokevirtual #433                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     183: astore        8
+     185: aload         8
+     187: arraylength
+     188: istore        9
+     190: iconst_0
+     191: istore        10
+     193: iload         10
+     195: iload         9
+     197: if_icmpge     245
+     200: aload         8
+     202: iload         10
+     204: aaload
+     205: astore        11
+     207: aload         11
+     209: invokevirtual #438                // Method java/lang/String.trim:()Ljava/lang/String;
+     212: astore        12
+     214: aload         12
+     216: invokevirtual #439                // Method java/lang/String.isEmpty:()Z
+     219: ifne          239
+     222: aload_3
+     223: aload         12
+     225: invokestatic  #441                // Method stripClassExtension:(Ljava/lang/String;)Ljava/lang/String;
+     228: bipush        47
+     230: bipush        46
+     232: invokevirtual #445                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+     235: invokevirtual #448                // Method java/util/HashSet.add:(Ljava/lang/Object;)Z
+     238: pop
+     239: iinc          10, 1
+     242: goto          193
+     245: goto          466
+     248: aload         7
+     250: ldc_w         #450                // String .binpatch
+     253: invokevirtual #95                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+     256: ifeq          382
+     259: aload         7
+     261: iconst_0
+     262: aload         7
+     264: invokevirtual #99                 // Method java/lang/String.length:()I
+     267: ldc_w         #450                // String .binpatch
+     270: invokevirtual #99                 // Method java/lang/String.length:()I
+     273: isub
+     274: invokevirtual #103                // Method java/lang/String.substring:(II)Ljava/lang/String;
+     277: astore        8
+     279: aload         8
+     281: invokestatic  #441                // Method stripClassExtension:(Ljava/lang/String;)Ljava/lang/String;
+     284: astore        8
+     286: aload         4
+     288: invokestatic  #418                // Method com/google/common/io/ByteStreams.toByteArray:(Ljava/io/InputStream;)[B
+     291: astore        9
+     293: aload         9
+     295: arraylength
+     296: bipush        32
+     298: if_icmpge     317
+     301: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     304: ldc_w         #452                // String Binpatch entry {} is too short, skipping
+     307: aload         6
+     309: invokeinterface #233,  3          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+     314: goto          103
+     317: aload         9
+     319: iconst_0
+     320: bipush        32
+     322: invokestatic  #456                // Method java/util/Arrays.copyOfRange:([BII)[B
+     325: astore        10
+     327: aload         9
+     329: bipush        32
+     331: aload         9
+     333: arraylength
+     334: invokestatic  #456                // Method java/util/Arrays.copyOfRange:([BII)[B
+     337: astore        11
+     339: new           #7                  // class com/cleanroommc/util/patch/ClassPatchManager$ClassPatch
+     342: dup
+     343: aload         8
+     345: bipush        47
+     347: bipush        46
+     349: invokevirtual #445                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+     352: iconst_1
+     353: aload         10
+     355: aload         11
+     357: invokespecial #459                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch."<init>":(Ljava/lang/String;Z[B[B)V
+     360: astore        12
+     362: aload_0
+     363: getfield      #152                // Field patches:Lcom/google/common/collect/ListMultimap;
+     366: aload         12
+     368: invokevirtual #462                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch.sourceClassName:()Ljava/lang/String;
+     371: aload         12
+     373: invokeinterface #465,  3          // InterfaceMethod com/google/common/collect/ListMultimap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     378: pop
+     379: goto          466
+     382: aload         7
+     384: ldc_w         #467                // String .add
+     387: invokevirtual #95                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+     390: ifeq          466
+     393: aload         7
+     395: iconst_0
+     396: aload         7
+     398: invokevirtual #99                 // Method java/lang/String.length:()I
+     401: ldc_w         #467                // String .add
+     404: invokevirtual #99                 // Method java/lang/String.length:()I
+     407: isub
+     408: invokevirtual #103                // Method java/lang/String.substring:(II)Ljava/lang/String;
+     411: astore        8
+     413: aload         8
+     415: invokestatic  #441                // Method stripClassExtension:(Ljava/lang/String;)Ljava/lang/String;
+     418: astore        8
+     420: aload         4
+     422: invokestatic  #418                // Method com/google/common/io/ByteStreams.toByteArray:(Ljava/io/InputStream;)[B
+     425: astore        9
+     427: new           #7                  // class com/cleanroommc/util/patch/ClassPatchManager$ClassPatch
+     430: dup
+     431: aload         8
+     433: bipush        47
+     435: bipush        46
+     437: invokevirtual #445                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+     440: iconst_0
+     441: aconst_null
+     442: aload         9
+     444: invokespecial #459                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch."<init>":(Ljava/lang/String;Z[B[B)V
+     447: astore        10
+     449: aload_0
+     450: getfield      #152                // Field patches:Lcom/google/common/collect/ListMultimap;
+     453: aload         10
+     455: invokevirtual #462                // Method com/cleanroommc/util/patch/ClassPatchManager$ClassPatch.sourceClassName:()Ljava/lang/String;
+     458: aload         10
+     460: invokeinterface #465,  3          // InterfaceMethod com/google/common/collect/ListMultimap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     465: pop
+     466: goto          103
+     469: aload         4
+     471: invokevirtual #468                // Method java/util/zip/ZipInputStream.close:()V
+     474: goto          499
+     477: astore        5
+     479: aload         4
+     481: invokevirtual #468                // Method java/util/zip/ZipInputStream.close:()V
+     484: goto          496
+     487: astore        6
+     489: aload         5
+     491: aload         6
+     493: invokevirtual #472                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     496: aload         5
+     498: athrow
+     499: aload_0
+     500: aload_3
+     501: invokestatic  #476                // InterfaceMethod java/util/Set.copyOf:(Ljava/util/Collection;)Ljava/util/Set;
+     504: putfield      #54                 // Field removedClasses:Ljava/util/Set;
+     507: aload_2
+     508: ifnull        540
+     511: aload_2
+     512: invokevirtual #378                // Method java/io/InputStream.close:()V
+     515: goto          540
+     518: astore_3
+     519: aload_2
+     520: ifnull        538
+     523: aload_2
+     524: invokevirtual #378                // Method java/io/InputStream.close:()V
+     527: goto          538
+     530: astore        4
+     532: aload_3
+     533: aload         4
+     535: invokevirtual #472                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     538: aload_3
+     539: athrow
+     540: goto          556
+     543: astore_2
+     544: new           #240                // class java/lang/RuntimeException
+     547: dup
+     548: ldc_w         #478                // String Error occurred reading binary patches. Expect severe problems!
+     551: aload_2
+     552: invokespecial #479                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     555: athrow
+     556: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     559: ldc_w         #481                // String Read {} binary patches, {} removed classes
+     562: aload_0
+     563: getfield      #152                // Field patches:Lcom/google/common/collect/ListMultimap;
+     566: invokeinterface #482,  1          // InterfaceMethod com/google/common/collect/ListMultimap.size:()I
+     571: invokestatic  #198                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     574: aload_0
+     575: getfield      #54                 // Field removedClasses:Ljava/util/Set;
+     578: invokeinterface #483,  1          // InterfaceMethod java/util/Set.size:()I
+     583: invokestatic  #198                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     586: invokeinterface #173,  4          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     591: getstatic     #167                // Field DEBUG:Z
+     594: ifeq          631
+     597: invokestatic  #70                 // Method com/cleanroommc/util/CleanroomLog.get:()Lorg/slf4j/Logger;
+     600: ldc_w         #485                // String Patch list :\n\t{}
+     603: ldc_w         #487                // String \t\n
+     606: invokestatic  #493                // Method com/google/common/base/Joiner.on:(Ljava/lang/String;)Lcom/google/common/base/Joiner;
+     609: aload_0
+     610: getfield      #152                // Field patches:Lcom/google/common/collect/ListMultimap;
+     613: invokeinterface #497,  1          // InterfaceMethod com/google/common/collect/ListMultimap.asMap:()Ljava/util/Map;
+     618: invokeinterface #500,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     623: invokevirtual #504                // Method com/google/common/base/Joiner.join:(Ljava/lang/Iterable;)Ljava/lang/String;
+     626: invokeinterface #506,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+     631: aload_0
+     632: getfield      #46                 // Field patchedClasses:Ljava/util/Map;
+     635: invokeinterface #509,  1          // InterfaceMethod java/util/Map.clear:()V
+     640: return
+    Exception table:
+       from    to  target type
+         103   469   477   Class java/lang/Throwable
+         479   484   487   Class java/lang/Throwable
+          54    69   518   Class java/lang/Throwable
+          78   507   518   Class java/lang/Throwable
+         523   527   530   Class java/lang/Throwable
+          44    77   543   Class java/lang/Exception
+          78   540   543   Class java/lang/Exception
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: ldc_w         #529                // String fml.dumpPatchedClasses
+       3: ldc_w         #277                // String false
+       6: invokestatic  #283                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       9: invokestatic  #288                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+      12: putstatic     #56                 // Field DUMP_PATCHED:Z
+      15: ldc_w         #531                // String fml.debugClassPatchManager
+      18: ldc_w         #277                // String false
+      21: invokestatic  #283                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      24: invokestatic  #288                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+      27: putstatic     #167                // Field DEBUG:Z
+      30: new           #2                  // class com/cleanroommc/util/patch/ClassPatchManager
+      33: dup
+      34: invokespecial #532                // Method "<init>":()V
+      37: putstatic     #534                // Field INSTANCE:Lcom/cleanroommc/util/patch/ClassPatchManager;
+      40: return
+}

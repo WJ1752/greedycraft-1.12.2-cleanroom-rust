@@ -1,0 +1,104 @@
+Compiled from "CrtStoringErrorLogger.java"
+public class crafttweaker.zenscript.CrtStoringErrorLogger extends crafttweaker.zenscript.CrTErrorLogger {
+  private java.util.List<crafttweaker.socket.SingleError> errors;
+    descriptor: Ljava/util/List;
+
+  public crafttweaker.zenscript.CrtStoringErrorLogger();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method crafttweaker/zenscript/CrTErrorLogger."<init>":()V
+         4: aload_0
+         5: new           #2                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #3                  // Method java/util/ArrayList."<init>":()V
+        12: putfield      #4                  // Field errors:Ljava/util/List;
+        15: return
+
+  public void clear();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #4                  // Field errors:Ljava/util/List;
+         4: invokeinterface #5,  1            // InterfaceMethod java/util/List.clear:()V
+         9: return
+
+  public java.util.List<crafttweaker.socket.SingleError> getErrors();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: aload_0
+         1: getfield      #4                  // Field errors:Ljava/util/List;
+         4: areturn
+
+  public void error(stanhebben.zenscript.util.ZenPosition, java.lang.String);
+    descriptor: (Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #6                  // Method crafttweaker/zenscript/CrTErrorLogger.error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+         6: aload_0
+         7: getfield      #4                  // Field errors:Ljava/util/List;
+        10: new           #7                  // class crafttweaker/socket/SingleError
+        13: dup
+        14: aload_1
+        15: invokevirtual #8                  // Method stanhebben/zenscript/util/ZenPosition.getFileName:()Ljava/lang/String;
+        18: aload_1
+        19: invokevirtual #9                  // Method stanhebben/zenscript/util/ZenPosition.getLine:()I
+        22: aload_1
+        23: invokevirtual #10                 // Method stanhebben/zenscript/util/ZenPosition.getLineOffset:()I
+        26: aload_2
+        27: getstatic     #11                 // Field crafttweaker/socket/SingleError$Level.ERROR:Lcrafttweaker/socket/SingleError$Level;
+        30: invokespecial #12                 // Method crafttweaker/socket/SingleError."<init>":(Ljava/lang/String;IILjava/lang/String;Lcrafttweaker/socket/SingleError$Level;)V
+        33: invokeinterface #13,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        38: pop
+        39: return
+
+  public void warning(stanhebben.zenscript.util.ZenPosition, java.lang.String);
+    descriptor: (Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #14                 // Method crafttweaker/zenscript/CrTErrorLogger.warning:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+         6: aload_0
+         7: getfield      #4                  // Field errors:Ljava/util/List;
+        10: new           #7                  // class crafttweaker/socket/SingleError
+        13: dup
+        14: aload_1
+        15: invokevirtual #8                  // Method stanhebben/zenscript/util/ZenPosition.getFileName:()Ljava/lang/String;
+        18: aload_1
+        19: invokevirtual #9                  // Method stanhebben/zenscript/util/ZenPosition.getLine:()I
+        22: aload_1
+        23: invokevirtual #10                 // Method stanhebben/zenscript/util/ZenPosition.getLineOffset:()I
+        26: aload_2
+        27: getstatic     #15                 // Field crafttweaker/socket/SingleError$Level.WARN:Lcrafttweaker/socket/SingleError$Level;
+        30: invokespecial #12                 // Method crafttweaker/socket/SingleError."<init>":(Ljava/lang/String;IILjava/lang/String;Lcrafttweaker/socket/SingleError$Level;)V
+        33: invokeinterface #13,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        38: pop
+        39: return
+
+  public void info(stanhebben.zenscript.util.ZenPosition, java.lang.String);
+    descriptor: (Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #16                 // Method crafttweaker/zenscript/CrTErrorLogger.info:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+         6: aload_0
+         7: getfield      #4                  // Field errors:Ljava/util/List;
+        10: new           #7                  // class crafttweaker/socket/SingleError
+        13: dup
+        14: aload_1
+        15: invokevirtual #8                  // Method stanhebben/zenscript/util/ZenPosition.getFileName:()Ljava/lang/String;
+        18: aload_1
+        19: invokevirtual #9                  // Method stanhebben/zenscript/util/ZenPosition.getLine:()I
+        22: aload_1
+        23: invokevirtual #10                 // Method stanhebben/zenscript/util/ZenPosition.getLineOffset:()I
+        26: aload_2
+        27: getstatic     #17                 // Field crafttweaker/socket/SingleError$Level.INFO:Lcrafttweaker/socket/SingleError$Level;
+        30: invokespecial #12                 // Method crafttweaker/socket/SingleError."<init>":(Ljava/lang/String;IILjava/lang/String;Lcrafttweaker/socket/SingleError$Level;)V
+        33: invokeinterface #13,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        38: pop
+        39: return
+}

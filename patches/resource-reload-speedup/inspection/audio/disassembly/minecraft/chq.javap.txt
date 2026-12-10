@@ -1,0 +1,149 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: chq
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class chq implements chr<cgq> {
+  private final java.util.List<chr<cgq>> a;
+    descriptor: Ljava/util/List;
+
+  private final java.util.Random b;
+    descriptor: Ljava/util/Random;
+
+  private final nf c;
+    descriptor: Lnf;
+
+  private final hh d;
+    descriptor: Lhh;
+
+  public chq(nf, java.lang.String);
+    descriptor: (Lnf;Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: invokespecial #23                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #29                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+       8: putfield      #31                 // Field a:Ljava/util/List;
+      11: aload_0
+      12: new           #33                 // class java/util/Random
+      15: dup
+      16: invokespecial #34                 // Method java/util/Random."<init>":()V
+      19: putfield      #36                 // Field b:Ljava/util/Random;
+      22: aload_0
+      23: aload_1
+      24: putfield      #38                 // Field c:Lnf;
+      27: aload_0
+      28: aload_2
+      29: ifnonnull     36
+      32: aconst_null
+      33: goto          48
+      36: new           #42                 // class hp
+      39: dup
+      40: aload_2
+      41: iconst_0
+      42: anewarray     #5                  // class java/lang/Object
+      45: invokespecial #45                 // Method hp."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+      48: putfield      #47                 // Field d:Lhh;
+      51: return
+
+  public int e();
+    descriptor: ()I
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: aload_0
+       3: getfield      #31                 // Field a:Ljava/util/List;
+       6: invokeinterface #59,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      11: astore_2
+      12: aload_2
+      13: invokeinterface #65,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      18: ifeq          43
+      21: aload_2
+      22: invokeinterface #69,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      27: checkcast     #7                  // class chr
+      30: astore_3
+      31: iload_1
+      32: aload_3
+      33: invokeinterface #71,  1           // InterfaceMethod chr.e:()I
+      38: iadd
+      39: istore_1
+      40: goto          12
+      43: iload_1
+      44: ireturn
+
+  public cgq a();
+    descriptor: ()Lcgq;
+    Code:
+       0: aload_0
+       1: invokevirtual #76                 // Method e:()I
+       4: istore_1
+       5: aload_0
+       6: getfield      #31                 // Field a:Ljava/util/List;
+       9: invokeinterface #79,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+      14: ifne          21
+      17: iload_1
+      18: ifne          25
+      21: getstatic     #84                 // Field cho.a:Lcgq;
+      24: areturn
+      25: aload_0
+      26: getfield      #36                 // Field b:Ljava/util/Random;
+      29: iload_1
+      30: invokevirtual #88                 // Method java/util/Random.nextInt:(I)I
+      33: istore_2
+      34: aload_0
+      35: getfield      #31                 // Field a:Ljava/util/List;
+      38: invokeinterface #59,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      43: astore_3
+      44: aload_3
+      45: invokeinterface #65,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      50: ifeq          92
+      53: aload_3
+      54: invokeinterface #69,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      59: checkcast     #7                  // class chr
+      62: astore        4
+      64: iload_2
+      65: aload         4
+      67: invokeinterface #71,  1           // InterfaceMethod chr.e:()I
+      72: isub
+      73: istore_2
+      74: iload_2
+      75: ifge          89
+      78: aload         4
+      80: invokeinterface #91,  1           // InterfaceMethod chr.i:()Ljava/lang/Object;
+      85: checkcast     #93                 // class cgq
+      88: areturn
+      89: goto          44
+      92: getstatic     #84                 // Field cho.a:Lcgq;
+      95: areturn
+
+  public void a(chr<cgq>);
+    descriptor: (Lchr;)V
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field a:Ljava/util/List;
+       4: aload_1
+       5: invokeinterface #98,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      10: pop
+      11: return
+
+  public nf b();
+    descriptor: ()Lnf;
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field c:Lnf;
+       4: areturn
+
+  public hh c();
+    descriptor: ()Lhh;
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field d:Lhh;
+       4: areturn
+
+  public java.lang.Object i();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+       0: aload_0
+       1: invokevirtual #102                // Method a:()Lcgq;
+       4: areturn
+}

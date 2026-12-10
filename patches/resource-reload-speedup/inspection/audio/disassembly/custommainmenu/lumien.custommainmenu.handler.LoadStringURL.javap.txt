@@ -1,0 +1,107 @@
+Source JAR: instance\game\mods\CustomMainMenu-MC1.12.2-2.0.9.1.jar
+Class input: lumien.custommainmenu.handler.LoadStringURL
+Command options: javap -c -p -s
+
+Compiled from "LoadStringURL.java"
+public class lumien.custommainmenu.handler.LoadStringURL extends java.lang.Thread {
+  lumien.custommainmenu.lib.texts.TextURL text;
+    descriptor: Llumien/custommainmenu/lib/texts/TextURL;
+
+  public lumien.custommainmenu.handler.LoadStringURL(lumien.custommainmenu.lib.texts.TextURL);
+    descriptor: (Llumien/custommainmenu/lib/texts/TextURL;)V
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Thread."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #14                 // Field text:Llumien/custommainmenu/lib/texts/TextURL;
+       9: aload_0
+      10: iconst_1
+      11: invokevirtual #18                 // Method setDaemon:(Z)V
+      14: return
+
+  public void run();
+    descriptor: ()V
+    Code:
+       0: aconst_null
+       1: astore_1
+       2: new           #25                 // class java/io/BufferedReader
+       5: dup
+       6: new           #27                 // class java/io/InputStreamReader
+       9: dup
+      10: aload_0
+      11: getfield      #14                 // Field text:Llumien/custommainmenu/lib/texts/TextURL;
+      14: invokevirtual #33                 // Method lumien/custommainmenu/lib/texts/TextURL.getURL:()Ljava/net/URL;
+      17: invokevirtual #39                 // Method java/net/URL.openStream:()Ljava/io/InputStream;
+      20: invokespecial #42                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+      23: invokespecial #45                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+      26: astore_1
+      27: goto          35
+      30: astore_2
+      31: aload_2
+      32: invokevirtual #48                 // Method java/io/IOException.printStackTrace:()V
+      35: new           #50                 // class java/lang/StringBuilder
+      38: dup
+      39: invokespecial #51                 // Method java/lang/StringBuilder."<init>":()V
+      42: astore_2
+      43: aconst_null
+      44: astore_3
+      45: aload_3
+      46: ifnull        55
+      49: aload_2
+      50: aload_3
+      51: invokevirtual #57                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      54: pop
+      55: aconst_null
+      56: astore        4
+      58: aload_1
+      59: invokevirtual #61                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+      62: astore        4
+      64: goto          74
+      67: astore        5
+      69: aload         5
+      71: invokevirtual #48                 // Method java/io/IOException.printStackTrace:()V
+      74: aload_3
+      75: ifnull        85
+      78: aload_2
+      79: ldc           #63                 // String \n
+      81: invokevirtual #57                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      84: pop
+      85: aload         4
+      87: astore_3
+      88: aload_3
+      89: ifnonnull     45
+      92: aload_1
+      93: invokevirtual #66                 // Method java/io/BufferedReader.close:()V
+      96: goto          106
+      99: astore        4
+     101: aload         4
+     103: invokevirtual #48                 // Method java/io/IOException.printStackTrace:()V
+     106: aload_0
+     107: getfield      #14                 // Field text:Llumien/custommainmenu/lib/texts/TextURL;
+     110: getfield      #70                 // Field lumien/custommainmenu/lib/texts/TextURL.string:Ljava/lang/String;
+     113: dup
+     114: astore        4
+     116: monitorenter
+     117: aload_0
+     118: getfield      #14                 // Field text:Llumien/custommainmenu/lib/texts/TextURL;
+     121: aload_2
+     122: invokevirtual #73                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     125: putfield      #70                 // Field lumien/custommainmenu/lib/texts/TextURL.string:Ljava/lang/String;
+     128: aload         4
+     130: monitorexit
+     131: goto          142
+     134: astore        6
+     136: aload         4
+     138: monitorexit
+     139: aload         6
+     141: athrow
+     142: return
+    Exception table:
+       from    to  target type
+           2    27    30   Class java/io/IOException
+          58    64    67   Class java/io/IOException
+          92    96    99   Class java/io/IOException
+         117   131   134   any
+         134   139   134   any
+}

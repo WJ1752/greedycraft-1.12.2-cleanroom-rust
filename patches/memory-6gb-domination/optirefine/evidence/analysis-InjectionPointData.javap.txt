@@ -1,0 +1,639 @@
+Compiled from "InjectionPointData.java"
+public class org.spongepowered.asm.mixin.injection.struct.InjectionPointData {
+  private static final java.util.regex.Pattern AT_PATTERN;
+
+  private final java.util.Map<java.lang.String, java.lang.String> args;
+
+  private final org.spongepowered.asm.mixin.injection.IInjectionPointContext context;
+
+  private final java.lang.String at;
+
+  private final java.lang.String type;
+
+  private final org.spongepowered.asm.mixin.injection.InjectionPoint$Specifier specifier;
+
+  private final org.spongepowered.asm.mixin.injection.InjectionPoint$RestrictTargetLevel targetRestriction;
+
+  private final java.lang.String target;
+
+  private final java.lang.String slice;
+
+  private final int ordinal;
+
+  private final int opcode;
+
+  private final java.lang.String id;
+
+  private final int flags;
+
+  public org.spongepowered.asm.mixin.injection.struct.InjectionPointData(org.spongepowered.asm.mixin.injection.IInjectionPointContext, java.lang.String, java.util.List<java.lang.String>, java.lang.String, java.lang.String, int, int, java.lang.String, int);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #7                  // class java/util/HashMap
+       8: dup
+       9: invokespecial #9                  // Method java/util/HashMap."<init>":()V
+      12: putfield      #10                 // Field args:Ljava/util/Map;
+      15: aload_0
+      16: aload_1
+      17: putfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+      20: aload_0
+      21: aload_2
+      22: putfield      #20                 // Field at:Ljava/lang/String;
+      25: aload_0
+      26: aload         4
+      28: putfield      #24                 // Field target:Ljava/lang/String;
+      31: aload_0
+      32: aload         5
+      34: invokestatic  #27                 // Method com/google/common/base/Strings.nullToEmpty:(Ljava/lang/String;)Ljava/lang/String;
+      37: putfield      #33                 // Field slice:Ljava/lang/String;
+      40: aload_0
+      41: iconst_m1
+      42: iload         6
+      44: invokestatic  #36                 // Method java/lang/Math.max:(II)I
+      47: putfield      #42                 // Field ordinal:I
+      50: aload_0
+      51: iload         7
+      53: putfield      #46                 // Field opcode:I
+      56: aload_0
+      57: aload         8
+      59: putfield      #49                 // Field id:Ljava/lang/String;
+      62: aload_0
+      63: iload         9
+      65: putfield      #52                 // Field flags:I
+      68: aload_0
+      69: aload_3
+      70: invokespecial #55                 // Method parseArgs:(Ljava/util/List;)V
+      73: aload_0
+      74: getfield      #10                 // Field args:Ljava/util/Map;
+      77: ldc           #59                 // String target
+      79: aload         4
+      81: invokeinterface #60,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      86: pop
+      87: aload_0
+      88: getfield      #10                 // Field args:Ljava/util/Map;
+      91: ldc           #66                 // String ordinal
+      93: iload         6
+      95: invokestatic  #67                 // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+      98: invokeinterface #60,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     103: pop
+     104: aload_0
+     105: getfield      #10                 // Field args:Ljava/util/Map;
+     108: ldc           #73                 // String opcode
+     110: iload         7
+     112: invokestatic  #67                 // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+     115: invokeinterface #60,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     120: pop
+     121: getstatic     #74                 // Field AT_PATTERN:Ljava/util/regex/Pattern;
+     124: aload_2
+     125: invokevirtual #78                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+     128: astore        10
+     130: aload_0
+     131: aload         10
+     133: aload_2
+     134: invokestatic  #84                 // Method parseType:(Ljava/util/regex/Matcher;Ljava/lang/String;)Ljava/lang/String;
+     137: putfield      #88                 // Field type:Ljava/lang/String;
+     140: aload_0
+     141: aload         10
+     143: invokestatic  #91                 // Method parseSpecifier:(Ljava/util/regex/Matcher;)Lorg/spongepowered/asm/mixin/injection/InjectionPoint$Specifier;
+     146: putfield      #95                 // Field specifier:Lorg/spongepowered/asm/mixin/injection/InjectionPoint$Specifier;
+     149: aload_0
+     150: aload_0
+     151: invokevirtual #99                 // Method isUnsafe:()Z
+     154: ifeq          163
+     157: getstatic     #103                // Field org/spongepowered/asm/mixin/injection/InjectionPoint$RestrictTargetLevel.ALLOW_ALL:Lorg/spongepowered/asm/mixin/injection/InjectionPoint$RestrictTargetLevel;
+     160: goto          166
+     163: getstatic     #109                // Field org/spongepowered/asm/mixin/injection/InjectionPoint$RestrictTargetLevel.METHODS_ONLY:Lorg/spongepowered/asm/mixin/injection/InjectionPoint$RestrictTargetLevel;
+     166: putfield      #112                // Field targetRestriction:Lorg/spongepowered/asm/mixin/injection/InjectionPoint$RestrictTargetLevel;
+     169: return
+
+  private void parseArgs(java.util.List<java.lang.String>);
+    Code:
+       0: aload_1
+       1: ifnonnull     5
+       4: return
+       5: aload_1
+       6: invokeinterface #115,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      11: astore_2
+      12: aload_2
+      13: invokeinterface #121,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      18: ifeq          93
+      21: aload_2
+      22: invokeinterface #126,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      27: checkcast     #68                 // class java/lang/String
+      30: astore_3
+      31: aload_3
+      32: ifnull        90
+      35: aload_3
+      36: bipush        61
+      38: invokevirtual #130                // Method java/lang/String.indexOf:(I)I
+      41: istore        4
+      43: iload         4
+      45: iconst_m1
+      46: if_icmple     77
+      49: aload_0
+      50: getfield      #10                 // Field args:Ljava/util/Map;
+      53: aload_3
+      54: iconst_0
+      55: iload         4
+      57: invokevirtual #134                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      60: aload_3
+      61: iload         4
+      63: iconst_1
+      64: iadd
+      65: invokevirtual #138                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      68: invokeinterface #60,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      73: pop
+      74: goto          90
+      77: aload_0
+      78: getfield      #10                 // Field args:Ljava/util/Map;
+      81: aload_3
+      82: ldc           #140                // String
+      84: invokeinterface #60,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      89: pop
+      90: goto          12
+      93: return
+
+  public org.spongepowered.asm.util.IMessageSink getMessageSink();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+       4: areturn
+
+  public java.lang.String getAt();
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field at:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String getType();
+    Code:
+       0: aload_0
+       1: getfield      #88                 // Field type:Ljava/lang/String;
+       4: areturn
+
+  public org.spongepowered.asm.mixin.injection.InjectionPoint$Specifier getSpecifier();
+    Code:
+       0: aload_0
+       1: getfield      #95                 // Field specifier:Lorg/spongepowered/asm/mixin/injection/InjectionPoint$Specifier;
+       4: areturn
+
+  public org.spongepowered.asm.mixin.injection.InjectionPoint$RestrictTargetLevel getTargetRestriction();
+    Code:
+       0: aload_0
+       1: getfield      #112                // Field targetRestriction:Lorg/spongepowered/asm/mixin/injection/InjectionPoint$RestrictTargetLevel;
+       4: areturn
+
+  public org.spongepowered.asm.mixin.injection.IInjectionPointContext getContext();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+       4: areturn
+
+  public org.spongepowered.asm.mixin.refmap.IMixinContext getMixin();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+       4: invokeinterface #142,  1          // InterfaceMethod org/spongepowered/asm/mixin/injection/IInjectionPointContext.getMixin:()Lorg/spongepowered/asm/mixin/refmap/IMixinContext;
+       9: areturn
+
+  public org.objectweb.asm.tree.MethodNode getMethod();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+       4: invokeinterface #148,  1          // InterfaceMethod org/spongepowered/asm/mixin/injection/IInjectionPointContext.getMethod:()Lorg/objectweb/asm/tree/MethodNode;
+       9: areturn
+
+  public org.objectweb.asm.Type getMethodReturnType();
+    Code:
+       0: aload_0
+       1: invokevirtual #152                // Method getMethod:()Lorg/objectweb/asm/tree/MethodNode;
+       4: getfield      #153                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+       7: invokestatic  #158                // Method org/objectweb/asm/Type.getReturnType:(Ljava/lang/String;)Lorg/objectweb/asm/Type;
+      10: areturn
+
+  public org.objectweb.asm.tree.AnnotationNode getParent();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+       4: invokeinterface #164,  1          // InterfaceMethod org/spongepowered/asm/mixin/injection/IInjectionPointContext.getAnnotationNode:()Lorg/objectweb/asm/tree/AnnotationNode;
+       9: areturn
+
+  public java.lang.String getSlice();
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field slice:Ljava/lang/String;
+       4: areturn
+
+  public org.spongepowered.asm.mixin.injection.modify.LocalVariableDiscriminator getLocalVariableDiscriminator();
+    Code:
+       0: aload_0
+       1: invokevirtual #168                // Method getParent:()Lorg/objectweb/asm/tree/AnnotationNode;
+       4: invokestatic  #171                // Method org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator.parse:(Lorg/objectweb/asm/tree/AnnotationNode;)Lorg/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator;
+       7: areturn
+
+  public java.lang.String get(java.lang.String, java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field args:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #177,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #68                 // class java/lang/String
+      13: astore_3
+      14: aload_3
+      15: ifnull        22
+      18: aload_3
+      19: goto          23
+      22: aload_2
+      23: areturn
+
+  public int get(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokestatic  #67                 // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+       6: invokevirtual #181                // Method get:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       9: iload_2
+      10: invokestatic  #184                // Method parseInt:(Ljava/lang/String;I)I
+      13: ireturn
+
+  public boolean get(java.lang.String, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokestatic  #188                // Method java/lang/String.valueOf:(Z)Ljava/lang/String;
+       6: invokevirtual #181                // Method get:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       9: iload_2
+      10: invokestatic  #191                // Method parseBoolean:(Ljava/lang/String;Z)Z
+      13: ireturn
+
+  public <T extends java.lang.Enum<T>> T get(java.lang.String, T);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokevirtual #195                // Method java/lang/Enum.name:()Ljava/lang/String;
+       6: invokevirtual #181                // Method get:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       9: aload_2
+      10: invokestatic  #201                // Method parseEnum:(Ljava/lang/String;Ljava/lang/Enum;)Ljava/lang/Enum;
+      13: areturn
+
+  public org.spongepowered.asm.mixin.injection.selectors.ITargetSelector get(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: ldc           #140                // String
+       4: invokevirtual #181                // Method get:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       7: aload_0
+       8: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+      11: invokestatic  #205                // Method org/spongepowered/asm/mixin/injection/selectors/TargetSelector.parseAndValidate:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/injection/selectors/ISelectorContext;)Lorg/spongepowered/asm/mixin/injection/selectors/ITargetSelector;
+      14: areturn
+      15: astore_2
+      16: new           #213                // class org/spongepowered/asm/mixin/injection/throwables/InvalidInjectionPointException
+      19: dup
+      20: aload_0
+      21: invokevirtual #215                // Method getMixin:()Lorg/spongepowered/asm/mixin/refmap/IMixinContext;
+      24: aload_2
+      25: ldc           #216                // String Failed parsing @At(\"%s\").%s \"%s\" on %s
+      27: iconst_4
+      28: anewarray     #2                  // class java/lang/Object
+      31: dup
+      32: iconst_0
+      33: aload_0
+      34: getfield      #20                 // Field at:Ljava/lang/String;
+      37: aastore
+      38: dup
+      39: iconst_1
+      40: aload_1
+      41: aastore
+      42: dup
+      43: iconst_2
+      44: aload_0
+      45: getfield      #24                 // Field target:Ljava/lang/String;
+      48: aastore
+      49: dup
+      50: iconst_3
+      51: aload_0
+      52: invokevirtual #218                // Method getDescription:()Ljava/lang/String;
+      55: aastore
+      56: invokespecial #221                // Method org/spongepowered/asm/mixin/injection/throwables/InvalidInjectionPointException."<init>":(Lorg/spongepowered/asm/mixin/refmap/IMixinContext;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+      59: athrow
+    Exception table:
+       from    to  target type
+           0    14    15   Class org/spongepowered/asm/mixin/injection/selectors/InvalidSelectorException
+
+  public org.spongepowered.asm.mixin.injection.selectors.ITargetSelector getTarget();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field target:Ljava/lang/String;
+       4: invokestatic  #224                // Method com/google/common/base/Strings.isNullOrEmpty:(Ljava/lang/String;)Z
+       7: ifeq          73
+      10: aload_0
+      11: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+      14: invokeinterface #228,  1          // InterfaceMethod org/spongepowered/asm/mixin/injection/IInjectionPointContext.getSelectorAnnotation:()Lorg/spongepowered/asm/util/asm/IAnnotationHandle;
+      19: astore_1
+      20: aload_1
+      21: checkcast     #232                // class org/spongepowered/asm/util/Annotations$Handle
+      24: invokevirtual #234                // Method org/spongepowered/asm/util/Annotations$Handle.getNode:()Lorg/objectweb/asm/tree/AnnotationNode;
+      27: ldc           #237                // String desc
+      29: invokestatic  #238                // Method org/spongepowered/asm/util/Annotations.getValue:(Lorg/objectweb/asm/tree/AnnotationNode;Ljava/lang/String;)Ljava/lang/Object;
+      32: checkcast     #244                // class org/objectweb/asm/tree/AnnotationNode
+      35: astore_2
+      36: aload_2
+      37: ifnull        73
+      40: aload_2
+      41: ldc           #246                // String id
+      43: ldc           #247                // String at
+      45: invokestatic  #248                // Method org/spongepowered/asm/util/Annotations.getValue:(Lorg/objectweb/asm/tree/AnnotationNode;Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+      48: checkcast     #68                 // class java/lang/String
+      51: astore_3
+      52: ldc           #247                // String at
+      54: aload_3
+      55: invokevirtual #251                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      58: ifeq          73
+      61: aload_2
+      62: invokestatic  #254                // Method org/spongepowered/asm/util/Annotations.handleOf:(Ljava/lang/Object;)Lorg/spongepowered/asm/util/asm/IAnnotationHandle;
+      65: aload_0
+      66: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+      69: invokestatic  #258                // Method org/spongepowered/asm/mixin/injection/selectors/dynamic/DynamicSelectorDesc.of:(Lorg/spongepowered/asm/util/asm/IAnnotationHandle;Lorg/spongepowered/asm/mixin/injection/selectors/ISelectorContext;)Lorg/spongepowered/asm/mixin/injection/selectors/dynamic/DynamicSelectorDesc;
+      72: areturn
+      73: aload_0
+      74: getfield      #24                 // Field target:Ljava/lang/String;
+      77: aload_0
+      78: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+      81: invokestatic  #205                // Method org/spongepowered/asm/mixin/injection/selectors/TargetSelector.parseAndValidate:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/injection/selectors/ISelectorContext;)Lorg/spongepowered/asm/mixin/injection/selectors/ITargetSelector;
+      84: areturn
+      85: astore_1
+      86: new           #213                // class org/spongepowered/asm/mixin/injection/throwables/InvalidInjectionPointException
+      89: dup
+      90: aload_0
+      91: invokevirtual #215                // Method getMixin:()Lorg/spongepowered/asm/mixin/refmap/IMixinContext;
+      94: aload_1
+      95: ldc_w         #264                // String Failed validating @At(\"%s\").target \"%s\" on %s
+      98: iconst_3
+      99: anewarray     #2                  // class java/lang/Object
+     102: dup
+     103: iconst_0
+     104: aload_0
+     105: getfield      #20                 // Field at:Ljava/lang/String;
+     108: aastore
+     109: dup
+     110: iconst_1
+     111: aload_0
+     112: getfield      #24                 // Field target:Ljava/lang/String;
+     115: aastore
+     116: dup
+     117: iconst_2
+     118: aload_0
+     119: invokevirtual #218                // Method getDescription:()Ljava/lang/String;
+     122: aastore
+     123: invokespecial #221                // Method org/spongepowered/asm/mixin/injection/throwables/InvalidInjectionPointException."<init>":(Lorg/spongepowered/asm/mixin/refmap/IMixinContext;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+     126: athrow
+    Exception table:
+       from    to  target type
+           0    72    85   Class org/spongepowered/asm/mixin/injection/selectors/InvalidSelectorException
+          73    84    85   Class org/spongepowered/asm/mixin/injection/selectors/InvalidSelectorException
+
+  public java.lang.String getDescription();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+       4: invokeinterface #142,  1          // InterfaceMethod org/spongepowered/asm/mixin/injection/IInjectionPointContext.getMixin:()Lorg/spongepowered/asm/mixin/refmap/IMixinContext;
+       9: aload_0
+      10: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+      13: invokeinterface #164,  1          // InterfaceMethod org/spongepowered/asm/mixin/injection/IInjectionPointContext.getAnnotationNode:()Lorg/objectweb/asm/tree/AnnotationNode;
+      18: aload_0
+      19: getfield      #16                 // Field context:Lorg/spongepowered/asm/mixin/injection/IInjectionPointContext;
+      22: invokeinterface #148,  1          // InterfaceMethod org/spongepowered/asm/mixin/injection/IInjectionPointContext.getMethod:()Lorg/objectweb/asm/tree/MethodNode;
+      27: invokestatic  #266                // Method org/spongepowered/asm/mixin/injection/struct/InjectionInfo.describeInjector:(Lorg/spongepowered/asm/mixin/refmap/IMixinContext;Lorg/objectweb/asm/tree/AnnotationNode;Lorg/objectweb/asm/tree/MethodNode;)Ljava/lang/String;
+      30: areturn
+
+  public int getOrdinal();
+    Code:
+       0: aload_0
+       1: getfield      #42                 // Field ordinal:I
+       4: ireturn
+
+  public int getOpcode();
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field opcode:I
+       4: ireturn
+
+  public int getOpcode(int);
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field opcode:I
+       4: ifle          14
+       7: aload_0
+       8: getfield      #46                 // Field opcode:I
+      11: goto          15
+      14: iload_1
+      15: ireturn
+
+  public int getOpcode(int, int...);
+    Code:
+       0: aload_2
+       1: astore_3
+       2: aload_3
+       3: arraylength
+       4: istore        4
+       6: iconst_0
+       7: istore        5
+       9: iload         5
+      11: iload         4
+      13: if_icmpge     42
+      16: aload_3
+      17: iload         5
+      19: iaload
+      20: istore        6
+      22: aload_0
+      23: getfield      #46                 // Field opcode:I
+      26: iload         6
+      28: if_icmpne     36
+      31: aload_0
+      32: getfield      #46                 // Field opcode:I
+      35: ireturn
+      36: iinc          5, 1
+      39: goto          9
+      42: iload_1
+      43: ireturn
+
+  public int[] getOpcodeList(java.lang.String, int[]);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field args:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #177,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #68                 // class java/lang/String
+      13: astore_3
+      14: aload_3
+      15: ifnonnull     20
+      18: aload_2
+      19: areturn
+      20: new           #272                // class java/util/TreeSet
+      23: dup
+      24: invokespecial #274                // Method java/util/TreeSet."<init>":()V
+      27: astore        4
+      29: aload_3
+      30: ldc_w         #275                // String [ ,;]
+      33: invokevirtual #277                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      36: astore        5
+      38: aload         5
+      40: astore        6
+      42: aload         6
+      44: arraylength
+      45: istore        7
+      47: iconst_0
+      48: istore        8
+      50: iload         8
+      52: iload         7
+      54: if_icmpge     98
+      57: aload         6
+      59: iload         8
+      61: aaload
+      62: astore        9
+      64: aload         9
+      66: invokevirtual #281                // Method java/lang/String.trim:()Ljava/lang/String;
+      69: invokestatic  #284                // Method org/spongepowered/asm/util/Bytecode.parseOpcodeName:(Ljava/lang/String;)I
+      72: istore        10
+      74: iload         10
+      76: ifle          92
+      79: aload         4
+      81: iload         10
+      83: invokestatic  #290                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      86: invokeinterface #295,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      91: pop
+      92: iinc          8, 1
+      95: goto          50
+      98: aload         4
+     100: invokestatic  #301                // Method com/google/common/primitives/Ints.toArray:(Ljava/util/Collection;)[I
+     103: areturn
+
+  public java.lang.String getId();
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field id:Ljava/lang/String;
+       4: areturn
+
+  public boolean isUnsafe();
+    Code:
+       0: aload_0
+       1: getfield      #52                 // Field flags:I
+       4: iconst_1
+       5: iand
+       6: ifeq          13
+       9: iconst_1
+      10: goto          14
+      13: iconst_0
+      14: ireturn
+
+  public java.lang.String toString();
+    Code:
+       0: aload_0
+       1: getfield      #88                 // Field type:Ljava/lang/String;
+       4: areturn
+
+  private static java.util.regex.Pattern createPattern();
+    Code:
+       0: ldc_w         #309                // String ^(.+?)(:(%s))?$
+       3: iconst_1
+       4: anewarray     #2                  // class java/lang/Object
+       7: dup
+       8: iconst_0
+       9: bipush        124
+      11: invokestatic  #311                // Method com/google/common/base/Joiner.on:(C)Lcom/google/common/base/Joiner;
+      14: invokestatic  #317                // Method org/spongepowered/asm/mixin/injection/InjectionPoint$Specifier.values:()[Lorg/spongepowered/asm/mixin/injection/InjectionPoint$Specifier;
+      17: invokevirtual #323                // Method com/google/common/base/Joiner.join:([Ljava/lang/Object;)Ljava/lang/String;
+      20: aastore
+      21: invokestatic  #327                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      24: invokestatic  #331                // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+      27: areturn
+
+  public static java.lang.String parseType(java.lang.String);
+    Code:
+       0: getstatic     #74                 // Field AT_PATTERN:Ljava/util/regex/Pattern;
+       3: aload_0
+       4: invokevirtual #78                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+       7: astore_1
+       8: aload_1
+       9: aload_0
+      10: invokestatic  #84                 // Method parseType:(Ljava/util/regex/Matcher;Ljava/lang/String;)Ljava/lang/String;
+      13: areturn
+
+  private static java.lang.String parseType(java.util.regex.Matcher, java.lang.String);
+    Code:
+       0: aload_0
+       1: invokevirtual #335                // Method java/util/regex/Matcher.matches:()Z
+       4: ifeq          15
+       7: aload_0
+       8: iconst_1
+       9: invokevirtual #340                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+      12: goto          16
+      15: aload_1
+      16: areturn
+
+  private static org.spongepowered.asm.mixin.injection.InjectionPoint$Specifier parseSpecifier(java.util.regex.Matcher);
+    Code:
+       0: aload_0
+       1: invokevirtual #335                // Method java/util/regex/Matcher.matches:()Z
+       4: ifeq          26
+       7: aload_0
+       8: iconst_3
+       9: invokevirtual #340                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+      12: ifnull        26
+      15: aload_0
+      16: iconst_3
+      17: invokevirtual #340                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+      20: invokestatic  #343                // Method org/spongepowered/asm/mixin/injection/InjectionPoint$Specifier.valueOf:(Ljava/lang/String;)Lorg/spongepowered/asm/mixin/injection/InjectionPoint$Specifier;
+      23: goto          29
+      26: getstatic     #346                // Field org/spongepowered/asm/mixin/injection/InjectionPoint$Specifier.DEFAULT:Lorg/spongepowered/asm/mixin/injection/InjectionPoint$Specifier;
+      29: areturn
+
+  private static int parseInt(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: invokestatic  #349                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+       4: ireturn
+       5: astore_2
+       6: iload_1
+       7: ireturn
+    Exception table:
+       from    to  target type
+           0     4     5   Class java/lang/Exception
+
+  private static boolean parseBoolean(java.lang.String, boolean);
+    Code:
+       0: aload_0
+       1: invokestatic  #353                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+       4: ireturn
+       5: astore_2
+       6: iload_1
+       7: ireturn
+    Exception table:
+       from    to  target type
+           0     4     5   Class java/lang/Exception
+
+  private static <T extends java.lang.Enum<T>> T parseEnum(java.lang.String, T);
+    Code:
+       0: aload_1
+       1: invokevirtual #357                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: aload_0
+       5: invokestatic  #361                // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+       8: areturn
+       9: astore_2
+      10: aload_1
+      11: areturn
+    Exception table:
+       from    to  target type
+           0     8     9   Class java/lang/Exception
+
+  static {};
+    Code:
+       0: invokestatic  #364                // Method createPattern:()Ljava/util/regex/Pattern;
+       3: putstatic     #74                 // Field AT_PATTERN:Ljava/util/regex/Pattern;
+       6: return
+}

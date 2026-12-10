@@ -1,0 +1,435 @@
+Source JAR: instance\libraries\com\cleanroommc\cleanroom\0.7.16-alpha\cleanroom-0.7.16-alpha-universal.jar
+Class input: net.minecraftforge.fml.common.asm.transformers.SoundEngineFixTransformer
+Command options: javap -c -p -s
+
+Compiled from "SoundEngineFixTransformer.java"
+public class net.minecraftforge.fml.common.asm.transformers.SoundEngineFixTransformer implements net.minecraft.launchwrapper.IClassTransformer {
+  public net.minecraftforge.fml.common.asm.transformers.SoundEngineFixTransformer();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public byte[] transform(java.lang.String, java.lang.String, byte[]);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;[B)[B
+    Code:
+       0: aload_2
+       1: astore        4
+       3: iconst_m1
+       4: istore        5
+       6: aload         4
+       8: invokevirtual #26                 // Method java/lang/String.hashCode:()I
+      11: lookupswitch  { // 3
+
+           -1463718256: 44
+
+            -237507354: 60
+
+            -204520353: 76
+               default: 89
+          }
+      44: aload         4
+      46: ldc           #28                 // String paulscode.sound.Source
+      48: invokevirtual #32                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      51: ifeq          89
+      54: iconst_0
+      55: istore        5
+      57: goto          89
+      60: aload         4
+      62: ldc           #34                 // String paulscode.sound.Library
+      64: invokevirtual #32                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      67: ifeq          89
+      70: iconst_1
+      71: istore        5
+      73: goto          89
+      76: aload         4
+      78: ldc           #36                 // String paulscode.sound.StreamThread
+      80: invokevirtual #32                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      83: ifeq          89
+      86: iconst_2
+      87: istore        5
+      89: iload         5
+      91: tableswitch   { // 0 to 2
+
+                     0: 116
+
+                     1: 191
+
+                     2: 549
+               default: 885
+          }
+     116: new           #38                 // class org/objectweb/asm/tree/ClassNode
+     119: dup
+     120: invokespecial #39                 // Method org/objectweb/asm/tree/ClassNode."<init>":()V
+     123: astore        6
+     125: new           #41                 // class org/objectweb/asm/ClassReader
+     128: dup
+     129: aload_3
+     130: invokespecial #44                 // Method org/objectweb/asm/ClassReader."<init>":([B)V
+     133: astore        7
+     135: aload         7
+     137: aload         6
+     139: iconst_0
+     140: invokevirtual #48                 // Method org/objectweb/asm/ClassReader.accept:(Lorg/objectweb/asm/ClassVisitor;I)V
+     143: aload         6
+     145: getfield      #52                 // Field org/objectweb/asm/tree/ClassNode.fields:Ljava/util/List;
+     148: new           #54                 // class org/objectweb/asm/tree/FieldNode
+     151: dup
+     152: iconst_1
+     153: ldc           #56                 // String removed
+     155: ldc           #58                 // String Z
+     157: aconst_null
+     158: aconst_null
+     159: invokespecial #61                 // Method org/objectweb/asm/tree/FieldNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
+     162: invokeinterface #66,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     167: pop
+     168: new           #68                 // class org/objectweb/asm/ClassWriter
+     171: dup
+     172: iconst_1
+     173: invokespecial #71                 // Method org/objectweb/asm/ClassWriter."<init>":(I)V
+     176: astore        8
+     178: aload         6
+     180: aload         8
+     182: invokevirtual #74                 // Method org/objectweb/asm/tree/ClassNode.accept:(Lorg/objectweb/asm/ClassVisitor;)V
+     185: aload         8
+     187: invokevirtual #78                 // Method org/objectweb/asm/ClassWriter.toByteArray:()[B
+     190: areturn
+     191: new           #38                 // class org/objectweb/asm/tree/ClassNode
+     194: dup
+     195: invokespecial #39                 // Method org/objectweb/asm/tree/ClassNode."<init>":()V
+     198: astore        6
+     200: new           #41                 // class org/objectweb/asm/ClassReader
+     203: dup
+     204: aload_3
+     205: invokespecial #44                 // Method org/objectweb/asm/ClassReader."<init>":([B)V
+     208: astore        7
+     210: aload         7
+     212: aload         6
+     214: iconst_0
+     215: invokevirtual #48                 // Method org/objectweb/asm/ClassReader.accept:(Lorg/objectweb/asm/ClassVisitor;I)V
+     218: aload         6
+     220: ldc           #80                 // String removeSource
+     222: ldc           #82                 // String (Ljava/lang/String;)V
+     224: aload_2
+     225: ldc           #84                 // String  - no removeSource method found
+     227: invokestatic  #88                 // Method getMethodNode:(Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/objectweb/asm/tree/MethodNode;
+     230: astore        8
+     232: aconst_null
+     233: astore        9
+     235: aload         8
+     237: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     240: invokevirtual #100                // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+     243: astore        10
+     245: aload         10
+     247: invokeinterface #110,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     252: ifeq          317
+     255: aload         10
+     257: invokeinterface #114,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     262: checkcast     #104                // class org/objectweb/asm/tree/AbstractInsnNode
+     265: astore        11
+     267: aload         11
+     269: instanceof    #116                // class org/objectweb/asm/tree/MethodInsnNode
+     272: ifeq          314
+     275: aload         11
+     277: checkcast     #116                // class org/objectweb/asm/tree/MethodInsnNode
+     280: getfield      #120                // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+     283: ldc           #122                // String paulscode/sound/Source
+     285: invokevirtual #32                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     288: ifeq          314
+     291: aload         11
+     293: checkcast     #116                // class org/objectweb/asm/tree/MethodInsnNode
+     296: getfield      #125                // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+     299: ldc           #127                // String cleanup
+     301: invokevirtual #32                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     304: ifeq          314
+     307: aload         11
+     309: astore        9
+     311: goto          317
+     314: goto          245
+     317: aload         9
+     319: ifnull        526
+     322: aload         9
+     324: invokevirtual #131                // Method org/objectweb/asm/tree/AbstractInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+     327: checkcast     #133                // class org/objectweb/asm/tree/LabelNode
+     330: astore        10
+     332: aload         9
+     334: invokevirtual #136                // Method org/objectweb/asm/tree/AbstractInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+     337: astore        11
+     339: aload         11
+     341: checkcast     #138                // class org/objectweb/asm/tree/VarInsnNode
+     344: getfield      #142                // Field org/objectweb/asm/tree/VarInsnNode.var:I
+     347: istore        12
+     349: aload         8
+     351: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     354: aload         11
+     356: new           #138                // class org/objectweb/asm/tree/VarInsnNode
+     359: dup
+     360: bipush        25
+     362: iload         12
+     364: invokespecial #145                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+     367: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     370: aload         8
+     372: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     375: aload         11
+     377: new           #151                // class org/objectweb/asm/tree/FieldInsnNode
+     380: dup
+     381: sipush        180
+     384: ldc           #122                // String paulscode/sound/Source
+     386: ldc           #153                // String toStream
+     388: ldc           #58                 // String Z
+     390: invokespecial #156                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+     393: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     396: new           #133                // class org/objectweb/asm/tree/LabelNode
+     399: dup
+     400: invokespecial #157                // Method org/objectweb/asm/tree/LabelNode."<init>":()V
+     403: astore        13
+     405: aload         8
+     407: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     410: aload         11
+     412: new           #159                // class org/objectweb/asm/tree/JumpInsnNode
+     415: dup
+     416: sipush        153
+     419: aload         13
+     421: invokespecial #162                // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+     424: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     427: aload         8
+     429: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     432: aload         11
+     434: new           #138                // class org/objectweb/asm/tree/VarInsnNode
+     437: dup
+     438: bipush        25
+     440: iload         12
+     442: invokespecial #145                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+     445: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     448: aload         8
+     450: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     453: aload         11
+     455: new           #164                // class org/objectweb/asm/tree/InsnNode
+     458: dup
+     459: iconst_4
+     460: invokespecial #165                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+     463: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     466: aload         8
+     468: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     471: aload         11
+     473: new           #151                // class org/objectweb/asm/tree/FieldInsnNode
+     476: dup
+     477: sipush        181
+     480: ldc           #122                // String paulscode/sound/Source
+     482: ldc           #56                 // String removed
+     484: ldc           #58                 // String Z
+     486: invokespecial #156                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+     489: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     492: aload         8
+     494: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     497: aload         11
+     499: new           #159                // class org/objectweb/asm/tree/JumpInsnNode
+     502: dup
+     503: sipush        167
+     506: aload         10
+     508: invokespecial #162                // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+     511: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     514: aload         8
+     516: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     519: aload         11
+     521: aload         13
+     523: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     526: new           #68                 // class org/objectweb/asm/ClassWriter
+     529: dup
+     530: iconst_1
+     531: invokespecial #71                 // Method org/objectweb/asm/ClassWriter."<init>":(I)V
+     534: astore        10
+     536: aload         6
+     538: aload         10
+     540: invokevirtual #74                 // Method org/objectweb/asm/tree/ClassNode.accept:(Lorg/objectweb/asm/ClassVisitor;)V
+     543: aload         10
+     545: invokevirtual #78                 // Method org/objectweb/asm/ClassWriter.toByteArray:()[B
+     548: areturn
+     549: new           #38                 // class org/objectweb/asm/tree/ClassNode
+     552: dup
+     553: invokespecial #39                 // Method org/objectweb/asm/tree/ClassNode."<init>":()V
+     556: astore        6
+     558: new           #41                 // class org/objectweb/asm/ClassReader
+     561: dup
+     562: aload_3
+     563: invokespecial #44                 // Method org/objectweb/asm/ClassReader."<init>":([B)V
+     566: astore        7
+     568: aload         7
+     570: aload         6
+     572: iconst_0
+     573: invokevirtual #48                 // Method org/objectweb/asm/ClassReader.accept:(Lorg/objectweb/asm/ClassVisitor;I)V
+     576: aload         6
+     578: ldc           #167                // String run
+     580: ldc           #168                // String ()V
+     582: aload_2
+     583: ldc           #170                // String  - no run method found
+     585: invokestatic  #88                 // Method getMethodNode:(Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/objectweb/asm/tree/MethodNode;
+     588: astore        8
+     590: aconst_null
+     591: astore        9
+     593: aload         8
+     595: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     598: invokevirtual #100                // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+     601: astore        10
+     603: aload         10
+     605: invokeinterface #110,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     610: ifeq          681
+     613: aload         10
+     615: invokeinterface #114,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     620: checkcast     #104                // class org/objectweb/asm/tree/AbstractInsnNode
+     623: astore        11
+     625: aload         11
+     627: instanceof    #116                // class org/objectweb/asm/tree/MethodInsnNode
+     630: ifeq          678
+     633: aload         11
+     635: checkcast     #116                // class org/objectweb/asm/tree/MethodInsnNode
+     638: getfield      #120                // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+     641: ldc           #172                // String java/util/ListIterator
+     643: invokevirtual #32                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     646: ifeq          678
+     649: aload         11
+     651: checkcast     #116                // class org/objectweb/asm/tree/MethodInsnNode
+     654: getfield      #125                // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+     657: ldc           #173                // String next
+     659: invokevirtual #32                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     662: ifeq          678
+     665: aload         11
+     667: invokevirtual #131                // Method org/objectweb/asm/tree/AbstractInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+     670: invokevirtual #131                // Method org/objectweb/asm/tree/AbstractInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+     673: astore        9
+     675: goto          681
+     678: goto          603
+     681: aload         9
+     683: ifnull        862
+     686: aload         9
+     688: checkcast     #138                // class org/objectweb/asm/tree/VarInsnNode
+     691: getfield      #142                // Field org/objectweb/asm/tree/VarInsnNode.var:I
+     694: istore        10
+     696: aload         9
+     698: invokevirtual #131                // Method org/objectweb/asm/tree/AbstractInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+     701: checkcast     #133                // class org/objectweb/asm/tree/LabelNode
+     704: astore        11
+     706: aload         8
+     708: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     711: aload         11
+     713: new           #138                // class org/objectweb/asm/tree/VarInsnNode
+     716: dup
+     717: bipush        25
+     719: iload         10
+     721: invokespecial #145                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+     724: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     727: aload         8
+     729: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     732: aload         11
+     734: new           #151                // class org/objectweb/asm/tree/FieldInsnNode
+     737: dup
+     738: sipush        180
+     741: ldc           #122                // String paulscode/sound/Source
+     743: ldc           #56                 // String removed
+     745: ldc           #58                 // String Z
+     747: invokespecial #156                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+     750: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     753: aload         8
+     755: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     758: aload         11
+     760: new           #159                // class org/objectweb/asm/tree/JumpInsnNode
+     763: dup
+     764: sipush        153
+     767: aload         11
+     769: invokespecial #162                // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+     772: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     775: aload         8
+     777: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     780: aload         11
+     782: new           #138                // class org/objectweb/asm/tree/VarInsnNode
+     785: dup
+     786: bipush        25
+     788: iload         10
+     790: invokespecial #145                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+     793: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     796: aload         8
+     798: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     801: aload         11
+     803: new           #116                // class org/objectweb/asm/tree/MethodInsnNode
+     806: dup
+     807: sipush        182
+     810: ldc           #122                // String paulscode/sound/Source
+     812: ldc           #127                // String cleanup
+     814: ldc           #168                // String ()V
+     816: iconst_0
+     817: invokespecial #176                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+     820: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     823: aload         8
+     825: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     828: aload         11
+     830: new           #164                // class org/objectweb/asm/tree/InsnNode
+     833: dup
+     834: iconst_1
+     835: invokespecial #165                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+     838: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     841: aload         8
+     843: getfield      #94                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+     846: aload         11
+     848: new           #138                // class org/objectweb/asm/tree/VarInsnNode
+     851: dup
+     852: bipush        58
+     854: iload         10
+     856: invokespecial #145                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+     859: invokevirtual #149                // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+     862: new           #68                 // class org/objectweb/asm/ClassWriter
+     865: dup
+     866: iconst_1
+     867: invokespecial #71                 // Method org/objectweb/asm/ClassWriter."<init>":(I)V
+     870: astore        10
+     872: aload         6
+     874: aload         10
+     876: invokevirtual #74                 // Method org/objectweb/asm/tree/ClassNode.accept:(Lorg/objectweb/asm/ClassVisitor;)V
+     879: aload         10
+     881: invokevirtual #78                 // Method org/objectweb/asm/ClassWriter.toByteArray:()[B
+     884: areturn
+     885: aload_3
+     886: areturn
+
+  private static org.objectweb.asm.tree.MethodNode getMethodNode(org.objectweb.asm.tree.ClassNode, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/objectweb/asm/tree/MethodNode;
+    Code:
+       0: aconst_null
+       1: astore        5
+       3: aload_0
+       4: getfield      #197                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       7: invokeinterface #200,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      12: astore        6
+      14: aload         6
+      16: invokeinterface #110,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      21: ifeq          70
+      24: aload         6
+      26: invokeinterface #114,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      31: checkcast     #90                 // class org/objectweb/asm/tree/MethodNode
+      34: astore        7
+      36: aload         7
+      38: getfield      #201                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      41: aload_1
+      42: invokevirtual #32                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      45: ifeq          67
+      48: aload         7
+      50: getfield      #204                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      53: aload_2
+      54: invokevirtual #32                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      57: ifeq          67
+      60: aload         7
+      62: astore        5
+      64: goto          70
+      67: goto          14
+      70: aload         5
+      72: ifnonnull     91
+      75: new           #206                // class java/lang/RuntimeException
+      78: dup
+      79: aload_3
+      80: aload         4
+      82: invokedynamic #218,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      87: invokespecial #220                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+      90: athrow
+      91: aload         5
+      93: areturn
+}

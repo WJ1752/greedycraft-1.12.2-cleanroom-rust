@@ -1,0 +1,262 @@
+Compiled from "OptifineTransformerTransformer.java"
+public class mods.Hileb.optirefine.core.transformer.OptifineTransformerTransformer implements mods.Hileb.optirefine.library.foundationx.TransformerHelper$TargetedASMTransformer {
+  private static final org.apache.logging.log4j.Logger LOGGER;
+
+  public mods.Hileb.optirefine.core.transformer.OptifineTransformerTransformer();
+    Code:
+       0: aload_0
+       1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static java.net.URI url2uri(java.net.URL) throws java.io.IOException, java.net.URISyntaxException;
+    Code:
+       0: aload_0
+       1: invokevirtual #30                 // Method java/net/URL.openConnection:()Ljava/net/URLConnection;
+       4: astore_1
+       5: aload_1
+       6: instanceof    #32                 // class java/net/JarURLConnection
+       9: ifeq          25
+      12: aload_1
+      13: checkcast     #32                 // class java/net/JarURLConnection
+      16: astore_2
+      17: aload_2
+      18: invokevirtual #36                 // Method java/net/JarURLConnection.getJarFileURL:()Ljava/net/URL;
+      21: invokevirtual #40                 // Method java/net/URL.toURI:()Ljava/net/URI;
+      24: areturn
+      25: aload_0
+      26: invokevirtual #40                 // Method java/net/URL.toURI:()Ljava/net/URI;
+      29: areturn
+
+  public java.lang.String[] getTargets();
+    Code:
+       0: iconst_1
+       1: anewarray     #52                 // class java/lang/String
+       4: dup
+       5: iconst_0
+       6: ldc           #54                 // String optifine.OptiFineClassTransformer
+       8: aastore
+       9: areturn
+
+  public int transform(org.objectweb.asm.tree.ClassNode);
+    Code:
+       0: aload_1
+       1: getfield      #62                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       4: invokestatic  #68                 // Method com/google/common/collect/ImmutableList.copyOf:(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;
+       7: invokevirtual #72                 // Method com/google/common/collect/ImmutableList.iterator:()Lcom/google/common/collect/UnmodifiableIterator;
+      10: astore_2
+      11: aload_2
+      12: invokeinterface #78,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      17: ifeq          454
+      20: aload_2
+      21: invokeinterface #82,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      26: checkcast     #84                 // class org/objectweb/asm/tree/MethodNode
+      29: astore_3
+      30: ldc           #85                 // String <init>
+      32: aload_3
+      33: getfield      #89                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      36: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      39: ifeq          146
+      42: aload_3
+      43: getfield      #97                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      46: invokevirtual #102                // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+      49: astore        4
+      51: aload         4
+      53: invokeinterface #105,  1          // InterfaceMethod java/util/ListIterator.hasNext:()Z
+      58: ifeq          143
+      61: aload         4
+      63: invokeinterface #106,  1          // InterfaceMethod java/util/ListIterator.next:()Ljava/lang/Object;
+      68: astore        6
+      70: aload         6
+      72: instanceof    #108                // class org/objectweb/asm/tree/MethodInsnNode
+      75: ifeq          140
+      78: aload         6
+      80: checkcast     #108                // class org/objectweb/asm/tree/MethodInsnNode
+      83: astore        5
+      85: ldc           #109                // String java/net/URL
+      87: aload         5
+      89: getfield      #112                // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      92: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      95: ifeq          140
+      98: ldc           #113                // String toURI
+     100: aload         5
+     102: getfield      #114                // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+     105: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     108: ifeq          140
+     111: ldc           #115                // String ()Ljava/net/URI;
+     113: aload         5
+     115: getfield      #118                // Field org/objectweb/asm/tree/MethodInsnNode.desc:Ljava/lang/String;
+     118: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     121: ifeq          140
+     124: aload         4
+     126: ldc           #119                // String mods/Hileb/optirefine/core/transformer/OptifineTransformerTransformer
+     128: ldc           #120                // String url2uri
+     130: ldc           #121                // String (Ljava/net/URL;)Ljava/net/URI;
+     132: invokestatic  #127                // InterfaceMethod mods/Hileb/optirefine/library/foundationx/ASMHelper.INVOKESTATIC:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/objectweb/asm/tree/MethodInsnNode;
+     135: invokeinterface #131,  2          // InterfaceMethod java/util/ListIterator.set:(Ljava/lang/Object;)V
+     140: goto          51
+     143: goto          451
+     146: ldc           #132                // String transform
+     148: aload_3
+     149: getfield      #89                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+     152: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     155: ifeq          451
+     158: aload_3
+     159: ldc           #134                // String transform0
+     161: putfield      #89                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+     164: new           #84                 // class org/objectweb/asm/tree/MethodNode
+     167: dup
+     168: iconst_1
+     169: ldc           #132                // String transform
+     171: aload_3
+     172: getfield      #135                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+     175: aconst_null
+     176: aconst_null
+     177: invokespecial #138                // Method org/objectweb/asm/tree/MethodNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+     180: astore        4
+     182: new           #140                // class org/objectweb/asm/Label
+     185: dup
+     186: invokespecial #141                // Method org/objectweb/asm/Label."<init>":()V
+     189: astore        5
+     191: aload         4
+     193: aload         5
+     195: invokevirtual #145                // Method org/objectweb/asm/tree/MethodNode.visitLabel:(Lorg/objectweb/asm/Label;)V
+     198: aload         4
+     200: bipush        25
+     202: iconst_2
+     203: invokevirtual #149                // Method org/objectweb/asm/tree/MethodNode.visitVarInsn:(II)V
+     206: aload         4
+     208: sipush        184
+     211: ldc           #119                // String mods/Hileb/optirefine/core/transformer/OptifineTransformerTransformer
+     213: ldc           #151                // String couldNotTransform
+     215: ldc           #153                // String (Ljava/lang/String;)Z
+     217: iconst_0
+     218: invokevirtual #157                // Method org/objectweb/asm/tree/MethodNode.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+     221: new           #140                // class org/objectweb/asm/Label
+     224: dup
+     225: invokespecial #141                // Method org/objectweb/asm/Label."<init>":()V
+     228: astore        6
+     230: aload         4
+     232: sipush        153
+     235: aload         6
+     237: invokevirtual #161                // Method org/objectweb/asm/tree/MethodNode.visitJumpInsn:(ILorg/objectweb/asm/Label;)V
+     240: new           #140                // class org/objectweb/asm/Label
+     243: dup
+     244: invokespecial #141                // Method org/objectweb/asm/Label."<init>":()V
+     247: astore        7
+     249: aload         4
+     251: aload         7
+     253: invokevirtual #145                // Method org/objectweb/asm/tree/MethodNode.visitLabel:(Lorg/objectweb/asm/Label;)V
+     256: aload         4
+     258: bipush        25
+     260: iconst_3
+     261: invokevirtual #149                // Method org/objectweb/asm/tree/MethodNode.visitVarInsn:(II)V
+     264: aload         4
+     266: sipush        176
+     269: invokevirtual #165                // Method org/objectweb/asm/tree/MethodNode.visitInsn:(I)V
+     272: aload         4
+     274: aload         6
+     276: invokevirtual #145                // Method org/objectweb/asm/tree/MethodNode.visitLabel:(Lorg/objectweb/asm/Label;)V
+     279: aload         4
+     281: iconst_3
+     282: iconst_0
+     283: aconst_null
+     284: iconst_0
+     285: aconst_null
+     286: invokevirtual #169                // Method org/objectweb/asm/tree/MethodNode.visitFrame:(II[Ljava/lang/Object;I[Ljava/lang/Object;)V
+     289: aload         4
+     291: bipush        25
+     293: iconst_0
+     294: invokevirtual #149                // Method org/objectweb/asm/tree/MethodNode.visitVarInsn:(II)V
+     297: aload         4
+     299: bipush        25
+     301: iconst_1
+     302: invokevirtual #149                // Method org/objectweb/asm/tree/MethodNode.visitVarInsn:(II)V
+     305: aload         4
+     307: bipush        25
+     309: iconst_2
+     310: invokevirtual #149                // Method org/objectweb/asm/tree/MethodNode.visitVarInsn:(II)V
+     313: aload         4
+     315: bipush        25
+     317: iconst_3
+     318: invokevirtual #149                // Method org/objectweb/asm/tree/MethodNode.visitVarInsn:(II)V
+     321: aload         4
+     323: sipush        182
+     326: ldc           #171                // String optifine/OptiFineClassTransformer
+     328: ldc           #134                // String transform0
+     330: aload_3
+     331: getfield      #135                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+     334: iconst_0
+     335: invokevirtual #157                // Method org/objectweb/asm/tree/MethodNode.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+     338: aload         4
+     340: sipush        176
+     343: invokevirtual #165                // Method org/objectweb/asm/tree/MethodNode.visitInsn:(I)V
+     346: new           #140                // class org/objectweb/asm/Label
+     349: dup
+     350: invokespecial #141                // Method org/objectweb/asm/Label."<init>":()V
+     353: astore        8
+     355: aload         4
+     357: aload         8
+     359: invokevirtual #145                // Method org/objectweb/asm/tree/MethodNode.visitLabel:(Lorg/objectweb/asm/Label;)V
+     362: aload         4
+     364: ldc           #172                // String this
+     366: ldc           #174                // String Loptifine/OptiFineClassTransformer;
+     368: aconst_null
+     369: aload         5
+     371: aload         8
+     373: iconst_0
+     374: invokevirtual #178                // Method org/objectweb/asm/tree/MethodNode.visitLocalVariable:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/objectweb/asm/Label;Lorg/objectweb/asm/Label;I)V
+     377: aload         4
+     379: ldc           #179                // String name
+     381: ldc           #180                // String Ljava/lang/String;
+     383: aconst_null
+     384: aload         5
+     386: aload         8
+     388: iconst_1
+     389: invokevirtual #178                // Method org/objectweb/asm/tree/MethodNode.visitLocalVariable:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/objectweb/asm/Label;Lorg/objectweb/asm/Label;I)V
+     392: aload         4
+     394: ldc           #182                // String transformedName
+     396: ldc           #180                // String Ljava/lang/String;
+     398: aconst_null
+     399: aload         5
+     401: aload         8
+     403: iconst_2
+     404: invokevirtual #178                // Method org/objectweb/asm/tree/MethodNode.visitLocalVariable:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/objectweb/asm/Label;Lorg/objectweb/asm/Label;I)V
+     407: aload         4
+     409: ldc           #184                // String bytes
+     411: ldc           #186                // String [B
+     413: aconst_null
+     414: aload         5
+     416: aload         8
+     418: iconst_3
+     419: invokevirtual #178                // Method org/objectweb/asm/tree/MethodNode.visitLocalVariable:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/objectweb/asm/Label;Lorg/objectweb/asm/Label;I)V
+     422: aload         4
+     424: iconst_4
+     425: iconst_4
+     426: invokevirtual #189                // Method org/objectweb/asm/tree/MethodNode.visitMaxs:(II)V
+     429: getstatic     #191                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+     432: ldc           #193                // String OptiRefine hijacked the OptifineClassTransformer
+     434: invokeinterface #199,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+     439: aload_1
+     440: getfield      #62                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+     443: aload         4
+     445: invokeinterface #204,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     450: pop
+     451: goto          11
+     454: iconst_3
+     455: ireturn
+
+  public static boolean couldNotTransform(java.lang.String);
+    Code:
+       0: getstatic     #191                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+       3: ldc           #220                // String Optifine skipped class {}
+       5: aload_0
+       6: invokeinterface #224,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+      11: iconst_1
+      12: ireturn
+
+  static {};
+    Code:
+       0: invokestatic  #231                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: putstatic     #191                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+       6: return
+}

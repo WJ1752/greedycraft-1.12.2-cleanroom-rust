@@ -1,0 +1,442 @@
+Compiled from "SourceFile"
+public class bxn implements java.lang.Runnable {
+  private static final org.apache.logging.log4j.Logger a;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  private final bxm b;
+    descriptor: Lbxm;
+
+  private final bum c;
+    descriptor: Lbum;
+
+  private boolean d;
+    descriptor: Z
+
+  public bxn(bxm);
+    descriptor: (Lbxm;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: invokespecial #34                 // Method "<init>":(Lbxm;Lbum;)V
+       6: return
+
+  public bxn(bxm, bum);
+    descriptor: (Lbxm;Lbum;)V
+    Code:
+       0: aload_0
+       1: invokespecial #41                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_1
+       6: putfield      #43                 // Field d:Z
+       9: aload_0
+      10: aload_1
+      11: putfield      #45                 // Field b:Lbxm;
+      14: aload_0
+      15: aload_2
+      16: putfield      #47                 // Field c:Lbum;
+      19: return
+
+  public void run();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #43                 // Field d:Z
+       4: ifeq          55
+       7: aload_0
+       8: aload_0
+       9: getfield      #45                 // Field b:Lbxm;
+      12: invokevirtual #57                 // Method bxm.d:()Lbxl;
+      15: invokevirtual #60                 // Method a:(Lbxl;)V
+      18: goto          0
+      21: astore_1
+      22: getstatic     #62                 // Field a:Lorg/apache/logging/log4j/Logger;
+      25: ldc           #64                 // String Stopping chunk worker due to interrupt
+      27: invokeinterface #70,  2           // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+      32: return
+      33: astore_1
+      34: aload_1
+      35: ldc           #72                 // String Batching chunks
+      37: invokestatic  #76                 // Method b.a:(Ljava/lang/Throwable;Ljava/lang/String;)Lb;
+      40: astore_2
+      41: invokestatic  #82                 // Method bib.z:()Lbib;
+      44: invokestatic  #82                 // Method bib.z:()Lbib;
+      47: aload_2
+      48: invokevirtual #85                 // Method bib.b:(Lb;)Lb;
+      51: invokevirtual #88                 // Method bib.a:(Lb;)V
+      54: return
+      55: return
+    Exception table:
+       from    to  target type
+           7    18    21   Class java/lang/InterruptedException
+           7    18    33   Class java/lang/Throwable
+
+  protected void a(bxl) throws java.lang.InterruptedException;
+    descriptor: (Lbxl;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #95                 // Method bxl.f:()Ljava/util/concurrent/locks/ReentrantLock;
+       4: invokevirtual #100                // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+       7: aload_1
+       8: invokevirtual #103                // Method bxl.a:()Lbxl$a;
+      11: getstatic     #106                // Field bxl$a.a:Lbxl$a;
+      14: if_acmpeq     46
+      17: aload_1
+      18: invokevirtual #110                // Method bxl.h:()Z
+      21: ifne          38
+      24: getstatic     #62                 // Field a:Lorg/apache/logging/log4j/Logger;
+      27: ldc           #112                // String Chunk render task was {} when I expected it to be pending; ignoring task
+      29: aload_1
+      30: invokevirtual #103                // Method bxl.a:()Lbxl$a;
+      33: invokeinterface #116,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+      38: aload_1
+      39: invokevirtual #95                 // Method bxl.f:()Ljava/util/concurrent/locks/ReentrantLock;
+      42: invokevirtual #119                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+      45: return
+      46: new           #15                 // class et
+      49: dup
+      50: invokestatic  #82                 // Method bib.z:()Lbib;
+      53: getfield      #122                // Field bib.h:Lbud;
+      56: invokespecial #125                // Method et."<init>":(Lvg;)V
+      59: astore_2
+      60: aload_1
+      61: invokevirtual #128                // Method bxl.b:()Lbxr;
+      64: invokevirtual #134                // Method bxr.k:()Let;
+      67: astore_3
+      68: bipush        16
+      70: istore        4
+      72: bipush        8
+      74: istore        5
+      76: bipush        24
+      78: istore        6
+      80: aload_3
+      81: bipush        8
+      83: bipush        8
+      85: bipush        8
+      87: invokevirtual #137                // Method et.a:(III)Let;
+      90: aload_2
+      91: invokevirtual #141                // Method et.n:(Lfq;)D
+      94: ldc2_w        #142                // double 576.0d
+      97: dcmpl
+      98: ifle          220
+     101: aload_1
+     102: invokevirtual #128                // Method bxl.b:()Lbxr;
+     105: invokevirtual #147                // Method bxr.p:()Lamu;
+     108: astore        7
+     110: new           #13                 // class et$a
+     113: dup
+     114: aload_3
+     115: invokespecial #150                // Method et$a."<init>":(Let;)V
+     118: astore        8
+     120: aload_0
+     121: aload         8
+     123: aload_3
+     124: invokevirtual #154                // Method et$a.g:(Lfq;)Let$a;
+     127: getstatic     #160                // Field fa.e:Lfa;
+     130: bipush        16
+     132: invokevirtual #163                // Method et$a.c:(Lfa;I)Let$a;
+     135: aload         7
+     137: invokespecial #166                // Method a:(Let;Lamu;)Z
+     140: ifeq          212
+     143: aload_0
+     144: aload         8
+     146: aload_3
+     147: invokevirtual #154                // Method et$a.g:(Lfq;)Let$a;
+     150: getstatic     #168                // Field fa.c:Lfa;
+     153: bipush        16
+     155: invokevirtual #163                // Method et$a.c:(Lfa;I)Let$a;
+     158: aload         7
+     160: invokespecial #166                // Method a:(Let;Lamu;)Z
+     163: ifeq          212
+     166: aload_0
+     167: aload         8
+     169: aload_3
+     170: invokevirtual #154                // Method et$a.g:(Lfq;)Let$a;
+     173: getstatic     #170                // Field fa.f:Lfa;
+     176: bipush        16
+     178: invokevirtual #163                // Method et$a.c:(Lfa;I)Let$a;
+     181: aload         7
+     183: invokespecial #166                // Method a:(Let;Lamu;)Z
+     186: ifeq          212
+     189: aload_0
+     190: aload         8
+     192: aload_3
+     193: invokevirtual #154                // Method et$a.g:(Lfq;)Let$a;
+     196: getstatic     #172                // Field fa.d:Lfa;
+     199: bipush        16
+     201: invokevirtual #163                // Method et$a.c:(Lfa;I)Let$a;
+     204: aload         7
+     206: invokespecial #166                // Method a:(Let;Lamu;)Z
+     209: ifne          220
+     212: aload_1
+     213: invokevirtual #95                 // Method bxl.f:()Ljava/util/concurrent/locks/ReentrantLock;
+     216: invokevirtual #119                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+     219: return
+     220: aload_1
+     221: getstatic     #174                // Field bxl$a.b:Lbxl$a;
+     224: invokevirtual #177                // Method bxl.a:(Lbxl$a;)V
+     227: aload_1
+     228: invokevirtual #95                 // Method bxl.f:()Ljava/util/concurrent/locks/ReentrantLock;
+     231: invokevirtual #119                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+     234: goto          249
+     237: astore        9
+     239: aload_1
+     240: invokevirtual #95                 // Method bxl.f:()Ljava/util/concurrent/locks/ReentrantLock;
+     243: invokevirtual #119                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+     246: aload         9
+     248: athrow
+     249: invokestatic  #82                 // Method bib.z:()Lbib;
+     252: invokevirtual #181                // Method bib.aa:()Lvg;
+     255: astore_2
+     256: aload_2
+     257: ifnonnull     265
+     260: aload_1
+     261: invokevirtual #183                // Method bxl.e:()V
+     264: return
+     265: aload_1
+     266: aload_0
+     267: invokespecial #188                // Method c:()Lbum;
+     270: invokevirtual #191                // Method bxl.a:(Lbum;)V
+     273: aload_2
+     274: getfield      #194                // Field vg.p:D
+     277: d2f
+     278: fstore_3
+     279: aload_2
+     280: getfield      #197                // Field vg.q:D
+     283: d2f
+     284: aload_2
+     285: invokevirtual #201                // Method vg.by:()F
+     288: fadd
+     289: fstore        4
+     291: aload_2
+     292: getfield      #204                // Field vg.r:D
+     295: d2f
+     296: fstore        5
+     298: aload_1
+     299: invokevirtual #207                // Method bxl.g:()Lbxl$b;
+     302: astore        6
+     304: aload         6
+     306: getstatic     #210                // Field bxl$b.a:Lbxl$b;
+     309: if_acmpne     328
+     312: aload_1
+     313: invokevirtual #128                // Method bxl.b:()Lbxr;
+     316: fload_3
+     317: fload         4
+     319: fload         5
+     321: aload_1
+     322: invokevirtual #213                // Method bxr.b:(FFFLbxl;)V
+     325: goto          349
+     328: aload         6
+     330: getstatic     #215                // Field bxl$b.b:Lbxl$b;
+     333: if_acmpne     349
+     336: aload_1
+     337: invokevirtual #128                // Method bxl.b:()Lbxr;
+     340: fload_3
+     341: fload         4
+     343: fload         5
+     345: aload_1
+     346: invokevirtual #217                // Method bxr.a:(FFFLbxl;)V
+     349: aload_1
+     350: invokevirtual #95                 // Method bxl.f:()Ljava/util/concurrent/locks/ReentrantLock;
+     353: invokevirtual #100                // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+     356: aload_1
+     357: invokevirtual #103                // Method bxl.a:()Lbxl$a;
+     360: getstatic     #174                // Field bxl$a.b:Lbxl$a;
+     363: if_acmpeq     400
+     366: aload_1
+     367: invokevirtual #110                // Method bxl.h:()Z
+     370: ifne          387
+     373: getstatic     #62                 // Field a:Lorg/apache/logging/log4j/Logger;
+     376: ldc           #219                // String Chunk render task was {} when I expected it to be compiling; aborting task
+     378: aload_1
+     379: invokevirtual #103                // Method bxl.a:()Lbxl$a;
+     382: invokeinterface #116,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+     387: aload_0
+     388: aload_1
+     389: invokespecial #221                // Method b:(Lbxl;)V
+     392: aload_1
+     393: invokevirtual #95                 // Method bxl.f:()Ljava/util/concurrent/locks/ReentrantLock;
+     396: invokevirtual #119                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+     399: return
+     400: aload_1
+     401: getstatic     #223                // Field bxl$a.c:Lbxl$a;
+     404: invokevirtual #177                // Method bxl.a:(Lbxl$a;)V
+     407: aload_1
+     408: invokevirtual #95                 // Method bxl.f:()Ljava/util/concurrent/locks/ReentrantLock;
+     411: invokevirtual #119                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+     414: goto          429
+     417: astore        10
+     419: aload_1
+     420: invokevirtual #95                 // Method bxl.f:()Ljava/util/concurrent/locks/ReentrantLock;
+     423: invokevirtual #119                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+     426: aload         10
+     428: athrow
+     429: aload_1
+     430: invokevirtual #226                // Method bxl.c:()Lbxo;
+     433: astore        7
+     435: invokestatic  #232                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+     438: astore        8
+     440: aload         6
+     442: getstatic     #210                // Field bxl$b.a:Lbxl$b;
+     445: if_acmpne     530
+     448: invokestatic  #238                // Method amm.values:()[Lamm;
+     451: astore        9
+     453: aload         9
+     455: arraylength
+     456: istore        10
+     458: iconst_0
+     459: istore        11
+     461: iload         11
+     463: iload         10
+     465: if_icmpge     527
+     468: aload         9
+     470: iload         11
+     472: aaload
+     473: astore        12
+     475: aload         7
+     477: aload         12
+     479: invokevirtual #247                // Method bxo.d:(Lamm;)Z
+     482: ifeq          521
+     485: aload         8
+     487: aload_0
+     488: getfield      #45                 // Field b:Lbxm;
+     491: aload         12
+     493: aload_1
+     494: invokevirtual #249                // Method bxl.d:()Lbum;
+     497: aload         12
+     499: invokevirtual #254                // Method bum.a:(Lamm;)Lbuk;
+     502: aload_1
+     503: invokevirtual #128                // Method bxl.b:()Lbxr;
+     506: aload         7
+     508: aload_1
+     509: invokevirtual #258                // Method bxl.i:()D
+     512: invokevirtual #261                // Method bxm.a:(Lamm;Lbuk;Lbxr;Lbxo;D)Lcom/google/common/util/concurrent/ListenableFuture;
+     515: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     520: pop
+     521: iinc          11, 1
+     524: goto          461
+     527: goto          576
+     530: aload         6
+     532: getstatic     #215                // Field bxl$b.b:Lbxl$b;
+     535: if_acmpne     576
+     538: aload         8
+     540: aload_0
+     541: getfield      #45                 // Field b:Lbxm;
+     544: getstatic     #270                // Field amm.d:Lamm;
+     547: aload_1
+     548: invokevirtual #249                // Method bxl.d:()Lbum;
+     551: getstatic     #270                // Field amm.d:Lamm;
+     554: invokevirtual #254                // Method bum.a:(Lamm;)Lbuk;
+     557: aload_1
+     558: invokevirtual #128                // Method bxl.b:()Lbxr;
+     561: aload         7
+     563: aload_1
+     564: invokevirtual #258                // Method bxl.i:()D
+     567: invokevirtual #261                // Method bxm.a:(Lamm;Lbuk;Lbxr;Lbxo;D)Lcom/google/common/util/concurrent/ListenableFuture;
+     570: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     575: pop
+     576: aload         8
+     578: invokestatic  #276                // Method com/google/common/util/concurrent/Futures.allAsList:(Ljava/lang/Iterable;)Lcom/google/common/util/concurrent/ListenableFuture;
+     581: astore        9
+     583: aload_1
+     584: new           #11                 // class bxn$1
+     587: dup
+     588: aload_0
+     589: aload         9
+     591: invokespecial #279                // Method bxn$1."<init>":(Lbxn;Lcom/google/common/util/concurrent/ListenableFuture;)V
+     594: invokevirtual #282                // Method bxl.a:(Ljava/lang/Runnable;)V
+     597: aload         9
+     599: new           #9                  // class bxn$2
+     602: dup
+     603: aload_0
+     604: aload_1
+     605: aload         7
+     607: invokespecial #285                // Method bxn$2."<init>":(Lbxn;Lbxl;Lbxo;)V
+     610: invokestatic  #289                // Method com/google/common/util/concurrent/Futures.addCallback:(Lcom/google/common/util/concurrent/ListenableFuture;Lcom/google/common/util/concurrent/FutureCallback;)V
+     613: return
+    Exception table:
+       from    to  target type
+           7    38   237   any
+          46   212   237   any
+         220   227   237   any
+         237   239   237   any
+         356   392   417   any
+         400   407   417   any
+         417   419   417   any
+
+  private boolean a(et, amu);
+    descriptor: (Let;Lamu;)Z
+    Code:
+       0: aload_2
+       1: aload_1
+       2: invokevirtual #304                // Method et.p:()I
+       5: iconst_4
+       6: ishr
+       7: aload_1
+       8: invokevirtual #306                // Method et.r:()I
+      11: iconst_4
+      12: ishr
+      13: invokevirtual #311                // Method amu.a:(II)Laxw;
+      16: invokevirtual #315                // Method axw.f:()Z
+      19: ifne          26
+      22: iconst_1
+      23: goto          27
+      26: iconst_0
+      27: ireturn
+
+  private bum c() throws java.lang.InterruptedException;
+    descriptor: ()Lbum;
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field c:Lbum;
+       4: ifnull        14
+       7: aload_0
+       8: getfield      #47                 // Field c:Lbum;
+      11: goto          21
+      14: aload_0
+      15: getfield      #45                 // Field b:Lbxm;
+      18: invokevirtual #316                // Method bxm.c:()Lbum;
+      21: areturn
+
+  private void b(bxl);
+    descriptor: (Lbxl;)V
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field c:Lbum;
+       4: ifnonnull     18
+       7: aload_0
+       8: getfield      #45                 // Field b:Lbxm;
+      11: aload_1
+      12: invokevirtual #249                // Method bxl.d:()Lbum;
+      15: invokevirtual #317                // Method bxm.a:(Lbum;)V
+      18: return
+
+  public void a();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: putfield      #43                 // Field d:Z
+       5: return
+
+  static void a(bxn, bxl);
+    descriptor: (Lbxn;Lbxl;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #221                // Method b:(Lbxl;)V
+       5: return
+
+  static org.apache.logging.log4j.Logger b();
+    descriptor: ()Lorg/apache/logging/log4j/Logger;
+    Code:
+       0: getstatic     #62                 // Field a:Lorg/apache/logging/log4j/Logger;
+       3: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: invokestatic  #325                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: putstatic     #62                 // Field a:Lorg/apache/logging/log4j/Logger;
+       6: return
+}

@@ -1,0 +1,1014 @@
+Source JAR: instance\game\mods\AmbientSounds_v3.1.5_mc1.12.2.jar
+Class input: com.creativemd.ambientsounds.AmbientTickHandler
+Command options: javap -c -p -s
+
+Compiled from "AmbientTickHandler.java"
+public class com.creativemd.ambientsounds.AmbientTickHandler {
+  private static net.minecraft.client.Minecraft mc;
+    descriptor: Lnet/minecraft/client/Minecraft;
+
+  public com.creativemd.ambientsounds.AmbientSoundEngine soundEngine;
+    descriptor: Lcom/creativemd/ambientsounds/AmbientSoundEngine;
+
+  public com.creativemd.ambientsounds.AmbientEnviroment enviroment;
+    descriptor: Lcom/creativemd/ambientsounds/AmbientEnviroment;
+
+  public com.creativemd.ambientsounds.AmbientEngine engine;
+    descriptor: Lcom/creativemd/ambientsounds/AmbientEngine;
+
+  public int timer;
+    descriptor: I
+
+  public boolean showDebugInfo;
+    descriptor: Z
+
+  private static java.text.DecimalFormat df;
+    descriptor: Ljava/text/DecimalFormat;
+
+  public com.creativemd.ambientsounds.AmbientTickHandler();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #55                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aconst_null
+       6: putfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+       9: aload_0
+      10: iconst_0
+      11: putfield      #59                 // Field timer:I
+      14: aload_0
+      15: iconst_0
+      16: putfield      #61                 // Field showDebugInfo:Z
+      19: return
+
+  public void setEngine(com.creativemd.ambientsounds.AmbientEngine);
+    descriptor: (Lcom/creativemd/ambientsounds/AmbientEngine;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+       5: aload_0
+       6: invokevirtual #70                 // Method initConfiguration:()V
+       9: return
+
+  public void initConfiguration();
+    descriptor: ()V
+    Code:
+       0: getstatic     #76                 // Field com/creativemd/creativecore/common/config/holder/CreativeConfigRegistry.ROOT:Lcom/creativemd/creativecore/common/config/holder/CreativeConfigRegistry;
+       3: ldc           #78                 // String ambientsounds
+       5: invokevirtual #82                 // Method com/creativemd/creativecore/common/config/holder/CreativeConfigRegistry.removeField:(Ljava/lang/String;)Z
+       8: pop
+       9: getstatic     #76                 // Field com/creativemd/creativecore/common/config/holder/CreativeConfigRegistry.ROOT:Lcom/creativemd/creativecore/common/config/holder/CreativeConfigRegistry;
+      12: ldc           #78                 // String ambientsounds
+      14: getstatic     #88                 // Field com/creativemd/creativecore/common/config/sync/ConfigSynchronization.CLIENT:Lcom/creativemd/creativecore/common/config/sync/ConfigSynchronization;
+      17: invokevirtual #92                 // Method com/creativemd/creativecore/common/config/holder/CreativeConfigRegistry.registerFolder:(Ljava/lang/String;Lcom/creativemd/creativecore/common/config/sync/ConfigSynchronization;)Lcom/creativemd/creativecore/common/config/holder/ConfigHolderDynamic;
+      20: astore_1
+      21: aload_1
+      22: ldc           #94                 // String sounds
+      24: invokevirtual #99                 // Method com/creativemd/creativecore/common/config/holder/ConfigHolderDynamic.registerFolder:(Ljava/lang/String;)Lcom/creativemd/creativecore/common/config/holder/ConfigHolderDynamic;
+      27: astore_2
+      28: ldc           #33                 // class com/creativemd/ambientsounds/AmbientSound
+      30: iconst_1
+      31: anewarray     #101                // class java/lang/String
+      34: dup
+      35: iconst_0
+      36: ldc           #103                // String volumeSetting
+      38: aastore
+      39: invokestatic  #109                // Method net/minecraftforge/fml/relauncher/ReflectionHelper.findField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+      42: astore_3
+      43: aload_0
+      44: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      47: getfield      #115                // Field com/creativemd/ambientsounds/AmbientEngine.allRegions:Lcom/creativemd/ambientsounds/utils/PairList;
+      50: invokevirtual #121                // Method com/creativemd/ambientsounds/utils/PairList.iterator:()Ljava/util/Iterator;
+      53: astore        4
+      55: aload         4
+      57: invokeinterface #129,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      62: ifeq          176
+      65: aload         4
+      67: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      72: checkcast     #135                // class com/creativemd/ambientsounds/utils/Pair
+      75: astore        5
+      77: aload         5
+      79: getfield      #139                // Field com/creativemd/ambientsounds/utils/Pair.value:Ljava/lang/Object;
+      82: checkcast     #141                // class com/creativemd/ambientsounds/AmbientRegion
+      85: getfield      #144                // Field com/creativemd/ambientsounds/AmbientRegion.sounds:[Lcom/creativemd/ambientsounds/AmbientSound;
+      88: ifnull        173
+      91: aload         5
+      93: getfield      #139                // Field com/creativemd/ambientsounds/utils/Pair.value:Ljava/lang/Object;
+      96: checkcast     #141                // class com/creativemd/ambientsounds/AmbientRegion
+      99: getfield      #144                // Field com/creativemd/ambientsounds/AmbientRegion.sounds:[Lcom/creativemd/ambientsounds/AmbientSound;
+     102: astore        6
+     104: aload         6
+     106: arraylength
+     107: istore        7
+     109: iconst_0
+     110: istore        8
+     112: iload         8
+     114: iload         7
+     116: if_icmpge     173
+     119: aload         6
+     121: iload         8
+     123: aaload
+     124: astore        9
+     126: aload_2
+     127: new           #147                // class java/lang/StringBuilder
+     130: dup
+     131: invokespecial #148                // Method java/lang/StringBuilder."<init>":()V
+     134: aload         5
+     136: getfield      #151                // Field com/creativemd/ambientsounds/utils/Pair.key:Ljava/lang/Object;
+     139: checkcast     #101                // class java/lang/String
+     142: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     145: ldc           #157                // String .
+     147: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     150: aload         9
+     152: getfield      #161                // Field com/creativemd/ambientsounds/AmbientSound.name:Ljava/lang/String;
+     155: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     158: invokevirtual #165                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     161: aload_3
+     162: aload         9
+     164: invokevirtual #169                // Method com/creativemd/creativecore/common/config/holder/ConfigHolderDynamic.registerField:(Ljava/lang/String;Ljava/lang/reflect/Field;Ljava/lang/Object;)V
+     167: iinc          8, 1
+     170: goto          112
+     173: goto          55
+     176: aload_1
+     177: ldc           #171                // String dimensions
+     179: invokevirtual #99                 // Method com/creativemd/creativecore/common/config/holder/ConfigHolderDynamic.registerFolder:(Ljava/lang/String;)Lcom/creativemd/creativecore/common/config/holder/ConfigHolderDynamic;
+     182: astore        4
+     184: ldc           #173                // class com/creativemd/ambientsounds/AmbientDimension
+     186: iconst_1
+     187: anewarray     #101                // class java/lang/String
+     190: dup
+     191: iconst_0
+     192: ldc           #103                // String volumeSetting
+     194: aastore
+     195: invokestatic  #109                // Method net/minecraftforge/fml/relauncher/ReflectionHelper.findField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+     198: astore        5
+     200: aload_0
+     201: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     204: getfield      #176                // Field com/creativemd/ambientsounds/AmbientEngine.dimensions:[Lcom/creativemd/ambientsounds/AmbientDimension;
+     207: astore        6
+     209: aload         6
+     211: arraylength
+     212: istore        7
+     214: iconst_0
+     215: istore        8
+     217: iload         8
+     219: iload         7
+     221: if_icmpge     251
+     224: aload         6
+     226: iload         8
+     228: aaload
+     229: astore        9
+     231: aload         4
+     233: aload         9
+     235: getfield      #178                // Field com/creativemd/ambientsounds/AmbientDimension.name:Ljava/lang/String;
+     238: aload         5
+     240: aload         9
+     242: invokevirtual #169                // Method com/creativemd/creativecore/common/config/holder/ConfigHolderDynamic.registerField:(Ljava/lang/String;Ljava/lang/reflect/Field;Ljava/lang/Object;)V
+     245: iinc          8, 1
+     248: goto          217
+     251: aload_1
+     252: ldc           #180                // String silent-dimensions
+     254: ldc           #111                // class com/creativemd/ambientsounds/AmbientEngine
+     256: iconst_1
+     257: anewarray     #101                // class java/lang/String
+     260: dup
+     261: iconst_0
+     262: ldc           #182                // String silentDimensions
+     264: aastore
+     265: invokestatic  #109                // Method net/minecraftforge/fml/relauncher/ReflectionHelper.findField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+     268: aload_0
+     269: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     272: invokevirtual #169                // Method com/creativemd/creativecore/common/config/holder/ConfigHolderDynamic.registerField:(Ljava/lang/String;Ljava/lang/reflect/Field;Ljava/lang/Object;)V
+     275: getstatic     #188                // Field com/creativemd/creativecore/CreativeCore.configHandler:Lcom/creativemd/creativecore/common/config/event/ConfigEventHandler;
+     278: ldc           #78                 // String ambientsounds
+     280: getstatic     #193                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+     283: invokevirtual #199                // Method com/creativemd/creativecore/common/config/event/ConfigEventHandler.load:(Ljava/lang/String;Lnet/minecraftforge/fml/relauncher/Side;)V
+     286: getstatic     #188                // Field com/creativemd/creativecore/CreativeCore.configHandler:Lcom/creativemd/creativecore/common/config/event/ConfigEventHandler;
+     289: ldc           #78                 // String ambientsounds
+     291: getstatic     #193                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+     294: invokevirtual #202                // Method com/creativemd/creativecore/common/config/event/ConfigEventHandler.save:(Ljava/lang/String;Lnet/minecraftforge/fml/relauncher/Side;)V
+     297: return
+
+  public void onWorldUnload(net.minecraftforge.event.world.WorldEvent$Unload);
+    descriptor: (Lnet/minecraftforge/event/world/WorldEvent$Unload;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #221                // Method net/minecraftforge/event/world/WorldEvent$Unload.getWorld:()Lnet/minecraft/world/World;
+       4: getfield      #226                // Field net/minecraft/world/World.field_72995_K:Z
+       7: ifne          11
+      10: return
+      11: aload_0
+      12: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      15: ifnull        25
+      18: aload_0
+      19: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      22: invokevirtual #229                // Method com/creativemd/ambientsounds/AmbientEngine.stopEngine:()V
+      25: aload_0
+      26: aconst_null
+      27: putfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+      30: aload_0
+      31: iconst_0
+      32: putfield      #59                 // Field timer:I
+      35: return
+
+  public void onSoundLoadEvent(net.minecraftforge.client.event.sound.SoundLoadEvent);
+    descriptor: (Lnet/minecraftforge/client/event/sound/SoundLoadEvent;)V
+    Code:
+       0: aload_0
+       1: new           #235                // class com/creativemd/ambientsounds/AmbientSoundEngine
+       4: dup
+       5: aload_1
+       6: invokevirtual #241                // Method net/minecraftforge/client/event/sound/SoundLoadEvent.getManager:()Lnet/minecraft/client/audio/SoundManager;
+       9: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+      12: getfield      #249                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+      15: invokespecial #252                // Method com/creativemd/ambientsounds/AmbientSoundEngine."<init>":(Lnet/minecraft/client/audio/SoundManager;Lnet/minecraft/client/settings/GameSettings;)V
+      18: putfield      #254                // Field soundEngine:Lcom/creativemd/ambientsounds/AmbientSoundEngine;
+      21: aload_0
+      22: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      25: ifnull        39
+      28: aload_0
+      29: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      32: aload_0
+      33: getfield      #254                // Field soundEngine:Lcom/creativemd/ambientsounds/AmbientSoundEngine;
+      36: putfield      #255                // Field com/creativemd/ambientsounds/AmbientEngine.soundEngine:Lcom/creativemd/ambientsounds/AmbientSoundEngine;
+      39: return
+
+  public void onSoundSetup(net.minecraftforge.client.event.sound.SoundSetupEvent);
+    descriptor: (Lnet/minecraftforge/client/event/sound/SoundSetupEvent;)V
+    Code:
+       0: getstatic     #266                // Field com/creativemd/ambientsounds/AmbientSounds.streamingChannels:I
+       3: invokestatic  #272                // Method paulscode/sound/SoundSystemConfig.setNumberStreamingChannels:(I)V
+       6: getstatic     #275                // Field com/creativemd/ambientsounds/AmbientSounds.normalChannels:I
+       9: invokestatic  #278                // Method paulscode/sound/SoundSystemConfig.setNumberNormalChannels:(I)V
+      12: return
+
+  private java.lang.String format(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/String;
+    Code:
+       0: aload_1
+       1: instanceof    #283                // class java/lang/Double
+       4: ifne          14
+       7: aload_1
+       8: instanceof    #285                // class java/lang/Float
+      11: ifeq          22
+      14: getstatic     #287                // Field df:Ljava/text/DecimalFormat;
+      17: aload_1
+      18: invokevirtual #291                // Method java/text/DecimalFormat.format:(Ljava/lang/Object;)Ljava/lang/String;
+      21: areturn
+      22: aload_1
+      23: invokevirtual #292                // Method java/lang/Object.toString:()Ljava/lang/String;
+      26: areturn
+
+  private java.lang.String format(com.creativemd.ambientsounds.utils.PairList<java.lang.String, java.lang.Object>);
+    descriptor: (Lcom/creativemd/ambientsounds/utils/PairList;)Ljava/lang/String;
+    Code:
+       0: new           #147                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #148                // Method java/lang/StringBuilder."<init>":()V
+       7: astore_2
+       8: iconst_1
+       9: istore_3
+      10: aload_1
+      11: invokevirtual #121                // Method com/creativemd/ambientsounds/utils/PairList.iterator:()Ljava/util/Iterator;
+      14: astore        4
+      16: aload         4
+      18: invokeinterface #129,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      23: ifeq          114
+      26: aload         4
+      28: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      33: checkcast     #135                // class com/creativemd/ambientsounds/utils/Pair
+      36: astore        5
+      38: iload_3
+      39: ifne          53
+      42: aload_2
+      43: ldc_w         #295                // String ,
+      46: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      49: pop
+      50: goto          55
+      53: iconst_0
+      54: istore_3
+      55: aload_2
+      56: new           #147                // class java/lang/StringBuilder
+      59: dup
+      60: invokespecial #148                // Method java/lang/StringBuilder."<init>":()V
+      63: getstatic     #301                // Field com/mojang/realmsclient/gui/ChatFormatting.YELLOW:Lcom/mojang/realmsclient/gui/ChatFormatting;
+      66: invokevirtual #304                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      69: aload         5
+      71: getfield      #151                // Field com/creativemd/ambientsounds/utils/Pair.key:Ljava/lang/Object;
+      74: checkcast     #101                // class java/lang/String
+      77: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      80: getstatic     #307                // Field com/mojang/realmsclient/gui/ChatFormatting.RESET:Lcom/mojang/realmsclient/gui/ChatFormatting;
+      83: invokevirtual #304                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      86: ldc_w         #309                // String :
+      89: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      92: aload_0
+      93: aload         5
+      95: getfield      #139                // Field com/creativemd/ambientsounds/utils/Pair.value:Ljava/lang/Object;
+      98: invokespecial #310                // Method format:(Ljava/lang/Object;)Ljava/lang/String;
+     101: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     104: invokevirtual #165                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     107: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     110: pop
+     111: goto          16
+     114: aload_2
+     115: invokevirtual #165                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     118: areturn
+
+  public void onRender(net.minecraftforge.fml.common.gameevent.TickEvent$RenderTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent;)V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field showDebugInfo:Z
+       4: ifeq          1181
+       7: aload_1
+       8: getfield      #322                // Field net/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent.phase:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      11: getstatic     #325                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      14: if_acmpne     1181
+      17: aload_0
+      18: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      21: ifnull        1181
+      24: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+      27: getfield      #328                // Field net/minecraft/client/Minecraft.field_71415_G:Z
+      30: ifeq          1181
+      33: aload_0
+      34: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+      37: ifnull        1181
+      40: invokestatic  #333                // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+      43: new           #335                // class java/util/ArrayList
+      46: dup
+      47: invokespecial #336                // Method java/util/ArrayList."<init>":()V
+      50: astore_2
+      51: aload_0
+      52: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      55: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+      58: getfield      #340                // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+      61: invokevirtual #344                // Method com/creativemd/ambientsounds/AmbientEngine.getDimension:(Lnet/minecraft/world/World;)Lcom/creativemd/ambientsounds/AmbientDimension;
+      64: astore_3
+      65: new           #117                // class com/creativemd/ambientsounds/utils/PairList
+      68: dup
+      69: invokespecial #345                // Method com/creativemd/ambientsounds/utils/PairList."<init>":()V
+      72: astore        4
+      74: aload         4
+      76: ldc_w         #347                // String night
+      79: aload_0
+      80: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+      83: getfield      #349                // Field com/creativemd/ambientsounds/AmbientEnviroment.night:Z
+      86: invokestatic  #355                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      89: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      92: pop
+      93: aload         4
+      95: ldc_w         #361                // String rain
+      98: aload_0
+      99: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     102: getfield      #364                // Field com/creativemd/ambientsounds/AmbientEnviroment.raining:Z
+     105: invokestatic  #355                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     108: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     111: pop
+     112: aload         4
+     114: ldc_w         #366                // String worldRain
+     117: aload_0
+     118: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     121: getfield      #369                // Field com/creativemd/ambientsounds/AmbientEnviroment.overallRaining:Z
+     124: invokestatic  #355                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     127: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     130: pop
+     131: aload         4
+     133: ldc_w         #371                // String snow
+     136: aload_0
+     137: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     140: getfield      #374                // Field com/creativemd/ambientsounds/AmbientEnviroment.snowing:Z
+     143: invokestatic  #355                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     146: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     149: pop
+     150: aload         4
+     152: ldc_w         #376                // String storm
+     155: aload_0
+     156: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     159: getfield      #379                // Field com/creativemd/ambientsounds/AmbientEnviroment.thundering:Z
+     162: invokestatic  #355                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     165: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     168: pop
+     169: aload         4
+     171: ldc_w         #381                // String b-volume
+     174: aload_0
+     175: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     178: getfield      #385                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomeVolume:D
+     181: invokestatic  #388                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     184: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     187: pop
+     188: aload         4
+     190: ldc_w         #390                // String underwater
+     193: aload_0
+     194: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     197: getfield      #392                // Field com/creativemd/ambientsounds/AmbientEnviroment.underwater:D
+     200: invokestatic  #388                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     203: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     206: pop
+     207: aload         4
+     209: ldc_w         #394                // String dim-name
+     212: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+     215: getfield      #340                // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+     218: getfield      #400                // Field net/minecraft/client/multiplayer/WorldClient.field_73011_w:Lnet/minecraft/world/WorldProvider;
+     221: invokevirtual #406                // Method net/minecraft/world/WorldProvider.func_186058_p:()Lnet/minecraft/world/DimensionType;
+     224: invokevirtual #411                // Method net/minecraft/world/DimensionType.func_186065_b:()Ljava/lang/String;
+     227: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     230: pop
+     231: aload_2
+     232: aload_0
+     233: aload         4
+     235: invokespecial #413                // Method format:(Lcom/creativemd/ambientsounds/utils/PairList;)Ljava/lang/String;
+     238: invokeinterface #418,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     243: pop
+     244: aload         4
+     246: invokevirtual #421                // Method com/creativemd/ambientsounds/utils/PairList.clear:()V
+     249: aload_0
+     250: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     253: getfield      #424                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomes:Lcom/creativemd/ambientsounds/utils/PairList;
+     256: invokevirtual #121                // Method com/creativemd/ambientsounds/utils/PairList.iterator:()Ljava/util/Iterator;
+     259: astore        5
+     261: aload         5
+     263: invokeinterface #129,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     268: ifeq          311
+     271: aload         5
+     273: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     278: checkcast     #135                // class com/creativemd/ambientsounds/utils/Pair
+     281: astore        6
+     283: aload         4
+     285: aload         6
+     287: getfield      #151                // Field com/creativemd/ambientsounds/utils/Pair.key:Ljava/lang/Object;
+     290: checkcast     #17                 // class com/creativemd/ambientsounds/AmbientEnviroment$BiomeArea
+     293: getfield      #428                // Field com/creativemd/ambientsounds/AmbientEnviroment$BiomeArea.biome:Lnet/minecraft/world/biome/Biome;
+     296: invokevirtual #433                // Method net/minecraft/world/biome/Biome.func_185359_l:()Ljava/lang/String;
+     299: aload         6
+     301: getfield      #139                // Field com/creativemd/ambientsounds/utils/Pair.value:Ljava/lang/Object;
+     304: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     307: pop
+     308: goto          261
+     311: aload_2
+     312: aload_0
+     313: aload         4
+     315: invokespecial #413                // Method format:(Lcom/creativemd/ambientsounds/utils/PairList;)Ljava/lang/String;
+     318: invokeinterface #418,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     323: pop
+     324: aload         4
+     326: invokevirtual #421                // Method com/creativemd/ambientsounds/utils/PairList.clear:()V
+     329: aload         4
+     331: ldc_w         #434                // String dimension
+     334: aload_3
+     335: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     338: pop
+     339: aload         4
+     341: ldc_w         #436                // String playing
+     344: aload_0
+     345: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     348: getfield      #255                // Field com/creativemd/ambientsounds/AmbientEngine.soundEngine:Lcom/creativemd/ambientsounds/AmbientSoundEngine;
+     351: invokevirtual #440                // Method com/creativemd/ambientsounds/AmbientSoundEngine.playingCount:()I
+     354: invokestatic  #445                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     357: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     360: pop
+     361: aload         4
+     363: ldc_w         #447                // String light
+     366: aload_0
+     367: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     370: getfield      #451                // Field com/creativemd/ambientsounds/AmbientEnviroment.blocks:Lcom/creativemd/ambientsounds/AmbientEnviroment$BlockEnviroment;
+     373: getfield      #454                // Field com/creativemd/ambientsounds/AmbientEnviroment$BlockEnviroment.averageLight:D
+     376: invokestatic  #388                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     379: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     382: pop
+     383: aload         4
+     385: ldc_w         #456                // String outside
+     388: aload_0
+     389: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     392: getfield      #451                // Field com/creativemd/ambientsounds/AmbientEnviroment.blocks:Lcom/creativemd/ambientsounds/AmbientEnviroment$BlockEnviroment;
+     395: getfield      #459                // Field com/creativemd/ambientsounds/AmbientEnviroment$BlockEnviroment.outsideVolume:D
+     398: invokestatic  #388                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     401: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     404: pop
+     405: aload         4
+     407: ldc_w         #461                // String height
+     410: new           #147                // class java/lang/StringBuilder
+     413: dup
+     414: invokespecial #148                // Method java/lang/StringBuilder."<init>":()V
+     417: getstatic     #287                // Field df:Ljava/text/DecimalFormat;
+     420: aload_0
+     421: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     424: getfield      #464                // Field com/creativemd/ambientsounds/AmbientEnviroment.relativeHeight:D
+     427: invokevirtual #467                // Method java/text/DecimalFormat.format:(D)Ljava/lang/String;
+     430: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     433: ldc_w         #295                // String ,
+     436: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     439: getstatic     #287                // Field df:Ljava/text/DecimalFormat;
+     442: aload_0
+     443: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     446: getfield      #470                // Field com/creativemd/ambientsounds/AmbientEnviroment.averageHeight:D
+     449: invokevirtual #467                // Method java/text/DecimalFormat.format:(D)Ljava/lang/String;
+     452: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     455: ldc_w         #295                // String ,
+     458: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     461: getstatic     #287                // Field df:Ljava/text/DecimalFormat;
+     464: aload_0
+     465: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     468: getfield      #474                // Field com/creativemd/ambientsounds/AmbientEnviroment.player:Lnet/minecraft/entity/player/EntityPlayer;
+     471: getfield      #479                // Field net/minecraft/entity/player/EntityPlayer.field_70163_u:D
+     474: aload_0
+     475: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     478: getfield      #482                // Field com/creativemd/ambientsounds/AmbientEnviroment.minHeight:I
+     481: i2d
+     482: dsub
+     483: invokevirtual #467                // Method java/text/DecimalFormat.format:(D)Ljava/lang/String;
+     486: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     489: ldc_w         #295                // String ,
+     492: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     495: getstatic     #287                // Field df:Ljava/text/DecimalFormat;
+     498: aload_0
+     499: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     502: getfield      #474                // Field com/creativemd/ambientsounds/AmbientEnviroment.player:Lnet/minecraft/entity/player/EntityPlayer;
+     505: getfield      #479                // Field net/minecraft/entity/player/EntityPlayer.field_70163_u:D
+     508: aload_0
+     509: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     512: getfield      #485                // Field com/creativemd/ambientsounds/AmbientEnviroment.maxHeight:I
+     515: i2d
+     516: dsub
+     517: invokevirtual #467                // Method java/text/DecimalFormat.format:(D)Ljava/lang/String;
+     520: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     523: invokevirtual #165                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     526: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     529: pop
+     530: aload_2
+     531: aload_0
+     532: aload         4
+     534: invokespecial #413                // Method format:(Lcom/creativemd/ambientsounds/utils/PairList;)Ljava/lang/String;
+     537: invokeinterface #418,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     542: pop
+     543: aload         4
+     545: invokevirtual #421                // Method com/creativemd/ambientsounds/utils/PairList.clear:()V
+     548: aload_0
+     549: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     552: getfield      #489                // Field com/creativemd/ambientsounds/AmbientEngine.activeRegions:Ljava/util/List;
+     555: invokeinterface #490,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     560: astore        5
+     562: aload         5
+     564: invokeinterface #129,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     569: ifeq          1059
+     572: aload         5
+     574: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     579: checkcast     #141                // class com/creativemd/ambientsounds/AmbientRegion
+     582: astore        6
+     584: aload         4
+     586: ldc_w         #492                // String region
+     589: new           #147                // class java/lang/StringBuilder
+     592: dup
+     593: invokespecial #148                // Method java/lang/StringBuilder."<init>":()V
+     596: getstatic     #495                // Field com/mojang/realmsclient/gui/ChatFormatting.DARK_GREEN:Lcom/mojang/realmsclient/gui/ChatFormatting;
+     599: invokevirtual #304                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     602: aload         6
+     604: getfield      #496                // Field com/creativemd/ambientsounds/AmbientRegion.name:Ljava/lang/String;
+     607: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     610: getstatic     #307                // Field com/mojang/realmsclient/gui/ChatFormatting.RESET:Lcom/mojang/realmsclient/gui/ChatFormatting;
+     613: invokevirtual #304                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     616: invokevirtual #165                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     619: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     622: pop
+     623: aload         4
+     625: ldc_w         #436                // String playing
+     628: aload         6
+     630: getfield      #498                // Field com/creativemd/ambientsounds/AmbientRegion.playing:Ljava/util/List;
+     633: invokeinterface #501,  1          // InterfaceMethod java/util/List.size:()I
+     638: invokestatic  #445                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     641: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     644: pop
+     645: aload_2
+     646: aload_0
+     647: aload         4
+     649: invokespecial #413                // Method format:(Lcom/creativemd/ambientsounds/utils/PairList;)Ljava/lang/String;
+     652: invokeinterface #418,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     657: pop
+     658: aload         4
+     660: invokevirtual #421                // Method com/creativemd/ambientsounds/utils/PairList.clear:()V
+     663: aload         6
+     665: getfield      #498                // Field com/creativemd/ambientsounds/AmbientRegion.playing:Ljava/util/List;
+     668: invokeinterface #490,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     673: astore        7
+     675: aload         7
+     677: invokeinterface #129,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     682: ifeq          1056
+     685: aload         7
+     687: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     692: checkcast     #33                 // class com/creativemd/ambientsounds/AmbientSound
+     695: astore        8
+     697: aload         8
+     699: invokevirtual #504                // Method com/creativemd/ambientsounds/AmbientSound.isPlaying:()Z
+     702: ifne          708
+     705: goto          675
+     708: ldc_w         #506                // String
+     711: astore        9
+     713: aload         8
+     715: getfield      #510                // Field com/creativemd/ambientsounds/AmbientSound.stream1:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     718: ifnull        876
+     721: aload         4
+     723: ldc_w         #512                // String n
+     726: aload         8
+     728: getfield      #510                // Field com/creativemd/ambientsounds/AmbientSound.stream1:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     731: getfield      #516                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.location:Lnet/minecraft/util/ResourceLocation;
+     734: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     737: pop
+     738: aload         4
+     740: ldc_w         #518                // String v
+     743: aload         8
+     745: getfield      #510                // Field com/creativemd/ambientsounds/AmbientSound.stream1:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     748: getfield      #521                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.volume:D
+     751: invokestatic  #388                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     754: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     757: pop
+     758: aload         4
+     760: ldc_w         #523                // String i
+     763: aload         8
+     765: getfield      #510                // Field com/creativemd/ambientsounds/AmbientSound.stream1:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     768: getfield      #526                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.index:I
+     771: invokestatic  #445                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     774: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     777: pop
+     778: aload         4
+     780: ldc_w         #528                // String p
+     783: aload         8
+     785: getfield      #510                // Field com/creativemd/ambientsounds/AmbientSound.stream1:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     788: getfield      #531                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.pitch:D
+     791: invokestatic  #388                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     794: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     797: pop
+     798: aload         4
+     800: ldc_w         #533                // String t
+     803: aload         8
+     805: getfield      #510                // Field com/creativemd/ambientsounds/AmbientSound.stream1:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     808: getfield      #536                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.ticksPlayed:I
+     811: invokestatic  #445                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     814: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     817: pop
+     818: aload         4
+     820: ldc_w         #538                // String d
+     823: aload         8
+     825: getfield      #510                // Field com/creativemd/ambientsounds/AmbientSound.stream1:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     828: getfield      #541                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.duration:I
+     831: invokestatic  #445                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     834: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     837: pop
+     838: new           #147                // class java/lang/StringBuilder
+     841: dup
+     842: invokespecial #148                // Method java/lang/StringBuilder."<init>":()V
+     845: ldc_w         #543                // String [
+     848: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     851: aload_0
+     852: aload         4
+     854: invokespecial #413                // Method format:(Lcom/creativemd/ambientsounds/utils/PairList;)Ljava/lang/String;
+     857: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     860: ldc_w         #545                // String ]
+     863: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     866: invokevirtual #165                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     869: astore        9
+     871: aload         4
+     873: invokevirtual #421                // Method com/creativemd/ambientsounds/utils/PairList.clear:()V
+     876: aload         8
+     878: getfield      #548                // Field com/creativemd/ambientsounds/AmbientSound.stream2:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     881: ifnull        1044
+     884: aload         4
+     886: ldc_w         #512                // String n
+     889: aload         8
+     891: getfield      #548                // Field com/creativemd/ambientsounds/AmbientSound.stream2:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     894: getfield      #516                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.location:Lnet/minecraft/util/ResourceLocation;
+     897: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     900: pop
+     901: aload         4
+     903: ldc_w         #518                // String v
+     906: aload         8
+     908: getfield      #548                // Field com/creativemd/ambientsounds/AmbientSound.stream2:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     911: getfield      #521                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.volume:D
+     914: invokestatic  #388                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     917: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     920: pop
+     921: aload         4
+     923: ldc_w         #523                // String i
+     926: aload         8
+     928: getfield      #548                // Field com/creativemd/ambientsounds/AmbientSound.stream2:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     931: getfield      #526                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.index:I
+     934: invokestatic  #445                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     937: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     940: pop
+     941: aload         4
+     943: ldc_w         #528                // String p
+     946: aload         8
+     948: getfield      #548                // Field com/creativemd/ambientsounds/AmbientSound.stream2:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     951: getfield      #531                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.pitch:D
+     954: invokestatic  #388                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     957: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     960: pop
+     961: aload         4
+     963: ldc_w         #533                // String t
+     966: aload         8
+     968: getfield      #548                // Field com/creativemd/ambientsounds/AmbientSound.stream2:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     971: getfield      #536                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.ticksPlayed:I
+     974: invokestatic  #445                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     977: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     980: pop
+     981: aload         4
+     983: ldc_w         #538                // String d
+     986: aload         8
+     988: getfield      #548                // Field com/creativemd/ambientsounds/AmbientSound.stream2:Lcom/creativemd/ambientsounds/AmbientSound$SoundStream;
+     991: getfield      #541                // Field com/creativemd/ambientsounds/AmbientSound$SoundStream.duration:I
+     994: invokestatic  #445                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     997: invokevirtual #359                // Method com/creativemd/ambientsounds/utils/PairList.add:(Ljava/lang/Object;Ljava/lang/Object;)Z
+    1000: pop
+    1001: new           #147                // class java/lang/StringBuilder
+    1004: dup
+    1005: invokespecial #148                // Method java/lang/StringBuilder."<init>":()V
+    1008: aload         9
+    1010: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1013: ldc_w         #543                // String [
+    1016: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1019: aload_0
+    1020: aload         4
+    1022: invokespecial #413                // Method format:(Lcom/creativemd/ambientsounds/utils/PairList;)Ljava/lang/String;
+    1025: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1028: ldc_w         #545                // String ]
+    1031: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1034: invokevirtual #165                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1037: astore        9
+    1039: aload         4
+    1041: invokevirtual #421                // Method com/creativemd/ambientsounds/utils/PairList.clear:()V
+    1044: aload_2
+    1045: aload         9
+    1047: invokeinterface #418,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+    1052: pop
+    1053: goto          675
+    1056: goto          562
+    1059: iconst_0
+    1060: istore        5
+    1062: iload         5
+    1064: aload_2
+    1065: invokeinterface #501,  1          // InterfaceMethod java/util/List.size:()I
+    1070: if_icmpge     1178
+    1073: aload_2
+    1074: iload         5
+    1076: invokeinterface #552,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+    1081: checkcast     #101                // class java/lang/String
+    1084: astore        6
+    1086: aload         6
+    1088: invokestatic  #557                // Method com/google/common/base/Strings.isNullOrEmpty:(Ljava/lang/String;)Z
+    1091: ifne          1172
+    1094: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+    1097: getfield      #561                // Field net/minecraft/client/Minecraft.field_71466_p:Lnet/minecraft/client/gui/FontRenderer;
+    1100: getfield      #566                // Field net/minecraft/client/gui/FontRenderer.field_78288_b:I
+    1103: istore        7
+    1105: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+    1108: getfield      #561                // Field net/minecraft/client/Minecraft.field_71466_p:Lnet/minecraft/client/gui/FontRenderer;
+    1111: aload         6
+    1113: invokevirtual #570                // Method net/minecraft/client/gui/FontRenderer.func_78256_a:(Ljava/lang/String;)I
+    1116: istore        8
+    1118: iconst_2
+    1119: istore        9
+    1121: iconst_2
+    1122: iload         7
+    1124: iload         5
+    1126: imul
+    1127: iadd
+    1128: istore        10
+    1130: iconst_1
+    1131: iload         10
+    1133: iconst_1
+    1134: isub
+    1135: iconst_2
+    1136: iload         8
+    1138: iadd
+    1139: iconst_1
+    1140: iadd
+    1141: iload         10
+    1143: iload         7
+    1145: iadd
+    1146: iconst_1
+    1147: isub
+    1148: ldc_w         #571                // int -1873784752
+    1151: invokestatic  #577                // Method net/minecraft/client/gui/Gui.func_73734_a:(IIIII)V
+    1154: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+    1157: getfield      #561                // Field net/minecraft/client/Minecraft.field_71466_p:Lnet/minecraft/client/gui/FontRenderer;
+    1160: aload         6
+    1162: iconst_2
+    1163: iload         10
+    1165: ldc_w         #578                // int 14737632
+    1168: invokevirtual #582                // Method net/minecraft/client/gui/FontRenderer.func_78276_b:(Ljava/lang/String;III)I
+    1171: pop
+    1172: iinc          5, 1
+    1175: goto          1062
+    1178: invokestatic  #585                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+    1181: return
+
+  public void onTick(net.minecraftforge.fml.common.gameevent.TickEvent$ClientTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent;)V
+    Code:
+       0: aload_1
+       1: getfield      #599                // Field net/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent.phase:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+       4: getstatic     #602                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.START:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+       7: if_acmpne     434
+      10: aload_0
+      11: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      14: ifnull        434
+      17: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+      20: getfield      #340                // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+      23: astore_2
+      24: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+      27: getfield      #606                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+      30: astore_3
+      31: aload_2
+      32: ifnull        412
+      35: aload_3
+      36: ifnull        412
+      39: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+      42: getfield      #249                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+      45: getstatic     #612                // Field net/minecraft/util/SoundCategory.AMBIENT:Lnet/minecraft/util/SoundCategory;
+      48: invokevirtual #618                // Method net/minecraft/client/settings/GameSettings.func_186711_a:(Lnet/minecraft/util/SoundCategory;)F
+      51: fconst_0
+      52: fcmpl
+      53: ifle          412
+      56: aload_0
+      57: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+      60: ifnonnull     75
+      63: aload_0
+      64: new           #19                 // class com/creativemd/ambientsounds/AmbientEnviroment
+      67: dup
+      68: aload_3
+      69: invokespecial #621                // Method com/creativemd/ambientsounds/AmbientEnviroment."<init>":(Lnet/minecraft/entity/player/EntityPlayer;)V
+      72: putfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+      75: aload_0
+      76: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+      79: aload_0
+      80: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      83: aload_2
+      84: invokevirtual #344                // Method com/creativemd/ambientsounds/AmbientEngine.getDimension:(Lnet/minecraft/world/World;)Lcom/creativemd/ambientsounds/AmbientDimension;
+      87: putfield      #623                // Field com/creativemd/ambientsounds/AmbientEnviroment.dimension:Lcom/creativemd/ambientsounds/AmbientDimension;
+      90: aload_0
+      91: getfield      #59                 // Field timer:I
+      94: aload_0
+      95: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+      98: getfield      #626                // Field com/creativemd/ambientsounds/AmbientEngine.enviromentTickTime:I
+     101: irem
+     102: ifne          266
+     105: aload_0
+     106: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     109: aload_2
+     110: putfield      #630                // Field com/creativemd/ambientsounds/AmbientEnviroment.world:Lnet/minecraft/world/World;
+     113: aload_0
+     114: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     117: aload_3
+     118: putfield      #474                // Field com/creativemd/ambientsounds/AmbientEnviroment.player:Lnet/minecraft/entity/player/EntityPlayer;
+     121: aload_0
+     122: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     125: dconst_1
+     126: putfield      #385                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomeVolume:D
+     129: aload_0
+     130: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     133: aload_0
+     134: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     137: aload_2
+     138: aload_3
+     139: invokevirtual #634                // Method com/creativemd/ambientsounds/AmbientEngine.calculateAverageHeight:(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;)Lcom/creativemd/ambientsounds/AmbientEnviroment$TerrainHeight;
+     142: invokevirtual #638                // Method com/creativemd/ambientsounds/AmbientEnviroment.setHeight:(Lcom/creativemd/ambientsounds/AmbientEnviroment$TerrainHeight;)V
+     145: aload_0
+     146: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     149: dconst_1
+     150: putfield      #385                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomeVolume:D
+     153: aload_0
+     154: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     157: getfield      #623                // Field com/creativemd/ambientsounds/AmbientEnviroment.dimension:Lcom/creativemd/ambientsounds/AmbientDimension;
+     160: ifnull        177
+     163: aload_0
+     164: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     167: getfield      #623                // Field com/creativemd/ambientsounds/AmbientEnviroment.dimension:Lcom/creativemd/ambientsounds/AmbientDimension;
+     170: aload_0
+     171: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     174: invokevirtual #642                // Method com/creativemd/ambientsounds/AmbientDimension.manipulateEnviroment:(Lcom/creativemd/ambientsounds/AmbientEnviroment;)V
+     177: aload_0
+     178: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     181: getfield      #385                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomeVolume:D
+     184: dconst_0
+     185: dcmpl
+     186: ifle          215
+     189: aload_0
+     190: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     193: aload_0
+     194: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     197: aload_2
+     198: aload_3
+     199: aload_0
+     200: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     203: getfield      #385                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomeVolume:D
+     206: invokevirtual #646                // Method com/creativemd/ambientsounds/AmbientEngine.calculateBiomes:(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;D)Lcom/creativemd/ambientsounds/utils/PairList;
+     209: putfield      #424                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomes:Lcom/creativemd/ambientsounds/utils/PairList;
+     212: goto          252
+     215: aload_0
+     216: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     219: getfield      #424                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomes:Lcom/creativemd/ambientsounds/utils/PairList;
+     222: ifnull        238
+     225: aload_0
+     226: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     229: getfield      #424                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomes:Lcom/creativemd/ambientsounds/utils/PairList;
+     232: invokevirtual #421                // Method com/creativemd/ambientsounds/utils/PairList.clear:()V
+     235: goto          252
+     238: aload_0
+     239: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     242: new           #117                // class com/creativemd/ambientsounds/utils/PairList
+     245: dup
+     246: invokespecial #345                // Method com/creativemd/ambientsounds/utils/PairList."<init>":()V
+     249: putfield      #424                // Field com/creativemd/ambientsounds/AmbientEnviroment.biomes:Lcom/creativemd/ambientsounds/utils/PairList;
+     252: aload_0
+     253: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     256: getfield      #451                // Field com/creativemd/ambientsounds/AmbientEnviroment.blocks:Lcom/creativemd/ambientsounds/AmbientEnviroment$BlockEnviroment;
+     259: aload_0
+     260: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     263: invokevirtual #649                // Method com/creativemd/ambientsounds/AmbientEnviroment$BlockEnviroment.updateAllDirections:(Lcom/creativemd/ambientsounds/AmbientEngine;)V
+     266: aload_0
+     267: getfield      #59                 // Field timer:I
+     270: aload_0
+     271: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     274: getfield      #652                // Field com/creativemd/ambientsounds/AmbientEngine.soundTickTime:I
+     277: irem
+     278: ifne          388
+     281: aload_0
+     282: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     285: aload_2
+     286: getstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+     289: invokevirtual #656                // Method net/minecraft/client/Minecraft.func_184121_ak:()F
+     292: invokevirtual #660                // Method net/minecraft/world/World.func_72826_c:(F)F
+     295: invokevirtual #664                // Method com/creativemd/ambientsounds/AmbientEnviroment.setSunAngle:(F)V
+     298: aload_0
+     299: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     302: invokevirtual #667                // Method com/creativemd/ambientsounds/AmbientEnviroment.updateWorld:()V
+     305: iconst_0
+     306: istore        4
+     308: aload_3
+     309: getstatic     #673                // Field net/minecraft/block/material/Material.field_151586_h:Lnet/minecraft/block/material/Material;
+     312: invokevirtual #677                // Method net/minecraft/entity/player/EntityPlayer.func_70055_a:(Lnet/minecraft/block/material/Material;)Z
+     315: ifeq          367
+     318: aload_3
+     319: invokevirtual #681                // Method net/minecraft/entity/player/EntityPlayer.func_174813_aQ:()Lnet/minecraft/util/math/AxisAlignedBB;
+     322: ldc2_w        #682                // double -0.10000000149011612d
+     325: ldc2_w        #684                // double -0.4000000059604645d
+     328: ldc2_w        #682                // double -0.10000000149011612d
+     331: invokevirtual #691                // Method net/minecraft/util/math/AxisAlignedBB.func_72314_b:(DDD)Lnet/minecraft/util/math/AxisAlignedBB;
+     334: astore        5
+     336: aload_2
+     337: aload         5
+     339: getstatic     #673                // Field net/minecraft/block/material/Material.field_151586_h:Lnet/minecraft/block/material/Material;
+     342: invokevirtual #695                // Method net/minecraft/world/World.func_72875_a:(Lnet/minecraft/util/math/AxisAlignedBB;Lnet/minecraft/block/material/Material;)Z
+     345: ifeq          364
+     348: iinc          4, 1
+     351: aload         5
+     353: dconst_0
+     354: dconst_1
+     355: dconst_0
+     356: invokevirtual #698                // Method net/minecraft/util/math/AxisAlignedBB.func_72317_d:(DDD)Lnet/minecraft/util/math/AxisAlignedBB;
+     359: astore        5
+     361: goto          336
+     364: iinc          4, -1
+     367: aload_0
+     368: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     371: iload         4
+     373: i2d
+     374: invokevirtual #702                // Method com/creativemd/ambientsounds/AmbientEnviroment.setUnderwater:(D)V
+     377: aload_0
+     378: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     381: aload_0
+     382: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     385: invokevirtual #705                // Method com/creativemd/ambientsounds/AmbientEngine.tick:(Lcom/creativemd/ambientsounds/AmbientEnviroment;)V
+     388: aload_0
+     389: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     392: aload_0
+     393: getfield      #57                 // Field enviroment:Lcom/creativemd/ambientsounds/AmbientEnviroment;
+     396: invokevirtual #708                // Method com/creativemd/ambientsounds/AmbientEngine.fastTick:(Lcom/creativemd/ambientsounds/AmbientEnviroment;)V
+     399: aload_0
+     400: dup
+     401: getfield      #59                 // Field timer:I
+     404: iconst_1
+     405: iadd
+     406: putfield      #59                 // Field timer:I
+     409: goto          434
+     412: aload_0
+     413: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     416: getfield      #489                // Field com/creativemd/ambientsounds/AmbientEngine.activeRegions:Ljava/util/List;
+     419: invokeinterface #711,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     424: ifne          434
+     427: aload_0
+     428: getfield      #67                 // Field engine:Lcom/creativemd/ambientsounds/AmbientEngine;
+     431: invokevirtual #229                // Method com/creativemd/ambientsounds/AmbientEngine.stopEngine:()V
+     434: return
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: invokestatic  #720                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       3: putstatic     #243                // Field mc:Lnet/minecraft/client/Minecraft;
+       6: new           #289                // class java/text/DecimalFormat
+       9: dup
+      10: ldc_w         #722                // String 0.##
+      13: invokespecial #725                // Method java/text/DecimalFormat."<init>":(Ljava/lang/String;)V
+      16: putstatic     #287                // Field df:Ljava/text/DecimalFormat;
+      19: return
+}

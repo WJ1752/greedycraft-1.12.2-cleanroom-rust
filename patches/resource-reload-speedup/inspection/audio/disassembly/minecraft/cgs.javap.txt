@@ -1,0 +1,205 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: cgs
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class cgs implements com.google.gson.JsonDeserializer<cgr> {
+  public cgs();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public cgr a(com.google.gson.JsonElement, java.lang.reflect.Type, com.google.gson.JsonDeserializationContext) throws com.google.gson.JsonParseException;
+    descriptor: (Lcom/google/gson/JsonElement;Ljava/lang/reflect/Type;Lcom/google/gson/JsonDeserializationContext;)Lcgr;
+    Code:
+       0: aload_1
+       1: ldc           #24                 // String entry
+       3: invokestatic  #30                 // Method rc.m:(Lcom/google/gson/JsonElement;Ljava/lang/String;)Lcom/google/gson/JsonObject;
+       6: astore        4
+       8: aload         4
+      10: ldc           #32                 // String replace
+      12: iconst_0
+      13: invokestatic  #35                 // Method rc.a:(Lcom/google/gson/JsonObject;Ljava/lang/String;Z)Z
+      16: istore        5
+      18: aload         4
+      20: ldc           #37                 // String subtitle
+      22: aconst_null
+      23: invokestatic  #40                 // Method rc.a:(Lcom/google/gson/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      26: astore        6
+      28: aload_0
+      29: aload         4
+      31: invokespecial #43                 // Method a:(Lcom/google/gson/JsonObject;)Ljava/util/List;
+      34: astore        7
+      36: new           #45                 // class cgr
+      39: dup
+      40: aload         7
+      42: iload         5
+      44: aload         6
+      46: invokespecial #48                 // Method cgr."<init>":(Ljava/util/List;ZLjava/lang/String;)V
+      49: areturn
+
+  private java.util.List<cgq> a(com.google.gson.JsonObject);
+    descriptor: (Lcom/google/gson/JsonObject;)Ljava/util/List;
+    Code:
+       0: invokestatic  #63                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+       3: astore_2
+       4: aload_1
+       5: ldc           #65                 // String sounds
+       7: invokevirtual #71                 // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+      10: ifeq          107
+      13: aload_1
+      14: ldc           #65                 // String sounds
+      16: invokestatic  #75                 // Method rc.u:(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonArray;
+      19: astore_3
+      20: iconst_0
+      21: istore        4
+      23: iload         4
+      25: aload_3
+      26: invokevirtual #83                 // Method com/google/gson/JsonArray.size:()I
+      29: if_icmpge     107
+      32: aload_3
+      33: iload         4
+      35: invokevirtual #87                 // Method com/google/gson/JsonArray.get:(I)Lcom/google/gson/JsonElement;
+      38: astore        5
+      40: aload         5
+      42: invokestatic  #90                 // Method rc.a:(Lcom/google/gson/JsonElement;)Z
+      45: ifeq          83
+      48: aload         5
+      50: ldc           #92                 // String sound
+      52: invokestatic  #95                 // Method rc.a:(Lcom/google/gson/JsonElement;Ljava/lang/String;)Ljava/lang/String;
+      55: astore        6
+      57: aload_2
+      58: new           #12                 // class cgq
+      61: dup
+      62: aload         6
+      64: fconst_1
+      65: fconst_1
+      66: iconst_1
+      67: getstatic     #98                 // Field cgq$a.a:Lcgq$a;
+      70: iconst_0
+      71: invokespecial #101                // Method cgq."<init>":(Ljava/lang/String;FFILcgq$a;Z)V
+      74: invokeinterface #107,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      79: pop
+      80: goto          101
+      83: aload_2
+      84: aload_0
+      85: aload         5
+      87: ldc           #92                 // String sound
+      89: invokestatic  #30                 // Method rc.m:(Lcom/google/gson/JsonElement;Ljava/lang/String;)Lcom/google/gson/JsonObject;
+      92: invokespecial #113                // Method b:(Lcom/google/gson/JsonObject;)Lcgq;
+      95: invokeinterface #107,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     100: pop
+     101: iinc          4, 1
+     104: goto          23
+     107: aload_2
+     108: areturn
+
+  private cgq b(com.google.gson.JsonObject);
+    descriptor: (Lcom/google/gson/JsonObject;)Lcgq;
+    Code:
+       0: aload_1
+       1: ldc           #117                // String name
+       3: invokestatic  #121                // Method rc.h:(Lcom/google/gson/JsonObject;Ljava/lang/String;)Ljava/lang/String;
+       6: astore_2
+       7: aload_0
+       8: aload_1
+       9: getstatic     #98                 // Field cgq$a.a:Lcgq$a;
+      12: invokespecial #124                // Method a:(Lcom/google/gson/JsonObject;Lcgq$a;)Lcgq$a;
+      15: astore_3
+      16: aload_1
+      17: ldc           #126                // String volume
+      19: fconst_1
+      20: invokestatic  #129                // Method rc.a:(Lcom/google/gson/JsonObject;Ljava/lang/String;F)F
+      23: fstore        4
+      25: fload         4
+      27: fconst_0
+      28: fcmpl
+      29: ifle          36
+      32: iconst_1
+      33: goto          37
+      36: iconst_0
+      37: ldc           #133                // String Invalid volume
+      39: iconst_0
+      40: anewarray     #5                  // class java/lang/Object
+      43: invokestatic  #139                // Method org/apache/commons/lang3/Validate.isTrue:(ZLjava/lang/String;[Ljava/lang/Object;)V
+      46: aload_1
+      47: ldc           #141                // String pitch
+      49: fconst_1
+      50: invokestatic  #129                // Method rc.a:(Lcom/google/gson/JsonObject;Ljava/lang/String;F)F
+      53: fstore        5
+      55: fload         5
+      57: fconst_0
+      58: fcmpl
+      59: ifle          66
+      62: iconst_1
+      63: goto          67
+      66: iconst_0
+      67: ldc           #143                // String Invalid pitch
+      69: iconst_0
+      70: anewarray     #5                  // class java/lang/Object
+      73: invokestatic  #139                // Method org/apache/commons/lang3/Validate.isTrue:(ZLjava/lang/String;[Ljava/lang/Object;)V
+      76: aload_1
+      77: ldc           #145                // String weight
+      79: iconst_1
+      80: invokestatic  #148                // Method rc.a:(Lcom/google/gson/JsonObject;Ljava/lang/String;I)I
+      83: istore        6
+      85: iload         6
+      87: ifle          94
+      90: iconst_1
+      91: goto          95
+      94: iconst_0
+      95: ldc           #150                // String Invalid weight
+      97: iconst_0
+      98: anewarray     #5                  // class java/lang/Object
+     101: invokestatic  #139                // Method org/apache/commons/lang3/Validate.isTrue:(ZLjava/lang/String;[Ljava/lang/Object;)V
+     104: aload_1
+     105: ldc           #152                // String stream
+     107: iconst_0
+     108: invokestatic  #35                 // Method rc.a:(Lcom/google/gson/JsonObject;Ljava/lang/String;Z)Z
+     111: istore        7
+     113: new           #12                 // class cgq
+     116: dup
+     117: aload_2
+     118: fload         4
+     120: fload         5
+     122: iload         6
+     124: aload_3
+     125: iload         7
+     127: invokespecial #101                // Method cgq."<init>":(Ljava/lang/String;FFILcgq$a;Z)V
+     130: areturn
+
+  private cgq$a a(com.google.gson.JsonObject, cgq$a);
+    descriptor: (Lcom/google/gson/JsonObject;Lcgq$a;)Lcgq$a;
+    Code:
+       0: aload_2
+       1: astore_3
+       2: aload_1
+       3: ldc           #155                // String type
+       5: invokevirtual #71                 // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+       8: ifeq          32
+      11: aload_1
+      12: ldc           #155                // String type
+      14: invokestatic  #121                // Method rc.h:(Lcom/google/gson/JsonObject;Ljava/lang/String;)Ljava/lang/String;
+      17: invokestatic  #158                // Method cgq$a.a:(Ljava/lang/String;)Lcgq$a;
+      20: astore_3
+      21: aload_3
+      22: ldc           #160                // String Invalid type
+      24: iconst_0
+      25: anewarray     #5                  // class java/lang/Object
+      28: invokestatic  #164                // Method org/apache/commons/lang3/Validate.notNull:(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+      31: pop
+      32: aload_3
+      33: areturn
+
+  public java.lang.Object deserialize(com.google.gson.JsonElement, java.lang.reflect.Type, com.google.gson.JsonDeserializationContext) throws com.google.gson.JsonParseException;
+    descriptor: (Lcom/google/gson/JsonElement;Ljava/lang/reflect/Type;Lcom/google/gson/JsonDeserializationContext;)Ljava/lang/Object;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: invokevirtual #168                // Method a:(Lcom/google/gson/JsonElement;Ljava/lang/reflect/Type;Lcom/google/gson/JsonDeserializationContext;)Lcgr;
+       7: areturn
+}

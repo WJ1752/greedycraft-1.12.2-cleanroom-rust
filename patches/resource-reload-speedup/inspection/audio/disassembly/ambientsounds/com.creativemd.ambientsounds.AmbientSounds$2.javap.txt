@@ -1,0 +1,44 @@
+Source JAR: instance\game\mods\AmbientSounds_v3.1.5_mc1.12.2.jar
+Class input: com.creativemd.ambientsounds.AmbientSounds$2
+Command options: javap -c -p -s
+
+Compiled from "AmbientSounds.java"
+class com.creativemd.ambientsounds.AmbientSounds$2 extends net.minecraft.command.CommandBase {
+  final com.creativemd.ambientsounds.AmbientSounds this$0;
+    descriptor: Lcom/creativemd/ambientsounds/AmbientSounds;
+
+  com.creativemd.ambientsounds.AmbientSounds$2(com.creativemd.ambientsounds.AmbientSounds);
+    descriptor: (Lcom/creativemd/ambientsounds/AmbientSounds;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #16                 // Field this$0:Lcom/creativemd/ambientsounds/AmbientSounds;
+       5: aload_0
+       6: invokespecial #19                 // Method net/minecraft/command/CommandBase."<init>":()V
+       9: return
+
+  public java.lang.String func_71518_a(net.minecraft.command.ICommandSender);
+    descriptor: (Lnet/minecraft/command/ICommandSender;)Ljava/lang/String;
+    Code:
+       0: ldc           #25                 // String show ambient engine debug info
+       2: areturn
+
+  public java.lang.String func_71517_b();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: ldc           #31                 // String ambient-debug
+       2: areturn
+
+  public void func_184881_a(net.minecraft.server.MinecraftServer, net.minecraft.command.ICommandSender, java.lang.String[]) throws net.minecraft.command.CommandException;
+    descriptor: (Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/command/ICommandSender;[Ljava/lang/String;)V
+    Code:
+       0: getstatic     #39                 // Field com/creativemd/ambientsounds/AmbientSounds.tickHandler:Lcom/creativemd/ambientsounds/AmbientTickHandler;
+       3: getstatic     #39                 // Field com/creativemd/ambientsounds/AmbientSounds.tickHandler:Lcom/creativemd/ambientsounds/AmbientTickHandler;
+       6: getfield      #45                 // Field com/creativemd/ambientsounds/AmbientTickHandler.showDebugInfo:Z
+       9: ifne          16
+      12: iconst_1
+      13: goto          17
+      16: iconst_0
+      17: putfield      #45                 // Field com/creativemd/ambientsounds/AmbientTickHandler.showDebugInfo:Z
+      20: return
+}

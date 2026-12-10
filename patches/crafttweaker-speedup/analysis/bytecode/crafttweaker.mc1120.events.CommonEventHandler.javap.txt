@@ -1,0 +1,1875 @@
+Compiled from "CommonEventHandler.java"
+public class crafttweaker.mc1120.events.CommonEventHandler {
+  public crafttweaker.mc1120.events.CommonEventHandler();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #240                // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void registerRecipes(net.minecraftforge.event.RegistryEvent$Register<net.minecraft.item.crafting.IRecipe>);
+    descriptor: (Lnet/minecraftforge/event/RegistryEvent$Register;)V
+    Code:
+         0: ldc           #250                // String CraftTweaker: Building registry
+         2: invokestatic  #256                // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+         5: invokestatic  #261                // Method crafttweaker/mc1120/brackets/BracketHandlerItem.rebuildItemRegistry:()V
+         8: invokestatic  #266                // Method crafttweaker/mc1120/brackets/BracketHandlerLiquid.rebuildLiquidRegistry:()V
+        11: invokestatic  #271                // Method crafttweaker/mc1120/brackets/BracketHandlerEntity.rebuildEntityRegistry:()V
+        14: invokestatic  #276                // Method crafttweaker/mc1120/brackets/BracketHandlerPotion.rebuildRegistry:()V
+        17: invokestatic  #281                // Method crafttweaker/mc1120/brackets/BracketHandlerBiome.rebuildBiomeRegistry:()V
+        20: invokestatic  #286                // Method crafttweaker/mc1120/brackets/BracketHandlerBiomeType.rebuildBiomeTypeRegistry:()V
+        23: invokestatic  #291                // Method crafttweaker/mc1120/brackets/BracketHandlerEnchantments.updateEnchantmentRegistry:()V
+        26: ldc_w         #293                // String CraftTweaker: Successfully built item registry
+        29: invokestatic  #256                // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+        32: getstatic     #299                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        35: new           #194                // class crafttweaker/mc1120/events/ScriptRunEvent$Pre
+        38: dup
+        39: invokespecial #300                // Method crafttweaker/mc1120/events/ScriptRunEvent$Pre."<init>":()V
+        42: invokevirtual #306                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+        45: pop
+        46: getstatic     #310                // Field crafttweaker/CraftTweakerAPI.tweaker:Lcrafttweaker/runtime/ITweaker;
+        49: iconst_2
+        50: anewarray     #312                // class java/lang/String
+        53: dup
+        54: iconst_0
+        55: ldc_w         #314                // String crafttweaker
+        58: aastore
+        59: dup
+        60: iconst_1
+        61: ldc_w         #316                // String recipeEvent
+        64: aastore
+        65: invokeinterface #322,  2          // InterfaceMethod crafttweaker/runtime/ITweaker.getOrCreateLoader:([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+        70: astore_2
+        71: aload_2
+        72: ldc_w         #314                // String crafttweaker
+        75: invokevirtual #327                // Method crafttweaker/runtime/ScriptLoader.setMainName:(Ljava/lang/String;)V
+        78: getstatic     #310                // Field crafttweaker/CraftTweakerAPI.tweaker:Lcrafttweaker/runtime/ITweaker;
+        81: iconst_0
+        82: aload_2
+        83: invokeinterface #331,  3          // InterfaceMethod crafttweaker/runtime/ITweaker.loadScript:(ZLcrafttweaker/runtime/ScriptLoader;)V
+        88: getstatic     #299                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        91: new           #198                // class crafttweaker/mc1120/events/ScriptRunEvent$Post
+        94: dup
+        95: invokespecial #332                // Method crafttweaker/mc1120/events/ScriptRunEvent$Post."<init>":()V
+        98: invokevirtual #306                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+       101: pop
+       102: return
+
+  public void onFurnaceFuelBurnTime(net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent);
+    descriptor: (Lnet/minecraftforge/event/furnace/FurnaceFuelBurnTimeEvent;)V
+    Code:
+         0: getstatic     #346                // Field crafttweaker/mc1120/furnace/MCFurnaceManager.fuelMap:Ljava/util/Map;
+         3: invokeinterface #350,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+         8: ifne          97
+        11: aload_1
+        12: invokevirtual #356                // Method net/minecraftforge/event/furnace/FurnaceFuelBurnTimeEvent.getItemStack:()Lnet/minecraft/item/ItemStack;
+        15: invokevirtual #361                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        18: ifne          97
+        21: getstatic     #346                // Field crafttweaker/mc1120/furnace/MCFurnaceManager.fuelMap:Ljava/util/Map;
+        24: invokeinterface #365,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        29: invokeinterface #371,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        34: astore_2
+        35: aload_2
+        36: invokeinterface #376,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        41: ifeq          97
+        44: aload_2
+        45: invokeinterface #380,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        50: checkcast     #12                 // class java/util/Map$Entry
+        53: astore_3
+        54: aload_3
+        55: invokeinterface #383,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        60: checkcast     #385                // class crafttweaker/api/item/IItemStack
+        63: aload_1
+        64: invokevirtual #356                // Method net/minecraftforge/event/furnace/FurnaceFuelBurnTimeEvent.getItemStack:()Lnet/minecraft/item/ItemStack;
+        67: invokestatic  #391                // Method crafttweaker/mc1120/item/MCItemStack.createNonCopy:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/mc1120/item/MCItemStack;
+        70: invokeinterface #395,  2          // InterfaceMethod crafttweaker/api/item/IItemStack.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+        75: ifeq          94
+        78: aload_1
+        79: aload_3
+        80: invokeinterface #398,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        85: checkcast     #400                // class java/lang/Integer
+        88: invokevirtual #404                // Method java/lang/Integer.intValue:()I
+        91: invokevirtual #408                // Method net/minecraftforge/event/furnace/FurnaceFuelBurnTimeEvent.setBurnTime:(I)V
+        94: goto          35
+        97: return
+
+  public void onPlayerLoggedIn(net.minecraftforge.fml.common.gameevent.PlayerEvent$PlayerLoggedInEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #426                // Method crafttweaker/api/event/MTEventManager.hasPlayerLoggedIn:()Z
+         6: ifeq          29
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #428                // class crafttweaker/mc1120/events/handling/MCPlayerLoggedInEvent
+        15: dup
+        16: aload_1
+        17: getfield      #432                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        20: invokestatic  #438                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIPlayer:(Lnet/minecraft/entity/player/EntityPlayer;)Lcrafttweaker/api/player/IPlayer;
+        23: invokespecial #441                // Method crafttweaker/mc1120/events/handling/MCPlayerLoggedInEvent."<init>":(Lcrafttweaker/api/player/IPlayer;)V
+        26: invokevirtual #445                // Method crafttweaker/api/event/MTEventManager.publishPlayerLoggedIn:(Lcrafttweaker/api/event/PlayerLoggedInEvent;)V
+        29: return
+
+  public void onPlayerRespawn(net.minecraftforge.fml.common.gameevent.PlayerEvent$PlayerRespawnEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerRespawnEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #451                // Method crafttweaker/api/event/MTEventManager.hasPlayerRespawn:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #453                // class crafttweaker/mc1120/events/handling/MCPlayerRespawnEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #455                // Method crafttweaker/mc1120/events/handling/MCPlayerRespawnEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerRespawnEvent;)V
+        20: invokevirtual #459                // Method crafttweaker/api/event/MTEventManager.publishPlayerRespawn:(Lcrafttweaker/api/event/PlayerRespawnEvent;)V
+        23: return
+
+  public void onEntityItemPickup(net.minecraftforge.event.entity.player.EntityItemPickupEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/EntityItemPickupEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #465                // Method crafttweaker/api/event/MTEventManager.hasPlayerPickupItem:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #467                // class crafttweaker/mc1120/events/handling/MCPlayerPickupItemEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #469                // Method crafttweaker/mc1120/events/handling/MCPlayerPickupItemEvent."<init>":(Lnet/minecraftforge/event/entity/player/EntityItemPickupEvent;)V
+        20: invokevirtual #473                // Method crafttweaker/api/event/MTEventManager.publishPlayerPickupItem:(Lcrafttweaker/api/event/PlayerPickupItemEvent;)V
+        23: return
+
+  public void onPlayerItemCrafted(net.minecraftforge.fml.common.gameevent.PlayerEvent$ItemCraftedEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;)V
+    Code:
+         0: aload_1
+         1: getfield      #480                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.craftMatrix:Lnet/minecraft/inventory/IInventory;
+         4: instanceof    #482                // class net/minecraft/inventory/InventoryCrafting
+         7: ifeq          61
+        10: getstatic     #488                // Field crafttweaker/mc1120/recipes/MCRecipeManager.transformerRecipes:Ljava/util/List;
+        13: invokeinterface #491,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        18: ifne          61
+        21: getstatic     #488                // Field crafttweaker/mc1120/recipes/MCRecipeManager.transformerRecipes:Ljava/util/List;
+        24: invokeinterface #495,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        29: invokedynamic #516,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+        34: invokeinterface #522,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        39: aload_1
+        40: invokedynamic #530,  0            // InvokeDynamic #1:test:(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;)Ljava/util/function/Predicate;
+        45: invokeinterface #522,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        50: aload_1
+        51: invokedynamic #543,  0            // InvokeDynamic #2:accept:(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;)Ljava/util/function/Consumer;
+        56: invokeinterface #547,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+        61: aload_1
+        62: getfield      #548                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        65: invokestatic  #438                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIPlayer:(Lnet/minecraft/entity/player/EntityPlayer;)Lcrafttweaker/api/player/IPlayer;
+        68: astore_2
+        69: aload_1
+        70: getfield      #480                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.craftMatrix:Lnet/minecraft/inventory/IInventory;
+        73: instanceof    #482                // class net/minecraft/inventory/InventoryCrafting
+        76: ifeq          142
+        79: getstatic     #551                // Field crafttweaker/mc1120/recipes/MCRecipeManager.actionRecipes:Ljava/util/List;
+        82: invokeinterface #491,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        87: ifne          142
+        90: getstatic     #551                // Field crafttweaker/mc1120/recipes/MCRecipeManager.actionRecipes:Ljava/util/List;
+        93: invokeinterface #495,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        98: invokedynamic #516,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+       103: invokeinterface #522,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       108: aload_1
+       109: invokedynamic #556,  0            // InvokeDynamic #3:test:(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;)Ljava/util/function/Predicate;
+       114: invokeinterface #522,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       119: aload_1
+       120: invokedynamic #561,  0            // InvokeDynamic #4:test:(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;)Ljava/util/function/Predicate;
+       125: invokeinterface #522,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       130: aload_1
+       131: aload_2
+       132: invokedynamic #569,  0            // InvokeDynamic #5:accept:(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;Lcrafttweaker/api/player/IPlayer;)Ljava/util/function/Consumer;
+       137: invokeinterface #547,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+       142: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+       145: invokevirtual #574                // Method crafttweaker/api/event/MTEventManager.hasPlayerCrafted:()Z
+       148: ifeq          165
+       151: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+       154: new           #576                // class crafttweaker/mc1120/events/handling/MCPlayerCraftedEvent
+       157: dup
+       158: aload_1
+       159: invokespecial #578                // Method crafttweaker/mc1120/events/handling/MCPlayerCraftedEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;)V
+       162: invokevirtual #582                // Method crafttweaker/api/event/MTEventManager.publishPlayerCrafted:(Lcrafttweaker/api/event/PlayerCraftedEvent;)V
+       165: return
+
+  public void onPlayerItemSmelted(net.minecraftforge.fml.common.gameevent.PlayerEvent$ItemSmeltedEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemSmeltedEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #590                // Method crafttweaker/api/event/MTEventManager.hasPlayerSmelted:()Z
+         6: ifeq          36
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #592                // class crafttweaker/mc1120/events/handling/MCPlayerSmeltedEvent
+        15: dup
+        16: aload_1
+        17: getfield      #593                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemSmeltedEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        20: invokestatic  #438                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIPlayer:(Lnet/minecraft/entity/player/EntityPlayer;)Lcrafttweaker/api/player/IPlayer;
+        23: aload_1
+        24: getfield      #597                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemSmeltedEvent.smelting:Lnet/minecraft/item/ItemStack;
+        27: invokestatic  #601                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        30: invokespecial #604                // Method crafttweaker/mc1120/events/handling/MCPlayerSmeltedEvent."<init>":(Lcrafttweaker/api/player/IPlayer;Lcrafttweaker/api/item/IItemStack;)V
+        33: invokevirtual #608                // Method crafttweaker/api/event/MTEventManager.publishPlayerSmelted:(Lcrafttweaker/api/event/PlayerSmeltedEvent;)V
+        36: return
+
+  public void onPlayerLoggedOut(net.minecraftforge.fml.common.gameevent.PlayerEvent$PlayerLoggedOutEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedOutEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #614                // Method crafttweaker/api/event/MTEventManager.hasPlayerLoggedOut:()Z
+         6: ifeq          29
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #616                // class crafttweaker/mc1120/events/handling/MCPlayerLoggedOutEvent
+        15: dup
+        16: aload_1
+        17: getfield      #617                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedOutEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        20: invokestatic  #438                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIPlayer:(Lnet/minecraft/entity/player/EntityPlayer;)Lcrafttweaker/api/player/IPlayer;
+        23: invokespecial #618                // Method crafttweaker/mc1120/events/handling/MCPlayerLoggedOutEvent."<init>":(Lcrafttweaker/api/player/IPlayer;)V
+        26: invokevirtual #622                // Method crafttweaker/api/event/MTEventManager.publishPlayerLoggedOut:(Lcrafttweaker/api/event/PlayerLoggedOutEvent;)V
+        29: return
+
+  public void onPlayerInteract(net.minecraftforge.event.entity.player.PlayerInteractEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerInteractEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #628                // Method crafttweaker/api/event/MTEventManager.hasPlayerInteract:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #630                // class crafttweaker/mc1120/events/handling/MCPlayerInteractEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #632                // Method crafttweaker/mc1120/events/handling/MCPlayerInteractEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerInteractEvent;)V
+        20: invokevirtual #636                // Method crafttweaker/api/event/MTEventManager.publishPlayerInteract:(Lcrafttweaker/api/event/PlayerInteractEvent;)V
+        23: return
+
+  public void onPlayerInteractEntity(net.minecraftforge.event.entity.player.PlayerInteractEvent$EntityInteract);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$EntityInteract;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #642                // Method crafttweaker/api/event/MTEventManager.hasPlayerInteractEntity:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #644                // class crafttweaker/mc1120/events/handling/MCPlayerInteractEntityEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #646                // Method crafttweaker/mc1120/events/handling/MCPlayerInteractEntityEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$EntityInteract;)V
+        20: invokevirtual #650                // Method crafttweaker/api/event/MTEventManager.publishPlayerInteractEntity:(Lcrafttweaker/api/event/PlayerInteractEntityEvent;)V
+        23: return
+
+  public void onPlayerChangedDimension(net.minecraftforge.fml.common.gameevent.PlayerEvent$PlayerChangedDimensionEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerChangedDimensionEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #656                // Method crafttweaker/api/event/MTEventManager.hasPlayerChangedDimension:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #658                // class crafttweaker/mc1120/events/handling/MCPlayerChangedDimensionEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #660                // Method crafttweaker/mc1120/events/handling/MCPlayerChangedDimensionEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerChangedDimensionEvent;)V
+        20: invokevirtual #664                // Method crafttweaker/api/event/MTEventManager.publishPlayerChangedDimension:(Lcrafttweaker/api/event/PlayerChangedDimensionEvent;)V
+        23: return
+
+  public void mobDrop(net.minecraftforge.event.entity.living.LivingDropsEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingDropsEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #673                // Method net/minecraftforge/event/entity/living/LivingDropsEvent.getEntity:()Lnet/minecraft/entity/Entity;
+         4: astore_2
+         5: getstatic     #677                // Field crafttweaker/CraftTweakerAPI.game:Lcrafttweaker/api/game/IGame;
+         8: aload_1
+         9: invokevirtual #673                // Method net/minecraftforge/event/entity/living/LivingDropsEvent.getEntity:()Lnet/minecraft/entity/Entity;
+        12: invokestatic  #683                // Method net/minecraft/entity/EntityList.func_75621_b:(Lnet/minecraft/entity/Entity;)Ljava/lang/String;
+        15: invokeinterface #688,  2          // InterfaceMethod crafttweaker/api/game/IGame.getEntity:(Ljava/lang/String;)Lcrafttweaker/api/entity/IEntityDefinition;
+        20: astore_3
+        21: aload_3
+        22: ifnull        261
+        25: aload_3
+        26: invokeinterface #693,  1          // InterfaceMethod crafttweaker/api/entity/IEntityDefinition.shouldClearDrops:()Z
+        31: ifeq          46
+        34: aload_1
+        35: invokevirtual #697                // Method net/minecraftforge/event/entity/living/LivingDropsEvent.getDrops:()Ljava/util/List;
+        38: invokeinterface #700,  1          // InterfaceMethod java/util/List.clear:()V
+        43: goto          100
+        46: aload_3
+        47: invokeinterface #705,  1          // InterfaceMethod crafttweaker/api/entity/IEntityDefinition.getDropsToRemove:()Ljava/util/List;
+        52: invokeinterface #491,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        57: ifne          100
+        60: new           #707                // class java/util/ArrayList
+        63: dup
+        64: invokespecial #708                // Method java/util/ArrayList."<init>":()V
+        67: astore        4
+        69: aload_3
+        70: invokeinterface #705,  1          // InterfaceMethod crafttweaker/api/entity/IEntityDefinition.getDropsToRemove:()Ljava/util/List;
+        75: aload_1
+        76: aload         4
+        78: invokedynamic #718,  0            // InvokeDynamic #6:accept:(Lnet/minecraftforge/event/entity/living/LivingDropsEvent;Ljava/util/List;)Ljava/util/function/Consumer;
+        83: invokeinterface #719,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        88: aload_1
+        89: invokevirtual #697                // Method net/minecraftforge/event/entity/living/LivingDropsEvent.getDrops:()Ljava/util/List;
+        92: aload         4
+        94: invokeinterface #723,  2          // InterfaceMethod java/util/List.removeAll:(Ljava/util/Collection;)Z
+        99: pop
+       100: aload_3
+       101: invokeinterface #724,  1          // InterfaceMethod crafttweaker/api/entity/IEntityDefinition.getDrops:()Ljava/util/List;
+       106: invokeinterface #491,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       111: ifne          143
+       114: aload_2
+       115: getfield      #728                // Field net/minecraft/entity/Entity.field_70170_p:Lnet/minecraft/world/World;
+       118: getfield      #734                // Field net/minecraft/world/World.field_73012_v:Ljava/util/Random;
+       121: astore        4
+       123: aload_3
+       124: invokeinterface #724,  1          // InterfaceMethod crafttweaker/api/entity/IEntityDefinition.getDrops:()Ljava/util/List;
+       129: aload_1
+       130: aload         4
+       132: aload_2
+       133: invokedynamic #744,  0            // InvokeDynamic #7:accept:(Lnet/minecraftforge/event/entity/living/LivingDropsEvent;Ljava/util/Random;Lnet/minecraft/entity/Entity;)Ljava/util/function/Consumer;
+       138: invokeinterface #719,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+       143: aload_3
+       144: invokeinterface #747,  1          // InterfaceMethod crafttweaker/api/entity/IEntityDefinition.getDropFunctions:()Ljava/util/List;
+       149: invokeinterface #491,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       154: ifne          261
+       157: aload_2
+       158: invokestatic  #751                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIEntity:(Lnet/minecraft/entity/Entity;)Lcrafttweaker/api/entity/IEntity;
+       161: astore        4
+       163: new           #753                // class crafttweaker/mc1120/damage/MCDamageSource
+       166: dup
+       167: aload_1
+       168: invokevirtual #757                // Method net/minecraftforge/event/entity/living/LivingDropsEvent.getSource:()Lnet/minecraft/util/DamageSource;
+       171: invokespecial #760                // Method crafttweaker/mc1120/damage/MCDamageSource."<init>":(Lnet/minecraft/util/DamageSource;)V
+       174: astore        5
+       176: aload_3
+       177: invokeinterface #747,  1          // InterfaceMethod crafttweaker/api/entity/IEntityDefinition.getDropFunctions:()Ljava/util/List;
+       182: invokeinterface #495,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       187: aload         4
+       189: aload         5
+       191: invokedynamic #773,  0            // InvokeDynamic #8:apply:(Lcrafttweaker/api/entity/IEntity;Lcrafttweaker/api/damage/IDamageSource;)Ljava/util/function/Function;
+       196: invokeinterface #777,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       201: invokedynamic #779,  0            // InvokeDynamic #9:test:()Ljava/util/function/Predicate;
+       206: invokeinterface #522,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       211: invokedynamic #784,  0            // InvokeDynamic #10:test:()Ljava/util/function/Predicate;
+       216: invokeinterface #522,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       221: invokedynamic #792,  0            // InvokeDynamic #11:apply:()Ljava/util/function/Function;
+       226: invokeinterface #777,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       231: aload_2
+       232: invokedynamic #802,  0            // InvokeDynamic #12:apply:(Lnet/minecraft/entity/Entity;)Ljava/util/function/Function;
+       237: invokeinterface #777,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       242: aload_1
+       243: invokevirtual #697                // Method net/minecraftforge/event/entity/living/LivingDropsEvent.getDrops:()Ljava/util/List;
+       246: dup
+       247: invokevirtual #806                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       250: pop
+       251: invokedynamic #815,  0            // InvokeDynamic #13:accept:(Ljava/util/List;)Ljava/util/function/Consumer;
+       256: invokeinterface #547,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+       261: return
+
+  public void onPlayerBonemeal(net.minecraftforge.event.entity.player.BonemealEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/BonemealEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #832                // Method crafttweaker/api/event/MTEventManager.hasPlayerBonemeal:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #834                // class crafttweaker/mc1120/events/handling/MCPlayerBonemealEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #836                // Method crafttweaker/mc1120/events/handling/MCPlayerBonemealEvent."<init>":(Lnet/minecraftforge/event/entity/player/BonemealEvent;)V
+        20: invokevirtual #840                // Method crafttweaker/api/event/MTEventManager.publishPlayerBonemeal:(Lcrafttweaker/api/event/PlayerBonemealEvent;)V
+        23: return
+
+  public void onPlayerFillBucket(net.minecraftforge.event.entity.player.FillBucketEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/FillBucketEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #846                // Method crafttweaker/api/event/MTEventManager.hasPlayerFillBucket:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #848                // class crafttweaker/mc1120/events/handling/MCPlayerFillBucketEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #850                // Method crafttweaker/mc1120/events/handling/MCPlayerFillBucketEvent."<init>":(Lnet/minecraftforge/event/entity/player/FillBucketEvent;)V
+        20: invokevirtual #854                // Method crafttweaker/api/event/MTEventManager.publishPlayerFillBucket:(Lcrafttweaker/api/event/PlayerFillBucketEvent;)V
+        23: return
+
+  public void onPlayerDeathDrops(net.minecraftforge.event.entity.player.PlayerDropsEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerDropsEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #860                // Method crafttweaker/api/event/MTEventManager.hasPlayerDeathDrops:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #862                // class crafttweaker/mc1120/events/handling/MCPlayerDeathDropsEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #864                // Method crafttweaker/mc1120/events/handling/MCPlayerDeathDropsEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerDropsEvent;)V
+        20: invokevirtual #868                // Method crafttweaker/api/event/MTEventManager.publishPlayerDeathDrops:(Lcrafttweaker/api/event/PlayerDeathDropsEvent;)V
+        23: return
+
+  public void onPlayerSleepInBed(net.minecraftforge.event.entity.player.PlayerSleepInBedEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerSleepInBedEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #874                // Method crafttweaker/api/event/MTEventManager.hasPlayerSleepInBed:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #876                // class crafttweaker/mc1120/events/handling/MCPlayerSleepInBedEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #878                // Method crafttweaker/mc1120/events/handling/MCPlayerSleepInBedEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerSleepInBedEvent;)V
+        20: invokevirtual #882                // Method crafttweaker/api/event/MTEventManager.publishPlayerSleepInBed:(Lcrafttweaker/api/event/PlayerSleepInBedEvent;)V
+        23: return
+
+  public void onPlayerOpenContainer(net.minecraftforge.event.entity.player.PlayerContainerEvent$Open);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerContainerEvent$Open;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #888                // Method crafttweaker/api/event/MTEventManager.hasPlayerOpenContainer:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #890                // class crafttweaker/mc1120/events/handling/MCPlayerOpenContainerEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #892                // Method crafttweaker/mc1120/events/handling/MCPlayerOpenContainerEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerContainerEvent$Open;)V
+        20: invokevirtual #896                // Method crafttweaker/api/event/MTEventManager.publishPlayerOpenContainer:(Lcrafttweaker/api/event/PlayerOpenContainerEvent;)V
+        23: return
+
+  public void onUseHoe(net.minecraftforge.event.entity.player.UseHoeEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/UseHoeEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #902                // Method crafttweaker/api/event/MTEventManager.hasPlayerUseHoe:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #904                // class crafttweaker/mc1120/events/handling/MCPlayerUseHoeEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #906                // Method crafttweaker/mc1120/events/handling/MCPlayerUseHoeEvent."<init>":(Lnet/minecraftforge/event/entity/player/UseHoeEvent;)V
+        20: invokevirtual #910                // Method crafttweaker/api/event/MTEventManager.publishPlayerUseHoe:(Lcrafttweaker/api/event/PlayerUseHoeEvent;)V
+        23: return
+
+  public void onOreDictEvent(net.minecraftforge.oredict.OreDictionary$OreRegisterEvent);
+    descriptor: (Lnet/minecraftforge/oredict/OreDictionary$OreRegisterEvent;)V
+    Code:
+         0: getstatic     #918                // Field crafttweaker/mc1120/oredict/MCOreDictEntry.REMOVED_CONTENTS:Ljava/util/Map;
+         3: aload_1
+         4: invokevirtual #922                // Method net/minecraftforge/oredict/OreDictionary$OreRegisterEvent.getName:()Ljava/lang/String;
+         7: invokeinterface #925,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        12: checkcast     #490                // class java/util/List
+        15: astore_2
+        16: aload_2
+        17: ifnull        82
+        20: aload_2
+        21: invokeinterface #926,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        26: astore_3
+        27: aload_3
+        28: invokeinterface #376,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        33: ifeq          82
+        36: aload_3
+        37: invokeinterface #380,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        42: checkcast     #385                // class crafttweaker/api/item/IItemStack
+        45: astore        4
+        47: aload         4
+        49: aload_1
+        50: invokevirtual #929                // Method net/minecraftforge/oredict/OreDictionary$OreRegisterEvent.getOre:()Lnet/minecraft/item/ItemStack;
+        53: invokestatic  #601                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        56: invokeinterface #395,  2          // InterfaceMethod crafttweaker/api/item/IItemStack.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+        61: ifeq          79
+        64: aload_1
+        65: invokevirtual #922                // Method net/minecraftforge/oredict/OreDictionary$OreRegisterEvent.getName:()Ljava/lang/String;
+        68: invokestatic  #933                // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;)Lnet/minecraft/util/NonNullList;
+        71: aload_1
+        72: invokevirtual #929                // Method net/minecraftforge/oredict/OreDictionary$OreRegisterEvent.getOre:()Lnet/minecraft/item/ItemStack;
+        75: invokevirtual #938                // Method net/minecraft/util/NonNullList.remove:(Ljava/lang/Object;)Z
+        78: pop
+        79: goto          27
+        82: return
+
+  public void onPlayerPickupXp(net.minecraftforge.event.entity.player.PlayerPickupXpEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerPickupXpEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #948                // Method crafttweaker/api/event/MTEventManager.hasPlayerPickupXp:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #950                // class crafttweaker/mc1120/events/handling/MCPlayerPickupXpEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #952                // Method crafttweaker/mc1120/events/handling/MCPlayerPickupXpEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerPickupXpEvent;)V
+        20: invokevirtual #956                // Method crafttweaker/api/event/MTEventManager.publishPlayerPickupXp:(Lcrafttweaker/api/event/PlayerPickupXpEvent;)V
+        23: return
+
+  public void onLivingEntityUseItemStartEvent(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent$Start);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Start;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #962                // Method crafttweaker/api/event/MTEventManager.hasEntityLivingUseItemStart:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #200                // class crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent$Start
+        15: dup
+        16: aload_1
+        17: invokespecial #964                // Method crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent$Start."<init>":(Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Start;)V
+        20: invokevirtual #968                // Method crafttweaker/api/event/MTEventManager.publishEntityLivingUseItemStart:(Lcrafttweaker/api/event/EntityLivingUseItemEvent$Start;)V
+        23: return
+
+  public void onLivingEntityUseItemStopEvent(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent$Stop);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Stop;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #974                // Method crafttweaker/api/event/MTEventManager.hasEntityLivingUseItemStop:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #204                // class crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent$Stop
+        15: dup
+        16: aload_1
+        17: invokespecial #976                // Method crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent$Stop."<init>":(Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Stop;)V
+        20: invokevirtual #980                // Method crafttweaker/api/event/MTEventManager.publishEntityLivingUseItemStop:(Lcrafttweaker/api/event/EntityLivingUseItemEvent$Stop;)V
+        23: return
+
+  public void onLivingEntityUseItemTickEvent(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent$Tick);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Tick;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #986                // Method crafttweaker/api/event/MTEventManager.hasEntityLivingUseItemTick:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #206                // class crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent$Tick
+        15: dup
+        16: aload_1
+        17: invokespecial #988                // Method crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent$Tick."<init>":(Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Tick;)V
+        20: invokevirtual #992                // Method crafttweaker/api/event/MTEventManager.publishEntityLivingUseItemTick:(Lcrafttweaker/api/event/EntityLivingUseItemEvent$Tick;)V
+        23: return
+
+  public void onLivingEntityUseItemFinishEvent(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent$Finish);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Finish;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #998                // Method crafttweaker/api/event/MTEventManager.hasEntityLivingUseItemFinish:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #208                // class crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent$Finish
+        15: dup
+        16: aload_1
+        17: invokespecial #1000               // Method crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent$Finish."<init>":(Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Finish;)V
+        20: invokevirtual #1004               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingUseItemFinish:(Lcrafttweaker/api/event/EntityLivingUseItemEvent$Finish;)V
+        23: return
+
+  public void onLivingEntityUseItemEvent(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1010               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingUseItem:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #202                // class crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1012               // Method crafttweaker/mc1120/events/handling/MCEntityLivingUseItemEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent;)V
+        20: invokevirtual #1016               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingUseItem:(Lcrafttweaker/api/event/EntityLivingUseItemEvent;)V
+        23: return
+
+  public void onPlayerAttackEntityEvent(net.minecraftforge.event.entity.player.AttackEntityEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/AttackEntityEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1022               // Method crafttweaker/api/event/MTEventManager.hasPlayerAttackEntity:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1024               // class crafttweaker/mc1120/events/handling/MCPlayerAttackEntityEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1026               // Method crafttweaker/mc1120/events/handling/MCPlayerAttackEntityEvent."<init>":(Lnet/minecraftforge/event/entity/player/AttackEntityEvent;)V
+        20: invokevirtual #1030               // Method crafttweaker/api/event/MTEventManager.publishPlayerAttackEntity:(Lcrafttweaker/api/event/PlayerAttackEntityEvent;)V
+        23: return
+
+  public void onEntityStruckByLightningEvent(net.minecraftforge.event.entity.EntityStruckByLightningEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/EntityStruckByLightningEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1036               // Method crafttweaker/api/event/MTEventManager.hasEntityStruckByLightning:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1038               // class crafttweaker/mc1120/events/handling/MCEntityStruckByLightningEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1040               // Method crafttweaker/mc1120/events/handling/MCEntityStruckByLightningEvent."<init>":(Lnet/minecraftforge/event/entity/EntityStruckByLightningEvent;)V
+        20: invokevirtual #1044               // Method crafttweaker/api/event/MTEventManager.publishEntityStruckByLightning:(Lcrafttweaker/api/event/EntityStruckByLightningEvent;)V
+        23: return
+
+  public void onEnderTeleportEvent(net.minecraftforge.event.entity.living.EnderTeleportEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/EnderTeleportEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1050               // Method crafttweaker/api/event/MTEventManager.hasEnderTeleport:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1052               // class crafttweaker/mc1120/events/handling/MCEnderTeleportEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1054               // Method crafttweaker/mc1120/events/handling/MCEnderTeleportEvent."<init>":(Lnet/minecraftforge/event/entity/living/EnderTeleportEvent;)V
+        20: invokevirtual #1058               // Method crafttweaker/api/event/MTEventManager.publishEnderTeleport:(Lcrafttweaker/api/event/EnderTeleportEvent;)V
+        23: return
+
+  public void onLivingAttackEvent(net.minecraftforge.event.entity.living.LivingAttackEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingAttackEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1064               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingAttacked:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1066               // class crafttweaker/mc1120/events/handling/MCEntityLivingAttackedEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1068               // Method crafttweaker/mc1120/events/handling/MCEntityLivingAttackedEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingAttackEvent;)V
+        20: invokevirtual #1072               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingAttacked:(Lcrafttweaker/api/event/EntityLivingAttackedEvent;)V
+        23: return
+
+  public void onEntityLivingDeathEvent(net.minecraftforge.event.entity.living.LivingDeathEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingDeathEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1078               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingDeath:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1080               // class crafttweaker/mc1120/events/handling/MCEntityLivingDeathEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1082               // Method crafttweaker/mc1120/events/handling/MCEntityLivingDeathEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingDeathEvent;)V
+        20: invokevirtual #1086               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingDeath:(Lcrafttweaker/api/event/EntityLivingDeathEvent;)V
+        23: return
+
+  public void onEntityLivingFallEvent(net.minecraftforge.event.entity.living.LivingFallEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingFallEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1092               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingFall:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1094               // class crafttweaker/mc1120/events/handling/MCEntityLivingFallEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1096               // Method crafttweaker/mc1120/events/handling/MCEntityLivingFallEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingFallEvent;)V
+        20: invokevirtual #1100               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingFall:(Lcrafttweaker/api/event/EntityLivingFallEvent;)V
+        23: return
+
+  public void onEntityLivingHurtEvent(net.minecraftforge.event.entity.living.LivingHurtEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingHurtEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1106               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingHurt:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1108               // class crafttweaker/mc1120/events/handling/MCEntityLivingHurtEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1110               // Method crafttweaker/mc1120/events/handling/MCEntityLivingHurtEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingHurtEvent;)V
+        20: invokevirtual #1114               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingHurt:(Lcrafttweaker/api/event/EntityLivingHurtEvent;)V
+        23: return
+
+  public void onEntityLivingJumpEvent(net.minecraftforge.event.entity.living.LivingEvent$LivingJumpEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingEvent$LivingJumpEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1120               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingJump:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1122               // class crafttweaker/mc1120/events/handling/MCEntityLivingJumpEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1124               // Method crafttweaker/mc1120/events/handling/MCEntityLivingJumpEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingEvent$LivingJumpEvent;)V
+        20: invokevirtual #1128               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingJump:(Lcrafttweaker/api/event/EntityLivingJumpEvent;)V
+        23: return
+
+  public void onEntityLivingDeathDropsEvent(net.minecraftforge.event.entity.living.LivingDropsEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingDropsEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1133               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingDeathDrops:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1135               // class crafttweaker/mc1120/events/handling/MCEntityLivingDeathDropsEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1137               // Method crafttweaker/mc1120/events/handling/MCEntityLivingDeathDropsEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingDropsEvent;)V
+        20: invokevirtual #1141               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingDeathDrops:(Lcrafttweaker/api/event/EntityLivingDeathDropsEvent;)V
+        23: return
+
+  public void onItemExpireEvent(net.minecraftforge.event.entity.item.ItemExpireEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/item/ItemExpireEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1146               // Method crafttweaker/api/event/MTEventManager.hasItemExpire:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1148               // class crafttweaker/mc1120/events/handling/MCItemExpireEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1150               // Method crafttweaker/mc1120/events/handling/MCItemExpireEvent."<init>":(Lnet/minecraftforge/event/entity/item/ItemExpireEvent;)V
+        20: invokevirtual #1154               // Method crafttweaker/api/event/MTEventManager.publishItemExpire:(Lcrafttweaker/api/event/ItemExpireEvent;)V
+        23: return
+
+  public void onItemTossEvent(net.minecraftforge.event.entity.item.ItemTossEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/item/ItemTossEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1160               // Method crafttweaker/api/event/MTEventManager.hasItemToss:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1162               // class crafttweaker/mc1120/events/handling/MCItemTossEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1164               // Method crafttweaker/mc1120/events/handling/MCItemTossEvent."<init>":(Lnet/minecraftforge/event/entity/item/ItemTossEvent;)V
+        20: invokevirtual #1168               // Method crafttweaker/api/event/MTEventManager.publishItemToss:(Lcrafttweaker/api/event/ItemTossEvent;)V
+        23: return
+
+  public void onPlayerAnvilRepairEvent(net.minecraftforge.event.entity.player.AnvilRepairEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/AnvilRepairEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1174               // Method crafttweaker/api/event/MTEventManager.hasPlayerAnvilRepair:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1176               // class crafttweaker/mc1120/events/handling/MCPlayerAnvilRepairEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1178               // Method crafttweaker/mc1120/events/handling/MCPlayerAnvilRepairEvent."<init>":(Lnet/minecraftforge/event/entity/player/AnvilRepairEvent;)V
+        20: invokevirtual #1182               // Method crafttweaker/api/event/MTEventManager.publishPlayerAnvilRepair:(Lcrafttweaker/api/event/PlayerAnvilRepairEvent;)V
+        23: return
+
+  public void onPlayerAnvilUpdateEvent(net.minecraftforge.event.AnvilUpdateEvent);
+    descriptor: (Lnet/minecraftforge/event/AnvilUpdateEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1188               // Method crafttweaker/api/event/MTEventManager.hasPlayerAnvilUpdate:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1190               // class crafttweaker/mc1120/events/handling/MCPlayerAnvilUpdateEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1192               // Method crafttweaker/mc1120/events/handling/MCPlayerAnvilUpdateEvent."<init>":(Lnet/minecraftforge/event/AnvilUpdateEvent;)V
+        20: invokevirtual #1196               // Method crafttweaker/api/event/MTEventManager.publishPlayerAnvilUpdate:(Lcrafttweaker/api/event/PlayerAnvilUpdateEvent;)V
+        23: return
+
+  public void onPlayerSetSpawnEvent(net.minecraftforge.event.entity.player.PlayerSetSpawnEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerSetSpawnEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1202               // Method crafttweaker/api/event/MTEventManager.hasPlayerSetSpawn:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1204               // class crafttweaker/mc1120/events/handling/MCPlayerSetSpawnEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1206               // Method crafttweaker/mc1120/events/handling/MCPlayerSetSpawnEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerSetSpawnEvent;)V
+        20: invokevirtual #1210               // Method crafttweaker/api/event/MTEventManager.publishPlayerSetSpawn:(Lcrafttweaker/api/event/PlayerSetSpawnEvent;)V
+        23: return
+
+  public void onPlayerDestroyItemEvent(net.minecraftforge.event.entity.player.PlayerDestroyItemEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerDestroyItemEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1216               // Method crafttweaker/api/event/MTEventManager.hasPlayerDestroyItem:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1218               // class crafttweaker/mc1120/events/handling/MCPlayerDestroyItemEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1220               // Method crafttweaker/mc1120/events/handling/MCPlayerDestroyItemEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerDestroyItemEvent;)V
+        20: invokevirtual #1224               // Method crafttweaker/api/event/MTEventManager.publishPlayerDestroyItem:(Lcrafttweaker/api/event/PlayerDestroyItemEvent;)V
+        23: return
+
+  public void onPlayerBrewedPotionEvent(net.minecraftforge.event.brewing.PlayerBrewedPotionEvent);
+    descriptor: (Lnet/minecraftforge/event/brewing/PlayerBrewedPotionEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1230               // Method crafttweaker/api/event/MTEventManager.hasPlayerBrewedPotion:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1232               // class crafttweaker/mc1120/events/handling/MCPlayerBrewedPotionEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1234               // Method crafttweaker/mc1120/events/handling/MCPlayerBrewedPotionEvent."<init>":(Lnet/minecraftforge/event/brewing/PlayerBrewedPotionEvent;)V
+        20: invokevirtual #1238               // Method crafttweaker/api/event/MTEventManager.publishPlayerBrewedPotion:(Lcrafttweaker/api/event/PlayerBrewedPotionEvent;)V
+        23: return
+
+  public void onPlayerTickEvent(net.minecraftforge.fml.common.gameevent.TickEvent$PlayerTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1244               // Method crafttweaker/api/event/MTEventManager.hasPlayerTick:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1246               // class crafttweaker/mc1120/events/handling/MCPlayerTickEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1248               // Method crafttweaker/mc1120/events/handling/MCPlayerTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent;)V
+        20: invokevirtual #1252               // Method crafttweaker/api/event/MTEventManager.publishPlayerTick:(Lcrafttweaker/api/event/PlayerTickEvent;)V
+        23: return
+
+  public void onClientTickEvent(net.minecraftforge.fml.common.gameevent.TickEvent$ClientTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1258               // Method crafttweaker/api/event/MTEventManager.hasClientTick:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1260               // class crafttweaker/mc1120/events/handling/MCClientTickEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1262               // Method crafttweaker/mc1120/events/handling/MCClientTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent;)V
+        20: invokevirtual #1266               // Method crafttweaker/api/event/MTEventManager.publishClientTick:(Lcrafttweaker/api/event/ClientTickEvent;)V
+        23: return
+
+  public void onServerTickEvent(net.minecraftforge.fml.common.gameevent.TickEvent$ServerTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$ServerTickEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1272               // Method crafttweaker/api/event/MTEventManager.hasServerTick:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1274               // class crafttweaker/mc1120/events/handling/MCServerTickEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1276               // Method crafttweaker/mc1120/events/handling/MCServerTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$ServerTickEvent;)V
+        20: invokevirtual #1280               // Method crafttweaker/api/event/MTEventManager.publishServerTick:(Lcrafttweaker/api/event/ServerTickEvent;)V
+        23: return
+
+  public void onRenderTickEvent(net.minecraftforge.fml.common.gameevent.TickEvent$RenderTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1286               // Method crafttweaker/api/event/MTEventManager.hasRenderTick:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1288               // class crafttweaker/mc1120/events/handling/MCRenderTickEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1290               // Method crafttweaker/mc1120/events/handling/MCRenderTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent;)V
+        20: invokevirtual #1294               // Method crafttweaker/api/event/MTEventManager.publishRenderTick:(Lcrafttweaker/api/event/RenderTickEvent;)V
+        23: return
+
+  public void onWorldTickEvent(net.minecraftforge.fml.common.gameevent.TickEvent$WorldTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$WorldTickEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1300               // Method crafttweaker/api/event/MTEventManager.hasWorldTick:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1302               // class crafttweaker/mc1120/events/handling/MCWorldTickEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1304               // Method crafttweaker/mc1120/events/handling/MCWorldTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$WorldTickEvent;)V
+        20: invokevirtual #1308               // Method crafttweaker/api/event/MTEventManager.publishWorldTick:(Lcrafttweaker/api/event/WorldTickEvent;)V
+        23: return
+
+  public void onBlockBreakEvent(net.minecraftforge.event.world.BlockEvent$BreakEvent);
+    descriptor: (Lnet/minecraftforge/event/world/BlockEvent$BreakEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1314               // Method crafttweaker/api/event/MTEventManager.hasBlockBreak:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1316               // class crafttweaker/mc1120/events/handling/MCBlockBreakEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1318               // Method crafttweaker/mc1120/events/handling/MCBlockBreakEvent."<init>":(Lnet/minecraftforge/event/world/BlockEvent$BreakEvent;)V
+        20: invokevirtual #1322               // Method crafttweaker/api/event/MTEventManager.publishBlockBreak:(Lcrafttweaker/api/event/BlockBreakEvent;)V
+        23: return
+
+  public void onBlockHarvestDropsEvent(net.minecraftforge.event.world.BlockEvent$HarvestDropsEvent);
+    descriptor: (Lnet/minecraftforge/event/world/BlockEvent$HarvestDropsEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1328               // Method crafttweaker/api/event/MTEventManager.hasBlockHarvestDrops:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1330               // class crafttweaker/mc1120/events/handling/MCBlockHarvestDropsEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1332               // Method crafttweaker/mc1120/events/handling/MCBlockHarvestDropsEvent."<init>":(Lnet/minecraftforge/event/world/BlockEvent$HarvestDropsEvent;)V
+        20: invokevirtual #1336               // Method crafttweaker/api/event/MTEventManager.publishBlockHarvestDrops:(Lcrafttweaker/api/event/BlockHarvestDropsEvent;)V
+        23: return
+
+  public void onPlayerBreakSpeedEvent(net.minecraftforge.event.entity.player.PlayerEvent$BreakSpeed);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerEvent$BreakSpeed;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1342               // Method crafttweaker/api/event/MTEventManager.hasPlayerBreakSpeed:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1344               // class crafttweaker/mc1120/events/handling/MCPlayerBreakSpeedEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1346               // Method crafttweaker/mc1120/events/handling/MCPlayerBreakSpeedEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerEvent$BreakSpeed;)V
+        20: invokevirtual #1350               // Method crafttweaker/api/event/MTEventManager.publishPlayerBreakSpeed:(Lcrafttweaker/api/event/PlayerBreakSpeedEvent;)V
+        23: return
+
+  public void onPlayerRightClickBlockEvent(net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickBlock);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$RightClickBlock;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1356               // Method crafttweaker/api/event/MTEventManager.hasPlayerRightClickBlock:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1358               // class crafttweaker/mc1120/events/handling/MCPlayerRightClickBlockEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1360               // Method crafttweaker/mc1120/events/handling/MCPlayerRightClickBlockEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$RightClickBlock;)V
+        20: invokevirtual #1364               // Method crafttweaker/api/event/MTEventManager.publishPlayerRightClickBlock:(Lcrafttweaker/api/event/PlayerRightClickBlockEvent;)V
+        23: return
+
+  public void onCommandEvent(net.minecraftforge.event.CommandEvent);
+    descriptor: (Lnet/minecraftforge/event/CommandEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1370               // Method crafttweaker/api/event/MTEventManager.hasCommand:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1372               // class crafttweaker/mc1120/events/handling/MCCommandEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1374               // Method crafttweaker/mc1120/events/handling/MCCommandEvent."<init>":(Lnet/minecraftforge/event/CommandEvent;)V
+        20: invokevirtual #1378               // Method crafttweaker/api/event/MTEventManager.publishCommand:(Lcrafttweaker/api/event/CommandEvent;)V
+        23: return
+
+  public void onPlayerAdvancementEvent(net.minecraftforge.event.entity.player.AdvancementEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/AdvancementEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1384               // Method crafttweaker/api/event/MTEventManager.hasPlayerAdvancement:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1386               // class crafttweaker/mc1120/events/handling/MCPlayerAdvancementEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1388               // Method crafttweaker/mc1120/events/handling/MCPlayerAdvancementEvent."<init>":(Lnet/minecraftforge/event/entity/player/AdvancementEvent;)V
+        20: invokevirtual #1392               // Method crafttweaker/api/event/MTEventManager.publishPlayerAdvancement:(Lcrafttweaker/api/event/PlayerAdvancementEvent;)V
+        23: return
+
+  public void onCheckSpawnEvent(net.minecraftforge.event.entity.living.LivingSpawnEvent$CheckSpawn);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingSpawnEvent$CheckSpawn;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1398               // Method crafttweaker/api/event/MTEventManager.hasCheckSpawn:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #210                // class crafttweaker/mc1120/events/handling/MCEntityLivingSpawnEvent$MCEntityLivingExtendedSpawnEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1400               // Method crafttweaker/mc1120/events/handling/MCEntityLivingSpawnEvent$MCEntityLivingExtendedSpawnEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingSpawnEvent$CheckSpawn;)V
+        20: invokevirtual #1404               // Method crafttweaker/api/event/MTEventManager.publishCheckSpawn:(Lcrafttweaker/api/event/EntityLivingSpawnEvent$EntityLivingExtendedSpawnEvent;)V
+        23: return
+
+  public void onSpecialSpawnEvent(net.minecraftforge.event.entity.living.LivingSpawnEvent$SpecialSpawn);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingSpawnEvent$SpecialSpawn;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1410               // Method crafttweaker/api/event/MTEventManager.hasSpecialSpawn:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #215                // class crafttweaker/mc1120/events/handling/MCEntityLivingSpawnEvent$MCEntityLivingSpecialSpawnEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1412               // Method crafttweaker/mc1120/events/handling/MCEntityLivingSpawnEvent$MCEntityLivingSpecialSpawnEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingSpawnEvent$SpecialSpawn;)V
+        20: invokevirtual #1415               // Method crafttweaker/api/event/MTEventManager.publishSpecialSpawn:(Lcrafttweaker/api/event/EntityLivingSpawnEvent$EntityLivingExtendedSpawnEvent;)V
+        23: return
+
+  public void onAllowDespawnEvent(net.minecraftforge.event.entity.living.LivingSpawnEvent$AllowDespawn);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingSpawnEvent$AllowDespawn;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1421               // Method crafttweaker/api/event/MTEventManager.hasAllowDespawn:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #212                // class crafttweaker/mc1120/events/handling/MCEntityLivingSpawnEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1424               // Method crafttweaker/mc1120/events/handling/MCEntityLivingSpawnEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingSpawnEvent;)V
+        20: invokevirtual #1428               // Method crafttweaker/api/event/MTEventManager.publishAllowDespawn:(Lcrafttweaker/api/event/EntityLivingSpawnEvent;)V
+        23: return
+
+  public void onAnimalTameEvent(net.minecraftforge.event.entity.living.AnimalTameEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/AnimalTameEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1434               // Method crafttweaker/api/event/MTEventManager.hasAnimalTame:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1436               // class crafttweaker/mc1120/events/handling/MCAnimalTameEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1438               // Method crafttweaker/mc1120/events/handling/MCAnimalTameEvent."<init>":(Lnet/minecraftforge/event/entity/living/AnimalTameEvent;)V
+        20: invokevirtual #1442               // Method crafttweaker/api/event/MTEventManager.publishAnimalTame:(Lcrafttweaker/api/event/AnimalTameEvent;)V
+        23: return
+
+  public void onFarmlandTrampleEvent(net.minecraftforge.event.world.BlockEvent$FarmlandTrampleEvent);
+    descriptor: (Lnet/minecraftforge/event/world/BlockEvent$FarmlandTrampleEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1448               // Method crafttweaker/api/event/MTEventManager.hasFarmlandTrample:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1450               // class crafttweaker/mc1120/events/handling/MCBlockFarmlandTrampleEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1452               // Method crafttweaker/mc1120/events/handling/MCBlockFarmlandTrampleEvent."<init>":(Lnet/minecraftforge/event/world/BlockEvent$FarmlandTrampleEvent;)V
+        20: invokevirtual #1456               // Method crafttweaker/api/event/MTEventManager.publishFarmlandTrample:(Lcrafttweaker/api/event/BlockFarmlandTrampleEvent;)V
+        23: return
+
+  public void onCriticalHitEvent(net.minecraftforge.event.entity.player.CriticalHitEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/CriticalHitEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1462               // Method crafttweaker/api/event/MTEventManager.hasCriticalHit:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1464               // class crafttweaker/mc1120/events/handling/MCCriticalHitEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1466               // Method crafttweaker/mc1120/events/handling/MCCriticalHitEvent."<init>":(Lnet/minecraftforge/event/entity/player/CriticalHitEvent;)V
+        20: invokevirtual #1470               // Method crafttweaker/api/event/MTEventManager.publishCriticalHit:(Lcrafttweaker/api/event/CriticalHitEvent;)V
+        23: return
+
+  public void onEnchantmentLevelSet(net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent);
+    descriptor: (Lnet/minecraftforge/event/enchanting/EnchantmentLevelSetEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1476               // Method crafttweaker/api/event/MTEventManager.hasEnchantmentLevelSet:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1478               // class crafttweaker/mc1120/events/handling/MCEnchantmentLevelSetEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1480               // Method crafttweaker/mc1120/events/handling/MCEnchantmentLevelSetEvent."<init>":(Lnet/minecraftforge/event/enchanting/EnchantmentLevelSetEvent;)V
+        20: invokevirtual #1484               // Method crafttweaker/api/event/MTEventManager.publishEnchantmentLevelSet:(Lcrafttweaker/api/event/EnchantmentLevelSetEvent;)V
+        23: return
+
+  public void onEntityMount(net.minecraftforge.event.entity.EntityMountEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/EntityMountEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1490               // Method crafttweaker/api/event/MTEventManager.hasEntityMount:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1492               // class crafttweaker/mc1120/events/handling/MCEntityMountEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1494               // Method crafttweaker/mc1120/events/handling/MCEntityMountEvent."<init>":(Lnet/minecraftforge/event/entity/EntityMountEvent;)V
+        20: invokevirtual #1498               // Method crafttweaker/api/event/MTEventManager.publishEntityMount:(Lcrafttweaker/api/event/EntityMountEvent;)V
+        23: return
+
+  public void onExplosionDetonate(net.minecraftforge.event.world.ExplosionEvent$Detonate);
+    descriptor: (Lnet/minecraftforge/event/world/ExplosionEvent$Detonate;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1504               // Method crafttweaker/api/event/MTEventManager.hasExplosionDetonate:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1506               // class crafttweaker/mc1120/events/handling/MCExplosionDetonateEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1508               // Method crafttweaker/mc1120/events/handling/MCExplosionDetonateEvent."<init>":(Lnet/minecraftforge/event/world/ExplosionEvent$Detonate;)V
+        20: invokevirtual #1512               // Method crafttweaker/api/event/MTEventManager.publishExplosionDetonate:(Lcrafttweaker/api/event/ExplosionDetonateEvent;)V
+        23: return
+
+  public void onExplosionStart(net.minecraftforge.event.world.ExplosionEvent$Start);
+    descriptor: (Lnet/minecraftforge/event/world/ExplosionEvent$Start;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1518               // Method crafttweaker/api/event/MTEventManager.hasExplosionStart:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1520               // class crafttweaker/mc1120/events/handling/MCExplosionStartEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1522               // Method crafttweaker/mc1120/events/handling/MCExplosionStartEvent."<init>":(Lnet/minecraftforge/event/world/ExplosionEvent$Start;)V
+        20: invokevirtual #1526               // Method crafttweaker/api/event/MTEventManager.publishExplosionStart:(Lcrafttweaker/api/event/ExplosionStartEvent;)V
+        23: return
+
+  public void onItemFished(net.minecraftforge.event.entity.player.ItemFishedEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/ItemFishedEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1532               // Method crafttweaker/api/event/MTEventManager.hasItemFished:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1534               // class crafttweaker/mc1120/events/handling/MCItemFishedEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1536               // Method crafttweaker/mc1120/events/handling/MCItemFishedEvent."<init>":(Lnet/minecraftforge/event/entity/player/ItemFishedEvent;)V
+        20: invokevirtual #1540               // Method crafttweaker/api/event/MTEventManager.publishItemFished:(Lcrafttweaker/api/event/ItemFishedEvent;)V
+        23: return
+
+  public void onCropGrowPre(net.minecraftforge.event.world.BlockEvent$CropGrowEvent$Pre);
+    descriptor: (Lnet/minecraftforge/event/world/BlockEvent$CropGrowEvent$Pre;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1546               // Method crafttweaker/api/event/MTEventManager.hasCropGrowPre:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1548               // class crafttweaker/mc1120/events/handling/MCCropGrowPreEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1550               // Method crafttweaker/mc1120/events/handling/MCCropGrowPreEvent."<init>":(Lnet/minecraftforge/event/world/BlockEvent$CropGrowEvent$Pre;)V
+        20: invokevirtual #1554               // Method crafttweaker/api/event/MTEventManager.publishCropGrowPre:(Lcrafttweaker/api/event/CropGrowPreEvent;)V
+        23: return
+
+  public void onCropGrowPost(net.minecraftforge.event.world.BlockEvent$CropGrowEvent$Post);
+    descriptor: (Lnet/minecraftforge/event/world/BlockEvent$CropGrowEvent$Post;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1560               // Method crafttweaker/api/event/MTEventManager.hasCropGrowPost:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1562               // class crafttweaker/mc1120/events/handling/MCCropGrowPostEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1564               // Method crafttweaker/mc1120/events/handling/MCCropGrowPostEvent."<init>":(Lnet/minecraftforge/event/world/BlockEvent$CropGrowEvent$Post;)V
+        20: invokevirtual #1568               // Method crafttweaker/api/event/MTEventManager.publishCropGrowPost:(Lcrafttweaker/api/event/CropGrowPostEvent;)V
+        23: return
+
+  public void onBlockPlace(net.minecraftforge.event.world.BlockEvent$PlaceEvent);
+    descriptor: (Lnet/minecraftforge/event/world/BlockEvent$PlaceEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1574               // Method crafttweaker/api/event/MTEventManager.hasBlockPlace:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1576               // class crafttweaker/mc1120/events/handling/MCBlockPlaceEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1578               // Method crafttweaker/mc1120/events/handling/MCBlockPlaceEvent."<init>":(Lnet/minecraftforge/event/world/BlockEvent$PlaceEvent;)V
+        20: invokevirtual #1582               // Method crafttweaker/api/event/MTEventManager.publishBlockPlace:(Lcrafttweaker/api/event/BlockPlaceEvent;)V
+        23: return
+
+  public void onMobGriefing(net.minecraftforge.event.entity.EntityMobGriefingEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/EntityMobGriefingEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1588               // Method crafttweaker/api/event/MTEventManager.hasMobGriefing:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1590               // class crafttweaker/mc1120/events/handling/MCMobGriefingEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1592               // Method crafttweaker/mc1120/events/handling/MCMobGriefingEvent."<init>":(Lnet/minecraftforge/event/entity/EntityMobGriefingEvent;)V
+        20: invokevirtual #1596               // Method crafttweaker/api/event/MTEventManager.publishMobGriefing:(Lcrafttweaker/api/event/MobGriefingEvent;)V
+        23: return
+
+  public void onEntityTravelToDimension(net.minecraftforge.event.entity.EntityTravelToDimensionEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/EntityTravelToDimensionEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1602               // Method crafttweaker/api/event/MTEventManager.hasEntityTravelToDimension:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1604               // class crafttweaker/mc1120/events/handling/MCEntityTravelToDimensionEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1606               // Method crafttweaker/mc1120/events/handling/MCEntityTravelToDimensionEvent."<init>":(Lnet/minecraftforge/event/entity/EntityTravelToDimensionEvent;)V
+        20: invokevirtual #1610               // Method crafttweaker/api/event/MTEventManager.publishEntityTravelToDimension:(Lcrafttweaker/api/event/EntityTravelToDimensionEvent;)V
+        23: return
+
+  public void onLivingDestroyBlock(net.minecraftforge.event.entity.living.LivingDestroyBlockEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingDestroyBlockEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1616               // Method crafttweaker/api/event/MTEventManager.hasLivingDestroyBlock:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1618               // class crafttweaker/mc1120/events/handling/MCLivingDestroyBlockEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1620               // Method crafttweaker/mc1120/events/handling/MCLivingDestroyBlockEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingDestroyBlockEvent;)V
+        20: invokevirtual #1624               // Method crafttweaker/api/event/MTEventManager.publishLivingDestroyBlock:(Lcrafttweaker/api/event/LivingDestroyBlockEvent;)V
+        23: return
+
+  public void onLivingExperienceDrop(net.minecraftforge.event.entity.living.LivingExperienceDropEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingExperienceDropEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1630               // Method crafttweaker/api/event/MTEventManager.hasLivingExperienceDrop:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1632               // class crafttweaker/mc1120/events/handling/MCLivingExperienceDropEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1634               // Method crafttweaker/mc1120/events/handling/MCLivingExperienceDropEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingExperienceDropEvent;)V
+        20: invokevirtual #1638               // Method crafttweaker/api/event/MTEventManager.publishLivingExperienceDrop:(Lcrafttweaker/api/event/LivingExperienceDropEvent;)V
+        23: return
+
+  public void onLivingKnockBackEvent(net.minecraftforge.event.entity.living.LivingKnockBackEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingKnockBackEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1644               // Method crafttweaker/api/event/MTEventManager.hasLivingKnockBack:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1646               // class crafttweaker/mc1120/events/handling/MCLivingKnockBackEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1648               // Method crafttweaker/mc1120/events/handling/MCLivingKnockBackEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingKnockBackEvent;)V
+        20: invokevirtual #1652               // Method crafttweaker/api/event/MTEventManager.publishLivingKnockBack:(Lcrafttweaker/api/event/LivingKnockBackEvent;)V
+        23: return
+
+  public void onLootingLevel(net.minecraftforge.event.entity.living.LootingLevelEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LootingLevelEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1658               // Method crafttweaker/api/event/MTEventManager.hasLootingLevel:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1660               // class crafttweaker/mc1120/events/handling/MCLootingLevelEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1662               // Method crafttweaker/mc1120/events/handling/MCLootingLevelEvent."<init>":(Lnet/minecraftforge/event/entity/living/LootingLevelEvent;)V
+        20: invokevirtual #1666               // Method crafttweaker/api/event/MTEventManager.publishLootingLevel:(Lcrafttweaker/api/event/LootingLevelEvent;)V
+        23: return
+
+  public void onMinecartCollision(net.minecraftforge.event.entity.minecart.MinecartCollisionEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/minecart/MinecartCollisionEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1672               // Method crafttweaker/api/event/MTEventManager.hasMinecartCollision:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1674               // class crafttweaker/mc1120/events/handling/MCMinecartCollisionEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1676               // Method crafttweaker/mc1120/events/handling/MCMinecartCollisionEvent."<init>":(Lnet/minecraftforge/event/entity/minecart/MinecartCollisionEvent;)V
+        20: invokevirtual #1680               // Method crafttweaker/api/event/MTEventManager.publishMinecartCollision:(Lcrafttweaker/api/event/MinecartCollisionEvent;)V
+        23: return
+
+  public void onMinecartInteract(net.minecraftforge.event.entity.minecart.MinecartInteractEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/minecart/MinecartInteractEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1686               // Method crafttweaker/api/event/MTEventManager.hasMinecartInteract:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1688               // class crafttweaker/mc1120/events/handling/MCMinecartInteractEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1690               // Method crafttweaker/mc1120/events/handling/MCMinecartInteractEvent."<init>":(Lnet/minecraftforge/event/entity/minecart/MinecartInteractEvent;)V
+        20: invokevirtual #1694               // Method crafttweaker/api/event/MTEventManager.publishMinecartInteract:(Lcrafttweaker/api/event/MinecartInteractEvent;)V
+        23: return
+
+  public void onMinecartUpdate(net.minecraftforge.event.entity.minecart.MinecartUpdateEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/minecart/MinecartUpdateEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1700               // Method crafttweaker/api/event/MTEventManager.hasMinecartUpdate:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1702               // class crafttweaker/mc1120/events/handling/MCMinecartUpdateEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1704               // Method crafttweaker/mc1120/events/handling/MCMinecartUpdateEvent."<init>":(Lnet/minecraftforge/event/entity/minecart/MinecartUpdateEvent;)V
+        20: invokevirtual #1708               // Method crafttweaker/api/event/MTEventManager.publishMinecartUpdate:(Lcrafttweaker/api/event/MinecartUpdateEvent;)V
+        23: return
+
+  public void onNoteBlock(net.minecraftforge.event.world.NoteBlockEvent);
+    descriptor: (Lnet/minecraftforge/event/world/NoteBlockEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1714               // Method crafttweaker/api/event/MTEventManager.hasNoteBlock:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1716               // class crafttweaker/mc1120/events/handling/MCNoteBlockEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1718               // Method crafttweaker/mc1120/events/handling/MCNoteBlockEvent."<init>":(Lnet/minecraftforge/event/world/NoteBlockEvent;)V
+        20: invokevirtual #1722               // Method crafttweaker/api/event/MTEventManager.publishNoteBlock:(Lcrafttweaker/api/event/INoteBlockEvent;)V
+        23: return
+
+  public void onNoteBlockChange(net.minecraftforge.event.world.NoteBlockEvent$Change);
+    descriptor: (Lnet/minecraftforge/event/world/NoteBlockEvent$Change;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1728               // Method crafttweaker/api/event/MTEventManager.hasNoteBlockChange:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1730               // class crafttweaker/mc1120/events/handling/MCNoteBlockChangeEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1732               // Method crafttweaker/mc1120/events/handling/MCNoteBlockChangeEvent."<init>":(Lnet/minecraftforge/event/world/NoteBlockEvent$Change;)V
+        20: invokevirtual #1736               // Method crafttweaker/api/event/MTEventManager.publishNoteBlockChange:(Lcrafttweaker/api/event/NoteBlockChangeEvent;)V
+        23: return
+
+  public void onNoteBlockPlay(net.minecraftforge.event.world.NoteBlockEvent$Play);
+    descriptor: (Lnet/minecraftforge/event/world/NoteBlockEvent$Play;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1742               // Method crafttweaker/api/event/MTEventManager.hasNoteBlockPlay:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1744               // class crafttweaker/mc1120/events/handling/MCNoteBlockPlayEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1746               // Method crafttweaker/mc1120/events/handling/MCNoteBlockPlayEvent."<init>":(Lnet/minecraftforge/event/world/NoteBlockEvent$Play;)V
+        20: invokevirtual #1750               // Method crafttweaker/api/event/MTEventManager.publishNoteBlockPlay:(Lcrafttweaker/api/event/NoteBlockPlayEvent;)V
+        23: return
+
+  public void onPlayerCloseContainer(net.minecraftforge.event.entity.player.PlayerContainerEvent$Close);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerContainerEvent$Close;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1756               // Method crafttweaker/api/event/MTEventManager.hasPlayerCloseContainer:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1758               // class crafttweaker/mc1120/events/handling/MCPlayerCloseContainerEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1760               // Method crafttweaker/mc1120/events/handling/MCPlayerCloseContainerEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerContainerEvent$Close;)V
+        20: invokevirtual #1764               // Method crafttweaker/api/event/MTEventManager.publishPlayerCloseContainer:(Lcrafttweaker/api/event/PlayerCloseContainerEvent;)V
+        23: return
+
+  public void onPlayerItemPickup(net.minecraftforge.fml.common.gameevent.PlayerEvent$ItemPickupEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemPickupEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1770               // Method crafttweaker/api/event/MTEventManager.hasPlayerItemPickup:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1772               // class crafttweaker/mc1120/events/handling/MCPlayerItemPickupEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1774               // Method crafttweaker/mc1120/events/handling/MCPlayerItemPickupEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemPickupEvent;)V
+        20: invokevirtual #1778               // Method crafttweaker/api/event/MTEventManager.publishPlayerItemPickup:(Lcrafttweaker/api/event/PlayerItemPickupEvent;)V
+        23: return
+
+  public void onPlayerVisibility(net.minecraftforge.event.entity.player.PlayerEvent$Visibility);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerEvent$Visibility;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1784               // Method crafttweaker/api/event/MTEventManager.hasPlayerVisibility:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1786               // class crafttweaker/mc1120/events/handling/MCPlayerVisibilityEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1788               // Method crafttweaker/mc1120/events/handling/MCPlayerVisibilityEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerEvent$Visibility;)V
+        20: invokevirtual #1792               // Method crafttweaker/api/event/MTEventManager.publishPlayerVisibility:(Lcrafttweaker/api/event/PlayerVisibilityEvent;)V
+        23: return
+
+  public void onPlayerLeftClickBlock(net.minecraftforge.event.entity.player.PlayerInteractEvent$LeftClickBlock);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$LeftClickBlock;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1798               // Method crafttweaker/api/event/MTEventManager.hasPlayerLeftClickBlock:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1800               // class crafttweaker/mc1120/events/handling/MCPlayerLeftClickBlockEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1802               // Method crafttweaker/mc1120/events/handling/MCPlayerLeftClickBlockEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$LeftClickBlock;)V
+        20: invokevirtual #1806               // Method crafttweaker/api/event/MTEventManager.publishPlayerLeftClickBlock:(Lcrafttweaker/api/event/PlayerLeftClickBlockEvent;)V
+        23: return
+
+  public void onPlayerRightClickItem(net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickItem);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$RightClickItem;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1812               // Method crafttweaker/api/event/MTEventManager.hasPlayerRightClickItem:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1814               // class crafttweaker/mc1120/events/handling/MCPlayerRightClickItemEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1816               // Method crafttweaker/mc1120/events/handling/MCPlayerRightClickItemEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$RightClickItem;)V
+        20: invokevirtual #1820               // Method crafttweaker/api/event/MTEventManager.publishPlayerRightClickItem:(Lcrafttweaker/api/event/PlayerRightClickItemEvent;)V
+        23: return
+
+  public void onSleepingLocationCheck(net.minecraftforge.event.entity.player.SleepingLocationCheckEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/SleepingLocationCheckEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1826               // Method crafttweaker/api/event/MTEventManager.hasSleepingLocationCheck:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1828               // class crafttweaker/mc1120/events/handling/MCSleepingLocationCheckEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1830               // Method crafttweaker/mc1120/events/handling/MCSleepingLocationCheckEvent."<init>":(Lnet/minecraftforge/event/entity/player/SleepingLocationCheckEvent;)V
+        20: invokevirtual #1834               // Method crafttweaker/api/event/MTEventManager.publishSleepingLocationCheck:(Lcrafttweaker/api/event/SleepingLocationCheckEvent;)V
+        23: return
+
+  public void onSleepingTimeCheck(net.minecraftforge.event.entity.player.SleepingTimeCheckEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/SleepingTimeCheckEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1840               // Method crafttweaker/api/event/MTEventManager.hasSleepingTimeCheck:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1842               // class crafttweaker/mc1120/events/handling/MCSleepingTimeCheckEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1844               // Method crafttweaker/mc1120/events/handling/MCSleepingTimeCheckEvent."<init>":(Lnet/minecraftforge/event/entity/player/SleepingTimeCheckEvent;)V
+        20: invokevirtual #1848               // Method crafttweaker/api/event/MTEventManager.publishSleepingTimeCheck:(Lcrafttweaker/api/event/SleepingTimeCheckEvent;)V
+        23: return
+
+  public void onPotionBrewPre(net.minecraftforge.event.brewing.PotionBrewEvent$Pre);
+    descriptor: (Lnet/minecraftforge/event/brewing/PotionBrewEvent$Pre;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1854               // Method crafttweaker/api/event/MTEventManager.hasPotionBrewPre:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1856               // class crafttweaker/mc1120/events/handling/MCPotionBrewPreEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1858               // Method crafttweaker/mc1120/events/handling/MCPotionBrewPreEvent."<init>":(Lnet/minecraftforge/event/brewing/PotionBrewEvent$Pre;)V
+        20: invokevirtual #1862               // Method crafttweaker/api/event/MTEventManager.publishPotionBrewPre:(Lcrafttweaker/api/event/PotionBrewPreEvent;)V
+        23: return
+
+  public void onPotionBrewPost(net.minecraftforge.event.brewing.PotionBrewEvent$Post);
+    descriptor: (Lnet/minecraftforge/event/brewing/PotionBrewEvent$Post;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1868               // Method crafttweaker/api/event/MTEventManager.hasPotionBrewPost:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1870               // class crafttweaker/mc1120/events/handling/MCPotionBrewPostEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1872               // Method crafttweaker/mc1120/events/handling/MCPotionBrewPostEvent."<init>":(Lnet/minecraftforge/event/brewing/PotionBrewEvent$Post;)V
+        20: invokevirtual #1876               // Method crafttweaker/api/event/MTEventManager.publishPotionBrewPost:(Lcrafttweaker/api/event/PotionBrewPostEvent;)V
+        23: return
+
+  public void onProjectileImpactArrow(net.minecraftforge.event.entity.ProjectileImpactEvent$Arrow);
+    descriptor: (Lnet/minecraftforge/event/entity/ProjectileImpactEvent$Arrow;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1882               // Method crafttweaker/api/event/MTEventManager.hasProjectileImpactArrow:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1884               // class crafttweaker/mc1120/events/handling/MCProjectileImpactArrowEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1886               // Method crafttweaker/mc1120/events/handling/MCProjectileImpactArrowEvent."<init>":(Lnet/minecraftforge/event/entity/ProjectileImpactEvent$Arrow;)V
+        20: invokevirtual #1890               // Method crafttweaker/api/event/MTEventManager.publishProjectileImpactArrow:(Lcrafttweaker/api/event/ProjectileImpactArrowEvent;)V
+        23: return
+
+  public void onProjectileImpactFireball(net.minecraftforge.event.entity.ProjectileImpactEvent$Fireball);
+    descriptor: (Lnet/minecraftforge/event/entity/ProjectileImpactEvent$Fireball;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1896               // Method crafttweaker/api/event/MTEventManager.hasProjectileImpactFireball:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1898               // class crafttweaker/mc1120/events/handling/MCProjectileImpactFireballEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1900               // Method crafttweaker/mc1120/events/handling/MCProjectileImpactFireballEvent."<init>":(Lnet/minecraftforge/event/entity/ProjectileImpactEvent$Fireball;)V
+        20: invokevirtual #1904               // Method crafttweaker/api/event/MTEventManager.publishProjectileImpactFireball:(Lcrafttweaker/api/event/ProjectileImpactFireballEvent;)V
+        23: return
+
+  public void onProjectileImpactThrowable(net.minecraftforge.event.entity.ProjectileImpactEvent$Throwable);
+    descriptor: (Lnet/minecraftforge/event/entity/ProjectileImpactEvent$Throwable;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1910               // Method crafttweaker/api/event/MTEventManager.hasProjectileImpactThrowable:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1912               // class crafttweaker/mc1120/events/handling/MCProjectileImpactThrowableEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1914               // Method crafttweaker/mc1120/events/handling/MCProjectileImpactThrowableEvent."<init>":(Lnet/minecraftforge/event/entity/ProjectileImpactEvent$Throwable;)V
+        20: invokevirtual #1918               // Method crafttweaker/api/event/MTEventManager.publishProjectileImpactThrowable:(Lcrafttweaker/api/event/ProjectileImpactThrowableEvent;)V
+        23: return
+
+  public void onArrowLoose(net.minecraftforge.event.entity.player.ArrowLooseEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/ArrowLooseEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1924               // Method crafttweaker/api/event/MTEventManager.hasArrowLoose:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1926               // class crafttweaker/mc1120/events/handling/MCArrowLooseEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1928               // Method crafttweaker/mc1120/events/handling/MCArrowLooseEvent."<init>":(Lnet/minecraftforge/event/entity/player/ArrowLooseEvent;)V
+        20: invokevirtual #1932               // Method crafttweaker/api/event/MTEventManager.publishArrowLoose:(Lcrafttweaker/api/event/ArrowLooseEvent;)V
+        23: return
+
+  public void onArrowNock(net.minecraftforge.event.entity.player.ArrowNockEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/player/ArrowNockEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1938               // Method crafttweaker/api/event/MTEventManager.hasArrowNock:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1940               // class crafttweaker/mc1120/events/handling/MCArrowNockEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1942               // Method crafttweaker/mc1120/events/handling/MCArrowNockEvent."<init>":(Lnet/minecraftforge/event/entity/player/ArrowNockEvent;)V
+        20: invokevirtual #1946               // Method crafttweaker/api/event/MTEventManager.publishArrowNock:(Lcrafttweaker/api/event/ArrowNockEvent;)V
+        23: return
+
+  public void onEntityJoinWorld(net.minecraftforge.event.entity.EntityJoinWorldEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/EntityJoinWorldEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1952               // Method crafttweaker/api/event/MTEventManager.hasEntityJoinWorld:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1954               // class crafttweaker/mc1120/events/handling/MCEntityJoinWorldEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1956               // Method crafttweaker/mc1120/events/handling/MCEntityJoinWorldEvent."<init>":(Lnet/minecraftforge/event/entity/EntityJoinWorldEvent;)V
+        20: invokevirtual #1960               // Method crafttweaker/api/event/MTEventManager.publishEntityJoinWorld:(Lcrafttweaker/api/event/EntityJoinWorldEvent;)V
+        23: return
+
+  public void onEntityLivingDamage(net.minecraftforge.event.entity.living.LivingDamageEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingDamageEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1966               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingDamage:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1968               // class crafttweaker/mc1120/events/handling/MCEntityLivingDamageEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1970               // Method crafttweaker/mc1120/events/handling/MCEntityLivingDamageEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingDamageEvent;)V
+        20: invokevirtual #1974               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingDamage:(Lcrafttweaker/api/event/EntityLivingDamageEvent;)V
+        23: return
+
+  public void onEntityLivingEquipmentChange(net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingEquipmentChangeEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1980               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingEquipmentChange:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1982               // class crafttweaker/mc1120/events/handling/MCEntityLivingEquipmentChangeEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1984               // Method crafttweaker/mc1120/events/handling/MCEntityLivingEquipmentChangeEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingEquipmentChangeEvent;)V
+        20: invokevirtual #1988               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingEquipmentChange:(Lcrafttweaker/api/event/EntityLivingEquipmentChangeEvent;)V
+        23: return
+
+  public void onEntityLivingHeal(net.minecraftforge.event.entity.living.LivingHealEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingHealEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #1994               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingHeal:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #1996               // class crafttweaker/mc1120/events/handling/MCEntityLivingHealEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #1998               // Method crafttweaker/mc1120/events/handling/MCEntityLivingHealEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingHealEvent;)V
+        20: invokevirtual #2002               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingHeal:(Lcrafttweaker/api/event/EntityLivingHealEvent;)V
+        23: return
+
+  public void onEntityLivingUpdate(net.minecraftforge.event.entity.living.LivingEvent$LivingUpdateEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingEvent$LivingUpdateEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #2008               // Method crafttweaker/api/event/MTEventManager.hasEntityLivingUpdateEvent:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #2010               // class crafttweaker/mc1120/events/handling/MCEntityLivingUpdateEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #2012               // Method crafttweaker/mc1120/events/handling/MCEntityLivingUpdateEvent."<init>":(Lnet/minecraftforge/event/entity/living/LivingEvent$LivingUpdateEvent;)V
+        20: invokevirtual #2016               // Method crafttweaker/api/event/MTEventManager.publishEntityLivingUpdateEvent:(Lcrafttweaker/api/event/EntityLivingUpdateEvent;)V
+        23: return
+
+  public void onPotionEffectAdded(net.minecraftforge.event.entity.living.PotionEvent$PotionAddedEvent);
+    descriptor: (Lnet/minecraftforge/event/entity/living/PotionEvent$PotionAddedEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #2022               // Method crafttweaker/api/event/MTEventManager.hasPotionEffectAdded:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #2024               // class crafttweaker/mc1120/events/handling/MCPotionEffectAddedEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #2026               // Method crafttweaker/mc1120/events/handling/MCPotionEffectAddedEvent."<init>":(Lnet/minecraftforge/event/entity/living/PotionEvent$PotionAddedEvent;)V
+        20: invokevirtual #2030               // Method crafttweaker/api/event/MTEventManager.publishPotionEffectAdded:(Lcrafttweaker/api/event/PotionEffectAddedEvent;)V
+        23: return
+
+  public void onPlayerClone(net.minecraftforge.event.entity.player.PlayerEvent$Clone);
+    descriptor: (Lnet/minecraftforge/event/entity/player/PlayerEvent$Clone;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #2036               // Method crafttweaker/api/event/MTEventManager.hasPlayerCloneEvent:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #2038               // class crafttweaker/mc1120/events/handling/MCPlayerCloneEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #2040               // Method crafttweaker/mc1120/events/handling/MCPlayerCloneEvent."<init>":(Lnet/minecraftforge/event/entity/player/PlayerEvent$Clone;)V
+        20: invokevirtual #2044               // Method crafttweaker/api/event/MTEventManager.publishPlayerCloneEvent:(Lcrafttweaker/api/event/PlayerCloneEvent;)V
+        23: return
+
+  public void onBlockNeighborNotify(net.minecraftforge.event.world.BlockEvent$NeighborNotifyEvent);
+    descriptor: (Lnet/minecraftforge/event/world/BlockEvent$NeighborNotifyEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #2050               // Method crafttweaker/api/event/MTEventManager.hasBlockNeighborNotifyEvent:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #2052               // class crafttweaker/mc1120/events/handling/MCBlockNeighborNotifyEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #2054               // Method crafttweaker/mc1120/events/handling/MCBlockNeighborNotifyEvent."<init>":(Lnet/minecraftforge/event/world/BlockEvent$NeighborNotifyEvent;)V
+        20: invokevirtual #2058               // Method crafttweaker/api/event/MTEventManager.publishBlockNeighborNotifyEvent:(Lcrafttweaker/api/event/BlockNeighborNotifyEvent;)V
+        23: return
+
+  public void onPortalSpawn(net.minecraftforge.event.world.BlockEvent$PortalSpawnEvent);
+    descriptor: (Lnet/minecraftforge/event/world/BlockEvent$PortalSpawnEvent;)V
+    Code:
+         0: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+         3: invokevirtual #2064               // Method crafttweaker/api/event/MTEventManager.hasPortalSpawnEvent:()Z
+         6: ifeq          23
+         9: getstatic     #421                // Field crafttweaker/CrafttweakerImplementationAPI.events:Lcrafttweaker/api/event/MTEventManager;
+        12: new           #2066               // class crafttweaker/mc1120/events/handling/MCPortalSpawnEvent
+        15: dup
+        16: aload_1
+        17: invokespecial #2068               // Method crafttweaker/mc1120/events/handling/MCPortalSpawnEvent."<init>":(Lnet/minecraftforge/event/world/BlockEvent$PortalSpawnEvent;)V
+        20: invokevirtual #2072               // Method crafttweaker/api/event/MTEventManager.publishPortalSpawnEvent:(Lcrafttweaker/api/event/PortalSpawnEvent;)V
+        23: return
+
+  private static net.minecraft.entity.item.EntityItem lambda$mobDrop$10(net.minecraft.entity.Entity, net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/entity/Entity;Lnet/minecraft/item/ItemStack;)Lnet/minecraft/entity/item/EntityItem;
+    Code:
+         0: new           #2075               // class net/minecraft/entity/item/EntityItem
+         3: dup
+         4: aload_0
+         5: getfield      #728                // Field net/minecraft/entity/Entity.field_70170_p:Lnet/minecraft/world/World;
+         8: aload_0
+         9: getfield      #2079               // Field net/minecraft/entity/Entity.field_70165_t:D
+        12: ldc2_w        #2080               // double 0.5d
+        15: dadd
+        16: aload_0
+        17: getfield      #2084               // Field net/minecraft/entity/Entity.field_70163_u:D
+        20: ldc2_w        #2080               // double 0.5d
+        23: dadd
+        24: aload_0
+        25: getfield      #2087               // Field net/minecraft/entity/Entity.field_70161_v:D
+        28: ldc2_w        #2080               // double 0.5d
+        31: dadd
+        32: aload_1
+        33: invokespecial #2090               // Method net/minecraft/entity/item/EntityItem."<init>":(Lnet/minecraft/world/World;DDDLnet/minecraft/item/ItemStack;)V
+        36: areturn
+
+  private static boolean lambda$mobDrop$9(crafttweaker.api.item.IItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;)Z
+    Code:
+         0: aload_0
+         1: invokeinterface #2094,  1         // InterfaceMethod crafttweaker/api/item/IItemStack.getAmount:()I
+         6: ifle          13
+         9: iconst_1
+        10: goto          14
+        13: iconst_0
+        14: ireturn
+
+  private static crafttweaker.api.item.IItemStack lambda$mobDrop$8(crafttweaker.api.entity.IEntity, crafttweaker.api.damage.IDamageSource, crafttweaker.api.entity.IEntityDropFunction);
+    descriptor: (Lcrafttweaker/api/entity/IEntity;Lcrafttweaker/api/damage/IDamageSource;Lcrafttweaker/api/entity/IEntityDropFunction;)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_2
+         1: aload_0
+         2: aload_1
+         3: invokeinterface #2100,  3         // InterfaceMethod crafttweaker/api/entity/IEntityDropFunction.handle:(Lcrafttweaker/api/entity/IEntity;Lcrafttweaker/api/damage/IDamageSource;)Lcrafttweaker/api/item/IItemStack;
+         8: areturn
+
+  private static void lambda$mobDrop$7(net.minecraftforge.event.entity.living.LivingDropsEvent, java.util.Random, net.minecraft.entity.Entity, crafttweaker.api.entity.IEntityDrop);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingDropsEvent;Ljava/util/Random;Lnet/minecraft/entity/Entity;Lcrafttweaker/api/entity/IEntityDrop;)V
+    Code:
+         0: aload_3
+         1: invokeinterface #2107,  1         // InterfaceMethod crafttweaker/api/entity/IEntityDrop.isPlayerOnly:()Z
+         6: ifeq          23
+         9: aload_0
+        10: invokevirtual #757                // Method net/minecraftforge/event/entity/living/LivingDropsEvent.getSource:()Lnet/minecraft/util/DamageSource;
+        13: invokevirtual #2112               // Method net/minecraft/util/DamageSource.func_76346_g:()Lnet/minecraft/entity/Entity;
+        16: instanceof    #2114               // class net/minecraft/entity/player/EntityPlayer
+        19: ifne          23
+        22: return
+        23: aload_3
+        24: invokeinterface #2118,  1         // InterfaceMethod crafttweaker/api/entity/IEntityDrop.getChance:()F
+        29: fconst_0
+        30: fcmpl
+        31: ifle          60
+        34: aload_3
+        35: invokeinterface #2118,  1         // InterfaceMethod crafttweaker/api/entity/IEntityDrop.getChance:()F
+        40: fconst_1
+        41: fcmpg
+        42: ifge          60
+        45: aload_1
+        46: invokevirtual #2123               // Method java/util/Random.nextFloat:()F
+        49: aload_3
+        50: invokeinterface #2118,  1         // InterfaceMethod crafttweaker/api/entity/IEntityDrop.getChance:()F
+        55: fcmpl
+        56: ifle          60
+        59: return
+        60: aload_3
+        61: invokeinterface #2126,  1         // InterfaceMethod crafttweaker/api/entity/IEntityDrop.getMin:()I
+        66: ifne          135
+        69: aload_3
+        70: invokeinterface #2129,  1         // InterfaceMethod crafttweaker/api/entity/IEntityDrop.getMax:()I
+        75: ifne          135
+        78: new           #2075               // class net/minecraft/entity/item/EntityItem
+        81: dup
+        82: aload_2
+        83: getfield      #728                // Field net/minecraft/entity/Entity.field_70170_p:Lnet/minecraft/world/World;
+        86: aload_2
+        87: getfield      #2079               // Field net/minecraft/entity/Entity.field_70165_t:D
+        90: ldc2_w        #2080               // double 0.5d
+        93: dadd
+        94: aload_2
+        95: getfield      #2084               // Field net/minecraft/entity/Entity.field_70163_u:D
+        98: ldc2_w        #2080               // double 0.5d
+       101: dadd
+       102: aload_2
+       103: getfield      #2087               // Field net/minecraft/entity/Entity.field_70161_v:D
+       106: ldc2_w        #2080               // double 0.5d
+       109: dadd
+       110: aload_3
+       111: invokeinterface #2132,  1         // InterfaceMethod crafttweaker/api/entity/IEntityDrop.getItemStack:()Lcrafttweaker/api/item/IItemStack;
+       116: invokeinterface #2135,  1         // InterfaceMethod crafttweaker/api/item/IItemStack.getInternal:()Ljava/lang/Object;
+       121: checkcast     #358                // class net/minecraft/item/ItemStack
+       124: invokevirtual #2138               // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+       127: invokespecial #2090               // Method net/minecraft/entity/item/EntityItem."<init>":(Lnet/minecraft/world/World;DDDLnet/minecraft/item/ItemStack;)V
+       130: astore        4
+       132: goto          204
+       135: new           #2075               // class net/minecraft/entity/item/EntityItem
+       138: dup
+       139: aload_2
+       140: getfield      #728                // Field net/minecraft/entity/Entity.field_70170_p:Lnet/minecraft/world/World;
+       143: aload_2
+       144: getfield      #2079               // Field net/minecraft/entity/Entity.field_70165_t:D
+       147: ldc2_w        #2080               // double 0.5d
+       150: dadd
+       151: aload_2
+       152: getfield      #2084               // Field net/minecraft/entity/Entity.field_70163_u:D
+       155: ldc2_w        #2080               // double 0.5d
+       158: dadd
+       159: aload_2
+       160: getfield      #2087               // Field net/minecraft/entity/Entity.field_70161_v:D
+       163: ldc2_w        #2080               // double 0.5d
+       166: dadd
+       167: aload_3
+       168: invokeinterface #2132,  1         // InterfaceMethod crafttweaker/api/entity/IEntityDrop.getItemStack:()Lcrafttweaker/api/item/IItemStack;
+       173: aload_3
+       174: invokeinterface #2142,  1         // InterfaceMethod crafttweaker/api/entity/IEntityDrop.getRange:()Lcrafttweaker/util/IntegerRange;
+       179: aload_1
+       180: invokevirtual #2148               // Method crafttweaker/util/IntegerRange.getRandom:(Ljava/util/Random;)I
+       183: invokeinterface #2152,  2         // InterfaceMethod crafttweaker/api/item/IItemStack.withAmount:(I)Lcrafttweaker/api/item/IItemStack;
+       188: invokeinterface #2135,  1         // InterfaceMethod crafttweaker/api/item/IItemStack.getInternal:()Ljava/lang/Object;
+       193: checkcast     #358                // class net/minecraft/item/ItemStack
+       196: invokevirtual #2138               // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+       199: invokespecial #2090               // Method net/minecraft/entity/item/EntityItem."<init>":(Lnet/minecraft/world/World;DDDLnet/minecraft/item/ItemStack;)V
+       202: astore        4
+       204: aload         4
+       206: invokevirtual #2155               // Method net/minecraft/entity/item/EntityItem.func_92059_d:()Lnet/minecraft/item/ItemStack;
+       209: invokevirtual #2158               // Method net/minecraft/item/ItemStack.func_190916_E:()I
+       212: ifeq          227
+       215: aload_0
+       216: invokevirtual #697                // Method net/minecraftforge/event/entity/living/LivingDropsEvent.getDrops:()Ljava/util/List;
+       219: aload         4
+       221: invokeinterface #809,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       226: pop
+       227: return
+
+  private static void lambda$mobDrop$6(net.minecraftforge.event.entity.living.LivingDropsEvent, java.util.List, crafttweaker.api.item.IItemStack);
+    descriptor: (Lnet/minecraftforge/event/entity/living/LivingDropsEvent;Ljava/util/List;Lcrafttweaker/api/item/IItemStack;)V
+    Code:
+         0: aload_0
+         1: invokevirtual #697                // Method net/minecraftforge/event/entity/living/LivingDropsEvent.getDrops:()Ljava/util/List;
+         4: aload_2
+         5: aload_1
+         6: invokedynamic #2169,  0           // InvokeDynamic #14:accept:(Lcrafttweaker/api/item/IItemStack;Ljava/util/List;)Ljava/util/function/Consumer;
+        11: invokeinterface #719,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        16: return
+
+  private static void lambda$null$5(crafttweaker.api.item.IItemStack, java.util.List, net.minecraft.entity.item.EntityItem);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;Ljava/util/List;Lnet/minecraft/entity/item/EntityItem;)V
+    Code:
+         0: aload_0
+         1: new           #387                // class crafttweaker/mc1120/item/MCItemStack
+         4: dup
+         5: aload_2
+         6: invokevirtual #2155               // Method net/minecraft/entity/item/EntityItem.func_92059_d:()Lnet/minecraft/item/ItemStack;
+         9: invokespecial #2172               // Method crafttweaker/mc1120/item/MCItemStack."<init>":(Lnet/minecraft/item/ItemStack;)V
+        12: invokeinterface #395,  2          // InterfaceMethod crafttweaker/api/item/IItemStack.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+        17: ifeq          28
+        20: aload_1
+        21: aload_2
+        22: invokeinterface #809,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        27: pop
+        28: return
+
+  private static void lambda$onPlayerItemCrafted$4(net.minecraftforge.fml.common.gameevent.PlayerEvent$ItemCraftedEvent, crafttweaker.api.player.IPlayer, crafttweaker.mc1120.recipes.MCRecipeBase);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;Lcrafttweaker/api/player/IPlayer;Lcrafttweaker/mc1120/recipes/MCRecipeBase;)V
+    Code:
+         0: aload_2
+         1: invokevirtual #2179               // Method crafttweaker/mc1120/recipes/MCRecipeBase.getRecipeAction:()Lcrafttweaker/api/recipes/IRecipeAction;
+         4: aload_0
+         5: getfield      #2182               // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.crafting:Lnet/minecraft/item/ItemStack;
+         8: invokestatic  #601                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        11: new           #2184               // class crafttweaker/api/recipes/CraftingInfo
+        14: dup
+        15: new           #2186               // class crafttweaker/mc1120/recipes/MCCraftingInventorySquared
+        18: dup
+        19: aload_0
+        20: getfield      #480                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.craftMatrix:Lnet/minecraft/inventory/IInventory;
+        23: aload_1
+        24: invokespecial #2189               // Method crafttweaker/mc1120/recipes/MCCraftingInventorySquared."<init>":(Lnet/minecraft/inventory/IInventory;Lcrafttweaker/api/player/IPlayer;)V
+        27: aload_1
+        28: invokeinterface #2193,  1         // InterfaceMethod crafttweaker/api/player/IPlayer.getWorld:()Lcrafttweaker/api/world/IWorld;
+        33: invokespecial #2196               // Method crafttweaker/api/recipes/CraftingInfo."<init>":(Lcrafttweaker/api/recipes/ICraftingInventory;Lcrafttweaker/api/world/IWorld;)V
+        36: aload_1
+        37: invokeinterface #2202,  4         // InterfaceMethod crafttweaker/api/recipes/IRecipeAction.process:(Lcrafttweaker/api/item/IItemStack;Lcrafttweaker/api/recipes/ICraftingInfo;Lcrafttweaker/api/player/IPlayer;)V
+        42: return
+
+  private static boolean lambda$onPlayerItemCrafted$3(net.minecraftforge.fml.common.gameevent.PlayerEvent$ItemCraftedEvent, crafttweaker.mc1120.recipes.MCRecipeBase);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;Lcrafttweaker/mc1120/recipes/MCRecipeBase;)Z
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #480                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.craftMatrix:Lnet/minecraft/inventory/IInventory;
+         5: checkcast     #482                // class net/minecraft/inventory/InventoryCrafting
+         8: aload_0
+         9: getfield      #548                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        12: getfield      #2205               // Field net/minecraft/entity/player/EntityPlayer.field_70170_p:Lnet/minecraft/world/World;
+        15: invokevirtual #2209               // Method crafttweaker/mc1120/recipes/MCRecipeBase.func_77569_a:(Lnet/minecraft/inventory/InventoryCrafting;Lnet/minecraft/world/World;)Z
+        18: ireturn
+
+  private static boolean lambda$onPlayerItemCrafted$2(net.minecraftforge.fml.common.gameevent.PlayerEvent$ItemCraftedEvent, crafttweaker.mc1120.recipes.MCRecipeBase);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;Lcrafttweaker/mc1120/recipes/MCRecipeBase;)Z
+    Code:
+         0: aload_1
+         1: invokevirtual #2212               // Method crafttweaker/mc1120/recipes/MCRecipeBase.func_77571_b:()Lnet/minecraft/item/ItemStack;
+         4: aload_0
+         5: getfield      #2182               // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.crafting:Lnet/minecraft/item/ItemStack;
+         8: invokevirtual #2216               // Method net/minecraft/item/ItemStack.func_77969_a:(Lnet/minecraft/item/ItemStack;)Z
+        11: ireturn
+
+  private static void lambda$onPlayerItemCrafted$1(net.minecraftforge.fml.common.gameevent.PlayerEvent$ItemCraftedEvent, crafttweaker.mc1120.recipes.MCRecipeBase);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;Lcrafttweaker/mc1120/recipes/MCRecipeBase;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #480                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.craftMatrix:Lnet/minecraft/inventory/IInventory;
+         5: checkcast     #482                // class net/minecraft/inventory/InventoryCrafting
+         8: aload_0
+         9: getfield      #548                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        12: invokestatic  #438                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIPlayer:(Lnet/minecraft/entity/player/EntityPlayer;)Lcrafttweaker/api/player/IPlayer;
+        15: invokevirtual #2220               // Method crafttweaker/mc1120/recipes/MCRecipeBase.applyTransformers:(Lnet/minecraft/inventory/InventoryCrafting;Lcrafttweaker/api/player/IPlayer;)V
+        18: return
+
+  private static boolean lambda$onPlayerItemCrafted$0(net.minecraftforge.fml.common.gameevent.PlayerEvent$ItemCraftedEvent, crafttweaker.mc1120.recipes.MCRecipeBase);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;Lcrafttweaker/mc1120/recipes/MCRecipeBase;)Z
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #480                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.craftMatrix:Lnet/minecraft/inventory/IInventory;
+         5: checkcast     #482                // class net/minecraft/inventory/InventoryCrafting
+         8: aload_0
+         9: getfield      #548                // Field net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        12: getfield      #2205               // Field net/minecraft/entity/player/EntityPlayer.field_70170_p:Lnet/minecraft/world/World;
+        15: invokevirtual #2209               // Method crafttweaker/mc1120/recipes/MCRecipeBase.func_77569_a:(Lnet/minecraft/inventory/InventoryCrafting;Lnet/minecraft/world/World;)Z
+        18: ireturn
+}

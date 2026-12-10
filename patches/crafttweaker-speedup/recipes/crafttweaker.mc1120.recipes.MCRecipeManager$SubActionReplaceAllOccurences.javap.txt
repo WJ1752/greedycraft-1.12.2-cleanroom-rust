@@ -1,0 +1,267 @@
+Compiled from "MCRecipeManager.java"
+public class crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences implements crafttweaker.IAction {
+  private crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences next;
+    descriptor: Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+
+  private final crafttweaker.api.item.IIngredient toReplace;
+    descriptor: Lcrafttweaker/api/item/IIngredient;
+
+  private final crafttweaker.api.item.IIngredient replaceWith;
+    descriptor: Lcrafttweaker/api/item/IIngredient;
+
+  private final crafttweaker.api.item.IIngredient forOutput;
+    descriptor: Lcrafttweaker/api/item/IIngredient;
+
+  public crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences(crafttweaker.api.item.IIngredient, crafttweaker.api.item.IIngredient, crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/item/IIngredient;)V
+    Code:
+         0: aload_0
+         1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #31                 // Field toReplace:Lcrafttweaker/api/item/IIngredient;
+         9: aload_0
+        10: aload_2
+        11: putfield      #33                 // Field replaceWith:Lcrafttweaker/api/item/IIngredient;
+        14: aload_0
+        15: aload_3
+        16: putfield      #35                 // Field forOutput:Lcrafttweaker/api/item/IIngredient;
+        19: return
+
+  public void apply();
+    descriptor: ()V
+    Code:
+         0: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+         3: invokestatic  #45                 // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$500:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)Lcrafttweaker/api/recipes/ICraftingRecipe;
+         6: ifnonnull     10
+         9: return
+        10: aload_0
+        11: getfield      #35                 // Field forOutput:Lcrafttweaker/api/item/IIngredient;
+        14: ifnull        40
+        17: aload_0
+        18: getfield      #35                 // Field forOutput:Lcrafttweaker/api/item/IIngredient;
+        21: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        24: invokestatic  #45                 // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$500:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)Lcrafttweaker/api/recipes/ICraftingRecipe;
+        27: invokeinterface #51,  1           // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getOutput:()Lcrafttweaker/api/item/IItemStack;
+        32: invokeinterface #57,  2           // InterfaceMethod crafttweaker/api/item/IIngredient.contains:(Lcrafttweaker/api/item/IIngredient;)Z
+        37: ifeq          48
+        40: aload_0
+        41: invokespecial #60                 // Method applyShapedPattern:()V
+        44: aload_0
+        45: invokespecial #63                 // Method applyShapelessPattern:()V
+        48: return
+
+  public java.lang.String describe();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #33                 // Field replaceWith:Lcrafttweaker/api/item/IIngredient;
+         4: ifnonnull     16
+         7: getstatic     #71                 // Field crafttweaker/mc1120/item/MCItemStack.EMPTY:Lcrafttweaker/api/item/IItemStack;
+        10: invokevirtual #74                 // Method java/lang/Object.toString:()Ljava/lang/String;
+        13: goto          23
+        16: aload_0
+        17: getfield      #33                 // Field replaceWith:Lcrafttweaker/api/item/IIngredient;
+        20: invokevirtual #74                 // Method java/lang/Object.toString:()Ljava/lang/String;
+        23: astore_1
+        24: new           #78                 // class java/lang/StringBuilder
+        27: dup
+        28: invokespecial #79                 // Method java/lang/StringBuilder."<init>":()V
+        31: ldc           #81                 // String Removing all occurences of ingredient:
+        33: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        36: aload_0
+        37: getfield      #31                 // Field toReplace:Lcrafttweaker/api/item/IIngredient;
+        40: invokevirtual #88                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        43: ldc           #90                 // String  and replacing them with
+        45: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        48: aload_1
+        49: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        52: invokevirtual #91                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        55: areturn
+
+  private crafttweaker.api.item.IIngredient changeIngredient(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: aload_1
+         1: invokeinterface #99,  1           // InterfaceMethod crafttweaker/api/item/IIngredient.getItems:()Ljava/util/List;
+         6: astore_2
+         7: aload_2
+         8: invokeinterface #105,  1          // InterfaceMethod java/util/List.size:()I
+        13: iconst_1
+        14: if_icmpne     44
+        17: aload_0
+        18: getfield      #31                 // Field toReplace:Lcrafttweaker/api/item/IIngredient;
+        21: aload_2
+        22: iconst_0
+        23: invokeinterface #109,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        28: checkcast     #111                // class crafttweaker/api/item/IItemStack
+        31: invokeinterface #115,  2          // InterfaceMethod crafttweaker/api/item/IIngredient.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+        36: ifeq          134
+        39: aload_0
+        40: getfield      #33                 // Field replaceWith:Lcrafttweaker/api/item/IIngredient;
+        43: areturn
+        44: aload_2
+        45: invokeinterface #105,  1          // InterfaceMethod java/util/List.size:()I
+        50: iconst_1
+        51: if_icmple     134
+        54: aload_2
+        55: aload_0
+        56: getfield      #31                 // Field toReplace:Lcrafttweaker/api/item/IIngredient;
+        59: dup
+        60: invokevirtual #119                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        63: pop
+        64: invokedynamic #134,  0            // InvokeDynamic #0:test:(Lcrafttweaker/api/item/IIngredient;)Ljava/util/function/Predicate;
+        69: invokeinterface #138,  2          // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+        74: ifeq          134
+        77: aload_2
+        78: invokeinterface #142,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        83: ifeq          91
+        86: aload_0
+        87: getfield      #33                 // Field replaceWith:Lcrafttweaker/api/item/IIngredient;
+        90: areturn
+        91: new           #144                // class crafttweaker/api/item/IngredientOr
+        94: dup
+        95: aload_2
+        96: iconst_0
+        97: anewarray     #53                 // class crafttweaker/api/item/IIngredient
+       100: invokeinterface #148,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+       105: checkcast     #150                // class "[Lcrafttweaker/api/item/IIngredient;"
+       108: invokespecial #153                // Method crafttweaker/api/item/IngredientOr."<init>":([Lcrafttweaker/api/item/IIngredient;)V
+       111: astore_3
+       112: aload_0
+       113: getfield      #33                 // Field replaceWith:Lcrafttweaker/api/item/IIngredient;
+       116: ifnonnull     123
+       119: aload_3
+       120: goto          133
+       123: aload_3
+       124: aload_0
+       125: getfield      #33                 // Field replaceWith:Lcrafttweaker/api/item/IIngredient;
+       128: invokeinterface #156,  2          // InterfaceMethod crafttweaker/api/item/IIngredient.or:(Lcrafttweaker/api/item/IIngredient;)Lcrafttweaker/api/item/IIngredient;
+       133: areturn
+       134: aload_1
+       135: areturn
+
+  private void applyShapelessPattern();
+    descriptor: ()V
+    Code:
+         0: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+         3: invokestatic  #165                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$600:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[Lcrafttweaker/api/item/IIngredient;
+         6: ifnull        99
+         9: iconst_0
+        10: istore_1
+        11: iload_1
+        12: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        15: invokestatic  #165                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$600:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[Lcrafttweaker/api/item/IIngredient;
+        18: arraylength
+        19: if_icmpge     99
+        22: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        25: invokestatic  #165                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$600:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[Lcrafttweaker/api/item/IIngredient;
+        28: iload_1
+        29: aaload
+        30: astore_2
+        31: aload_2
+        32: ifnonnull     38
+        35: goto          93
+        38: aload_0
+        39: aload_2
+        40: invokespecial #167                // Method changeIngredient:(Lcrafttweaker/api/item/IIngredient;)Lcrafttweaker/api/item/IIngredient;
+        43: astore_3
+        44: aload_3
+        45: aload_2
+        46: if_acmpeq     93
+        49: aload_3
+        50: ifnonnull     76
+        53: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        56: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        59: invokestatic  #165                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$600:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[Lcrafttweaker/api/item/IIngredient;
+        62: iload_1
+        63: invokestatic  #173                // Method org/apache/commons/lang3/ArrayUtils.remove:([Ljava/lang/Object;I)[Ljava/lang/Object;
+        66: checkcast     #150                // class "[Lcrafttweaker/api/item/IIngredient;"
+        69: invokestatic  #177                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$602:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;[Lcrafttweaker/api/item/IIngredient;)[Lcrafttweaker/api/item/IIngredient;
+        72: pop
+        73: goto          85
+        76: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        79: invokestatic  #165                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$600:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[Lcrafttweaker/api/item/IIngredient;
+        82: iload_1
+        83: aload_3
+        84: aastore
+        85: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        88: iconst_1
+        89: invokestatic  #181                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$702:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;Z)Z
+        92: pop
+        93: iinc          1, 1
+        96: goto          11
+        99: return
+
+  private void applyShapedPattern();
+    descriptor: ()V
+    Code:
+         0: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+         3: invokestatic  #189                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$800:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[[Lcrafttweaker/api/item/IIngredient;
+         6: ifnull        100
+         9: iconst_0
+        10: istore_1
+        11: iload_1
+        12: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        15: invokestatic  #189                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$800:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[[Lcrafttweaker/api/item/IIngredient;
+        18: arraylength
+        19: if_icmpge     100
+        22: iconst_0
+        23: istore_2
+        24: iload_2
+        25: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        28: invokestatic  #189                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$800:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[[Lcrafttweaker/api/item/IIngredient;
+        31: iload_1
+        32: aaload
+        33: arraylength
+        34: if_icmpge     94
+        37: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        40: invokestatic  #189                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$800:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[[Lcrafttweaker/api/item/IIngredient;
+        43: iload_1
+        44: aaload
+        45: iload_2
+        46: aaload
+        47: astore_3
+        48: aload_3
+        49: ifnonnull     55
+        52: goto          88
+        55: aload_0
+        56: aload_3
+        57: invokespecial #167                // Method changeIngredient:(Lcrafttweaker/api/item/IIngredient;)Lcrafttweaker/api/item/IIngredient;
+        60: astore        4
+        62: aload         4
+        64: aload_3
+        65: if_acmpeq     88
+        68: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        71: invokestatic  #189                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$800:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[[Lcrafttweaker/api/item/IIngredient;
+        74: iload_1
+        75: aaload
+        76: iload_2
+        77: aload         4
+        79: aastore
+        80: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        83: iconst_1
+        84: invokestatic  #181                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.access$702:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;Z)Z
+        87: pop
+        88: iinc          2, 1
+        91: goto          24
+        94: iinc          1, 1
+        97: goto          11
+       100: return
+
+  static crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences access$902(crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences, crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences);
+    descriptor: (Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;)Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: dup_x1
+         3: putfield      #194                // Field next:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+         6: areturn
+
+  static crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences access$900(crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences);
+    descriptor: (Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;)Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+    Code:
+         0: aload_0
+         1: getfield      #194                // Field next:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+         4: areturn
+}

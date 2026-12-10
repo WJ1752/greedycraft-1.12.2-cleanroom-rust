@@ -1,0 +1,787 @@
+Compiled from "MCRecipeManager.java"
+public final class crafttweaker.mc1120.recipes.MCRecipeManager implements crafttweaker.api.recipes.IRecipeManager {
+  public static final java.util.List<crafttweaker.mc1120.recipes.MCRecipeManager$ActionBaseAddRecipe> recipesToAdd;
+    descriptor: Ljava/util/List;
+
+  public static final java.util.List<crafttweaker.mc1120.recipes.MCRecipeManager$ActionBaseRemoveRecipes> recipesToRemove;
+    descriptor: Ljava/util/List;
+
+  public static final crafttweaker.mc1120.recipes.MCRecipeManager$ActionRemoveRecipesNoIngredients actionRemoveRecipesNoIngredients;
+    descriptor: Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipesNoIngredients;
+
+  public static java.util.Set<java.util.Map$Entry<net.minecraft.util.ResourceLocation, net.minecraft.item.crafting.IRecipe>> recipes;
+    descriptor: Ljava/util/Set;
+
+  public static final java.util.List<crafttweaker.mc1120.recipes.MCRecipeBase> transformerRecipes;
+    descriptor: Ljava/util/List;
+
+  public static final java.util.List<crafttweaker.mc1120.recipes.MCRecipeBase> actionRecipes;
+    descriptor: Ljava/util/List;
+
+  private static final gnu.trove.set.TIntSet usedHashes;
+    descriptor: Lgnu/trove/set/TIntSet;
+
+  private static final java.util.HashSet<java.lang.String> usedRecipeNames;
+    descriptor: Ljava/util/HashSet;
+
+  public crafttweaker.mc1120.recipes.MCRecipeManager();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #78                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private static boolean matchesItem(net.minecraft.item.ItemStack, crafttweaker.api.item.IIngredient);
+    descriptor: (Lnet/minecraft/item/ItemStack;Lcrafttweaker/api/item/IIngredient;)Z
+    Code:
+         0: aload_1
+         1: ifnonnull     11
+         4: aload_0
+         5: invokevirtual #88                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+         8: goto          36
+        11: aload_0
+        12: invokevirtual #88                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        15: ifne          35
+        18: aload_1
+        19: aload_0
+        20: invokestatic  #94                 // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        23: invokeinterface #100,  2          // InterfaceMethod crafttweaker/api/item/IIngredient.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+        28: ifeq          35
+        31: iconst_1
+        32: goto          36
+        35: iconst_0
+        36: ireturn
+
+  private static boolean matches(java.lang.Object, crafttweaker.api.item.IIngredient);
+    descriptor: (Ljava/lang/Object;Lcrafttweaker/api/item/IIngredient;)Z
+    Code:
+         0: aload_0
+         1: instanceof    #107                // class java/lang/String
+         4: ifeq          21
+         7: aload_1
+         8: aload_0
+         9: checkcast     #107                // class java/lang/String
+        12: invokestatic  #111                // Method crafttweaker/api/minecraft/CraftTweakerMC.getOreDict:(Ljava/lang/String;)Lcrafttweaker/api/oredict/IOreDictEntry;
+        15: invokeinterface #115,  2          // InterfaceMethod crafttweaker/api/item/IIngredient.contains:(Lcrafttweaker/api/item/IIngredient;)Z
+        20: ireturn
+        21: aload_0
+        22: instanceof    #84                 // class net/minecraft/item/ItemStack
+        25: ifeq          37
+        28: aload_0
+        29: checkcast     #84                 // class net/minecraft/item/ItemStack
+        32: aload_1
+        33: invokestatic  #117                // Method matchesItem:(Lnet/minecraft/item/ItemStack;Lcrafttweaker/api/item/IIngredient;)Z
+        36: ireturn
+        37: aload_0
+        38: instanceof    #119                // class net/minecraft/item/crafting/Ingredient
+        41: ifeq          73
+        44: aload_0
+        45: checkcast     #119                // class net/minecraft/item/crafting/Ingredient
+        48: invokevirtual #123                // Method net/minecraft/item/crafting/Ingredient.func_193365_a:()[Lnet/minecraft/item/ItemStack;
+        51: astore_2
+        52: aload_2
+        53: arraylength
+        54: ifle          71
+        57: aload_2
+        58: iconst_0
+        59: aaload
+        60: aload_1
+        61: invokestatic  #117                // Method matchesItem:(Lnet/minecraft/item/ItemStack;Lcrafttweaker/api/item/IIngredient;)Z
+        64: ifeq          71
+        67: iconst_1
+        68: goto          72
+        71: iconst_0
+        72: ireturn
+        73: iconst_0
+        74: ireturn
+
+  public static java.lang.String saveToString(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: ifnonnull     7
+         4: ldc           #132                // String _
+         6: areturn
+         7: aload_0
+         8: invokevirtual #136                // Method java/lang/Object.toString:()Ljava/lang/String;
+        11: areturn
+
+  public static java.lang.String saveToString(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokestatic  #139                // Method saveToString:(Ljava/lang/Object;)Ljava/lang/String;
+         4: areturn
+
+  public static java.lang.String cleanRecipeName(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: ldc           #143                // String :
+         3: invokevirtual #146                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+         6: ifeq          36
+         9: new           #148                // class java/lang/StringBuilder
+        12: dup
+        13: invokespecial #149                // Method java/lang/StringBuilder."<init>":()V
+        16: ldc           #151                // String Recipe name [
+        18: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        21: aload_0
+        22: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        25: ldc           #157                // String ] may not contain a \':\', replacing with \'_\'!
+        27: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        30: invokevirtual #158                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        33: invokestatic  #164                // Method crafttweaker/CraftTweakerAPI.logWarning:(Ljava/lang/String;)V
+        36: aload_0
+        37: ldc           #143                // String :
+        39: ldc           #132                // String _
+        41: invokevirtual #168                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+        44: areturn
+
+  public static void refreshRecipes();
+    descriptor: ()V
+    Code:
+         0: getstatic     #177                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.RECIPES:Lnet/minecraftforge/registries/IForgeRegistry;
+         3: invokeinterface #183,  1          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.getEntries:()Ljava/util/Set;
+         8: putstatic     #185                // Field recipes:Ljava/util/Set;
+        11: return
+
+  public static void cleanUpRecipeList();
+    descriptor: ()V
+    Code:
+         0: getstatic     #188                // Field recipesToAdd:Ljava/util/List;
+         3: invokeinterface #194,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         8: astore_0
+         9: aload_0
+        10: invokeinterface #199,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          127
+        18: aload_0
+        19: invokeinterface #203,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #26                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionBaseAddRecipe
+        27: astore_1
+        28: aload_1
+        29: invokevirtual #207                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionBaseAddRecipe.getRecipe:()Lcrafttweaker/mc1120/recipes/MCRecipeBase;
+        32: astore_2
+        33: aload_2
+        34: ifnonnull     73
+        37: new           #148                // class java/lang/StringBuilder
+        40: dup
+        41: invokespecial #149                // Method java/lang/StringBuilder."<init>":()V
+        44: ldc           #209                // String Recipe action
+        46: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        49: aload_1
+        50: invokevirtual #213                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        53: invokevirtual #218                // Method java/lang/Class.getCanonicalName:()Ljava/lang/String;
+        56: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        59: ldc           #220                // String  had null recipe, please report this issue!
+        61: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        64: invokevirtual #158                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        67: invokestatic  #164                // Method crafttweaker/CraftTweakerAPI.logWarning:(Ljava/lang/String;)V
+        70: goto          124
+        73: getstatic     #177                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.RECIPES:Lnet/minecraftforge/registries/IForgeRegistry;
+        76: aload_2
+        77: invokevirtual #226                // Method crafttweaker/mc1120/recipes/MCRecipeBase.getRegistryName:()Lnet/minecraft/util/ResourceLocation;
+        80: invokeinterface #230,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.containsKey:(Lnet/minecraft/util/ResourceLocation;)Z
+        85: ifne          124
+        88: new           #148                // class java/lang/StringBuilder
+        91: dup
+        92: invokespecial #149                // Method java/lang/StringBuilder."<init>":()V
+        95: ldc           #232                // String Recipe
+        97: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       100: aload_2
+       101: invokevirtual #235                // Method crafttweaker/mc1120/recipes/MCRecipeBase.toCommandString:()Ljava/lang/String;
+       104: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       107: ldc           #237                // String  was created but not added to the Recipe Registry, check for other errors in your log!
+       109: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       112: invokevirtual #158                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       115: invokestatic  #164                // Method crafttweaker/CraftTweakerAPI.logWarning:(Ljava/lang/String;)V
+       118: aload_0
+       119: invokeinterface #240,  1          // InterfaceMethod java/util/Iterator.remove:()V
+       124: goto          9
+       127: return
+
+  public java.util.List<crafttweaker.api.recipes.ICraftingRecipe> getRecipesFor(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Ljava/util/List;
+    Code:
+         0: new           #249                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #250                // Method java/util/ArrayList."<init>":()V
+         7: astore_2
+         8: getstatic     #185                // Field recipes:Ljava/util/Set;
+        11: ifnonnull     25
+        14: getstatic     #177                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.RECIPES:Lnet/minecraftforge/registries/IForgeRegistry;
+        17: invokeinterface #183,  1          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.getEntries:()Ljava/util/Set;
+        22: putstatic     #185                // Field recipes:Ljava/util/Set;
+        25: getstatic     #185                // Field recipes:Ljava/util/Set;
+        28: invokeinterface #253,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        33: astore_3
+        34: aload_3
+        35: invokeinterface #199,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        40: ifeq          153
+        43: aload_3
+        44: invokeinterface #203,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        49: checkcast     #53                 // class java/util/Map$Entry
+        52: astore        4
+        54: aload         4
+        56: invokeinterface #256,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        61: checkcast     #258                // class net/minecraft/item/crafting/IRecipe
+        64: invokeinterface #262,  1          // InterfaceMethod net/minecraft/item/crafting/IRecipe.func_77571_b:()Lnet/minecraft/item/ItemStack;
+        69: astore        5
+        71: aload         5
+        73: invokevirtual #88                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        76: ifne          150
+        79: aload_1
+        80: aload         5
+        82: invokestatic  #94                 // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        85: invokeinterface #100,  2          // InterfaceMethod crafttweaker/api/item/IIngredient.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+        90: ifeq          150
+        93: aload         4
+        95: invokeinterface #256,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       100: instanceof    #222                // class crafttweaker/mc1120/recipes/MCRecipeBase
+       103: ifeq          126
+       106: aload_2
+       107: aload         4
+       109: invokeinterface #256,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       114: checkcast     #222                // class crafttweaker/mc1120/recipes/MCRecipeBase
+       117: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       122: pop
+       123: goto          150
+       126: aload_2
+       127: new           #268                // class crafttweaker/mc1120/recipes/MCRecipeWrapper
+       130: dup
+       131: aload         4
+       133: invokeinterface #256,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       138: checkcast     #258                // class net/minecraft/item/crafting/IRecipe
+       141: invokespecial #271                // Method crafttweaker/mc1120/recipes/MCRecipeWrapper."<init>":(Lnet/minecraft/item/crafting/IRecipe;)V
+       144: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       149: pop
+       150: goto          34
+       153: aload_2
+       154: areturn
+
+  public java.util.List<crafttweaker.api.recipes.ICraftingRecipe> getAll();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: new           #249                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #250                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: getstatic     #185                // Field recipes:Ljava/util/Set;
+        11: ifnonnull     25
+        14: getstatic     #177                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.RECIPES:Lnet/minecraftforge/registries/IForgeRegistry;
+        17: invokeinterface #183,  1          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.getEntries:()Ljava/util/Set;
+        22: putstatic     #185                // Field recipes:Ljava/util/Set;
+        25: getstatic     #185                // Field recipes:Ljava/util/Set;
+        28: invokeinterface #253,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        33: astore_2
+        34: aload_2
+        35: invokeinterface #199,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        40: ifeq          106
+        43: aload_2
+        44: invokeinterface #203,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        49: checkcast     #53                 // class java/util/Map$Entry
+        52: astore_3
+        53: aload_3
+        54: invokeinterface #256,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        59: checkcast     #258                // class net/minecraft/item/crafting/IRecipe
+        62: astore        4
+        64: aload         4
+        66: instanceof    #222                // class crafttweaker/mc1120/recipes/MCRecipeBase
+        69: ifeq          87
+        72: aload_1
+        73: aload         4
+        75: checkcast     #222                // class crafttweaker/mc1120/recipes/MCRecipeBase
+        78: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        83: pop
+        84: goto          103
+        87: aload_1
+        88: new           #268                // class crafttweaker/mc1120/recipes/MCRecipeWrapper
+        91: dup
+        92: aload         4
+        94: invokespecial #271                // Method crafttweaker/mc1120/recipes/MCRecipeWrapper."<init>":(Lnet/minecraft/item/crafting/IRecipe;)V
+        97: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       102: pop
+       103: goto          34
+       106: aload_1
+       107: areturn
+
+  public void addShaped(crafttweaker.api.item.IItemStack, crafttweaker.api.item.IIngredient[][], crafttweaker.api.recipes.IRecipeFunction, crafttweaker.api.recipes.IRecipeAction);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+    Code:
+         0: getstatic     #188                // Field recipesToAdd:Ljava/util/List;
+         3: new           #23                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: aload_3
+        10: aload         4
+        12: iconst_0
+        13: iconst_0
+        14: invokespecial #287                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe."<init>":(Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;ZZ)V
+        17: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        22: pop
+        23: return
+
+  public void addShaped(java.lang.String, crafttweaker.api.item.IItemStack, crafttweaker.api.item.IIngredient[][], crafttweaker.api.recipes.IRecipeFunction, crafttweaker.api.recipes.IRecipeAction);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+    Code:
+         0: getstatic     #188                // Field recipesToAdd:Ljava/util/List;
+         3: new           #23                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: aload_3
+        10: aload         4
+        12: aload         5
+        14: iconst_0
+        15: iconst_0
+        16: invokespecial #299                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe."<init>":(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;ZZ)V
+        19: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        24: pop
+        25: return
+
+  public void addShapedMirrored(crafttweaker.api.item.IItemStack, crafttweaker.api.item.IIngredient[][], crafttweaker.api.recipes.IRecipeFunction, crafttweaker.api.recipes.IRecipeAction);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+    Code:
+         0: getstatic     #188                // Field recipesToAdd:Ljava/util/List;
+         3: new           #23                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: aload_3
+        10: aload         4
+        12: iconst_1
+        13: iconst_0
+        14: invokespecial #287                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe."<init>":(Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;ZZ)V
+        17: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        22: pop
+        23: return
+
+  public void addShapedMirrored(java.lang.String, crafttweaker.api.item.IItemStack, crafttweaker.api.item.IIngredient[][], crafttweaker.api.recipes.IRecipeFunction, crafttweaker.api.recipes.IRecipeAction);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+    Code:
+         0: getstatic     #188                // Field recipesToAdd:Ljava/util/List;
+         3: new           #23                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: aload_3
+        10: aload         4
+        12: aload         5
+        14: iconst_1
+        15: iconst_0
+        16: invokespecial #299                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe."<init>":(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;ZZ)V
+        19: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        24: pop
+        25: return
+
+  public void addShapeless(crafttweaker.api.item.IItemStack, crafttweaker.api.item.IIngredient[], crafttweaker.api.recipes.IRecipeFunction, crafttweaker.api.recipes.IRecipeAction);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #307                // Method checkShapelessNulls:(Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;)Z
+         6: ifeq          10
+         9: return
+        10: getstatic     #188                // Field recipesToAdd:Ljava/util/List;
+        13: new           #20                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapelessRecipe
+        16: dup
+        17: aload_1
+        18: aload_2
+        19: aload_3
+        20: aload         4
+        22: invokespecial #309                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapelessRecipe."<init>":(Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+        25: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        30: pop
+        31: return
+
+  public void addShapeless(java.lang.String, crafttweaker.api.item.IItemStack, crafttweaker.api.item.IIngredient[], crafttweaker.api.recipes.IRecipeFunction, crafttweaker.api.recipes.IRecipeAction);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+    Code:
+         0: aload_0
+         1: aload_2
+         2: aload_3
+         3: invokespecial #307                // Method checkShapelessNulls:(Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;)Z
+         6: ifeq          10
+         9: return
+        10: getstatic     #188                // Field recipesToAdd:Ljava/util/List;
+        13: new           #20                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapelessRecipe
+        16: dup
+        17: aload_1
+        18: aload_2
+        19: aload_3
+        20: aload         4
+        22: aload         5
+        24: iconst_0
+        25: invokespecial #314                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapelessRecipe."<init>":(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;Z)V
+        28: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        33: pop
+        34: return
+
+  public void addHiddenShapeless(java.lang.String, crafttweaker.api.item.IItemStack, crafttweaker.api.item.IIngredient[], crafttweaker.api.recipes.IRecipeFunction, crafttweaker.api.recipes.IRecipeAction);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+    Code:
+         0: aload_0
+         1: aload_2
+         2: aload_3
+         3: invokespecial #307                // Method checkShapelessNulls:(Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;)Z
+         6: ifeq          10
+         9: return
+        10: getstatic     #188                // Field recipesToAdd:Ljava/util/List;
+        13: new           #20                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapelessRecipe
+        16: dup
+        17: aload_1
+        18: aload_2
+        19: aload_3
+        20: aload         4
+        22: aload         5
+        24: iconst_1
+        25: invokespecial #314                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapelessRecipe."<init>":(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;Z)V
+        28: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        33: pop
+        34: return
+
+  private boolean checkShapelessNulls(crafttweaker.api.item.IItemStack, crafttweaker.api.item.IIngredient[]);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;)Z
+    Code:
+         0: aload_1
+         1: ifnull        8
+         4: iconst_1
+         5: goto          9
+         8: iconst_0
+         9: istore_3
+        10: aload_2
+        11: astore        4
+        13: aload         4
+        15: arraylength
+        16: istore        5
+        18: iconst_0
+        19: istore        6
+        21: iload         6
+        23: iload         5
+        25: if_icmpge     51
+        28: aload         4
+        30: iload         6
+        32: aaload
+        33: astore        7
+        35: aload         7
+        37: ifnonnull     45
+        40: iconst_0
+        41: istore_3
+        42: goto          51
+        45: iinc          6, 1
+        48: goto          21
+        51: iload_3
+        52: ifne          86
+        55: new           #148                // class java/lang/StringBuilder
+        58: dup
+        59: invokespecial #149                // Method java/lang/StringBuilder."<init>":()V
+        62: ldc_w         #320                // String Null not allowed in shapeless recipes! Recipe for:
+        65: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        68: aload_1
+        69: invokevirtual #323                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        72: ldc_w         #325                // String  not created!
+        75: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        78: invokevirtual #158                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        81: invokestatic  #328                // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        84: iconst_1
+        85: ireturn
+        86: iconst_0
+        87: ireturn
+
+  public void addHiddenShaped(java.lang.String, crafttweaker.api.item.IItemStack, crafttweaker.api.item.IIngredient[][], crafttweaker.api.recipes.IRecipeFunction, crafttweaker.api.recipes.IRecipeAction, boolean);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;Z)V
+    Code:
+         0: getstatic     #188                // Field recipesToAdd:Ljava/util/List;
+         3: new           #23                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: aload_3
+        10: aload         4
+        12: aload         5
+        14: iload         6
+        16: iconst_1
+        17: invokespecial #299                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionAddShapedRecipe."<init>":(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;ZZ)V
+        20: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        25: pop
+        26: return
+
+  public void removeAll();
+    descriptor: ()V
+    Code:
+         0: getstatic     #337                // Field recipesToRemove:Ljava/util/List;
+         3: new           #29                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveAllRecipes
+         6: dup
+         7: invokespecial #338                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveAllRecipes."<init>":()V
+        10: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        15: pop
+        16: return
+
+  public void remove(crafttweaker.api.item.IIngredient, boolean);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;Z)V
+    Code:
+         0: aload_1
+         1: ifnonnull     11
+         4: ldc_w         #341                // String Cannot remove recipes for a null item!
+         7: invokestatic  #328                // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        10: return
+        11: getstatic     #343                // Field actionRemoveRecipesNoIngredients:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipesNoIngredients;
+        14: aload_1
+        15: iload_2
+        16: invokevirtual #346                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipesNoIngredients.addOutput:(Lcrafttweaker/api/item/IIngredient;Z)V
+        19: return
+
+  public void removeByRecipeName(java.lang.String, crafttweaker.api.item.IItemStack);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;)V
+    Code:
+         0: getstatic     #337                // Field recipesToRemove:Ljava/util/List;
+         3: new           #38                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipeByRecipeName
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: invokespecial #351                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipeByRecipeName."<init>":(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;)V
+        12: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        17: pop
+        18: return
+
+  public void removeByRegex(java.lang.String, crafttweaker.api.item.IItemStack);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;)V
+    Code:
+         0: getstatic     #337                // Field recipesToRemove:Ljava/util/List;
+         3: new           #32                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipeByRegex
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: invokespecial #355                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipeByRegex."<init>":(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;)V
+        12: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        17: pop
+        18: return
+
+  public void removeByMod(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: getstatic     #337                // Field recipesToRemove:Ljava/util/List;
+         3: new           #35                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipeByMod
+         6: dup
+         7: aload_1
+         8: invokespecial #359                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipeByMod."<init>":(Ljava/lang/String;)V
+        11: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        16: pop
+        17: return
+
+  public void removeShaped(crafttweaker.api.item.IIngredient, crafttweaker.api.item.IIngredient[][]);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;[[Lcrafttweaker/api/item/IIngredient;)V
+    Code:
+         0: aload_1
+         1: ifnonnull     11
+         4: ldc_w         #341                // String Cannot remove recipes for a null item!
+         7: invokestatic  #328                // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        10: return
+        11: getstatic     #337                // Field recipesToRemove:Ljava/util/List;
+        14: new           #47                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveShapedRecipes
+        17: dup
+        18: aload_1
+        19: aload_2
+        20: invokespecial #364                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveShapedRecipes."<init>":(Lcrafttweaker/api/item/IIngredient;[[Lcrafttweaker/api/item/IIngredient;)V
+        23: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        28: pop
+        29: return
+
+  public void removeShapeless(crafttweaker.api.item.IIngredient, crafttweaker.api.item.IIngredient[], boolean);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;[Lcrafttweaker/api/item/IIngredient;Z)V
+    Code:
+         0: aload_1
+         1: ifnonnull     11
+         4: ldc_w         #341                // String Cannot remove recipes for a null item!
+         7: invokestatic  #328                // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        10: return
+        11: getstatic     #337                // Field recipesToRemove:Ljava/util/List;
+        14: new           #44                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveShapelessRecipes
+        17: dup
+        18: aload_1
+        19: aload_2
+        20: iload_3
+        21: invokespecial #368                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveShapelessRecipes."<init>":(Lcrafttweaker/api/item/IIngredient;[Lcrafttweaker/api/item/IIngredient;Z)V
+        24: invokeinterface #266,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        29: pop
+        30: return
+
+  public crafttweaker.api.item.IItemStack craft(crafttweaker.api.item.IItemStack[][]);
+    descriptor: ([[Lcrafttweaker/api/item/IItemStack;)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: new           #11                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ContainerVirtual
+         3: dup
+         4: aconst_null
+         5: invokespecial #374                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ContainerVirtual."<init>":(Lcrafttweaker/mc1120/recipes/MCRecipeManager$1;)V
+         8: astore_2
+         9: iconst_0
+        10: istore_3
+        11: aload_1
+        12: arraylength
+        13: istore        4
+        15: aload_1
+        16: astore        5
+        18: aload         5
+        20: arraylength
+        21: istore        6
+        23: iconst_0
+        24: istore        7
+        26: iload         7
+        28: iload         6
+        30: if_icmpge     54
+        33: aload         5
+        35: iload         7
+        37: aaload
+        38: astore        8
+        40: iload_3
+        41: aload         8
+        43: arraylength
+        44: invokestatic  #384                // Method java/lang/Math.max:(II)I
+        47: istore_3
+        48: iinc          7, 1
+        51: goto          26
+        54: iload_3
+        55: iload         4
+        57: imul
+        58: anewarray     #84                 // class net/minecraft/item/ItemStack
+        61: astore        5
+        63: aload         5
+        65: getstatic     #387                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+        68: invokestatic  #393                // Method java/util/Arrays.fill:([Ljava/lang/Object;Ljava/lang/Object;)V
+        71: iconst_0
+        72: istore        6
+        74: iload         6
+        76: iload         4
+        78: if_icmpge     136
+        81: iconst_0
+        82: istore        7
+        84: iload         7
+        86: aload_1
+        87: iload         6
+        89: aaload
+        90: arraylength
+        91: if_icmpge     130
+        94: aload_1
+        95: iload         6
+        97: aaload
+        98: iload         7
+       100: aaload
+       101: ifnull        124
+       104: aload         5
+       106: iload         6
+       108: iload_3
+       109: imul
+       110: iload         7
+       112: iadd
+       113: aload_1
+       114: iload         6
+       116: aaload
+       117: iload         7
+       119: aaload
+       120: invokestatic  #397                // Method crafttweaker/api/minecraft/CraftTweakerMC.getItemStack:(Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/item/ItemStack;
+       123: aastore
+       124: iinc          7, 1
+       127: goto          84
+       130: iinc          6, 1
+       133: goto          74
+       136: new           #399                // class net/minecraft/inventory/InventoryCrafting
+       139: dup
+       140: aload_2
+       141: iload_3
+       142: iload         4
+       144: invokespecial #402                // Method net/minecraft/inventory/InventoryCrafting."<init>":(Lnet/minecraft/inventory/Container;II)V
+       147: astore        6
+       149: iconst_0
+       150: istore        7
+       152: iload         7
+       154: aload         5
+       156: arraylength
+       157: if_icmpge     178
+       160: aload         6
+       162: iload         7
+       164: aload         5
+       166: iload         7
+       168: aaload
+       169: invokevirtual #406                // Method net/minecraft/inventory/InventoryCrafting.func_70299_a:(ILnet/minecraft/item/ItemStack;)V
+       172: iinc          7, 1
+       175: goto          152
+       178: aload         6
+       180: aconst_null
+       181: invokestatic  #412                // Method net/minecraft/item/crafting/CraftingManager.func_82787_a:(Lnet/minecraft/inventory/InventoryCrafting;Lnet/minecraft/world/World;)Lnet/minecraft/item/ItemStack;
+       184: astore        7
+       186: aload         7
+       188: invokevirtual #88                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+       191: ifeq          196
+       194: aconst_null
+       195: areturn
+       196: aload         7
+       198: invokestatic  #94                 // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+       201: areturn
+
+  public void replaceAllOccurences(crafttweaker.api.item.IIngredient, crafttweaker.api.item.IIngredient, crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/item/IIngredient;)V
+    Code:
+         0: getstatic     #432                // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+         3: new           #17                 // class crafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: aload_3
+        10: invokespecial #434                // Method crafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences."<init>":(Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/item/IIngredient;)V
+        13: invokevirtual #438                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.addSubAction:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;)V
+        16: return
+
+  static boolean access$100(java.lang.Object, crafttweaker.api.item.IIngredient);
+    descriptor: (Ljava/lang/Object;Lcrafttweaker/api/item/IIngredient;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #444                // Method matches:(Ljava/lang/Object;Lcrafttweaker/api/item/IIngredient;)Z
+         5: ireturn
+
+  static java.util.HashSet access$200();
+    descriptor: ()Ljava/util/HashSet;
+    Code:
+         0: getstatic     #450                // Field usedRecipeNames:Ljava/util/HashSet;
+         3: areturn
+
+  static gnu.trove.set.TIntSet access$300();
+    descriptor: ()Lgnu/trove/set/TIntSet;
+    Code:
+         0: getstatic     #454                // Field usedHashes:Lgnu/trove/set/TIntSet;
+         3: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #249                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #250                // Method java/util/ArrayList."<init>":()V
+         7: putstatic     #188                // Field recipesToAdd:Ljava/util/List;
+        10: new           #249                // class java/util/ArrayList
+        13: dup
+        14: invokespecial #250                // Method java/util/ArrayList."<init>":()V
+        17: putstatic     #337                // Field recipesToRemove:Ljava/util/List;
+        20: new           #41                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipesNoIngredients
+        23: dup
+        24: invokespecial #456                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipesNoIngredients."<init>":()V
+        27: putstatic     #343                // Field actionRemoveRecipesNoIngredients:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipesNoIngredients;
+        30: new           #249                // class java/util/ArrayList
+        33: dup
+        34: invokespecial #250                // Method java/util/ArrayList."<init>":()V
+        37: putstatic     #458                // Field transformerRecipes:Ljava/util/List;
+        40: new           #249                // class java/util/ArrayList
+        43: dup
+        44: invokespecial #250                // Method java/util/ArrayList."<init>":()V
+        47: putstatic     #460                // Field actionRecipes:Ljava/util/List;
+        50: new           #462                // class gnu/trove/set/hash/TIntHashSet
+        53: dup
+        54: invokespecial #463                // Method gnu/trove/set/hash/TIntHashSet."<init>":()V
+        57: putstatic     #454                // Field usedHashes:Lgnu/trove/set/TIntSet;
+        60: new           #465                // class java/util/HashSet
+        63: dup
+        64: invokespecial #466                // Method java/util/HashSet."<init>":()V
+        67: putstatic     #450                // Field usedRecipeNames:Ljava/util/HashSet;
+        70: return
+}

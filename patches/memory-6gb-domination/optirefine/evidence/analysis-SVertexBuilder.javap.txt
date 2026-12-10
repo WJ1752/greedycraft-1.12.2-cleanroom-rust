@@ -1,0 +1,1453 @@
+Compiled from "SVertexBuilder.java"
+public class net.optifine.shaders.SVertexBuilder {
+  int vertexSize;
+
+  int offsetNormal;
+
+  int offsetUV;
+
+  int offsetUVCenter;
+
+  boolean hasNormal;
+
+  boolean hasTangent;
+
+  boolean hasUV;
+
+  boolean hasUVCenter;
+
+  long[] entityData;
+
+  int entityDataIndex;
+
+  public net.optifine.shaders.SVertexBuilder();
+    Code:
+       0: aload_0
+       1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: bipush        10
+       7: newarray       long
+       9: putfield      #24                 // Field entityData:[J
+      12: aload_0
+      13: iconst_0
+      14: putfield      #26                 // Field entityDataIndex:I
+      17: aload_0
+      18: getfield      #24                 // Field entityData:[J
+      21: aload_0
+      22: getfield      #26                 // Field entityDataIndex:I
+      25: lconst_0
+      26: lastore
+      27: return
+
+  public static void initVertexBuilder(buk);
+    Code:
+       0: aload_0
+       1: new           #2                  // class net/optifine/shaders/SVertexBuilder
+       4: dup
+       5: invokespecial #31                 // Method "<init>":()V
+       8: putfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+      11: return
+
+  public void pushEntity(long);
+    Code:
+       0: aload_0
+       1: dup
+       2: getfield      #26                 // Field entityDataIndex:I
+       5: iconst_1
+       6: iadd
+       7: putfield      #26                 // Field entityDataIndex:I
+      10: aload_0
+      11: getfield      #24                 // Field entityData:[J
+      14: aload_0
+      15: getfield      #26                 // Field entityDataIndex:I
+      18: lload_1
+      19: lastore
+      20: return
+
+  public void popEntity();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field entityData:[J
+       4: aload_0
+       5: getfield      #26                 // Field entityDataIndex:I
+       8: lconst_0
+       9: lastore
+      10: aload_0
+      11: dup
+      12: getfield      #26                 // Field entityDataIndex:I
+      15: iconst_1
+      16: isub
+      17: putfield      #26                 // Field entityDataIndex:I
+      20: return
+
+  public static void pushEntity(awt, et, amy, buk);
+    Code:
+       0: aload_0
+       1: invokeinterface #50,  1           // InterfaceMethod awt.u:()Laow;
+       6: astore        6
+       8: aload_0
+       9: instanceof    #52                 // class awp
+      12: ifeq          38
+      15: aload_0
+      16: checkcast     #52                 // class awp
+      19: astore        7
+      21: aload         7
+      23: invokevirtual #56                 // Method awp.getBlockId:()I
+      26: istore        4
+      28: aload         7
+      30: invokevirtual #59                 // Method awp.getMetadata:()I
+      33: istore        5
+      35: goto          53
+      38: aload         6
+      40: invokestatic  #65                 // Method aow.a:(Laow;)I
+      43: istore        4
+      45: aload         6
+      47: aload_0
+      48: invokevirtual #69                 // Method aow.e:(Lawt;)I
+      51: istore        5
+      53: iload         4
+      55: iload         5
+      57: invokestatic  #79                 // Method net/optifine/shaders/BlockAliases.getBlockAliasId:(II)I
+      60: istore        7
+      62: iload         7
+      64: iflt          71
+      67: iload         7
+      69: istore        4
+      71: aload         6
+      73: aload_0
+      74: invokevirtual #82                 // Method aow.a:(Lawt;)Latj;
+      77: invokevirtual #87                 // Method atj.ordinal:()I
+      80: istore        8
+      82: iload         8
+      84: ldc           #88                 // int 65535
+      86: iand
+      87: bipush        16
+      89: ishl
+      90: iload         4
+      92: ldc           #88                 // int 65535
+      94: iand
+      95: iadd
+      96: istore        9
+      98: iload         5
+     100: ldc           #88                 // int 65535
+     102: iand
+     103: istore        10
+     105: aload_3
+     106: getfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+     109: iload         10
+     111: i2l
+     112: bipush        32
+     114: lshl
+     115: iload         9
+     117: i2l
+     118: ladd
+     119: invokevirtual #90                 // Method pushEntity:(J)V
+     122: return
+
+  public static void popEntity(buk);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+       4: invokevirtual #108                // Method popEntity:()V
+       7: return
+
+  public static boolean popEntity(boolean, buk);
+    Code:
+       0: aload_1
+       1: getfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+       4: invokevirtual #108                // Method popEntity:()V
+       7: iload_0
+       8: ireturn
+
+  public static void endSetVertexFormat(buk);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+       4: astore_1
+       5: aload_0
+       6: invokevirtual #115                // Method buk.g:()Lcea;
+       9: astore_2
+      10: aload_1
+      11: aload_2
+      12: invokevirtual #119                // Method cea.g:()I
+      15: iconst_4
+      16: idiv
+      17: putfield      #121                // Field vertexSize:I
+      20: aload_1
+      21: aload_2
+      22: invokevirtual #125                // Method cea.b:()Z
+      25: putfield      #127                // Field hasNormal:Z
+      28: aload_1
+      29: aload_1
+      30: getfield      #127                // Field hasNormal:Z
+      33: putfield      #129                // Field hasTangent:Z
+      36: aload_1
+      37: aload_2
+      38: iconst_0
+      39: invokevirtual #132                // Method cea.a:(I)Z
+      42: putfield      #134                // Field hasUV:Z
+      45: aload_1
+      46: aload_1
+      47: getfield      #127                // Field hasNormal:Z
+      50: ifeq          62
+      53: aload_2
+      54: invokevirtual #137                // Method cea.c:()I
+      57: iconst_4
+      58: idiv
+      59: goto          63
+      62: iconst_0
+      63: putfield      #139                // Field offsetNormal:I
+      66: aload_1
+      67: aload_1
+      68: getfield      #134                // Field hasUV:Z
+      71: ifeq          84
+      74: aload_2
+      75: iconst_0
+      76: invokevirtual #142                // Method cea.b:(I)I
+      79: iconst_4
+      80: idiv
+      81: goto          85
+      84: iconst_0
+      85: putfield      #144                // Field offsetUV:I
+      88: aload_1
+      89: bipush        8
+      91: putfield      #146                // Field offsetUVCenter:I
+      94: return
+
+  public static void beginAddVertex(buk);
+    Code:
+       0: aload_0
+       1: getfield      #153                // Field buk.f:I
+       4: ifne          11
+       7: aload_0
+       8: invokestatic  #155                // Method endSetVertexFormat:(Lbuk;)V
+      11: return
+
+  public static void endAddVertex(buk);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+       4: astore_1
+       5: aload_1
+       6: getfield      #121                // Field vertexSize:I
+       9: bipush        14
+      11: if_icmpne     99
+      14: aload_0
+      15: getfield      #159                // Field buk.j:I
+      18: bipush        7
+      20: if_icmpne     48
+      23: aload_0
+      24: getfield      #153                // Field buk.f:I
+      27: iconst_4
+      28: irem
+      29: ifne          48
+      32: aload_1
+      33: aload_0
+      34: aload_0
+      35: invokevirtual #161                // Method buk.j:()I
+      38: iconst_4
+      39: aload_1
+      40: getfield      #121                // Field vertexSize:I
+      43: imul
+      44: isub
+      45: invokevirtual #165                // Method calcNormal:(Lbuk;I)V
+      48: aload_1
+      49: getfield      #24                 // Field entityData:[J
+      52: aload_1
+      53: getfield      #26                 // Field entityDataIndex:I
+      56: laload
+      57: lstore_2
+      58: aload_0
+      59: invokevirtual #161                // Method buk.j:()I
+      62: bipush        14
+      64: isub
+      65: bipush        12
+      67: iadd
+      68: istore        4
+      70: aload_0
+      71: getfield      #168                // Field buk.c:Ljava/nio/IntBuffer;
+      74: iload         4
+      76: lload_2
+      77: l2i
+      78: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+      81: pop
+      82: aload_0
+      83: getfield      #168                // Field buk.c:Ljava/nio/IntBuffer;
+      86: iload         4
+      88: iconst_1
+      89: iadd
+      90: lload_2
+      91: bipush        32
+      93: lshr
+      94: l2i
+      95: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+      98: pop
+      99: return
+
+  public static void beginAddVertexData(buk, int[]);
+    Code:
+       0: aload_0
+       1: getfield      #153                // Field buk.f:I
+       4: ifne          11
+       7: aload_0
+       8: invokestatic  #155                // Method endSetVertexFormat:(Lbuk;)V
+      11: aload_0
+      12: getfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+      15: astore_2
+      16: aload_2
+      17: getfield      #121                // Field vertexSize:I
+      20: bipush        14
+      22: if_icmpne     71
+      25: aload_2
+      26: getfield      #24                 // Field entityData:[J
+      29: aload_2
+      30: getfield      #26                 // Field entityDataIndex:I
+      33: laload
+      34: lstore_3
+      35: bipush        12
+      37: istore        5
+      39: iload         5
+      41: iconst_1
+      42: iadd
+      43: aload_1
+      44: arraylength
+      45: if_icmpge     71
+      48: aload_1
+      49: iload         5
+      51: lload_3
+      52: l2i
+      53: iastore
+      54: aload_1
+      55: iload         5
+      57: iconst_1
+      58: iadd
+      59: lload_3
+      60: bipush        32
+      62: lshr
+      63: l2i
+      64: iastore
+      65: iinc          5, 14
+      68: goto          39
+      71: return
+
+  public static void beginAddVertexData(buk, java.nio.ByteBuffer);
+    Code:
+       0: aload_0
+       1: getfield      #153                // Field buk.f:I
+       4: ifne          11
+       7: aload_0
+       8: invokestatic  #155                // Method endSetVertexFormat:(Lbuk;)V
+      11: aload_0
+      12: getfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+      15: astore_2
+      16: aload_2
+      17: getfield      #121                // Field vertexSize:I
+      20: bipush        14
+      22: if_icmpne     97
+      25: aload_2
+      26: getfield      #24                 // Field entityData:[J
+      29: aload_2
+      30: getfield      #26                 // Field entityDataIndex:I
+      33: laload
+      34: lstore_3
+      35: aload_1
+      36: invokevirtual #185                // Method java/nio/ByteBuffer.limit:()I
+      39: iconst_4
+      40: idiv
+      41: istore        5
+      43: bipush        12
+      45: istore        6
+      47: iload         6
+      49: iconst_1
+      50: iadd
+      51: iload         5
+      53: if_icmpge     97
+      56: lload_3
+      57: l2i
+      58: istore        7
+      60: lload_3
+      61: bipush        32
+      63: lshr
+      64: l2i
+      65: istore        8
+      67: aload_1
+      68: iload         6
+      70: iconst_4
+      71: imul
+      72: iload         7
+      74: invokevirtual #189                // Method java/nio/ByteBuffer.putInt:(II)Ljava/nio/ByteBuffer;
+      77: pop
+      78: aload_1
+      79: iload         6
+      81: iconst_1
+      82: iadd
+      83: iconst_4
+      84: imul
+      85: iload         8
+      87: invokevirtual #189                // Method java/nio/ByteBuffer.putInt:(II)Ljava/nio/ByteBuffer;
+      90: pop
+      91: iinc          6, 14
+      94: goto          47
+      97: return
+
+  public static void endAddVertexData(buk);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+       4: astore_1
+       5: aload_1
+       6: getfield      #121                // Field vertexSize:I
+       9: bipush        14
+      11: if_icmpne     48
+      14: aload_0
+      15: getfield      #159                // Field buk.j:I
+      18: bipush        7
+      20: if_icmpne     48
+      23: aload_0
+      24: getfield      #153                // Field buk.f:I
+      27: iconst_4
+      28: irem
+      29: ifne          48
+      32: aload_1
+      33: aload_0
+      34: aload_0
+      35: invokevirtual #161                // Method buk.j:()I
+      38: iconst_4
+      39: aload_1
+      40: getfield      #121                // Field vertexSize:I
+      43: imul
+      44: isub
+      45: invokevirtual #165                // Method calcNormal:(Lbuk;I)V
+      48: return
+
+  public void calcNormal(buk, int);
+    Code:
+       0: aload_0
+       1: astore_3
+       2: aload_1
+       3: getfield      #199                // Field buk.e:Ljava/nio/FloatBuffer;
+       6: astore        4
+       8: aload_1
+       9: getfield      #168                // Field buk.c:Ljava/nio/IntBuffer;
+      12: astore        5
+      14: aload_1
+      15: invokevirtual #161                // Method buk.j:()I
+      18: istore        6
+      20: aload         4
+      22: iload_2
+      23: iconst_0
+      24: aload_0
+      25: getfield      #121                // Field vertexSize:I
+      28: imul
+      29: iadd
+      30: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+      33: fstore        7
+      35: aload         4
+      37: iload_2
+      38: iconst_0
+      39: aload_0
+      40: getfield      #121                // Field vertexSize:I
+      43: imul
+      44: iadd
+      45: iconst_1
+      46: iadd
+      47: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+      50: fstore        8
+      52: aload         4
+      54: iload_2
+      55: iconst_0
+      56: aload_0
+      57: getfield      #121                // Field vertexSize:I
+      60: imul
+      61: iadd
+      62: iconst_2
+      63: iadd
+      64: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+      67: fstore        9
+      69: aload         4
+      71: iload_2
+      72: iconst_0
+      73: aload_0
+      74: getfield      #121                // Field vertexSize:I
+      77: imul
+      78: iadd
+      79: aload_0
+      80: getfield      #144                // Field offsetUV:I
+      83: iadd
+      84: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+      87: fstore        10
+      89: aload         4
+      91: iload_2
+      92: iconst_0
+      93: aload_0
+      94: getfield      #121                // Field vertexSize:I
+      97: imul
+      98: iadd
+      99: aload_0
+     100: getfield      #144                // Field offsetUV:I
+     103: iadd
+     104: iconst_1
+     105: iadd
+     106: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     109: fstore        11
+     111: aload         4
+     113: iload_2
+     114: iconst_1
+     115: aload_0
+     116: getfield      #121                // Field vertexSize:I
+     119: imul
+     120: iadd
+     121: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     124: fstore        12
+     126: aload         4
+     128: iload_2
+     129: iconst_1
+     130: aload_0
+     131: getfield      #121                // Field vertexSize:I
+     134: imul
+     135: iadd
+     136: iconst_1
+     137: iadd
+     138: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     141: fstore        13
+     143: aload         4
+     145: iload_2
+     146: iconst_1
+     147: aload_0
+     148: getfield      #121                // Field vertexSize:I
+     151: imul
+     152: iadd
+     153: iconst_2
+     154: iadd
+     155: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     158: fstore        14
+     160: aload         4
+     162: iload_2
+     163: iconst_1
+     164: aload_0
+     165: getfield      #121                // Field vertexSize:I
+     168: imul
+     169: iadd
+     170: aload_0
+     171: getfield      #144                // Field offsetUV:I
+     174: iadd
+     175: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     178: fstore        15
+     180: aload         4
+     182: iload_2
+     183: iconst_1
+     184: aload_0
+     185: getfield      #121                // Field vertexSize:I
+     188: imul
+     189: iadd
+     190: aload_0
+     191: getfield      #144                // Field offsetUV:I
+     194: iadd
+     195: iconst_1
+     196: iadd
+     197: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     200: fstore        16
+     202: aload         4
+     204: iload_2
+     205: iconst_2
+     206: aload_0
+     207: getfield      #121                // Field vertexSize:I
+     210: imul
+     211: iadd
+     212: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     215: fstore        17
+     217: aload         4
+     219: iload_2
+     220: iconst_2
+     221: aload_0
+     222: getfield      #121                // Field vertexSize:I
+     225: imul
+     226: iadd
+     227: iconst_1
+     228: iadd
+     229: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     232: fstore        18
+     234: aload         4
+     236: iload_2
+     237: iconst_2
+     238: aload_0
+     239: getfield      #121                // Field vertexSize:I
+     242: imul
+     243: iadd
+     244: iconst_2
+     245: iadd
+     246: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     249: fstore        19
+     251: aload         4
+     253: iload_2
+     254: iconst_2
+     255: aload_0
+     256: getfield      #121                // Field vertexSize:I
+     259: imul
+     260: iadd
+     261: aload_0
+     262: getfield      #144                // Field offsetUV:I
+     265: iadd
+     266: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     269: fstore        20
+     271: aload         4
+     273: iload_2
+     274: iconst_2
+     275: aload_0
+     276: getfield      #121                // Field vertexSize:I
+     279: imul
+     280: iadd
+     281: aload_0
+     282: getfield      #144                // Field offsetUV:I
+     285: iadd
+     286: iconst_1
+     287: iadd
+     288: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     291: fstore        21
+     293: aload         4
+     295: iload_2
+     296: iconst_3
+     297: aload_0
+     298: getfield      #121                // Field vertexSize:I
+     301: imul
+     302: iadd
+     303: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     306: fstore        22
+     308: aload         4
+     310: iload_2
+     311: iconst_3
+     312: aload_0
+     313: getfield      #121                // Field vertexSize:I
+     316: imul
+     317: iadd
+     318: iconst_1
+     319: iadd
+     320: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     323: fstore        23
+     325: aload         4
+     327: iload_2
+     328: iconst_3
+     329: aload_0
+     330: getfield      #121                // Field vertexSize:I
+     333: imul
+     334: iadd
+     335: iconst_2
+     336: iadd
+     337: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     340: fstore        24
+     342: aload         4
+     344: iload_2
+     345: iconst_3
+     346: aload_0
+     347: getfield      #121                // Field vertexSize:I
+     350: imul
+     351: iadd
+     352: aload_0
+     353: getfield      #144                // Field offsetUV:I
+     356: iadd
+     357: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     360: fstore        25
+     362: aload         4
+     364: iload_2
+     365: iconst_3
+     366: aload_0
+     367: getfield      #121                // Field vertexSize:I
+     370: imul
+     371: iadd
+     372: aload_0
+     373: getfield      #144                // Field offsetUV:I
+     376: iadd
+     377: iconst_1
+     378: iadd
+     379: invokevirtual #205                // Method java/nio/FloatBuffer.get:(I)F
+     382: fstore        26
+     384: fload         17
+     386: fload         7
+     388: fsub
+     389: fstore        27
+     391: fload         18
+     393: fload         8
+     395: fsub
+     396: fstore        28
+     398: fload         19
+     400: fload         9
+     402: fsub
+     403: fstore        29
+     405: fload         22
+     407: fload         12
+     409: fsub
+     410: fstore        30
+     412: fload         23
+     414: fload         13
+     416: fsub
+     417: fstore        31
+     419: fload         24
+     421: fload         14
+     423: fsub
+     424: fstore        32
+     426: fload         28
+     428: fload         32
+     430: fmul
+     431: fload         31
+     433: fload         29
+     435: fmul
+     436: fsub
+     437: fstore        37
+     439: fload         29
+     441: fload         30
+     443: fmul
+     444: fload         32
+     446: fload         27
+     448: fmul
+     449: fsub
+     450: fstore        38
+     452: fload         27
+     454: fload         31
+     456: fmul
+     457: fload         30
+     459: fload         28
+     461: fmul
+     462: fsub
+     463: fstore        39
+     465: fload         37
+     467: fload         37
+     469: fmul
+     470: fload         38
+     472: fload         38
+     474: fmul
+     475: fadd
+     476: fload         39
+     478: fload         39
+     480: fmul
+     481: fadd
+     482: fstore        40
+     484: fload         40
+     486: f2d
+     487: dconst_0
+     488: dcmpl
+     489: ifeq          504
+     492: dconst_1
+     493: fload         40
+     495: f2d
+     496: invokestatic  #211                // Method java/lang/Math.sqrt:(D)D
+     499: ddiv
+     500: d2f
+     501: goto          505
+     504: fconst_1
+     505: fstore        41
+     507: fload         37
+     509: fload         41
+     511: fmul
+     512: fstore        37
+     514: fload         38
+     516: fload         41
+     518: fmul
+     519: fstore        38
+     521: fload         39
+     523: fload         41
+     525: fmul
+     526: fstore        39
+     528: fload         12
+     530: fload         7
+     532: fsub
+     533: fstore        27
+     535: fload         13
+     537: fload         8
+     539: fsub
+     540: fstore        28
+     542: fload         14
+     544: fload         9
+     546: fsub
+     547: fstore        29
+     549: fload         15
+     551: fload         10
+     553: fsub
+     554: fstore        33
+     556: fload         16
+     558: fload         11
+     560: fsub
+     561: fstore        34
+     563: fload         17
+     565: fload         7
+     567: fsub
+     568: fstore        30
+     570: fload         18
+     572: fload         8
+     574: fsub
+     575: fstore        31
+     577: fload         19
+     579: fload         9
+     581: fsub
+     582: fstore        32
+     584: fload         20
+     586: fload         10
+     588: fsub
+     589: fstore        35
+     591: fload         21
+     593: fload         11
+     595: fsub
+     596: fstore        36
+     598: fload         33
+     600: fload         36
+     602: fmul
+     603: fload         35
+     605: fload         34
+     607: fmul
+     608: fsub
+     609: fstore        45
+     611: fload         45
+     613: fconst_0
+     614: fcmpl
+     615: ifeq          625
+     618: fconst_1
+     619: fload         45
+     621: fdiv
+     622: goto          626
+     625: fconst_1
+     626: fstore        46
+     628: fload         36
+     630: fload         27
+     632: fmul
+     633: fload         34
+     635: fload         30
+     637: fmul
+     638: fsub
+     639: fload         46
+     641: fmul
+     642: fstore        47
+     644: fload         36
+     646: fload         28
+     648: fmul
+     649: fload         34
+     651: fload         31
+     653: fmul
+     654: fsub
+     655: fload         46
+     657: fmul
+     658: fstore        48
+     660: fload         36
+     662: fload         29
+     664: fmul
+     665: fload         34
+     667: fload         32
+     669: fmul
+     670: fsub
+     671: fload         46
+     673: fmul
+     674: fstore        49
+     676: fload         33
+     678: fload         30
+     680: fmul
+     681: fload         35
+     683: fload         27
+     685: fmul
+     686: fsub
+     687: fload         46
+     689: fmul
+     690: fstore        50
+     692: fload         33
+     694: fload         31
+     696: fmul
+     697: fload         35
+     699: fload         28
+     701: fmul
+     702: fsub
+     703: fload         46
+     705: fmul
+     706: fstore        51
+     708: fload         33
+     710: fload         32
+     712: fmul
+     713: fload         35
+     715: fload         29
+     717: fmul
+     718: fsub
+     719: fload         46
+     721: fmul
+     722: fstore        52
+     724: fload         47
+     726: fload         47
+     728: fmul
+     729: fload         48
+     731: fload         48
+     733: fmul
+     734: fadd
+     735: fload         49
+     737: fload         49
+     739: fmul
+     740: fadd
+     741: fstore        40
+     743: fload         40
+     745: f2d
+     746: dconst_0
+     747: dcmpl
+     748: ifeq          763
+     751: dconst_1
+     752: fload         40
+     754: f2d
+     755: invokestatic  #211                // Method java/lang/Math.sqrt:(D)D
+     758: ddiv
+     759: d2f
+     760: goto          764
+     763: fconst_1
+     764: fstore        41
+     766: fload         47
+     768: fload         41
+     770: fmul
+     771: fstore        47
+     773: fload         48
+     775: fload         41
+     777: fmul
+     778: fstore        48
+     780: fload         49
+     782: fload         41
+     784: fmul
+     785: fstore        49
+     787: fload         50
+     789: fload         50
+     791: fmul
+     792: fload         51
+     794: fload         51
+     796: fmul
+     797: fadd
+     798: fload         52
+     800: fload         52
+     802: fmul
+     803: fadd
+     804: fstore        40
+     806: fload         40
+     808: f2d
+     809: dconst_0
+     810: dcmpl
+     811: ifeq          826
+     814: dconst_1
+     815: fload         40
+     817: f2d
+     818: invokestatic  #211                // Method java/lang/Math.sqrt:(D)D
+     821: ddiv
+     822: d2f
+     823: goto          827
+     826: fconst_1
+     827: fstore        41
+     829: fload         50
+     831: fload         41
+     833: fmul
+     834: fstore        50
+     836: fload         51
+     838: fload         41
+     840: fmul
+     841: fstore        51
+     843: fload         52
+     845: fload         41
+     847: fmul
+     848: fstore        52
+     850: fload         39
+     852: fload         48
+     854: fmul
+     855: fload         38
+     857: fload         49
+     859: fmul
+     860: fsub
+     861: fstore        53
+     863: fload         37
+     865: fload         49
+     867: fmul
+     868: fload         39
+     870: fload         47
+     872: fmul
+     873: fsub
+     874: fstore        54
+     876: fload         38
+     878: fload         47
+     880: fmul
+     881: fload         37
+     883: fload         48
+     885: fmul
+     886: fsub
+     887: fstore        55
+     889: fload         50
+     891: fload         53
+     893: fmul
+     894: fload         51
+     896: fload         54
+     898: fmul
+     899: fadd
+     900: fload         52
+     902: fload         55
+     904: fmul
+     905: fadd
+     906: fconst_0
+     907: fcmpg
+     908: ifge          916
+     911: ldc           #212                // float -1.0f
+     913: goto          917
+     916: fconst_1
+     917: fstore        56
+     919: fload         37
+     921: ldc           #213                // float 127.0f
+     923: fmul
+     924: f2i
+     925: sipush        255
+     928: iand
+     929: istore        57
+     931: fload         38
+     933: ldc           #213                // float 127.0f
+     935: fmul
+     936: f2i
+     937: sipush        255
+     940: iand
+     941: istore        58
+     943: fload         39
+     945: ldc           #213                // float 127.0f
+     947: fmul
+     948: f2i
+     949: sipush        255
+     952: iand
+     953: istore        59
+     955: iload         59
+     957: bipush        16
+     959: ishl
+     960: iload         58
+     962: bipush        8
+     964: ishl
+     965: iadd
+     966: iload         57
+     968: iadd
+     969: istore        60
+     971: aload         5
+     973: iload_2
+     974: iconst_0
+     975: aload_0
+     976: getfield      #121                // Field vertexSize:I
+     979: imul
+     980: iadd
+     981: aload_0
+     982: getfield      #139                // Field offsetNormal:I
+     985: iadd
+     986: iload         60
+     988: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+     991: pop
+     992: aload         5
+     994: iload_2
+     995: iconst_1
+     996: aload_0
+     997: getfield      #121                // Field vertexSize:I
+    1000: imul
+    1001: iadd
+    1002: aload_0
+    1003: getfield      #139                // Field offsetNormal:I
+    1006: iadd
+    1007: iload         60
+    1009: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1012: pop
+    1013: aload         5
+    1015: iload_2
+    1016: iconst_2
+    1017: aload_0
+    1018: getfield      #121                // Field vertexSize:I
+    1021: imul
+    1022: iadd
+    1023: aload_0
+    1024: getfield      #139                // Field offsetNormal:I
+    1027: iadd
+    1028: iload         60
+    1030: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1033: pop
+    1034: aload         5
+    1036: iload_2
+    1037: iconst_3
+    1038: aload_0
+    1039: getfield      #121                // Field vertexSize:I
+    1042: imul
+    1043: iadd
+    1044: aload_0
+    1045: getfield      #139                // Field offsetNormal:I
+    1048: iadd
+    1049: iload         60
+    1051: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1054: pop
+    1055: fload         47
+    1057: ldc           #214                // float 32767.0f
+    1059: fmul
+    1060: f2i
+    1061: ldc           #88                 // int 65535
+    1063: iand
+    1064: fload         48
+    1066: ldc           #214                // float 32767.0f
+    1068: fmul
+    1069: f2i
+    1070: ldc           #88                 // int 65535
+    1072: iand
+    1073: bipush        16
+    1075: ishl
+    1076: iadd
+    1077: istore        61
+    1079: fload         49
+    1081: ldc           #214                // float 32767.0f
+    1083: fmul
+    1084: f2i
+    1085: ldc           #88                 // int 65535
+    1087: iand
+    1088: fload         56
+    1090: ldc           #214                // float 32767.0f
+    1092: fmul
+    1093: f2i
+    1094: ldc           #88                 // int 65535
+    1096: iand
+    1097: bipush        16
+    1099: ishl
+    1100: iadd
+    1101: istore        62
+    1103: aload         5
+    1105: iload_2
+    1106: iconst_0
+    1107: aload_0
+    1108: getfield      #121                // Field vertexSize:I
+    1111: imul
+    1112: iadd
+    1113: bipush        10
+    1115: iadd
+    1116: iload         61
+    1118: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1121: pop
+    1122: aload         5
+    1124: iload_2
+    1125: iconst_0
+    1126: aload_0
+    1127: getfield      #121                // Field vertexSize:I
+    1130: imul
+    1131: iadd
+    1132: bipush        10
+    1134: iadd
+    1135: iconst_1
+    1136: iadd
+    1137: iload         62
+    1139: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1142: pop
+    1143: aload         5
+    1145: iload_2
+    1146: iconst_1
+    1147: aload_0
+    1148: getfield      #121                // Field vertexSize:I
+    1151: imul
+    1152: iadd
+    1153: bipush        10
+    1155: iadd
+    1156: iload         61
+    1158: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1161: pop
+    1162: aload         5
+    1164: iload_2
+    1165: iconst_1
+    1166: aload_0
+    1167: getfield      #121                // Field vertexSize:I
+    1170: imul
+    1171: iadd
+    1172: bipush        10
+    1174: iadd
+    1175: iconst_1
+    1176: iadd
+    1177: iload         62
+    1179: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1182: pop
+    1183: aload         5
+    1185: iload_2
+    1186: iconst_2
+    1187: aload_0
+    1188: getfield      #121                // Field vertexSize:I
+    1191: imul
+    1192: iadd
+    1193: bipush        10
+    1195: iadd
+    1196: iload         61
+    1198: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1201: pop
+    1202: aload         5
+    1204: iload_2
+    1205: iconst_2
+    1206: aload_0
+    1207: getfield      #121                // Field vertexSize:I
+    1210: imul
+    1211: iadd
+    1212: bipush        10
+    1214: iadd
+    1215: iconst_1
+    1216: iadd
+    1217: iload         62
+    1219: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1222: pop
+    1223: aload         5
+    1225: iload_2
+    1226: iconst_3
+    1227: aload_0
+    1228: getfield      #121                // Field vertexSize:I
+    1231: imul
+    1232: iadd
+    1233: bipush        10
+    1235: iadd
+    1236: iload         61
+    1238: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1241: pop
+    1242: aload         5
+    1244: iload_2
+    1245: iconst_3
+    1246: aload_0
+    1247: getfield      #121                // Field vertexSize:I
+    1250: imul
+    1251: iadd
+    1252: bipush        10
+    1254: iadd
+    1255: iconst_1
+    1256: iadd
+    1257: iload         62
+    1259: invokevirtual #174                // Method java/nio/IntBuffer.put:(II)Ljava/nio/IntBuffer;
+    1262: pop
+    1263: fload         10
+    1265: fload         15
+    1267: fadd
+    1268: fload         20
+    1270: fadd
+    1271: fload         25
+    1273: fadd
+    1274: ldc           #215                // float 4.0f
+    1276: fdiv
+    1277: fstore        63
+    1279: fload         11
+    1281: fload         16
+    1283: fadd
+    1284: fload         21
+    1286: fadd
+    1287: fload         26
+    1289: fadd
+    1290: ldc           #215                // float 4.0f
+    1292: fdiv
+    1293: fstore        64
+    1295: aload         4
+    1297: iload_2
+    1298: iconst_0
+    1299: aload_0
+    1300: getfield      #121                // Field vertexSize:I
+    1303: imul
+    1304: iadd
+    1305: bipush        8
+    1307: iadd
+    1308: fload         63
+    1310: invokevirtual #218                // Method java/nio/FloatBuffer.put:(IF)Ljava/nio/FloatBuffer;
+    1313: pop
+    1314: aload         4
+    1316: iload_2
+    1317: iconst_0
+    1318: aload_0
+    1319: getfield      #121                // Field vertexSize:I
+    1322: imul
+    1323: iadd
+    1324: bipush        8
+    1326: iadd
+    1327: iconst_1
+    1328: iadd
+    1329: fload         64
+    1331: invokevirtual #218                // Method java/nio/FloatBuffer.put:(IF)Ljava/nio/FloatBuffer;
+    1334: pop
+    1335: aload         4
+    1337: iload_2
+    1338: iconst_1
+    1339: aload_0
+    1340: getfield      #121                // Field vertexSize:I
+    1343: imul
+    1344: iadd
+    1345: bipush        8
+    1347: iadd
+    1348: fload         63
+    1350: invokevirtual #218                // Method java/nio/FloatBuffer.put:(IF)Ljava/nio/FloatBuffer;
+    1353: pop
+    1354: aload         4
+    1356: iload_2
+    1357: iconst_1
+    1358: aload_0
+    1359: getfield      #121                // Field vertexSize:I
+    1362: imul
+    1363: iadd
+    1364: bipush        8
+    1366: iadd
+    1367: iconst_1
+    1368: iadd
+    1369: fload         64
+    1371: invokevirtual #218                // Method java/nio/FloatBuffer.put:(IF)Ljava/nio/FloatBuffer;
+    1374: pop
+    1375: aload         4
+    1377: iload_2
+    1378: iconst_2
+    1379: aload_0
+    1380: getfield      #121                // Field vertexSize:I
+    1383: imul
+    1384: iadd
+    1385: bipush        8
+    1387: iadd
+    1388: fload         63
+    1390: invokevirtual #218                // Method java/nio/FloatBuffer.put:(IF)Ljava/nio/FloatBuffer;
+    1393: pop
+    1394: aload         4
+    1396: iload_2
+    1397: iconst_2
+    1398: aload_0
+    1399: getfield      #121                // Field vertexSize:I
+    1402: imul
+    1403: iadd
+    1404: bipush        8
+    1406: iadd
+    1407: iconst_1
+    1408: iadd
+    1409: fload         64
+    1411: invokevirtual #218                // Method java/nio/FloatBuffer.put:(IF)Ljava/nio/FloatBuffer;
+    1414: pop
+    1415: aload         4
+    1417: iload_2
+    1418: iconst_3
+    1419: aload_0
+    1420: getfield      #121                // Field vertexSize:I
+    1423: imul
+    1424: iadd
+    1425: bipush        8
+    1427: iadd
+    1428: fload         63
+    1430: invokevirtual #218                // Method java/nio/FloatBuffer.put:(IF)Ljava/nio/FloatBuffer;
+    1433: pop
+    1434: aload         4
+    1436: iload_2
+    1437: iconst_3
+    1438: aload_0
+    1439: getfield      #121                // Field vertexSize:I
+    1442: imul
+    1443: iadd
+    1444: bipush        8
+    1446: iadd
+    1447: iconst_1
+    1448: iadd
+    1449: fload         64
+    1451: invokevirtual #218                // Method java/nio/FloatBuffer.put:(IF)Ljava/nio/FloatBuffer;
+    1454: pop
+    1455: return
+
+  public static void calcNormalChunkLayer(buk);
+    Code:
+       0: aload_0
+       1: invokevirtual #115                // Method buk.g:()Lcea;
+       4: invokevirtual #125                // Method cea.b:()Z
+       7: ifeq          74
+      10: aload_0
+      11: getfield      #159                // Field buk.j:I
+      14: bipush        7
+      16: if_icmpne     74
+      19: aload_0
+      20: getfield      #153                // Field buk.f:I
+      23: iconst_4
+      24: irem
+      25: ifne          74
+      28: aload_0
+      29: getfield      #36                 // Field buk.sVertexBuilder:Lnet/optifine/shaders/SVertexBuilder;
+      32: astore_1
+      33: aload_1
+      34: pop
+      35: aload_0
+      36: invokestatic  #155                // Method endSetVertexFormat:(Lbuk;)V
+      39: aload_0
+      40: getfield      #153                // Field buk.f:I
+      43: aload_1
+      44: getfield      #121                // Field vertexSize:I
+      47: imul
+      48: istore_2
+      49: iconst_0
+      50: istore_3
+      51: iload_3
+      52: iload_2
+      53: if_icmpge     74
+      56: aload_1
+      57: aload_0
+      58: iload_3
+      59: invokevirtual #165                // Method calcNormal:(Lbuk;I)V
+      62: iload_3
+      63: aload_1
+      64: getfield      #121                // Field vertexSize:I
+      67: iconst_4
+      68: imul
+      69: iadd
+      70: istore_3
+      71: goto          51
+      74: return
+
+  public static void drawArrays(int, int, int, buk);
+    Code:
+       0: iload_2
+       1: ifeq          157
+       4: aload_3
+       5: invokevirtual #115                // Method buk.g:()Lcea;
+       8: astore        4
+      10: aload         4
+      12: invokevirtual #119                // Method cea.g:()I
+      15: istore        5
+      17: iload         5
+      19: bipush        56
+      21: if_icmpne     151
+      24: aload_3
+      25: invokevirtual #286                // Method buk.f:()Ljava/nio/ByteBuffer;
+      28: astore        6
+      30: aload         6
+      32: bipush        32
+      34: invokevirtual #290                // Method java/nio/ByteBuffer.position:(I)Ljava/nio/Buffer;
+      37: pop
+      38: getstatic     #295                // Field net/optifine/shaders/Shaders.midTexCoordAttrib:I
+      41: iconst_2
+      42: sipush        5126
+      45: iconst_0
+      46: iload         5
+      48: aload         6
+      50: invokestatic  #301                // Method org/lwjgl/opengl/GL20.glVertexAttribPointer:(IIIZILjava/nio/ByteBuffer;)V
+      53: aload         6
+      55: bipush        40
+      57: invokevirtual #290                // Method java/nio/ByteBuffer.position:(I)Ljava/nio/Buffer;
+      60: pop
+      61: getstatic     #304                // Field net/optifine/shaders/Shaders.tangentAttrib:I
+      64: iconst_4
+      65: sipush        5122
+      68: iconst_0
+      69: iload         5
+      71: aload         6
+      73: invokestatic  #301                // Method org/lwjgl/opengl/GL20.glVertexAttribPointer:(IIIZILjava/nio/ByteBuffer;)V
+      76: aload         6
+      78: bipush        48
+      80: invokevirtual #290                // Method java/nio/ByteBuffer.position:(I)Ljava/nio/Buffer;
+      83: pop
+      84: getstatic     #307                // Field net/optifine/shaders/Shaders.entityAttrib:I
+      87: iconst_3
+      88: sipush        5122
+      91: iconst_0
+      92: iload         5
+      94: aload         6
+      96: invokestatic  #301                // Method org/lwjgl/opengl/GL20.glVertexAttribPointer:(IIIZILjava/nio/ByteBuffer;)V
+      99: aload         6
+     101: iconst_0
+     102: invokevirtual #290                // Method java/nio/ByteBuffer.position:(I)Ljava/nio/Buffer;
+     105: pop
+     106: getstatic     #295                // Field net/optifine/shaders/Shaders.midTexCoordAttrib:I
+     109: invokestatic  #311                // Method org/lwjgl/opengl/GL20.glEnableVertexAttribArray:(I)V
+     112: getstatic     #304                // Field net/optifine/shaders/Shaders.tangentAttrib:I
+     115: invokestatic  #311                // Method org/lwjgl/opengl/GL20.glEnableVertexAttribArray:(I)V
+     118: getstatic     #307                // Field net/optifine/shaders/Shaders.entityAttrib:I
+     121: invokestatic  #311                // Method org/lwjgl/opengl/GL20.glEnableVertexAttribArray:(I)V
+     124: iload_0
+     125: iload_1
+     126: iload_2
+     127: invokestatic  #316                // Method bus.f:(III)V
+     130: getstatic     #295                // Field net/optifine/shaders/Shaders.midTexCoordAttrib:I
+     133: invokestatic  #319                // Method org/lwjgl/opengl/GL20.glDisableVertexAttribArray:(I)V
+     136: getstatic     #304                // Field net/optifine/shaders/Shaders.tangentAttrib:I
+     139: invokestatic  #319                // Method org/lwjgl/opengl/GL20.glDisableVertexAttribArray:(I)V
+     142: getstatic     #307                // Field net/optifine/shaders/Shaders.entityAttrib:I
+     145: invokestatic  #319                // Method org/lwjgl/opengl/GL20.glDisableVertexAttribArray:(I)V
+     148: goto          157
+     151: iload_0
+     152: iload_1
+     153: iload_2
+     154: invokestatic  #316                // Method bus.f:(III)V
+     157: return
+}

@@ -1,0 +1,89 @@
+=== extra.javap.txt:9-49 ===
+9:   public static java.lang.reflect.Field findField(java.lang.Class<?>, java.lang.String...);
+10:     Code:
+11:          0: aconst_null
+12:          1: astore_2
+13:          2: aload_1
+14:          3: astore_3
+15:          4: aload_3
+16:          5: arraylength
+17:          6: istore        4
+18:          8: iconst_0
+19:          9: istore        5
+20:         11: iload         5
+21:         13: iload         4
+22:         15: if_icmpge     52
+23:         18: aload_3
+24:         19: iload         5
+25:         21: aaload
+26:         22: astore        6
+27:         24: aload_0
+28:         25: aload         6
+29:         27: invokevirtual #45                 // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+30:         30: astore        7
+31:         32: aload         7
+32:         34: iconst_1
+33:         35: invokevirtual #51                 // Method java/lang/reflect/Field.setAccessible:(Z)V
+34:         38: aload         7
+35:         40: areturn
+36:         41: astore        7
+37:         43: aload         7
+38:         45: astore_2
+39:         46: iinc          5, 1
+40:         49: goto          11
+41:         52: new           #10                 // class net/minecraftforge/fml/relauncher/ReflectionHelper$UnableToFindFieldException
+42:         55: dup
+43:         56: aload_1
+44:         57: aload_2
+45:         58: invokespecial #56                 // Method net/minecraftforge/fml/relauncher/ReflectionHelper$UnableToFindFieldException."<init>":([Ljava/lang/String;Ljava/lang/Exception;)V
+46:         61: athrow
+47:       Exception table:
+48:          from    to  target type
+49:             24    40    41   Class java/lang/Exception
+
+=== extra.javap.txt:1549-1571 ===
+1549:       1478: invokevirtual #389                // Method pl/asie/patchy/TransformerHandler.add:(Lpl/asie/patchy/TransformerFunction;[Ljava/lang/String;)V
+1550:       1481: getstatic     #336                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+1551:       1484: getfield      #758                // Field pl/asie/foamfix/shared/FoamFixConfig.clClearCachesOnUnload:Z
+1552:       1487: ifeq          1518
+1553:       1490: getstatic     #307                // Field patchy:Lpl/asie/patchy/Patchy;
+1554:       1493: ldc_w         #760                // String clearCachesOnUnload_v2
+1555:       1496: invokevirtual #370                // Method pl/asie/patchy/Patchy.addTransformerId:(Ljava/lang/String;)V
+1556:       1499: aload_1
+1557:       1500: invokedynamic #765,  0            // InvokeDynamic #20:apply:()Lpl/asie/patchy/TransformerFunction;
+1558:       1505: iconst_1
+1559:       1506: anewarray     #111                // class java/lang/String
+1560:       1509: dup
+1561:       1510: iconst_0
+1562:       1511: ldc_w         #767                // String net.minecraftforge.client.model.animation.AnimationModelBase
+1563:       1514: aastore
+1564:       1515: invokevirtual #389                // Method pl/asie/patchy/TransformerHandler.add:(Lpl/asie/patchy/TransformerFunction;[Ljava/lang/String;)V
+1565:       1518: getstatic     #307                // Field patchy:Lpl/asie/patchy/Patchy;
+1566:       1521: ldc_w         #769                // String modelResourceLocationFastConstruct_v1
+1567:       1524: invokevirtual #370                // Method pl/asie/patchy/Patchy.addTransformerId:(Ljava/lang/String;)V
+1568:       1527: aload_1
+1569:       1528: invokedynamic #774,  0            // InvokeDynamic #21:apply:()Lpl/asie/patchy/TransformerFunction;
+1570:       1533: iconst_1
+1571:       1534: anewarray     #111                // class java/lang/String
+
+=== extra.javap.txt:1656-1675 ===
+1656:       1706: getstatic     #336                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+1657:       1709: getfield      #799                // Field pl/asie/foamfix/shared/FoamFixConfig.clModelLoaderCleanup:Z
+1658:       1712: ifeq          1745
+1659:       1715: getstatic     #307                // Field patchy:Lpl/asie/patchy/Patchy;
+1660:       1718: ldc_w         #801                // String modelLoaderCleanup_v1
+1661:       1721: invokevirtual #370                // Method pl/asie/patchy/Patchy.addTransformerId:(Ljava/lang/String;)V
+1662:       1724: aload_1
+1663:       1725: new           #803                // class pl/asie/foamfix/coremod/patches/ModelLoaderCleanupPatch
+1664:       1728: dup
+1665:       1729: invokespecial #804                // Method pl/asie/foamfix/coremod/patches/ModelLoaderCleanupPatch."<init>":()V
+1666:       1732: iconst_1
+1667:       1733: anewarray     #111                // class java/lang/String
+1668:       1736: dup
+1669:       1737: iconst_0
+1670:       1738: ldc_w         #806                // String net.minecraft.client.renderer.block.model.ModelManager
+1671:       1741: aastore
+1672:       1742: invokevirtual #389                // Method pl/asie/patchy/TransformerHandler.add:(Lpl/asie/patchy/TransformerFunction;[Ljava/lang/String;)V
+1673:       1745: return
+1674:       Exception table:
+1675:          from    to  target type

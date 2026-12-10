@@ -1,0 +1,160 @@
+Source JAR: instance\game\mods\CustomMainMenu-MC1.12.2-2.0.9.1.jar
+Class input: lumien.custommainmenu.CustomMainMenu
+Command options: javap -c -p -s
+
+Compiled from "CustomMainMenu.java"
+public class lumien.custommainmenu.CustomMainMenu {
+  public static final java.lang.String MOD_ID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MOD_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MOD_VERSION;
+    descriptor: Ljava/lang/String;
+
+  public static lumien.custommainmenu.CustomMainMenu INSTANCE;
+    descriptor: Llumien/custommainmenu/CustomMainMenu;
+
+  public static lumien.custommainmenu.handler.CMMEventHandler EVENT_HANDLER;
+    descriptor: Llumien/custommainmenu/handler/CMMEventHandler;
+
+  private lumien.custommainmenu.configuration.ConfigurationLoader configLoader;
+    descriptor: Llumien/custommainmenu/configuration/ConfigurationLoader;
+
+  public lumien.custommainmenu.configuration.Config config;
+    descriptor: Llumien/custommainmenu/configuration/Config;
+
+  public org.apache.logging.log4j.Logger logger;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public java.io.File configFolder;
+    descriptor: Ljava/io/File;
+
+  static net.minecraft.util.ResourceLocation transparentTexture;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  public lumien.custommainmenu.CustomMainMenu();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #51                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void bindTransparent();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #59                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #63                 // Field net/minecraft/client/Minecraft.field_71446_o:Lnet/minecraft/client/renderer/texture/TextureManager;
+       6: getstatic     #65                 // Field transparentTexture:Lnet/minecraft/util/ResourceLocation;
+       9: invokevirtual #71                 // Method net/minecraft/client/renderer/texture/TextureManager.func_110577_a:(Lnet/minecraft/util/ResourceLocation;)V
+      12: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #82                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModConfigurationDirectory:()Ljava/io/File;
+       5: putfield      #84                 // Field configFolder:Ljava/io/File;
+       8: aload_0
+       9: new           #86                 // class lumien/custommainmenu/configuration/Config
+      12: dup
+      13: invokespecial #87                 // Method lumien/custommainmenu/configuration/Config."<init>":()V
+      16: putfield      #89                 // Field config:Llumien/custommainmenu/configuration/Config;
+      19: new           #91                 // class net/minecraft/util/ResourceLocation
+      22: dup
+      23: ldc           #93                 // String custommainmenu:textures/gui/transparent.png
+      25: invokespecial #96                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+      28: putstatic     #65                 // Field transparentTexture:Lnet/minecraft/util/ResourceLocation;
+      31: new           #98                 // class lumien/custommainmenu/handler/CMMEventHandler
+      34: dup
+      35: invokespecial #99                 // Method lumien/custommainmenu/handler/CMMEventHandler."<init>":()V
+      38: putstatic     #101                // Field EVENT_HANDLER:Llumien/custommainmenu/handler/CMMEventHandler;
+      41: getstatic     #107                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      44: getstatic     #101                // Field EVENT_HANDLER:Llumien/custommainmenu/handler/CMMEventHandler;
+      47: invokevirtual #113                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+      50: invokestatic  #119                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+      53: invokevirtual #123                // Method net/minecraftforge/fml/common/FMLCommonHandler.bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      56: getstatic     #101                // Field EVENT_HANDLER:Llumien/custommainmenu/handler/CMMEventHandler;
+      59: invokevirtual #113                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+      62: aload_0
+      63: aload_1
+      64: invokevirtual #127                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModLog:()Lorg/apache/logging/log4j/Logger;
+      67: putfield      #129                // Field logger:Lorg/apache/logging/log4j/Logger;
+      70: aload_0
+      71: new           #131                // class lumien/custommainmenu/configuration/ConfigurationLoader
+      74: dup
+      75: aload_0
+      76: getfield      #89                 // Field config:Llumien/custommainmenu/configuration/Config;
+      79: invokespecial #134                // Method lumien/custommainmenu/configuration/ConfigurationLoader."<init>":(Llumien/custommainmenu/configuration/Config;)V
+      82: putfield      #136                // Field configLoader:Llumien/custommainmenu/configuration/ConfigurationLoader;
+      85: aload_0
+      86: getfield      #136                // Field configLoader:Llumien/custommainmenu/configuration/ConfigurationLoader;
+      89: invokevirtual #139                // Method lumien/custommainmenu/configuration/ConfigurationLoader.load:()V
+      92: goto          119
+      95: astore_2
+      96: aload_0
+      97: getfield      #129                // Field logger:Lorg/apache/logging/log4j/Logger;
+     100: getstatic     #145                // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+     103: ldc           #147                // String Error while loading config file. Will have to crash here :(.
+     105: invokeinterface #153,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     110: new           #155                // class java/lang/RuntimeException
+     113: dup
+     114: aload_2
+     115: invokespecial #158                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+     118: athrow
+     119: return
+    Exception table:
+       from    to  target type
+          85    92    95   Class java/lang/Exception
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+       0: return
+
+  public void reload();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #89                 // Field config:Llumien/custommainmenu/configuration/Config;
+       4: astore_1
+       5: aload_0
+       6: new           #86                 // class lumien/custommainmenu/configuration/Config
+       9: dup
+      10: invokespecial #87                 // Method lumien/custommainmenu/configuration/Config."<init>":()V
+      13: putfield      #89                 // Field config:Llumien/custommainmenu/configuration/Config;
+      16: aload_0
+      17: new           #131                // class lumien/custommainmenu/configuration/ConfigurationLoader
+      20: dup
+      21: aload_0
+      22: getfield      #89                 // Field config:Llumien/custommainmenu/configuration/Config;
+      25: invokespecial #134                // Method lumien/custommainmenu/configuration/ConfigurationLoader."<init>":(Llumien/custommainmenu/configuration/Config;)V
+      28: putfield      #136                // Field configLoader:Llumien/custommainmenu/configuration/ConfigurationLoader;
+      31: aload_0
+      32: getfield      #136                // Field configLoader:Llumien/custommainmenu/configuration/ConfigurationLoader;
+      35: invokevirtual #139                // Method lumien/custommainmenu/configuration/ConfigurationLoader.load:()V
+      38: getstatic     #101                // Field EVENT_HANDLER:Llumien/custommainmenu/handler/CMMEventHandler;
+      41: ldc2_w        #167                // long -1l
+      44: putfield      #172                // Field lumien/custommainmenu/handler/CMMEventHandler.displayMs:J
+      47: goto          83
+      50: astore_2
+      51: aload_2
+      52: invokevirtual #175                // Method java/lang/Exception.printStackTrace:()V
+      55: getstatic     #101                // Field EVENT_HANDLER:Llumien/custommainmenu/handler/CMMEventHandler;
+      58: invokestatic  #181                // Method java/lang/System.currentTimeMillis:()J
+      61: putfield      #172                // Field lumien/custommainmenu/handler/CMMEventHandler.displayMs:J
+      64: aload_0
+      65: getfield      #129                // Field logger:Lorg/apache/logging/log4j/Logger;
+      68: getstatic     #145                // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+      71: ldc           #183                // String Error while loading new config file, trying to keep the old one loaded.
+      73: invokeinterface #153,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+      78: aload_0
+      79: aload_1
+      80: putfield      #89                 // Field config:Llumien/custommainmenu/configuration/Config;
+      83: return
+    Exception table:
+       from    to  target type
+          31    47    50   Class java/lang/Exception
+}

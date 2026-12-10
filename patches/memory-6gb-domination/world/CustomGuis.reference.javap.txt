@@ -1,0 +1,597 @@
+Compiled from "CustomGuis.java"
+public class net.optifine.CustomGuis {
+  private static net.minecraft.client.Minecraft mc;
+    descriptor: Lnet/minecraft/client/Minecraft;
+
+  private static net.optifine.override.PlayerControllerOF playerControllerOF;
+    descriptor: Lnet/optifine/override/PlayerControllerOF;
+
+  private static net.optifine.CustomGuiProperties[][] guiProperties;
+    descriptor: [[Lnet/optifine/CustomGuiProperties;
+
+  public static boolean isChristmas;
+    descriptor: Z
+
+  public net.optifine.CustomGuis();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static net.minecraft.util.ResourceLocation getTextureLocation(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+    Code:
+       0: getstatic     #28                 // Field guiProperties:[[Lnet/optifine/CustomGuiProperties;
+       3: ifnonnull     8
+       6: aload_0
+       7: areturn
+       8: getstatic     #30                 // Field mc:Lnet/minecraft/client/Minecraft;
+      11: getfield      #36                 // Field net/minecraft/client/Minecraft.field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+      14: astore_1
+      15: aload_1
+      16: instanceof    #38                 // class net/minecraft/client/gui/inventory/GuiContainer
+      19: ifne          24
+      22: aload_0
+      23: areturn
+      24: aload_0
+      25: invokevirtual #46                 // Method net/minecraft/util/ResourceLocation.func_110624_b:()Ljava/lang/String;
+      28: ldc           #48                 // String minecraft
+      30: invokevirtual #54                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      33: ifeq          48
+      36: aload_0
+      37: invokevirtual #57                 // Method net/minecraft/util/ResourceLocation.func_110623_a:()Ljava/lang/String;
+      40: ldc           #59                 // String textures/gui/
+      42: invokevirtual #63                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      45: ifne          50
+      48: aload_0
+      49: areturn
+      50: getstatic     #65                 // Field playerControllerOF:Lnet/optifine/override/PlayerControllerOF;
+      53: ifnonnull     58
+      56: aload_0
+      57: areturn
+      58: getstatic     #30                 // Field mc:Lnet/minecraft/client/Minecraft;
+      61: getfield      #69                 // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+      64: astore_2
+      65: aload_2
+      66: ifnonnull     71
+      69: aload_0
+      70: areturn
+      71: aload_1
+      72: instanceof    #73                 // class net/minecraft/client/gui/inventory/GuiContainerCreative
+      75: ifeq          97
+      78: getstatic     #77                 // Field net/optifine/CustomGuiProperties$EnumContainer.CREATIVE:Lnet/optifine/CustomGuiProperties$EnumContainer;
+      81: getstatic     #30                 // Field mc:Lnet/minecraft/client/Minecraft;
+      84: getfield      #81                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+      87: invokevirtual #87                 // Method net/minecraft/client/entity/EntityPlayerSP.func_180425_c:()Lnet/minecraft/util/math/BlockPos;
+      90: aload_2
+      91: aload_0
+      92: aload_1
+      93: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+      96: areturn
+      97: aload_1
+      98: instanceof    #93                 // class net/minecraft/client/gui/inventory/GuiInventory
+     101: ifeq          123
+     104: getstatic     #96                 // Field net/optifine/CustomGuiProperties$EnumContainer.INVENTORY:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     107: getstatic     #30                 // Field mc:Lnet/minecraft/client/Minecraft;
+     110: getfield      #81                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     113: invokevirtual #87                 // Method net/minecraft/client/entity/EntityPlayerSP.func_180425_c:()Lnet/minecraft/util/math/BlockPos;
+     116: aload_2
+     117: aload_0
+     118: aload_1
+     119: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     122: areturn
+     123: getstatic     #65                 // Field playerControllerOF:Lnet/optifine/override/PlayerControllerOF;
+     126: invokevirtual #101                // Method net/optifine/override/PlayerControllerOF.getLastClickBlockPos:()Lnet/minecraft/util/math/BlockPos;
+     129: astore_3
+     130: aload_3
+     131: ifnull        314
+     134: aload_1
+     135: instanceof    #103                // class net/minecraft/client/gui/GuiRepair
+     138: ifeq          152
+     141: getstatic     #106                // Field net/optifine/CustomGuiProperties$EnumContainer.ANVIL:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     144: aload_3
+     145: aload_2
+     146: aload_0
+     147: aload_1
+     148: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     151: areturn
+     152: aload_1
+     153: instanceof    #110                // class net/minecraft/client/gui/inventory/GuiBeacon
+     156: ifeq          170
+     159: getstatic     #113                // Field net/optifine/CustomGuiProperties$EnumContainer.BEACON:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     162: aload_3
+     163: aload_2
+     164: aload_0
+     165: aload_1
+     166: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     169: areturn
+     170: aload_1
+     171: instanceof    #115                // class net/minecraft/client/gui/inventory/GuiBrewingStand
+     174: ifeq          188
+     177: getstatic     #118                // Field net/optifine/CustomGuiProperties$EnumContainer.BREWING_STAND:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     180: aload_3
+     181: aload_2
+     182: aload_0
+     183: aload_1
+     184: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     187: areturn
+     188: aload_1
+     189: instanceof    #120                // class net/minecraft/client/gui/inventory/GuiChest
+     192: ifeq          206
+     195: getstatic     #123                // Field net/optifine/CustomGuiProperties$EnumContainer.CHEST:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     198: aload_3
+     199: aload_2
+     200: aload_0
+     201: aload_1
+     202: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     205: areturn
+     206: aload_1
+     207: instanceof    #125                // class net/minecraft/client/gui/inventory/GuiCrafting
+     210: ifeq          224
+     213: getstatic     #128                // Field net/optifine/CustomGuiProperties$EnumContainer.CRAFTING:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     216: aload_3
+     217: aload_2
+     218: aload_0
+     219: aload_1
+     220: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     223: areturn
+     224: aload_1
+     225: instanceof    #130                // class net/minecraft/client/gui/inventory/GuiDispenser
+     228: ifeq          242
+     231: getstatic     #133                // Field net/optifine/CustomGuiProperties$EnumContainer.DISPENSER:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     234: aload_3
+     235: aload_2
+     236: aload_0
+     237: aload_1
+     238: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     241: areturn
+     242: aload_1
+     243: instanceof    #135                // class net/minecraft/client/gui/GuiEnchantment
+     246: ifeq          260
+     249: getstatic     #138                // Field net/optifine/CustomGuiProperties$EnumContainer.ENCHANTMENT:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     252: aload_3
+     253: aload_2
+     254: aload_0
+     255: aload_1
+     256: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     259: areturn
+     260: aload_1
+     261: instanceof    #140                // class net/minecraft/client/gui/inventory/GuiFurnace
+     264: ifeq          278
+     267: getstatic     #143                // Field net/optifine/CustomGuiProperties$EnumContainer.FURNACE:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     270: aload_3
+     271: aload_2
+     272: aload_0
+     273: aload_1
+     274: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     277: areturn
+     278: aload_1
+     279: instanceof    #145                // class net/minecraft/client/gui/GuiHopper
+     282: ifeq          296
+     285: getstatic     #148                // Field net/optifine/CustomGuiProperties$EnumContainer.HOPPER:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     288: aload_3
+     289: aload_2
+     290: aload_0
+     291: aload_1
+     292: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     295: areturn
+     296: aload_1
+     297: instanceof    #150                // class net/minecraft/client/gui/inventory/GuiShulkerBox
+     300: ifeq          314
+     303: getstatic     #153                // Field net/optifine/CustomGuiProperties$EnumContainer.SHULKER_BOX:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     306: aload_3
+     307: aload_2
+     308: aload_0
+     309: aload_1
+     310: invokestatic  #91                 // Method getTexturePos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+     313: areturn
+     314: getstatic     #65                 // Field playerControllerOF:Lnet/optifine/override/PlayerControllerOF;
+     317: invokevirtual #157                // Method net/optifine/override/PlayerControllerOF.getLastClickEntity:()Lnet/minecraft/entity/Entity;
+     320: astore        4
+     322: aload         4
+     324: ifnull        363
+     327: aload_1
+     328: instanceof    #159                // class net/minecraft/client/gui/inventory/GuiScreenHorseInventory
+     331: ifeq          345
+     334: getstatic     #162                // Field net/optifine/CustomGuiProperties$EnumContainer.HORSE:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     337: aload         4
+     339: aload_2
+     340: aload_0
+     341: invokestatic  #166                // Method getTextureEntity:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/entity/Entity;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+     344: areturn
+     345: aload_1
+     346: instanceof    #170                // class net/minecraft/client/gui/GuiMerchant
+     349: ifeq          363
+     352: getstatic     #173                // Field net/optifine/CustomGuiProperties$EnumContainer.VILLAGER:Lnet/optifine/CustomGuiProperties$EnumContainer;
+     355: aload         4
+     357: aload_2
+     358: aload_0
+     359: invokestatic  #166                // Method getTextureEntity:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/entity/Entity;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+     362: areturn
+     363: aload_0
+     364: areturn
+
+  private static net.minecraft.util.ResourceLocation getTexturePos(net.optifine.CustomGuiProperties$EnumContainer, net.minecraft.util.math.BlockPos, net.minecraft.world.IBlockAccess, net.minecraft.util.ResourceLocation, net.minecraft.client.gui.GuiScreen);
+    descriptor: (Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/gui/GuiScreen;)Lnet/minecraft/util/ResourceLocation;
+    Code:
+       0: getstatic     #28                 // Field guiProperties:[[Lnet/optifine/CustomGuiProperties;
+       3: aload_0
+       4: invokevirtual #186                // Method net/optifine/CustomGuiProperties$EnumContainer.ordinal:()I
+       7: aaload
+       8: astore        5
+      10: aload         5
+      12: ifnonnull     17
+      15: aload_3
+      16: areturn
+      17: iconst_0
+      18: istore        6
+      20: iload         6
+      22: aload         5
+      24: arraylength
+      25: if_icmpge     64
+      28: aload         5
+      30: iload         6
+      32: aaload
+      33: astore        7
+      35: aload         7
+      37: aload_0
+      38: aload_1
+      39: aload_2
+      40: aload         4
+      42: invokevirtual #192                // Method net/optifine/CustomGuiProperties.matchesPos:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/gui/GuiScreen;)Z
+      45: ifne          51
+      48: goto          58
+      51: aload         7
+      53: aload_3
+      54: invokevirtual #194                // Method net/optifine/CustomGuiProperties.getTextureLocation:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+      57: areturn
+      58: iinc          6, 1
+      61: goto          20
+      64: aload_3
+      65: areturn
+
+  private static net.minecraft.util.ResourceLocation getTextureEntity(net.optifine.CustomGuiProperties$EnumContainer, net.minecraft.entity.Entity, net.minecraft.world.IBlockAccess, net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/entity/Entity;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+    Code:
+       0: getstatic     #28                 // Field guiProperties:[[Lnet/optifine/CustomGuiProperties;
+       3: aload_0
+       4: invokevirtual #186                // Method net/optifine/CustomGuiProperties$EnumContainer.ordinal:()I
+       7: aaload
+       8: astore        4
+      10: aload         4
+      12: ifnonnull     17
+      15: aload_3
+      16: areturn
+      17: iconst_0
+      18: istore        5
+      20: iload         5
+      22: aload         4
+      24: arraylength
+      25: if_icmpge     59
+      28: aload         4
+      30: iload         5
+      32: aaload
+      33: astore        6
+      35: aload         6
+      37: aload_0
+      38: aload_1
+      39: aload_2
+      40: invokevirtual #205                // Method net/optifine/CustomGuiProperties.matchesEntity:(Lnet/optifine/CustomGuiProperties$EnumContainer;Lnet/minecraft/entity/Entity;Lnet/minecraft/world/IBlockAccess;)Z
+      43: ifeq          53
+      46: aload         6
+      48: aload_3
+      49: invokevirtual #194                // Method net/optifine/CustomGuiProperties.getTextureLocation:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+      52: areturn
+      53: iinc          5, 1
+      56: goto          20
+      59: aload_3
+      60: areturn
+
+  public static void update();
+    descriptor: ()V
+    Code:
+       0: aconst_null
+       1: checkcast     #207                // class "[[Lnet/optifine/CustomGuiProperties;"
+       4: putstatic     #28                 // Field guiProperties:[[Lnet/optifine/CustomGuiProperties;
+       7: invokestatic  #213                // Method Config.isCustomGuis:()Z
+      10: ifne          14
+      13: return
+      14: new           #215                // class java/util/ArrayList
+      17: dup
+      18: invokespecial #216                // Method java/util/ArrayList."<init>":()V
+      21: astore_0
+      22: invokestatic  #220                // Method Config.getResourcePacks:()[Lnet/minecraft/client/resources/IResourcePack;
+      25: astore_1
+      26: aload_1
+      27: arraylength
+      28: iconst_1
+      29: isub
+      30: istore_2
+      31: iload_2
+      32: iflt          50
+      35: aload_1
+      36: iload_2
+      37: aaload
+      38: astore_3
+      39: aload_3
+      40: aload_0
+      41: invokestatic  #227                // Method update:(Lnet/minecraft/client/resources/IResourcePack;Ljava/util/List;)V
+      44: iinc          2, -1
+      47: goto          31
+      50: aload_0
+      51: invokestatic  #231                // Method propertyListToArray:(Ljava/util/List;)[[Lnet/optifine/CustomGuiProperties;
+      54: putstatic     #28                 // Field guiProperties:[[Lnet/optifine/CustomGuiProperties;
+      57: return
+
+  private static net.optifine.CustomGuiProperties[][] propertyListToArray(java.util.List<java.util.List<net.optifine.CustomGuiProperties>>);
+    descriptor: (Ljava/util/List;)[[Lnet/optifine/CustomGuiProperties;
+    Code:
+       0: aload_0
+       1: invokeinterface #241,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       6: ifeq          14
+       9: aconst_null
+      10: checkcast     #207                // class "[[Lnet/optifine/CustomGuiProperties;"
+      13: areturn
+      14: invokestatic  #245                // Method net/optifine/CustomGuiProperties$EnumContainer.values:()[Lnet/optifine/CustomGuiProperties$EnumContainer;
+      17: arraylength
+      18: anewarray     #188                // class "[Lnet/optifine/CustomGuiProperties;"
+      21: astore_1
+      22: iconst_0
+      23: istore_2
+      24: iload_2
+      25: aload_1
+      26: arraylength
+      27: if_icmpge     95
+      30: aload_0
+      31: invokeinterface #248,  1          // InterfaceMethod java/util/List.size:()I
+      36: iload_2
+      37: if_icmpgt     43
+      40: goto          89
+      43: aload_0
+      44: iload_2
+      45: invokeinterface #252,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      50: checkcast     #222                // class java/util/List
+      53: astore_3
+      54: aload_3
+      55: ifnonnull     61
+      58: goto          89
+      61: aload_3
+      62: aload_3
+      63: invokeinterface #248,  1          // InterfaceMethod java/util/List.size:()I
+      68: anewarray     #9                  // class net/optifine/CustomGuiProperties
+      71: invokeinterface #256,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+      76: checkcast     #188                // class "[Lnet/optifine/CustomGuiProperties;"
+      79: checkcast     #188                // class "[Lnet/optifine/CustomGuiProperties;"
+      82: astore        4
+      84: aload_1
+      85: iload_2
+      86: aload         4
+      88: aastore
+      89: iinc          2, 1
+      92: goto          24
+      95: aload_1
+      96: areturn
+
+  private static void update(net.minecraft.client.resources.IResourcePack, java.util.List<java.util.List<net.optifine.CustomGuiProperties>>);
+    descriptor: (Lnet/minecraft/client/resources/IResourcePack;Ljava/util/List;)V
+    Code:
+       0: aload_0
+       1: ldc_w         #267                // String optifine/gui/container/
+       4: ldc_w         #269                // String .properties
+       7: aconst_null
+       8: invokestatic  #275                // Method net/optifine/util/ResUtils.collectFiles:(Lnet/minecraft/client/resources/IResourcePack;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)[Ljava/lang/String;
+      11: astore_2
+      12: aload_2
+      13: invokestatic  #281                // Method java/util/Arrays.sort:([Ljava/lang/Object;)V
+      16: iconst_0
+      17: istore_3
+      18: iload_3
+      19: aload_2
+      20: arraylength
+      21: if_icmpge     207
+      24: aload_2
+      25: iload_3
+      26: aaload
+      27: astore        4
+      29: new           #285                // class java/lang/StringBuilder
+      32: dup
+      33: invokespecial #286                // Method java/lang/StringBuilder."<init>":()V
+      36: ldc_w         #288                // String CustomGuis:
+      39: invokevirtual #292                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      42: aload         4
+      44: invokevirtual #292                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      47: invokevirtual #295                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      50: invokestatic  #299                // Method Config.dbg:(Ljava/lang/String;)V
+      53: new           #42                 // class net/minecraft/util/ResourceLocation
+      56: dup
+      57: aload         4
+      59: invokespecial #301                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+      62: astore        5
+      64: aload_0
+      65: aload         5
+      67: invokeinterface #307,  2          // InterfaceMethod net/minecraft/client/resources/IResourcePack.func_110590_a:(Lnet/minecraft/util/ResourceLocation;)Ljava/io/InputStream;
+      72: astore        6
+      74: aload         6
+      76: ifnonnull     106
+      79: new           #285                // class java/lang/StringBuilder
+      82: dup
+      83: invokespecial #286                // Method java/lang/StringBuilder."<init>":()V
+      86: ldc_w         #309                // String CustomGuis file not found:
+      89: invokevirtual #292                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      92: aload         4
+      94: invokevirtual #292                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      97: invokevirtual #295                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     100: invokestatic  #312                // Method Config.warn:(Ljava/lang/String;)V
+     103: goto          201
+     106: new           #316                // class net/optifine/util/PropertiesOrdered
+     109: dup
+     110: invokespecial #317                // Method net/optifine/util/PropertiesOrdered."<init>":()V
+     113: astore        7
+     115: aload         7
+     117: aload         6
+     119: invokevirtual #323                // Method java/util/Properties.load:(Ljava/io/InputStream;)V
+     122: aload         6
+     124: invokevirtual #326                // Method java/io/InputStream.close:()V
+     127: new           #9                  // class net/optifine/CustomGuiProperties
+     130: dup
+     131: aload         7
+     133: aload         4
+     135: invokespecial #329                // Method net/optifine/CustomGuiProperties."<init>":(Ljava/util/Properties;Ljava/lang/String;)V
+     138: astore        8
+     140: aload         8
+     142: aload         4
+     144: invokevirtual #332                // Method net/optifine/CustomGuiProperties.isValid:(Ljava/lang/String;)Z
+     147: ifne          153
+     150: goto          201
+     153: aload         8
+     155: aload_1
+     156: invokestatic  #336                // Method addToList:(Lnet/optifine/CustomGuiProperties;Ljava/util/List;)V
+     159: goto          201
+     162: astore        5
+     164: new           #285                // class java/lang/StringBuilder
+     167: dup
+     168: invokespecial #286                // Method java/lang/StringBuilder."<init>":()V
+     171: ldc_w         #309                // String CustomGuis file not found:
+     174: invokevirtual #292                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     177: aload         4
+     179: invokevirtual #292                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     182: invokevirtual #295                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     185: invokestatic  #312                // Method Config.warn:(Ljava/lang/String;)V
+     188: goto          201
+     191: astore        5
+     193: aload         5
+     195: invokevirtual #339                // Method java/lang/Exception.printStackTrace:()V
+     198: goto          201
+     201: iinc          3, 1
+     204: goto          18
+     207: return
+    Exception table:
+       from    to  target type
+          53   103   162   Class java/io/FileNotFoundException
+         106   150   162   Class java/io/FileNotFoundException
+         153   159   162   Class java/io/FileNotFoundException
+          53   103   191   Class java/lang/Exception
+         106   150   191   Class java/lang/Exception
+         153   159   191   Class java/lang/Exception
+
+  private static void addToList(net.optifine.CustomGuiProperties, java.util.List<java.util.List<net.optifine.CustomGuiProperties>>);
+    descriptor: (Lnet/optifine/CustomGuiProperties;Ljava/util/List;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #355                // Method net/optifine/CustomGuiProperties.getContainer:()Lnet/optifine/CustomGuiProperties$EnumContainer;
+       4: ifnonnull     34
+       7: new           #285                // class java/lang/StringBuilder
+      10: dup
+      11: invokespecial #286                // Method java/lang/StringBuilder."<init>":()V
+      14: ldc_w         #357                // String Invalid container:
+      17: invokevirtual #292                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      20: aload_0
+      21: invokevirtual #355                // Method net/optifine/CustomGuiProperties.getContainer:()Lnet/optifine/CustomGuiProperties$EnumContainer;
+      24: invokevirtual #360                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      27: invokevirtual #295                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      30: invokestatic  #361                // Method warn:(Ljava/lang/String;)V
+      33: return
+      34: aload_0
+      35: invokevirtual #355                // Method net/optifine/CustomGuiProperties.getContainer:()Lnet/optifine/CustomGuiProperties$EnumContainer;
+      38: invokevirtual #186                // Method net/optifine/CustomGuiProperties$EnumContainer.ordinal:()I
+      41: istore_2
+      42: aload_1
+      43: invokeinterface #248,  1          // InterfaceMethod java/util/List.size:()I
+      48: iload_2
+      49: if_icmpgt     63
+      52: aload_1
+      53: aconst_null
+      54: invokeinterface #364,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      59: pop
+      60: goto          42
+      63: aload_1
+      64: iload_2
+      65: invokeinterface #252,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      70: checkcast     #222                // class java/util/List
+      73: astore_3
+      74: aload_3
+      75: ifnonnull     95
+      78: new           #215                // class java/util/ArrayList
+      81: dup
+      82: invokespecial #216                // Method java/util/ArrayList."<init>":()V
+      85: astore_3
+      86: aload_1
+      87: iload_2
+      88: aload_3
+      89: invokeinterface #368,  3          // InterfaceMethod java/util/List.set:(ILjava/lang/Object;)Ljava/lang/Object;
+      94: pop
+      95: aload_3
+      96: aload_0
+      97: invokeinterface #364,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     102: pop
+     103: return
+
+  public static net.optifine.override.PlayerControllerOF getPlayerControllerOF();
+    descriptor: ()Lnet/optifine/override/PlayerControllerOF;
+    Code:
+       0: getstatic     #65                 // Field playerControllerOF:Lnet/optifine/override/PlayerControllerOF;
+       3: areturn
+
+  public static void setPlayerControllerOF(net.optifine.override.PlayerControllerOF);
+    descriptor: (Lnet/optifine/override/PlayerControllerOF;)V
+    Code:
+       0: aload_0
+       1: putstatic     #65                 // Field playerControllerOF:Lnet/optifine/override/PlayerControllerOF;
+       4: return
+
+  private static boolean isChristmas();
+    descriptor: ()Z
+    Code:
+       0: invokestatic  #379                // Method java/util/Calendar.getInstance:()Ljava/util/Calendar;
+       3: astore_0
+       4: aload_0
+       5: iconst_2
+       6: invokevirtual #382                // Method java/util/Calendar.get:(I)I
+       9: iconst_1
+      10: iadd
+      11: bipush        12
+      13: if_icmpne     38
+      16: aload_0
+      17: iconst_5
+      18: invokevirtual #382                // Method java/util/Calendar.get:(I)I
+      21: bipush        24
+      23: if_icmplt     38
+      26: aload_0
+      27: iconst_5
+      28: invokevirtual #382                // Method java/util/Calendar.get:(I)I
+      31: bipush        26
+      33: if_icmpgt     38
+      36: iconst_1
+      37: ireturn
+      38: iconst_0
+      39: ireturn
+
+  private static void warn(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: new           #285                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #286                // Method java/lang/StringBuilder."<init>":()V
+       7: ldc_w         #386                // String [CustomGuis]
+      10: invokevirtual #292                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      13: aload_0
+      14: invokevirtual #292                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      17: invokevirtual #295                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      20: invokestatic  #312                // Method Config.warn:(Ljava/lang/String;)V
+      23: return
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: invokestatic  #392                // Method Config.getMinecraft:()Lnet/minecraft/client/Minecraft;
+       3: putstatic     #30                 // Field mc:Lnet/minecraft/client/Minecraft;
+       6: aconst_null
+       7: putstatic     #65                 // Field playerControllerOF:Lnet/optifine/override/PlayerControllerOF;
+      10: aconst_null
+      11: checkcast     #207                // class "[[Lnet/optifine/CustomGuiProperties;"
+      14: putstatic     #28                 // Field guiProperties:[[Lnet/optifine/CustomGuiProperties;
+      17: invokestatic  #394                // Method isChristmas:()Z
+      20: putstatic     #396                // Field isChristmas:Z
+      23: return
+}

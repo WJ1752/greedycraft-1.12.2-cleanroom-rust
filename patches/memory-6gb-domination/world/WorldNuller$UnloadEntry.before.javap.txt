@@ -1,0 +1,208 @@
+Compiled from "WorldNuller.java"
+class pl.asie.foamfix.common.WorldNuller$UnloadEntry {
+  java.lang.ref.WeakReference<net.minecraft.world.World> worldRef;
+    descriptor: Ljava/lang/ref/WeakReference;
+
+  long timeOfUnload;
+    descriptor: J
+
+  java.lang.String name;
+    descriptor: Ljava/lang/String;
+
+  static boolean spam;
+    descriptor: Z
+
+  pl.asie.foamfix.common.WorldNuller$UnloadEntry(net.minecraft.world.World);
+    descriptor: (Lnet/minecraft/world/World;)V
+    Code:
+       0: aload_0
+       1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #24                 // class java/lang/ref/WeakReference
+       8: dup
+       9: aload_1
+      10: invokespecial #27                 // Method java/lang/ref/WeakReference."<init>":(Ljava/lang/Object;)V
+      13: putfield      #29                 // Field worldRef:Ljava/lang/ref/WeakReference;
+      16: aload_0
+      17: invokestatic  #35                 // Method java/lang/System.currentTimeMillis:()J
+      20: putfield      #37                 // Field timeOfUnload:J
+      23: aload_0
+      24: new           #39                 // class java/lang/StringBuilder
+      27: dup
+      28: invokespecial #40                 // Method java/lang/StringBuilder."<init>":()V
+      31: ldc           #42                 // String <
+      33: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      36: aload_1
+      37: invokevirtual #50                 // Method java/lang/Object.toString:()Ljava/lang/String;
+      40: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      43: ldc           #52                 // String
+      45: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      48: aload_1
+      49: getfield      #58                 // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+      52: invokevirtual #64                 // Method net/minecraft/world/WorldProvider.getDimension:()I
+      55: invokevirtual #67                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      58: ldc           #52                 // String
+      60: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      63: aload_1
+      64: invokevirtual #71                 // Method net/minecraft/world/World.func_72863_F:()Lnet/minecraft/world/chunk/IChunkProvider;
+      67: invokeinterface #76,  1           // InterfaceMethod net/minecraft/world/chunk/IChunkProvider.func_73148_d:()Ljava/lang/String;
+      72: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      75: ldc           #78                 // String >
+      77: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      80: invokevirtual #79                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      83: putfield      #81                 // Field name:Ljava/lang/String;
+      86: return
+
+  static void log(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: invokestatic  #93                 // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: aload_0
+       4: invokeinterface #98,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       9: return
+
+  boolean tick(long);
+    descriptor: (J)Z
+    Code:
+       0: lload_1
+       1: aload_0
+       2: getfield      #37                 // Field timeOfUnload:J
+       5: lsub
+       6: lstore_3
+       7: getstatic     #107                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+      10: getfield      #113                // Field pl/asie/foamfix/shared/FoamFixConfig.gbWorldUnloadTime:I
+      13: sipush        1000
+      16: imul
+      17: istore        5
+      19: lload_3
+      20: iload         5
+      22: i2l
+      23: lcmp
+      24: ifge          29
+      27: iconst_0
+      28: ireturn
+      29: aload_0
+      30: getfield      #29                 // Field worldRef:Ljava/lang/ref/WeakReference;
+      33: invokevirtual #117                // Method java/lang/ref/WeakReference.get:()Ljava/lang/Object;
+      36: checkcast     #54                 // class net/minecraft/world/World
+      39: astore        6
+      41: aload         6
+      43: ifnull        103
+      46: getstatic     #107                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+      49: getfield      #120                // Field pl/asie/foamfix/shared/FoamFixConfig.gbForgeGCNonUnloaded:Z
+      52: ifeq          103
+      55: aconst_null
+      56: astore        6
+      58: new           #39                 // class java/lang/StringBuilder
+      61: dup
+      62: invokespecial #40                 // Method java/lang/StringBuilder."<init>":()V
+      65: ldc           #122                // String Unloaded world
+      67: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      70: aload_0
+      71: getfield      #81                 // Field name:Ljava/lang/String;
+      74: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      77: ldc           #124                // String  was not garbage collected, forcing GC as requested...
+      79: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      82: invokevirtual #79                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      85: invokestatic  #126                // Method log:(Ljava/lang/String;)V
+      88: invokestatic  #129                // Method java/lang/System.gc:()V
+      91: aload_0
+      92: getfield      #29                 // Field worldRef:Ljava/lang/ref/WeakReference;
+      95: invokevirtual #117                // Method java/lang/ref/WeakReference.get:()Ljava/lang/Object;
+      98: checkcast     #54                 // class net/minecraft/world/World
+     101: astore        6
+     103: iload         5
+     105: sipush        1000
+     108: idiv
+     109: istore        7
+     111: aload         6
+     113: ifnonnull     148
+     116: new           #39                 // class java/lang/StringBuilder
+     119: dup
+     120: invokespecial #40                 // Method java/lang/StringBuilder."<init>":()V
+     123: ldc           #122                // String Unloaded world
+     125: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     128: aload_0
+     129: getfield      #81                 // Field name:Ljava/lang/String;
+     132: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     135: ldc           #131                // String  was garbage collected.
+     137: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     140: invokevirtual #79                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     143: invokestatic  #126                // Method log:(Ljava/lang/String;)V
+     146: iconst_1
+     147: ireturn
+     148: aload         6
+     150: instanceof    #133                // class net/minecraft/world/WorldServer
+     153: ifeq          239
+     156: aload         6
+     158: getfield      #58                 // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+     161: invokevirtual #64                 // Method net/minecraft/world/WorldProvider.getDimension:()I
+     164: invokestatic  #139                // Method net/minecraftforge/common/DimensionManager.getWorld:(I)Lnet/minecraft/world/WorldServer;
+     167: aload         6
+     169: if_acmpne     174
+     172: iconst_1
+     173: ireturn
+     174: invokestatic  #145                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+     177: invokevirtual #149                // Method net/minecraftforge/fml/common/FMLCommonHandler.getMinecraftServerInstance:()Lnet/minecraft/server/MinecraftServer;
+     180: astore        8
+     182: aload         8
+     184: ifnull        239
+     187: aload         8
+     189: getfield      #155                // Field net/minecraft/server/MinecraftServer.field_71305_c:[Lnet/minecraft/world/WorldServer;
+     192: ifnull        239
+     195: aload         8
+     197: getfield      #155                // Field net/minecraft/server/MinecraftServer.field_71305_c:[Lnet/minecraft/world/WorldServer;
+     200: astore        9
+     202: aload         9
+     204: arraylength
+     205: istore        10
+     207: iconst_0
+     208: istore        11
+     210: iload         11
+     212: iload         10
+     214: if_icmpge     239
+     217: aload         9
+     219: iload         11
+     221: aaload
+     222: astore        12
+     224: aload         6
+     226: aload         12
+     228: if_acmpne     233
+     231: iconst_1
+     232: ireturn
+     233: iinc          11, 1
+     236: goto          210
+     239: new           #39                 // class java/lang/StringBuilder
+     242: dup
+     243: invokespecial #40                 // Method java/lang/StringBuilder."<init>":()V
+     246: ldc           #122                // String Unloaded world
+     248: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     251: aload_0
+     252: getfield      #81                 // Field name:Ljava/lang/String;
+     255: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     258: ldc           #158                // String  is still hanging around after
+     260: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     263: iload         7
+     265: invokevirtual #67                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     268: ldc           #160                // String  seconds.
+     270: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     273: invokevirtual #79                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     276: invokestatic  #126                // Method log:(Ljava/lang/String;)V
+     279: getstatic     #162                // Field spam:Z
+     282: ifeq          299
+     285: ldc           #164                // String This may be due to a world leak, or there is little memory pressure.
+     287: invokestatic  #126                // Method log:(Ljava/lang/String;)V
+     290: ldc           #166                // String Use the relevant FoamFix options to adjust the wait time.
+     292: invokestatic  #126                // Method log:(Ljava/lang/String;)V
+     295: iconst_0
+     296: putstatic     #162                // Field spam:Z
+     299: iconst_1
+     300: ireturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: iconst_1
+       1: putstatic     #162                // Field spam:Z
+       4: return
+}

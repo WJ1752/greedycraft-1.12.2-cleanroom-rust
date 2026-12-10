@@ -1,0 +1,561 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: cho
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class cho implements ceq,nx {
+  public static final cgq a;
+    descriptor: Lcgq;
+
+  private static final org.apache.logging.log4j.Logger b;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  private static final com.google.gson.Gson c;
+    descriptor: Lcom/google/gson/Gson;
+
+  private static final java.lang.reflect.ParameterizedType d;
+    descriptor: Ljava/lang/reflect/ParameterizedType;
+
+  private final chp e;
+    descriptor: Lchp;
+
+  private final chm f;
+    descriptor: Lchm;
+
+  private final cep g;
+    descriptor: Lcep;
+
+  public cho(cep, bid);
+    descriptor: (Lcep;Lbid;)V
+    Code:
+       0: aload_0
+       1: invokespecial #47                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #49                 // class chp
+       8: dup
+       9: invokespecial #50                 // Method chp."<init>":()V
+      12: putfield      #52                 // Field e:Lchp;
+      15: aload_0
+      16: aload_1
+      17: putfield      #54                 // Field g:Lcep;
+      20: aload_0
+      21: new           #56                 // class chm
+      24: dup
+      25: aload_0
+      26: aload_2
+      27: invokespecial #59                 // Method chm."<init>":(Lcho;Lbid;)V
+      30: putfield      #61                 // Field f:Lchm;
+      33: return
+
+  public void a(cep);
+    descriptor: (Lcep;)V
+    Code:
+       0: aload_0
+       1: getfield      #52                 // Field e:Lchp;
+       4: invokevirtual #72                 // Method chp.a:()V
+       7: aload_1
+       8: invokeinterface #77,  1           // InterfaceMethod cep.a:()Ljava/util/Set;
+      13: invokeinterface #83,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      18: astore_2
+      19: aload_2
+      20: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      25: ifeq          199
+      28: aload_2
+      29: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      34: checkcast     #95                 // class java/lang/String
+      37: astore_3
+      38: aload_1
+      39: new           #97                 // class nf
+      42: dup
+      43: aload_3
+      44: ldc           #99                 // String sounds.json
+      46: invokespecial #102                // Method nf."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      49: invokeinterface #105,  2          // InterfaceMethod cep.b:(Lnf;)Ljava/util/List;
+      54: astore        4
+      56: aload         4
+      58: invokeinterface #108,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      63: astore        5
+      65: aload         5
+      67: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      72: ifeq          191
+      75: aload         5
+      77: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      82: checkcast     #110                // class ceo
+      85: astore        6
+      87: aload_0
+      88: aload         6
+      90: invokeinterface #113,  1          // InterfaceMethod ceo.b:()Ljava/io/InputStream;
+      95: invokevirtual #116                // Method a:(Ljava/io/InputStream;)Ljava/util/Map;
+      98: astore        7
+     100: aload         7
+     102: invokeinterface #119,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     107: invokeinterface #83,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     112: astore        8
+     114: aload         8
+     116: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     121: ifeq          171
+     124: aload         8
+     126: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     131: checkcast     #17                 // class java/util/Map$Entry
+     134: astore        9
+     136: aload_0
+     137: new           #97                 // class nf
+     140: dup
+     141: aload_3
+     142: aload         9
+     144: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     149: checkcast     #95                 // class java/lang/String
+     152: invokespecial #102                // Method nf."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+     155: aload         9
+     157: invokeinterface #125,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     162: checkcast     #127                // class cgr
+     165: invokespecial #130                // Method a:(Lnf;Lcgr;)V
+     168: goto          114
+     171: goto          188
+     174: astore        7
+     176: getstatic     #132                // Field b:Lorg/apache/logging/log4j/Logger;
+     179: ldc           #134                // String Invalid sounds.json
+     181: aload         7
+     183: invokeinterface #140,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     188: goto          65
+     191: goto          196
+     194: astore        4
+     196: goto          19
+     199: aload_0
+     200: getfield      #52                 // Field e:Lchp;
+     203: invokevirtual #142                // Method chp.c:()Ljava/util/Set;
+     206: invokeinterface #83,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     211: astore_2
+     212: aload_2
+     213: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     218: ifeq          292
+     221: aload_2
+     222: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     227: checkcast     #97                 // class nf
+     230: astore_3
+     231: aload_0
+     232: getfield      #52                 // Field e:Lchp;
+     235: aload_3
+     236: invokevirtual #145                // Method chp.c:(Ljava/lang/Object;)Ljava/lang/Object;
+     239: checkcast     #147                // class chq
+     242: astore        4
+     244: aload         4
+     246: invokevirtual #150                // Method chq.c:()Lhh;
+     249: instanceof    #152                // class hp
+     252: ifeq          289
+     255: aload         4
+     257: invokevirtual #150                // Method chq.c:()Lhh;
+     260: checkcast     #152                // class hp
+     263: invokevirtual #156                // Method hp.i:()Ljava/lang/String;
+     266: astore        5
+     268: aload         5
+     270: invokestatic  #161                // Method cey.a:(Ljava/lang/String;)Z
+     273: ifne          289
+     276: getstatic     #132                // Field b:Lorg/apache/logging/log4j/Logger;
+     279: ldc           #163                // String Missing subtitle {} for event: {}
+     281: aload         5
+     283: aload_3
+     284: invokeinterface #167,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     289: goto          212
+     292: aload_0
+     293: getfield      #52                 // Field e:Lchp;
+     296: invokevirtual #142                // Method chp.c:()Ljava/util/Set;
+     299: invokeinterface #83,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     304: astore_2
+     305: aload_2
+     306: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     311: ifeq          348
+     314: aload_2
+     315: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     320: checkcast     #97                 // class nf
+     323: astore_3
+     324: getstatic     #172                // Field qe.a:Lfh;
+     327: aload_3
+     328: invokevirtual #175                // Method fh.c:(Ljava/lang/Object;)Ljava/lang/Object;
+     331: ifnonnull     345
+     334: getstatic     #132                // Field b:Lorg/apache/logging/log4j/Logger;
+     337: ldc           #177                // String Not having sound event for: {}
+     339: aload_3
+     340: invokeinterface #180,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+     345: goto          305
+     348: aload_0
+     349: getfield      #61                 // Field f:Lchm;
+     352: invokevirtual #181                // Method chm.a:()V
+     355: return
+    Exception table:
+       from    to  target type
+          87   171   174   Class java/lang/RuntimeException
+          38   191   194   Class java/io/IOException
+
+  protected java.util.Map<java.lang.String, cgr> a(java.io.InputStream);
+    descriptor: (Ljava/io/InputStream;)Ljava/util/Map;
+    Code:
+       0: getstatic     #195                // Field c:Lcom/google/gson/Gson;
+       3: new           #197                // class java/io/InputStreamReader
+       6: dup
+       7: aload_1
+       8: getstatic     #203                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      11: invokespecial #206                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+      14: getstatic     #208                // Field d:Ljava/lang/reflect/ParameterizedType;
+      17: invokestatic  #213                // Method rc.a:(Lcom/google/gson/Gson;Ljava/io/Reader;Ljava/lang/reflect/Type;)Ljava/lang/Object;
+      20: checkcast     #19                 // class java/util/Map
+      23: astore_2
+      24: aload_1
+      25: invokestatic  #219                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+      28: aload_2
+      29: areturn
+      30: astore_3
+      31: aload_1
+      32: invokestatic  #219                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+      35: aload_3
+      36: athrow
+    Exception table:
+       from    to  target type
+           0    24    30   any
+
+  private void a(nf, cgr);
+    descriptor: (Lnf;Lcgr;)V
+    Code:
+       0: aload_0
+       1: getfield      #52                 // Field e:Lchp;
+       4: aload_1
+       5: invokevirtual #145                // Method chp.c:(Ljava/lang/Object;)Ljava/lang/Object;
+       8: checkcast     #147                // class chq
+      11: astore_3
+      12: aload_3
+      13: ifnonnull     20
+      16: iconst_1
+      17: goto          21
+      20: iconst_0
+      21: istore        4
+      23: iload         4
+      25: ifne          35
+      28: aload_2
+      29: invokevirtual #226                // Method cgr.b:()Z
+      32: ifeq          72
+      35: iload         4
+      37: ifne          51
+      40: getstatic     #132                // Field b:Lorg/apache/logging/log4j/Logger;
+      43: ldc           #228                // String Replaced sound event location {}
+      45: aload_1
+      46: invokeinterface #180,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+      51: new           #147                // class chq
+      54: dup
+      55: aload_1
+      56: aload_2
+      57: invokevirtual #230                // Method cgr.c:()Ljava/lang/String;
+      60: invokespecial #233                // Method chq."<init>":(Lnf;Ljava/lang/String;)V
+      63: astore_3
+      64: aload_0
+      65: getfield      #52                 // Field e:Lchp;
+      68: aload_3
+      69: invokevirtual #236                // Method chp.a:(Lchq;)V
+      72: aload_2
+      73: invokevirtual #239                // Method cgr.a:()Ljava/util/List;
+      76: invokeinterface #108,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      81: astore        5
+      83: aload         5
+      85: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      90: ifeq          230
+      93: aload         5
+      95: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     100: checkcast     #29                 // class cgq
+     103: astore        6
+     105: aload         6
+     107: invokevirtual #242                // Method cgq.a:()Lnf;
+     110: astore        7
+     112: getstatic     #245                // Field cho$3.a:[I
+     115: aload         6
+     117: invokevirtual #248                // Method cgq.g:()Lcgq$a;
+     120: invokevirtual #252                // Method cgq$a.ordinal:()I
+     123: iaload
+     124: lookupswitch  { // 2
+
+                     1: 152
+
+                     2: 172
+               default: 189
+          }
+     152: aload_0
+     153: aload         6
+     155: aload_1
+     156: invokespecial #255                // Method a:(Lcgq;Lnf;)Z
+     159: ifne          165
+     162: goto          83
+     165: aload         6
+     167: astore        8
+     169: goto          221
+     172: new           #13                 // class cho$2
+     175: dup
+     176: aload_0
+     177: aload         7
+     179: aload         6
+     181: invokespecial #258                // Method cho$2."<init>":(Lcho;Lnf;Lcgq;)V
+     184: astore        8
+     186: goto          221
+     189: new           #260                // class java/lang/IllegalStateException
+     192: dup
+     193: new           #262                // class java/lang/StringBuilder
+     196: dup
+     197: invokespecial #263                // Method java/lang/StringBuilder."<init>":()V
+     200: ldc_w         #265                // String Unknown SoundEventRegistration type:
+     203: invokevirtual #269                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     206: aload         6
+     208: invokevirtual #248                // Method cgq.g:()Lcgq$a;
+     211: invokevirtual #272                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     214: invokevirtual #275                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     217: invokespecial #278                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     220: athrow
+     221: aload_3
+     222: aload         8
+     224: invokevirtual #283                // Method chq.a:(Lchr;)V
+     227: goto          83
+     230: return
+
+  private boolean a(cgq, nf);
+    descriptor: (Lcgq;Lnf;)Z
+    Code:
+       0: aload_1
+       1: invokevirtual #291                // Method cgq.b:()Lnf;
+       4: astore_3
+       5: aconst_null
+       6: astore        4
+       8: aload_0
+       9: getfield      #54                 // Field g:Lcep;
+      12: aload_3
+      13: invokeinterface #294,  2          // InterfaceMethod cep.a:(Lnf;)Lceo;
+      18: astore        4
+      20: aload         4
+      22: invokeinterface #113,  1          // InterfaceMethod ceo.b:()Ljava/io/InputStream;
+      27: pop
+      28: aload         4
+      30: invokestatic  #297                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      33: goto          100
+      36: astore        5
+      38: getstatic     #132                // Field b:Lorg/apache/logging/log4j/Logger;
+      41: ldc_w         #299                // String File {} does not exist, cannot add it to event {}
+      44: aload_3
+      45: aload_2
+      46: invokeinterface #301,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      51: iconst_0
+      52: istore        6
+      54: aload         4
+      56: invokestatic  #297                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      59: iload         6
+      61: ireturn
+      62: astore        5
+      64: getstatic     #132                // Field b:Lorg/apache/logging/log4j/Logger;
+      67: ldc_w         #303                // String Could not load sound file {}, cannot add it to event {}
+      70: aload_3
+      71: aload_2
+      72: aload         5
+      74: invokeinterface #306,  5          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+      79: iconst_0
+      80: istore        6
+      82: aload         4
+      84: invokestatic  #297                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      87: iload         6
+      89: ireturn
+      90: astore        7
+      92: aload         4
+      94: invokestatic  #297                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      97: aload         7
+      99: athrow
+     100: iconst_1
+     101: ireturn
+    Exception table:
+       from    to  target type
+           8    28    36   Class java/io/FileNotFoundException
+           8    28    62   Class java/io/IOException
+           8    28    90   any
+          36    54    90   any
+          62    82    90   any
+          90    92    90   any
+
+  public chq a(nf);
+    descriptor: (Lnf;)Lchq;
+    Code:
+       0: aload_0
+       1: getfield      #52                 // Field e:Lchp;
+       4: aload_1
+       5: invokevirtual #145                // Method chp.c:(Ljava/lang/Object;)Ljava/lang/Object;
+       8: checkcast     #147                // class chq
+      11: areturn
+
+  public void a(cgt);
+    descriptor: (Lcgt;)V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: aload_1
+       5: invokevirtual #312                // Method chm.c:(Lcgt;)V
+       8: return
+
+  public void a(cgt, int);
+    descriptor: (Lcgt;I)V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: aload_1
+       5: iload_2
+       6: invokevirtual #316                // Method chm.a:(Lcgt;I)V
+       9: return
+
+  public void a(aed, float);
+    descriptor: (Laed;F)V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: aload_1
+       5: fload_2
+       6: invokevirtual #320                // Method chm.a:(Laed;F)V
+       9: return
+
+  public void a();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: invokevirtual #324                // Method chm.e:()V
+       7: return
+
+  public void b();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: invokevirtual #326                // Method chm.c:()V
+       7: return
+
+  public void c();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: invokevirtual #328                // Method chm.b:()V
+       7: return
+
+  public void e();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: invokevirtual #330                // Method chm.d:()V
+       7: return
+
+  public void d();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: invokevirtual #332                // Method chm.f:()V
+       7: return
+
+  public void a(qg, float);
+    descriptor: (Lqg;F)V
+    Code:
+       0: aload_1
+       1: getstatic     #338                // Field qg.a:Lqg;
+       4: if_acmpne     17
+       7: fload_2
+       8: fconst_0
+       9: fcmpg
+      10: ifgt          17
+      13: aload_0
+      14: invokevirtual #339                // Method b:()V
+      17: aload_0
+      18: getfield      #61                 // Field f:Lchm;
+      21: aload_1
+      22: fload_2
+      23: invokevirtual #341                // Method chm.a:(Lqg;F)V
+      26: return
+
+  public void b(cgt);
+    descriptor: (Lcgt;)V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: aload_1
+       5: invokevirtual #343                // Method chm.b:(Lcgt;)V
+       8: return
+
+  public boolean c(cgt);
+    descriptor: (Lcgt;)Z
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: aload_1
+       5: invokevirtual #346                // Method chm.a:(Lcgt;)Z
+       8: ireturn
+
+  public void a(chn);
+    descriptor: (Lchn;)V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: aload_1
+       5: invokevirtual #349                // Method chm.a:(Lchn;)V
+       8: return
+
+  public void b(chn);
+    descriptor: (Lchn;)V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: aload_1
+       5: invokevirtual #352                // Method chm.b:(Lchn;)V
+       8: return
+
+  public void a(java.lang.String, qg);
+    descriptor: (Ljava/lang/String;Lqg;)V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field f:Lchm;
+       4: aload_1
+       5: aload_2
+       6: invokevirtual #355                // Method chm.a:(Ljava/lang/String;Lqg;)V
+       9: return
+
+  static chp a(cho);
+    descriptor: (Lcho;)Lchp;
+    Code:
+       0: aload_0
+       1: getfield      #52                 // Field e:Lchp;
+       4: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: new           #29                 // class cgq
+       3: dup
+       4: ldc_w         #359                // String meta:missing_sound
+       7: fconst_1
+       8: fconst_1
+       9: iconst_1
+      10: getstatic     #362                // Field cgq$a.a:Lcgq$a;
+      13: iconst_0
+      14: invokespecial #365                // Method cgq."<init>":(Ljava/lang/String;FFILcgq$a;Z)V
+      17: putstatic     #367                // Field a:Lcgq;
+      20: invokestatic  #373                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+      23: putstatic     #132                // Field b:Lorg/apache/logging/log4j/Logger;
+      26: new           #375                // class com/google/gson/GsonBuilder
+      29: dup
+      30: invokespecial #376                // Method com/google/gson/GsonBuilder."<init>":()V
+      33: ldc           #24                 // class hh
+      35: new           #22                 // class hh$a
+      38: dup
+      39: invokespecial #377                // Method hh$a."<init>":()V
+      42: invokevirtual #381                // Method com/google/gson/GsonBuilder.registerTypeHierarchyAdapter:(Ljava/lang/Class;Ljava/lang/Object;)Lcom/google/gson/GsonBuilder;
+      45: ldc           #127                // class cgr
+      47: new           #383                // class cgs
+      50: dup
+      51: invokespecial #384                // Method cgs."<init>":()V
+      54: invokevirtual #388                // Method com/google/gson/GsonBuilder.registerTypeAdapter:(Ljava/lang/reflect/Type;Ljava/lang/Object;)Lcom/google/gson/GsonBuilder;
+      57: invokevirtual #392                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+      60: putstatic     #195                // Field c:Lcom/google/gson/Gson;
+      63: new           #15                 // class cho$1
+      66: dup
+      67: invokespecial #393                // Method cho$1."<init>":()V
+      70: putstatic     #208                // Field d:Ljava/lang/reflect/ParameterizedType;
+      73: return
+}

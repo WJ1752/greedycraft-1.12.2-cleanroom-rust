@@ -1,0 +1,476 @@
+Compiled from "GDiffPatcher.java"
+public class net.minecraftforge.fml.repackage.com.nothome.delta.GDiffPatcher {
+  private java.nio.ByteBuffer buf;
+    descriptor: Ljava/nio/ByteBuffer;
+
+  private byte[] buf2;
+    descriptor: [B
+
+  public net.minecraftforge.fml.repackage.com.nothome.delta.GDiffPatcher();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #18                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: sipush        1024
+       8: invokestatic  #24                 // Method java/nio/ByteBuffer.allocate:(I)Ljava/nio/ByteBuffer;
+      11: putfield      #26                 // Field buf:Ljava/nio/ByteBuffer;
+      14: aload_0
+      15: aload_0
+      16: getfield      #26                 // Field buf:Ljava/nio/ByteBuffer;
+      19: invokevirtual #30                 // Method java/nio/ByteBuffer.array:()[B
+      22: putfield      #32                 // Field buf2:[B
+      25: return
+
+  public void patch(java.io.File, java.io.File, java.io.File) throws java.io.IOException;
+    descriptor: (Ljava/io/File;Ljava/io/File;Ljava/io/File;)V
+    Code:
+       0: new           #40                 // class net/minecraftforge/fml/repackage/com/nothome/delta/RandomAccessFileSeekableSource
+       3: dup
+       4: new           #42                 // class java/io/RandomAccessFile
+       7: dup
+       8: aload_1
+       9: ldc           #44                 // String r
+      11: invokespecial #47                 // Method java/io/RandomAccessFile."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      14: invokespecial #50                 // Method net/minecraftforge/fml/repackage/com/nothome/delta/RandomAccessFileSeekableSource."<init>":(Ljava/io/RandomAccessFile;)V
+      17: astore        4
+      19: aconst_null
+      20: astore        5
+      22: aconst_null
+      23: astore        6
+      25: new           #52                 // class java/io/FileInputStream
+      28: dup
+      29: aload_2
+      30: invokespecial #55                 // Method java/io/FileInputStream."<init>":(Ljava/io/File;)V
+      33: astore        5
+      35: new           #57                 // class java/io/FileOutputStream
+      38: dup
+      39: aload_3
+      40: invokespecial #58                 // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+      43: astore        6
+      45: aload_0
+      46: aload         4
+      48: aload         5
+      50: aload         6
+      52: invokevirtual #61                 // Method patch:(Lnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/InputStream;Ljava/io/OutputStream;)V
+      55: aload         4
+      57: invokestatic  #67                 // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      60: aload         5
+      62: invokestatic  #70                 // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+      65: aload         6
+      67: invokestatic  #73                 // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/OutputStream;)V
+      70: goto          93
+      73: astore        7
+      75: aload         4
+      77: invokestatic  #67                 // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      80: aload         5
+      82: invokestatic  #70                 // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+      85: aload         6
+      87: invokestatic  #73                 // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/OutputStream;)V
+      90: aload         7
+      92: athrow
+      93: return
+    Exception table:
+       from    to  target type
+          25    55    73   any
+          73    75    73   any
+
+  public void patch(byte[], java.io.InputStream, java.io.OutputStream) throws java.io.IOException;
+    descriptor: ([BLjava/io/InputStream;Ljava/io/OutputStream;)V
+    Code:
+       0: aload_0
+       1: new           #93                 // class net/minecraftforge/fml/repackage/com/nothome/delta/ByteBufferSeekableSource
+       4: dup
+       5: aload_1
+       6: invokespecial #96                 // Method net/minecraftforge/fml/repackage/com/nothome/delta/ByteBufferSeekableSource."<init>":([B)V
+       9: aload_2
+      10: aload_3
+      11: invokevirtual #61                 // Method patch:(Lnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/InputStream;Ljava/io/OutputStream;)V
+      14: return
+
+  public byte[] patch(byte[], byte[]) throws java.io.IOException;
+    descriptor: ([B[B)[B
+    Code:
+       0: new           #99                 // class java/io/ByteArrayOutputStream
+       3: dup
+       4: invokespecial #100                // Method java/io/ByteArrayOutputStream."<init>":()V
+       7: astore_3
+       8: aload_0
+       9: aload_1
+      10: new           #102                // class java/io/ByteArrayInputStream
+      13: dup
+      14: aload_2
+      15: invokespecial #103                // Method java/io/ByteArrayInputStream."<init>":([B)V
+      18: aload_3
+      19: invokevirtual #105                // Method patch:([BLjava/io/InputStream;Ljava/io/OutputStream;)V
+      22: aload_3
+      23: invokevirtual #108                // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+      26: areturn
+
+  public void patch(net.minecraftforge.fml.repackage.com.nothome.delta.SeekableSource, java.io.InputStream, java.io.OutputStream) throws java.io.IOException;
+    descriptor: (Lnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/InputStream;Ljava/io/OutputStream;)V
+    Code:
+       0: new           #112                // class java/io/DataOutputStream
+       3: dup
+       4: aload_3
+       5: invokespecial #114                // Method java/io/DataOutputStream."<init>":(Ljava/io/OutputStream;)V
+       8: astore        4
+      10: new           #116                // class java/io/DataInputStream
+      13: dup
+      14: aload_2
+      15: invokespecial #118                // Method java/io/DataInputStream."<init>":(Ljava/io/InputStream;)V
+      18: astore        5
+      20: aload         5
+      22: invokevirtual #122                // Method java/io/DataInputStream.readUnsignedByte:()I
+      25: sipush        209
+      28: if_icmpne     73
+      31: aload         5
+      33: invokevirtual #122                // Method java/io/DataInputStream.readUnsignedByte:()I
+      36: sipush        255
+      39: if_icmpne     73
+      42: aload         5
+      44: invokevirtual #122                // Method java/io/DataInputStream.readUnsignedByte:()I
+      47: sipush        209
+      50: if_icmpne     73
+      53: aload         5
+      55: invokevirtual #122                // Method java/io/DataInputStream.readUnsignedByte:()I
+      58: sipush        255
+      61: if_icmpne     73
+      64: aload         5
+      66: invokevirtual #122                // Method java/io/DataInputStream.readUnsignedByte:()I
+      69: iconst_4
+      70: if_icmpeq     83
+      73: new           #124                // class net/minecraftforge/fml/repackage/com/nothome/delta/PatchException
+      76: dup
+      77: ldc           #126                // String magic string not found, aborting!
+      79: invokespecial #129                // Method net/minecraftforge/fml/repackage/com/nothome/delta/PatchException."<init>":(Ljava/lang/String;)V
+      82: athrow
+      83: aload         5
+      85: invokevirtual #122                // Method java/io/DataInputStream.readUnsignedByte:()I
+      88: istore        6
+      90: iload         6
+      92: ifne          98
+      95: goto          432
+      98: iload         6
+     100: sipush        246
+     103: if_icmpgt     119
+     106: aload_0
+     107: iload         6
+     109: aload         5
+     111: aload         4
+     113: invokevirtual #133                // Method append:(ILjava/io/InputStream;Ljava/io/OutputStream;)V
+     116: goto          83
+     119: iload         6
+     121: tableswitch   { // 247 to 255
+
+                   247: 172
+
+                   248: 192
+
+                   249: 212
+
+                   250: 241
+
+                   251: 270
+
+                   252: 299
+
+                   253: 328
+
+                   254: 357
+
+                   255: 386
+               default: 414
+          }
+     172: aload         5
+     174: invokevirtual #136                // Method java/io/DataInputStream.readUnsignedShort:()I
+     177: istore        7
+     179: aload_0
+     180: iload         7
+     182: aload         5
+     184: aload         4
+     186: invokevirtual #133                // Method append:(ILjava/io/InputStream;Ljava/io/OutputStream;)V
+     189: goto          429
+     192: aload         5
+     194: invokevirtual #139                // Method java/io/DataInputStream.readInt:()I
+     197: istore        7
+     199: aload_0
+     200: iload         7
+     202: aload         5
+     204: aload         4
+     206: invokevirtual #133                // Method append:(ILjava/io/InputStream;Ljava/io/OutputStream;)V
+     209: goto          429
+     212: aload         5
+     214: invokevirtual #136                // Method java/io/DataInputStream.readUnsignedShort:()I
+     217: istore        8
+     219: aload         5
+     221: invokevirtual #122                // Method java/io/DataInputStream.readUnsignedByte:()I
+     224: istore        7
+     226: aload_0
+     227: iload         8
+     229: i2l
+     230: iload         7
+     232: aload_1
+     233: aload         4
+     235: invokevirtual #143                // Method copy:(JILnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/OutputStream;)V
+     238: goto          429
+     241: aload         5
+     243: invokevirtual #136                // Method java/io/DataInputStream.readUnsignedShort:()I
+     246: istore        8
+     248: aload         5
+     250: invokevirtual #136                // Method java/io/DataInputStream.readUnsignedShort:()I
+     253: istore        7
+     255: aload_0
+     256: iload         8
+     258: i2l
+     259: iload         7
+     261: aload_1
+     262: aload         4
+     264: invokevirtual #143                // Method copy:(JILnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/OutputStream;)V
+     267: goto          429
+     270: aload         5
+     272: invokevirtual #136                // Method java/io/DataInputStream.readUnsignedShort:()I
+     275: istore        8
+     277: aload         5
+     279: invokevirtual #139                // Method java/io/DataInputStream.readInt:()I
+     282: istore        7
+     284: aload_0
+     285: iload         8
+     287: i2l
+     288: iload         7
+     290: aload_1
+     291: aload         4
+     293: invokevirtual #143                // Method copy:(JILnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/OutputStream;)V
+     296: goto          429
+     299: aload         5
+     301: invokevirtual #139                // Method java/io/DataInputStream.readInt:()I
+     304: istore        8
+     306: aload         5
+     308: invokevirtual #122                // Method java/io/DataInputStream.readUnsignedByte:()I
+     311: istore        7
+     313: aload_0
+     314: iload         8
+     316: i2l
+     317: iload         7
+     319: aload_1
+     320: aload         4
+     322: invokevirtual #143                // Method copy:(JILnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/OutputStream;)V
+     325: goto          429
+     328: aload         5
+     330: invokevirtual #139                // Method java/io/DataInputStream.readInt:()I
+     333: istore        8
+     335: aload         5
+     337: invokevirtual #136                // Method java/io/DataInputStream.readUnsignedShort:()I
+     340: istore        7
+     342: aload_0
+     343: iload         8
+     345: i2l
+     346: iload         7
+     348: aload_1
+     349: aload         4
+     351: invokevirtual #143                // Method copy:(JILnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/OutputStream;)V
+     354: goto          429
+     357: aload         5
+     359: invokevirtual #139                // Method java/io/DataInputStream.readInt:()I
+     362: istore        8
+     364: aload         5
+     366: invokevirtual #139                // Method java/io/DataInputStream.readInt:()I
+     369: istore        7
+     371: aload_0
+     372: iload         8
+     374: i2l
+     375: iload         7
+     377: aload_1
+     378: aload         4
+     380: invokevirtual #143                // Method copy:(JILnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/OutputStream;)V
+     383: goto          429
+     386: aload         5
+     388: invokevirtual #147                // Method java/io/DataInputStream.readLong:()J
+     391: lstore        9
+     393: aload         5
+     395: invokevirtual #139                // Method java/io/DataInputStream.readInt:()I
+     398: istore        7
+     400: aload_0
+     401: lload         9
+     403: iload         7
+     405: aload_1
+     406: aload         4
+     408: invokevirtual #143                // Method copy:(JILnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/OutputStream;)V
+     411: goto          429
+     414: new           #149                // class java/lang/IllegalStateException
+     417: dup
+     418: iload         6
+     420: invokedynamic #161,  0            // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+     425: invokespecial #162                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     428: athrow
+     429: goto          83
+     432: aload         4
+     434: invokevirtual #165                // Method java/io/DataOutputStream.flush:()V
+     437: return
+
+  private void copy(long, int, net.minecraftforge.fml.repackage.com.nothome.delta.SeekableSource, java.io.OutputStream) throws java.io.IOException;
+    descriptor: (JILnet/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource;Ljava/io/OutputStream;)V
+    Code:
+       0: aload         4
+       2: lload_1
+       3: invokeinterface #183,  3          // InterfaceMethod net/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource.seek:(J)V
+       8: iload_3
+       9: ifle          95
+      12: aload_0
+      13: getfield      #26                 // Field buf:Ljava/nio/ByteBuffer;
+      16: invokevirtual #186                // Method java/nio/ByteBuffer.capacity:()I
+      19: iload_3
+      20: invokestatic  #192                // Method java/lang/Math.min:(II)I
+      23: istore        6
+      25: aload_0
+      26: getfield      #26                 // Field buf:Ljava/nio/ByteBuffer;
+      29: invokevirtual #196                // Method java/nio/ByteBuffer.clear:()Ljava/nio/ByteBuffer;
+      32: iload         6
+      34: invokevirtual #199                // Method java/nio/ByteBuffer.limit:(I)Ljava/nio/ByteBuffer;
+      37: pop
+      38: aload         4
+      40: aload_0
+      41: getfield      #26                 // Field buf:Ljava/nio/ByteBuffer;
+      44: invokeinterface #203,  2          // InterfaceMethod net/minecraftforge/fml/repackage/com/nothome/delta/SeekableSource.read:(Ljava/nio/ByteBuffer;)I
+      49: istore        7
+      51: iload         7
+      53: iconst_m1
+      54: if_icmpne     72
+      57: new           #205                // class java/io/EOFException
+      60: dup
+      61: lload_1
+      62: iload_3
+      63: invokedynamic #210,  0            // InvokeDynamic #1:makeConcatWithConstants:(JI)Ljava/lang/String;
+      68: invokespecial #211                // Method java/io/EOFException."<init>":(Ljava/lang/String;)V
+      71: athrow
+      72: aload         5
+      74: aload_0
+      75: getfield      #26                 // Field buf:Ljava/nio/ByteBuffer;
+      78: invokevirtual #30                 // Method java/nio/ByteBuffer.array:()[B
+      81: iconst_0
+      82: iload         7
+      84: invokevirtual #215                // Method java/io/OutputStream.write:([BII)V
+      87: iload_3
+      88: iload         7
+      90: isub
+      91: istore_3
+      92: goto          8
+      95: return
+
+  private void append(int, java.io.InputStream, java.io.OutputStream) throws java.io.IOException;
+    descriptor: (ILjava/io/InputStream;Ljava/io/OutputStream;)V
+    Code:
+       0: iload_1
+       1: ifle          67
+       4: aload_0
+       5: getfield      #32                 // Field buf2:[B
+       8: arraylength
+       9: iload_1
+      10: invokestatic  #192                // Method java/lang/Math.min:(II)I
+      13: istore        4
+      15: aload_2
+      16: aload_0
+      17: getfield      #32                 // Field buf2:[B
+      20: iconst_0
+      21: iload         4
+      23: invokevirtual #220                // Method java/io/InputStream.read:([BII)I
+      26: istore        5
+      28: iload         5
+      30: iconst_m1
+      31: if_icmpne     48
+      34: new           #205                // class java/io/EOFException
+      37: dup
+      38: iload_1
+      39: invokedynamic #223,  0            // InvokeDynamic #2:makeConcatWithConstants:(I)Ljava/lang/String;
+      44: invokespecial #211                // Method java/io/EOFException."<init>":(Ljava/lang/String;)V
+      47: athrow
+      48: aload_3
+      49: aload_0
+      50: getfield      #32                 // Field buf2:[B
+      53: iconst_0
+      54: iload         5
+      56: invokevirtual #215                // Method java/io/OutputStream.write:([BII)V
+      59: iload_1
+      60: iload         5
+      62: isub
+      63: istore_1
+      64: goto          0
+      67: return
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: arraylength
+       2: iconst_3
+       3: if_icmpeq     23
+       6: getstatic     #233                // Field java/lang/System.err:Ljava/io/PrintStream;
+       9: ldc           #235                // String usage GDiffPatch source patch output
+      11: invokevirtual #240                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      14: getstatic     #233                // Field java/lang/System.err:Ljava/io/PrintStream;
+      17: ldc           #242                // String aborting..
+      19: invokevirtual #240                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      22: return
+      23: new           #75                 // class java/io/File
+      26: dup
+      27: aload_0
+      28: iconst_0
+      29: aaload
+      30: invokespecial #243                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      33: astore_1
+      34: new           #75                 // class java/io/File
+      37: dup
+      38: aload_0
+      39: iconst_1
+      40: aaload
+      41: invokespecial #243                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      44: astore_2
+      45: new           #75                 // class java/io/File
+      48: dup
+      49: aload_0
+      50: iconst_2
+      51: aaload
+      52: invokespecial #243                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      55: astore_3
+      56: aload_1
+      57: invokevirtual #245                // Method java/io/File.length:()J
+      60: ldc2_w        #246                // long 2147483647l
+      63: lcmp
+      64: ifgt          78
+      67: aload_2
+      68: invokevirtual #245                // Method java/io/File.length:()J
+      71: ldc2_w        #246                // long 2147483647l
+      74: lcmp
+      75: ifle          95
+      78: getstatic     #233                // Field java/lang/System.err:Ljava/io/PrintStream;
+      81: ldc           #249                // String source or patch is too large, max length is 2147483647
+      83: invokevirtual #240                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      86: getstatic     #233                // Field java/lang/System.err:Ljava/io/PrintStream;
+      89: ldc           #242                // String aborting..
+      91: invokevirtual #240                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      94: return
+      95: new           #2                  // class net/minecraftforge/fml/repackage/com/nothome/delta/GDiffPatcher
+      98: dup
+      99: invokespecial #250                // Method "<init>":()V
+     102: astore        4
+     104: aload         4
+     106: aload_1
+     107: aload_2
+     108: aload_3
+     109: invokevirtual #252                // Method patch:(Ljava/io/File;Ljava/io/File;Ljava/io/File;)V
+     112: getstatic     #254                // Field java/lang/System.out:Ljava/io/PrintStream;
+     115: ldc_w         #256                // String finished patching file
+     118: invokevirtual #240                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     121: goto          140
+     124: astore_1
+     125: getstatic     #233                // Field java/lang/System.err:Ljava/io/PrintStream;
+     128: aload_1
+     129: invokestatic  #264                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     132: invokedynamic #269,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     137: invokevirtual #240                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     140: return
+    Exception table:
+       from    to  target type
+          23    94   124   Class java/lang/Exception
+          95   121   124   Class java/lang/Exception
+}

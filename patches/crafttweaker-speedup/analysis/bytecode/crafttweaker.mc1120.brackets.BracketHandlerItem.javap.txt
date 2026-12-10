@@ -1,0 +1,369 @@
+Compiled from "BracketHandlerItem.java"
+public class crafttweaker.mc1120.brackets.BracketHandlerItem implements crafttweaker.zenscript.IBracketHandler {
+  private static final java.util.Map<java.lang.String, net.minecraft.item.Item> itemNames;
+    descriptor: Ljava/util/Map;
+
+  private static final java.util.Map<java.lang.String, net.minecraft.block.Block> blockNames;
+    descriptor: Ljava/util/Map;
+
+  private final stanhebben.zenscript.symbols.IZenSymbol symbolAny;
+    descriptor: Lstanhebben/zenscript/symbols/IZenSymbol;
+
+  private final stanhebben.zenscript.type.natives.IJavaMethod method;
+    descriptor: Lstanhebben/zenscript/type/natives/IJavaMethod;
+
+  public crafttweaker.mc1120.brackets.BracketHandlerItem();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: ldc           #31                 // class crafttweaker/api/item/IngredientAny
+         7: ldc           #33                 // String INSTANCE
+         9: invokestatic  #39                 // Method crafttweaker/CraftTweakerAPI.getJavaStaticFieldSymbol:(Ljava/lang/Class;Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+        12: putfield      #41                 // Field symbolAny:Lstanhebben/zenscript/symbols/IZenSymbol;
+        15: aload_0
+        16: ldc           #2                  // class crafttweaker/mc1120/brackets/BracketHandlerItem
+        18: ldc           #43                 // String getItem
+        20: iconst_2
+        21: anewarray     #45                 // class java/lang/Class
+        24: dup
+        25: iconst_0
+        26: ldc           #47                 // class java/lang/String
+        28: aastore
+        29: dup
+        30: iconst_1
+        31: getstatic     #53                 // Field java/lang/Integer.TYPE:Ljava/lang/Class;
+        34: aastore
+        35: invokestatic  #57                 // Method crafttweaker/CraftTweakerAPI.getJavaMethod:(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+        38: putfield      #59                 // Field method:Lstanhebben/zenscript/type/natives/IJavaMethod;
+        41: return
+
+  public static java.util.Map<java.lang.String, net.minecraft.item.Item> getItemNames();
+    descriptor: ()Ljava/util/Map;
+    Code:
+         0: getstatic     #65                 // Field itemNames:Ljava/util/Map;
+         3: areturn
+
+  public static java.util.Map<java.lang.String, net.minecraft.block.Block> getBlockNames();
+    descriptor: ()Ljava/util/Map;
+    Code:
+         0: getstatic     #68                 // Field blockNames:Ljava/util/Map;
+         3: areturn
+
+  public static void rebuildItemRegistry();
+    descriptor: ()V
+    Code:
+         0: getstatic     #65                 // Field itemNames:Ljava/util/Map;
+         3: invokeinterface #74,  1           // InterfaceMethod java/util/Map.clear:()V
+         8: getstatic     #68                 // Field blockNames:Ljava/util/Map;
+        11: invokeinterface #74,  1           // InterfaceMethod java/util/Map.clear:()V
+        16: getstatic     #80                 // Field net/minecraft/item/Item.field_150901_e:Lnet/minecraft/util/registry/RegistryNamespaced;
+        19: invokevirtual #86                 // Method net/minecraft/util/registry/RegistryNamespaced.func_148742_b:()Ljava/util/Set;
+        22: invokeinterface #92,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        27: astore_0
+        28: aload_0
+        29: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        34: ifeq          86
+        37: aload_0
+        38: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        43: checkcast     #104                // class net/minecraft/util/ResourceLocation
+        46: astore_1
+        47: aload_1
+        48: invokevirtual #108                // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+        51: ldc           #110                // String
+        53: ldc           #112                // String
+        55: invokevirtual #116                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+        58: ldc           #118                // String \'
+        60: ldc           #112                // String
+        62: invokevirtual #116                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+        65: astore_2
+        66: getstatic     #65                 // Field itemNames:Ljava/util/Map;
+        69: aload_2
+        70: getstatic     #80                 // Field net/minecraft/item/Item.field_150901_e:Lnet/minecraft/util/registry/RegistryNamespaced;
+        73: aload_1
+        74: invokevirtual #122                // Method net/minecraft/util/registry/RegistryNamespaced.func_82594_a:(Ljava/lang/Object;)Ljava/lang/Object;
+        77: invokeinterface #126,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        82: pop
+        83: goto          28
+        86: getstatic     #132                // Field net/minecraft/block/Block.field_149771_c:Lnet/minecraft/util/registry/RegistryNamespacedDefaultedByKey;
+        89: invokevirtual #135                // Method net/minecraft/util/registry/RegistryNamespacedDefaultedByKey.func_148742_b:()Ljava/util/Set;
+        92: invokeinterface #92,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        97: astore_0
+        98: aload_0
+        99: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       104: ifeq          156
+       107: aload_0
+       108: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       113: checkcast     #104                // class net/minecraft/util/ResourceLocation
+       116: astore_1
+       117: aload_1
+       118: invokevirtual #108                // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+       121: ldc           #110                // String
+       123: ldc           #112                // String
+       125: invokevirtual #116                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+       128: ldc           #118                // String \'
+       130: ldc           #112                // String
+       132: invokevirtual #116                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+       135: astore_2
+       136: getstatic     #68                 // Field blockNames:Ljava/util/Map;
+       139: aload_2
+       140: getstatic     #132                // Field net/minecraft/block/Block.field_149771_c:Lnet/minecraft/util/registry/RegistryNamespacedDefaultedByKey;
+       143: aload_1
+       144: invokevirtual #136                // Method net/minecraft/util/registry/RegistryNamespacedDefaultedByKey.func_82594_a:(Ljava/lang/Object;)Ljava/lang/Object;
+       147: invokeinterface #126,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       152: pop
+       153: goto          98
+       156: invokestatic  #141                // Method crafttweaker/mc1120/item/MCItemUtils.createItemList:()V
+       159: return
+
+  public static crafttweaker.api.item.IItemStack getItem(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: getstatic     #65                 // Field itemNames:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #150,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: checkcast     #76                 // class net/minecraft/item/Item
+        12: astore_2
+        13: aload_2
+        14: ifnull        23
+        17: aload_2
+        18: iload_1
+        19: invokestatic  #156                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStackWildcardSize:(Lnet/minecraft/item/Item;I)Lcrafttweaker/api/item/IItemStack;
+        22: areturn
+        23: getstatic     #68                 // Field blockNames:Ljava/util/Map;
+        26: aload_0
+        27: invokeinterface #160,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        32: ifeq          60
+        35: new           #162                // class net/minecraft/item/ItemStack
+        38: dup
+        39: getstatic     #68                 // Field blockNames:Ljava/util/Map;
+        42: aload_0
+        43: invokeinterface #150,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        48: checkcast     #128                // class net/minecraft/block/Block
+        51: iconst_1
+        52: iload_1
+        53: invokespecial #165                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+        56: invokestatic  #168                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStackWildcardSize:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        59: areturn
+        60: aconst_null
+        61: areturn
+
+  public stanhebben.zenscript.symbols.IZenSymbol resolve(stanhebben.zenscript.compiler.IEnvironmentGlobal, java.util.List<stanhebben.zenscript.parser.Token>);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/util/List;)Lstanhebben/zenscript/symbols/IZenSymbol;
+    Code:
+         0: aload_2
+         1: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+         6: iconst_1
+         7: if_icmpne     36
+        10: aload_2
+        11: iconst_0
+        12: invokeinterface #184,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        17: checkcast     #186                // class stanhebben/zenscript/parser/Token
+        20: invokevirtual #189                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        23: ldc           #191                // String *
+        25: invokevirtual #194                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        28: ifeq          36
+        31: aload_0
+        32: getfield      #41                 // Field symbolAny:Lstanhebben/zenscript/symbols/IZenSymbol;
+        35: areturn
+        36: iconst_0
+        37: istore_3
+        38: aload_2
+        39: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+        44: istore        4
+        46: iconst_0
+        47: istore        5
+        49: aload_2
+        50: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+        55: iconst_2
+        56: if_icmple     264
+        59: aload_2
+        60: iconst_0
+        61: invokeinterface #184,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        66: checkcast     #186                // class stanhebben/zenscript/parser/Token
+        69: invokevirtual #189                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        72: ldc           #195                // String item
+        74: invokevirtual #194                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        77: ifeq          103
+        80: aload_2
+        81: iconst_1
+        82: invokeinterface #184,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        87: checkcast     #186                // class stanhebben/zenscript/parser/Token
+        90: invokevirtual #189                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        93: ldc           #197                // String :
+        95: invokevirtual #194                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        98: ifeq          103
+       101: iconst_2
+       102: istore_3
+       103: aload_2
+       104: aload_2
+       105: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       110: iconst_1
+       111: isub
+       112: invokeinterface #184,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       117: checkcast     #186                // class stanhebben/zenscript/parser/Token
+       120: invokevirtual #200                // Method stanhebben/zenscript/parser/Token.getType:()I
+       123: iconst_2
+       124: if_icmpne     193
+       127: aload_2
+       128: aload_2
+       129: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       134: iconst_2
+       135: isub
+       136: invokeinterface #184,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       141: checkcast     #186                // class stanhebben/zenscript/parser/Token
+       144: invokevirtual #189                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+       147: ldc           #197                // String :
+       149: invokevirtual #194                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       152: ifeq          193
+       155: aload_2
+       156: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       161: iconst_2
+       162: isub
+       163: istore        4
+       165: aload_2
+       166: aload_2
+       167: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       172: iconst_1
+       173: isub
+       174: invokeinterface #184,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       179: checkcast     #186                // class stanhebben/zenscript/parser/Token
+       182: invokevirtual #189                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+       185: invokestatic  #204                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+       188: istore        5
+       190: goto          264
+       193: aload_2
+       194: aload_2
+       195: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       200: iconst_1
+       201: isub
+       202: invokeinterface #184,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       207: checkcast     #186                // class stanhebben/zenscript/parser/Token
+       210: invokevirtual #189                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+       213: ldc           #191                // String *
+       215: invokevirtual #194                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       218: ifeq          264
+       221: aload_2
+       222: aload_2
+       223: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       228: iconst_2
+       229: isub
+       230: invokeinterface #184,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       235: checkcast     #186                // class stanhebben/zenscript/parser/Token
+       238: invokevirtual #189                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+       241: ldc           #197                // String :
+       243: invokevirtual #194                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       246: ifeq          264
+       249: aload_2
+       250: invokeinterface #181,  1          // InterfaceMethod java/util/List.size:()I
+       255: iconst_2
+       256: isub
+       257: istore        4
+       259: sipush        32767
+       262: istore        5
+       264: aload_0
+       265: aload_1
+       266: aload_2
+       267: iload_3
+       268: iload         4
+       270: iload         5
+       272: invokespecial #208                // Method find:(Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/util/List;III)Lstanhebben/zenscript/symbols/IZenSymbol;
+       275: areturn
+
+  private stanhebben.zenscript.symbols.IZenSymbol find(stanhebben.zenscript.compiler.IEnvironmentGlobal, java.util.List<stanhebben.zenscript.parser.Token>, int, int, int);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/util/List;III)Lstanhebben/zenscript/symbols/IZenSymbol;
+    Code:
+         0: new           #217                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #218                // Method java/lang/StringBuilder."<init>":()V
+         7: astore        6
+         9: iload_3
+        10: istore        7
+        12: iload         7
+        14: iload         4
+        16: if_icmpge     49
+        19: aload_2
+        20: iload         7
+        22: invokeinterface #184,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        27: checkcast     #186                // class stanhebben/zenscript/parser/Token
+        30: astore        8
+        32: aload         6
+        34: aload         8
+        36: invokevirtual #189                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        39: invokevirtual #222                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: pop
+        43: iinc          7, 1
+        46: goto          12
+        49: aload         6
+        51: invokevirtual #223                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        54: astore        7
+        56: getstatic     #65                 // Field itemNames:Ljava/util/Map;
+        59: aload         7
+        61: invokeinterface #160,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        66: ifne          82
+        69: getstatic     #68                 // Field blockNames:Ljava/util/Map;
+        72: aload         7
+        74: invokeinterface #160,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        79: ifeq          94
+        82: aload_0
+        83: aload_1
+        84: aload         6
+        86: iload         5
+        88: invokedynamic #241,  0            // InvokeDynamic #0:instance:(Lcrafttweaker/mc1120/brackets/BracketHandlerItem;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/lang/StringBuilder;I)Lstanhebben/zenscript/symbols/IZenSymbol;
+        93: areturn
+        94: aconst_null
+        95: areturn
+
+  public java.lang.Class<?> getReturnedClass();
+    descriptor: ()Ljava/lang/Class;
+    Code:
+         0: ldc           #252                // class crafttweaker/api/item/IItemStack
+         2: areturn
+
+  private stanhebben.zenscript.expression.partial.IPartialExpression lambda$find$0(stanhebben.zenscript.compiler.IEnvironmentGlobal, java.lang.StringBuilder, int, stanhebben.zenscript.util.ZenPosition);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/lang/StringBuilder;ILstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/partial/IPartialExpression;
+    Code:
+         0: new           #254                // class stanhebben/zenscript/expression/ExpressionCallStatic
+         3: dup
+         4: aload         4
+         6: aload_1
+         7: aload_0
+         8: getfield      #59                 // Field method:Lstanhebben/zenscript/type/natives/IJavaMethod;
+        11: iconst_2
+        12: anewarray     #256                // class stanhebben/zenscript/expression/Expression
+        15: dup
+        16: iconst_0
+        17: new           #258                // class stanhebben/zenscript/expression/ExpressionString
+        20: dup
+        21: aload         4
+        23: aload_2
+        24: invokevirtual #223                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        27: invokespecial #261                // Method stanhebben/zenscript/expression/ExpressionString."<init>":(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+        30: aastore
+        31: dup
+        32: iconst_1
+        33: new           #263                // class stanhebben/zenscript/expression/ExpressionInt
+        36: dup
+        37: aload         4
+        39: iload_3
+        40: i2l
+        41: getstatic     #269                // Field stanhebben/zenscript/type/ZenType.INT:Lstanhebben/zenscript/type/ZenTypeInt;
+        44: invokespecial #272                // Method stanhebben/zenscript/expression/ExpressionInt."<init>":(Lstanhebben/zenscript/util/ZenPosition;JLstanhebben/zenscript/type/ZenType;)V
+        47: aastore
+        48: invokespecial #275                // Method stanhebben/zenscript/expression/ExpressionCallStatic."<init>":(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/natives/IJavaMethod;[Lstanhebben/zenscript/expression/Expression;)V
+        51: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #280                // class java/util/HashMap
+         3: dup
+         4: invokespecial #281                // Method java/util/HashMap."<init>":()V
+         7: putstatic     #65                 // Field itemNames:Ljava/util/Map;
+        10: new           #280                // class java/util/HashMap
+        13: dup
+        14: invokespecial #281                // Method java/util/HashMap."<init>":()V
+        17: putstatic     #68                 // Field blockNames:Ljava/util/Map;
+        20: return
+}

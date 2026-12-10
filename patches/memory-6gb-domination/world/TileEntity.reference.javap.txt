@@ -1,0 +1,947 @@
+Compiled from "TileEntity.java"
+public abstract class net.minecraft.tileentity.TileEntity implements net.minecraftforge.common.capabilities.ICapabilitySerializable<net.minecraft.nbt.NBTTagCompound> {
+  private static final org.apache.logging.log4j.Logger field_145852_a;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  private static final net.minecraft.util.registry.RegistryNamespaced<net.minecraft.util.ResourceLocation, java.lang.Class<? extends net.minecraft.tileentity.TileEntity>> field_190562_f;
+    descriptor: Lnet/minecraft/util/registry/RegistryNamespaced;
+
+  protected net.minecraft.world.World field_145850_b;
+    descriptor: Lnet/minecraft/world/World;
+
+  protected net.minecraft.util.math.BlockPos field_174879_c;
+    descriptor: Lnet/minecraft/util/math/BlockPos;
+
+  protected boolean field_145846_f;
+    descriptor: Z
+
+  private int field_145847_g;
+    descriptor: I
+
+  protected net.minecraft.block.Block field_145854_h;
+    descriptor: Lnet/minecraft/block/Block;
+
+  private boolean isVanilla;
+    descriptor: Z
+
+  public static final net.minecraft.util.math.AxisAlignedBB INFINITE_EXTENT_AABB;
+    descriptor: Lnet/minecraft/util/math/AxisAlignedBB;
+
+  private net.minecraft.nbt.NBTTagCompound customTileData;
+    descriptor: Lnet/minecraft/nbt/NBTTagCompound;
+
+  private net.minecraftforge.common.capabilities.CapabilityDispatcher capabilities;
+    descriptor: Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+
+  public static void func_190560_a(java.lang.String, java.lang.Class<? extends net.minecraft.tileentity.TileEntity>);
+    descriptor: (Ljava/lang/String;Ljava/lang/Class;)V
+    Code:
+       0: getstatic     #51                 // Field field_190562_f:Lnet/minecraft/util/registry/RegistryNamespaced;
+       3: new           #53                 // class net/minecraft/util/ResourceLocation
+       6: dup
+       7: aload_0
+       8: invokespecial #57                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+      11: aload_1
+      12: invokevirtual #63                 // Method net/minecraft/util/registry/RegistryNamespaced.func_82595_a:(Ljava/lang/Object;Ljava/lang/Object;)V
+      15: return
+
+  public static net.minecraft.util.ResourceLocation func_190559_a(java.lang.Class<? extends net.minecraft.tileentity.TileEntity>);
+    descriptor: (Ljava/lang/Class;)Lnet/minecraft/util/ResourceLocation;
+    Code:
+       0: getstatic     #51                 // Field field_190562_f:Lnet/minecraft/util/registry/RegistryNamespaced;
+       3: aload_0
+       4: invokevirtual #76                 // Method net/minecraft/util/registry/RegistryNamespaced.func_177774_c:(Ljava/lang/Object;)Ljava/lang/Object;
+       7: checkcast     #53                 // class net/minecraft/util/ResourceLocation
+      10: areturn
+
+  public net.minecraft.world.World func_145831_w();
+    descriptor: ()Lnet/minecraft/world/World;
+    Code:
+       0: aload_0
+       1: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+       4: areturn
+
+  public void func_145834_a(net.minecraft.world.World);
+    descriptor: (Lnet/minecraft/world/World;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+       5: return
+
+  public boolean func_145830_o();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+       4: ifnull        11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  public void func_145839_a(net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;)V
+    Code:
+       0: aload_0
+       1: new           #91                 // class net/minecraft/util/math/BlockPos
+       4: dup
+       5: aload_1
+       6: ldc           #93                 // String x
+       8: invokevirtual #99                 // Method net/minecraft/nbt/NBTTagCompound.func_74762_e:(Ljava/lang/String;)I
+      11: aload_1
+      12: ldc           #101                // String y
+      14: invokevirtual #99                 // Method net/minecraft/nbt/NBTTagCompound.func_74762_e:(Ljava/lang/String;)I
+      17: aload_1
+      18: ldc           #103                // String z
+      20: invokevirtual #99                 // Method net/minecraft/nbt/NBTTagCompound.func_74762_e:(Ljava/lang/String;)I
+      23: invokespecial #106                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+      26: putfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      29: aload_1
+      30: ldc           #110                // String ForgeData
+      32: invokevirtual #114                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+      35: ifeq          48
+      38: aload_0
+      39: aload_1
+      40: ldc           #110                // String ForgeData
+      42: invokevirtual #118                // Method net/minecraft/nbt/NBTTagCompound.func_74775_l:(Ljava/lang/String;)Lnet/minecraft/nbt/NBTTagCompound;
+      45: putfield      #120                // Field customTileData:Lnet/minecraft/nbt/NBTTagCompound;
+      48: aload_0
+      49: getfield      #122                // Field capabilities:Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+      52: ifnull        77
+      55: aload_1
+      56: ldc           #124                // String ForgeCaps
+      58: invokevirtual #114                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+      61: ifeq          77
+      64: aload_0
+      65: getfield      #122                // Field capabilities:Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+      68: aload_1
+      69: ldc           #124                // String ForgeCaps
+      71: invokevirtual #118                // Method net/minecraft/nbt/NBTTagCompound.func_74775_l:(Ljava/lang/String;)Lnet/minecraft/nbt/NBTTagCompound;
+      74: invokevirtual #129                // Method net/minecraftforge/common/capabilities/CapabilityDispatcher.deserializeNBT:(Lnet/minecraft/nbt/NBTTagCompound;)V
+      77: return
+
+  public net.minecraft.nbt.NBTTagCompound func_189515_b(net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/nbt/NBTTagCompound;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #135                // Method func_189516_d:(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/nbt/NBTTagCompound;
+       5: areturn
+
+  private net.minecraft.nbt.NBTTagCompound func_189516_d(net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/nbt/NBTTagCompound;
+    Code:
+       0: getstatic     #51                 // Field field_190562_f:Lnet/minecraft/util/registry/RegistryNamespaced;
+       3: aload_0
+       4: invokevirtual #139                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       7: invokevirtual #76                 // Method net/minecraft/util/registry/RegistryNamespaced.func_177774_c:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #53                 // class net/minecraft/util/ResourceLocation
+      13: astore_2
+      14: aload_2
+      15: ifnonnull     38
+      18: new           #141                // class java/lang/RuntimeException
+      21: dup
+      22: aload_0
+      23: invokevirtual #139                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      26: invokestatic  #147                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      29: invokedynamic #159,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      34: invokespecial #160                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+      37: athrow
+      38: aload_1
+      39: ldc           #161                // String id
+      41: aload_2
+      42: invokevirtual #165                // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+      45: invokevirtual #169                // Method net/minecraft/nbt/NBTTagCompound.func_74778_a:(Ljava/lang/String;Ljava/lang/String;)V
+      48: aload_1
+      49: ldc           #93                 // String x
+      51: aload_0
+      52: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      55: invokevirtual #173                // Method net/minecraft/util/math/BlockPos.func_177958_n:()I
+      58: invokevirtual #177                // Method net/minecraft/nbt/NBTTagCompound.func_74768_a:(Ljava/lang/String;I)V
+      61: aload_1
+      62: ldc           #101                // String y
+      64: aload_0
+      65: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      68: invokevirtual #180                // Method net/minecraft/util/math/BlockPos.func_177956_o:()I
+      71: invokevirtual #177                // Method net/minecraft/nbt/NBTTagCompound.func_74768_a:(Ljava/lang/String;I)V
+      74: aload_1
+      75: ldc           #103                // String z
+      77: aload_0
+      78: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      81: invokevirtual #183                // Method net/minecraft/util/math/BlockPos.func_177952_p:()I
+      84: invokevirtual #177                // Method net/minecraft/nbt/NBTTagCompound.func_74768_a:(Ljava/lang/String;I)V
+      87: aload_0
+      88: getfield      #120                // Field customTileData:Lnet/minecraft/nbt/NBTTagCompound;
+      91: ifnull        104
+      94: aload_1
+      95: ldc           #110                // String ForgeData
+      97: aload_0
+      98: getfield      #120                // Field customTileData:Lnet/minecraft/nbt/NBTTagCompound;
+     101: invokevirtual #187                // Method net/minecraft/nbt/NBTTagCompound.func_74782_a:(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V
+     104: aload_0
+     105: getfield      #122                // Field capabilities:Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+     108: ifnull        124
+     111: aload_1
+     112: ldc           #124                // String ForgeCaps
+     114: aload_0
+     115: getfield      #122                // Field capabilities:Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+     118: invokevirtual #191                // Method net/minecraftforge/common/capabilities/CapabilityDispatcher.serializeNBT:()Lnet/minecraft/nbt/NBTTagCompound;
+     121: invokevirtual #187                // Method net/minecraft/nbt/NBTTagCompound.func_74782_a:(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V
+     124: aload_1
+     125: areturn
+
+  public static net.minecraft.tileentity.TileEntity func_190200_a(net.minecraft.world.World, net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/world/World;Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/tileentity/TileEntity;
+    Code:
+       0: aconst_null
+       1: astore_2
+       2: aload_1
+       3: ldc           #161                // String id
+       5: invokevirtual #200                // Method net/minecraft/nbt/NBTTagCompound.func_74779_i:(Ljava/lang/String;)Ljava/lang/String;
+       8: astore_3
+       9: aconst_null
+      10: astore        4
+      12: getstatic     #51                 // Field field_190562_f:Lnet/minecraft/util/registry/RegistryNamespaced;
+      15: new           #53                 // class net/minecraft/util/ResourceLocation
+      18: dup
+      19: aload_3
+      20: invokespecial #57                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+      23: invokevirtual #203                // Method net/minecraft/util/registry/RegistryNamespaced.func_82594_a:(Ljava/lang/Object;)Ljava/lang/Object;
+      26: checkcast     #205                // class java/lang/Class
+      29: astore        4
+      31: aload         4
+      33: ifnull        56
+      36: aload         4
+      38: iconst_0
+      39: anewarray     #205                // class java/lang/Class
+      42: invokevirtual #209                // Method java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+      45: iconst_0
+      46: anewarray     #5                  // class java/lang/Object
+      49: invokevirtual #215                // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+      52: checkcast     #2                  // class net/minecraft/tileentity/TileEntity
+      55: astore_2
+      56: goto          101
+      59: astore        5
+      61: getstatic     #217                // Field field_145852_a:Lorg/apache/logging/log4j/Logger;
+      64: ldc           #219                // String Failed to create block entity {}
+      66: aload_3
+      67: aload         5
+      69: invokeinterface #225,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      74: getstatic     #230                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      77: ldc           #232                // String A TileEntity {}({}) has thrown an exception during loading, its state cannot be restored. Report this to the mod author
+      79: aload_3
+      80: aload         4
+      82: ifnonnull     89
+      85: aconst_null
+      86: goto          94
+      89: aload         4
+      91: invokevirtual #237                // Method java/lang/Class.getName:()Ljava/lang/String;
+      94: aload         5
+      96: invokeinterface #240,  5          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+     101: aload_2
+     102: ifnull        156
+     105: aload_2
+     106: aload_0
+     107: invokevirtual #243                // Method func_190201_b:(Lnet/minecraft/world/World;)V
+     110: aload_2
+     111: aload_1
+     112: invokevirtual #245                // Method func_145839_a:(Lnet/minecraft/nbt/NBTTagCompound;)V
+     115: goto          167
+     118: astore        5
+     120: getstatic     #217                // Field field_145852_a:Lorg/apache/logging/log4j/Logger;
+     123: ldc           #247                // String Failed to load data for block entity {}
+     125: aload_3
+     126: aload         5
+     128: invokeinterface #225,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     133: getstatic     #230                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+     136: ldc           #232                // String A TileEntity {}({}) has thrown an exception during loading, its state cannot be restored. Report this to the mod author
+     138: aload_3
+     139: aload         4
+     141: invokevirtual #237                // Method java/lang/Class.getName:()Ljava/lang/String;
+     144: aload         5
+     146: invokeinterface #240,  5          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+     151: aconst_null
+     152: astore_2
+     153: goto          167
+     156: getstatic     #217                // Field field_145852_a:Lorg/apache/logging/log4j/Logger;
+     159: ldc           #249                // String Skipping BlockEntity with id {}
+     161: aload_3
+     162: invokeinterface #253,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+     167: aload_2
+     168: areturn
+    Exception table:
+       from    to  target type
+          12    56    59   Class java/lang/Throwable
+         105   115   118   Class java/lang/Throwable
+
+  protected void func_190201_b(net.minecraft.world.World);
+    descriptor: (Lnet/minecraft/world/World;)V
+    Code:
+       0: return
+
+  public int func_145832_p();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #262                // Field field_145847_g:I
+       4: iconst_m1
+       5: if_icmpne     34
+       8: aload_0
+       9: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+      12: aload_0
+      13: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      16: invokevirtual #266                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+      19: astore_1
+      20: aload_0
+      21: aload_1
+      22: invokeinterface #272,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+      27: aload_1
+      28: invokevirtual #278                // Method net/minecraft/block/Block.func_176201_c:(Lnet/minecraft/block/state/IBlockState;)I
+      31: putfield      #262                // Field field_145847_g:I
+      34: aload_0
+      35: getfield      #262                // Field field_145847_g:I
+      38: ireturn
+
+  public void func_70296_d();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+       4: ifnull        70
+       7: aload_0
+       8: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+      11: aload_0
+      12: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      15: invokevirtual #266                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+      18: astore_1
+      19: aload_0
+      20: aload_1
+      21: invokeinterface #272,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+      26: aload_1
+      27: invokevirtual #278                // Method net/minecraft/block/Block.func_176201_c:(Lnet/minecraft/block/state/IBlockState;)I
+      30: putfield      #262                // Field field_145847_g:I
+      33: aload_0
+      34: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+      37: aload_0
+      38: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      41: aload_0
+      42: invokevirtual #286                // Method net/minecraft/world/World.func_175646_b:(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/tileentity/TileEntity;)V
+      45: aload_0
+      46: invokevirtual #289                // Method func_145838_q:()Lnet/minecraft/block/Block;
+      49: getstatic     #294                // Field net/minecraft/init/Blocks.field_150350_a:Lnet/minecraft/block/Block;
+      52: if_acmpeq     70
+      55: aload_0
+      56: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+      59: aload_0
+      60: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      63: aload_0
+      64: invokevirtual #289                // Method func_145838_q:()Lnet/minecraft/block/Block;
+      67: invokevirtual #298                // Method net/minecraft/world/World.func_175666_e:(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/Block;)V
+      70: return
+
+  public double func_145835_a(double, double, double);
+    descriptor: (DDD)D
+    Code:
+       0: aload_0
+       1: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+       4: invokevirtual #173                // Method net/minecraft/util/math/BlockPos.func_177958_n:()I
+       7: i2d
+       8: ldc2_w        #301                // double 0.5d
+      11: dadd
+      12: dload_1
+      13: dsub
+      14: dstore        7
+      16: aload_0
+      17: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      20: invokevirtual #180                // Method net/minecraft/util/math/BlockPos.func_177956_o:()I
+      23: i2d
+      24: ldc2_w        #301                // double 0.5d
+      27: dadd
+      28: dload_3
+      29: dsub
+      30: dstore        9
+      32: aload_0
+      33: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      36: invokevirtual #183                // Method net/minecraft/util/math/BlockPos.func_177952_p:()I
+      39: i2d
+      40: ldc2_w        #301                // double 0.5d
+      43: dadd
+      44: dload         5
+      46: dsub
+      47: dstore        11
+      49: dload         7
+      51: dload         7
+      53: dmul
+      54: dload         9
+      56: dload         9
+      58: dmul
+      59: dadd
+      60: dload         11
+      62: dload         11
+      64: dmul
+      65: dadd
+      66: dreturn
+
+  public double func_145833_n();
+    descriptor: ()D
+    Code:
+       0: ldc2_w        #309                // double 4096.0d
+       3: dreturn
+
+  public net.minecraft.util.math.BlockPos func_174877_v();
+    descriptor: ()Lnet/minecraft/util/math/BlockPos;
+    Code:
+       0: aload_0
+       1: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+       4: areturn
+
+  public net.minecraft.block.Block func_145838_q();
+    descriptor: ()Lnet/minecraft/block/Block;
+    Code:
+       0: aload_0
+       1: getfield      #314                // Field field_145854_h:Lnet/minecraft/block/Block;
+       4: ifnonnull     34
+       7: aload_0
+       8: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+      11: ifnull        34
+      14: aload_0
+      15: aload_0
+      16: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+      19: aload_0
+      20: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      23: invokevirtual #266                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+      26: invokeinterface #272,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+      31: putfield      #314                // Field field_145854_h:Lnet/minecraft/block/Block;
+      34: aload_0
+      35: getfield      #314                // Field field_145854_h:Lnet/minecraft/block/Block;
+      38: areturn
+
+  public net.minecraft.network.play.server.SPacketUpdateTileEntity func_189518_D_();
+    descriptor: ()Lnet/minecraft/network/play/server/SPacketUpdateTileEntity;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public net.minecraft.nbt.NBTTagCompound func_189517_E_();
+    descriptor: ()Lnet/minecraft/nbt/NBTTagCompound;
+    Code:
+       0: aload_0
+       1: new           #95                 // class net/minecraft/nbt/NBTTagCompound
+       4: dup
+       5: invokespecial #319                // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+       8: invokevirtual #135                // Method func_189516_d:(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/nbt/NBTTagCompound;
+      11: areturn
+
+  public boolean func_145837_r();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #322                // Field field_145846_f:Z
+       4: ireturn
+
+  public void func_145843_s();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: putfield      #322                // Field field_145846_f:Z
+       5: return
+
+  public void func_145829_t();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: putfield      #322                // Field field_145846_f:Z
+       5: return
+
+  public boolean func_145842_c(int, int);
+    descriptor: (II)Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public void func_145836_u();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: putfield      #314                // Field field_145854_h:Lnet/minecraft/block/Block;
+       5: aload_0
+       6: iconst_m1
+       7: putfield      #262                // Field field_145847_g:I
+      10: return
+
+  public void func_145828_a(net.minecraft.crash.CrashReportCategory);
+    descriptor: (Lnet/minecraft/crash/CrashReportCategory;)V
+    Code:
+       0: aload_1
+       1: ldc_w         #332                // String Name
+       4: new           #14                 // class net/minecraft/tileentity/TileEntity$1
+       7: dup
+       8: aload_0
+       9: invokespecial #335                // Method net/minecraft/tileentity/TileEntity$1."<init>":(Lnet/minecraft/tileentity/TileEntity;)V
+      12: invokevirtual #341                // Method net/minecraft/crash/CrashReportCategory.func_189529_a:(Ljava/lang/String;Lnet/minecraft/crash/ICrashReportDetail;)V
+      15: aload_0
+      16: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+      19: ifnull        68
+      22: aload_1
+      23: aload_0
+      24: getfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      27: aload_0
+      28: invokevirtual #289                // Method func_145838_q:()Lnet/minecraft/block/Block;
+      31: aload_0
+      32: invokevirtual #343                // Method func_145832_p:()I
+      35: invokestatic  #347                // Method net/minecraft/crash/CrashReportCategory.func_180523_a:(Lnet/minecraft/crash/CrashReportCategory;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/Block;I)V
+      38: aload_1
+      39: ldc_w         #349                // String Actual block type
+      42: new           #12                 // class net/minecraft/tileentity/TileEntity$2
+      45: dup
+      46: aload_0
+      47: invokespecial #350                // Method net/minecraft/tileentity/TileEntity$2."<init>":(Lnet/minecraft/tileentity/TileEntity;)V
+      50: invokevirtual #341                // Method net/minecraft/crash/CrashReportCategory.func_189529_a:(Ljava/lang/String;Lnet/minecraft/crash/ICrashReportDetail;)V
+      53: aload_1
+      54: ldc_w         #352                // String Actual block data value
+      57: new           #10                 // class net/minecraft/tileentity/TileEntity$3
+      60: dup
+      61: aload_0
+      62: invokespecial #353                // Method net/minecraft/tileentity/TileEntity$3."<init>":(Lnet/minecraft/tileentity/TileEntity;)V
+      65: invokevirtual #341                // Method net/minecraft/crash/CrashReportCategory.func_189529_a:(Ljava/lang/String;Lnet/minecraft/crash/ICrashReportDetail;)V
+      68: return
+
+  public void func_174878_a(net.minecraft.util.math.BlockPos);
+    descriptor: (Lnet/minecraft/util/math/BlockPos;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #360                // Method net/minecraft/util/math/BlockPos.func_185334_h:()Lnet/minecraft/util/math/BlockPos;
+       5: putfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+       8: return
+
+  public boolean func_183000_F();
+    descriptor: ()Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public net.minecraft.util.text.ITextComponent func_145748_c_();
+    descriptor: ()Lnet/minecraft/util/text/ITextComponent;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public void func_189667_a(net.minecraft.util.Rotation);
+    descriptor: (Lnet/minecraft/util/Rotation;)V
+    Code:
+       0: return
+
+  public void func_189668_a(net.minecraft.util.Mirror);
+    descriptor: (Lnet/minecraft/util/Mirror;)V
+    Code:
+       0: return
+
+  public void onDataPacket(net.minecraft.network.NetworkManager, net.minecraft.network.play.server.SPacketUpdateTileEntity);
+    descriptor: (Lnet/minecraft/network/NetworkManager;Lnet/minecraft/network/play/server/SPacketUpdateTileEntity;)V
+    Code:
+       0: return
+
+  public void handleUpdateTag(net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #245                // Method func_145839_a:(Lnet/minecraft/nbt/NBTTagCompound;)V
+       5: return
+
+  public void onChunkUnload();
+    descriptor: ()V
+    Code:
+       0: return
+
+  public boolean shouldRefresh(net.minecraft.world.World, net.minecraft.util.math.BlockPos, net.minecraft.block.state.IBlockState, net.minecraft.block.state.IBlockState);
+    descriptor: (Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/block/state/IBlockState;)Z
+    Code:
+       0: aload_0
+       1: getfield      #385                // Field isVanilla:Z
+       4: ifeq          31
+       7: aload_3
+       8: invokeinterface #272,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+      13: aload         4
+      15: invokeinterface #272,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+      20: if_acmpeq     27
+      23: iconst_1
+      24: goto          42
+      27: iconst_0
+      28: goto          42
+      31: aload_3
+      32: aload         4
+      34: if_acmpeq     41
+      37: iconst_1
+      38: goto          42
+      41: iconst_0
+      42: ireturn
+
+  public boolean shouldRenderInPass(int);
+    descriptor: (I)Z
+    Code:
+       0: iload_1
+       1: ifne          8
+       4: iconst_1
+       5: goto          9
+       8: iconst_0
+       9: ireturn
+
+  public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox();
+    descriptor: ()Lnet/minecraft/util/math/AxisAlignedBB;
+    Code:
+       0: getstatic     #398                // Field INFINITE_EXTENT_AABB:Lnet/minecraft/util/math/AxisAlignedBB;
+       3: astore_1
+       4: aload_0
+       5: invokevirtual #289                // Method func_145838_q:()Lnet/minecraft/block/Block;
+       8: astore_2
+       9: aload_0
+      10: invokevirtual #400                // Method func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+      13: astore_3
+      14: aload_2
+      15: getstatic     #403                // Field net/minecraft/init/Blocks.field_150381_bn:Lnet/minecraft/block/Block;
+      18: if_acmpne     40
+      21: new           #405                // class net/minecraft/util/math/AxisAlignedBB
+      24: dup
+      25: aload_3
+      26: aload_3
+      27: iconst_1
+      28: iconst_1
+      29: iconst_1
+      30: invokevirtual #409                // Method net/minecraft/util/math/BlockPos.func_177982_a:(III)Lnet/minecraft/util/math/BlockPos;
+      33: invokespecial #412                // Method net/minecraft/util/math/AxisAlignedBB."<init>":(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/BlockPos;)V
+      36: astore_1
+      37: goto          176
+      40: aload_2
+      41: getstatic     #416                // Field net/minecraft/init/Blocks.field_150486_ae:Lnet/minecraft/block/BlockChest;
+      44: if_acmpeq     54
+      47: aload_2
+      48: getstatic     #419                // Field net/minecraft/init/Blocks.field_150447_bR:Lnet/minecraft/block/Block;
+      51: if_acmpne     79
+      54: new           #405                // class net/minecraft/util/math/AxisAlignedBB
+      57: dup
+      58: aload_3
+      59: iconst_m1
+      60: iconst_0
+      61: iconst_m1
+      62: invokevirtual #409                // Method net/minecraft/util/math/BlockPos.func_177982_a:(III)Lnet/minecraft/util/math/BlockPos;
+      65: aload_3
+      66: iconst_2
+      67: iconst_2
+      68: iconst_2
+      69: invokevirtual #409                // Method net/minecraft/util/math/BlockPos.func_177982_a:(III)Lnet/minecraft/util/math/BlockPos;
+      72: invokespecial #412                // Method net/minecraft/util/math/AxisAlignedBB."<init>":(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/BlockPos;)V
+      75: astore_1
+      76: goto          176
+      79: aload_2
+      80: getstatic     #422                // Field net/minecraft/init/Blocks.field_185779_df:Lnet/minecraft/block/Block;
+      83: if_acmpne     93
+      86: getstatic     #398                // Field INFINITE_EXTENT_AABB:Lnet/minecraft/util/math/AxisAlignedBB;
+      89: astore_1
+      90: goto          176
+      93: aload_2
+      94: ifnull        176
+      97: aload_2
+      98: getstatic     #426                // Field net/minecraft/init/Blocks.field_150461_bJ:Lnet/minecraft/block/BlockBeacon;
+     101: if_acmpeq     176
+     104: aconst_null
+     105: astore        4
+     107: aload_0
+     108: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+     111: aload_0
+     112: invokevirtual #400                // Method func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+     115: invokevirtual #266                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+     118: aload_0
+     119: getfield      #80                 // Field field_145850_b:Lnet/minecraft/world/World;
+     122: aload_3
+     123: invokeinterface #430,  3          // InterfaceMethod net/minecraft/block/state/IBlockState.func_185890_d:(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/util/math/AxisAlignedBB;
+     128: aload_3
+     129: invokevirtual #434                // Method net/minecraft/util/math/AxisAlignedBB.func_186670_a:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/util/math/AxisAlignedBB;
+     132: astore        4
+     134: goto          168
+     137: astore        5
+     139: new           #405                // class net/minecraft/util/math/AxisAlignedBB
+     142: dup
+     143: aload_0
+     144: invokevirtual #400                // Method func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+     147: iconst_m1
+     148: iconst_0
+     149: iconst_m1
+     150: invokevirtual #409                // Method net/minecraft/util/math/BlockPos.func_177982_a:(III)Lnet/minecraft/util/math/BlockPos;
+     153: aload_0
+     154: invokevirtual #400                // Method func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+     157: iconst_1
+     158: iconst_1
+     159: iconst_1
+     160: invokevirtual #409                // Method net/minecraft/util/math/BlockPos.func_177982_a:(III)Lnet/minecraft/util/math/BlockPos;
+     163: invokespecial #412                // Method net/minecraft/util/math/AxisAlignedBB."<init>":(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/BlockPos;)V
+     166: astore        4
+     168: aload         4
+     170: ifnull        176
+     173: aload         4
+     175: astore_1
+     176: aload_1
+     177: areturn
+    Exception table:
+       from    to  target type
+         107   134   137   Class java/lang/Exception
+
+  public boolean canRenderBreaking();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: invokevirtual #289                // Method func_145838_q:()Lnet/minecraft/block/Block;
+       4: astore_1
+       5: aload_1
+       6: instanceof    #441                // class net/minecraft/block/BlockChest
+       9: ifne          33
+      12: aload_1
+      13: instanceof    #443                // class net/minecraft/block/BlockEnderChest
+      16: ifne          33
+      19: aload_1
+      20: instanceof    #445                // class net/minecraft/block/BlockSign
+      23: ifne          33
+      26: aload_1
+      27: instanceof    #447                // class net/minecraft/block/BlockSkull
+      30: ifeq          37
+      33: iconst_1
+      34: goto          38
+      37: iconst_0
+      38: ireturn
+
+  public net.minecraft.nbt.NBTTagCompound getTileData();
+    descriptor: ()Lnet/minecraft/nbt/NBTTagCompound;
+    Code:
+       0: aload_0
+       1: getfield      #120                // Field customTileData:Lnet/minecraft/nbt/NBTTagCompound;
+       4: ifnonnull     18
+       7: aload_0
+       8: new           #95                 // class net/minecraft/nbt/NBTTagCompound
+      11: dup
+      12: invokespecial #319                // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+      15: putfield      #120                // Field customTileData:Lnet/minecraft/nbt/NBTTagCompound;
+      18: aload_0
+      19: getfield      #120                // Field customTileData:Lnet/minecraft/nbt/NBTTagCompound;
+      22: areturn
+
+  public boolean restrictNBTCopy();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: instanceof    #452                // class net/minecraft/tileentity/TileEntityCommandBlock
+       4: ifne          21
+       7: aload_0
+       8: instanceof    #454                // class net/minecraft/tileentity/TileEntityMobSpawner
+      11: ifne          21
+      14: aload_0
+      15: instanceof    #456                // class net/minecraft/tileentity/TileEntitySign
+      18: ifeq          25
+      21: iconst_1
+      22: goto          26
+      25: iconst_0
+      26: ireturn
+
+  public void onLoad();
+    descriptor: ()V
+    Code:
+       0: return
+
+  public boolean hasFastRenderer();
+    descriptor: ()Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public net.minecraft.tileentity.TileEntity();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #459                // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: getstatic     #462                // Field net/minecraft/util/math/BlockPos.field_177992_a:Lnet/minecraft/util/math/BlockPos;
+       8: putfield      #108                // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      11: aload_0
+      12: iconst_m1
+      13: putfield      #262                // Field field_145847_g:I
+      16: aload_0
+      17: aload_0
+      18: invokevirtual #139                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      21: invokevirtual #237                // Method java/lang/Class.getName:()Ljava/lang/String;
+      24: ldc_w         #464                // String net.minecraft.
+      27: invokevirtual #467                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      30: putfield      #385                // Field isVanilla:Z
+      33: aload_0
+      34: aload_0
+      35: invokestatic  #473                // Method net/minecraftforge/event/ForgeEventFactory.gatherCapabilities:(Lnet/minecraft/tileentity/TileEntity;)Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+      38: putfield      #122                // Field capabilities:Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+      41: return
+
+  public boolean hasCapability(net.minecraftforge.common.capabilities.Capability<?>, net.minecraft.util.EnumFacing);
+    descriptor: (Lnet/minecraftforge/common/capabilities/Capability;Lnet/minecraft/util/EnumFacing;)Z
+    Code:
+       0: aload_0
+       1: getfield      #122                // Field capabilities:Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+       4: ifnonnull     11
+       7: iconst_0
+       8: goto          20
+      11: aload_0
+      12: getfield      #122                // Field capabilities:Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+      15: aload_1
+      16: aload_2
+      17: invokevirtual #478                // Method net/minecraftforge/common/capabilities/CapabilityDispatcher.hasCapability:(Lnet/minecraftforge/common/capabilities/Capability;Lnet/minecraft/util/EnumFacing;)Z
+      20: ireturn
+
+  public <T> T getCapability(net.minecraftforge.common.capabilities.Capability<T>, net.minecraft.util.EnumFacing);
+    descriptor: (Lnet/minecraftforge/common/capabilities/Capability;Lnet/minecraft/util/EnumFacing;)Ljava/lang/Object;
+    Code:
+       0: aload_0
+       1: getfield      #122                // Field capabilities:Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+       4: ifnonnull     11
+       7: aconst_null
+       8: goto          20
+      11: aload_0
+      12: getfield      #122                // Field capabilities:Lnet/minecraftforge/common/capabilities/CapabilityDispatcher;
+      15: aload_1
+      16: aload_2
+      17: invokevirtual #488                // Method net/minecraftforge/common/capabilities/CapabilityDispatcher.getCapability:(Lnet/minecraftforge/common/capabilities/Capability;Lnet/minecraft/util/EnumFacing;)Ljava/lang/Object;
+      20: areturn
+
+  public void deserializeNBT(net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #245                // Method func_145839_a:(Lnet/minecraft/nbt/NBTTagCompound;)V
+       5: return
+
+  public net.minecraft.nbt.NBTTagCompound serializeNBT();
+    descriptor: ()Lnet/minecraft/nbt/NBTTagCompound;
+    Code:
+       0: new           #95                 // class net/minecraft/nbt/NBTTagCompound
+       3: dup
+       4: invokespecial #319                // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: aload_1
+      10: invokevirtual #492                // Method func_189515_b:(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/nbt/NBTTagCompound;
+      13: pop
+      14: aload_1
+      15: areturn
+
+  public void deserializeNBT(net.minecraft.nbt.NBTBase);
+    descriptor: (Lnet/minecraft/nbt/NBTBase;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #95                 // class net/minecraft/nbt/NBTTagCompound
+       5: invokevirtual #495                // Method deserializeNBT:(Lnet/minecraft/nbt/NBTTagCompound;)V
+       8: return
+
+  public net.minecraft.nbt.NBTBase serializeNBT();
+    descriptor: ()Lnet/minecraft/nbt/NBTBase;
+    Code:
+       0: aload_0
+       1: invokevirtual #497                // Method serializeNBT:()Lnet/minecraft/nbt/NBTTagCompound;
+       4: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: invokestatic  #504                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: putstatic     #217                // Field field_145852_a:Lorg/apache/logging/log4j/Logger;
+       6: new           #59                 // class net/minecraft/util/registry/RegistryNamespaced
+       9: dup
+      10: invokespecial #505                // Method net/minecraft/util/registry/RegistryNamespaced."<init>":()V
+      13: putstatic     #51                 // Field field_190562_f:Lnet/minecraft/util/registry/RegistryNamespaced;
+      16: new           #405                // class net/minecraft/util/math/AxisAlignedBB
+      19: dup
+      20: ldc2_w        #506                // double -Infinityd
+      23: ldc2_w        #506                // double -Infinityd
+      26: ldc2_w        #506                // double -Infinityd
+      29: ldc2_w        #508                // double Infinityd
+      32: ldc2_w        #508                // double Infinityd
+      35: ldc2_w        #508                // double Infinityd
+      38: invokespecial #512                // Method net/minecraft/util/math/AxisAlignedBB."<init>":(DDDDDD)V
+      41: putstatic     #398                // Field INFINITE_EXTENT_AABB:Lnet/minecraft/util/math/AxisAlignedBB;
+      44: ldc_w         #514                // String furnace
+      47: ldc_w         #516                // class net/minecraft/tileentity/TileEntityFurnace
+      50: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+      53: ldc_w         #520                // String chest
+      56: ldc_w         #522                // class net/minecraft/tileentity/TileEntityChest
+      59: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+      62: ldc_w         #524                // String ender_chest
+      65: ldc_w         #526                // class net/minecraft/tileentity/TileEntityEnderChest
+      68: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+      71: ldc_w         #528                // String jukebox
+      74: ldc           #16                 // class net/minecraft/block/BlockJukebox$TileEntityJukebox
+      76: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+      79: ldc_w         #530                // String dispenser
+      82: ldc_w         #532                // class net/minecraft/tileentity/TileEntityDispenser
+      85: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+      88: ldc_w         #534                // String dropper
+      91: ldc_w         #536                // class net/minecraft/tileentity/TileEntityDropper
+      94: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+      97: ldc_w         #538                // String sign
+     100: ldc_w         #456                // class net/minecraft/tileentity/TileEntitySign
+     103: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     106: ldc_w         #540                // String mob_spawner
+     109: ldc_w         #454                // class net/minecraft/tileentity/TileEntityMobSpawner
+     112: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     115: ldc_w         #542                // String noteblock
+     118: ldc_w         #544                // class net/minecraft/tileentity/TileEntityNote
+     121: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     124: ldc_w         #546                // String piston
+     127: ldc_w         #548                // class net/minecraft/tileentity/TileEntityPiston
+     130: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     133: ldc_w         #550                // String brewing_stand
+     136: ldc_w         #552                // class net/minecraft/tileentity/TileEntityBrewingStand
+     139: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     142: ldc_w         #554                // String enchanting_table
+     145: ldc_w         #556                // class net/minecraft/tileentity/TileEntityEnchantmentTable
+     148: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     151: ldc_w         #558                // String end_portal
+     154: ldc_w         #560                // class net/minecraft/tileentity/TileEntityEndPortal
+     157: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     160: ldc_w         #562                // String beacon
+     163: ldc_w         #564                // class net/minecraft/tileentity/TileEntityBeacon
+     166: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     169: ldc_w         #566                // String skull
+     172: ldc_w         #568                // class net/minecraft/tileentity/TileEntitySkull
+     175: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     178: ldc_w         #570                // String daylight_detector
+     181: ldc_w         #572                // class net/minecraft/tileentity/TileEntityDaylightDetector
+     184: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     187: ldc_w         #574                // String hopper
+     190: ldc_w         #576                // class net/minecraft/tileentity/TileEntityHopper
+     193: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     196: ldc_w         #578                // String comparator
+     199: ldc_w         #580                // class net/minecraft/tileentity/TileEntityComparator
+     202: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     205: ldc_w         #582                // String flower_pot
+     208: ldc_w         #584                // class net/minecraft/tileentity/TileEntityFlowerPot
+     211: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     214: ldc_w         #586                // String banner
+     217: ldc_w         #588                // class net/minecraft/tileentity/TileEntityBanner
+     220: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     223: ldc_w         #590                // String structure_block
+     226: ldc_w         #592                // class net/minecraft/tileentity/TileEntityStructure
+     229: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     232: ldc_w         #594                // String end_gateway
+     235: ldc_w         #596                // class net/minecraft/tileentity/TileEntityEndGateway
+     238: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     241: ldc_w         #598                // String command_block
+     244: ldc_w         #452                // class net/minecraft/tileentity/TileEntityCommandBlock
+     247: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     250: ldc_w         #600                // String shulker_box
+     253: ldc_w         #602                // class net/minecraft/tileentity/TileEntityShulkerBox
+     256: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     259: ldc_w         #604                // String bed
+     262: ldc_w         #606                // class net/minecraft/tileentity/TileEntityBed
+     265: invokestatic  #518                // Method func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+     268: return
+}

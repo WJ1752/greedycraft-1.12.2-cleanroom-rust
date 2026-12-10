@@ -1,0 +1,1138 @@
+Compiled from "CrTTweaker.java"
+public class crafttweaker.runtime.CrTTweaker implements crafttweaker.runtime.ITweaker {
+  private static final java.lang.String defaultLoaderName;
+    descriptor: Ljava/lang/String;
+
+  private static boolean DEBUG;
+    descriptor: Z
+
+  private final java.util.List<crafttweaker.IAction> actions;
+    descriptor: Ljava/util/List;
+
+  private final java.util.List<crafttweaker.runtime.ScriptLoader> loaders;
+    descriptor: Ljava/util/List;
+
+  private final crafttweaker.util.EventList<crafttweaker.runtime.events.CrTLoaderLoadingEvent$Started> CRT_LOADING_STARTED_EVENT_EVENT_LIST;
+    descriptor: Lcrafttweaker/util/EventList;
+
+  private final crafttweaker.util.EventList<crafttweaker.runtime.events.CrTLoaderLoadingEvent$Finished> CRT_LOADING_FINISHED_EVENT_EVENT_LIST;
+    descriptor: Lcrafttweaker/util/EventList;
+
+  private final crafttweaker.util.EventList<crafttweaker.runtime.events.CrTLoaderLoadingEvent$Aborted> CRT_LOADING_ABORTED_EVENT_EVENT_LIST;
+    descriptor: Lcrafttweaker/util/EventList;
+
+  private final crafttweaker.util.EventList<crafttweaker.runtime.events.CrTScriptLoadingEvent$Pre> CRT_LOADING_SCRIPT_PRE_EVENT_LIST;
+    descriptor: Lcrafttweaker/util/EventList;
+
+  private final crafttweaker.util.EventList<crafttweaker.runtime.events.CrTScriptLoadingEvent$Post> CRT_LOADING_SCRIPT_POST_EVENT_LIST;
+    descriptor: Lcrafttweaker/util/EventList;
+
+  private crafttweaker.api.network.NetworkSide networkSide;
+    descriptor: Lcrafttweaker/api/network/NetworkSide;
+
+  private crafttweaker.preprocessor.PreprocessorManager preprocessorManager;
+    descriptor: Lcrafttweaker/preprocessor/PreprocessorManager;
+
+  private crafttweaker.runtime.IScriptProvider scriptProvider;
+    descriptor: Lcrafttweaker/runtime/IScriptProvider;
+
+  public crafttweaker.runtime.CrTTweaker();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #2                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #3                  // Method java/util/ArrayList."<init>":()V
+        12: putfield      #4                  // Field actions:Ljava/util/List;
+        15: aload_0
+        16: new           #2                  // class java/util/ArrayList
+        19: dup
+        20: invokespecial #3                  // Method java/util/ArrayList."<init>":()V
+        23: putfield      #5                  // Field loaders:Ljava/util/List;
+        26: aload_0
+        27: new           #6                  // class crafttweaker/util/EventList
+        30: dup
+        31: invokespecial #7                  // Method crafttweaker/util/EventList."<init>":()V
+        34: putfield      #8                  // Field CRT_LOADING_STARTED_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+        37: aload_0
+        38: new           #6                  // class crafttweaker/util/EventList
+        41: dup
+        42: invokespecial #7                  // Method crafttweaker/util/EventList."<init>":()V
+        45: putfield      #9                  // Field CRT_LOADING_FINISHED_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+        48: aload_0
+        49: new           #6                  // class crafttweaker/util/EventList
+        52: dup
+        53: invokespecial #7                  // Method crafttweaker/util/EventList."<init>":()V
+        56: putfield      #10                 // Field CRT_LOADING_ABORTED_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+        59: aload_0
+        60: new           #6                  // class crafttweaker/util/EventList
+        63: dup
+        64: invokespecial #7                  // Method crafttweaker/util/EventList."<init>":()V
+        67: putfield      #11                 // Field CRT_LOADING_SCRIPT_PRE_EVENT_LIST:Lcrafttweaker/util/EventList;
+        70: aload_0
+        71: new           #6                  // class crafttweaker/util/EventList
+        74: dup
+        75: invokespecial #7                  // Method crafttweaker/util/EventList."<init>":()V
+        78: putfield      #12                 // Field CRT_LOADING_SCRIPT_POST_EVENT_LIST:Lcrafttweaker/util/EventList;
+        81: aload_0
+        82: getstatic     #13                 // Field crafttweaker/api/network/NetworkSide.INVALID_SIDE:Lcrafttweaker/api/network/NetworkSide;
+        85: putfield      #14                 // Field networkSide:Lcrafttweaker/api/network/NetworkSide;
+        88: aload_0
+        89: new           #15                 // class crafttweaker/preprocessor/PreprocessorManager
+        92: dup
+        93: invokespecial #16                 // Method crafttweaker/preprocessor/PreprocessorManager."<init>":()V
+        96: putfield      #17                 // Field preprocessorManager:Lcrafttweaker/preprocessor/PreprocessorManager;
+        99: aload_0
+       100: getfield      #17                 // Field preprocessorManager:Lcrafttweaker/preprocessor/PreprocessorManager;
+       103: invokestatic  #18                 // Method crafttweaker/preprocessor/PreprocessorManager.registerOwnPreprocessors:(Lcrafttweaker/preprocessor/PreprocessorManager;)V
+       106: return
+
+  public void apply(crafttweaker.IAction);
+    descriptor: (Lcrafttweaker/IAction;)V
+    Code:
+         0: aload_1
+         1: invokeinterface #19,  1           // InterfaceMethod crafttweaker/IAction.validate:()Z
+         6: ifne          28
+         9: ldc           #20                 // String Action could not be applied
+        11: new           #21                 // class java/lang/UnsupportedOperationException
+        14: dup
+        15: aload_1
+        16: invokeinterface #22,  1           // InterfaceMethod crafttweaker/IAction.describeInvalid:()Ljava/lang/String;
+        21: invokespecial #23                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+        24: invokestatic  #24                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        27: return
+        28: aload_1
+        29: invokeinterface #25,  1           // InterfaceMethod crafttweaker/IAction.describe:()Ljava/lang/String;
+        34: astore_2
+        35: aload_2
+        36: ifnull        50
+        39: aload_2
+        40: invokevirtual #26                 // Method java/lang/String.isEmpty:()Z
+        43: ifne          50
+        46: aload_2
+        47: invokestatic  #27                 // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+        50: aload_1
+        51: invokeinterface #28,  1           // InterfaceMethod crafttweaker/IAction.apply:()V
+        56: aload_0
+        57: getfield      #4                  // Field actions:Ljava/util/List;
+        60: aload_1
+        61: invokeinterface #29,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        66: pop
+        67: return
+
+  public void setScriptProvider(crafttweaker.runtime.IScriptProvider);
+    descriptor: (Lcrafttweaker/runtime/IScriptProvider;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #30                 // Field scriptProvider:Lcrafttweaker/runtime/IScriptProvider;
+         5: return
+
+  public void load();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: ldc           #32                 // String crafttweaker
+         4: invokevirtual #33                 // Method loadScript:(ZLjava/lang/String;)Z
+         7: pop
+         8: return
+
+  public boolean loadScript(boolean, java.lang.String);
+    descriptor: (ZLjava/lang/String;)Z
+    Code:
+         0: aload_0
+         1: iload_1
+         2: aload_2
+         3: aconst_null
+         4: iconst_0
+         5: invokevirtual #34                 // Method loadScript:(ZLjava/lang/String;Ljava/util/List;Z)Z
+         8: ireturn
+
+  private java.util.List<crafttweaker.runtime.ScriptFile> loadPreprocessor(boolean);
+    descriptor: (Z)Ljava/util/List;
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokevirtual #35                 // Method collectScriptFiles:(Z)Ljava/util/List;
+         5: astore_2
+         6: aload_2
+         7: invokeinterface #36,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        12: astore_3
+        13: aload_3
+        14: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        19: ifeq          51
+        22: aload_3
+        23: invokeinterface #38,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        28: checkcast     #39                 // class crafttweaker/runtime/ScriptFile
+        31: astore        4
+        33: aload         4
+        35: aload_0
+        36: getfield      #17                 // Field preprocessorManager:Lcrafttweaker/preprocessor/PreprocessorManager;
+        39: aload         4
+        41: invokevirtual #40                 // Method crafttweaker/preprocessor/PreprocessorManager.checkFileForPreprocessors:(Lcrafttweaker/runtime/ScriptFile;)Ljava/util/List;
+        44: invokevirtual #41                 // Method crafttweaker/runtime/ScriptFile.addAll:(Ljava/util/Collection;)Z
+        47: pop
+        48: goto          13
+        51: aload_2
+        52: getstatic     #42                 // Field crafttweaker/preprocessor/PreprocessorManager.SCRIPT_FILE_COMPARATOR:Lcrafttweaker/preprocessor/PreprocessorManager$ScriptFileComparator;
+        55: invokeinterface #43,  2           // InterfaceMethod java/util/List.sort:(Ljava/util/Comparator;)V
+        60: aload_2
+        61: areturn
+
+  public boolean loadScript(boolean, java.util.List<crafttweaker.socket.SingleError>, boolean, java.lang.String...);
+    descriptor: (ZLjava/util/List;Z[Ljava/lang/String;)Z
+    Code:
+         0: aload_0
+         1: iload_1
+         2: aload_0
+         3: aload         4
+         5: invokespecial #44                 // Method getOrAddLoader:([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+         8: aload         4
+        10: invokevirtual #45                 // Method crafttweaker/runtime/ScriptLoader.removeDelay:([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+        13: aload_2
+        14: iload_3
+        15: invokespecial #46                 // Method loadScript:(ZLcrafttweaker/runtime/ScriptLoader;Ljava/util/List;Z)Z
+        18: ireturn
+
+  public boolean loadScript(boolean, java.lang.String, java.util.List<crafttweaker.socket.SingleError>, boolean);
+    descriptor: (ZLjava/lang/String;Ljava/util/List;Z)Z
+    Code:
+         0: aload_0
+         1: iload_1
+         2: aload_3
+         3: iload         4
+         5: iconst_1
+         6: anewarray     #47                 // class java/lang/String
+         9: dup
+        10: iconst_0
+        11: aload_2
+        12: aastore
+        13: invokevirtual #48                 // Method loadScript:(ZLjava/util/List;Z[Ljava/lang/String;)Z
+        16: ireturn
+
+  public void loadScript(boolean, crafttweaker.runtime.ScriptLoader);
+    descriptor: (ZLcrafttweaker/runtime/ScriptLoader;)V
+    Code:
+         0: aload_0
+         1: iload_1
+         2: aload_2
+         3: aconst_null
+         4: iconst_0
+         5: invokespecial #46                 // Method loadScript:(ZLcrafttweaker/runtime/ScriptLoader;Ljava/util/List;Z)Z
+         8: pop
+         9: return
+
+  private boolean loadScript(boolean, crafttweaker.runtime.ScriptLoader, java.util.List<crafttweaker.socket.SingleError>, boolean);
+    descriptor: (ZLcrafttweaker/runtime/ScriptLoader;Ljava/util/List;Z)Z
+    Code:
+         0: iload_1
+         1: ifeq          10
+         4: getstatic     #49                 // Field crafttweaker/util/SuppressErrorFlag.FORCED:Lcrafttweaker/util/SuppressErrorFlag;
+         7: invokestatic  #50                 // Method crafttweaker/CraftTweakerAPI.setSuppressErrorFlag:(Lcrafttweaker/util/SuppressErrorFlag;)V
+        10: aload_2
+        11: ifnonnull     21
+        14: ldc           #51                 // String Error when trying to load with a null loader
+        16: invokestatic  #52                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        19: iconst_0
+        20: ireturn
+        21: new           #53                 // class java/lang/StringBuilder
+        24: dup
+        25: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+        28: ldc           #55                 // String Loading scripts for loader with names
+        30: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: aload_2
+        34: invokevirtual #57                 // Method crafttweaker/runtime/ScriptLoader.toString:()Ljava/lang/String;
+        37: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        40: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        43: invokestatic  #27                 // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+        46: aload_2
+        47: invokevirtual #59                 // Method crafttweaker/runtime/ScriptLoader.isLoaded:()Z
+        50: ifeq          86
+        53: iload_1
+        54: ifne          86
+        57: new           #53                 // class java/lang/StringBuilder
+        60: dup
+        61: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+        64: ldc           #60                 // String Skipping loading for loader
+        66: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        69: aload_2
+        70: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        73: ldc           #62                 // String  since it\'s already been loaded
+        75: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        78: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        81: invokestatic  #63                 // Method crafttweaker/CraftTweakerAPI.logDefault:(Ljava/lang/String;)V
+        84: iconst_0
+        85: ireturn
+        86: aload_2
+        87: invokevirtual #64                 // Method crafttweaker/runtime/ScriptLoader.isDelayed:()Z
+        90: ifeq          126
+        93: iload_1
+        94: ifne          126
+        97: new           #53                 // class java/lang/StringBuilder
+       100: dup
+       101: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+       104: ldc           #60                 // String Skipping loading for loader
+       106: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       109: aload_2
+       110: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       113: ldc           #65                 // String  since its execution is being delayed by another mod.
+       115: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       118: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       121: invokestatic  #63                 // Method crafttweaker/CraftTweakerAPI.logDefault:(Ljava/lang/String;)V
+       124: iconst_0
+       125: ireturn
+       126: aload_2
+       127: invokevirtual #66                 // Method crafttweaker/runtime/ScriptLoader.getLoaderStage:()Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+       130: getstatic     #67                 // Field crafttweaker/runtime/ScriptLoader$LoaderStage.INVALIDATED:Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+       133: if_acmpne     165
+       136: new           #53                 // class java/lang/StringBuilder
+       139: dup
+       140: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+       143: ldc           #60                 // String Skipping loading for loader
+       145: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       148: aload_2
+       149: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       152: ldc           #68                 // String  since it\'s become invalidated
+       154: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       157: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       160: invokestatic  #69                 // Method crafttweaker/CraftTweakerAPI.logWarning:(Ljava/lang/String;)V
+       163: iconst_0
+       164: ireturn
+       165: aload_2
+       166: getstatic     #70                 // Field crafttweaker/runtime/ScriptLoader$LoaderStage.LOADING:Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+       169: invokevirtual #71                 // Method crafttweaker/runtime/ScriptLoader.setLoaderStage:(Lcrafttweaker/runtime/ScriptLoader$LoaderStage;)V
+       172: iload         4
+       174: ifne          197
+       177: aload_0
+       178: getfield      #8                  // Field CRT_LOADING_STARTED_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+       181: new           #72                 // class crafttweaker/runtime/events/CrTLoadingStartedEvent
+       184: dup
+       185: aload_2
+       186: iload_1
+       187: aload_0
+       188: getfield      #14                 // Field networkSide:Lcrafttweaker/api/network/NetworkSide;
+       191: invokespecial #73                 // Method crafttweaker/runtime/events/CrTLoadingStartedEvent."<init>":(Lcrafttweaker/runtime/ScriptLoader;ZLcrafttweaker/api/network/NetworkSide;)V
+       194: invokevirtual #74                 // Method crafttweaker/util/EventList.publish:(Ljava/lang/Object;)V
+       197: aload_0
+       198: getfield      #17                 // Field preprocessorManager:Lcrafttweaker/preprocessor/PreprocessorManager;
+       201: invokevirtual #75                 // Method crafttweaker/preprocessor/PreprocessorManager.clean:()V
+       204: new           #76                 // class java/util/HashSet
+       207: dup
+       208: invokespecial #77                 // Method java/util/HashSet."<init>":()V
+       211: astore        5
+       213: iconst_1
+       214: istore        6
+       216: aload_0
+       217: iload_1
+       218: invokespecial #78                 // Method loadPreprocessor:(Z)Ljava/util/List;
+       221: astore        7
+       223: invokestatic  #79                 // Method crafttweaker/zenscript/GlobalRegistry.getErrors:()Lstanhebben/zenscript/IZenErrorLogger;
+       226: checkcast     #80                 // class crafttweaker/zenscript/CrtStoringErrorLogger
+       229: invokevirtual #81                 // Method crafttweaker/zenscript/CrtStoringErrorLogger.clear:()V
+       232: new           #82                 // class java/util/HashMap
+       235: dup
+       236: invokespecial #83                 // Method java/util/HashMap."<init>":()V
+       239: astore        8
+       241: aload         8
+       243: aload_2
+       244: invokevirtual #84                 // Method crafttweaker/runtime/ScriptLoader.getMainName:()Ljava/lang/String;
+       247: invokestatic  #85                 // Method crafttweaker/zenscript/GlobalRegistry.makeGlobalEnvironment:(Ljava/util/Map;Ljava/lang/String;)Lstanhebben/zenscript/compiler/IEnvironmentGlobal;
+       250: astore        9
+       252: invokestatic  #86                 // Method java/lang/System.currentTimeMillis:()J
+       255: lstore        10
+       257: aload         7
+       259: invokeinterface #36,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       264: astore        12
+       266: aload         12
+       268: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       273: ifeq          1253
+       276: aload         12
+       278: invokeinterface #38,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       283: checkcast     #39                 // class crafttweaker/runtime/ScriptFile
+       286: astore        13
+       288: aload_2
+       289: invokevirtual #84                 // Method crafttweaker/runtime/ScriptLoader.getMainName:()Ljava/lang/String;
+       292: astore        14
+       294: aload_2
+       295: aload         13
+       297: invokevirtual #87                 // Method crafttweaker/runtime/ScriptFile.getLoaderNames:()[Ljava/lang/String;
+       300: invokevirtual #88                 // Method crafttweaker/runtime/ScriptLoader.canExecute:([Ljava/lang/String;)Z
+       303: ifne          350
+       306: iload_1
+       307: ifne          266
+       310: new           #53                 // class java/lang/StringBuilder
+       313: dup
+       314: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+       317: aload_0
+       318: aload         14
+       320: invokespecial #89                 // Method getTweakerDescriptor:(Ljava/lang/String;)Ljava/lang/String;
+       323: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       326: ldc           #90                 // String : Skipping file
+       328: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       331: aload         13
+       333: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       336: ldc           #91                 // String  as we are currently loading with a different loader
+       338: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       341: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       344: invokestatic  #63                 // Method crafttweaker/CraftTweakerAPI.logDefault:(Ljava/lang/String;)V
+       347: goto          266
+       350: aload         9
+       352: invokeinterface #92,  1           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.getClassNameGenerator:()Lstanhebben/zenscript/compiler/ClassNameGenerator;
+       357: aload         13
+       359: invokevirtual #93                 // Method crafttweaker/runtime/ScriptFile.loaderNamesConcatCapitalized:()Ljava/lang/String;
+       362: invokevirtual #94                 // Method stanhebben/zenscript/compiler/ClassNameGenerator.setPrefix:(Ljava/lang/String;)V
+       365: aload         13
+       367: aload_0
+       368: getfield      #14                 // Field networkSide:Lcrafttweaker/api/network/NetworkSide;
+       371: invokevirtual #95                 // Method crafttweaker/runtime/ScriptFile.shouldBeLoadedOn:(Lcrafttweaker/api/network/NetworkSide;)Z
+       374: ifne          417
+       377: new           #53                 // class java/lang/StringBuilder
+       380: dup
+       381: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+       384: aload_0
+       385: aload         14
+       387: invokespecial #89                 // Method getTweakerDescriptor:(Ljava/lang/String;)Ljava/lang/String;
+       390: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       393: ldc           #90                 // String : Skipping file
+       395: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       398: aload         13
+       400: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       403: ldc           #96                 // String  as we are on the wrong side of the Network
+       405: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       408: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       411: invokestatic  #63                 // Method crafttweaker/CraftTweakerAPI.logDefault:(Ljava/lang/String;)V
+       414: goto          266
+       417: aload         5
+       419: aload         13
+       421: invokevirtual #97                 // Method crafttweaker/runtime/ScriptFile.getEffectiveName:()Ljava/lang/String;
+       424: invokeinterface #98,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+       429: ifne          1250
+       432: aload         5
+       434: aload         13
+       436: invokevirtual #97                 // Method crafttweaker/runtime/ScriptFile.getEffectiveName:()Ljava/lang/String;
+       439: invokeinterface #99,  2           // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       444: pop
+       445: new           #53                 // class java/lang/StringBuilder
+       448: dup
+       449: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+       452: aload_0
+       453: aload         14
+       455: invokespecial #89                 // Method getTweakerDescriptor:(Ljava/lang/String;)Ljava/lang/String;
+       458: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       461: ldc           #100                // String : Loading Script:
+       463: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       466: aload         13
+       468: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       471: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       474: invokestatic  #63                 // Method crafttweaker/CraftTweakerAPI.logDefault:(Ljava/lang/String;)V
+       477: aconst_null
+       478: astore        15
+       480: aload         13
+       482: invokevirtual #97                 // Method crafttweaker/runtime/ScriptFile.getEffectiveName:()Ljava/lang/String;
+       485: astore        16
+       487: aload         16
+       489: invokestatic  #101                // Method stanhebben/zenscript/ZenModule.extractClassName:(Ljava/lang/String;)Ljava/lang/String;
+       492: astore        17
+       494: iload         4
+       496: ifne          515
+       499: aload_0
+       500: getfield      #11                 // Field CRT_LOADING_SCRIPT_PRE_EVENT_LIST:Lcrafttweaker/util/EventList;
+       503: new           #102                // class crafttweaker/runtime/events/CrTLoadingScriptEventPre
+       506: dup
+       507: aload         16
+       509: invokespecial #103                // Method crafttweaker/runtime/events/CrTLoadingScriptEventPre."<init>":(Ljava/lang/String;)V
+       512: invokevirtual #74                 // Method crafttweaker/util/EventList.publish:(Ljava/lang/Object;)V
+       515: aconst_null
+       516: astore        18
+       518: new           #104                // class java/io/InputStreamReader
+       521: dup
+       522: new           #105                // class java/io/BufferedInputStream
+       525: dup
+       526: aload         13
+       528: invokevirtual #106                // Method crafttweaker/runtime/ScriptFile.open:()Ljava/io/InputStream;
+       531: invokespecial #107                // Method java/io/BufferedInputStream."<init>":(Ljava/io/InputStream;)V
+       534: getstatic     #108                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+       537: invokespecial #109                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+       540: astore        19
+       542: aconst_null
+       543: astore        20
+       545: aload_0
+       546: getfield      #17                 // Field preprocessorManager:Lcrafttweaker/preprocessor/PreprocessorManager;
+       549: new           #110                // class crafttweaker/preprocessor/CrTScriptLoadEvent
+       552: dup
+       553: aload         13
+       555: invokespecial #111                // Method crafttweaker/preprocessor/CrTScriptLoadEvent."<init>":(Lcrafttweaker/runtime/ScriptFile;)V
+       558: invokevirtual #112                // Method crafttweaker/preprocessor/PreprocessorManager.postLoadEvent:(Lcrafttweaker/preprocessor/CrTScriptLoadEvent;)V
+       561: aload         13
+       563: invokevirtual #113                // Method crafttweaker/runtime/ScriptFile.isParsingBlocked:()Z
+       566: ifeq          628
+       569: iload         4
+       571: ifne          590
+       574: aload_0
+       575: getfield      #12                 // Field CRT_LOADING_SCRIPT_POST_EVENT_LIST:Lcrafttweaker/util/EventList;
+       578: new           #114                // class crafttweaker/runtime/events/CrTLoadingScriptEventPost
+       581: dup
+       582: aload         16
+       584: invokespecial #115                // Method crafttweaker/runtime/events/CrTLoadingScriptEventPost."<init>":(Ljava/lang/String;)V
+       587: invokevirtual #74                 // Method crafttweaker/util/EventList.publish:(Ljava/lang/Object;)V
+       590: aload         19
+       592: ifnull        625
+       595: aload         20
+       597: ifnull        620
+       600: aload         19
+       602: invokevirtual #116                // Method java/io/Reader.close:()V
+       605: goto          625
+       608: astore        21
+       610: aload         20
+       612: aload         21
+       614: invokevirtual #118                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       617: goto          625
+       620: aload         19
+       622: invokevirtual #116                // Method java/io/Reader.close:()V
+       625: goto          266
+       628: new           #119                // class stanhebben/zenscript/ZenTokener
+       631: dup
+       632: aload         19
+       634: aload         9
+       636: invokeinterface #120,  1          // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.getEnvironment:()Lstanhebben/zenscript/IZenCompileEnvironment;
+       641: aload         16
+       643: aload         13
+       645: invokevirtual #121                // Method crafttweaker/runtime/ScriptFile.areBracketErrorsIgnored:()Z
+       648: invokespecial #122                // Method stanhebben/zenscript/ZenTokener."<init>":(Ljava/io/Reader;Lstanhebben/zenscript/IZenCompileEnvironment;Ljava/lang/String;Z)V
+       651: astore        18
+       653: new           #123                // class stanhebben/zenscript/ZenParsedFile
+       656: dup
+       657: aload         16
+       659: aload         17
+       661: aload         18
+       663: aload         9
+       665: invokespecial #124                // Method stanhebben/zenscript/ZenParsedFile."<init>":(Ljava/lang/String;Ljava/lang/String;Lstanhebben/zenscript/ZenTokener;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)V
+       668: astore        15
+       670: aload         19
+       672: ifnull        757
+       675: aload         20
+       677: ifnull        700
+       680: aload         19
+       682: invokevirtual #116                // Method java/io/Reader.close:()V
+       685: goto          757
+       688: astore        21
+       690: aload         20
+       692: aload         21
+       694: invokevirtual #118                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       697: goto          757
+       700: aload         19
+       702: invokevirtual #116                // Method java/io/Reader.close:()V
+       705: goto          757
+       708: astore        21
+       710: aload         21
+       712: astore        20
+       714: aload         21
+       716: athrow
+       717: astore        22
+       719: aload         19
+       721: ifnull        754
+       724: aload         20
+       726: ifnull        749
+       729: aload         19
+       731: invokevirtual #116                // Method java/io/Reader.close:()V
+       734: goto          754
+       737: astore        23
+       739: aload         20
+       741: aload         23
+       743: invokevirtual #118                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       746: goto          754
+       749: aload         19
+       751: invokevirtual #116                // Method java/io/Reader.close:()V
+       754: aload         22
+       756: athrow
+       757: goto          1027
+       760: astore        19
+       762: new           #53                 // class java/lang/StringBuilder
+       765: dup
+       766: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+       769: aload_0
+       770: aload         14
+       772: invokespecial #89                 // Method getTweakerDescriptor:(Ljava/lang/String;)Ljava/lang/String;
+       775: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       778: ldc           #126                // String : Could not load script
+       780: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       783: aload         13
+       785: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       788: ldc           #127                // String :
+       790: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       793: aload         19
+       795: invokevirtual #128                // Method java/io/IOException.getMessage:()Ljava/lang/String;
+       798: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       801: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       804: invokestatic  #52                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+       807: iconst_0
+       808: istore        6
+       810: goto          1027
+       813: astore        19
+       815: new           #53                 // class java/lang/StringBuilder
+       818: dup
+       819: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+       822: aload_0
+       823: aload         14
+       825: invokespecial #89                 // Method getTweakerDescriptor:(Ljava/lang/String;)Ljava/lang/String;
+       828: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       831: ldc           #130                // String : Error parsing
+       833: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       836: aload         19
+       838: invokevirtual #131                // Method stanhebben/zenscript/parser/ParseException.getFile:()Lstanhebben/zenscript/ZenParsedFile;
+       841: invokevirtual #132                // Method stanhebben/zenscript/ZenParsedFile.getFileName:()Ljava/lang/String;
+       844: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       847: ldc           #133                // String :
+       849: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       852: aload         19
+       854: invokevirtual #134                // Method stanhebben/zenscript/parser/ParseException.getLine:()I
+       857: invokevirtual #135                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       860: ldc           #136                // String  --
+       862: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       865: aload         19
+       867: invokevirtual #137                // Method stanhebben/zenscript/parser/ParseException.getExplanation:()Ljava/lang/String;
+       870: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       873: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       876: invokestatic  #52                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+       879: iconst_0
+       880: istore        6
+       882: aload_3
+       883: ifnull        926
+       886: aload_3
+       887: new           #138                // class crafttweaker/socket/SingleError
+       890: dup
+       891: aload         19
+       893: invokevirtual #131                // Method stanhebben/zenscript/parser/ParseException.getFile:()Lstanhebben/zenscript/ZenParsedFile;
+       896: invokevirtual #132                // Method stanhebben/zenscript/ZenParsedFile.getFileName:()Ljava/lang/String;
+       899: aload         19
+       901: invokevirtual #134                // Method stanhebben/zenscript/parser/ParseException.getLine:()I
+       904: aload         19
+       906: invokevirtual #139                // Method stanhebben/zenscript/parser/ParseException.getLineOffset:()I
+       909: aload         19
+       911: invokevirtual #137                // Method stanhebben/zenscript/parser/ParseException.getExplanation:()Ljava/lang/String;
+       914: getstatic     #140                // Field crafttweaker/socket/SingleError$Level.ERROR:Lcrafttweaker/socket/SingleError$Level;
+       917: invokespecial #141                // Method crafttweaker/socket/SingleError."<init>":(Ljava/lang/String;IILjava/lang/String;Lcrafttweaker/socket/SingleError$Level;)V
+       920: invokeinterface #29,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       925: pop
+       926: goto          1027
+       929: astore        19
+       931: new           #53                 // class java/lang/StringBuilder
+       934: dup
+       935: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+       938: aload_0
+       939: aload         14
+       941: invokespecial #89                 // Method getTweakerDescriptor:(Ljava/lang/String;)Ljava/lang/String;
+       944: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       947: ldc           #143                // String : Error loading
+       949: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       952: aload         13
+       954: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       957: ldc           #127                // String :
+       959: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       962: aload         19
+       964: invokevirtual #144                // Method java/lang/Exception.toString:()Ljava/lang/String;
+       967: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       970: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       973: aload         19
+       975: invokestatic  #24                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       978: aload         18
+       980: ifnull        1024
+       983: aload_3
+       984: ifnull        1024
+       987: aload_3
+       988: new           #138                // class crafttweaker/socket/SingleError
+       991: dup
+       992: aload         18
+       994: invokevirtual #145                // Method stanhebben/zenscript/ZenTokener.getFile:()Lstanhebben/zenscript/ZenParsedFile;
+       997: invokevirtual #132                // Method stanhebben/zenscript/ZenParsedFile.getFileName:()Ljava/lang/String;
+      1000: aload         18
+      1002: invokevirtual #146                // Method stanhebben/zenscript/ZenTokener.getLine:()I
+      1005: aload         18
+      1007: invokevirtual #147                // Method stanhebben/zenscript/ZenTokener.getLineOffset:()I
+      1010: ldc           #148                // String Generic ERROR
+      1012: getstatic     #140                // Field crafttweaker/socket/SingleError$Level.ERROR:Lcrafttweaker/socket/SingleError$Level;
+      1015: invokespecial #141                // Method crafttweaker/socket/SingleError."<init>":(Ljava/lang/String;IILjava/lang/String;Lcrafttweaker/socket/SingleError$Level;)V
+      1018: invokeinterface #29,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      1023: pop
+      1024: iconst_0
+      1025: istore        6
+      1027: aload         15
+      1029: ifnull        1045
+      1032: aload         13
+      1034: invokevirtual #149                // Method crafttweaker/runtime/ScriptFile.isCompileBlocked:()Z
+      1037: ifne          1045
+      1040: iload         6
+      1042: ifne          1069
+      1045: iload         4
+      1047: ifne          1066
+      1050: aload_0
+      1051: getfield      #12                 // Field CRT_LOADING_SCRIPT_POST_EVENT_LIST:Lcrafttweaker/util/EventList;
+      1054: new           #114                // class crafttweaker/runtime/events/CrTLoadingScriptEventPost
+      1057: dup
+      1058: aload         16
+      1060: invokespecial #115                // Method crafttweaker/runtime/events/CrTLoadingScriptEventPost."<init>":(Ljava/lang/String;)V
+      1063: invokevirtual #74                 // Method crafttweaker/util/EventList.publish:(Ljava/lang/Object;)V
+      1066: goto          266
+      1069: aload         17
+      1071: aload         15
+      1073: invokestatic  #150                // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+      1076: aload         9
+      1078: aload         13
+      1080: invokevirtual #151                // Method crafttweaker/runtime/ScriptFile.isDebugEnabled:()Z
+      1083: ifne          1092
+      1086: getstatic     #152                // Field DEBUG:Z
+      1089: ifeq          1096
+      1092: iconst_1
+      1093: goto          1097
+      1096: iconst_0
+      1097: invokestatic  #153                // Method stanhebben/zenscript/ZenModule.compileScripts:(Ljava/lang/String;Ljava/util/List;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Z)V
+      1100: aload         13
+      1102: invokevirtual #154                // Method crafttweaker/runtime/ScriptFile.isExecutionBlocked:()Z
+      1105: ifne          1117
+      1108: iload_1
+      1109: ifne          1117
+      1112: iload         4
+      1114: ifeq          1141
+      1117: iload         4
+      1119: ifne          1138
+      1122: aload_0
+      1123: getfield      #12                 // Field CRT_LOADING_SCRIPT_POST_EVENT_LIST:Lcrafttweaker/util/EventList;
+      1126: new           #114                // class crafttweaker/runtime/events/CrTLoadingScriptEventPost
+      1129: dup
+      1130: aload         16
+      1132: invokespecial #115                // Method crafttweaker/runtime/events/CrTLoadingScriptEventPost."<init>":(Ljava/lang/String;)V
+      1135: invokevirtual #74                 // Method crafttweaker/util/EventList.publish:(Ljava/lang/Object;)V
+      1138: goto          266
+      1141: new           #155                // class stanhebben/zenscript/ZenModule
+      1144: dup
+      1145: aload         8
+      1147: ldc           #156                // class crafttweaker/CraftTweakerAPI
+      1149: invokevirtual #157                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+      1152: invokespecial #158                // Method stanhebben/zenscript/ZenModule."<init>":(Ljava/util/Map;Ljava/lang/ClassLoader;)V
+      1155: astore        19
+      1157: aload         19
+      1159: invokevirtual #159                // Method stanhebben/zenscript/ZenModule.getMain:()Ljava/lang/Runnable;
+      1162: astore        20
+      1164: aload         20
+      1166: ifnull        1176
+      1169: aload         20
+      1171: invokeinterface #160,  1          // InterfaceMethod java/lang/Runnable.run:()V
+      1176: goto          1229
+      1179: astore        19
+      1181: new           #53                 // class java/lang/StringBuilder
+      1184: dup
+      1185: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+      1188: ldc           #161                // String [
+      1190: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1193: aload         14
+      1195: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1198: ldc           #162                // String ]: Error executing
+      1200: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1203: aload         13
+      1205: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      1208: ldc           #127                // String :
+      1210: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1213: aload         19
+      1215: invokevirtual #163                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+      1218: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1221: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      1224: aload         19
+      1226: invokestatic  #24                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      1229: iload         4
+      1231: ifne          1250
+      1234: aload_0
+      1235: getfield      #12                 // Field CRT_LOADING_SCRIPT_POST_EVENT_LIST:Lcrafttweaker/util/EventList;
+      1238: new           #114                // class crafttweaker/runtime/events/CrTLoadingScriptEventPost
+      1241: dup
+      1242: aload         16
+      1244: invokespecial #115                // Method crafttweaker/runtime/events/CrTLoadingScriptEventPost."<init>":(Ljava/lang/String;)V
+      1247: invokevirtual #74                 // Method crafttweaker/util/EventList.publish:(Ljava/lang/Object;)V
+      1250: goto          266
+      1253: aload_3
+      1254: ifnull        1296
+      1257: invokestatic  #79                 // Method crafttweaker/zenscript/GlobalRegistry.getErrors:()Lstanhebben/zenscript/IZenErrorLogger;
+      1260: checkcast     #80                 // class crafttweaker/zenscript/CrtStoringErrorLogger
+      1263: astore        12
+      1265: aload_3
+      1266: aload         12
+      1268: invokevirtual #164                // Method crafttweaker/zenscript/CrtStoringErrorLogger.getErrors:()Ljava/util/List;
+      1271: invokeinterface #165,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+      1276: pop
+      1277: aload         9
+      1279: checkcast     #166                // class crafttweaker/zenscript/CrTGlobalEnvironment
+      1282: astore        13
+      1284: aload_3
+      1285: aload         13
+      1287: invokevirtual #167                // Method crafttweaker/zenscript/CrTGlobalEnvironment.getErrors:()Ljava/util/List;
+      1290: invokeinterface #165,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+      1295: pop
+      1296: aload_2
+      1297: iload         6
+      1299: ifeq          1308
+      1302: getstatic     #168                // Field crafttweaker/runtime/ScriptLoader$LoaderStage.LOADED_SUCCESSFUL:Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+      1305: goto          1311
+      1308: getstatic     #169                // Field crafttweaker/runtime/ScriptLoader$LoaderStage.ERROR:Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+      1311: invokevirtual #71                 // Method crafttweaker/runtime/ScriptLoader.setLoaderStage:(Lcrafttweaker/runtime/ScriptLoader$LoaderStage;)V
+      1314: iload         4
+      1316: ifne          1339
+      1319: aload_0
+      1320: getfield      #9                  // Field CRT_LOADING_FINISHED_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+      1323: new           #170                // class crafttweaker/runtime/events/CrTLoaderLoadingEvent$Finished
+      1326: dup
+      1327: aload_2
+      1328: aload_0
+      1329: getfield      #14                 // Field networkSide:Lcrafttweaker/api/network/NetworkSide;
+      1332: iload_1
+      1333: invokespecial #171                // Method crafttweaker/runtime/events/CrTLoaderLoadingEvent$Finished."<init>":(Lcrafttweaker/runtime/ScriptLoader;Lcrafttweaker/api/network/NetworkSide;Z)V
+      1336: invokevirtual #74                 // Method crafttweaker/util/EventList.publish:(Ljava/lang/Object;)V
+      1339: new           #53                 // class java/lang/StringBuilder
+      1342: dup
+      1343: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+      1346: ldc           #172                // String Completed script loading in:
+      1348: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1351: invokestatic  #86                 // Method java/lang/System.currentTimeMillis:()J
+      1354: lload         10
+      1356: lsub
+      1357: invokevirtual #173                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+      1360: ldc           #174                // String ms
+      1362: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1365: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      1368: invokestatic  #63                 // Method crafttweaker/CraftTweakerAPI.logDefault:(Ljava/lang/String;)V
+      1371: iload         6
+      1373: ireturn
+      Exception table:
+         from    to  target type
+           600   605   608   Class java/lang/Throwable
+           680   685   688   Class java/lang/Throwable
+           545   590   708   Class java/lang/Throwable
+           628   670   708   Class java/lang/Throwable
+           545   590   717   any
+           628   670   717   any
+           729   734   737   Class java/lang/Throwable
+           708   719   717   any
+           518   625   760   Class java/io/IOException
+           628   757   760   Class java/io/IOException
+           518   625   813   Class stanhebben/zenscript/parser/ParseException
+           628   757   813   Class stanhebben/zenscript/parser/ParseException
+           518   625   929   Class java/lang/Exception
+           628   757   929   Class java/lang/Exception
+          1027  1066  1179   Class java/lang/Throwable
+          1069  1138  1179   Class java/lang/Throwable
+          1141  1176  1179   Class java/lang/Throwable
+
+  protected java.util.List<crafttweaker.runtime.ScriptFile> collectScriptFiles(boolean);
+    descriptor: (Z)Ljava/util/List;
+    Code:
+         0: new           #2                  // class java/util/ArrayList
+         3: dup
+         4: invokespecial #3                  // Method java/util/ArrayList."<init>":()V
+         7: astore_2
+         8: new           #76                 // class java/util/HashSet
+        11: dup
+        12: invokespecial #77                 // Method java/util/HashSet."<init>":()V
+        15: astore_3
+        16: aload_0
+        17: getfield      #30                 // Field scriptProvider:Lcrafttweaker/runtime/IScriptProvider;
+        20: invokeinterface #175,  1          // InterfaceMethod crafttweaker/runtime/IScriptProvider.getScripts:()Ljava/util/Iterator;
+        25: astore        4
+        27: aload         4
+        29: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        34: ifeq          114
+        37: aload         4
+        39: invokeinterface #38,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        44: checkcast     #176                // class crafttweaker/runtime/IScriptIterator
+        47: astore        5
+        49: aload_3
+        50: aload         5
+        52: invokeinterface #177,  1          // InterfaceMethod crafttweaker/runtime/IScriptIterator.getGroupName:()Ljava/lang/String;
+        57: invokevirtual #178                // Method java/util/HashSet.contains:(Ljava/lang/Object;)Z
+        60: ifne          111
+        63: aload_3
+        64: aload         5
+        66: invokeinterface #177,  1          // InterfaceMethod crafttweaker/runtime/IScriptIterator.getGroupName:()Ljava/lang/String;
+        71: invokevirtual #179                // Method java/util/HashSet.add:(Ljava/lang/Object;)Z
+        74: pop
+        75: aload         5
+        77: invokeinterface #180,  1          // InterfaceMethod crafttweaker/runtime/IScriptIterator.next:()Z
+        82: ifeq          111
+        85: aload_2
+        86: new           #39                 // class crafttweaker/runtime/ScriptFile
+        89: dup
+        90: aload_0
+        91: aload         5
+        93: invokeinterface #181,  1          // InterfaceMethod crafttweaker/runtime/IScriptIterator.copyCurrent:()Lcrafttweaker/runtime/IScriptIterator;
+        98: iload_1
+        99: invokespecial #182                // Method crafttweaker/runtime/ScriptFile."<init>":(Lcrafttweaker/runtime/ITweaker;Lcrafttweaker/runtime/IScriptIterator;Z)V
+       102: invokeinterface #29,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       107: pop
+       108: goto          75
+       111: goto          27
+       114: aload_2
+       115: areturn
+
+  private java.lang.String getTweakerDescriptor(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+         0: new           #53                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #161                // String [
+         9: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: aload_1
+        13: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        16: ldc           #183                // String  |
+        18: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        21: aload_0
+        22: getfield      #14                 // Field networkSide:Lcrafttweaker/api/network/NetworkSide;
+        25: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        28: ldc           #184                // String ]
+        30: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        36: areturn
+
+  public java.util.List<crafttweaker.IAction> getActions();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: aload_0
+         1: getfield      #4                  // Field actions:Ljava/util/List;
+         4: areturn
+
+  public void enableDebug();
+    descriptor: ()V
+    Code:
+         0: iconst_1
+         1: putstatic     #152                // Field DEBUG:Z
+         4: return
+
+  public crafttweaker.preprocessor.PreprocessorManager getPreprocessorManager();
+    descriptor: ()Lcrafttweaker/preprocessor/PreprocessorManager;
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field preprocessorManager:Lcrafttweaker/preprocessor/PreprocessorManager;
+         4: areturn
+
+  public crafttweaker.api.network.NetworkSide getNetworkSide();
+    descriptor: ()Lcrafttweaker/api/network/NetworkSide;
+    Code:
+         0: aload_0
+         1: getfield      #14                 // Field networkSide:Lcrafttweaker/api/network/NetworkSide;
+         4: areturn
+
+  public void setNetworkSide(crafttweaker.api.network.NetworkSide);
+    descriptor: (Lcrafttweaker/api/network/NetworkSide;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #14                 // Field networkSide:Lcrafttweaker/api/network/NetworkSide;
+         5: return
+
+  public void registerLoadStartedEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTLoaderLoadingEvent$Started>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+    Code:
+         0: aload_0
+         1: getfield      #8                  // Field CRT_LOADING_STARTED_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+         4: aload_1
+         5: invokevirtual #185                // Method crafttweaker/util/EventList.add:(Lcrafttweaker/util/IEventHandler;)Lcrafttweaker/api/event/IEventHandle;
+         8: pop
+         9: return
+
+  public void registerLoadFinishedEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTLoaderLoadingEvent$Finished>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+    Code:
+         0: aload_0
+         1: getfield      #9                  // Field CRT_LOADING_FINISHED_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+         4: aload_1
+         5: invokevirtual #185                // Method crafttweaker/util/EventList.add:(Lcrafttweaker/util/IEventHandler;)Lcrafttweaker/api/event/IEventHandle;
+         8: pop
+         9: return
+
+  public void registerLoadAbortedEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTLoaderLoadingEvent$Aborted>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field CRT_LOADING_ABORTED_EVENT_EVENT_LIST:Lcrafttweaker/util/EventList;
+         4: aload_1
+         5: invokevirtual #185                // Method crafttweaker/util/EventList.add:(Lcrafttweaker/util/IEventHandler;)Lcrafttweaker/api/event/IEventHandle;
+         8: pop
+         9: return
+
+  public void registerScriptLoadPreEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTScriptLoadingEvent$Pre>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+    Code:
+         0: aload_0
+         1: getfield      #11                 // Field CRT_LOADING_SCRIPT_PRE_EVENT_LIST:Lcrafttweaker/util/EventList;
+         4: aload_1
+         5: invokevirtual #185                // Method crafttweaker/util/EventList.add:(Lcrafttweaker/util/IEventHandler;)Lcrafttweaker/api/event/IEventHandle;
+         8: pop
+         9: return
+
+  public void registerScriptLoadPostEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTScriptLoadingEvent$Post>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+    Code:
+         0: aload_0
+         1: getfield      #12                 // Field CRT_LOADING_SCRIPT_POST_EVENT_LIST:Lcrafttweaker/util/EventList;
+         4: aload_1
+         5: invokevirtual #185                // Method crafttweaker/util/EventList.add:(Lcrafttweaker/util/IEventHandler;)Lcrafttweaker/api/event/IEventHandle;
+         8: pop
+         9: return
+
+  private crafttweaker.runtime.ScriptLoader getLoader(java.lang.String...);
+    descriptor: ([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+    Code:
+         0: aload_0
+         1: getfield      #5                  // Field loaders:Ljava/util/List;
+         4: invokeinterface #36,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_2
+        10: aload_2
+        11: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        16: ifeq          42
+        19: aload_2
+        20: invokeinterface #38,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        25: checkcast     #186                // class crafttweaker/runtime/ScriptLoader
+        28: astore_3
+        29: aload_3
+        30: aload_1
+        31: invokevirtual #88                 // Method crafttweaker/runtime/ScriptLoader.canExecute:([Ljava/lang/String;)Z
+        34: ifeq          39
+        37: aload_3
+        38: areturn
+        39: goto          10
+        42: aconst_null
+        43: areturn
+
+  private crafttweaker.runtime.ScriptLoader getOrAddLoader(java.lang.String...);
+    descriptor: ([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #187                // Method getLoader:([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+         5: astore_2
+         6: aload_2
+         7: ifnull        12
+        10: aload_2
+        11: areturn
+        12: aload_0
+        13: aload_1
+        14: invokevirtual #188                // Method getOrCreateLoader:([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+        17: areturn
+
+  public java.util.List<crafttweaker.runtime.ScriptLoader> getLoaders();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: aload_0
+         1: getfield      #5                  // Field loaders:Ljava/util/List;
+         4: areturn
+
+  public crafttweaker.runtime.ScriptLoader getOrCreateLoader(java.lang.String...);
+    descriptor: ([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+    Code:
+         0: aload_0
+         1: getfield      #5                  // Field loaders:Ljava/util/List;
+         4: invokeinterface #36,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_2
+        10: aconst_null
+        11: astore_3
+        12: aload_2
+        13: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        18: ifeq          135
+        21: aload_2
+        22: invokeinterface #38,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        27: checkcast     #186                // class crafttweaker/runtime/ScriptLoader
+        30: astore        4
+        32: aload         4
+        34: aload_1
+        35: invokevirtual #88                 // Method crafttweaker/runtime/ScriptLoader.canExecute:([Ljava/lang/String;)Z
+        38: ifeq          132
+        41: aload         4
+        43: aload_1
+        44: invokevirtual #189                // Method crafttweaker/runtime/ScriptLoader.addAliases:([Ljava/lang/String;)V
+        47: aload_3
+        48: ifnonnull     57
+        51: aload         4
+        53: astore_3
+        54: goto          132
+        57: aload_3
+        58: aload         4
+        60: invokevirtual #190                // Method crafttweaker/runtime/ScriptLoader.getNames:()Ljava/util/Set;
+        63: iconst_0
+        64: anewarray     #47                 // class java/lang/String
+        67: invokeinterface #191,  2          // InterfaceMethod java/util/Set.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+        72: checkcast     #192                // class "[Ljava/lang/String;"
+        75: invokevirtual #189                // Method crafttweaker/runtime/ScriptLoader.addAliases:([Ljava/lang/String;)V
+        78: aload_3
+        79: aload         4
+        81: invokevirtual #84                 // Method crafttweaker/runtime/ScriptLoader.getMainName:()Ljava/lang/String;
+        84: invokevirtual #193                // Method crafttweaker/runtime/ScriptLoader.setMainName:(Ljava/lang/String;)V
+        87: aload         4
+        89: invokevirtual #66                 // Method crafttweaker/runtime/ScriptLoader.getLoaderStage:()Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+        92: getstatic     #194                // Field crafttweaker/runtime/ScriptLoader$LoaderStage.NOT_LOADED:Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+        95: if_acmpeq     118
+        98: aload         4
+       100: invokevirtual #66                 // Method crafttweaker/runtime/ScriptLoader.getLoaderStage:()Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+       103: getstatic     #67                 // Field crafttweaker/runtime/ScriptLoader$LoaderStage.INVALIDATED:Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+       106: if_acmpeq     118
+       109: aload_3
+       110: aload         4
+       112: invokevirtual #66                 // Method crafttweaker/runtime/ScriptLoader.getLoaderStage:()Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+       115: invokevirtual #71                 // Method crafttweaker/runtime/ScriptLoader.setLoaderStage:(Lcrafttweaker/runtime/ScriptLoader$LoaderStage;)V
+       118: aload         4
+       120: getstatic     #67                 // Field crafttweaker/runtime/ScriptLoader$LoaderStage.INVALIDATED:Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+       123: invokevirtual #71                 // Method crafttweaker/runtime/ScriptLoader.setLoaderStage:(Lcrafttweaker/runtime/ScriptLoader$LoaderStage;)V
+       126: aload_2
+       127: invokeinterface #195,  1          // InterfaceMethod java/util/Iterator.remove:()V
+       132: goto          12
+       135: aload_3
+       136: ifnonnull     159
+       139: new           #186                // class crafttweaker/runtime/ScriptLoader
+       142: dup
+       143: aload_1
+       144: invokespecial #196                // Method crafttweaker/runtime/ScriptLoader."<init>":([Ljava/lang/String;)V
+       147: astore_3
+       148: aload_0
+       149: getfield      #5                  // Field loaders:Ljava/util/List;
+       152: aload_3
+       153: invokeinterface #29,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       158: pop
+       159: new           #53                 // class java/lang/StringBuilder
+       162: dup
+       163: invokespecial #54                 // Method java/lang/StringBuilder."<init>":()V
+       166: ldc           #197                // String Current loaders after merging:
+       168: invokevirtual #56                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       171: aload_0
+       172: getfield      #5                  // Field loaders:Ljava/util/List;
+       175: invokevirtual #61                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       178: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       181: invokestatic  #63                 // Method crafttweaker/CraftTweakerAPI.logDefault:(Ljava/lang/String;)V
+       184: aload_3
+       185: areturn
+
+  public void resetLoaderStats();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #5                  // Field loaders:Ljava/util/List;
+         4: invokeinterface #36,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_1
+        10: aload_1
+        11: invokeinterface #37,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        16: ifeq          39
+        19: aload_1
+        20: invokeinterface #38,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        25: checkcast     #186                // class crafttweaker/runtime/ScriptLoader
+        28: astore_2
+        29: aload_2
+        30: getstatic     #194                // Field crafttweaker/runtime/ScriptLoader$LoaderStage.NOT_LOADED:Lcrafttweaker/runtime/ScriptLoader$LoaderStage;
+        33: invokevirtual #71                 // Method crafttweaker/runtime/ScriptLoader.setLoaderStage:(Lcrafttweaker/runtime/ScriptLoader$LoaderStage;)V
+        36: goto          10
+        39: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: iconst_0
+         1: putstatic     #152                // Field DEBUG:Z
+         4: return
+}

@@ -1,0 +1,5 @@
+BENCH setup actual_archives=405; timing includes per-lookup scopes and real ZipFile.getEntry; warmed OS ZIP cache; no full reload/game claim
+BENCH single-pack-hit queries=33946 probes=1 samples=5 original_median_ms=14.876 patched_median_ms=14.011 speedup=1.062x original_range_ms=13.248..20.746 patched_range_ms=13.616..19.389 checksum=74784011939071
+BENCH eight-pack-probes-hit queries=33946 probes=8 samples=5 original_median_ms=70.553 patched_median_ms=28.546 speedup=2.472x original_range_ms=69.811..98.222 patched_range_ms=27.927..29.022 checksum=598272095512568
+BENCH eight-pack-probes-miss queries=33946 probes=8 samples=5 original_median_ms=66.814 patched_median_ms=21.372 speedup=3.126x original_range_ms=65.961..69.165 patched_range_ms=21.065..41.397 checksum=4888224
+PASS benchmark checksums identical; 0 retained resource/cache references after each scope; all archives closed

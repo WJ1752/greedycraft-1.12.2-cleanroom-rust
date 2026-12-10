@@ -1,0 +1,482 @@
+Compiled from "MixinService.java"
+public final class org.spongepowered.asm.service.MixinService {
+  private static org.spongepowered.asm.service.MixinService$LogBuffer logBuffer;
+
+  private static org.spongepowered.asm.service.MixinService instance;
+
+  private java.util.ServiceLoader<org.spongepowered.asm.service.IMixinServiceBootstrap> bootstrapServiceLoader;
+
+  private final java.util.Set<java.lang.String> bootedServices;
+
+  private java.util.ServiceLoader<org.spongepowered.asm.service.IMixinService> serviceLoader;
+
+  private org.spongepowered.asm.service.IMixinService service;
+
+  private org.spongepowered.asm.service.IGlobalPropertyService propertyService;
+
+  private org.spongepowered.asm.service.MixinService();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #7                  // class java/util/HashSet
+       8: dup
+       9: invokespecial #9                  // Method java/util/HashSet."<init>":()V
+      12: putfield      #10                 // Field bootedServices:Ljava/util/Set;
+      15: aload_0
+      16: aconst_null
+      17: putfield      #16                 // Field service:Lorg/spongepowered/asm/service/IMixinService;
+      20: aload_0
+      21: invokespecial #20                 // Method runBootServices:()V
+      24: return
+
+  private void runBootServices();
+    Code:
+       0: ldc           #23                 // String mixin.bootstrapService
+       2: invokestatic  #25                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       5: astore_1
+       6: aload_1
+       7: ifnull        65
+      10: aload_1
+      11: invokestatic  #31                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+      14: iconst_0
+      15: anewarray     #32                 // class java/lang/Class
+      18: invokevirtual #37                 // Method java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+      21: iconst_0
+      22: anewarray     #2                  // class java/lang/Object
+      25: invokevirtual #41                 // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+      28: checkcast     #47                 // class org/spongepowered/asm/service/IMixinServiceBootstrap
+      31: astore_2
+      32: aload_2
+      33: invokeinterface #49,  1           // InterfaceMethod org/spongepowered/asm/service/IMixinServiceBootstrap.bootstrap:()V
+      38: aload_0
+      39: getfield      #10                 // Field bootedServices:Ljava/util/Set;
+      42: aload_2
+      43: invokeinterface #52,  1           // InterfaceMethod org/spongepowered/asm/service/IMixinServiceBootstrap.getServiceClassName:()Ljava/lang/String;
+      48: invokeinterface #56,  2           // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      53: pop
+      54: return
+      55: astore_2
+      56: new           #64                 // class java/lang/RuntimeException
+      59: dup
+      60: aload_2
+      61: invokespecial #66                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+      64: athrow
+      65: aload_0
+      66: ldc           #47                 // class org/spongepowered/asm/service/IMixinServiceBootstrap
+      68: aload_0
+      69: invokevirtual #69                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      72: invokevirtual #73                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+      75: invokestatic  #77                 // Method java/util/ServiceLoader.load:(Ljava/lang/Class;Ljava/lang/ClassLoader;)Ljava/util/ServiceLoader;
+      78: putfield      #83                 // Field bootstrapServiceLoader:Ljava/util/ServiceLoader;
+      81: aload_0
+      82: getfield      #83                 // Field bootstrapServiceLoader:Ljava/util/ServiceLoader;
+      85: invokevirtual #87                 // Method java/util/ServiceLoader.iterator:()Ljava/util/Iterator;
+      88: astore_2
+      89: aload_2
+      90: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      95: ifeq          205
+      98: aload_2
+      99: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     104: checkcast     #47                 // class org/spongepowered/asm/service/IMixinServiceBootstrap
+     107: astore_3
+     108: aload_3
+     109: invokeinterface #49,  1           // InterfaceMethod org/spongepowered/asm/service/IMixinServiceBootstrap.bootstrap:()V
+     114: aload_0
+     115: getfield      #10                 // Field bootedServices:Ljava/util/Set;
+     118: aload_3
+     119: invokeinterface #52,  1           // InterfaceMethod org/spongepowered/asm/service/IMixinServiceBootstrap.getServiceClassName:()Ljava/lang/String;
+     124: invokeinterface #56,  2           // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     129: pop
+     130: goto          89
+     133: astore_3
+     134: getstatic     #103                // Field logBuffer:Lorg/spongepowered/asm/service/MixinService$LogBuffer;
+     137: ldc           #107                // String Mixin bootstrap service {} is not available: {}
+     139: iconst_2
+     140: anewarray     #2                  // class java/lang/Object
+     143: dup
+     144: iconst_0
+     145: aload_3
+     146: invokevirtual #109                // Method org/spongepowered/asm/service/ServiceInitialisationException.getStackTrace:()[Ljava/lang/StackTraceElement;
+     149: iconst_0
+     150: aaload
+     151: invokevirtual #113                // Method java/lang/StackTraceElement.getClassName:()Ljava/lang/String;
+     154: aastore
+     155: dup
+     156: iconst_1
+     157: aload_3
+     158: invokevirtual #118                // Method org/spongepowered/asm/service/ServiceInitialisationException.getMessage:()Ljava/lang/String;
+     161: aastore
+     162: invokevirtual #121                // Method org/spongepowered/asm/service/MixinService$LogBuffer.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+     165: goto          89
+     168: astore_3
+     169: getstatic     #103                // Field logBuffer:Lorg/spongepowered/asm/service/MixinService$LogBuffer;
+     172: ldc           #129                // String Catching {}:{} initialising service
+     174: iconst_3
+     175: anewarray     #2                  // class java/lang/Object
+     178: dup
+     179: iconst_0
+     180: aload_3
+     181: invokevirtual #69                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     184: invokevirtual #131                // Method java/lang/Class.getName:()Ljava/lang/String;
+     187: aastore
+     188: dup
+     189: iconst_1
+     190: aload_3
+     191: invokevirtual #134                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+     194: aastore
+     195: dup
+     196: iconst_2
+     197: aload_3
+     198: aastore
+     199: invokevirtual #121                // Method org/spongepowered/asm/service/MixinService$LogBuffer.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+     202: goto          89
+     205: return
+    Exception table:
+       from    to  target type
+          10    54    55   Class java/lang/ReflectiveOperationException
+          98   130   133   Class org/spongepowered/asm/service/ServiceInitialisationException
+          98   130   168   Class java/lang/Throwable
+
+  private static org.spongepowered.asm.service.MixinService getInstance();
+    Code:
+       0: getstatic     #135                // Field instance:Lorg/spongepowered/asm/service/MixinService;
+       3: ifnonnull     16
+       6: new           #11                 // class org/spongepowered/asm/service/MixinService
+       9: dup
+      10: invokespecial #139                // Method "<init>":()V
+      13: putstatic     #135                // Field instance:Lorg/spongepowered/asm/service/MixinService;
+      16: getstatic     #135                // Field instance:Lorg/spongepowered/asm/service/MixinService;
+      19: areturn
+
+  public static void boot();
+    Code:
+       0: invokestatic  #140                // Method getInstance:()Lorg/spongepowered/asm/service/MixinService;
+       3: pop
+       4: return
+
+  public static org.spongepowered.asm.service.IMixinService getService();
+    Code:
+       0: invokestatic  #140                // Method getInstance:()Lorg/spongepowered/asm/service/MixinService;
+       3: invokespecial #144                // Method getServiceInstance:()Lorg/spongepowered/asm/service/IMixinService;
+       6: areturn
+
+  private synchronized org.spongepowered.asm.service.IMixinService getServiceInstance();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field service:Lorg/spongepowered/asm/service/IMixinService;
+       4: ifnonnull     65
+       7: aload_0
+       8: aload_0
+       9: invokespecial #148                // Method initService:()Lorg/spongepowered/asm/service/IMixinService;
+      12: putfield      #16                 // Field service:Lorg/spongepowered/asm/service/IMixinService;
+      15: aload_0
+      16: getfield      #16                 // Field service:Lorg/spongepowered/asm/service/IMixinService;
+      19: ldc           #151                // String CleanMix
+      21: invokeinterface #153,  2          // InterfaceMethod org/spongepowered/asm/service/IMixinService.getLogger:(Ljava/lang/String;)Lorg/spongepowered/asm/logging/ILogger;
+      26: astore_1
+      27: getstatic     #103                // Field logBuffer:Lorg/spongepowered/asm/service/MixinService$LogBuffer;
+      30: aload_1
+      31: invokevirtual #159                // Method org/spongepowered/asm/service/MixinService$LogBuffer.flush:(Lorg/spongepowered/asm/logging/ILogger;)V
+      34: goto          65
+      37: astore_1
+      38: invokestatic  #165                // Method getDefaultLogger:()Ljava/lang/Object;
+      41: checkcast     #168                // class org/spongepowered/asm/logging/ILogger
+      44: astore_2
+      45: getstatic     #103                // Field logBuffer:Lorg/spongepowered/asm/service/MixinService$LogBuffer;
+      48: aload_2
+      49: invokevirtual #159                // Method org/spongepowered/asm/service/MixinService$LogBuffer.flush:(Lorg/spongepowered/asm/logging/ILogger;)V
+      52: aload_2
+      53: aload_1
+      54: invokevirtual #170                // Method java/lang/Error.getMessage:()Ljava/lang/String;
+      57: aload_1
+      58: invokeinterface #171,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      63: aload_1
+      64: athrow
+      65: aload_0
+      66: getfield      #16                 // Field service:Lorg/spongepowered/asm/service/IMixinService;
+      69: areturn
+    Exception table:
+       from    to  target type
+           7    34    37   Class java/lang/Error
+
+  private org.spongepowered.asm.service.IMixinService initService();
+    Code:
+       0: ldc           #175                // String mixin.service
+       2: invokestatic  #25                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       5: astore_1
+       6: aload_1
+       7: ifnull        85
+      10: aload_1
+      11: invokestatic  #31                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+      14: iconst_0
+      15: anewarray     #32                 // class java/lang/Class
+      18: invokevirtual #37                 // Method java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+      21: iconst_0
+      22: anewarray     #2                  // class java/lang/Object
+      25: invokevirtual #41                 // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+      28: checkcast     #154                // class org/spongepowered/asm/service/IMixinService
+      31: astore_2
+      32: aload_2
+      33: invokeinterface #177,  1          // InterfaceMethod org/spongepowered/asm/service/IMixinService.isValid:()Z
+      38: ifne          73
+      41: new           #64                 // class java/lang/RuntimeException
+      44: dup
+      45: new           #180                // class java/lang/StringBuilder
+      48: dup
+      49: invokespecial #182                // Method java/lang/StringBuilder."<init>":()V
+      52: ldc           #183                // String invalid service
+      54: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      57: aload_1
+      58: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      61: ldc           #189                // String  configured via system property
+      63: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      66: invokevirtual #191                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      69: invokespecial #194                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+      72: athrow
+      73: aload_2
+      74: areturn
+      75: astore_2
+      76: new           #64                 // class java/lang/RuntimeException
+      79: dup
+      80: aload_2
+      81: invokespecial #66                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+      84: athrow
+      85: aload_0
+      86: ldc           #154                // class org/spongepowered/asm/service/IMixinService
+      88: aload_0
+      89: invokevirtual #69                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      92: invokevirtual #73                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+      95: invokestatic  #77                 // Method java/util/ServiceLoader.load:(Ljava/lang/Class;Ljava/lang/ClassLoader;)Ljava/util/ServiceLoader;
+      98: putfield      #197                // Field serviceLoader:Ljava/util/ServiceLoader;
+     101: aload_0
+     102: getfield      #197                // Field serviceLoader:Ljava/util/ServiceLoader;
+     105: invokevirtual #87                 // Method java/util/ServiceLoader.iterator:()Ljava/util/Iterator;
+     108: astore_2
+     109: new           #200                // class java/util/ArrayList
+     112: dup
+     113: invokespecial #202                // Method java/util/ArrayList."<init>":()V
+     116: astore_3
+     117: iconst_0
+     118: istore        4
+     120: aload_2
+     121: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     126: ifeq          365
+     129: aload_2
+     130: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     135: checkcast     #154                // class org/spongepowered/asm/service/IMixinService
+     138: astore        5
+     140: aload_0
+     141: getfield      #10                 // Field bootedServices:Ljava/util/Set;
+     144: aload         5
+     146: invokeinterface #203,  1          // InterfaceMethod org/spongepowered/asm/service/IMixinService.getClass:()Ljava/lang/Class;
+     151: invokevirtual #131                // Method java/lang/Class.getName:()Ljava/lang/String;
+     154: invokeinterface #204,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     159: ifeq          194
+     162: getstatic     #103                // Field logBuffer:Lorg/spongepowered/asm/service/MixinService$LogBuffer;
+     165: ldc           #207                // String MixinService [{}] was successfully booted in {}
+     167: iconst_2
+     168: anewarray     #2                  // class java/lang/Object
+     171: dup
+     172: iconst_0
+     173: aload         5
+     175: invokeinterface #209,  1          // InterfaceMethod org/spongepowered/asm/service/IMixinService.getName:()Ljava/lang/String;
+     180: aastore
+     181: dup
+     182: iconst_1
+     183: aload_0
+     184: invokevirtual #69                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     187: invokevirtual #73                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+     190: aastore
+     191: invokevirtual #121                // Method org/spongepowered/asm/service/MixinService$LogBuffer.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+     194: aload         5
+     196: invokeinterface #177,  1          // InterfaceMethod org/spongepowered/asm/service/IMixinService.isValid:()Z
+     201: ifeq          207
+     204: aload         5
+     206: areturn
+     207: getstatic     #103                // Field logBuffer:Lorg/spongepowered/asm/service/MixinService$LogBuffer;
+     210: ldc           #210                // String MixinService [{}] is not valid
+     212: iconst_1
+     213: anewarray     #2                  // class java/lang/Object
+     216: dup
+     217: iconst_0
+     218: aload         5
+     220: invokeinterface #209,  1          // InterfaceMethod org/spongepowered/asm/service/IMixinService.getName:()Ljava/lang/String;
+     225: aastore
+     226: invokevirtual #121                // Method org/spongepowered/asm/service/MixinService$LogBuffer.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+     229: aload_3
+     230: ldc           #212                // String INVALID[%s]
+     232: iconst_1
+     233: anewarray     #2                  // class java/lang/Object
+     236: dup
+     237: iconst_0
+     238: aload         5
+     240: invokeinterface #209,  1          // InterfaceMethod org/spongepowered/asm/service/IMixinService.getName:()Ljava/lang/String;
+     245: aastore
+     246: invokestatic  #214                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     249: invokeinterface #220,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     254: pop
+     255: goto          120
+     258: astore        5
+     260: aload         5
+     262: invokevirtual #225                // Method java/util/ServiceConfigurationError.printStackTrace:()V
+     265: iinc          4, 1
+     268: goto          120
+     271: astore        5
+     273: aload         5
+     275: invokevirtual #228                // Method java/lang/Throwable.getStackTrace:()[Ljava/lang/StackTraceElement;
+     278: iconst_0
+     279: aaload
+     280: invokevirtual #113                // Method java/lang/StackTraceElement.getClassName:()Ljava/lang/String;
+     283: astore        6
+     285: getstatic     #103                // Field logBuffer:Lorg/spongepowered/asm/service/MixinService$LogBuffer;
+     288: ldc           #229                // String MixinService [{}] failed initialisation: {}
+     290: iconst_2
+     291: anewarray     #2                  // class java/lang/Object
+     294: dup
+     295: iconst_0
+     296: aload         6
+     298: aastore
+     299: dup
+     300: iconst_1
+     301: aload         5
+     303: invokevirtual #134                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+     306: aastore
+     307: invokevirtual #121                // Method org/spongepowered/asm/service/MixinService$LogBuffer.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+     310: aload         6
+     312: bipush        46
+     314: invokevirtual #231                // Method java/lang/String.lastIndexOf:(I)I
+     317: istore        7
+     319: aload_3
+     320: ldc           #235                // String ERROR[%s]
+     322: iconst_1
+     323: anewarray     #2                  // class java/lang/Object
+     326: dup
+     327: iconst_0
+     328: iload         7
+     330: ifge          338
+     333: aload         6
+     335: goto          347
+     338: aload         6
+     340: iload         7
+     342: iconst_1
+     343: iadd
+     344: invokevirtual #237                // Method java/lang/String.substring:(I)Ljava/lang/String;
+     347: aastore
+     348: invokestatic  #214                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     351: invokeinterface #220,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     356: pop
+     357: aload         5
+     359: invokevirtual #241                // Method java/lang/Throwable.printStackTrace:()V
+     362: goto          120
+     365: iload         4
+     367: ifne          375
+     370: ldc           #242                // String
+     372: goto          400
+     375: new           #180                // class java/lang/StringBuilder
+     378: dup
+     379: invokespecial #182                // Method java/lang/StringBuilder."<init>":()V
+     382: ldc           #244                // String  and
+     384: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     387: iload         4
+     389: invokevirtual #246                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     392: ldc           #249                // String  other invalid services.
+     394: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     397: invokevirtual #191                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     400: astore        5
+     402: new           #251                // class org/spongepowered/asm/service/ServiceNotAvailableError
+     405: dup
+     406: new           #180                // class java/lang/StringBuilder
+     409: dup
+     410: invokespecial #182                // Method java/lang/StringBuilder."<init>":()V
+     413: ldc           #253                // String No mixin host service is available. Services:
+     415: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     418: ldc           #255                // String ,
+     420: invokestatic  #257                // Method com/google/common/base/Joiner.on:(Ljava/lang/String;)Lcom/google/common/base/Joiner;
+     423: aload_3
+     424: invokevirtual #263                // Method com/google/common/base/Joiner.join:(Ljava/lang/Iterable;)Ljava/lang/String;
+     427: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     430: aload         5
+     432: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     435: invokevirtual #191                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     438: invokespecial #267                // Method org/spongepowered/asm/service/ServiceNotAvailableError."<init>":(Ljava/lang/String;)V
+     441: athrow
+    Exception table:
+       from    to  target type
+          10    74    75   Class java/lang/ReflectiveOperationException
+         129   206   258   Class java/util/ServiceConfigurationError
+         207   255   258   Class java/util/ServiceConfigurationError
+         129   206   271   Class java/lang/Throwable
+         207   255   271   Class java/lang/Throwable
+
+  public static org.spongepowered.asm.service.IGlobalPropertyService getGlobalPropertyService();
+    Code:
+       0: invokestatic  #140                // Method getInstance:()Lorg/spongepowered/asm/service/MixinService;
+       3: invokespecial #268                // Method getGlobalPropertyServiceInstance:()Lorg/spongepowered/asm/service/IGlobalPropertyService;
+       6: areturn
+
+  private org.spongepowered.asm.service.IGlobalPropertyService getGlobalPropertyServiceInstance();
+    Code:
+       0: aload_0
+       1: getfield      #272                // Field propertyService:Lorg/spongepowered/asm/service/IGlobalPropertyService;
+       4: ifnonnull     15
+       7: aload_0
+       8: aload_0
+       9: invokespecial #276                // Method initPropertyService:()Lorg/spongepowered/asm/service/IGlobalPropertyService;
+      12: putfield      #272                // Field propertyService:Lorg/spongepowered/asm/service/IGlobalPropertyService;
+      15: aload_0
+      16: getfield      #272                // Field propertyService:Lorg/spongepowered/asm/service/IGlobalPropertyService;
+      19: areturn
+
+  private org.spongepowered.asm.service.IGlobalPropertyService initPropertyService();
+    Code:
+       0: ldc_w         #279                // class org/spongepowered/asm/service/IGlobalPropertyService
+       3: aload_0
+       4: invokevirtual #69                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       7: invokevirtual #73                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+      10: invokestatic  #77                 // Method java/util/ServiceLoader.load:(Ljava/lang/Class;Ljava/lang/ClassLoader;)Ljava/util/ServiceLoader;
+      13: astore_1
+      14: aload_1
+      15: invokevirtual #87                 // Method java/util/ServiceLoader.iterator:()Ljava/util/Iterator;
+      18: astore_2
+      19: aload_2
+      20: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      25: ifeq          48
+      28: aload_2
+      29: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      34: checkcast     #279                // class org/spongepowered/asm/service/IGlobalPropertyService
+      37: astore_3
+      38: aload_3
+      39: areturn
+      40: astore_3
+      41: goto          19
+      44: astore_3
+      45: goto          19
+      48: new           #251                // class org/spongepowered/asm/service/ServiceNotAvailableError
+      51: dup
+      52: ldc_w         #281                // String No mixin global property service is available
+      55: invokespecial #267                // Method org/spongepowered/asm/service/ServiceNotAvailableError."<init>":(Ljava/lang/String;)V
+      58: athrow
+    Exception table:
+       from    to  target type
+          28    39    40   Class java/util/ServiceConfigurationError
+          28    39    44   Class java/lang/Throwable
+
+  private static <T> T getDefaultLogger();
+    Code:
+       0: new           #283                // class org/spongepowered/asm/logging/LoggerAdapterConsole
+       3: dup
+       4: ldc           #151                // String CleanMix
+       6: invokespecial #285                // Method org/spongepowered/asm/logging/LoggerAdapterConsole."<init>":(Ljava/lang/String;)V
+       9: getstatic     #286                // Field java/lang/System.err:Ljava/io/PrintStream;
+      12: invokevirtual #290                // Method org/spongepowered/asm/logging/LoggerAdapterConsole.setDebugStream:(Ljava/io/PrintStream;)Lorg/spongepowered/asm/logging/LoggerAdapterConsole;
+      15: areturn
+
+  static {};
+    Code:
+       0: new           #122                // class org/spongepowered/asm/service/MixinService$LogBuffer
+       3: dup
+       4: invokespecial #294                // Method org/spongepowered/asm/service/MixinService$LogBuffer."<init>":()V
+       7: putstatic     #103                // Field logBuffer:Lorg/spongepowered/asm/service/MixinService$LogBuffer;
+      10: return
+}

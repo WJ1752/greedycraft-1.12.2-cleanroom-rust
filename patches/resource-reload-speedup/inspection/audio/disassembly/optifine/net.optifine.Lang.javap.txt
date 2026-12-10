@@ -1,0 +1,287 @@
+Source JAR: instance\game\mods\OptiFine_1.12.2_HD_U_G5.jar
+Class input: net.optifine.Lang
+Command options: javap -c -p -s
+
+Compiled from "Lang.java"
+public class net.optifine.Lang {
+  private static final com.google.common.base.Splitter splitter;
+    descriptor: Lcom/google/common/base/Splitter;
+
+  private static final java.util.regex.Pattern pattern;
+    descriptor: Ljava/util/regex/Pattern;
+
+  public net.optifine.Lang();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #13                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void resourcesReloaded();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #22                 // Method cey.getLocaleProperties:()Ljava/util/Map;
+       3: astore_0
+       4: new           #24                 // class java/util/ArrayList
+       7: dup
+       8: invokespecial #25                 // Method java/util/ArrayList."<init>":()V
+      11: astore_1
+      12: ldc           #27                 // String optifine/lang/
+      14: astore_2
+      15: ldc           #29                 // String en_us
+      17: astore_3
+      18: ldc           #31                 // String .lang
+      20: astore        4
+      22: aload_1
+      23: new           #33                 // class java/lang/StringBuilder
+      26: dup
+      27: invokespecial #34                 // Method java/lang/StringBuilder."<init>":()V
+      30: aload_2
+      31: invokevirtual #38                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      34: aload_3
+      35: invokevirtual #38                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      38: aload         4
+      40: invokevirtual #38                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      43: invokevirtual #42                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      46: invokeinterface #48,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      51: pop
+      52: invokestatic  #54                 // Method Config.getGameSettings:()Lbid;
+      55: getfield      #60                 // Field bid.aJ:Ljava/lang/String;
+      58: aload_3
+      59: invokevirtual #65                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      62: ifne          100
+      65: aload_1
+      66: new           #33                 // class java/lang/StringBuilder
+      69: dup
+      70: invokespecial #34                 // Method java/lang/StringBuilder."<init>":()V
+      73: aload_2
+      74: invokevirtual #38                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      77: invokestatic  #54                 // Method Config.getGameSettings:()Lbid;
+      80: getfield      #60                 // Field bid.aJ:Ljava/lang/String;
+      83: invokevirtual #38                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      86: aload         4
+      88: invokevirtual #38                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      91: invokevirtual #42                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      94: invokeinterface #48,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      99: pop
+     100: aload_1
+     101: aload_1
+     102: invokeinterface #71,  1           // InterfaceMethod java/util/List.size:()I
+     107: anewarray     #62                 // class java/lang/String
+     110: invokeinterface #75,  2           // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+     115: checkcast     #77                 // class "[Ljava/lang/String;"
+     118: checkcast     #77                 // class "[Ljava/lang/String;"
+     121: astore        5
+     123: invokestatic  #81                 // Method Config.getDefaultResourcePack:()Lceg;
+     126: aload         5
+     128: aload_0
+     129: invokestatic  #85                 // Method loadResources:(Lcer;[Ljava/lang/String;Ljava/util/Map;)V
+     132: invokestatic  #89                 // Method Config.getResourcePacks:()[Lcer;
+     135: astore        6
+     137: iconst_0
+     138: istore        7
+     140: iload         7
+     142: aload         6
+     144: arraylength
+     145: if_icmpge     169
+     148: aload         6
+     150: iload         7
+     152: aaload
+     153: astore        8
+     155: aload         8
+     157: aload         5
+     159: aload_0
+     160: invokestatic  #85                 // Method loadResources:(Lcer;[Ljava/lang/String;Ljava/util/Map;)V
+     163: iinc          7, 1
+     166: goto          140
+     169: return
+
+  private static void loadResources(cer, java.lang.String[], java.util.Map);
+    descriptor: (Lcer;[Ljava/lang/String;Ljava/util/Map;)V
+    Code:
+       0: iconst_0
+       1: istore_3
+       2: iload_3
+       3: aload_1
+       4: arraylength
+       5: if_icmpge     68
+       8: aload_1
+       9: iload_3
+      10: aaload
+      11: astore        4
+      13: new           #109                // class nf
+      16: dup
+      17: aload         4
+      19: invokespecial #112                // Method nf."<init>":(Ljava/lang/String;)V
+      22: astore        5
+      24: aload_0
+      25: aload         5
+      27: invokeinterface #118,  2          // InterfaceMethod cer.b:(Lnf;)Z
+      32: ifne          38
+      35: goto          62
+      38: aload_0
+      39: aload         5
+      41: invokeinterface #122,  2          // InterfaceMethod cer.a:(Lnf;)Ljava/io/InputStream;
+      46: astore        6
+      48: aload         6
+      50: ifnonnull     56
+      53: goto          62
+      56: aload         6
+      58: aload_2
+      59: invokestatic  #128                // Method loadLocaleData:(Ljava/io/InputStream;Ljava/util/Map;)V
+      62: iinc          3, 1
+      65: goto          2
+      68: goto          76
+      71: astore_3
+      72: aload_3
+      73: invokevirtual #131                // Method java/io/IOException.printStackTrace:()V
+      76: return
+    Exception table:
+       from    to  target type
+           0    68    71   Class java/io/IOException
+
+  public static void loadLocaleData(java.io.InputStream, java.util.Map) throws java.io.IOException;
+    descriptor: (Ljava/io/InputStream;Ljava/util/Map;)V
+    Code:
+       0: aload_0
+       1: getstatic     #144                // Field org/apache/commons/io/Charsets.UTF_8:Ljava/nio/charset/Charset;
+       4: invokestatic  #150                // Method org/apache/commons/io/IOUtils.readLines:(Ljava/io/InputStream;Ljava/nio/charset/Charset;)Ljava/util/List;
+       7: invokeinterface #154,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      12: astore_2
+      13: aload_0
+      14: invokevirtual #157                // Method java/io/InputStream.close:()V
+      17: aload_2
+      18: invokeinterface #163,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      23: ifeq          122
+      26: aload_2
+      27: invokeinterface #167,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      32: checkcast     #62                 // class java/lang/String
+      35: astore_3
+      36: aload_3
+      37: invokevirtual #170                // Method java/lang/String.isEmpty:()Z
+      40: ifne          119
+      43: aload_3
+      44: iconst_0
+      45: invokevirtual #174                // Method java/lang/String.charAt:(I)C
+      48: bipush        35
+      50: if_icmpeq     119
+      53: getstatic     #176                // Field splitter:Lcom/google/common/base/Splitter;
+      56: aload_3
+      57: invokevirtual #182                // Method com/google/common/base/Splitter.split:(Ljava/lang/CharSequence;)Ljava/lang/Iterable;
+      60: ldc           #62                 // class java/lang/String
+      62: invokestatic  #187                // Method com/google/common/collect/Iterables.toArray:(Ljava/lang/Iterable;Ljava/lang/Class;)[Ljava/lang/Object;
+      65: checkcast     #77                 // class "[Ljava/lang/String;"
+      68: checkcast     #77                 // class "[Ljava/lang/String;"
+      71: astore        4
+      73: aload         4
+      75: ifnull        119
+      78: aload         4
+      80: arraylength
+      81: iconst_2
+      82: if_icmpne     119
+      85: aload         4
+      87: iconst_0
+      88: aaload
+      89: astore        5
+      91: getstatic     #189                // Field pattern:Ljava/util/regex/Pattern;
+      94: aload         4
+      96: iconst_1
+      97: aaload
+      98: invokevirtual #195                // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+     101: ldc           #197                // String %$1s
+     103: invokevirtual #203                // Method java/util/regex/Matcher.replaceAll:(Ljava/lang/String;)Ljava/lang/String;
+     106: astore        6
+     108: aload_1
+     109: aload         5
+     111: aload         6
+     113: invokeinterface #207,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     118: pop
+     119: goto          17
+     122: return
+
+  public static java.lang.String get(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: anewarray     #4                  // class java/lang/Object
+       5: invokestatic  #218                // Method cey.a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       8: areturn
+
+  public static java.lang.String get(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: anewarray     #4                  // class java/lang/Object
+       5: invokestatic  #218                // Method cey.a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       8: astore_2
+       9: aload_2
+      10: ifnull        21
+      13: aload_2
+      14: aload_0
+      15: invokevirtual #65                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      18: ifeq          23
+      21: aload_1
+      22: areturn
+      23: aload_2
+      24: areturn
+
+  public static java.lang.String getOn();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: ldc           #224                // String options.on
+       2: iconst_0
+       3: anewarray     #4                  // class java/lang/Object
+       6: invokestatic  #218                // Method cey.a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       9: areturn
+
+  public static java.lang.String getOff();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: ldc           #227                // String options.off
+       2: iconst_0
+       3: anewarray     #4                  // class java/lang/Object
+       6: invokestatic  #218                // Method cey.a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       9: areturn
+
+  public static java.lang.String getFast();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: ldc           #230                // String options.graphics.fast
+       2: iconst_0
+       3: anewarray     #4                  // class java/lang/Object
+       6: invokestatic  #218                // Method cey.a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       9: areturn
+
+  public static java.lang.String getFancy();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: ldc           #233                // String options.graphics.fancy
+       2: iconst_0
+       3: anewarray     #4                  // class java/lang/Object
+       6: invokestatic  #218                // Method cey.a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       9: areturn
+
+  public static java.lang.String getDefault();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: ldc           #236                // String generator.default
+       2: iconst_0
+       3: anewarray     #4                  // class java/lang/Object
+       6: invokestatic  #218                // Method cey.a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       9: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: bipush        61
+       2: invokestatic  #241                // Method com/google/common/base/Splitter.on:(C)Lcom/google/common/base/Splitter;
+       5: iconst_2
+       6: invokevirtual #245                // Method com/google/common/base/Splitter.limit:(I)Lcom/google/common/base/Splitter;
+       9: putstatic     #176                // Field splitter:Lcom/google/common/base/Splitter;
+      12: ldc           #247                // String %(\\d+\\$)?[\\d\\.]*[df]
+      14: invokestatic  #251                // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+      17: putstatic     #189                // Field pattern:Ljava/util/regex/Pattern;
+      20: return
+}

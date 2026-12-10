@@ -1,0 +1,1376 @@
+Compiled from "JavaMethod.java"
+public class stanhebben.zenscript.type.natives.JavaMethod implements stanhebben.zenscript.type.natives.IJavaMethod {
+  public static final int PRIORITY_INVALID;
+    descriptor: I
+
+  public static final int PRIORITY_LOW;
+    descriptor: I
+
+  public static final int PRIORITY_MEDIUM;
+    descriptor: I
+
+  public static final int PRIORITY_HIGH;
+    descriptor: I
+
+  private final java.lang.reflect.Method method;
+    descriptor: Ljava/lang/reflect/Method;
+
+  public final boolean returnsSelf;
+    descriptor: Z
+
+  private final stanhebben.zenscript.type.ZenType[] parameterTypes;
+    descriptor: [Lstanhebben/zenscript/type/ZenType;
+
+  private final boolean[] optional;
+    descriptor: [Z
+
+  private final stanhebben.zenscript.type.ZenType returnType;
+    descriptor: Lstanhebben/zenscript/type/ZenType;
+
+  public stanhebben.zenscript.type.natives.JavaMethod(java.lang.reflect.Method, stanhebben.zenscript.compiler.ITypeRegistry);
+    descriptor: (Ljava/lang/reflect/Method;Lstanhebben/zenscript/compiler/ITypeRegistry;)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #2                  // Field method:Ljava/lang/reflect/Method;
+         9: aload_0
+        10: aload_1
+        11: ldc           #3                  // class stanhebben/zenscript/annotations/ReturnsSelf
+        13: invokevirtual #4                  // Method java/lang/reflect/Method.getDeclaredAnnotationsByType:(Ljava/lang/Class;)[Ljava/lang/annotation/Annotation;
+        16: checkcast     #5                  // class "[Lstanhebben/zenscript/annotations/ReturnsSelf;"
+        19: arraylength
+        20: ifeq          27
+        23: iconst_1
+        24: goto          28
+        27: iconst_0
+        28: putfield      #6                  // Field returnsSelf:Z
+        31: aload_0
+        32: aload_2
+        33: aload_1
+        34: invokevirtual #7                  // Method java/lang/reflect/Method.getGenericReturnType:()Ljava/lang/reflect/Type;
+        37: invokeinterface #8,  2            // InterfaceMethod stanhebben/zenscript/compiler/ITypeRegistry.getType:(Ljava/lang/reflect/Type;)Lstanhebben/zenscript/type/ZenType;
+        42: putfield      #9                  // Field returnType:Lstanhebben/zenscript/type/ZenType;
+        45: aload_0
+        46: aload_1
+        47: invokevirtual #10                 // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+        50: arraylength
+        51: anewarray     #11                 // class stanhebben/zenscript/type/ZenType
+        54: putfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        57: aload_0
+        58: aload_0
+        59: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        62: arraylength
+        63: newarray       boolean
+        65: putfield      #13                 // Field optional:[Z
+        68: iconst_0
+        69: istore_3
+        70: iload_3
+        71: aload_0
+        72: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        75: arraylength
+        76: if_icmpge     161
+        79: aload_0
+        80: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        83: iload_3
+        84: aload_2
+        85: aload_1
+        86: invokevirtual #14                 // Method java/lang/reflect/Method.getGenericParameterTypes:()[Ljava/lang/reflect/Type;
+        89: iload_3
+        90: aaload
+        91: invokeinterface #8,  2            // InterfaceMethod stanhebben/zenscript/compiler/ITypeRegistry.getType:(Ljava/lang/reflect/Type;)Lstanhebben/zenscript/type/ZenType;
+        96: aastore
+        97: aload_0
+        98: getfield      #13                 // Field optional:[Z
+       101: iload_3
+       102: iconst_0
+       103: bastore
+       104: aload_1
+       105: invokevirtual #15                 // Method java/lang/reflect/Method.getParameterAnnotations:()[[Ljava/lang/annotation/Annotation;
+       108: iload_3
+       109: aaload
+       110: astore        4
+       112: aload         4
+       114: arraylength
+       115: istore        5
+       117: iconst_0
+       118: istore        6
+       120: iload         6
+       122: iload         5
+       124: if_icmpge     155
+       127: aload         4
+       129: iload         6
+       131: aaload
+       132: astore        7
+       134: aload         7
+       136: instanceof    #16                 // class stanhebben/zenscript/annotations/Optional
+       139: ifeq          149
+       142: aload_0
+       143: getfield      #13                 // Field optional:[Z
+       146: iload_3
+       147: iconst_1
+       148: bastore
+       149: iinc          6, 1
+       152: goto          120
+       155: iinc          3, 1
+       158: goto          70
+       161: iconst_0
+       162: istore_3
+       163: aload_0
+       164: getfield      #13                 // Field optional:[Z
+       167: astore        4
+       169: aload         4
+       171: arraylength
+       172: istore        5
+       174: iconst_0
+       175: istore        6
+       177: iload         6
+       179: iload         5
+       181: if_icmpge     239
+       184: aload         4
+       186: iload         6
+       188: baload
+       189: istore        7
+       191: iload_3
+       192: ifeq          230
+       195: iload         7
+       197: ifne          230
+       200: new           #17                 // class java/lang/IllegalArgumentException
+       203: dup
+       204: new           #18                 // class java/lang/StringBuilder
+       207: dup
+       208: invokespecial #19                 // Method java/lang/StringBuilder."<init>":()V
+       211: ldc           #20                 // String All optionals need to be placed at the end of the method declaration:
+       213: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       216: aload_1
+       217: invokevirtual #22                 // Method java/lang/reflect/Method.toGenericString:()Ljava/lang/String;
+       220: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       223: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       226: invokespecial #24                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+       229: athrow
+       230: iload         7
+       232: istore_3
+       233: iinc          6, 1
+       236: goto          177
+       239: return
+
+  public static stanhebben.zenscript.type.natives.IJavaMethod get(stanhebben.zenscript.compiler.ITypeRegistry, java.lang.Class, java.lang.String, java.lang.Class...);
+    descriptor: (Lstanhebben/zenscript/compiler/ITypeRegistry;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+    Code:
+         0: aload_1
+         1: aload_2
+         2: aload_3
+         3: invokevirtual #25                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+         6: astore        4
+         8: aload         4
+        10: ifnonnull     52
+        13: new           #26                 // class java/lang/RuntimeException
+        16: dup
+        17: new           #18                 // class java/lang/StringBuilder
+        20: dup
+        21: invokespecial #19                 // Method java/lang/StringBuilder."<init>":()V
+        24: ldc           #27                 // String method
+        26: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        29: aload_2
+        30: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: ldc           #28                 // String  not found in class
+        35: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: aload_1
+        39: invokevirtual #29                 // Method java/lang/Class.getName:()Ljava/lang/String;
+        42: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        45: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        48: invokespecial #30                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+        51: athrow
+        52: new           #31                 // class stanhebben/zenscript/type/natives/JavaMethod
+        55: dup
+        56: aload         4
+        58: aload_0
+        59: invokespecial #32                 // Method "<init>":(Ljava/lang/reflect/Method;Lstanhebben/zenscript/compiler/ITypeRegistry;)V
+        62: areturn
+        63: astore        4
+        65: new           #26                 // class java/lang/RuntimeException
+        68: dup
+        69: new           #18                 // class java/lang/StringBuilder
+        72: dup
+        73: invokespecial #19                 // Method java/lang/StringBuilder."<init>":()V
+        76: ldc           #27                 // String method
+        78: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        81: aload_2
+        82: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        85: ldc           #28                 // String  not found in class
+        87: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        90: aload_1
+        91: invokevirtual #29                 // Method java/lang/Class.getName:()Ljava/lang/String;
+        94: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        97: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       100: aload         4
+       102: invokespecial #34                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       105: athrow
+       106: astore        4
+       108: new           #26                 // class java/lang/RuntimeException
+       111: dup
+       112: ldc           #36                 // String method retrieval not permitted
+       114: aload         4
+       116: invokespecial #34                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       119: athrow
+      Exception table:
+         from    to  target type
+             0    62    63   Class java/lang/NoSuchMethodException
+             0    62   106   Class java/lang/SecurityException
+
+  public static stanhebben.zenscript.type.natives.IJavaMethod getStatic(java.lang.String, java.lang.String, stanhebben.zenscript.type.ZenType, stanhebben.zenscript.type.ZenType...);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Lstanhebben/zenscript/type/ZenType;[Lstanhebben/zenscript/type/ZenType;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+    Code:
+         0: new           #37                 // class stanhebben/zenscript/type/natives/JavaMethodGenerated
+         3: dup
+         4: iconst_1
+         5: iconst_0
+         6: iconst_0
+         7: aload_0
+         8: aload_1
+         9: aload_2
+        10: aload_3
+        11: aload_3
+        12: arraylength
+        13: newarray       boolean
+        15: invokespecial #38                 // Method stanhebben/zenscript/type/natives/JavaMethodGenerated."<init>":(ZZZLjava/lang/String;Ljava/lang/String;Lstanhebben/zenscript/type/ZenType;[Lstanhebben/zenscript/type/ZenType;[Z)V
+        18: areturn
+
+  public static stanhebben.zenscript.type.natives.IJavaMethod get(stanhebben.zenscript.compiler.ITypeRegistry, java.lang.reflect.Method);
+    descriptor: (Lstanhebben/zenscript/compiler/ITypeRegistry;Ljava/lang/reflect/Method;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+    Code:
+         0: new           #31                 // class stanhebben/zenscript/type/natives/JavaMethod
+         3: dup
+         4: aload_1
+         5: aload_0
+         6: invokespecial #32                 // Method "<init>":(Ljava/lang/reflect/Method;Lstanhebben/zenscript/compiler/ITypeRegistry;)V
+         9: areturn
+
+  public static stanhebben.zenscript.type.natives.IJavaMethod select(boolean, java.util.List<stanhebben.zenscript.type.natives.IJavaMethod>, stanhebben.zenscript.compiler.IEnvironmentGlobal, stanhebben.zenscript.expression.Expression...);
+    descriptor: (ZLjava/util/List;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;[Lstanhebben/zenscript/expression/Expression;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+    Code:
+         0: iconst_m1
+         1: istore        4
+         3: aconst_null
+         4: astore        5
+         6: iconst_0
+         7: istore        6
+         9: aload_1
+        10: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        15: astore        7
+        17: aload         7
+        19: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        24: ifeq          98
+        27: aload         7
+        29: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        34: checkcast     #42                 // class stanhebben/zenscript/type/natives/IJavaMethod
+        37: astore        8
+        39: aload         8
+        41: invokeinterface #43,  1           // InterfaceMethod stanhebben/zenscript/type/natives/IJavaMethod.isStatic:()Z
+        46: iload_0
+        47: if_icmpeq     53
+        50: goto          17
+        53: aload         8
+        55: aload_2
+        56: aload_3
+        57: invokeinterface #44,  3           // InterfaceMethod stanhebben/zenscript/type/natives/IJavaMethod.getPriority:(Lstanhebben/zenscript/compiler/IEnvironmentGlobal;[Lstanhebben/zenscript/expression/Expression;)I
+        62: istore        9
+        64: iload         9
+        66: iload         4
+        68: if_icmpne     77
+        71: iconst_0
+        72: istore        6
+        74: goto          95
+        77: iload         9
+        79: iload         4
+        81: if_icmple     95
+        84: iconst_1
+        85: istore        6
+        87: aload         8
+        89: astore        5
+        91: iload         9
+        93: istore        4
+        95: goto          17
+        98: iload         6
+       100: ifeq          108
+       103: aload         5
+       105: goto          109
+       108: aconst_null
+       109: areturn
+
+  public static stanhebben.zenscript.type.ZenType[] predict(java.util.List<stanhebben.zenscript.type.natives.IJavaMethod>, int);
+    descriptor: (Ljava/util/List;I)[Lstanhebben/zenscript/type/ZenType;
+    Code:
+         0: iload_1
+         1: anewarray     #11                 // class stanhebben/zenscript/type/ZenType
+         4: astore_2
+         5: iload_1
+         6: newarray       boolean
+         8: astore_3
+         9: aload_0
+        10: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        15: astore        4
+        17: aload         4
+        19: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        24: ifeq          179
+        27: aload         4
+        29: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        34: checkcast     #42                 // class stanhebben/zenscript/type/natives/IJavaMethod
+        37: astore        5
+        39: aload         5
+        41: iload_1
+        42: invokeinterface #45,  2           // InterfaceMethod stanhebben/zenscript/type/natives/IJavaMethod.accepts:(I)Z
+        47: ifeq          176
+        50: aload         5
+        52: invokeinterface #46,  1           // InterfaceMethod stanhebben/zenscript/type/natives/IJavaMethod.getParameterTypes:()[Lstanhebben/zenscript/type/ZenType;
+        57: astore        6
+        59: iconst_0
+        60: istore        7
+        62: iload         7
+        64: iload_1
+        65: if_icmpge     176
+        68: iload         7
+        70: aload         6
+        72: arraylength
+        73: iconst_1
+        74: isub
+        75: if_icmplt     146
+        78: aload         5
+        80: invokeinterface #47,  1           // InterfaceMethod stanhebben/zenscript/type/natives/IJavaMethod.isVarargs:()Z
+        85: ifeq          146
+        88: iload_1
+        89: aload         6
+        91: arraylength
+        92: if_icmpne     103
+        95: aload_3
+        96: iload         7
+        98: iconst_1
+        99: bastore
+       100: goto          170
+       103: iload_1
+       104: aload         6
+       106: arraylength
+       107: if_icmple     170
+       110: aload_2
+       111: iload         7
+       113: aaload
+       114: ifnull        125
+       117: aload_3
+       118: iload         7
+       120: iconst_1
+       121: bastore
+       122: goto          170
+       125: aload_2
+       126: iload         7
+       128: aload         6
+       130: aload         6
+       132: arraylength
+       133: iconst_1
+       134: isub
+       135: aaload
+       136: checkcast     #48                 // class stanhebben/zenscript/type/ZenTypeArray
+       139: invokevirtual #49                 // Method stanhebben/zenscript/type/ZenTypeArray.getBaseType:()Lstanhebben/zenscript/type/ZenType;
+       142: aastore
+       143: goto          170
+       146: aload_2
+       147: iload         7
+       149: aaload
+       150: ifnull        161
+       153: aload_3
+       154: iload         7
+       156: iconst_1
+       157: bastore
+       158: goto          170
+       161: aload_2
+       162: iload         7
+       164: aload         6
+       166: iload         7
+       168: aaload
+       169: aastore
+       170: iinc          7, 1
+       173: goto          62
+       176: goto          17
+       179: iconst_0
+       180: istore        4
+       182: iload         4
+       184: aload_2
+       185: arraylength
+       186: if_icmpge     207
+       189: aload_3
+       190: iload         4
+       192: baload
+       193: ifeq          201
+       196: aload_2
+       197: iload         4
+       199: aconst_null
+       200: aastore
+       201: iinc          4, 1
+       204: goto          182
+       207: aload_2
+       208: areturn
+
+  public static stanhebben.zenscript.expression.Expression[] rematch(stanhebben.zenscript.util.ZenPosition, stanhebben.zenscript.type.natives.IJavaMethod, stanhebben.zenscript.compiler.IEnvironmentGlobal, stanhebben.zenscript.expression.Expression...);
+    descriptor: (Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/type/natives/IJavaMethod;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;[Lstanhebben/zenscript/expression/Expression;)[Lstanhebben/zenscript/expression/Expression;
+    Code:
+         0: aload_1
+         1: invokeinterface #46,  1           // InterfaceMethod stanhebben/zenscript/type/natives/IJavaMethod.getParameterTypes:()[Lstanhebben/zenscript/type/ZenType;
+         6: astore        4
+         8: aload_3
+         9: arraylength
+        10: ifne          21
+        13: aload         4
+        15: arraylength
+        16: ifne          21
+        19: aload_3
+        20: areturn
+        21: aload_1
+        22: invokeinterface #46,  1           // InterfaceMethod stanhebben/zenscript/type/natives/IJavaMethod.getParameterTypes:()[Lstanhebben/zenscript/type/ZenType;
+        27: arraylength
+        28: anewarray     #50                 // class stanhebben/zenscript/expression/Expression
+        31: astore        5
+        33: aload_3
+        34: arraylength
+        35: istore        6
+        37: iload         6
+        39: aload_1
+        40: invokeinterface #46,  1           // InterfaceMethod stanhebben/zenscript/type/natives/IJavaMethod.getParameterTypes:()[Lstanhebben/zenscript/type/ZenType;
+        45: arraylength
+        46: if_icmpge     69
+        49: aload         5
+        51: iload         6
+        53: aload         4
+        55: iload         6
+        57: aaload
+        58: aload_0
+        59: invokevirtual #51                 // Method stanhebben/zenscript/type/ZenType.defaultValue:(Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/Expression;
+        62: aastore
+        63: iinc          6, 1
+        66: goto          37
+        69: aload         4
+        71: arraylength
+        72: istore        6
+        74: aload_1
+        75: invokeinterface #47,  1           // InterfaceMethod stanhebben/zenscript/type/natives/IJavaMethod.isVarargs:()Z
+        80: ifeq          359
+        83: aload         4
+        85: arraylength
+        86: iconst_1
+        87: isub
+        88: istore        6
+        90: aload         4
+        92: aload         4
+        94: arraylength
+        95: iconst_1
+        96: isub
+        97: aaload
+        98: astore        7
+       100: aload         7
+       102: checkcast     #48                 // class stanhebben/zenscript/type/ZenTypeArray
+       105: invokevirtual #49                 // Method stanhebben/zenscript/type/ZenTypeArray.getBaseType:()Lstanhebben/zenscript/type/ZenType;
+       108: astore        8
+       110: aload_3
+       111: arraylength
+       112: aload         4
+       114: arraylength
+       115: if_icmpne     278
+       118: aload_3
+       119: aload_3
+       120: arraylength
+       121: iconst_1
+       122: isub
+       123: aaload
+       124: invokevirtual #52                 // Method stanhebben/zenscript/expression/Expression.getType:()Lstanhebben/zenscript/type/ZenType;
+       127: astore        9
+       129: aload         9
+       131: aload         7
+       133: invokevirtual #53                 // Method stanhebben/zenscript/type/ZenType.equals:(Ljava/lang/Object;)Z
+       136: ifeq          155
+       139: aload         5
+       141: aload_3
+       142: arraylength
+       143: iconst_1
+       144: isub
+       145: aload_3
+       146: aload_3
+       147: arraylength
+       148: iconst_1
+       149: isub
+       150: aaload
+       151: aastore
+       152: goto          275
+       155: aload         9
+       157: aload         8
+       159: invokevirtual #53                 // Method stanhebben/zenscript/type/ZenType.equals:(Ljava/lang/Object;)Z
+       162: ifeq          201
+       165: aload         5
+       167: aload_3
+       168: arraylength
+       169: iconst_1
+       170: isub
+       171: new           #54                 // class stanhebben/zenscript/expression/ExpressionArray
+       174: dup
+       175: aload_0
+       176: aload         7
+       178: checkcast     #55                 // class stanhebben/zenscript/type/ZenTypeArrayBasic
+       181: iconst_1
+       182: anewarray     #50                 // class stanhebben/zenscript/expression/Expression
+       185: dup
+       186: iconst_0
+       187: aload_3
+       188: aload_3
+       189: arraylength
+       190: iconst_1
+       191: isub
+       192: aaload
+       193: aastore
+       194: invokespecial #56                 // Method stanhebben/zenscript/expression/ExpressionArray."<init>":(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/type/ZenTypeArrayBasic;[Lstanhebben/zenscript/expression/Expression;)V
+       197: aastore
+       198: goto          275
+       201: aload         9
+       203: aload         7
+       205: aload_2
+       206: invokevirtual #57                 // Method stanhebben/zenscript/type/ZenType.canCastImplicit:(Lstanhebben/zenscript/type/ZenType;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)Z
+       209: ifeq          235
+       212: aload         5
+       214: aload_3
+       215: arraylength
+       216: iconst_1
+       217: isub
+       218: aload_3
+       219: aload_3
+       220: arraylength
+       221: iconst_1
+       222: isub
+       223: aaload
+       224: aload_0
+       225: aload_2
+       226: aload         7
+       228: invokevirtual #58                 // Method stanhebben/zenscript/expression/Expression.cast:(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/ZenType;)Lstanhebben/zenscript/expression/Expression;
+       231: aastore
+       232: goto          275
+       235: aload         5
+       237: aload_3
+       238: arraylength
+       239: iconst_1
+       240: isub
+       241: new           #54                 // class stanhebben/zenscript/expression/ExpressionArray
+       244: dup
+       245: aload_0
+       246: aload         7
+       248: checkcast     #55                 // class stanhebben/zenscript/type/ZenTypeArrayBasic
+       251: iconst_1
+       252: anewarray     #50                 // class stanhebben/zenscript/expression/Expression
+       255: dup
+       256: iconst_0
+       257: aload_3
+       258: aload_3
+       259: arraylength
+       260: iconst_1
+       261: isub
+       262: aaload
+       263: aastore
+       264: invokespecial #56                 // Method stanhebben/zenscript/expression/ExpressionArray."<init>":(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/type/ZenTypeArrayBasic;[Lstanhebben/zenscript/expression/Expression;)V
+       267: aload_0
+       268: aload_2
+       269: aload         7
+       271: invokevirtual #59                 // Method stanhebben/zenscript/expression/ExpressionArray.cast:(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/ZenType;)Lstanhebben/zenscript/expression/Expression;
+       274: aastore
+       275: goto          359
+       278: aload_3
+       279: arraylength
+       280: aload         4
+       282: arraylength
+       283: if_icmple     359
+       286: aload         4
+       288: arraylength
+       289: iconst_1
+       290: isub
+       291: istore        9
+       293: aload_3
+       294: arraylength
+       295: iload         9
+       297: isub
+       298: anewarray     #50                 // class stanhebben/zenscript/expression/Expression
+       301: astore        10
+       303: iconst_0
+       304: istore        11
+       306: iload         11
+       308: aload         10
+       310: arraylength
+       311: if_icmpge     339
+       314: aload         10
+       316: iload         11
+       318: aload_3
+       319: iload         9
+       321: iload         11
+       323: iadd
+       324: aaload
+       325: aload_0
+       326: aload_2
+       327: aload         8
+       329: invokevirtual #58                 // Method stanhebben/zenscript/expression/Expression.cast:(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/ZenType;)Lstanhebben/zenscript/expression/Expression;
+       332: aastore
+       333: iinc          11, 1
+       336: goto          306
+       339: aload         5
+       341: iload         9
+       343: new           #54                 // class stanhebben/zenscript/expression/ExpressionArray
+       346: dup
+       347: aload_0
+       348: aload         7
+       350: checkcast     #55                 // class stanhebben/zenscript/type/ZenTypeArrayBasic
+       353: aload         10
+       355: invokespecial #56                 // Method stanhebben/zenscript/expression/ExpressionArray."<init>":(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/type/ZenTypeArrayBasic;[Lstanhebben/zenscript/expression/Expression;)V
+       358: aastore
+       359: aload_3
+       360: arraylength
+       361: istore        7
+       363: iload         7
+       365: iload         6
+       367: if_icmpge     420
+       370: aload_1
+       371: instanceof    #31                 // class stanhebben/zenscript/type/natives/JavaMethod
+       374: ifeq          400
+       377: aload_1
+       378: checkcast     #31                 // class stanhebben/zenscript/type/natives/JavaMethod
+       381: astore        8
+       383: aload         5
+       385: iload         7
+       387: aload_0
+       388: aload         8
+       390: iload         7
+       392: aload_2
+       393: invokestatic  #60                 // Method getOptionalValue:(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/type/natives/JavaMethod;ILstanhebben/zenscript/compiler/IEnvironmentGlobal;)Lstanhebben/zenscript/expression/Expression;
+       396: aastore
+       397: goto          414
+       400: aload         5
+       402: iload         7
+       404: aload         4
+       406: iload         7
+       408: aaload
+       409: aload_0
+       410: invokevirtual #51                 // Method stanhebben/zenscript/type/ZenType.defaultValue:(Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/Expression;
+       413: aastore
+       414: iinc          7, 1
+       417: goto          363
+       420: iconst_0
+       421: istore        7
+       423: iload         7
+       425: aload_3
+       426: arraylength
+       427: iload         6
+       429: invokestatic  #61                 // Method java/lang/Math.min:(II)I
+       432: if_icmpge     460
+       435: aload         5
+       437: iload         7
+       439: aload_3
+       440: iload         7
+       442: aaload
+       443: aload_0
+       444: aload_2
+       445: aload         4
+       447: iload         7
+       449: aaload
+       450: invokevirtual #58                 // Method stanhebben/zenscript/expression/Expression.cast:(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/ZenType;)Lstanhebben/zenscript/expression/Expression;
+       453: aastore
+       454: iinc          7, 1
+       457: goto          423
+       460: aload         5
+       462: areturn
+
+  private static stanhebben.zenscript.expression.Expression getOptionalValue(stanhebben.zenscript.util.ZenPosition, stanhebben.zenscript.type.natives.JavaMethod, int, stanhebben.zenscript.compiler.IEnvironmentGlobal);
+    descriptor: (Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/type/natives/JavaMethod;ILstanhebben/zenscript/compiler/IEnvironmentGlobal;)Lstanhebben/zenscript/expression/Expression;
+    Code:
+         0: aload_1
+         1: invokevirtual #62                 // Method getMethod:()Ljava/lang/reflect/Method;
+         4: invokevirtual #63                 // Method java/lang/reflect/Method.getParameters:()[Ljava/lang/reflect/Parameter;
+         7: iload_2
+         8: aaload
+         9: astore        4
+        11: aload         4
+        13: ldc           #16                 // class stanhebben/zenscript/annotations/Optional
+        15: invokevirtual #64                 // Method java/lang/reflect/Parameter.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+        18: checkcast     #16                 // class stanhebben/zenscript/annotations/Optional
+        21: astore        5
+        23: aload         5
+        25: ifnonnull     39
+        28: aload_1
+        29: invokevirtual #65                 // Method getParameterTypes:()[Lstanhebben/zenscript/type/ZenType;
+        32: iload_2
+        33: aaload
+        34: aload_0
+        35: invokevirtual #51                 // Method stanhebben/zenscript/type/ZenType.defaultValue:(Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/Expression;
+        38: areturn
+        39: aload         4
+        41: invokevirtual #66                 // Method java/lang/reflect/Parameter.getType:()Ljava/lang/Class;
+        44: astore        6
+        46: aload         6
+        48: invokevirtual #67                 // Method java/lang/Class.isPrimitive:()Z
+        51: ifeq          217
+        54: aload         4
+        56: invokevirtual #66                 // Method java/lang/reflect/Parameter.getType:()Ljava/lang/Class;
+        59: astore        7
+        61: aload         7
+        63: getstatic     #68                 // Field java/lang/Integer.TYPE:Ljava/lang/Class;
+        66: if_acmpeq     93
+        69: aload         7
+        71: getstatic     #69                 // Field java/lang/Short.TYPE:Ljava/lang/Class;
+        74: if_acmpeq     93
+        77: aload         7
+        79: getstatic     #70                 // Field java/lang/Long.TYPE:Ljava/lang/Class;
+        82: if_acmpeq     93
+        85: aload         7
+        87: getstatic     #71                 // Field java/lang/Byte.TYPE:Ljava/lang/Class;
+        90: if_acmpne     117
+        93: new           #72                 // class stanhebben/zenscript/expression/ExpressionInt
+        96: dup
+        97: aload_0
+        98: aload         5
+       100: invokeinterface #73,  1           // InterfaceMethod stanhebben/zenscript/annotations/Optional.valueLong:()J
+       105: aload_3
+       106: aload         7
+       108: invokeinterface #74,  2           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.getType:(Ljava/lang/reflect/Type;)Lstanhebben/zenscript/type/ZenType;
+       113: invokespecial #75                 // Method stanhebben/zenscript/expression/ExpressionInt."<init>":(Lstanhebben/zenscript/util/ZenPosition;JLstanhebben/zenscript/type/ZenType;)V
+       116: areturn
+       117: aload         7
+       119: getstatic     #76                 // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+       122: if_acmpne     141
+       125: new           #77                 // class stanhebben/zenscript/expression/ExpressionBool
+       128: dup
+       129: aload_0
+       130: aload         5
+       132: invokeinterface #78,  1           // InterfaceMethod stanhebben/zenscript/annotations/Optional.valueBoolean:()Z
+       137: invokespecial #79                 // Method stanhebben/zenscript/expression/ExpressionBool."<init>":(Lstanhebben/zenscript/util/ZenPosition;Z)V
+       140: areturn
+       141: aload         7
+       143: getstatic     #80                 // Field java/lang/Float.TYPE:Ljava/lang/Class;
+       146: if_acmpeq     157
+       149: aload         7
+       151: getstatic     #81                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+       154: if_acmpne     181
+       157: new           #82                 // class stanhebben/zenscript/expression/ExpressionFloat
+       160: dup
+       161: aload_0
+       162: aload         5
+       164: invokeinterface #83,  1           // InterfaceMethod stanhebben/zenscript/annotations/Optional.valueDouble:()D
+       169: aload_3
+       170: aload         7
+       172: invokeinterface #74,  2           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.getType:(Ljava/lang/reflect/Type;)Lstanhebben/zenscript/type/ZenType;
+       177: invokespecial #84                 // Method stanhebben/zenscript/expression/ExpressionFloat."<init>":(Lstanhebben/zenscript/util/ZenPosition;DLstanhebben/zenscript/type/ZenType;)V
+       180: areturn
+       181: aload_3
+       182: aload_0
+       183: new           #18                 // class java/lang/StringBuilder
+       186: dup
+       187: invokespecial #19                 // Method java/lang/StringBuilder."<init>":()V
+       190: ldc           #85                 // String Optional Annotation Error, not a known primitive:
+       192: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       195: aload         7
+       197: invokevirtual #86                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       200: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       203: invokeinterface #87,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       208: new           #88                 // class stanhebben/zenscript/expression/ExpressionInvalid
+       211: dup
+       212: aload_0
+       213: invokespecial #89                 // Method stanhebben/zenscript/expression/ExpressionInvalid."<init>":(Lstanhebben/zenscript/util/ZenPosition;)V
+       216: areturn
+       217: aload         5
+       219: invokeinterface #90,  1           // InterfaceMethod stanhebben/zenscript/annotations/Optional.methodClass:()Ljava/lang/Class;
+       224: astore        7
+       226: aload         7
+       228: ldc           #16                 // class stanhebben/zenscript/annotations/Optional
+       230: if_acmpne     282
+       233: aload         6
+       235: ldc           #91                 // class java/lang/String
+       237: if_acmpne     271
+       240: aload         5
+       242: invokeinterface #92,  1           // InterfaceMethod stanhebben/zenscript/annotations/Optional.value:()Ljava/lang/String;
+       247: invokevirtual #93                 // Method java/lang/String.isEmpty:()Z
+       250: ifne          271
+       253: new           #94                 // class stanhebben/zenscript/expression/ExpressionString
+       256: dup
+       257: aload_0
+       258: aload         5
+       260: invokeinterface #92,  1           // InterfaceMethod stanhebben/zenscript/annotations/Optional.value:()Ljava/lang/String;
+       265: invokespecial #95                 // Method stanhebben/zenscript/expression/ExpressionString."<init>":(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       268: goto          281
+       271: aload_1
+       272: invokevirtual #65                 // Method getParameterTypes:()[Lstanhebben/zenscript/type/ZenType;
+       275: iload_2
+       276: aaload
+       277: aload_0
+       278: invokevirtual #51                 // Method stanhebben/zenscript/type/ZenType.defaultValue:(Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/Expression;
+       281: areturn
+       282: aload         7
+       284: aload         5
+       286: invokeinterface #96,  1           // InterfaceMethod stanhebben/zenscript/annotations/Optional.methodName:()Ljava/lang/String;
+       291: iconst_1
+       292: anewarray     #97                 // class java/lang/Class
+       295: dup
+       296: iconst_0
+       297: ldc           #91                 // class java/lang/String
+       299: aastore
+       300: invokevirtual #25                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+       303: astore        8
+       305: aload         6
+       307: aload         8
+       309: invokevirtual #98                 // Method java/lang/reflect/Method.getReturnType:()Ljava/lang/Class;
+       312: invokevirtual #99                 // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+       315: ifne          364
+       318: aload_3
+       319: aload_0
+       320: new           #18                 // class java/lang/StringBuilder
+       323: dup
+       324: invokespecial #19                 // Method java/lang/StringBuilder."<init>":()V
+       327: ldc           #100                // String Optional Annotation Error, cannot assign
+       329: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       332: aload         6
+       334: invokevirtual #86                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       337: ldc           #101                // String  from
+       339: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       342: aload         8
+       344: invokevirtual #86                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       347: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       350: invokeinterface #87,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       355: new           #88                 // class stanhebben/zenscript/expression/ExpressionInvalid
+       358: dup
+       359: aload_0
+       360: invokespecial #89                 // Method stanhebben/zenscript/expression/ExpressionInvalid."<init>":(Lstanhebben/zenscript/util/ZenPosition;)V
+       363: areturn
+       364: new           #102                // class stanhebben/zenscript/expression/ExpressionCallStatic
+       367: dup
+       368: aload_0
+       369: aload_3
+       370: new           #31                 // class stanhebben/zenscript/type/natives/JavaMethod
+       373: dup
+       374: aload         8
+       376: aload_3
+       377: invokeinterface #103,  1          // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.getEnvironment:()Lstanhebben/zenscript/IZenCompileEnvironment;
+       382: invokeinterface #104,  1          // InterfaceMethod stanhebben/zenscript/IZenCompileEnvironment.getTypeRegistry:()Lstanhebben/zenscript/compiler/TypeRegistry;
+       387: invokespecial #32                 // Method "<init>":(Ljava/lang/reflect/Method;Lstanhebben/zenscript/compiler/ITypeRegistry;)V
+       390: iconst_1
+       391: anewarray     #50                 // class stanhebben/zenscript/expression/Expression
+       394: dup
+       395: iconst_0
+       396: new           #94                 // class stanhebben/zenscript/expression/ExpressionString
+       399: dup
+       400: aload_0
+       401: aload         5
+       403: invokeinterface #92,  1           // InterfaceMethod stanhebben/zenscript/annotations/Optional.value:()Ljava/lang/String;
+       408: invokespecial #95                 // Method stanhebben/zenscript/expression/ExpressionString."<init>":(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       411: aastore
+       412: invokespecial #105                // Method stanhebben/zenscript/expression/ExpressionCallStatic."<init>":(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/natives/IJavaMethod;[Lstanhebben/zenscript/expression/Expression;)V
+       415: areturn
+       416: astore        8
+       418: aload_3
+       419: aload_0
+       420: new           #18                 // class java/lang/StringBuilder
+       423: dup
+       424: invokespecial #19                 // Method java/lang/StringBuilder."<init>":()V
+       427: ldc           #106                // String Optional Annotation Error, cannot find method
+       429: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       432: aload         5
+       434: invokeinterface #96,  1           // InterfaceMethod stanhebben/zenscript/annotations/Optional.methodName:()Ljava/lang/String;
+       439: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       442: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       445: invokeinterface #87,  3           // InterfaceMethod stanhebben/zenscript/compiler/IEnvironmentGlobal.error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+       450: new           #88                 // class stanhebben/zenscript/expression/ExpressionInvalid
+       453: dup
+       454: aload_0
+       455: invokespecial #89                 // Method stanhebben/zenscript/expression/ExpressionInvalid."<init>":(Lstanhebben/zenscript/util/ZenPosition;)V
+       458: areturn
+      Exception table:
+         from    to  target type
+           282   363   416   Class java/lang/NoSuchMethodException
+           364   415   416   Class java/lang/NoSuchMethodException
+
+  public boolean isStatic();
+    descriptor: ()Z
+    Code:
+         0: aload_0
+         1: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+         4: invokevirtual #107                // Method java/lang/reflect/Method.getModifiers:()I
+         7: bipush        8
+         9: iand
+        10: ifle          17
+        13: iconst_1
+        14: goto          18
+        17: iconst_0
+        18: ireturn
+
+  public boolean isVarargs();
+    descriptor: ()Z
+    Code:
+         0: aload_0
+         1: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+         4: invokevirtual #109                // Method java/lang/reflect/Method.isVarArgs:()Z
+         7: ireturn
+
+  public stanhebben.zenscript.type.ZenType getReturnType();
+    descriptor: ()Lstanhebben/zenscript/type/ZenType;
+    Code:
+         0: aload_0
+         1: getfield      #9                  // Field returnType:Lstanhebben/zenscript/type/ZenType;
+         4: areturn
+
+  public stanhebben.zenscript.type.ZenType[] getParameterTypes();
+    descriptor: ()[Lstanhebben/zenscript/type/ZenType;
+    Code:
+         0: aload_0
+         1: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+         4: areturn
+
+  public java.lang.Class getOwner();
+    descriptor: ()Ljava/lang/Class;
+    Code:
+         0: aload_0
+         1: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+         4: invokevirtual #110                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+         7: areturn
+
+  public java.lang.reflect.Method getMethod();
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: aload_0
+         1: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+         4: areturn
+
+  public boolean accepts(stanhebben.zenscript.compiler.IEnvironmentGlobal, stanhebben.zenscript.expression.Expression...);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;[Lstanhebben/zenscript/expression/Expression;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #111                // Method getPriority:(Lstanhebben/zenscript/compiler/IEnvironmentGlobal;[Lstanhebben/zenscript/expression/Expression;)I
+         6: ifle          13
+         9: iconst_1
+        10: goto          14
+        13: iconst_0
+        14: ireturn
+
+  public boolean accepts(int);
+    descriptor: (I)Z
+    Code:
+         0: iload_1
+         1: aload_0
+         2: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+         5: arraylength
+         6: if_icmple     17
+         9: aload_0
+        10: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        13: invokevirtual #109                // Method java/lang/reflect/Method.isVarArgs:()Z
+        16: ireturn
+        17: iload_1
+        18: aload_0
+        19: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        22: arraylength
+        23: if_icmpne     28
+        26: iconst_1
+        27: ireturn
+        28: iload_1
+        29: istore_2
+        30: iload_2
+        31: aload_0
+        32: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        35: arraylength
+        36: if_icmpge     56
+        39: aload_0
+        40: getfield      #13                 // Field optional:[Z
+        43: iload_2
+        44: baload
+        45: ifne          50
+        48: iconst_0
+        49: ireturn
+        50: iinc          2, 1
+        53: goto          30
+        56: iconst_1
+        57: ireturn
+
+  public int getPriority(stanhebben.zenscript.compiler.IEnvironmentGlobal, stanhebben.zenscript.expression.Expression...);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;[Lstanhebben/zenscript/expression/Expression;)I
+    Code:
+         0: iconst_3
+         1: istore_3
+         2: aload_2
+         3: arraylength
+         4: aload_0
+         5: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+         8: arraylength
+         9: if_icmple     120
+        12: aload_0
+        13: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        16: invokevirtual #109                // Method java/lang/reflect/Method.isVarArgs:()Z
+        19: ifeq          118
+        22: aload_0
+        23: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        26: aload_0
+        27: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        30: invokevirtual #10                 // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+        33: arraylength
+        34: iconst_1
+        35: isub
+        36: aaload
+        37: astore        4
+        39: aload         4
+        41: checkcast     #48                 // class stanhebben/zenscript/type/ZenTypeArray
+        44: invokevirtual #49                 // Method stanhebben/zenscript/type/ZenTypeArray.getBaseType:()Lstanhebben/zenscript/type/ZenType;
+        47: astore        5
+        49: aload_0
+        50: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        53: arraylength
+        54: iconst_1
+        55: isub
+        56: istore        6
+        58: iload         6
+        60: aload_2
+        61: arraylength
+        62: if_icmpge     115
+        65: aload_2
+        66: iload         6
+        68: aaload
+        69: invokevirtual #52                 // Method stanhebben/zenscript/expression/Expression.getType:()Lstanhebben/zenscript/type/ZenType;
+        72: astore        7
+        74: aload         7
+        76: aload         5
+        78: invokevirtual #53                 // Method stanhebben/zenscript/type/ZenType.equals:(Ljava/lang/Object;)Z
+        81: ifeq          87
+        84: goto          109
+        87: aload         7
+        89: aload         5
+        91: aload_1
+        92: invokevirtual #57                 // Method stanhebben/zenscript/type/ZenType.canCastImplicit:(Lstanhebben/zenscript/type/ZenType;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)Z
+        95: ifeq          107
+        98: iload_3
+        99: iconst_1
+       100: invokestatic  #61                 // Method java/lang/Math.min:(II)I
+       103: istore_3
+       104: goto          109
+       107: iconst_m1
+       108: ireturn
+       109: iinc          6, 1
+       112: goto          58
+       115: goto          168
+       118: iconst_m1
+       119: ireturn
+       120: aload_2
+       121: arraylength
+       122: aload_0
+       123: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+       126: arraylength
+       127: if_icmpge     168
+       130: iconst_2
+       131: istore_3
+       132: aload_0
+       133: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+       136: arraylength
+       137: istore        4
+       139: aload_2
+       140: arraylength
+       141: istore        5
+       143: iload         5
+       145: iload         4
+       147: if_icmpge     168
+       150: aload_0
+       151: getfield      #13                 // Field optional:[Z
+       154: iload         5
+       156: baload
+       157: ifne          162
+       160: iconst_m1
+       161: ireturn
+       162: iinc          5, 1
+       165: goto          143
+       168: aload_2
+       169: arraylength
+       170: istore        4
+       172: aload_0
+       173: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+       176: invokevirtual #109                // Method java/lang/reflect/Method.isVarArgs:()Z
+       179: ifeq          191
+       182: aload_0
+       183: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+       186: arraylength
+       187: iconst_1
+       188: isub
+       189: istore        4
+       191: aload_2
+       192: arraylength
+       193: aload_0
+       194: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+       197: arraylength
+       198: if_icmpne     320
+       201: aload_0
+       202: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+       205: invokevirtual #109                // Method java/lang/reflect/Method.isVarArgs:()Z
+       208: ifeq          320
+       211: aload_0
+       212: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+       215: aload_0
+       216: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+       219: invokevirtual #10                 // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+       222: arraylength
+       223: iconst_1
+       224: isub
+       225: aaload
+       226: astore        5
+       228: aload         5
+       230: checkcast     #48                 // class stanhebben/zenscript/type/ZenTypeArray
+       233: invokevirtual #49                 // Method stanhebben/zenscript/type/ZenTypeArray.getBaseType:()Lstanhebben/zenscript/type/ZenType;
+       236: astore        6
+       238: aload_2
+       239: aload_2
+       240: arraylength
+       241: iconst_1
+       242: isub
+       243: aaload
+       244: invokevirtual #52                 // Method stanhebben/zenscript/expression/Expression.getType:()Lstanhebben/zenscript/type/ZenType;
+       247: astore        7
+       249: aload         7
+       251: aload         5
+       253: invokevirtual #53                 // Method stanhebben/zenscript/type/ZenType.equals:(Ljava/lang/Object;)Z
+       256: ifne          314
+       259: aload         7
+       261: aload         6
+       263: invokevirtual #53                 // Method stanhebben/zenscript/type/ZenType.equals:(Ljava/lang/Object;)Z
+       266: ifeq          272
+       269: goto          314
+       272: aload         7
+       274: aload         5
+       276: aload_1
+       277: invokevirtual #57                 // Method stanhebben/zenscript/type/ZenType.canCastImplicit:(Lstanhebben/zenscript/type/ZenType;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)Z
+       280: ifeq          292
+       283: iload_3
+       284: iconst_1
+       285: invokestatic  #61                 // Method java/lang/Math.min:(II)I
+       288: istore_3
+       289: goto          314
+       292: aload         7
+       294: aload         6
+       296: aload_1
+       297: invokevirtual #57                 // Method stanhebben/zenscript/type/ZenType.canCastImplicit:(Lstanhebben/zenscript/type/ZenType;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)Z
+       300: ifeq          312
+       303: iload_3
+       304: iconst_1
+       305: invokestatic  #61                 // Method java/lang/Math.min:(II)I
+       308: istore_3
+       309: goto          314
+       312: iconst_m1
+       313: ireturn
+       314: aload_2
+       315: arraylength
+       316: iconst_1
+       317: isub
+       318: istore        4
+       320: iconst_0
+       321: istore        5
+       323: iload         5
+       325: iload         4
+       327: if_icmpge     386
+       330: aload_2
+       331: iload         5
+       333: aaload
+       334: invokevirtual #52                 // Method stanhebben/zenscript/expression/Expression.getType:()Lstanhebben/zenscript/type/ZenType;
+       337: astore        6
+       339: aload_0
+       340: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+       343: iload         5
+       345: aaload
+       346: astore        7
+       348: aload         6
+       350: aload         7
+       352: invokevirtual #53                 // Method stanhebben/zenscript/type/ZenType.equals:(Ljava/lang/Object;)Z
+       355: ifne          380
+       358: aload         6
+       360: aload         7
+       362: aload_1
+       363: invokevirtual #57                 // Method stanhebben/zenscript/type/ZenType.canCastImplicit:(Lstanhebben/zenscript/type/ZenType;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;)Z
+       366: ifeq          378
+       369: iload_3
+       370: iconst_1
+       371: invokestatic  #61                 // Method java/lang/Math.min:(II)I
+       374: istore_3
+       375: goto          380
+       378: iconst_m1
+       379: ireturn
+       380: iinc          5, 1
+       383: goto          323
+       386: iload_3
+       387: ireturn
+
+  public void invokeVirtual(stanhebben.zenscript.util.MethodOutput);
+    descriptor: (Lstanhebben/zenscript/util/MethodOutput;)V
+    Code:
+         0: aload_0
+         1: invokevirtual #112                // Method isStatic:()Z
+         4: ifeq          17
+         7: new           #113                // class java/lang/UnsupportedOperationException
+        10: dup
+        11: ldc           #114                // String Method is static
+        13: invokespecial #115                // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+        16: athrow
+        17: aload_0
+        18: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        21: invokevirtual #110                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+        24: invokevirtual #116                // Method java/lang/Class.isInterface:()Z
+        27: ifeq          65
+        30: aload_1
+        31: aload_0
+        32: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        35: invokevirtual #110                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+        38: aload_0
+        39: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        42: invokevirtual #117                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+        45: aload_0
+        46: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        49: invokevirtual #98                 // Method java/lang/reflect/Method.getReturnType:()Ljava/lang/Class;
+        52: aload_0
+        53: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        56: invokevirtual #10                 // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+        59: invokevirtual #118                // Method stanhebben/zenscript/util/MethodOutput.invokeInterface:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;[Ljava/lang/Class;)V
+        62: goto          97
+        65: aload_1
+        66: aload_0
+        67: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        70: invokevirtual #110                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+        73: aload_0
+        74: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        77: invokevirtual #117                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+        80: aload_0
+        81: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        84: invokevirtual #98                 // Method java/lang/reflect/Method.getReturnType:()Ljava/lang/Class;
+        87: aload_0
+        88: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        91: invokevirtual #10                 // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+        94: invokevirtual #119                // Method stanhebben/zenscript/util/MethodOutput.invokeVirtual:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;[Ljava/lang/Class;)V
+        97: return
+
+  public void invokeStatic(stanhebben.zenscript.util.MethodOutput);
+    descriptor: (Lstanhebben/zenscript/util/MethodOutput;)V
+    Code:
+         0: aload_0
+         1: invokevirtual #112                // Method isStatic:()Z
+         4: ifne          17
+         7: new           #113                // class java/lang/UnsupportedOperationException
+        10: dup
+        11: ldc           #120                // String Method is not static
+        13: invokespecial #115                // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+        16: athrow
+        17: aload_1
+        18: aload_0
+        19: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        22: invokevirtual #110                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+        25: aload_0
+        26: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        29: invokevirtual #117                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+        32: aload_0
+        33: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        36: invokevirtual #98                 // Method java/lang/reflect/Method.getReturnType:()Ljava/lang/Class;
+        39: aload_0
+        40: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        43: invokevirtual #10                 // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+        46: invokevirtual #121                // Method stanhebben/zenscript/util/MethodOutput.invokeStatic:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;[Ljava/lang/Class;)V
+        49: return
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: new           #18                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #19                 // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #122                // String JavaMethod:
+         9: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: aload_0
+        13: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        16: invokevirtual #123                // Method java/lang/reflect/Method.toString:()Ljava/lang/String;
+        19: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        22: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        25: areturn
+
+  public java.lang.String getErrorDescription();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: new           #18                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #19                 // Method java/lang/StringBuilder."<init>":()V
+         7: astore_1
+         8: aload_1
+         9: ldc           #124                // String \n
+        11: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        14: aload_0
+        15: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        18: invokevirtual #117                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+        21: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        24: ldc           #125                // String (
+        26: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        29: pop
+        30: iconst_0
+        31: istore_2
+        32: iload_2
+        33: aload_0
+        34: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        37: arraylength
+        38: if_icmpge     136
+        41: aload_0
+        42: getfield      #12                 // Field parameterTypes:[Lstanhebben/zenscript/type/ZenType;
+        45: iload_2
+        46: aaload
+        47: astore_3
+        48: iconst_0
+        49: istore        4
+        51: iload         4
+        53: aload_0
+        54: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        57: invokevirtual #15                 // Method java/lang/reflect/Method.getParameterAnnotations:()[[Ljava/lang/annotation/Annotation;
+        60: iload_2
+        61: aaload
+        62: arraylength
+        63: if_icmpge     111
+        66: aload_0
+        67: getfield      #2                  // Field method:Ljava/lang/reflect/Method;
+        70: invokevirtual #15                 // Method java/lang/reflect/Method.getParameterAnnotations:()[[Ljava/lang/annotation/Annotation;
+        73: iload_2
+        74: aaload
+        75: iload         4
+        77: aaload
+        78: astore        5
+        80: aload_1
+        81: ldc           #126                // String ��a
+        83: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        86: aload         5
+        88: invokeinterface #127,  1          // InterfaceMethod java/lang/annotation/Annotation.annotationType:()Ljava/lang/Class;
+        93: invokevirtual #128                // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+        96: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        99: ldc           #129                // String
+       101: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       104: pop
+       105: iinc          4, 1
+       108: goto          51
+       111: aload_1
+       112: ldc           #130                // String ��r
+       114: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       117: aload_3
+       118: invokevirtual #131                // Method stanhebben/zenscript/type/ZenType.toString:()Ljava/lang/String;
+       121: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       124: ldc           #132                // String ,
+       126: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       129: pop
+       130: iinc          2, 1
+       133: goto          32
+       136: aload_1
+       137: invokevirtual #133                // Method java/lang/StringBuilder.length:()I
+       140: istore_2
+       141: aload_1
+       142: iload_2
+       143: iconst_2
+       144: isub
+       145: iload_2
+       146: invokevirtual #134                // Method java/lang/StringBuilder.delete:(II)Ljava/lang/StringBuilder;
+       149: pop
+       150: aload_1
+       151: ldc           #135                // String )
+       153: invokevirtual #21                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       156: pop
+       157: aload_1
+       158: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       161: areturn
+}

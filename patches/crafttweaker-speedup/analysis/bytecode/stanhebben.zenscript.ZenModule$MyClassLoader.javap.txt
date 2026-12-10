@@ -1,0 +1,133 @@
+Compiled from "ZenModule.java"
+class stanhebben.zenscript.ZenModule$MyClassLoader extends java.lang.ClassLoader {
+  final stanhebben.zenscript.ZenModule this$0;
+    descriptor: Lstanhebben/zenscript/ZenModule;
+
+  private stanhebben.zenscript.ZenModule$MyClassLoader(stanhebben.zenscript.ZenModule, java.lang.ClassLoader);
+    descriptor: (Lstanhebben/zenscript/ZenModule;Ljava/lang/ClassLoader;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #2                  // Field this$0:Lstanhebben/zenscript/ZenModule;
+         5: aload_0
+         6: aload_2
+         7: invokespecial #3                  // Method java/lang/ClassLoader."<init>":(Ljava/lang/ClassLoader;)V
+        10: return
+
+  public java.lang.Class<?> findClass(java.lang.String) throws java.lang.ClassNotFoundException;
+    descriptor: (Ljava/lang/String;)Ljava/lang/Class;
+    Code:
+         0: getstatic     #4                  // Field stanhebben/zenscript/ZenModule.loadedClasses:Ljava/util/Map;
+         3: aload_1
+         4: invokeinterface #5,  2            // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+         9: ifeq          25
+        12: getstatic     #4                  // Field stanhebben/zenscript/ZenModule.loadedClasses:Ljava/util/Map;
+        15: aload_1
+        16: invokeinterface #6,  2            // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        21: checkcast     #7                  // class java/lang/Class
+        24: areturn
+        25: getstatic     #8                  // Field stanhebben/zenscript/ZenModule.classes:Ljava/util/Map;
+        28: aload_1
+        29: invokeinterface #5,  2            // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        34: ifeq          101
+        37: getstatic     #8                  // Field stanhebben/zenscript/ZenModule.classes:Ljava/util/Map;
+        40: aload_1
+        41: invokeinterface #6,  2            // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        46: checkcast     #9                  // class "[B"
+        49: astore_2
+        50: ldc           #10                 // String __ZenMain__
+        52: aload_1
+        53: invokevirtual #11                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        56: ifeq          69
+        59: aload_0
+        60: aload_1
+        61: aload_2
+        62: iconst_0
+        63: aload_2
+        64: arraylength
+        65: invokevirtual #12                 // Method defineClass:(Ljava/lang/String;[BII)Ljava/lang/Class;
+        68: areturn
+        69: getstatic     #4                  // Field stanhebben/zenscript/ZenModule.loadedClasses:Ljava/util/Map;
+        72: aload_1
+        73: aload_0
+        74: aload_1
+        75: aload_2
+        76: iconst_0
+        77: aload_2
+        78: arraylength
+        79: invokevirtual #12                 // Method defineClass:(Ljava/lang/String;[BII)Ljava/lang/Class;
+        82: invokeinterface #13,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        87: pop
+        88: getstatic     #4                  // Field stanhebben/zenscript/ZenModule.loadedClasses:Ljava/util/Map;
+        91: aload_1
+        92: invokeinterface #6,  2            // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        97: checkcast     #7                  // class java/lang/Class
+       100: areturn
+       101: aload_0
+       102: aload_1
+       103: invokespecial #14                 // Method java/lang/ClassLoader.findClass:(Ljava/lang/String;)Ljava/lang/Class;
+       106: areturn
+
+  public java.lang.Class<?> loadClass(java.lang.String) throws java.lang.ClassNotFoundException;
+    descriptor: (Ljava/lang/String;)Ljava/lang/Class;
+    Code:
+         0: getstatic     #4                  // Field stanhebben/zenscript/ZenModule.loadedClasses:Ljava/util/Map;
+         3: aload_1
+         4: invokeinterface #5,  2            // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+         9: ifeq          25
+        12: getstatic     #4                  // Field stanhebben/zenscript/ZenModule.loadedClasses:Ljava/util/Map;
+        15: aload_1
+        16: invokeinterface #6,  2            // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        21: checkcast     #7                  // class java/lang/Class
+        24: areturn
+        25: getstatic     #8                  // Field stanhebben/zenscript/ZenModule.classes:Ljava/util/Map;
+        28: aload_1
+        29: invokeinterface #5,  2            // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        34: ifeq          101
+        37: getstatic     #8                  // Field stanhebben/zenscript/ZenModule.classes:Ljava/util/Map;
+        40: aload_1
+        41: invokeinterface #6,  2            // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        46: checkcast     #9                  // class "[B"
+        49: astore_2
+        50: ldc           #10                 // String __ZenMain__
+        52: aload_1
+        53: invokevirtual #11                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        56: ifeq          69
+        59: aload_0
+        60: aload_1
+        61: aload_2
+        62: iconst_0
+        63: aload_2
+        64: arraylength
+        65: invokevirtual #12                 // Method defineClass:(Ljava/lang/String;[BII)Ljava/lang/Class;
+        68: areturn
+        69: getstatic     #4                  // Field stanhebben/zenscript/ZenModule.loadedClasses:Ljava/util/Map;
+        72: aload_1
+        73: aload_0
+        74: aload_1
+        75: aload_2
+        76: iconst_0
+        77: aload_2
+        78: arraylength
+        79: invokevirtual #12                 // Method defineClass:(Ljava/lang/String;[BII)Ljava/lang/Class;
+        82: invokeinterface #13,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        87: pop
+        88: getstatic     #4                  // Field stanhebben/zenscript/ZenModule.loadedClasses:Ljava/util/Map;
+        91: aload_1
+        92: invokeinterface #6,  2            // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        97: checkcast     #7                  // class java/lang/Class
+       100: areturn
+       101: aload_0
+       102: aload_1
+       103: invokespecial #15                 // Method java/lang/ClassLoader.loadClass:(Ljava/lang/String;)Ljava/lang/Class;
+       106: areturn
+
+  stanhebben.zenscript.ZenModule$MyClassLoader(stanhebben.zenscript.ZenModule, java.lang.ClassLoader, stanhebben.zenscript.ZenModule$1);
+    descriptor: (Lstanhebben/zenscript/ZenModule;Ljava/lang/ClassLoader;Lstanhebben/zenscript/ZenModule$1;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #1                  // Method "<init>":(Lstanhebben/zenscript/ZenModule;Ljava/lang/ClassLoader;)V
+         6: return
+}

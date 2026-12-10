@@ -1,0 +1,383 @@
+Compiled from "ZipEntryIndex.java"
+public final class github.kasuminova.stellarcore.client.resource.ZipEntryIndex {
+  public static final int UNKNOWN;
+
+  public static final int ABSENT;
+
+  public static final int PRESENT;
+
+  private static final boolean CASE_INSENSITIVE;
+
+  private static final github.kasuminova.stellarcore.shaded.org.jctools.maps.NonBlockingHashMap<java.lang.String, github.kasuminova.stellarcore.client.resource.ZipEntryIndex$Index> INDEXES;
+
+  private static final github.kasuminova.stellarcore.shaded.org.jctools.maps.NonBlockingIdentityHashMap<java.io.File, java.lang.String> KEYS;
+
+  private static final java.util.concurrent.atomic.AtomicLong GENERATION;
+
+  private static final int MAX_SCAN_THREADS;
+
+  private static volatile boolean indexesPresent;
+
+  private static volatile java.util.concurrent.ExecutorService executor;
+
+  private github.kasuminova.stellarcore.client.resource.ZipEntryIndex();
+    Code:
+       0: aload_0
+       1: invokespecial #41                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void clear();
+    Code:
+       0: getstatic     #46                 // Field GENERATION:Ljava/util/concurrent/atomic/AtomicLong;
+       3: invokevirtual #52                 // Method java/util/concurrent/atomic/AtomicLong.incrementAndGet:()J
+       6: pop2
+       7: getstatic     #54                 // Field INDEXES:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap;
+      10: invokevirtual #58                 // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap.clear:()V
+      13: getstatic     #60                 // Field KEYS:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingIdentityHashMap;
+      16: invokevirtual #63                 // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingIdentityHashMap.clear:()V
+      19: iconst_0
+      20: putstatic     #65                 // Field indexesPresent:Z
+      23: return
+
+  public static void invalidate(java.io.File);
+    Code:
+       0: aload_0
+       1: ifnull        15
+       4: getstatic     #54                 // Field INDEXES:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap;
+       7: aload_0
+       8: invokestatic  #72                 // Method key:(Ljava/io/File;)Ljava/lang/String;
+      11: invokevirtual #76                 // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      14: pop
+      15: return
+
+  public static void prewarmAsync(java.io.File, java.util.concurrent.Callable<java.util.zip.ZipFile>);
+    Code:
+       0: aload_0
+       1: ifnull        11
+       4: aload_0
+       5: invokevirtual #87                 // Method java/io/File.isFile:()Z
+       8: ifne          12
+      11: return
+      12: aload_0
+      13: invokestatic  #72                 // Method key:(Ljava/io/File;)Ljava/lang/String;
+      16: astore_2
+      17: new           #7                  // class github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index
+      20: dup
+      21: getstatic     #46                 // Field GENERATION:Ljava/util/concurrent/atomic/AtomicLong;
+      24: invokevirtual #90                 // Method java/util/concurrent/atomic/AtomicLong.get:()J
+      27: aconst_null
+      28: invokespecial #93                 // Method github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index."<init>":(JLgithub/kasuminova/stellarcore/client/resource/ZipEntryIndex$1;)V
+      31: astore_3
+      32: getstatic     #54                 // Field INDEXES:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap;
+      35: aload_2
+      36: aload_3
+      37: invokevirtual #97                 // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap.putIfAbsent:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      40: ifnull        44
+      43: return
+      44: iconst_1
+      45: putstatic     #65                 // Field indexesPresent:Z
+      48: aload_3
+      49: aload_2
+      50: aload_0
+      51: aload_1
+      52: invokedynamic #116,  0            // InvokeDynamic #0:run:(Lgithub/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index;Ljava/lang/String;Ljava/io/File;Ljava/util/concurrent/Callable;)Ljava/lang/Runnable;
+      57: invokestatic  #119                // Method executor:()Ljava/util/concurrent/ExecutorService;
+      60: invokestatic  #125                // Method java/util/concurrent/CompletableFuture.runAsync:(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+      63: pop
+      64: return
+
+  public static int lookup(java.io.File, java.lang.String);
+    Code:
+       0: getstatic     #65                 // Field indexesPresent:Z
+       3: ifeq          17
+       6: aload_0
+       7: ifnull        17
+      10: aload_1
+      11: invokestatic  #137                // Method isIndexable:(Ljava/lang/String;)Z
+      14: ifne          19
+      17: iconst_0
+      18: ireturn
+      19: getstatic     #54                 // Field INDEXES:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap;
+      22: aload_0
+      23: invokestatic  #72                 // Method key:(Ljava/io/File;)Ljava/lang/String;
+      26: invokevirtual #139                // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      29: checkcast     #7                  // class github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index
+      32: astore_2
+      33: aload_2
+      34: ifnull        51
+      37: aload_2
+      38: invokestatic  #143                // Method github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index.access$100:(Lgithub/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index;)J
+      41: getstatic     #46                 // Field GENERATION:Ljava/util/concurrent/atomic/AtomicLong;
+      44: invokevirtual #90                 // Method java/util/concurrent/atomic/AtomicLong.get:()J
+      47: lcmp
+      48: ifeq          53
+      51: iconst_0
+      52: ireturn
+      53: aload_2
+      54: invokestatic  #147                // Method github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index.access$200:(Lgithub/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index;)Lit/unimi/dsi/fastutil/objects/ObjectOpenHashSet;
+      57: astore_3
+      58: aload_3
+      59: ifnonnull     64
+      62: iconst_0
+      63: ireturn
+      64: aload_3
+      65: aload_1
+      66: invokevirtual #153                // Method it/unimi/dsi/fastutil/objects/ObjectOpenHashSet.contains:(Ljava/lang/Object;)Z
+      69: ifeq          76
+      72: iconst_2
+      73: goto          77
+      76: iconst_1
+      77: ireturn
+
+  public static java.util.Set<java.lang.String> lookupResourceDomains(java.io.File);
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: getstatic     #54                 // Field INDEXES:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap;
+       9: aload_0
+      10: invokestatic  #72                 // Method key:(Ljava/io/File;)Ljava/lang/String;
+      13: invokevirtual #139                // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      16: checkcast     #7                  // class github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index
+      19: astore_1
+      20: aload_1
+      21: ifnull        38
+      24: aload_1
+      25: invokestatic  #143                // Method github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index.access$100:(Lgithub/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index;)J
+      28: getstatic     #46                 // Field GENERATION:Ljava/util/concurrent/atomic/AtomicLong;
+      31: invokevirtual #90                 // Method java/util/concurrent/atomic/AtomicLong.get:()J
+      34: lcmp
+      35: ifeq          40
+      38: aconst_null
+      39: areturn
+      40: aload_1
+      41: invokestatic  #164                // Method github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index.access$300:(Lgithub/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index;)Lit/unimi/dsi/fastutil/objects/ObjectOpenHashSet;
+      44: astore_2
+      45: aload_2
+      46: ifnonnull     53
+      49: aconst_null
+      50: goto          57
+      53: aload_2
+      54: invokestatic  #170                // Method java/util/Collections.unmodifiableSet:(Ljava/util/Set;)Ljava/util/Set;
+      57: areturn
+
+  public static java.util.Set<java.lang.String> lookupInvalidResourceDomains(java.io.File);
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: getstatic     #54                 // Field INDEXES:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap;
+       9: aload_0
+      10: invokestatic  #72                 // Method key:(Ljava/io/File;)Ljava/lang/String;
+      13: invokevirtual #139                // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      16: checkcast     #7                  // class github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index
+      19: astore_1
+      20: aload_1
+      21: ifnull        38
+      24: aload_1
+      25: invokestatic  #143                // Method github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index.access$100:(Lgithub/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index;)J
+      28: getstatic     #46                 // Field GENERATION:Ljava/util/concurrent/atomic/AtomicLong;
+      31: invokevirtual #90                 // Method java/util/concurrent/atomic/AtomicLong.get:()J
+      34: lcmp
+      35: ifeq          40
+      38: aconst_null
+      39: areturn
+      40: aload_1
+      41: invokestatic  #177                // Method github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index.access$400:(Lgithub/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index;)Lit/unimi/dsi/fastutil/objects/ObjectOpenHashSet;
+      44: astore_2
+      45: aload_2
+      46: ifnonnull     53
+      49: aconst_null
+      50: goto          57
+      53: aload_2
+      54: invokestatic  #170                // Method java/util/Collections.unmodifiableSet:(Ljava/util/Set;)Ljava/util/Set;
+      57: areturn
+
+  private static boolean isIndexable(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnull        11
+       4: aload_0
+       5: invokevirtual #180                // Method java/lang/String.isEmpty:()Z
+       8: ifeq          13
+      11: iconst_0
+      12: ireturn
+      13: aload_0
+      14: ldc           #182                // String assets/
+      16: invokevirtual #185                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      19: ifne          31
+      22: aload_0
+      23: bipush        47
+      25: invokevirtual #189                // Method java/lang/String.indexOf:(I)I
+      28: ifge          35
+      31: iconst_1
+      32: goto          36
+      35: iconst_0
+      36: ireturn
+
+  private static java.util.concurrent.ExecutorService executor();
+    Code:
+       0: getstatic     #191                // Field executor:Ljava/util/concurrent/ExecutorService;
+       3: astore_0
+       4: aload_0
+       5: ifnull        10
+       8: aload_0
+       9: areturn
+      10: ldc           #2                  // class github/kasuminova/stellarcore/client/resource/ZipEntryIndex
+      12: dup
+      13: astore_1
+      14: monitorenter
+      15: getstatic     #191                // Field executor:Ljava/util/concurrent/ExecutorService;
+      18: astore_0
+      19: aload_0
+      20: ifnull        27
+      23: aload_0
+      24: aload_1
+      25: monitorexit
+      26: areturn
+      27: iconst_1
+      28: iconst_4
+      29: invokestatic  #199                // Method github/kasuminova/stellarcore/common/util/StellarEnvironment.getConcurrency:()I
+      32: invokestatic  #205                // Method java/lang/Math.min:(II)I
+      35: invokestatic  #208                // Method java/lang/Math.max:(II)I
+      38: istore_2
+      39: new           #210                // class java/util/concurrent/atomic/AtomicInteger
+      42: dup
+      43: invokespecial #211                // Method java/util/concurrent/atomic/AtomicInteger."<init>":()V
+      46: astore_3
+      47: aload_3
+      48: invokedynamic #222,  0            // InvokeDynamic #1:newThread:(Ljava/util/concurrent/atomic/AtomicInteger;)Ljava/util/concurrent/ThreadFactory;
+      53: astore        4
+      55: iload_2
+      56: aload         4
+      58: invokestatic  #228                // Method java/util/concurrent/Executors.newFixedThreadPool:(ILjava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ExecutorService;
+      61: astore_0
+      62: aload_0
+      63: putstatic     #191                // Field executor:Ljava/util/concurrent/ExecutorService;
+      66: aload_0
+      67: aload_1
+      68: monitorexit
+      69: areturn
+      70: astore        5
+      72: aload_1
+      73: monitorexit
+      74: aload         5
+      76: athrow
+    Exception table:
+       from    to  target type
+          15    26    70   any
+          27    69    70   any
+          70    74    70   any
+
+  private static java.lang.String key(java.io.File);
+    Code:
+       0: getstatic     #60                 // Field KEYS:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingIdentityHashMap;
+       3: aload_0
+       4: invokevirtual #237                // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingIdentityHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       7: checkcast     #99                 // class java/lang/String
+      10: astore_1
+      11: aload_1
+      12: ifnull        17
+      15: aload_1
+      16: areturn
+      17: aload_0
+      18: invokevirtual #241                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      21: astore_2
+      22: getstatic     #243                // Field CASE_INSENSITIVE:Z
+      25: ifeq          38
+      28: aload_2
+      29: getstatic     #249                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      32: invokevirtual #253                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      35: goto          39
+      38: aload_2
+      39: astore_3
+      40: getstatic     #60                 // Field KEYS:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingIdentityHashMap;
+      43: aload_0
+      44: aload_3
+      45: invokevirtual #256                // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingIdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      48: pop
+      49: aload_3
+      50: areturn
+
+  private static boolean isWindows();
+    Code:
+       0: ldc_w         #262                // String os.name
+       3: ldc_w         #264                // String
+       6: invokestatic  #270                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       9: getstatic     #249                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      12: invokevirtual #253                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      15: ldc_w         #272                // String win
+      18: invokevirtual #275                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      21: ireturn
+
+  private static java.lang.Thread lambda$executor$1(java.util.concurrent.atomic.AtomicInteger, java.lang.Runnable);
+    Code:
+       0: new           #277                // class java/lang/Thread
+       3: dup
+       4: aload_1
+       5: invokespecial #280                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+       8: astore_2
+       9: aload_2
+      10: new           #282                // class java/lang/StringBuilder
+      13: dup
+      14: invokespecial #283                // Method java/lang/StringBuilder."<init>":()V
+      17: ldc_w         #285                // String StellarCore-ZipEntryIndex-
+      20: invokevirtual #289                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      23: aload_0
+      24: invokevirtual #292                // Method java/util/concurrent/atomic/AtomicInteger.getAndIncrement:()I
+      27: invokevirtual #295                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      30: invokevirtual #298                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      33: invokevirtual #302                // Method java/lang/Thread.setName:(Ljava/lang/String;)V
+      36: aload_2
+      37: iconst_1
+      38: invokevirtual #306                // Method java/lang/Thread.setDaemon:(Z)V
+      41: aload_2
+      42: areturn
+
+  private static void lambda$prewarmAsync$0(github.kasuminova.stellarcore.client.resource.ZipEntryIndex$Index, java.lang.String, java.io.File, java.util.concurrent.Callable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: invokestatic  #313                // Method github/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index.access$800:(Lgithub/kasuminova/stellarcore/client/resource/ZipEntryIndex$Index;Ljava/lang/String;Ljava/io/File;Ljava/util/concurrent/Callable;)V
+       7: return
+
+  static java.util.concurrent.atomic.AtomicLong access$500();
+    Code:
+       0: getstatic     #46                 // Field GENERATION:Ljava/util/concurrent/atomic/AtomicLong;
+       3: areturn
+
+  static github.kasuminova.stellarcore.shaded.org.jctools.maps.NonBlockingHashMap access$600();
+    Code:
+       0: getstatic     #54                 // Field INDEXES:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap;
+       3: areturn
+
+  static boolean access$700(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #137                // Method isIndexable:(Ljava/lang/String;)Z
+       4: ireturn
+
+  static {};
+    Code:
+       0: invokestatic  #322                // Method isWindows:()Z
+       3: putstatic     #243                // Field CASE_INSENSITIVE:Z
+       6: new           #56                 // class github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap
+       9: dup
+      10: invokespecial #323                // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap."<init>":()V
+      13: putstatic     #54                 // Field INDEXES:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap;
+      16: new           #62                 // class github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingIdentityHashMap
+      19: dup
+      20: invokespecial #324                // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingIdentityHashMap."<init>":()V
+      23: putstatic     #60                 // Field KEYS:Lgithub/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingIdentityHashMap;
+      26: new           #48                 // class java/util/concurrent/atomic/AtomicLong
+      29: dup
+      30: invokespecial #325                // Method java/util/concurrent/atomic/AtomicLong."<init>":()V
+      33: putstatic     #46                 // Field GENERATION:Ljava/util/concurrent/atomic/AtomicLong;
+      36: iconst_0
+      37: putstatic     #65                 // Field indexesPresent:Z
+      40: return
+}

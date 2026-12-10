@@ -1,0 +1,451 @@
+Compiled from "ViewFrustum.java"
+public class net.minecraft.client.renderer.ViewFrustum {
+  protected final net.minecraft.client.renderer.RenderGlobal field_178169_a;
+    descriptor: Lnet/minecraft/client/renderer/RenderGlobal;
+
+  protected final net.minecraft.world.World field_178167_b;
+    descriptor: Lnet/minecraft/world/World;
+
+  protected int field_178168_c;
+    descriptor: I
+
+  protected int field_178165_d;
+    descriptor: I
+
+  protected int field_178166_e;
+    descriptor: I
+
+  public net.minecraft.client.renderer.chunk.RenderChunk[] field_178164_f;
+    descriptor: [Lnet/minecraft/client/renderer/chunk/RenderChunk;
+
+  public net.minecraft.client.renderer.ViewFrustum(net.minecraft.world.World, int, net.minecraft.client.renderer.RenderGlobal, net.minecraft.client.renderer.chunk.IRenderChunkFactory);
+    descriptor: (Lnet/minecraft/world/World;ILnet/minecraft/client/renderer/RenderGlobal;Lnet/minecraft/client/renderer/chunk/IRenderChunkFactory;)V
+    Code:
+       0: aload_0
+       1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_3
+       6: putfield      #22                 // Field field_178169_a:Lnet/minecraft/client/renderer/RenderGlobal;
+       9: aload_0
+      10: aload_1
+      11: putfield      #24                 // Field field_178167_b:Lnet/minecraft/world/World;
+      14: aload_0
+      15: iload_2
+      16: invokevirtual #28                 // Method func_178159_a:(I)V
+      19: aload_0
+      20: aload         4
+      22: invokevirtual #32                 // Method func_178158_a:(Lnet/minecraft/client/renderer/chunk/IRenderChunkFactory;)V
+      25: return
+
+  protected void func_178158_a(net.minecraft.client.renderer.chunk.IRenderChunkFactory);
+    descriptor: (Lnet/minecraft/client/renderer/chunk/IRenderChunkFactory;)V
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field field_178165_d:I
+       4: aload_0
+       5: getfield      #43                 // Field field_178168_c:I
+       8: imul
+       9: aload_0
+      10: getfield      #45                 // Field field_178166_e:I
+      13: imul
+      14: istore_2
+      15: aload_0
+      16: iload_2
+      17: anewarray     #47                 // class net/minecraft/client/renderer/chunk/RenderChunk
+      20: putfield      #49                 // Field field_178164_f:[Lnet/minecraft/client/renderer/chunk/RenderChunk;
+      23: iconst_0
+      24: istore_3
+      25: iconst_0
+      26: istore        4
+      28: iload         4
+      30: aload_0
+      31: getfield      #41                 // Field field_178165_d:I
+      34: if_icmpge     149
+      37: iconst_0
+      38: istore        5
+      40: iload         5
+      42: aload_0
+      43: getfield      #43                 // Field field_178168_c:I
+      46: if_icmpge     143
+      49: iconst_0
+      50: istore        6
+      52: iload         6
+      54: aload_0
+      55: getfield      #45                 // Field field_178166_e:I
+      58: if_icmpge     137
+      61: iload         6
+      63: aload_0
+      64: getfield      #43                 // Field field_178168_c:I
+      67: imul
+      68: iload         5
+      70: iadd
+      71: aload_0
+      72: getfield      #41                 // Field field_178165_d:I
+      75: imul
+      76: iload         4
+      78: iadd
+      79: istore        7
+      81: aload_0
+      82: getfield      #49                 // Field field_178164_f:[Lnet/minecraft/client/renderer/chunk/RenderChunk;
+      85: iload         7
+      87: aload_1
+      88: aload_0
+      89: getfield      #24                 // Field field_178167_b:Lnet/minecraft/world/World;
+      92: aload_0
+      93: getfield      #22                 // Field field_178169_a:Lnet/minecraft/client/renderer/RenderGlobal;
+      96: iload_3
+      97: iinc          3, 1
+     100: invokeinterface #55,  4           // InterfaceMethod net/minecraft/client/renderer/chunk/IRenderChunkFactory.func_189565_a:(Lnet/minecraft/world/World;Lnet/minecraft/client/renderer/RenderGlobal;I)Lnet/minecraft/client/renderer/chunk/RenderChunk;
+     105: aastore
+     106: aload_0
+     107: getfield      #49                 // Field field_178164_f:[Lnet/minecraft/client/renderer/chunk/RenderChunk;
+     110: iload         7
+     112: aaload
+     113: iload         4
+     115: bipush        16
+     117: imul
+     118: iload         5
+     120: bipush        16
+     122: imul
+     123: iload         6
+     125: bipush        16
+     127: imul
+     128: invokevirtual #59                 // Method net/minecraft/client/renderer/chunk/RenderChunk.func_189562_a:(III)V
+     131: iinc          6, 1
+     134: goto          52
+     137: iinc          5, 1
+     140: goto          40
+     143: iinc          4, 1
+     146: goto          28
+     149: return
+
+  public void func_178160_a();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field field_178164_f:[Lnet/minecraft/client/renderer/chunk/RenderChunk;
+       4: astore_1
+       5: aload_1
+       6: arraylength
+       7: istore_2
+       8: iconst_0
+       9: istore_3
+      10: iload_3
+      11: iload_2
+      12: if_icmpge     31
+      15: aload_1
+      16: iload_3
+      17: aaload
+      18: astore        4
+      20: aload         4
+      22: invokevirtual #70                 // Method net/minecraft/client/renderer/chunk/RenderChunk.func_178566_a:()V
+      25: iinc          3, 1
+      28: goto          10
+      31: return
+
+  protected void func_178159_a(int);
+    descriptor: (I)V
+    Code:
+       0: iload_1
+       1: iconst_2
+       2: imul
+       3: iconst_1
+       4: iadd
+       5: istore_2
+       6: aload_0
+       7: iload_2
+       8: putfield      #41                 // Field field_178165_d:I
+      11: aload_0
+      12: bipush        16
+      14: putfield      #43                 // Field field_178168_c:I
+      17: aload_0
+      18: iload_2
+      19: putfield      #45                 // Field field_178166_e:I
+      22: return
+
+  public void func_178163_a(double, double);
+    descriptor: (DD)V
+    Code:
+       0: dload_1
+       1: invokestatic  #80                 // Method net/minecraft/util/math/MathHelper.func_76128_c:(D)I
+       4: bipush        8
+       6: isub
+       7: istore        5
+       9: dload_3
+      10: invokestatic  #80                 // Method net/minecraft/util/math/MathHelper.func_76128_c:(D)I
+      13: bipush        8
+      15: isub
+      16: istore        6
+      18: aload_0
+      19: getfield      #41                 // Field field_178165_d:I
+      22: bipush        16
+      24: imul
+      25: istore        7
+      27: iconst_0
+      28: istore        8
+      30: iload         8
+      32: aload_0
+      33: getfield      #41                 // Field field_178165_d:I
+      36: if_icmpge     148
+      39: aload_0
+      40: iload         5
+      42: iload         7
+      44: iload         8
+      46: invokevirtual #84                 // Method func_178157_a:(III)I
+      49: istore        9
+      51: iconst_0
+      52: istore        10
+      54: iload         10
+      56: aload_0
+      57: getfield      #45                 // Field field_178166_e:I
+      60: if_icmpge     142
+      63: aload_0
+      64: iload         6
+      66: iload         7
+      68: iload         10
+      70: invokevirtual #84                 // Method func_178157_a:(III)I
+      73: istore        11
+      75: iconst_0
+      76: istore        12
+      78: iload         12
+      80: aload_0
+      81: getfield      #43                 // Field field_178168_c:I
+      84: if_icmpge     136
+      87: iload         12
+      89: bipush        16
+      91: imul
+      92: istore        13
+      94: aload_0
+      95: getfield      #49                 // Field field_178164_f:[Lnet/minecraft/client/renderer/chunk/RenderChunk;
+      98: iload         10
+     100: aload_0
+     101: getfield      #43                 // Field field_178168_c:I
+     104: imul
+     105: iload         12
+     107: iadd
+     108: aload_0
+     109: getfield      #41                 // Field field_178165_d:I
+     112: imul
+     113: iload         8
+     115: iadd
+     116: aaload
+     117: astore        14
+     119: aload         14
+     121: iload         9
+     123: iload         13
+     125: iload         11
+     127: invokevirtual #59                 // Method net/minecraft/client/renderer/chunk/RenderChunk.func_189562_a:(III)V
+     130: iinc          12, 1
+     133: goto          78
+     136: iinc          10, 1
+     139: goto          54
+     142: iinc          8, 1
+     145: goto          30
+     148: return
+
+  private int func_178157_a(int, int, int);
+    descriptor: (III)I
+    Code:
+       0: iload_3
+       1: bipush        16
+       3: imul
+       4: istore        4
+       6: iload         4
+       8: iload_1
+       9: isub
+      10: iload_2
+      11: iconst_2
+      12: idiv
+      13: iadd
+      14: istore        5
+      16: iload         5
+      18: ifge          29
+      21: iload         5
+      23: iload_2
+      24: iconst_1
+      25: isub
+      26: isub
+      27: istore        5
+      29: iload         4
+      31: iload         5
+      33: iload_2
+      34: idiv
+      35: iload_2
+      36: imul
+      37: isub
+      38: ireturn
+
+  public void func_187474_a(int, int, int, int, int, int, boolean);
+    descriptor: (IIIIIIZ)V
+    Code:
+       0: iload_1
+       1: bipush        16
+       3: invokestatic  #99                 // Method net/minecraft/util/math/MathHelper.func_76137_a:(II)I
+       6: istore        8
+       8: iload_2
+       9: bipush        16
+      11: invokestatic  #99                 // Method net/minecraft/util/math/MathHelper.func_76137_a:(II)I
+      14: istore        9
+      16: iload_3
+      17: bipush        16
+      19: invokestatic  #99                 // Method net/minecraft/util/math/MathHelper.func_76137_a:(II)I
+      22: istore        10
+      24: iload         4
+      26: bipush        16
+      28: invokestatic  #99                 // Method net/minecraft/util/math/MathHelper.func_76137_a:(II)I
+      31: istore        11
+      33: iload         5
+      35: bipush        16
+      37: invokestatic  #99                 // Method net/minecraft/util/math/MathHelper.func_76137_a:(II)I
+      40: istore        12
+      42: iload         6
+      44: bipush        16
+      46: invokestatic  #99                 // Method net/minecraft/util/math/MathHelper.func_76137_a:(II)I
+      49: istore        13
+      51: iload         8
+      53: istore        14
+      55: iload         14
+      57: iload         11
+      59: if_icmpgt     207
+      62: iload         14
+      64: aload_0
+      65: getfield      #41                 // Field field_178165_d:I
+      68: irem
+      69: istore        15
+      71: iload         15
+      73: ifge          85
+      76: iload         15
+      78: aload_0
+      79: getfield      #41                 // Field field_178165_d:I
+      82: iadd
+      83: istore        15
+      85: iload         9
+      87: istore        16
+      89: iload         16
+      91: iload         12
+      93: if_icmpgt     201
+      96: iload         16
+      98: aload_0
+      99: getfield      #43                 // Field field_178168_c:I
+     102: irem
+     103: istore        17
+     105: iload         17
+     107: ifge          119
+     110: iload         17
+     112: aload_0
+     113: getfield      #43                 // Field field_178168_c:I
+     116: iadd
+     117: istore        17
+     119: iload         10
+     121: istore        18
+     123: iload         18
+     125: iload         13
+     127: if_icmpgt     195
+     130: iload         18
+     132: aload_0
+     133: getfield      #45                 // Field field_178166_e:I
+     136: irem
+     137: istore        19
+     139: iload         19
+     141: ifge          153
+     144: iload         19
+     146: aload_0
+     147: getfield      #45                 // Field field_178166_e:I
+     150: iadd
+     151: istore        19
+     153: iload         19
+     155: aload_0
+     156: getfield      #43                 // Field field_178168_c:I
+     159: imul
+     160: iload         17
+     162: iadd
+     163: aload_0
+     164: getfield      #41                 // Field field_178165_d:I
+     167: imul
+     168: iload         15
+     170: iadd
+     171: istore        20
+     173: aload_0
+     174: getfield      #49                 // Field field_178164_f:[Lnet/minecraft/client/renderer/chunk/RenderChunk;
+     177: iload         20
+     179: aaload
+     180: astore        21
+     182: aload         21
+     184: iload         7
+     186: invokevirtual #103                // Method net/minecraft/client/renderer/chunk/RenderChunk.func_178575_a:(Z)V
+     189: iinc          18, 1
+     192: goto          123
+     195: iinc          16, 1
+     198: goto          89
+     201: iinc          14, 1
+     204: goto          55
+     207: return
+
+  protected net.minecraft.client.renderer.chunk.RenderChunk func_178161_a(net.minecraft.util.math.BlockPos);
+    descriptor: (Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/client/renderer/chunk/RenderChunk;
+    Code:
+       0: aload_1
+       1: invokevirtual #124                // Method net/minecraft/util/math/BlockPos.func_177958_n:()I
+       4: bipush        16
+       6: invokestatic  #99                 // Method net/minecraft/util/math/MathHelper.func_76137_a:(II)I
+       9: istore_2
+      10: aload_1
+      11: invokevirtual #127                // Method net/minecraft/util/math/BlockPos.func_177956_o:()I
+      14: bipush        16
+      16: invokestatic  #99                 // Method net/minecraft/util/math/MathHelper.func_76137_a:(II)I
+      19: istore_3
+      20: aload_1
+      21: invokevirtual #130                // Method net/minecraft/util/math/BlockPos.func_177952_p:()I
+      24: bipush        16
+      26: invokestatic  #99                 // Method net/minecraft/util/math/MathHelper.func_76137_a:(II)I
+      29: istore        4
+      31: iload_3
+      32: iflt          110
+      35: iload_3
+      36: aload_0
+      37: getfield      #43                 // Field field_178168_c:I
+      40: if_icmpge     110
+      43: iload_2
+      44: aload_0
+      45: getfield      #41                 // Field field_178165_d:I
+      48: irem
+      49: istore_2
+      50: iload_2
+      51: ifge          61
+      54: iload_2
+      55: aload_0
+      56: getfield      #41                 // Field field_178165_d:I
+      59: iadd
+      60: istore_2
+      61: iload         4
+      63: aload_0
+      64: getfield      #45                 // Field field_178166_e:I
+      67: irem
+      68: istore        4
+      70: iload         4
+      72: ifge          84
+      75: iload         4
+      77: aload_0
+      78: getfield      #45                 // Field field_178166_e:I
+      81: iadd
+      82: istore        4
+      84: iload         4
+      86: aload_0
+      87: getfield      #43                 // Field field_178168_c:I
+      90: imul
+      91: iload_3
+      92: iadd
+      93: aload_0
+      94: getfield      #41                 // Field field_178165_d:I
+      97: imul
+      98: iload_2
+      99: iadd
+     100: istore        5
+     102: aload_0
+     103: getfield      #49                 // Field field_178164_f:[Lnet/minecraft/client/renderer/chunk/RenderChunk;
+     106: iload         5
+     108: aaload
+     109: areturn
+     110: aconst_null
+     111: areturn
+}

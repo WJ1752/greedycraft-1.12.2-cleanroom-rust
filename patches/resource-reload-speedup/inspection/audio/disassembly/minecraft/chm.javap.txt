@@ -1,0 +1,1250 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: chm
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class chm {
+  private static final org.apache.logging.log4j.Marker a;
+    descriptor: Lorg/apache/logging/log4j/Marker;
+
+  private static final org.apache.logging.log4j.Logger b;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  private static final java.util.Set<nf> c;
+    descriptor: Ljava/util/Set;
+
+  private final cho d;
+    descriptor: Lcho;
+
+  private final bid e;
+    descriptor: Lbid;
+
+  private chm$a f;
+    descriptor: Lchm$a;
+
+  private boolean g;
+    descriptor: Z
+
+  private int h;
+    descriptor: I
+
+  private final java.util.Map<java.lang.String, cgt> i;
+    descriptor: Ljava/util/Map;
+
+  private final java.util.Map<cgt, java.lang.String> j;
+    descriptor: Ljava/util/Map;
+
+  private final com.google.common.collect.Multimap<qg, java.lang.String> k;
+    descriptor: Lcom/google/common/collect/Multimap;
+
+  private final java.util.List<cgu> l;
+    descriptor: Ljava/util/List;
+
+  private final java.util.Map<cgt, java.lang.Integer> m;
+    descriptor: Ljava/util/Map;
+
+  private final java.util.Map<java.lang.String, java.lang.Integer> n;
+    descriptor: Ljava/util/Map;
+
+  private final java.util.List<chn> o;
+    descriptor: Ljava/util/List;
+
+  private final java.util.List<java.lang.String> p;
+    descriptor: Ljava/util/List;
+
+  public chm(cho, bid);
+    descriptor: (Lcho;Lbid;)V
+    Code:
+       0: aload_0
+       1: invokespecial #63                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #69                 // Method com/google/common/collect/HashBiMap.create:()Lcom/google/common/collect/HashBiMap;
+       8: putfield      #71                 // Field i:Ljava/util/Map;
+      11: aload_0
+      12: aload_0
+      13: getfield      #71                 // Field i:Ljava/util/Map;
+      16: checkcast     #73                 // class com/google/common/collect/BiMap
+      19: invokeinterface #77,  1           // InterfaceMethod com/google/common/collect/BiMap.inverse:()Lcom/google/common/collect/BiMap;
+      24: putfield      #79                 // Field j:Ljava/util/Map;
+      27: aload_0
+      28: invokestatic  #84                 // Method com/google/common/collect/HashMultimap.create:()Lcom/google/common/collect/HashMultimap;
+      31: putfield      #86                 // Field k:Lcom/google/common/collect/Multimap;
+      34: aload_0
+      35: invokestatic  #92                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      38: putfield      #94                 // Field l:Ljava/util/List;
+      41: aload_0
+      42: invokestatic  #100                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+      45: putfield      #102                // Field m:Ljava/util/Map;
+      48: aload_0
+      49: invokestatic  #100                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+      52: putfield      #104                // Field n:Ljava/util/Map;
+      55: aload_0
+      56: invokestatic  #92                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      59: putfield      #106                // Field o:Ljava/util/List;
+      62: aload_0
+      63: invokestatic  #92                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      66: putfield      #108                // Field p:Ljava/util/List;
+      69: aload_0
+      70: aload_1
+      71: putfield      #110                // Field d:Lcho;
+      74: aload_0
+      75: aload_2
+      76: putfield      #112                // Field e:Lbid;
+      79: ldc           #114                // class paulscode/sound/libraries/LibraryLWJGLOpenAL
+      81: invokestatic  #120                // Method paulscode/sound/SoundSystemConfig.addLibrary:(Ljava/lang/Class;)V
+      84: ldc           #122                // String ogg
+      86: ldc           #124                // class paulscode/sound/codecs/CodecJOrbis
+      88: invokestatic  #128                // Method paulscode/sound/SoundSystemConfig.setCodec:(Ljava/lang/String;Ljava/lang/Class;)V
+      91: goto          109
+      94: astore_3
+      95: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+      98: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+     101: ldc           #134                // String Error linking with the LibraryJavaSound plug-in
+     103: aload_3
+     104: invokeinterface #140,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Throwable;)V
+     109: return
+    Exception table:
+       from    to  target type
+          79    91    94   Class paulscode/sound/SoundSystemException
+
+  public void a();
+    descriptor: ()V
+    Code:
+       0: getstatic     #146                // Field c:Ljava/util/Set;
+       3: invokeinterface #151,  1          // InterfaceMethod java/util/Set.clear:()V
+       8: getstatic     #156                // Field qe.a:Lfh;
+      11: invokevirtual #162                // Method fh.iterator:()Ljava/util/Iterator;
+      14: astore_1
+      15: aload_1
+      16: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      21: ifeq          80
+      24: aload_1
+      25: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      30: checkcast     #153                // class qe
+      33: astore_2
+      34: aload_2
+      35: invokevirtual #175                // Method qe.a:()Lnf;
+      38: astore_3
+      39: aload_0
+      40: getfield      #110                // Field d:Lcho;
+      43: aload_3
+      44: invokevirtual #180                // Method cho.a:(Lnf;)Lchq;
+      47: ifnonnull     77
+      50: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+      53: ldc           #182                // String Missing sound for event: {}
+      55: getstatic     #156                // Field qe.a:Lfh;
+      58: aload_2
+      59: invokevirtual #185                // Method fh.b:(Ljava/lang/Object;)Ljava/lang/Object;
+      62: invokeinterface #189,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+      67: getstatic     #146                // Field c:Ljava/util/Set;
+      70: aload_3
+      71: invokeinterface #193,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      76: pop
+      77: goto          15
+      80: aload_0
+      81: invokevirtual #195                // Method b:()V
+      84: aload_0
+      85: invokespecial #197                // Method i:()V
+      88: return
+
+  private synchronized void i();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #203                // Field g:Z
+       4: ifeq          8
+       7: return
+       8: new           #205                // class java/lang/Thread
+      11: dup
+      12: new           #12                 // class chm$1
+      15: dup
+      16: aload_0
+      17: invokespecial #208                // Method chm$1."<init>":(Lchm;)V
+      20: ldc           #210                // String Sound Library Loader
+      22: invokespecial #213                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;Ljava/lang/String;)V
+      25: invokevirtual #216                // Method java/lang/Thread.start:()V
+      28: goto          64
+      31: astore_1
+      32: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+      35: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+      38: ldc           #218                // String Error starting SoundSystem. Turning off sounds & music
+      40: aload_1
+      41: invokeinterface #140,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Throwable;)V
+      46: aload_0
+      47: getfield      #112                // Field e:Lbid;
+      50: getstatic     #223                // Field qg.a:Lqg;
+      53: fconst_0
+      54: invokevirtual #228                // Method bid.a:(Lqg;F)V
+      57: aload_0
+      58: getfield      #112                // Field e:Lbid;
+      61: invokevirtual #229                // Method bid.b:()V
+      64: return
+    Exception table:
+       from    to  target type
+           8    28    31   Class java/lang/RuntimeException
+
+  private float a(qg);
+    descriptor: (Lqg;)F
+    Code:
+       0: aload_1
+       1: ifnull        11
+       4: aload_1
+       5: getstatic     #223                // Field qg.a:Lqg;
+       8: if_acmpne     13
+      11: fconst_1
+      12: freturn
+      13: aload_0
+      14: getfield      #112                // Field e:Lbid;
+      17: aload_1
+      18: invokevirtual #233                // Method bid.a:(Lqg;)F
+      21: freturn
+
+  public void a(qg, float);
+    descriptor: (Lqg;F)V
+    Code:
+       0: aload_0
+       1: getfield      #203                // Field g:Z
+       4: ifne          8
+       7: return
+       8: aload_1
+       9: getstatic     #223                // Field qg.a:Lqg;
+      12: if_acmpne     24
+      15: aload_0
+      16: getfield      #235                // Field f:Lchm$a;
+      19: fload_2
+      20: invokevirtual #239                // Method chm$a.setMasterVolume:(F)V
+      23: return
+      24: aload_0
+      25: getfield      #86                 // Field k:Lcom/google/common/collect/Multimap;
+      28: aload_1
+      29: invokeinterface #245,  2          // InterfaceMethod com/google/common/collect/Multimap.get:(Ljava/lang/Object;)Ljava/util/Collection;
+      34: invokeinterface #248,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      39: astore_3
+      40: aload_3
+      41: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      46: ifeq          114
+      49: aload_3
+      50: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      55: checkcast     #250                // class java/lang/String
+      58: astore        4
+      60: aload_0
+      61: getfield      #71                 // Field i:Ljava/util/Map;
+      64: aload         4
+      66: invokeinterface #252,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      71: checkcast     #21                 // class cgt
+      74: astore        5
+      76: aload_0
+      77: aload         5
+      79: invokespecial #255                // Method e:(Lcgt;)F
+      82: fstore        6
+      84: fload         6
+      86: fconst_0
+      87: fcmpg
+      88: ifgt          100
+      91: aload_0
+      92: aload         5
+      94: invokevirtual #258                // Method b:(Lcgt;)V
+      97: goto          111
+     100: aload_0
+     101: getfield      #235                // Field f:Lchm$a;
+     104: aload         4
+     106: fload         6
+     108: invokevirtual #262                // Method chm$a.setVolume:(Ljava/lang/String;F)V
+     111: goto          40
+     114: return
+
+  public void b();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #203                // Field g:Z
+       4: ifeq          23
+       7: aload_0
+       8: invokevirtual #267                // Method c:()V
+      11: aload_0
+      12: getfield      #235                // Field f:Lchm$a;
+      15: invokevirtual #270                // Method chm$a.cleanup:()V
+      18: aload_0
+      19: iconst_0
+      20: putfield      #203                // Field g:Z
+      23: return
+
+  public void c();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #203                // Field g:Z
+       4: ifeq          97
+       7: aload_0
+       8: getfield      #71                 // Field i:Ljava/util/Map;
+      11: invokeinterface #274,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+      16: invokeinterface #275,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      21: astore_1
+      22: aload_1
+      23: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      28: ifeq          52
+      31: aload_1
+      32: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      37: checkcast     #250                // class java/lang/String
+      40: astore_2
+      41: aload_0
+      42: getfield      #235                // Field f:Lchm$a;
+      45: aload_2
+      46: invokevirtual #279                // Method chm$a.stop:(Ljava/lang/String;)V
+      49: goto          22
+      52: aload_0
+      53: getfield      #71                 // Field i:Ljava/util/Map;
+      56: invokeinterface #280,  1          // InterfaceMethod java/util/Map.clear:()V
+      61: aload_0
+      62: getfield      #102                // Field m:Ljava/util/Map;
+      65: invokeinterface #280,  1          // InterfaceMethod java/util/Map.clear:()V
+      70: aload_0
+      71: getfield      #94                 // Field l:Ljava/util/List;
+      74: invokeinterface #283,  1          // InterfaceMethod java/util/List.clear:()V
+      79: aload_0
+      80: getfield      #86                 // Field k:Lcom/google/common/collect/Multimap;
+      83: invokeinterface #284,  1          // InterfaceMethod com/google/common/collect/Multimap.clear:()V
+      88: aload_0
+      89: getfield      #104                // Field n:Ljava/util/Map;
+      92: invokeinterface #280,  1          // InterfaceMethod java/util/Map.clear:()V
+      97: return
+
+  public void a(chn);
+    descriptor: (Lchn;)V
+    Code:
+       0: aload_0
+       1: getfield      #106                // Field o:Ljava/util/List;
+       4: aload_1
+       5: invokeinterface #286,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      10: pop
+      11: return
+
+  public void b(chn);
+    descriptor: (Lchn;)V
+    Code:
+       0: aload_0
+       1: getfield      #106                // Field o:Ljava/util/List;
+       4: aload_1
+       5: invokeinterface #290,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+      10: pop
+      11: return
+
+  public void d();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: dup
+       2: getfield      #292                // Field h:I
+       5: iconst_1
+       6: iadd
+       7: putfield      #292                // Field h:I
+      10: aload_0
+      11: getfield      #94                 // Field l:Ljava/util/List;
+      14: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      19: astore_1
+      20: aload_1
+      21: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      26: ifeq          131
+      29: aload_1
+      30: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      35: checkcast     #295                // class cgu
+      38: astore_2
+      39: aload_2
+      40: invokeinterface #297,  1          // InterfaceMethod cgu.e:()V
+      45: aload_2
+      46: invokeinterface #299,  1          // InterfaceMethod cgu.m:()Z
+      51: ifeq          62
+      54: aload_0
+      55: aload_2
+      56: invokevirtual #258                // Method b:(Lcgt;)V
+      59: goto          128
+      62: aload_0
+      63: getfield      #79                 // Field j:Ljava/util/Map;
+      66: aload_2
+      67: invokeinterface #252,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      72: checkcast     #250                // class java/lang/String
+      75: astore_3
+      76: aload_0
+      77: getfield      #235                // Field f:Lchm$a;
+      80: aload_3
+      81: aload_0
+      82: aload_2
+      83: invokespecial #255                // Method e:(Lcgt;)F
+      86: invokevirtual #262                // Method chm$a.setVolume:(Ljava/lang/String;F)V
+      89: aload_0
+      90: getfield      #235                // Field f:Lchm$a;
+      93: aload_3
+      94: aload_0
+      95: aload_2
+      96: invokespecial #301                // Method d:(Lcgt;)F
+      99: invokevirtual #304                // Method chm$a.setPitch:(Ljava/lang/String;F)V
+     102: aload_0
+     103: getfield      #235                // Field f:Lchm$a;
+     106: aload_3
+     107: aload_2
+     108: invokeinterface #307,  1          // InterfaceMethod cgu.i:()F
+     113: aload_2
+     114: invokeinterface #309,  1          // InterfaceMethod cgu.j:()F
+     119: aload_2
+     120: invokeinterface #311,  1          // InterfaceMethod cgu.k:()F
+     125: invokevirtual #315                // Method chm$a.setPosition:(Ljava/lang/String;FFF)V
+     128: goto          20
+     131: aload_0
+     132: getfield      #71                 // Field i:Ljava/util/Map;
+     135: invokeinterface #318,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     140: invokeinterface #275,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     145: astore_1
+     146: aload_1
+     147: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     152: ifeq          356
+     155: aload_1
+     156: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     161: checkcast     #14                 // class java/util/Map$Entry
+     164: astore_2
+     165: aload_2
+     166: invokeinterface #321,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     171: checkcast     #250                // class java/lang/String
+     174: astore_3
+     175: aload_2
+     176: invokeinterface #324,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     181: checkcast     #21                 // class cgt
+     184: astore        4
+     186: aload_0
+     187: getfield      #235                // Field f:Lchm$a;
+     190: aload_3
+     191: invokevirtual #328                // Method chm$a.playing:(Ljava/lang/String;)Z
+     194: ifne          353
+     197: aload_0
+     198: getfield      #104                // Field n:Ljava/util/Map;
+     201: aload_3
+     202: invokeinterface #252,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     207: checkcast     #330                // class java/lang/Integer
+     210: invokevirtual #334                // Method java/lang/Integer.intValue:()I
+     213: istore        5
+     215: iload         5
+     217: aload_0
+     218: getfield      #292                // Field h:I
+     221: if_icmpgt     353
+     224: aload         4
+     226: invokeinterface #336,  1          // InterfaceMethod cgt.f:()I
+     231: istore        6
+     233: aload         4
+     235: invokeinterface #338,  1          // InterfaceMethod cgt.d:()Z
+     240: ifeq          270
+     243: iload         6
+     245: ifle          270
+     248: aload_0
+     249: getfield      #102                // Field m:Ljava/util/Map;
+     252: aload         4
+     254: aload_0
+     255: getfield      #292                // Field h:I
+     258: iload         6
+     260: iadd
+     261: invokestatic  #342                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     264: invokeinterface #346,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     269: pop
+     270: aload_1
+     271: invokeinterface #348,  1          // InterfaceMethod java/util/Iterator.remove:()V
+     276: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+     279: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+     282: ldc_w         #350                // String Removed channel {} because it\'s not playing anymore
+     285: aload_3
+     286: invokeinterface #354,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Object;)V
+     291: aload_0
+     292: getfield      #235                // Field f:Lchm$a;
+     295: aload_3
+     296: invokevirtual #357                // Method chm$a.removeSource:(Ljava/lang/String;)V
+     299: aload_0
+     300: getfield      #104                // Field n:Ljava/util/Map;
+     303: aload_3
+     304: invokeinterface #359,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     309: pop
+     310: aload_0
+     311: getfield      #86                 // Field k:Lcom/google/common/collect/Multimap;
+     314: aload         4
+     316: invokeinterface #362,  1          // InterfaceMethod cgt.c:()Lqg;
+     321: aload_3
+     322: invokeinterface #365,  3          // InterfaceMethod com/google/common/collect/Multimap.remove:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     327: pop
+     328: goto          333
+     331: astore        7
+     333: aload         4
+     335: instanceof    #295                // class cgu
+     338: ifeq          353
+     341: aload_0
+     342: getfield      #94                 // Field l:Ljava/util/List;
+     345: aload         4
+     347: invokeinterface #290,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+     352: pop
+     353: goto          146
+     356: aload_0
+     357: getfield      #102                // Field m:Ljava/util/Map;
+     360: invokeinterface #318,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     365: invokeinterface #275,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     370: astore_2
+     371: aload_2
+     372: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     377: ifeq          453
+     380: aload_2
+     381: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     386: checkcast     #14                 // class java/util/Map$Entry
+     389: astore_3
+     390: aload_0
+     391: getfield      #292                // Field h:I
+     394: aload_3
+     395: invokeinterface #324,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     400: checkcast     #330                // class java/lang/Integer
+     403: invokevirtual #334                // Method java/lang/Integer.intValue:()I
+     406: if_icmplt     450
+     409: aload_3
+     410: invokeinterface #321,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     415: checkcast     #21                 // class cgt
+     418: astore        4
+     420: aload         4
+     422: instanceof    #295                // class cgu
+     425: ifeq          438
+     428: aload         4
+     430: checkcast     #295                // class cgu
+     433: invokeinterface #297,  1          // InterfaceMethod cgu.e:()V
+     438: aload_0
+     439: aload         4
+     441: invokevirtual #367                // Method c:(Lcgt;)V
+     444: aload_2
+     445: invokeinterface #348,  1          // InterfaceMethod java/util/Iterator.remove:()V
+     450: goto          371
+     453: return
+    Exception table:
+       from    to  target type
+         310   328   331   Class java/lang/RuntimeException
+
+  public boolean a(cgt);
+    descriptor: (Lcgt;)Z
+    Code:
+       0: aload_0
+       1: getfield      #203                // Field g:Z
+       4: ifne          9
+       7: iconst_0
+       8: ireturn
+       9: aload_0
+      10: getfield      #79                 // Field j:Ljava/util/Map;
+      13: aload_1
+      14: invokeinterface #252,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      19: checkcast     #250                // class java/lang/String
+      22: astore_2
+      23: aload_2
+      24: ifnonnull     29
+      27: iconst_0
+      28: ireturn
+      29: aload_0
+      30: getfield      #235                // Field f:Lchm$a;
+      33: aload_2
+      34: invokevirtual #328                // Method chm$a.playing:(Ljava/lang/String;)Z
+      37: ifne          76
+      40: aload_0
+      41: getfield      #104                // Field n:Ljava/util/Map;
+      44: aload_2
+      45: invokeinterface #378,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      50: ifeq          80
+      53: aload_0
+      54: getfield      #104                // Field n:Ljava/util/Map;
+      57: aload_2
+      58: invokeinterface #252,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      63: checkcast     #330                // class java/lang/Integer
+      66: invokevirtual #334                // Method java/lang/Integer.intValue:()I
+      69: aload_0
+      70: getfield      #292                // Field h:I
+      73: if_icmpgt     80
+      76: iconst_1
+      77: goto          81
+      80: iconst_0
+      81: ireturn
+
+  public void b(cgt);
+    descriptor: (Lcgt;)V
+    Code:
+       0: aload_0
+       1: getfield      #203                // Field g:Z
+       4: ifne          8
+       7: return
+       8: aload_0
+       9: getfield      #79                 // Field j:Ljava/util/Map;
+      12: aload_1
+      13: invokeinterface #252,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      18: checkcast     #250                // class java/lang/String
+      21: astore_2
+      22: aload_2
+      23: ifnull        34
+      26: aload_0
+      27: getfield      #235                // Field f:Lchm$a;
+      30: aload_2
+      31: invokevirtual #279                // Method chm$a.stop:(Ljava/lang/String;)V
+      34: return
+
+  public void c(cgt);
+    descriptor: (Lcgt;)V
+    Code:
+       0: aload_0
+       1: getfield      #203                // Field g:Z
+       4: ifne          8
+       7: return
+       8: aload_1
+       9: aload_0
+      10: getfield      #110                // Field d:Lcho;
+      13: invokeinterface #381,  2          // InterfaceMethod cgt.a:(Lcho;)Lchq;
+      18: astore_2
+      19: aload_1
+      20: invokeinterface #382,  1          // InterfaceMethod cgt.a:()Lnf;
+      25: astore_3
+      26: aload_2
+      27: ifnonnull     58
+      30: getstatic     #146                // Field c:Ljava/util/Set;
+      33: aload_3
+      34: invokeinterface #193,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      39: ifeq          57
+      42: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+      45: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+      48: ldc_w         #384                // String Unable to play unknown soundEvent: {}
+      51: aload_3
+      52: invokeinterface #386,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Object;)V
+      57: return
+      58: aload_0
+      59: getfield      #106                // Field o:Ljava/util/List;
+      62: invokeinterface #393,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      67: ifne          115
+      70: aload_0
+      71: getfield      #106                // Field o:Ljava/util/List;
+      74: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      79: astore        4
+      81: aload         4
+      83: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      88: ifeq          115
+      91: aload         4
+      93: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      98: checkcast     #395                // class chn
+     101: astore        5
+     103: aload         5
+     105: aload_1
+     106: aload_2
+     107: invokeinterface #398,  3          // InterfaceMethod chn.a:(Lcgt;Lchq;)V
+     112: goto          81
+     115: aload_0
+     116: getfield      #235                // Field f:Lchm$a;
+     119: invokevirtual #401                // Method chm$a.getMasterVolume:()F
+     122: fconst_0
+     123: fcmpg
+     124: ifgt          143
+     127: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+     130: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+     133: ldc_w         #403                // String Skipped playing soundEvent: {}, master volume was zero
+     136: aload_3
+     137: invokeinterface #354,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Object;)V
+     142: return
+     143: aload_1
+     144: invokeinterface #406,  1          // InterfaceMethod cgt.b:()Lcgq;
+     149: astore        4
+     151: aload         4
+     153: getstatic     #409                // Field cho.a:Lcgq;
+     156: if_acmpne     187
+     159: getstatic     #146                // Field c:Ljava/util/Set;
+     162: aload_3
+     163: invokeinterface #193,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     168: ifeq          186
+     171: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+     174: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+     177: ldc_w         #411                // String Unable to play empty soundEvent: {}
+     180: aload_3
+     181: invokeinterface #386,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Object;)V
+     186: return
+     187: aload_1
+     188: invokeinterface #415,  1          // InterfaceMethod cgt.g:()F
+     193: fstore        5
+     195: ldc_w         #416                // float 16.0f
+     198: fstore        6
+     200: fload         5
+     202: fconst_1
+     203: fcmpl
+     204: ifle          214
+     207: fload         6
+     209: fload         5
+     211: fmul
+     212: fstore        6
+     214: aload_1
+     215: invokeinterface #362,  1          // InterfaceMethod cgt.c:()Lqg;
+     220: astore        7
+     222: aload_0
+     223: aload_1
+     224: invokespecial #255                // Method e:(Lcgt;)F
+     227: fstore        8
+     229: aload_0
+     230: aload_1
+     231: invokespecial #301                // Method d:(Lcgt;)F
+     234: fstore        9
+     236: fload         8
+     238: fconst_0
+     239: fcmpl
+     240: ifne          263
+     243: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+     246: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+     249: ldc_w         #418                // String Skipped playing sound {}, volume was zero.
+     252: aload         4
+     254: invokevirtual #419                // Method cgq.a:()Lnf;
+     257: invokeinterface #354,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Object;)V
+     262: return
+     263: aload_1
+     264: invokeinterface #338,  1          // InterfaceMethod cgt.d:()Z
+     269: ifeq          285
+     272: aload_1
+     273: invokeinterface #336,  1          // InterfaceMethod cgt.f:()I
+     278: ifne          285
+     281: iconst_1
+     282: goto          286
+     285: iconst_0
+     286: istore        10
+     288: invokestatic  #425                // Method io/netty/util/internal/ThreadLocalRandom.current:()Lio/netty/util/internal/ThreadLocalRandom;
+     291: invokestatic  #430                // Method rk.a:(Ljava/util/Random;)Ljava/util/UUID;
+     294: invokevirtual #436                // Method java/util/UUID.toString:()Ljava/lang/String;
+     297: astore        11
+     299: aload         4
+     301: invokevirtual #438                // Method cgq.b:()Lnf;
+     304: astore        12
+     306: aload         4
+     308: invokevirtual #440                // Method cgq.h:()Z
+     311: ifeq          368
+     314: aload_0
+     315: getfield      #235                // Field f:Lchm$a;
+     318: iconst_0
+     319: aload         11
+     321: aload         12
+     323: invokestatic  #443                // Method a:(Lnf;)Ljava/net/URL;
+     326: aload         12
+     328: invokevirtual #444                // Method nf.toString:()Ljava/lang/String;
+     331: iload         10
+     333: aload_1
+     334: invokeinterface #445,  1          // InterfaceMethod cgt.i:()F
+     339: aload_1
+     340: invokeinterface #446,  1          // InterfaceMethod cgt.j:()F
+     345: aload_1
+     346: invokeinterface #447,  1          // InterfaceMethod cgt.k:()F
+     351: aload_1
+     352: invokeinterface #450,  1          // InterfaceMethod cgt.l:()Lcgt$a;
+     357: invokevirtual #452                // Method cgt$a.a:()I
+     360: fload         6
+     362: invokevirtual #456                // Method chm$a.newStreamingSource:(ZLjava/lang/String;Ljava/net/URL;Ljava/lang/String;ZFFFIF)V
+     365: goto          419
+     368: aload_0
+     369: getfield      #235                // Field f:Lchm$a;
+     372: iconst_0
+     373: aload         11
+     375: aload         12
+     377: invokestatic  #443                // Method a:(Lnf;)Ljava/net/URL;
+     380: aload         12
+     382: invokevirtual #444                // Method nf.toString:()Ljava/lang/String;
+     385: iload         10
+     387: aload_1
+     388: invokeinterface #445,  1          // InterfaceMethod cgt.i:()F
+     393: aload_1
+     394: invokeinterface #446,  1          // InterfaceMethod cgt.j:()F
+     399: aload_1
+     400: invokeinterface #447,  1          // InterfaceMethod cgt.k:()F
+     405: aload_1
+     406: invokeinterface #450,  1          // InterfaceMethod cgt.l:()Lcgt$a;
+     411: invokevirtual #452                // Method cgt$a.a:()I
+     414: fload         6
+     416: invokevirtual #459                // Method chm$a.newSource:(ZLjava/lang/String;Ljava/net/URL;Ljava/lang/String;ZFFFIF)V
+     419: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+     422: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+     425: ldc_w         #461                // String Playing sound {} for event {} as channel {}
+     428: aload         4
+     430: invokevirtual #419                // Method cgq.a:()Lnf;
+     433: aload_3
+     434: aload         11
+     436: invokeinterface #464,  6          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+     441: aload_0
+     442: getfield      #235                // Field f:Lchm$a;
+     445: aload         11
+     447: fload         9
+     449: invokevirtual #304                // Method chm$a.setPitch:(Ljava/lang/String;F)V
+     452: aload_0
+     453: getfield      #235                // Field f:Lchm$a;
+     456: aload         11
+     458: fload         8
+     460: invokevirtual #262                // Method chm$a.setVolume:(Ljava/lang/String;F)V
+     463: aload_0
+     464: getfield      #235                // Field f:Lchm$a;
+     467: aload         11
+     469: invokevirtual #467                // Method chm$a.play:(Ljava/lang/String;)V
+     472: aload_0
+     473: getfield      #104                // Field n:Ljava/util/Map;
+     476: aload         11
+     478: aload_0
+     479: getfield      #292                // Field h:I
+     482: bipush        20
+     484: iadd
+     485: invokestatic  #342                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     488: invokeinterface #346,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     493: pop
+     494: aload_0
+     495: getfield      #71                 // Field i:Ljava/util/Map;
+     498: aload         11
+     500: aload_1
+     501: invokeinterface #346,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     506: pop
+     507: aload_0
+     508: getfield      #86                 // Field k:Lcom/google/common/collect/Multimap;
+     511: aload         7
+     513: aload         11
+     515: invokeinterface #469,  3          // InterfaceMethod com/google/common/collect/Multimap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     520: pop
+     521: aload_1
+     522: instanceof    #295                // class cgu
+     525: ifeq          542
+     528: aload_0
+     529: getfield      #94                 // Field l:Ljava/util/List;
+     532: aload_1
+     533: checkcast     #295                // class cgu
+     536: invokeinterface #286,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     541: pop
+     542: return
+
+  private float d(cgt);
+    descriptor: (Lcgt;)F
+    Code:
+       0: aload_1
+       1: invokeinterface #472,  1          // InterfaceMethod cgt.h:()F
+       6: ldc_w         #473                // float 0.5f
+       9: fconst_2
+      10: invokestatic  #476                // Method rk.a:(FFF)F
+      13: freturn
+
+  private float e(cgt);
+    descriptor: (Lcgt;)F
+    Code:
+       0: aload_1
+       1: invokeinterface #415,  1          // InterfaceMethod cgt.g:()F
+       6: aload_0
+       7: aload_1
+       8: invokeinterface #362,  1          // InterfaceMethod cgt.c:()Lqg;
+      13: invokespecial #477                // Method a:(Lqg;)F
+      16: fmul
+      17: fconst_0
+      18: fconst_1
+      19: invokestatic  #476                // Method rk.a:(FFF)F
+      22: freturn
+
+  public void e();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #71                 // Field i:Ljava/util/Map;
+       4: invokeinterface #318,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       9: invokeinterface #275,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      14: astore_1
+      15: aload_1
+      16: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      21: ifeq          101
+      24: aload_1
+      25: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      30: checkcast     #14                 // class java/util/Map$Entry
+      33: astore_2
+      34: aload_2
+      35: invokeinterface #321,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      40: checkcast     #250                // class java/lang/String
+      43: astore_3
+      44: aload_0
+      45: aload_2
+      46: invokeinterface #324,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      51: checkcast     #21                 // class cgt
+      54: invokevirtual #479                // Method a:(Lcgt;)Z
+      57: istore        4
+      59: iload         4
+      61: ifeq          98
+      64: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+      67: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+      70: ldc_w         #481                // String Pausing channel {}
+      73: aload_3
+      74: invokeinterface #354,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Object;)V
+      79: aload_0
+      80: getfield      #235                // Field f:Lchm$a;
+      83: aload_3
+      84: invokevirtual #484                // Method chm$a.pause:(Ljava/lang/String;)V
+      87: aload_0
+      88: getfield      #108                // Field p:Ljava/util/List;
+      91: aload_3
+      92: invokeinterface #286,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      97: pop
+      98: goto          15
+     101: return
+
+  public void f();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #108                // Field p:Ljava/util/List;
+       4: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_1
+      10: aload_1
+      11: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          55
+      19: aload_1
+      20: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #250                // class java/lang/String
+      28: astore_2
+      29: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+      32: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+      35: ldc_w         #486                // String Resuming channel {}
+      38: aload_2
+      39: invokeinterface #354,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Lorg/apache/logging/log4j/Marker;Ljava/lang/String;Ljava/lang/Object;)V
+      44: aload_0
+      45: getfield      #235                // Field f:Lchm$a;
+      48: aload_2
+      49: invokevirtual #467                // Method chm$a.play:(Ljava/lang/String;)V
+      52: goto          10
+      55: aload_0
+      56: getfield      #108                // Field p:Ljava/util/List;
+      59: invokeinterface #283,  1          // InterfaceMethod java/util/List.clear:()V
+      64: return
+
+  public void a(cgt, int);
+    descriptor: (Lcgt;I)V
+    Code:
+       0: aload_0
+       1: getfield      #102                // Field m:Ljava/util/Map;
+       4: aload_1
+       5: aload_0
+       6: getfield      #292                // Field h:I
+       9: iload_2
+      10: iadd
+      11: invokestatic  #342                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      14: invokeinterface #346,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      19: pop
+      20: return
+
+  private static java.net.URL a(nf);
+    descriptor: (Lnf;)Ljava/net/URL;
+    Code:
+       0: ldc_w         #491                // String %s:%s:%s
+       3: iconst_3
+       4: anewarray     #4                  // class java/lang/Object
+       7: dup
+       8: iconst_0
+       9: ldc_w         #493                // String mcsounddomain
+      12: aastore
+      13: dup
+      14: iconst_1
+      15: aload_0
+      16: invokevirtual #495                // Method nf.b:()Ljava/lang/String;
+      19: aastore
+      20: dup
+      21: iconst_2
+      22: aload_0
+      23: invokevirtual #497                // Method nf.a:()Ljava/lang/String;
+      26: aastore
+      27: invokestatic  #501                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      30: astore_1
+      31: new           #10                 // class chm$2
+      34: dup
+      35: aload_0
+      36: invokespecial #504                // Method chm$2."<init>":(Lnf;)V
+      39: astore_2
+      40: new           #506                // class java/net/URL
+      43: dup
+      44: aconst_null
+      45: aload_1
+      46: aload_2
+      47: invokespecial #509                // Method java/net/URL."<init>":(Ljava/net/URL;Ljava/lang/String;Ljava/net/URLStreamHandler;)V
+      50: areturn
+      51: astore_3
+      52: new           #511                // class java/lang/Error
+      55: dup
+      56: ldc_w         #513                // String TODO: Sanely handle url exception! :D
+      59: invokespecial #515                // Method java/lang/Error."<init>":(Ljava/lang/String;)V
+      62: athrow
+    Exception table:
+       from    to  target type
+          40    50    51   Class java/net/MalformedURLException
+
+  public void a(aed, float);
+    descriptor: (Laed;F)V
+    Code:
+       0: aload_0
+       1: getfield      #203                // Field g:Z
+       4: ifeq          11
+       7: aload_1
+       8: ifnonnull     12
+      11: return
+      12: aload_1
+      13: getfield      #523                // Field aed.y:F
+      16: aload_1
+      17: getfield      #526                // Field aed.w:F
+      20: aload_1
+      21: getfield      #523                // Field aed.y:F
+      24: fsub
+      25: fload_2
+      26: fmul
+      27: fadd
+      28: fstore_3
+      29: aload_1
+      30: getfield      #529                // Field aed.x:F
+      33: aload_1
+      34: getfield      #532                // Field aed.v:F
+      37: aload_1
+      38: getfield      #529                // Field aed.x:F
+      41: fsub
+      42: fload_2
+      43: fmul
+      44: fadd
+      45: fstore        4
+      47: aload_1
+      48: getfield      #535                // Field aed.m:D
+      51: aload_1
+      52: getfield      #537                // Field aed.p:D
+      55: aload_1
+      56: getfield      #535                // Field aed.m:D
+      59: dsub
+      60: fload_2
+      61: f2d
+      62: dmul
+      63: dadd
+      64: dstore        5
+      66: aload_1
+      67: getfield      #539                // Field aed.n:D
+      70: aload_1
+      71: getfield      #542                // Field aed.q:D
+      74: aload_1
+      75: getfield      #539                // Field aed.n:D
+      78: dsub
+      79: fload_2
+      80: f2d
+      81: dmul
+      82: dadd
+      83: aload_1
+      84: invokevirtual #545                // Method aed.by:()F
+      87: f2d
+      88: dadd
+      89: dstore        7
+      91: aload_1
+      92: getfield      #547                // Field aed.o:D
+      95: aload_1
+      96: getfield      #550                // Field aed.r:D
+      99: aload_1
+     100: getfield      #547                // Field aed.o:D
+     103: dsub
+     104: fload_2
+     105: f2d
+     106: dmul
+     107: dadd
+     108: dstore        9
+     110: fload         4
+     112: ldc_w         #551                // float 90.0f
+     115: fadd
+     116: ldc_w         #552                // float 0.017453292f
+     119: fmul
+     120: invokestatic  #555                // Method rk.b:(F)F
+     123: fstore        11
+     125: fload         4
+     127: ldc_w         #551                // float 90.0f
+     130: fadd
+     131: ldc_w         #552                // float 0.017453292f
+     134: fmul
+     135: invokestatic  #557                // Method rk.a:(F)F
+     138: fstore        12
+     140: fload_3
+     141: fneg
+     142: ldc_w         #552                // float 0.017453292f
+     145: fmul
+     146: invokestatic  #555                // Method rk.b:(F)F
+     149: fstore        13
+     151: fload_3
+     152: fneg
+     153: ldc_w         #552                // float 0.017453292f
+     156: fmul
+     157: invokestatic  #557                // Method rk.a:(F)F
+     160: fstore        14
+     162: fload_3
+     163: fneg
+     164: ldc_w         #551                // float 90.0f
+     167: fadd
+     168: ldc_w         #552                // float 0.017453292f
+     171: fmul
+     172: invokestatic  #555                // Method rk.b:(F)F
+     175: fstore        15
+     177: fload_3
+     178: fneg
+     179: ldc_w         #551                // float 90.0f
+     182: fadd
+     183: ldc_w         #552                // float 0.017453292f
+     186: fmul
+     187: invokestatic  #557                // Method rk.a:(F)F
+     190: fstore        16
+     192: fload         11
+     194: fload         13
+     196: fmul
+     197: fstore        17
+     199: fload         14
+     201: fstore        18
+     203: fload         12
+     205: fload         13
+     207: fmul
+     208: fstore        19
+     210: fload         11
+     212: fload         15
+     214: fmul
+     215: fstore        20
+     217: fload         16
+     219: fstore        21
+     221: fload         12
+     223: fload         15
+     225: fmul
+     226: fstore        22
+     228: aload_0
+     229: getfield      #235                // Field f:Lchm$a;
+     232: dload         5
+     234: d2f
+     235: dload         7
+     237: d2f
+     238: dload         9
+     240: d2f
+     241: invokevirtual #561                // Method chm$a.setListenerPosition:(FFF)V
+     244: aload_0
+     245: getfield      #235                // Field f:Lchm$a;
+     248: fload         17
+     250: fload         18
+     252: fload         19
+     254: fload         20
+     256: fload         21
+     258: fload         22
+     260: invokevirtual #565                // Method chm$a.setListenerOrientation:(FFFFFF)V
+     263: return
+
+  public void a(java.lang.String, qg);
+    descriptor: (Ljava/lang/String;Lqg;)V
+    Code:
+       0: aload_2
+       1: ifnull        105
+       4: aload_0
+       5: getfield      #86                 // Field k:Lcom/google/common/collect/Multimap;
+       8: aload_2
+       9: invokeinterface #245,  2          // InterfaceMethod com/google/common/collect/Multimap.get:(Ljava/lang/Object;)Ljava/util/Collection;
+      14: invokeinterface #248,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      19: astore_3
+      20: aload_3
+      21: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      26: ifeq          102
+      29: aload_3
+      30: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      35: checkcast     #250                // class java/lang/String
+      38: astore        4
+      40: aload_0
+      41: getfield      #71                 // Field i:Ljava/util/Map;
+      44: aload         4
+      46: invokeinterface #252,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      51: checkcast     #21                 // class cgt
+      54: astore        5
+      56: aload_1
+      57: invokevirtual #568                // Method java/lang/String.isEmpty:()Z
+      60: ifeq          72
+      63: aload_0
+      64: aload         5
+      66: invokevirtual #258                // Method b:(Lcgt;)V
+      69: goto          99
+      72: aload         5
+      74: invokeinterface #382,  1          // InterfaceMethod cgt.a:()Lnf;
+      79: new           #390                // class nf
+      82: dup
+      83: aload_1
+      84: invokespecial #569                // Method nf."<init>":(Ljava/lang/String;)V
+      87: invokevirtual #572                // Method nf.equals:(Ljava/lang/Object;)Z
+      90: ifeq          99
+      93: aload_0
+      94: aload         5
+      96: invokevirtual #258                // Method b:(Lcgt;)V
+      99: goto          20
+     102: goto          184
+     105: aload_1
+     106: invokevirtual #568                // Method java/lang/String.isEmpty:()Z
+     109: ifeq          119
+     112: aload_0
+     113: invokevirtual #267                // Method c:()V
+     116: goto          184
+     119: aload_0
+     120: getfield      #71                 // Field i:Ljava/util/Map;
+     123: invokeinterface #576,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+     128: invokeinterface #248,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+     133: astore_3
+     134: aload_3
+     135: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     140: ifeq          184
+     143: aload_3
+     144: invokeinterface #172,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     149: checkcast     #21                 // class cgt
+     152: astore        4
+     154: aload         4
+     156: invokeinterface #382,  1          // InterfaceMethod cgt.a:()Lnf;
+     161: new           #390                // class nf
+     164: dup
+     165: aload_1
+     166: invokespecial #569                // Method nf."<init>":(Ljava/lang/String;)V
+     169: invokevirtual #572                // Method nf.equals:(Ljava/lang/Object;)Z
+     172: ifeq          181
+     175: aload_0
+     176: aload         4
+     178: invokevirtual #258                // Method b:(Lcgt;)V
+     181: goto          134
+     184: return
+
+  static org.apache.logging.log4j.Logger g();
+    descriptor: ()Lorg/apache/logging/log4j/Logger;
+    Code:
+       0: getstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+       3: areturn
+
+  static chm$a a(chm, chm$a);
+    descriptor: (Lchm;Lchm$a;)Lchm$a;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: dup_x1
+       3: putfield      #235                // Field f:Lchm$a;
+       6: areturn
+
+  static boolean a(chm, boolean);
+    descriptor: (Lchm;Z)Z
+    Code:
+       0: aload_0
+       1: iload_1
+       2: dup_x1
+       3: putfield      #203                // Field g:Z
+       6: ireturn
+
+  static bid a(chm);
+    descriptor: (Lchm;)Lbid;
+    Code:
+       0: aload_0
+       1: getfield      #112                // Field e:Lbid;
+       4: areturn
+
+  static chm$a b(chm);
+    descriptor: (Lchm;)Lchm$a;
+    Code:
+       0: aload_0
+       1: getfield      #235                // Field f:Lchm$a;
+       4: areturn
+
+  static org.apache.logging.log4j.Marker h();
+    descriptor: ()Lorg/apache/logging/log4j/Marker;
+    Code:
+       0: getstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+       3: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: ldc_w         #585                // String SOUNDS
+       3: invokestatic  #591                // Method org/apache/logging/log4j/MarkerManager.getMarker:(Ljava/lang/String;)Lorg/apache/logging/log4j/Marker;
+       6: putstatic     #132                // Field a:Lorg/apache/logging/log4j/Marker;
+       9: invokestatic  #596                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+      12: putstatic     #130                // Field b:Lorg/apache/logging/log4j/Logger;
+      15: invokestatic  #602                // Method com/google/common/collect/Sets.newHashSet:()Ljava/util/HashSet;
+      18: putstatic     #146                // Field c:Ljava/util/Set;
+      21: return
+}

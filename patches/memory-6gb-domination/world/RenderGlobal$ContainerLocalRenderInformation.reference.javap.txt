@@ -1,0 +1,68 @@
+Compiled from "RenderGlobal.java"
+class net.minecraft.client.renderer.RenderGlobal$ContainerLocalRenderInformation {
+  final net.minecraft.client.renderer.chunk.RenderChunk field_178036_a;
+    descriptor: Lnet/minecraft/client/renderer/chunk/RenderChunk;
+
+  final net.minecraft.util.EnumFacing field_178034_b;
+    descriptor: Lnet/minecraft/util/EnumFacing;
+
+  byte field_178035_c;
+    descriptor: B
+
+  final int field_178032_d;
+    descriptor: I
+
+  private net.minecraft.client.renderer.RenderGlobal$ContainerLocalRenderInformation(net.minecraft.client.renderer.RenderGlobal, net.minecraft.client.renderer.chunk.RenderChunk, net.minecraft.util.EnumFacing, int);
+    descriptor: (Lnet/minecraft/client/renderer/RenderGlobal;Lnet/minecraft/client/renderer/chunk/RenderChunk;Lnet/minecraft/util/EnumFacing;I)V
+    Code:
+       0: aload_1
+       1: dup
+       2: invokestatic  #25                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       5: pop
+       6: pop
+       7: aload_0
+       8: invokespecial #28                 // Method java/lang/Object."<init>":()V
+      11: aload_0
+      12: aload_2
+      13: putfield      #30                 // Field field_178036_a:Lnet/minecraft/client/renderer/chunk/RenderChunk;
+      16: aload_0
+      17: aload_3
+      18: putfield      #32                 // Field field_178034_b:Lnet/minecraft/util/EnumFacing;
+      21: aload_0
+      22: iload         4
+      24: putfield      #34                 // Field field_178032_d:I
+      27: return
+
+  public void func_189561_a(byte, net.minecraft.util.EnumFacing);
+    descriptor: (BLnet/minecraft/util/EnumFacing;)V
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #45                 // Field field_178035_c:B
+       5: iload_1
+       6: ior
+       7: iconst_1
+       8: aload_2
+       9: invokevirtual #51                 // Method net/minecraft/util/EnumFacing.ordinal:()I
+      12: ishl
+      13: ior
+      14: i2b
+      15: putfield      #45                 // Field field_178035_c:B
+      18: return
+
+  public boolean func_189560_a(net.minecraft.util.EnumFacing);
+    descriptor: (Lnet/minecraft/util/EnumFacing;)Z
+    Code:
+       0: aload_0
+       1: getfield      #45                 // Field field_178035_c:B
+       4: iconst_1
+       5: aload_1
+       6: invokevirtual #51                 // Method net/minecraft/util/EnumFacing.ordinal:()I
+       9: ishl
+      10: iand
+      11: ifle          18
+      14: iconst_1
+      15: goto          19
+      18: iconst_0
+      19: ireturn
+}

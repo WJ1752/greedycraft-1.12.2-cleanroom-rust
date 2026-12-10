@@ -1,0 +1,77 @@
+Compiled from "TileEntityMirror.java"
+public class com.mrcrayfish.furniture.tileentity.TileEntityMirror extends net.minecraft.tileentity.TileEntity {
+  private com.mrcrayfish.furniture.entity.EntityMirror bindedMirror;
+    descriptor: Lcom/mrcrayfish/furniture/entity/EntityMirror;
+
+  public com.mrcrayfish.furniture.tileentity.TileEntityMirror();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #11                 // Method net/minecraft/tileentity/TileEntity."<init>":()V
+       4: aload_0
+       5: aconst_null
+       6: putfield      #13                 // Field bindedMirror:Lcom/mrcrayfish/furniture/entity/EntityMirror;
+       9: return
+
+  public com.mrcrayfish.furniture.entity.EntityMirror getMirror();
+    descriptor: ()Lcom/mrcrayfish/furniture/entity/EntityMirror;
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field bindedMirror:Lcom/mrcrayfish/furniture/entity/EntityMirror;
+       4: ifnonnull     82
+       7: aload_0
+       8: getfield      #25                 // Field field_145850_b:Lnet/minecraft/world/World;
+      11: aload_0
+      12: getfield      #29                 // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      15: invokevirtual #35                 // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+      18: getstatic     #41                 // Field com/mrcrayfish/furniture/blocks/BlockMirror.FACING:Lnet/minecraft/block/properties/PropertyDirection;
+      21: invokeinterface #47,  2           // InterfaceMethod net/minecraft/block/state/IBlockState.func_177229_b:(Lnet/minecraft/block/properties/IProperty;)Ljava/lang/Comparable;
+      26: checkcast     #49                 // class net/minecraft/util/EnumFacing
+      29: astore_1
+      30: aload_0
+      31: new           #51                 // class com/mrcrayfish/furniture/entity/EntityMirror
+      34: dup
+      35: aload_0
+      36: getfield      #25                 // Field field_145850_b:Lnet/minecraft/world/World;
+      39: aload_0
+      40: getfield      #29                 // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      43: invokevirtual #57                 // Method net/minecraft/util/math/BlockPos.func_177958_n:()I
+      46: i2d
+      47: aload_0
+      48: getfield      #29                 // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      51: invokevirtual #60                 // Method net/minecraft/util/math/BlockPos.func_177956_o:()I
+      54: i2d
+      55: aload_0
+      56: getfield      #29                 // Field field_174879_c:Lnet/minecraft/util/math/BlockPos;
+      59: invokevirtual #63                 // Method net/minecraft/util/math/BlockPos.func_177952_p:()I
+      62: i2d
+      63: aload_1
+      64: invokespecial #66                 // Method com/mrcrayfish/furniture/entity/EntityMirror."<init>":(Lnet/minecraft/world/World;DDDLnet/minecraft/util/EnumFacing;)V
+      67: putfield      #13                 // Field bindedMirror:Lcom/mrcrayfish/furniture/entity/EntityMirror;
+      70: aload_0
+      71: getfield      #25                 // Field field_145850_b:Lnet/minecraft/world/World;
+      74: aload_0
+      75: getfield      #13                 // Field bindedMirror:Lcom/mrcrayfish/furniture/entity/EntityMirror;
+      78: invokevirtual #70                 // Method net/minecraft/world/World.func_72838_d:(Lnet/minecraft/entity/Entity;)Z
+      81: pop
+      82: aload_0
+      83: getfield      #13                 // Field bindedMirror:Lcom/mrcrayfish/furniture/entity/EntityMirror;
+      86: areturn
+
+  public void onChunkUnload();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field bindedMirror:Lcom/mrcrayfish/furniture/entity/EntityMirror;
+       4: ifnull        26
+       7: aload_0
+       8: getfield      #13                 // Field bindedMirror:Lcom/mrcrayfish/furniture/entity/EntityMirror;
+      11: invokestatic  #79                 // Method com/mrcrayfish/furniture/render/tileentity/MirrorRenderer.removeRegisteredMirror:(Lcom/mrcrayfish/furniture/entity/EntityMirror;)V
+      14: aload_0
+      15: getfield      #13                 // Field bindedMirror:Lcom/mrcrayfish/furniture/entity/EntityMirror;
+      18: invokevirtual #82                 // Method com/mrcrayfish/furniture/entity/EntityMirror.func_70106_y:()V
+      21: aload_0
+      22: aconst_null
+      23: putfield      #13                 // Field bindedMirror:Lcom/mrcrayfish/furniture/entity/EntityMirror;
+      26: return
+}

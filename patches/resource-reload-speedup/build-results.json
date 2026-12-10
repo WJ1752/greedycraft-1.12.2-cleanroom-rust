@@ -1,0 +1,16 @@
+{
+  "artifact": "patches/resource-reload-speedup/dist/gc112-resource-fastpath-1.0.jar",
+  "sha256": "1395dd587c981c9a9aae48576183273da679d2342215353112ed829452cd9af6",
+  "bytes": 6710,
+  "class_version": 52,
+  "installed": true,
+  "java": "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+  "source_sha256": {
+    "src/greedycraft/resourcefastpath/ResourceFastpathPlugin.java": "48644535f900e7caede2d8d4e908e4b8fa1477ea0e9c53f5ff0b358d3836dc16",
+    "src/greedycraft/resourcefastpath/ResourceFastpathTransformer.java": "df3d920dc0adafb0bd722bc8eaf08bbfb1298382f21abbd390c99e244ad8a332",
+    "src/greedycraft/resourcefastpath/ResourcePathScope.java": "4d054b924e477ca85bff11ea46e80e373363bfa4d7579da52ae4072be2614747"
+  },
+  "tests": "PASS helper: 32 checks; identity, two slots, subclasses, nesting, threads, null, cleanup\nPASS transformer: real vanilla classes, ASM BasicVerifier, unknown shapes, idempotence, immutable exact-class getter proof\nPASS lookup differential: 60 cases; obfuscated/SRG/named, priority, metadata, misses, exceptions, subclasses, nesting; 0 mismatches\nPASS corpus: 33946 real resource queries across 405 archives; 0 mismatches; names, metadata, ZIP sizes/CRCs, misses; 0 retained resource references\nPASS total assertions=305734; JVM -Xverify:all; no game launched",
+  "benchmark": "BENCH setup actual_archives=405; timing includes per-lookup scopes and real ZipFile.getEntry; warmed OS ZIP cache; no full reload/game claim\nBENCH single-pack-hit queries=33946 probes=1 samples=5 original_median_ms=14.876 patched_median_ms=14.011 speedup=1.062x original_range_ms=13.248..20.746 patched_range_ms=13.616..19.389 checksum=74784011939071\nBENCH eight-pack-probes-hit queries=33946 probes=8 samples=5 original_median_ms=70.553 patched_median_ms=28.546 speedup=2.472x original_range_ms=69.811..98.222 patched_range_ms=27.927..29.022 checksum=598272095512568\nBENCH eight-pack-probes-miss queries=33946 probes=8 samples=5 original_median_ms=66.814 patched_median_ms=21.372 speedup=3.126x original_range_ms=65.961..69.165 patched_range_ms=21.065..41.397 checksum=4888224\nPASS benchmark checksums identical; 0 retained resource/cache references after each scope; all archives closed",
+  "installed_path": "instance/game/mods/gc112-resource-fastpath-1.0.jar"
+}

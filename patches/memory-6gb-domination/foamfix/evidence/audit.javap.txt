@@ -1,0 +1,442 @@
+=== audit.javap.txt:1-52 ===
+1: Compiled from "Deduplicator.java"
+2: public class pl.asie.foamfix.client.deduplicator.Deduplicator {
+3:   private static final java.util.Map<java.lang.Class, java.lang.Boolean> SHOULD_PROCESS_CLASS;
+4: 
+5:   private static final java.util.Set<java.lang.Class> IMMUTABLE_CLASS;
+6: 
+7:   private static final java.util.Set<java.lang.Class> TRIM_ARRAYS_CLASSES;
+8: 
+9:   private static final net.minecraft.util.text.Style STYLE_EMPTY;
+10: 
+11:   private static final java.lang.invoke.MethodHandle FIELD_UNPACKED_DATA_GETTER;
+12: 
+13:   private static final java.lang.invoke.MethodHandle IPAM_MW_TRANSFORMS_GETTER;
+14: 
+15:   private static final java.lang.invoke.MethodHandle IPAM_MW_TRANSFORMS_SETTER;
+16: 
+17:   private static final java.lang.invoke.MethodHandle BIM_TRANSFORMS_GETTER;
+18: 
+19:   private static final java.lang.invoke.MethodHandle BIM_TRANSFORMS_SETTER;
+20: 
+21:   private static final java.lang.invoke.MethodHandle IOL_OVERRIDES_GETTER;
+22: 
+23:   private static final java.lang.invoke.MethodHandle IOL_OVERRIDES_SETTER;
+24: 
+25:   public int successfulTrims;
+26: 
+27:   public int successfuls;
+28: 
+29:   public int maxRecursion;
+30: 
+31:   private final java.util.Map<java.lang.Object, java.util.Optional> JAVA_OPTIONALS;
+32: 
+33:   private final java.util.Map<java.lang.Object, com.google.common.base.Optional> GUAVA_OPTIONALS;
+34: 
+35:   private final pl.asie.foamfix.client.IDeduplicatingStorage<float[]> FLOATA_STORAGE;
+36: 
+37:   private final pl.asie.foamfix.client.IDeduplicatingStorage<float[][]> FLOATAA_STORAGE;
+38: 
+39:   private final pl.asie.foamfix.client.IDeduplicatingStorage<net.minecraft.client.renderer.block.model.ItemCameraTransforms> ICT_STORAGE;
+40: 
+41:   private final pl.asie.foamfix.client.IDeduplicatingStorage<java.lang.Object> RESOURCE_LOCATION_STORAGE;
+42: 
+43:   private final pl.asie.foamfix.client.IDeduplicatingStorage<java.lang.Object> IMMUTABLE_COLLECTION_STORAGE;
+44: 
+45:   private final java.util.Set<java.lang.Object> deduplicatedObjects;
+46: 
+47:   private final java.util.Map<java.lang.Class, pl.asie.foamfix.client.deduplicator.DeduplicatorFunction> DEDUPLICATOR_FUNCTIONS;
+48: 
+49:   private final java.util.Map<java.lang.Class, pl.asie.foamfix.client.deduplicator.Deduplicator0Function> DEDUPLICATOR_0_FUNCTIONS;
+50: 
+51:   private static final boolean cSetProp;
+52: 
+
+=== audit.javap.txt:254-324 ===
+254:     Code:
+255:          0: aload_0
+256:          1: invokespecial #251                // Method java/lang/Object."<init>":()V
+257:          4: aload_0
+258:          5: iconst_0
+259:          6: putfield      #253                // Field successfulTrims:I
+260:          9: aload_0
+261:         10: iconst_0
+262:         11: putfield      #255                // Field successfuls:I
+263:         14: aload_0
+264:         15: iconst_0
+265:         16: putfield      #257                // Field maxRecursion:I
+266:         19: aload_0
+267:         20: new           #259                // class java/util/IdentityHashMap
+268:         23: dup
+269:         24: invokespecial #260                // Method java/util/IdentityHashMap."<init>":()V
+270:         27: putfield      #262                // Field JAVA_OPTIONALS:Ljava/util/Map;
+271:         30: aload_0
+272:         31: new           #259                // class java/util/IdentityHashMap
+273:         34: dup
+274:         35: invokespecial #260                // Method java/util/IdentityHashMap."<init>":()V
+275:         38: putfield      #264                // Field GUAVA_OPTIONALS:Ljava/util/Map;
+276:         41: aload_0
+277:         42: new           #266                // class pl/asie/foamfix/util/DeduplicatingStorageTrove
+278:         45: dup
+279:         46: getstatic     #272                // Field pl/asie/foamfix/util/HashingStrategies.FLOAT_ARRAY:Lgnu/trove/strategy/HashingStrategy;
+280:         49: invokespecial #275                // Method pl/asie/foamfix/util/DeduplicatingStorageTrove."<init>":(Lgnu/trove/strategy/HashingStrategy;)V
+281:         52: putfield      #277                // Field FLOATA_STORAGE:Lpl/asie/foamfix/client/IDeduplicatingStorage;
+282:         55: aload_0
+283:         56: new           #266                // class pl/asie/foamfix/util/DeduplicatingStorageTrove
+284:         59: dup
+285:         60: getstatic     #280                // Field pl/asie/foamfix/util/HashingStrategies.FLOAT_ARRAY_ARRAY:Lgnu/trove/strategy/HashingStrategy;
+286:         63: invokespecial #275                // Method pl/asie/foamfix/util/DeduplicatingStorageTrove."<init>":(Lgnu/trove/strategy/HashingStrategy;)V
+287:         66: putfield      #282                // Field FLOATAA_STORAGE:Lpl/asie/foamfix/client/IDeduplicatingStorage;
+288:         69: aload_0
+289:         70: new           #266                // class pl/asie/foamfix/util/DeduplicatingStorageTrove
+290:         73: dup
+291:         74: getstatic     #285                // Field pl/asie/foamfix/util/HashingStrategies.ITEM_CAMERA_TRANSFORMS:Lgnu/trove/strategy/HashingStrategy;
+292:         77: invokespecial #275                // Method pl/asie/foamfix/util/DeduplicatingStorageTrove."<init>":(Lgnu/trove/strategy/HashingStrategy;)V
+293:         80: putfield      #287                // Field ICT_STORAGE:Lpl/asie/foamfix/client/IDeduplicatingStorage;
+294:         83: aload_0
+295:         84: new           #266                // class pl/asie/foamfix/util/DeduplicatingStorageTrove
+296:         87: dup
+297:         88: getstatic     #290                // Field pl/asie/foamfix/util/HashingStrategies.GENERIC:Lgnu/trove/strategy/HashingStrategy;
+298:         91: invokespecial #275                // Method pl/asie/foamfix/util/DeduplicatingStorageTrove."<init>":(Lgnu/trove/strategy/HashingStrategy;)V
+299:         94: putfield      #223                // Field RESOURCE_LOCATION_STORAGE:Lpl/asie/foamfix/client/IDeduplicatingStorage;
+300:         97: aload_0
+301:         98: new           #266                // class pl/asie/foamfix/util/DeduplicatingStorageTrove
+302:        101: dup
+303:        102: getstatic     #290                // Field pl/asie/foamfix/util/HashingStrategies.GENERIC:Lgnu/trove/strategy/HashingStrategy;
+304:        105: invokespecial #275                // Method pl/asie/foamfix/util/DeduplicatingStorageTrove."<init>":(Lgnu/trove/strategy/HashingStrategy;)V
+305:        108: putfield      #292                // Field IMMUTABLE_COLLECTION_STORAGE:Lpl/asie/foamfix/client/IDeduplicatingStorage;
+306:        111: aload_0
+307:        112: new           #259                // class java/util/IdentityHashMap
+308:        115: dup
+309:        116: ldc_w         #293                // int 524288
+310:        119: invokespecial #296                // Method java/util/IdentityHashMap."<init>":(I)V
+311:        122: invokestatic  #302                // Method java/util/Collections.newSetFromMap:(Ljava/util/Map;)Ljava/util/Set;
+312:        125: putfield      #304                // Field deduplicatedObjects:Ljava/util/Set;
+313:        128: aload_0
+314:        129: new           #259                // class java/util/IdentityHashMap
+315:        132: dup
+316:        133: invokespecial #260                // Method java/util/IdentityHashMap."<init>":()V
+317:        136: putfield      #306                // Field DEDUPLICATOR_FUNCTIONS:Ljava/util/Map;
+318:        139: aload_0
+319:        140: new           #259                // class java/util/IdentityHashMap
+320:        143: dup
+321:        144: invokespecial #260                // Method java/util/IdentityHashMap."<init>":()V
+322:        147: putfield      #308                // Field DEDUPLICATOR_0_FUNCTIONS:Ljava/util/Map;
+323:        150: aload_0
+324:        151: getfield      #308                // Field DEDUPLICATOR_0_FUNCTIONS:Ljava/util/Map;
+
+=== audit.javap.txt:2646-2658 ===
+2646: Compiled from "FoamFixModelDeduplicate.java"
+2647: public final class pl.asie.foamfix.client.deduplicator.FoamFixModelDeduplicate {
+2648:   public static final pl.asie.foamfix.client.deduplicator.FoamFixModelDeduplicate INSTANCE;
+2649: 
+2650:   private pl.asie.foamfix.client.deduplicator.FoamFixModelDeduplicate();
+2651:     Code:
+2652:          0: aload_0
+2653:          1: invokespecial #26                 // Method java/lang/Object."<init>":()V
+2654:          4: return
+2655: 
+2656:   private void debugCountModels(net.minecraftforge.client.event.ModelBakeEvent);
+2657:     Code:
+2658:          0: new           #33                 // class java/util/ArrayList
+
+=== audit.javap.txt:2854-2940 ===
+2854:   public void onModelBake(net.minecraftforge.client.event.ModelBakeEvent);
+2855:     Code:
+2856:          0: getstatic     #210                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+2857:          3: getfield      #216                // Field pl/asie/foamfix/shared/FoamFixConfig.dbgCountModels:Z
+2858:          6: ifeq          14
+2859:          9: aload_0
+2860:         10: aload_1
+2861:         11: invokespecial #218                // Method debugCountModels:(Lnet/minecraftforge/client/event/ModelBakeEvent;)V
+2862:         14: ldc           #220                // class net/minecraftforge/client/model/ModelLoaderRegistry
+2863:         16: iconst_1
+2864:         17: anewarray     #158                // class java/lang/String
+2865:         20: dup
+2866:         21: iconst_0
+2867:         22: ldc           #222                // String cache
+2868:         24: aastore
+2869:         25: invokestatic  #228                // Method pl/asie/foamfix/util/MethodHandleHelper.findFieldGetter:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/invoke/MethodHandle;
+2870:         28: invokevirtual #234                // Method java/lang/invoke/MethodHandle.invoke:()Ljava/util/Map;
+2871:         31: astore_2
+2872:         32: goto          44
+2873:         35: astore_3
+2874:         36: aload_3
+2875:         37: invokevirtual #235                // Method java/lang/Throwable.printStackTrace:()V
+2876:         40: invokestatic  #240                // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+2877:         43: astore_2
+2878:         44: getstatic     #210                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+2879:         47: getfield      #243                // Field pl/asie/foamfix/shared/FoamFixConfig.clWipeModelCache:Z
+2880:         50: ifeq          168
+2881:         53: iconst_0
+2882:         54: istore_3
+2883:         55: invokestatic  #249                // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+2884:         58: new           #88                 // class java/lang/StringBuilder
+2885:         61: dup
+2886:         62: invokespecial #89                 // Method java/lang/StringBuilder."<init>":()V
+2887:         65: ldc           #251                // String Clearing ModelLoaderRegistry cache (
+2888:         67: invokevirtual #93                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2889:         70: aload_2
+2890:         71: invokeinterface #255,  1          // InterfaceMethod java/util/Map.size:()I
+2891:         76: invokevirtual #171                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+2892:         79: ldc_w         #257                // String  items)...
+2893:         82: invokevirtual #93                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2894:         85: invokevirtual #99                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+2895:         88: invokeinterface #262,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+2896:         93: aload_2
+2897:         94: invokeinterface #255,  1          // InterfaceMethod java/util/Map.size:()I
+2898:         99: istore        4
+2899:        101: aload_2
+2900:        102: invokeinterface #265,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+2901:        107: invokedynamic #276,  0            // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+2902:        112: invokeinterface #280,  2          // InterfaceMethod java/util/Set.removeIf:(Ljava/util/function/Predicate;)Z
+2903:        117: pop
+2904:        118: iload_3
+2905:        119: iload         4
+2906:        121: aload_2
+2907:        122: invokeinterface #255,  1          // InterfaceMethod java/util/Map.size:()I
+2908:        127: isub
+2909:        128: iadd
+2910:        129: istore_3
+2911:        130: invokestatic  #249                // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+2912:        133: new           #88                 // class java/lang/StringBuilder
+2913:        136: dup
+2914:        137: invokespecial #89                 // Method java/lang/StringBuilder."<init>":()V
+2915:        140: ldc_w         #282                // String Cleared
+2916:        143: invokevirtual #93                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2917:        146: iload_3
+2918:        147: invokevirtual #171                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+2919:        150: ldc_w         #284                // String  objects.
+2920:        153: invokevirtual #93                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2921:        156: invokevirtual #99                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+2922:        159: invokeinterface #262,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+2923:        164: invokestatic  #240                // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+2924:        167: astore_2
+2925:        168: getstatic     #210                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+2926:        171: getfield      #287                // Field pl/asie/foamfix/shared/FoamFixConfig.geDeduplicate:Z
+2927:        174: ifne          186
+2928:        177: getstatic     #210                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+2929:        180: getfield      #290                // Field pl/asie/foamfix/shared/FoamFixConfig.clDeduplicateModels:Z
+2930:        183: ifeq          928
+2931:        186: new           #292                // class pl/asie/foamfix/client/deduplicator/Deduplicator
+2932:        189: dup
+2933:        190: invokespecial #293                // Method pl/asie/foamfix/client/deduplicator/Deduplicator."<init>":()V
+2934:        193: astore_3
+2935:        194: aload_3
+2936:        195: getstatic     #210                // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+2937:        198: getfield      #297                // Field pl/asie/foamfix/shared/FoamFixConfig.clDeduplicateRecursionLevel:I
+2938:        201: putfield      #300                // Field pl/asie/foamfix/client/deduplicator/Deduplicator.maxRecursion:I
+2939:        204: aload_3
+2940:        205: getstatic     #306                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.BLOCKS:Lnet/minecraftforge/registries/IForgeRegistry;
+
+=== audit.javap.txt:3227-3246 ===
+3227:        898: invokevirtual #171                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+3228:        901: ldc_w         #421                // String  (+
+3229:        904: invokevirtual #93                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+3230:        907: aload_3
+3231:        908: getfield      #424                // Field pl/asie/foamfix/client/deduplicator/Deduplicator.successfulTrims:I
+3232:        911: invokevirtual #171                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+3233:        914: ldc_w         #426                // String ) objects.
+3234:        917: invokevirtual #93                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+3235:        920: invokevirtual #99                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+3236:        923: invokeinterface #262,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+3237:        928: return
+3238:       Exception table:
+3239:          from    to  target type
+3240:             14    32    35   Class java/lang/Throwable
+3241:            285   358   361   Class java/lang/Exception
+3242:            447   461   464   Class java/lang/Exception
+3243:            469   623   626   Class java/lang/Exception
+3244:            248   633   636   Class java/lang/Throwable
+3245:            838   865   868   Class java/lang/Exception
+3246: 
+
+=== audit.javap.txt:3493-3502 ===
+3493: 
+3494:   public void onModelBake(net.minecraftforge.client.event.ModelBakeEvent);
+3495:     Code:
+3496:          0: iconst_1
+3497:          1: putstatic     #30                 // Field bakingStage:I
+3498:          4: getstatic     #41                 // Field pl/asie/foamfix/client/deduplicator/FoamFixModelDeduplicate.INSTANCE:Lpl/asie/foamfix/client/deduplicator/FoamFixModelDeduplicate;
+3499:          7: aload_1
+3500:          8: invokevirtual #43                 // Method pl/asie/foamfix/client/deduplicator/FoamFixModelDeduplicate.onModelBake:(Lnet/minecraftforge/client/event/ModelBakeEvent;)V
+3501:         11: return
+3502: 
+
+=== audit.javap.txt:3838-3901 ===
+3838: Compiled from "ModelLoaderCleanup.java"
+3839: public class pl.asie.foamfix.client.ModelLoaderCleanup {
+3840:   private static final java.lang.invoke.MethodHandle LOADING_EXCEPTIONS_GETTER;
+3841: 
+3842:   private static final java.lang.invoke.MethodHandle STATE_MODELS_GETTER;
+3843: 
+3844:   public pl.asie.foamfix.client.ModelLoaderCleanup();
+3845:     Code:
+3846:          0: aload_0
+3847:          1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+3848:          4: return
+3849: 
+3850:   public static void cleanup(net.minecraftforge.client.model.ModelLoader);
+3851:     Code:
+3852:          0: getstatic     #24                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+3853:          3: getfield      #30                 // Field pl/asie/foamfix/shared/FoamFixConfig.clModelLoaderCleanup:Z
+3854:          6: ifeq          59
+3855:          9: invokestatic  #36                 // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+3856:         12: ldc           #38                 // String Cleaning up ModelLoader...
+3857:         14: invokeinterface #44,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+3858:         19: getstatic     #46                 // Field LOADING_EXCEPTIONS_GETTER:Ljava/lang/invoke/MethodHandle;
+3859:         22: aload_0
+3860:         23: invokevirtual #52                 // Method java/lang/invoke/MethodHandle.invoke:(Lnet/minecraftforge/client/model/ModelLoader;)Ljava/util/Map;
+3861:         26: invokeinterface #57,  1           // InterfaceMethod java/util/Map.clear:()V
+3862:         31: goto          39
+3863:         34: astore_1
+3864:         35: aload_1
+3865:         36: invokevirtual #60                 // Method java/lang/Throwable.printStackTrace:()V
+3866:         39: getstatic     #62                 // Field STATE_MODELS_GETTER:Ljava/lang/invoke/MethodHandle;
+3867:         42: aload_0
+3868:         43: invokevirtual #52                 // Method java/lang/invoke/MethodHandle.invoke:(Lnet/minecraftforge/client/model/ModelLoader;)Ljava/util/Map;
+3869:         46: invokeinterface #57,  1           // InterfaceMethod java/util/Map.clear:()V
+3870:         51: goto          59
+3871:         54: astore_1
+3872:         55: aload_1
+3873:         56: invokevirtual #60                 // Method java/lang/Throwable.printStackTrace:()V
+3874:         59: return
+3875:       Exception table:
+3876:          from    to  target type
+3877:             19    31    34   Class java/lang/Throwable
+3878:             39    51    54   Class java/lang/Throwable
+3879: 
+3880:   static {};
+3881:     Code:
+3882:          0: ldc           #69                 // class net/minecraftforge/client/model/ModelLoader
+3883:          2: iconst_1
+3884:          3: anewarray     #71                 // class java/lang/String
+3885:          6: dup
+3886:          7: iconst_0
+3887:          8: ldc           #73                 // String loadingExceptions
+3888:         10: aastore
+3889:         11: invokestatic  #79                 // Method pl/asie/foamfix/util/MethodHandleHelper.findFieldGetter:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/invoke/MethodHandle;
+3890:         14: putstatic     #46                 // Field LOADING_EXCEPTIONS_GETTER:Ljava/lang/invoke/MethodHandle;
+3891:         17: ldc           #69                 // class net/minecraftforge/client/model/ModelLoader
+3892:         19: iconst_1
+3893:         20: anewarray     #71                 // class java/lang/String
+3894:         23: dup
+3895:         24: iconst_0
+3896:         25: ldc           #81                 // String stateModels
+3897:         27: aastore
+3898:         28: invokestatic  #79                 // Method pl/asie/foamfix/util/MethodHandleHelper.findFieldGetter:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/invoke/MethodHandle;
+3899:         31: putstatic     #62                 // Field STATE_MODELS_GETTER:Ljava/lang/invoke/MethodHandle;
+3900:         34: return
+3901: }
+
+=== audit.javap.txt:5109-5125 ===
+5109: Compiled from "PropertyValueMapper.java"
+5110: public class pl.asie.foamfix.common.PropertyValueMapper {
+5111:   private static final java.util.Comparator<? super net.minecraft.block.properties.IProperty<?>> COMPARATOR_BIT_FITNESS;
+5112: 
+5113:   private static final java.util.Map<net.minecraft.block.properties.IProperty<?>, pl.asie.foamfix.common.PropertyValueMapper$Entry> entryMap;
+5114: 
+5115:   private static final int MAX_BIT_POS;
+5116: 
+5117:   private final pl.asie.foamfix.common.PropertyValueMapper$Entry[] entryList;
+5118: 
+5119:   private final gnu.trove.map.TObjectIntMap<java.lang.String> entryPositionMap;
+5120: 
+5121:   private final net.minecraft.block.state.IBlockState[] stateMap;
+5122: 
+5123:   public pl.asie.foamfix.common.PropertyValueMapper(net.minecraft.block.state.BlockStateContainer);
+5124:     Code:
+5125:          0: aload_0
+
+=== audit.javap.txt:5753-5773 ===
+5753: 
+5754:   private static volatile byte[][] markers;
+5755: 
+5756:   private pl.asie.patchy.FoamFixFastPath();
+5757:     Code:
+5758:          0: aload_0
+5759:          1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+5760:          4: return
+5761: 
+5762:   public static boolean canSkip(com.google.common.collect.Table<?, ?, ?>, java.util.Map<?, ?>, java.util.Map<?, ?>, java.lang.String, byte[]);
+5763:     Code:
+5764:          0: aload         4
+5765:          2: ifnull        15
+5766:          5: aload_0
+5767:          6: aload_3
+5768:          7: invokeinterface #7,  2            // InterfaceMethod com/google/common/collect/Table.containsRow:(Ljava/lang/Object;)Z
+5769:         12: ifeq          17
+5770:         15: iconst_0
+5771:         16: ireturn
+5772:         17: aload_1
+5773:         18: invokeinterface #13,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+
+=== audit.javap.txt:5839-5892 ===
+5839:   public static synchronized void mutableOwnerAdded(java.lang.String);
+5840:     Code:
+5841:          0: aload_0
+5842:          1: ldc           #55                 // String BlockPos
+5843:          3: invokevirtual #57                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+5844:          6: ifne          18
+5845:          9: aload_0
+5846:         10: ldc           #62                 // String Vec3i
+5847:         12: invokevirtual #57                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+5848:         15: ifeq          19
+5849:         18: return
+5850:         19: aload_0
+5851:         20: invokestatic  #64                 // Method modifiedUtf8:(Ljava/lang/String;)[B
+5852:         23: astore_1
+5853:         24: getstatic     #47                 // Field markers:[[B
+5854:         27: astore_2
+5855:         28: aload_2
+5856:         29: arraylength
+5857:         30: istore_3
+5858:         31: iconst_0
+5859:         32: istore        4
+5860:         34: iload         4
+5861:         36: iload_3
+5862:         37: if_icmpge     62
+5863:         40: aload_2
+5864:         41: iload         4
+5865:         43: aaload
+5866:         44: astore        5
+5867:         46: aload         5
+5868:         48: aload_1
+5869:         49: invokestatic  #68                 // Method java/util/Arrays.equals:([B[B)Z
+5870:         52: ifeq          56
+5871:         55: return
+5872:         56: iinc          4, 1
+5873:         59: goto          34
+5874:         62: getstatic     #47                 // Field markers:[[B
+5875:         65: getstatic     #47                 // Field markers:[[B
+5876:         68: arraylength
+5877:         69: iconst_1
+5878:         70: iadd
+5879:         71: invokestatic  #73                 // Method java/util/Arrays.copyOf:([Ljava/lang/Object;I)[Ljava/lang/Object;
+5880:         74: checkcast     #77                 // class "[[B"
+5881:         77: astore_2
+5882:         78: aload_2
+5883:         79: getstatic     #47                 // Field markers:[[B
+5884:         82: arraylength
+5885:         83: aload_1
+5886:         84: aastore
+5887:         85: aload_2
+5888:         86: putstatic     #47                 // Field markers:[[B
+5889:         89: return
+5890: 
+5891:   private static byte[] ascii(java.lang.String);
+5892:     Code:
+
+=== audit.javap.txt:6222-6233 ===
+6222: }
+6223: Compiled from "BlockPosPatch.java"
+6224: public class pl.asie.foamfix.coremod.patches.BlockPosPatch {
+6225:   private static final com.google.common.collect.BiMap<java.lang.String, java.lang.String> mutableFieldSwaps;
+6226: 
+6227:   private static final java.util.HashSet<java.lang.String> mutableDeletedMethods;
+6228: 
+6229:   private static final java.util.HashSet<java.lang.String> mutableOwners;
+6230: 
+6231:   public pl.asie.foamfix.coremod.patches.BlockPosPatch();
+6232:     Code:
+6233:          0: aload_0

@@ -1,0 +1,132 @@
+Source JAR: instance\game\mods\soundsystemreloader-1.0.0.jar
+Class input: its_meow.soundsystemreloader.SoundSystemReloader
+Command options: javap -c -p -s
+
+Compiled from "SoundSystemReloader.java"
+public class its_meow.soundsystemreloader.SoundSystemReloader {
+  public static final java.lang.String MOD_ID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String VERSION;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String acceptedMCV;
+    descriptor: Ljava/lang/String;
+
+  public static final org.apache.logging.log4j.Logger LOGGER;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public static final net.minecraft.util.text.Style GREEN_STYLE;
+    descriptor: Lnet/minecraft/util/text/Style;
+
+  public static final net.minecraft.util.text.Style RED_STYLE;
+    descriptor: Lnet/minecraft/util/text/Style;
+
+  public its_meow.soundsystemreloader.SoundSystemReloader();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #48                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void keyPress(net.minecraftforge.fml.common.gameevent.InputEvent$KeyInputEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/InputEvent$KeyInputEvent;)V
+    Code:
+       0: bipush        61
+       2: invokestatic  #59                 // Method org/lwjgl/input/Keyboard.isKeyDown:(I)Z
+       5: ifeq          196
+       8: bipush        31
+      10: invokestatic  #59                 // Method org/lwjgl/input/Keyboard.isKeyDown:(I)Z
+      13: ifeq          196
+      16: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      19: invokevirtual #69                 // Method net/minecraft/client/Minecraft.func_147118_V:()Lnet/minecraft/client/audio/SoundHandler;
+      22: getfield      #75                 // Field net/minecraft/client/audio/SoundHandler.field_147694_f:Lnet/minecraft/client/audio/SoundManager;
+      25: getfield      #81                 // Field net/minecraft/client/audio/SoundManager.field_148617_f:Z
+      28: ifeq          81
+      31: getstatic     #83                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+      34: ldc           #85                 // String Captured F3+S: Reloading Sound System...
+      36: invokeinterface #91,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      41: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      44: getfield      #95                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+      47: new           #97                 // class net/minecraft/util/text/TextComponentString
+      50: dup
+      51: ldc           #99                 // String Reloading sound system
+      53: invokespecial #101                // Method net/minecraft/util/text/TextComponentString."<init>":(Ljava/lang/String;)V
+      56: getstatic     #103                // Field GREEN_STYLE:Lnet/minecraft/util/text/Style;
+      59: invokevirtual #107                // Method net/minecraft/util/text/TextComponentString.func_150255_a:(Lnet/minecraft/util/text/Style;)Lnet/minecraft/util/text/ITextComponent;
+      62: iconst_1
+      63: invokevirtual #113                // Method net/minecraft/client/entity/EntityPlayerSP.func_146105_b:(Lnet/minecraft/util/text/ITextComponent;Z)V
+      66: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      69: invokevirtual #69                 // Method net/minecraft/client/Minecraft.func_147118_V:()Lnet/minecraft/client/audio/SoundHandler;
+      72: getfield      #75                 // Field net/minecraft/client/audio/SoundHandler.field_147694_f:Lnet/minecraft/client/audio/SoundManager;
+      75: invokevirtual #116                // Method net/minecraft/client/audio/SoundManager.func_148596_a:()V
+      78: goto          106
+      81: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      84: getfield      #95                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+      87: new           #97                 // class net/minecraft/util/text/TextComponentString
+      90: dup
+      91: ldc           #118                // String Unable to reload sound system, it is not loaded
+      93: invokespecial #101                // Method net/minecraft/util/text/TextComponentString."<init>":(Ljava/lang/String;)V
+      96: getstatic     #120                // Field RED_STYLE:Lnet/minecraft/util/text/Style;
+      99: invokevirtual #107                // Method net/minecraft/util/text/TextComponentString.func_150255_a:(Lnet/minecraft/util/text/Style;)Lnet/minecraft/util/text/ITextComponent;
+     102: iconst_1
+     103: invokevirtual #113                // Method net/minecraft/client/entity/EntityPlayerSP.func_146105_b:(Lnet/minecraft/util/text/ITextComponent;Z)V
+     106: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+     109: getfield      #124                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     112: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+     115: getfield      #124                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     118: getfield      #129                // Field net/minecraft/client/settings/GameSettings.field_74330_P:Z
+     121: ifne          128
+     124: iconst_1
+     125: goto          129
+     128: iconst_0
+     129: putfield      #129                // Field net/minecraft/client/settings/GameSettings.field_74330_P:Z
+     132: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+     135: getfield      #124                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     138: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+     141: getfield      #124                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     144: getfield      #129                // Field net/minecraft/client/settings/GameSettings.field_74330_P:Z
+     147: ifeq          160
+     150: invokestatic  #135                // Method net/minecraft/client/gui/GuiScreen.func_146272_n:()Z
+     153: ifeq          160
+     156: iconst_1
+     157: goto          161
+     160: iconst_0
+     161: putfield      #138                // Field net/minecraft/client/settings/GameSettings.field_74329_Q:Z
+     164: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+     167: getfield      #124                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     170: invokestatic  #65                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+     173: getfield      #124                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     176: getfield      #129                // Field net/minecraft/client/settings/GameSettings.field_74330_P:Z
+     179: ifeq          192
+     182: invokestatic  #141                // Method net/minecraft/client/gui/GuiScreen.func_175283_s:()Z
+     185: ifeq          192
+     188: iconst_1
+     189: goto          193
+     192: iconst_0
+     193: putfield      #144                // Field net/minecraft/client/settings/GameSettings.field_181657_aC:Z
+     196: return
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: ldc           #33                 // String soundsystemreloader
+       2: invokestatic  #153                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+       5: putstatic     #83                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+       8: new           #155                // class net/minecraft/util/text/Style
+      11: dup
+      12: invokespecial #156                // Method net/minecraft/util/text/Style."<init>":()V
+      15: getstatic     #162                // Field net/minecraft/util/text/TextFormatting.GREEN:Lnet/minecraft/util/text/TextFormatting;
+      18: invokevirtual #166                // Method net/minecraft/util/text/Style.func_150238_a:(Lnet/minecraft/util/text/TextFormatting;)Lnet/minecraft/util/text/Style;
+      21: putstatic     #103                // Field GREEN_STYLE:Lnet/minecraft/util/text/Style;
+      24: new           #155                // class net/minecraft/util/text/Style
+      27: dup
+      28: invokespecial #156                // Method net/minecraft/util/text/Style."<init>":()V
+      31: getstatic     #169                // Field net/minecraft/util/text/TextFormatting.RED:Lnet/minecraft/util/text/TextFormatting;
+      34: invokevirtual #166                // Method net/minecraft/util/text/Style.func_150238_a:(Lnet/minecraft/util/text/TextFormatting;)Lnet/minecraft/util/text/Style;
+      37: putstatic     #120                // Field RED_STYLE:Lnet/minecraft/util/text/Style;
+      40: return
+}

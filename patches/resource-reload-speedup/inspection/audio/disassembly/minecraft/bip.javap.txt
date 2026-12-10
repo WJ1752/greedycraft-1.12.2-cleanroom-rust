@@ -1,0 +1,2238 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: bip
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class bip implements ceq {
+  private static final nf[] c;
+    descriptor: [Lnf;
+
+  private final int[] d;
+    descriptor: [I
+
+  public int a;
+    descriptor: I
+
+  public java.util.Random b;
+    descriptor: Ljava/util/Random;
+
+  private final byte[] e;
+    descriptor: [B
+
+  private final int[] f;
+    descriptor: [I
+
+  private final nf g;
+    descriptor: Lnf;
+
+  private final cdr h;
+    descriptor: Lcdr;
+
+  private float i;
+    descriptor: F
+
+  private float j;
+    descriptor: F
+
+  private boolean k;
+    descriptor: Z
+
+  private boolean l;
+    descriptor: Z
+
+  private float m;
+    descriptor: F
+
+  private float n;
+    descriptor: F
+
+  private float o;
+    descriptor: F
+
+  private float p;
+    descriptor: F
+
+  private int q;
+    descriptor: I
+
+  private boolean r;
+    descriptor: Z
+
+  private boolean s;
+    descriptor: Z
+
+  private boolean t;
+    descriptor: Z
+
+  private boolean u;
+    descriptor: Z
+
+  private boolean v;
+    descriptor: Z
+
+  public bip(bid, nf, cdr, boolean);
+    descriptor: (Lbid;Lnf;Lcdr;Z)V
+    Code:
+       0: aload_0
+       1: invokespecial #43                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: sipush        256
+       8: newarray       int
+      10: putfield      #45                 // Field d:[I
+      13: aload_0
+      14: bipush        9
+      16: putfield      #47                 // Field a:I
+      19: aload_0
+      20: new           #49                 // class java/util/Random
+      23: dup
+      24: invokespecial #50                 // Method java/util/Random."<init>":()V
+      27: putfield      #52                 // Field b:Ljava/util/Random;
+      30: aload_0
+      31: ldc           #53                 // int 65536
+      33: newarray       byte
+      35: putfield      #55                 // Field e:[B
+      38: aload_0
+      39: bipush        32
+      41: newarray       int
+      43: putfield      #57                 // Field f:[I
+      46: aload_0
+      47: aload_2
+      48: putfield      #59                 // Field g:Lnf;
+      51: aload_0
+      52: aload_3
+      53: putfield      #61                 // Field h:Lcdr;
+      56: aload_0
+      57: iload         4
+      59: putfield      #63                 // Field k:Z
+      62: aload_3
+      63: aload_0
+      64: getfield      #59                 // Field g:Lnf;
+      67: invokevirtual #68                 // Method cdr.a:(Lnf;)V
+      70: iconst_0
+      71: istore        5
+      73: iload         5
+      75: bipush        32
+      77: if_icmpge     283
+      80: iload         5
+      82: iconst_3
+      83: ishr
+      84: iconst_1
+      85: iand
+      86: bipush        85
+      88: imul
+      89: istore        6
+      91: iload         5
+      93: iconst_2
+      94: ishr
+      95: iconst_1
+      96: iand
+      97: sipush        170
+     100: imul
+     101: iload         6
+     103: iadd
+     104: istore        7
+     106: iload         5
+     108: iconst_1
+     109: ishr
+     110: iconst_1
+     111: iand
+     112: sipush        170
+     115: imul
+     116: iload         6
+     118: iadd
+     119: istore        8
+     121: iload         5
+     123: iconst_0
+     124: ishr
+     125: iconst_1
+     126: iand
+     127: sipush        170
+     130: imul
+     131: iload         6
+     133: iadd
+     134: istore        9
+     136: iload         5
+     138: bipush        6
+     140: if_icmpne     146
+     143: iinc          7, 85
+     146: aload_1
+     147: getfield      #72                 // Field bid.g:Z
+     150: ifeq          219
+     153: iload         7
+     155: bipush        30
+     157: imul
+     158: iload         8
+     160: bipush        59
+     162: imul
+     163: iadd
+     164: iload         9
+     166: bipush        11
+     168: imul
+     169: iadd
+     170: bipush        100
+     172: idiv
+     173: istore        10
+     175: iload         7
+     177: bipush        30
+     179: imul
+     180: iload         8
+     182: bipush        70
+     184: imul
+     185: iadd
+     186: bipush        100
+     188: idiv
+     189: istore        11
+     191: iload         7
+     193: bipush        30
+     195: imul
+     196: iload         9
+     198: bipush        70
+     200: imul
+     201: iadd
+     202: bipush        100
+     204: idiv
+     205: istore        12
+     207: iload         10
+     209: istore        7
+     211: iload         11
+     213: istore        8
+     215: iload         12
+     217: istore        9
+     219: iload         5
+     221: bipush        16
+     223: if_icmplt     244
+     226: iload         7
+     228: iconst_4
+     229: idiv
+     230: istore        7
+     232: iload         8
+     234: iconst_4
+     235: idiv
+     236: istore        8
+     238: iload         9
+     240: iconst_4
+     241: idiv
+     242: istore        9
+     244: aload_0
+     245: getfield      #57                 // Field f:[I
+     248: iload         5
+     250: iload         7
+     252: sipush        255
+     255: iand
+     256: bipush        16
+     258: ishl
+     259: iload         8
+     261: sipush        255
+     264: iand
+     265: bipush        8
+     267: ishl
+     268: ior
+     269: iload         9
+     271: sipush        255
+     274: iand
+     275: ior
+     276: iastore
+     277: iinc          5, 1
+     280: goto          73
+     283: aload_0
+     284: invokespecial #74                 // Method d:()V
+     287: return
+
+  public void a(cep);
+    descriptor: (Lcep;)V
+    Code:
+       0: aload_0
+       1: invokespecial #81                 // Method c:()V
+       4: aload_0
+       5: invokespecial #74                 // Method d:()V
+       8: return
+
+  private void c();
+    descriptor: ()V
+    Code:
+       0: aconst_null
+       1: astore_2
+       2: invokestatic  #90                 // Method bib.z:()Lbib;
+       5: invokevirtual #94                 // Method bib.O:()Lcep;
+       8: aload_0
+       9: getfield      #59                 // Field g:Lnf;
+      12: invokeinterface #99,  2           // InterfaceMethod cep.a:(Lnf;)Lceo;
+      17: astore_2
+      18: aload_2
+      19: invokeinterface #104,  1          // InterfaceMethod ceo.b:()Ljava/io/InputStream;
+      24: invokestatic  #109                // Method cdt.a:(Ljava/io/InputStream;)Ljava/awt/image/BufferedImage;
+      27: astore_1
+      28: aload_2
+      29: invokestatic  #115                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      32: goto          54
+      35: astore_3
+      36: new           #117                // class java/lang/RuntimeException
+      39: dup
+      40: aload_3
+      41: invokespecial #120                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+      44: athrow
+      45: astore        4
+      47: aload_2
+      48: invokestatic  #115                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      51: aload         4
+      53: athrow
+      54: aload_1
+      55: invokevirtual #128                // Method java/awt/image/BufferedImage.getWidth:()I
+      58: istore_3
+      59: aload_1
+      60: invokevirtual #131                // Method java/awt/image/BufferedImage.getHeight:()I
+      63: istore        4
+      65: iload_3
+      66: iload         4
+      68: imul
+      69: newarray       int
+      71: astore        5
+      73: aload_1
+      74: iconst_0
+      75: iconst_0
+      76: iload_3
+      77: iload         4
+      79: aload         5
+      81: iconst_0
+      82: iload_3
+      83: invokevirtual #135                // Method java/awt/image/BufferedImage.getRGB:(IIII[III)[I
+      86: pop
+      87: iload         4
+      89: bipush        16
+      91: idiv
+      92: istore        6
+      94: iload_3
+      95: bipush        16
+      97: idiv
+      98: istore        7
+     100: iconst_1
+     101: istore        8
+     103: ldc           #136                // float 8.0f
+     105: iload         7
+     107: i2f
+     108: fdiv
+     109: fstore        9
+     111: iconst_0
+     112: istore        10
+     114: iload         10
+     116: sipush        256
+     119: if_icmpge     273
+     122: iload         10
+     124: bipush        16
+     126: irem
+     127: istore        11
+     129: iload         10
+     131: bipush        16
+     133: idiv
+     134: istore        12
+     136: iload         10
+     138: bipush        32
+     140: if_icmpne     151
+     143: aload_0
+     144: getfield      #45                 // Field d:[I
+     147: iload         10
+     149: iconst_4
+     150: iastore
+     151: iload         7
+     153: iconst_1
+     154: isub
+     155: istore        13
+     157: iload         13
+     159: iflt          243
+     162: iload         11
+     164: iload         7
+     166: imul
+     167: iload         13
+     169: iadd
+     170: istore        14
+     172: iconst_1
+     173: istore        15
+     175: iconst_0
+     176: istore        16
+     178: iload         16
+     180: iload         6
+     182: if_icmpge     229
+     185: iload         15
+     187: ifeq          229
+     190: iload         12
+     192: iload         7
+     194: imul
+     195: iload         16
+     197: iadd
+     198: iload_3
+     199: imul
+     200: istore        17
+     202: aload         5
+     204: iload         14
+     206: iload         17
+     208: iadd
+     209: iaload
+     210: bipush        24
+     212: ishr
+     213: sipush        255
+     216: iand
+     217: ifeq          223
+     220: iconst_0
+     221: istore        15
+     223: iinc          16, 1
+     226: goto          178
+     229: iload         15
+     231: ifne          237
+     234: goto          243
+     237: iinc          13, -1
+     240: goto          157
+     243: iinc          13, 1
+     246: aload_0
+     247: getfield      #45                 // Field d:[I
+     250: iload         10
+     252: ldc2_w        #138                // double 0.5d
+     255: iload         13
+     257: i2f
+     258: fload         9
+     260: fmul
+     261: f2d
+     262: dadd
+     263: d2i
+     264: iconst_1
+     265: iadd
+     266: iastore
+     267: iinc          10, 1
+     270: goto          114
+     273: return
+    Exception table:
+       from    to  target type
+           2    28    35   Class java/io/IOException
+           2    28    45   any
+          35    47    45   any
+
+  private void d();
+    descriptor: ()V
+    Code:
+       0: aconst_null
+       1: astore_1
+       2: invokestatic  #90                 // Method bib.z:()Lbib;
+       5: invokevirtual #94                 // Method bib.O:()Lcep;
+       8: new           #144                // class nf
+      11: dup
+      12: ldc           #146                // String font/glyph_sizes.bin
+      14: invokespecial #149                // Method nf."<init>":(Ljava/lang/String;)V
+      17: invokeinterface #99,  2           // InterfaceMethod cep.a:(Lnf;)Lceo;
+      22: astore_1
+      23: aload_1
+      24: invokeinterface #104,  1          // InterfaceMethod ceo.b:()Ljava/io/InputStream;
+      29: aload_0
+      30: getfield      #55                 // Field e:[B
+      33: invokevirtual #155                // Method java/io/InputStream.read:([B)I
+      36: pop
+      37: aload_1
+      38: invokestatic  #115                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      41: goto          61
+      44: astore_2
+      45: new           #117                // class java/lang/RuntimeException
+      48: dup
+      49: aload_2
+      50: invokespecial #120                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+      53: athrow
+      54: astore_3
+      55: aload_1
+      56: invokestatic  #115                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+      59: aload_3
+      60: athrow
+      61: return
+    Exception table:
+       from    to  target type
+           2    37    44   Class java/io/IOException
+           2    37    54   any
+          44    55    54   any
+
+  private float a(char, boolean);
+    descriptor: (CZ)F
+    Code:
+       0: iload_1
+       1: bipush        32
+       3: if_icmpne     9
+       6: ldc           #157                // float 4.0f
+       8: freturn
+       9: ldc           #159                // String ÀÁÂÈÊËÍÓÔÕÚßãõğİıŒœŞşŴŵžȇ\u0000\u0000\u0000\u0000\u0000\u0000\u0000 !\"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u0000ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αβΓπΣσμτΦΘΩδ∞∅∈∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■\u0000
+      11: iload_1
+      12: invokevirtual #165                // Method java/lang/String.indexOf:(I)I
+      15: istore_3
+      16: iload_3
+      17: iconst_m1
+      18: if_icmpeq     35
+      21: aload_0
+      22: getfield      #63                 // Field k:Z
+      25: ifne          35
+      28: aload_0
+      29: iload_3
+      30: iload_2
+      31: invokespecial #168                // Method a:(IZ)F
+      34: freturn
+      35: aload_0
+      36: iload_1
+      37: iload_2
+      38: invokespecial #170                // Method b:(CZ)F
+      41: freturn
+
+  private float a(int, boolean);
+    descriptor: (IZ)F
+    Code:
+       0: iload_1
+       1: bipush        16
+       3: irem
+       4: bipush        8
+       6: imul
+       7: istore_3
+       8: iload_1
+       9: bipush        16
+      11: idiv
+      12: bipush        8
+      14: imul
+      15: istore        4
+      17: iload_2
+      18: ifeq          25
+      21: iconst_1
+      22: goto          26
+      25: iconst_0
+      26: istore        5
+      28: aload_0
+      29: getfield      #61                 // Field h:Lcdr;
+      32: aload_0
+      33: getfield      #59                 // Field g:Lnf;
+      36: invokevirtual #68                 // Method cdr.a:(Lnf;)V
+      39: aload_0
+      40: getfield      #45                 // Field d:[I
+      43: iload_1
+      44: iaload
+      45: istore        6
+      47: iload         6
+      49: i2f
+      50: ldc           #172                // float 0.01f
+      52: fsub
+      53: fstore        7
+      55: iconst_5
+      56: invokestatic  #177                // Method bus.r:(I)V
+      59: iload_3
+      60: i2f
+      61: ldc           #178                // float 128.0f
+      63: fdiv
+      64: iload         4
+      66: i2f
+      67: ldc           #178                // float 128.0f
+      69: fdiv
+      70: invokestatic  #181                // Method bus.b:(FF)V
+      73: aload_0
+      74: getfield      #183                // Field i:F
+      77: iload         5
+      79: i2f
+      80: fadd
+      81: aload_0
+      82: getfield      #185                // Field j:F
+      85: fconst_0
+      86: invokestatic  #188                // Method bus.e:(FFF)V
+      89: iload_3
+      90: i2f
+      91: ldc           #178                // float 128.0f
+      93: fdiv
+      94: iload         4
+      96: i2f
+      97: ldc           #189                // float 7.99f
+      99: fadd
+     100: ldc           #178                // float 128.0f
+     102: fdiv
+     103: invokestatic  #181                // Method bus.b:(FF)V
+     106: aload_0
+     107: getfield      #183                // Field i:F
+     110: iload         5
+     112: i2f
+     113: fsub
+     114: aload_0
+     115: getfield      #185                // Field j:F
+     118: ldc           #189                // float 7.99f
+     120: fadd
+     121: fconst_0
+     122: invokestatic  #188                // Method bus.e:(FFF)V
+     125: iload_3
+     126: i2f
+     127: fload         7
+     129: fadd
+     130: fconst_1
+     131: fsub
+     132: ldc           #178                // float 128.0f
+     134: fdiv
+     135: iload         4
+     137: i2f
+     138: ldc           #178                // float 128.0f
+     140: fdiv
+     141: invokestatic  #181                // Method bus.b:(FF)V
+     144: aload_0
+     145: getfield      #183                // Field i:F
+     148: fload         7
+     150: fadd
+     151: fconst_1
+     152: fsub
+     153: iload         5
+     155: i2f
+     156: fadd
+     157: aload_0
+     158: getfield      #185                // Field j:F
+     161: fconst_0
+     162: invokestatic  #188                // Method bus.e:(FFF)V
+     165: iload_3
+     166: i2f
+     167: fload         7
+     169: fadd
+     170: fconst_1
+     171: fsub
+     172: ldc           #178                // float 128.0f
+     174: fdiv
+     175: iload         4
+     177: i2f
+     178: ldc           #189                // float 7.99f
+     180: fadd
+     181: ldc           #178                // float 128.0f
+     183: fdiv
+     184: invokestatic  #181                // Method bus.b:(FF)V
+     187: aload_0
+     188: getfield      #183                // Field i:F
+     191: fload         7
+     193: fadd
+     194: fconst_1
+     195: fsub
+     196: iload         5
+     198: i2f
+     199: fsub
+     200: aload_0
+     201: getfield      #185                // Field j:F
+     204: ldc           #189                // float 7.99f
+     206: fadd
+     207: fconst_0
+     208: invokestatic  #188                // Method bus.e:(FFF)V
+     211: invokestatic  #192                // Method bus.J:()V
+     214: iload         6
+     216: i2f
+     217: freturn
+
+  private nf a(int);
+    descriptor: (I)Lnf;
+    Code:
+       0: getstatic     #195                // Field c:[Lnf;
+       3: iload_1
+       4: aaload
+       5: ifnonnull     36
+       8: getstatic     #195                // Field c:[Lnf;
+      11: iload_1
+      12: new           #144                // class nf
+      15: dup
+      16: ldc           #197                // String textures/font/unicode_page_%02x.png
+      18: iconst_1
+      19: anewarray     #4                  // class java/lang/Object
+      22: dup
+      23: iconst_0
+      24: iload_1
+      25: invokestatic  #203                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      28: aastore
+      29: invokestatic  #207                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      32: invokespecial #149                // Method nf."<init>":(Ljava/lang/String;)V
+      35: aastore
+      36: getstatic     #195                // Field c:[Lnf;
+      39: iload_1
+      40: aaload
+      41: areturn
+
+  private void b(int);
+    descriptor: (I)V
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field h:Lcdr;
+       4: aload_0
+       5: iload_1
+       6: invokespecial #209                // Method a:(I)Lnf;
+       9: invokevirtual #68                 // Method cdr.a:(Lnf;)V
+      12: return
+
+  private float b(char, boolean);
+    descriptor: (CZ)F
+    Code:
+       0: aload_0
+       1: getfield      #55                 // Field e:[B
+       4: iload_1
+       5: baload
+       6: sipush        255
+       9: iand
+      10: istore_3
+      11: iload_3
+      12: ifne          17
+      15: fconst_0
+      16: freturn
+      17: iload_1
+      18: sipush        256
+      21: idiv
+      22: istore        4
+      24: aload_0
+      25: iload         4
+      27: invokespecial #211                // Method b:(I)V
+      30: iload_3
+      31: iconst_4
+      32: iushr
+      33: istore        5
+      35: iload_3
+      36: bipush        15
+      38: iand
+      39: istore        6
+      41: iload         5
+      43: i2f
+      44: fstore        7
+      46: iload         6
+      48: iconst_1
+      49: iadd
+      50: i2f
+      51: fstore        8
+      53: iload_1
+      54: bipush        16
+      56: irem
+      57: bipush        16
+      59: imul
+      60: i2f
+      61: fload         7
+      63: fadd
+      64: fstore        9
+      66: iload_1
+      67: sipush        255
+      70: iand
+      71: bipush        16
+      73: idiv
+      74: bipush        16
+      76: imul
+      77: i2f
+      78: fstore        10
+      80: fload         8
+      82: fload         7
+      84: fsub
+      85: ldc           #212                // float 0.02f
+      87: fsub
+      88: fstore        11
+      90: iload_2
+      91: ifeq          98
+      94: fconst_1
+      95: goto          99
+      98: fconst_0
+      99: fstore        12
+     101: iconst_5
+     102: invokestatic  #177                // Method bus.r:(I)V
+     105: fload         9
+     107: ldc           #213                // float 256.0f
+     109: fdiv
+     110: fload         10
+     112: ldc           #213                // float 256.0f
+     114: fdiv
+     115: invokestatic  #181                // Method bus.b:(FF)V
+     118: aload_0
+     119: getfield      #183                // Field i:F
+     122: fload         12
+     124: fadd
+     125: aload_0
+     126: getfield      #185                // Field j:F
+     129: fconst_0
+     130: invokestatic  #188                // Method bus.e:(FFF)V
+     133: fload         9
+     135: ldc           #213                // float 256.0f
+     137: fdiv
+     138: fload         10
+     140: ldc           #214                // float 15.98f
+     142: fadd
+     143: ldc           #213                // float 256.0f
+     145: fdiv
+     146: invokestatic  #181                // Method bus.b:(FF)V
+     149: aload_0
+     150: getfield      #183                // Field i:F
+     153: fload         12
+     155: fsub
+     156: aload_0
+     157: getfield      #185                // Field j:F
+     160: ldc           #189                // float 7.99f
+     162: fadd
+     163: fconst_0
+     164: invokestatic  #188                // Method bus.e:(FFF)V
+     167: fload         9
+     169: fload         11
+     171: fadd
+     172: ldc           #213                // float 256.0f
+     174: fdiv
+     175: fload         10
+     177: ldc           #213                // float 256.0f
+     179: fdiv
+     180: invokestatic  #181                // Method bus.b:(FF)V
+     183: aload_0
+     184: getfield      #183                // Field i:F
+     187: fload         11
+     189: fconst_2
+     190: fdiv
+     191: fadd
+     192: fload         12
+     194: fadd
+     195: aload_0
+     196: getfield      #185                // Field j:F
+     199: fconst_0
+     200: invokestatic  #188                // Method bus.e:(FFF)V
+     203: fload         9
+     205: fload         11
+     207: fadd
+     208: ldc           #213                // float 256.0f
+     210: fdiv
+     211: fload         10
+     213: ldc           #214                // float 15.98f
+     215: fadd
+     216: ldc           #213                // float 256.0f
+     218: fdiv
+     219: invokestatic  #181                // Method bus.b:(FF)V
+     222: aload_0
+     223: getfield      #183                // Field i:F
+     226: fload         11
+     228: fconst_2
+     229: fdiv
+     230: fadd
+     231: fload         12
+     233: fsub
+     234: aload_0
+     235: getfield      #185                // Field j:F
+     238: ldc           #189                // float 7.99f
+     240: fadd
+     241: fconst_0
+     242: invokestatic  #188                // Method bus.e:(FFF)V
+     245: invokestatic  #192                // Method bus.J:()V
+     248: fload         8
+     250: fload         7
+     252: fsub
+     253: fconst_2
+     254: fdiv
+     255: fconst_1
+     256: fadd
+     257: freturn
+
+  public int a(java.lang.String, float, float, int);
+    descriptor: (Ljava/lang/String;FFI)I
+    Code:
+       0: aload_0
+       1: aload_1
+       2: fload_2
+       3: fload_3
+       4: iload         4
+       6: iconst_1
+       7: invokevirtual #218                // Method a:(Ljava/lang/String;FFIZ)I
+      10: ireturn
+
+  public int a(java.lang.String, int, int, int);
+    descriptor: (Ljava/lang/String;III)I
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: i2f
+       4: iload_3
+       5: i2f
+       6: iload         4
+       8: iconst_0
+       9: invokevirtual #218                // Method a:(Ljava/lang/String;FFIZ)I
+      12: ireturn
+
+  public int a(java.lang.String, float, float, int, boolean);
+    descriptor: (Ljava/lang/String;FFIZ)I
+    Code:
+       0: invokestatic  #222                // Method bus.e:()V
+       3: aload_0
+       4: invokespecial #223                // Method e:()V
+       7: iload         5
+       9: ifeq          48
+      12: aload_0
+      13: aload_1
+      14: fload_2
+      15: fconst_1
+      16: fadd
+      17: fload_3
+      18: fconst_1
+      19: fadd
+      20: iload         4
+      22: iconst_1
+      23: invokespecial #225                // Method b:(Ljava/lang/String;FFIZ)I
+      26: istore        6
+      28: iload         6
+      30: aload_0
+      31: aload_1
+      32: fload_2
+      33: fload_3
+      34: iload         4
+      36: iconst_0
+      37: invokespecial #225                // Method b:(Ljava/lang/String;FFIZ)I
+      40: invokestatic  #231                // Method java/lang/Math.max:(II)I
+      43: istore        6
+      45: goto          60
+      48: aload_0
+      49: aload_1
+      50: fload_2
+      51: fload_3
+      52: iload         4
+      54: iconst_0
+      55: invokespecial #225                // Method b:(Ljava/lang/String;FFIZ)I
+      58: istore        6
+      60: iload         6
+      62: ireturn
+
+  private java.lang.String c(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: new           #236                // class com/ibm/icu/text/Bidi
+       3: dup
+       4: new           #238                // class com/ibm/icu/text/ArabicShaping
+       7: dup
+       8: bipush        8
+      10: invokespecial #240                // Method com/ibm/icu/text/ArabicShaping."<init>":(I)V
+      13: aload_1
+      14: invokevirtual #243                // Method com/ibm/icu/text/ArabicShaping.shape:(Ljava/lang/String;)Ljava/lang/String;
+      17: bipush        127
+      19: invokespecial #246                // Method com/ibm/icu/text/Bidi."<init>":(Ljava/lang/String;I)V
+      22: astore_2
+      23: aload_2
+      24: iconst_0
+      25: invokevirtual #249                // Method com/ibm/icu/text/Bidi.setReorderingMode:(I)V
+      28: aload_2
+      29: iconst_2
+      30: invokevirtual #253                // Method com/ibm/icu/text/Bidi.writeReordered:(I)Ljava/lang/String;
+      33: areturn
+      34: astore_2
+      35: aload_1
+      36: areturn
+    Exception table:
+       from    to  target type
+           0    33    34   Class com/ibm/icu/text/ArabicShapingException
+
+  private void e();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: putfield      #256                // Field r:Z
+       5: aload_0
+       6: iconst_0
+       7: putfield      #258                // Field s:Z
+      10: aload_0
+      11: iconst_0
+      12: putfield      #260                // Field t:Z
+      15: aload_0
+      16: iconst_0
+      17: putfield      #262                // Field u:Z
+      20: aload_0
+      21: iconst_0
+      22: putfield      #264                // Field v:Z
+      25: return
+
+  private void a(java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Z)V
+    Code:
+       0: iconst_0
+       1: istore_3
+       2: iload_3
+       3: aload_1
+       4: invokevirtual #268                // Method java/lang/String.length:()I
+       7: if_icmpge     938
+      10: aload_1
+      11: iload_3
+      12: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      15: istore        4
+      17: iload         4
+      19: sipush        167
+      22: if_icmpne     310
+      25: iload_3
+      26: iconst_1
+      27: iadd
+      28: aload_1
+      29: invokevirtual #268                // Method java/lang/String.length:()I
+      32: if_icmpge     310
+      35: ldc_w         #274                // String 0123456789abcdefklmnor
+      38: aload_1
+      39: iload_3
+      40: iconst_1
+      41: iadd
+      42: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      45: invokestatic  #277                // Method java/lang/String.valueOf:(C)Ljava/lang/String;
+      48: getstatic     #283                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      51: invokevirtual #287                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      54: iconst_0
+      55: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      58: invokevirtual #165                // Method java/lang/String.indexOf:(I)I
+      61: istore        5
+      63: iload         5
+      65: bipush        16
+      67: if_icmpge     178
+      70: aload_0
+      71: iconst_0
+      72: putfield      #256                // Field r:Z
+      75: aload_0
+      76: iconst_0
+      77: putfield      #258                // Field s:Z
+      80: aload_0
+      81: iconst_0
+      82: putfield      #264                // Field v:Z
+      85: aload_0
+      86: iconst_0
+      87: putfield      #262                // Field u:Z
+      90: aload_0
+      91: iconst_0
+      92: putfield      #260                // Field t:Z
+      95: iload         5
+      97: iflt          107
+     100: iload         5
+     102: bipush        15
+     104: if_icmple     111
+     107: bipush        15
+     109: istore        5
+     111: iload_2
+     112: ifeq          118
+     115: iinc          5, 16
+     118: aload_0
+     119: getfield      #57                 // Field f:[I
+     122: iload         5
+     124: iaload
+     125: istore        6
+     127: aload_0
+     128: iload         6
+     130: putfield      #289                // Field q:I
+     133: iload         6
+     135: bipush        16
+     137: ishr
+     138: i2f
+     139: ldc_w         #290                // float 255.0f
+     142: fdiv
+     143: iload         6
+     145: bipush        8
+     147: ishr
+     148: sipush        255
+     151: iand
+     152: i2f
+     153: ldc_w         #290                // float 255.0f
+     156: fdiv
+     157: iload         6
+     159: sipush        255
+     162: iand
+     163: i2f
+     164: ldc_w         #290                // float 255.0f
+     167: fdiv
+     168: aload_0
+     169: getfield      #292                // Field p:F
+     172: invokestatic  #295                // Method bus.c:(FFFF)V
+     175: goto          304
+     178: iload         5
+     180: bipush        16
+     182: if_icmpne     193
+     185: aload_0
+     186: iconst_1
+     187: putfield      #256                // Field r:Z
+     190: goto          304
+     193: iload         5
+     195: bipush        17
+     197: if_icmpne     208
+     200: aload_0
+     201: iconst_1
+     202: putfield      #258                // Field s:Z
+     205: goto          304
+     208: iload         5
+     210: bipush        18
+     212: if_icmpne     223
+     215: aload_0
+     216: iconst_1
+     217: putfield      #264                // Field v:Z
+     220: goto          304
+     223: iload         5
+     225: bipush        19
+     227: if_icmpne     238
+     230: aload_0
+     231: iconst_1
+     232: putfield      #262                // Field u:Z
+     235: goto          304
+     238: iload         5
+     240: bipush        20
+     242: if_icmpne     253
+     245: aload_0
+     246: iconst_1
+     247: putfield      #260                // Field t:Z
+     250: goto          304
+     253: iload         5
+     255: bipush        21
+     257: if_icmpne     304
+     260: aload_0
+     261: iconst_0
+     262: putfield      #256                // Field r:Z
+     265: aload_0
+     266: iconst_0
+     267: putfield      #258                // Field s:Z
+     270: aload_0
+     271: iconst_0
+     272: putfield      #264                // Field v:Z
+     275: aload_0
+     276: iconst_0
+     277: putfield      #262                // Field u:Z
+     280: aload_0
+     281: iconst_0
+     282: putfield      #260                // Field t:Z
+     285: aload_0
+     286: getfield      #297                // Field m:F
+     289: aload_0
+     290: getfield      #299                // Field n:F
+     293: aload_0
+     294: getfield      #301                // Field o:F
+     297: aload_0
+     298: getfield      #292                // Field p:F
+     301: invokestatic  #295                // Method bus.c:(FFFF)V
+     304: iinc          3, 1
+     307: goto          932
+     310: ldc           #159                // String ÀÁÂÈÊËÍÓÔÕÚßãõğİıŒœŞşŴŵžȇ\u0000\u0000\u0000\u0000\u0000\u0000\u0000 !\"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u0000ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αβΓπΣσμτΦΘΩδ∞∅∈∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■\u0000
+     312: iload         4
+     314: invokevirtual #165                // Method java/lang/String.indexOf:(I)I
+     317: istore        5
+     319: aload_0
+     320: getfield      #256                // Field r:Z
+     323: ifeq          378
+     326: iload         5
+     328: iconst_m1
+     329: if_icmpeq     378
+     332: aload_0
+     333: iload         4
+     335: invokevirtual #304                // Method a:(C)I
+     338: istore        6
+     340: aload_0
+     341: getfield      #52                 // Field b:Ljava/util/Random;
+     344: ldc           #159                // String ÀÁÂÈÊËÍÓÔÕÚßãõğİıŒœŞşŴŵžȇ\u0000\u0000\u0000\u0000\u0000\u0000\u0000 !\"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u0000ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αβΓπΣσμτΦΘΩδ∞∅∈∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■\u0000
+     346: invokevirtual #268                // Method java/lang/String.length:()I
+     349: invokevirtual #307                // Method java/util/Random.nextInt:(I)I
+     352: istore        5
+     354: ldc           #159                // String ÀÁÂÈÊËÍÓÔÕÚßãõğİıŒœŞşŴŵžȇ\u0000\u0000\u0000\u0000\u0000\u0000\u0000 !\"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u0000ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αβΓπΣσμτΦΘΩδ∞∅∈∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■\u0000
+     356: iload         5
+     358: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+     361: istore        7
+     363: iload         6
+     365: aload_0
+     366: iload         7
+     368: invokevirtual #304                // Method a:(C)I
+     371: if_icmpne     340
+     374: iload         7
+     376: istore        4
+     378: aload_0
+     379: getfield      #63                 // Field k:Z
+     382: ifeq          391
+     385: ldc_w         #308                // float 0.5f
+     388: goto          392
+     391: fconst_1
+     392: fstore        6
+     394: iload         4
+     396: ifeq          412
+     399: iload         5
+     401: iconst_m1
+     402: if_icmpeq     412
+     405: aload_0
+     406: getfield      #63                 // Field k:Z
+     409: ifeq          420
+     412: iload_2
+     413: ifeq          420
+     416: iconst_1
+     417: goto          421
+     420: iconst_0
+     421: istore        7
+     423: iload         7
+     425: ifeq          450
+     428: aload_0
+     429: dup
+     430: getfield      #183                // Field i:F
+     433: fload         6
+     435: fsub
+     436: putfield      #183                // Field i:F
+     439: aload_0
+     440: dup
+     441: getfield      #185                // Field j:F
+     444: fload         6
+     446: fsub
+     447: putfield      #185                // Field j:F
+     450: aload_0
+     451: iload         4
+     453: aload_0
+     454: getfield      #260                // Field t:Z
+     457: invokespecial #310                // Method a:(CZ)F
+     460: fstore        8
+     462: iload         7
+     464: ifeq          489
+     467: aload_0
+     468: dup
+     469: getfield      #183                // Field i:F
+     472: fload         6
+     474: fadd
+     475: putfield      #183                // Field i:F
+     478: aload_0
+     479: dup
+     480: getfield      #185                // Field j:F
+     483: fload         6
+     485: fadd
+     486: putfield      #185                // Field j:F
+     489: aload_0
+     490: getfield      #258                // Field s:Z
+     493: ifeq          589
+     496: aload_0
+     497: dup
+     498: getfield      #183                // Field i:F
+     501: fload         6
+     503: fadd
+     504: putfield      #183                // Field i:F
+     507: iload         7
+     509: ifeq          534
+     512: aload_0
+     513: dup
+     514: getfield      #183                // Field i:F
+     517: fload         6
+     519: fsub
+     520: putfield      #183                // Field i:F
+     523: aload_0
+     524: dup
+     525: getfield      #185                // Field j:F
+     528: fload         6
+     530: fsub
+     531: putfield      #185                // Field j:F
+     534: aload_0
+     535: iload         4
+     537: aload_0
+     538: getfield      #260                // Field t:Z
+     541: invokespecial #310                // Method a:(CZ)F
+     544: pop
+     545: aload_0
+     546: dup
+     547: getfield      #183                // Field i:F
+     550: fload         6
+     552: fsub
+     553: putfield      #183                // Field i:F
+     556: iload         7
+     558: ifeq          583
+     561: aload_0
+     562: dup
+     563: getfield      #183                // Field i:F
+     566: fload         6
+     568: fadd
+     569: putfield      #183                // Field i:F
+     572: aload_0
+     573: dup
+     574: getfield      #185                // Field j:F
+     577: fload         6
+     579: fadd
+     580: putfield      #185                // Field j:F
+     583: fload         8
+     585: fconst_1
+     586: fadd
+     587: fstore        8
+     589: aload_0
+     590: getfield      #264                // Field v:Z
+     593: ifeq          747
+     596: invokestatic  #315                // Method bve.a:()Lbve;
+     599: astore        9
+     601: aload         9
+     603: invokevirtual #318                // Method bve.c:()Lbuk;
+     606: astore        10
+     608: invokestatic  #320                // Method bus.z:()V
+     611: aload         10
+     613: bipush        7
+     615: getstatic     #325                // Field cdy.e:Lcea;
+     618: invokevirtual #330                // Method buk.a:(ILcea;)V
+     621: aload         10
+     623: aload_0
+     624: getfield      #183                // Field i:F
+     627: f2d
+     628: aload_0
+     629: getfield      #185                // Field j:F
+     632: aload_0
+     633: getfield      #47                 // Field a:I
+     636: iconst_2
+     637: idiv
+     638: i2f
+     639: fadd
+     640: f2d
+     641: dconst_0
+     642: invokevirtual #333                // Method buk.b:(DDD)Lbuk;
+     645: invokevirtual #334                // Method buk.d:()V
+     648: aload         10
+     650: aload_0
+     651: getfield      #183                // Field i:F
+     654: fload         8
+     656: fadd
+     657: f2d
+     658: aload_0
+     659: getfield      #185                // Field j:F
+     662: aload_0
+     663: getfield      #47                 // Field a:I
+     666: iconst_2
+     667: idiv
+     668: i2f
+     669: fadd
+     670: f2d
+     671: dconst_0
+     672: invokevirtual #333                // Method buk.b:(DDD)Lbuk;
+     675: invokevirtual #334                // Method buk.d:()V
+     678: aload         10
+     680: aload_0
+     681: getfield      #183                // Field i:F
+     684: fload         8
+     686: fadd
+     687: f2d
+     688: aload_0
+     689: getfield      #185                // Field j:F
+     692: aload_0
+     693: getfield      #47                 // Field a:I
+     696: iconst_2
+     697: idiv
+     698: i2f
+     699: fadd
+     700: fconst_1
+     701: fsub
+     702: f2d
+     703: dconst_0
+     704: invokevirtual #333                // Method buk.b:(DDD)Lbuk;
+     707: invokevirtual #334                // Method buk.d:()V
+     710: aload         10
+     712: aload_0
+     713: getfield      #183                // Field i:F
+     716: f2d
+     717: aload_0
+     718: getfield      #185                // Field j:F
+     721: aload_0
+     722: getfield      #47                 // Field a:I
+     725: iconst_2
+     726: idiv
+     727: i2f
+     728: fadd
+     729: fconst_1
+     730: fsub
+     731: f2d
+     732: dconst_0
+     733: invokevirtual #333                // Method buk.b:(DDD)Lbuk;
+     736: invokevirtual #334                // Method buk.d:()V
+     739: aload         9
+     741: invokevirtual #336                // Method bve.b:()V
+     744: invokestatic  #339                // Method bus.y:()V
+     747: aload_0
+     748: getfield      #262                // Field u:Z
+     751: ifeq          919
+     754: invokestatic  #315                // Method bve.a:()Lbve;
+     757: astore        9
+     759: aload         9
+     761: invokevirtual #318                // Method bve.c:()Lbuk;
+     764: astore        10
+     766: invokestatic  #320                // Method bus.z:()V
+     769: aload         10
+     771: bipush        7
+     773: getstatic     #325                // Field cdy.e:Lcea;
+     776: invokevirtual #330                // Method buk.a:(ILcea;)V
+     779: aload_0
+     780: getfield      #262                // Field u:Z
+     783: ifeq          790
+     786: iconst_m1
+     787: goto          791
+     790: iconst_0
+     791: istore        11
+     793: aload         10
+     795: aload_0
+     796: getfield      #183                // Field i:F
+     799: iload         11
+     801: i2f
+     802: fadd
+     803: f2d
+     804: aload_0
+     805: getfield      #185                // Field j:F
+     808: aload_0
+     809: getfield      #47                 // Field a:I
+     812: i2f
+     813: fadd
+     814: f2d
+     815: dconst_0
+     816: invokevirtual #333                // Method buk.b:(DDD)Lbuk;
+     819: invokevirtual #334                // Method buk.d:()V
+     822: aload         10
+     824: aload_0
+     825: getfield      #183                // Field i:F
+     828: fload         8
+     830: fadd
+     831: f2d
+     832: aload_0
+     833: getfield      #185                // Field j:F
+     836: aload_0
+     837: getfield      #47                 // Field a:I
+     840: i2f
+     841: fadd
+     842: f2d
+     843: dconst_0
+     844: invokevirtual #333                // Method buk.b:(DDD)Lbuk;
+     847: invokevirtual #334                // Method buk.d:()V
+     850: aload         10
+     852: aload_0
+     853: getfield      #183                // Field i:F
+     856: fload         8
+     858: fadd
+     859: f2d
+     860: aload_0
+     861: getfield      #185                // Field j:F
+     864: aload_0
+     865: getfield      #47                 // Field a:I
+     868: i2f
+     869: fadd
+     870: fconst_1
+     871: fsub
+     872: f2d
+     873: dconst_0
+     874: invokevirtual #333                // Method buk.b:(DDD)Lbuk;
+     877: invokevirtual #334                // Method buk.d:()V
+     880: aload         10
+     882: aload_0
+     883: getfield      #183                // Field i:F
+     886: iload         11
+     888: i2f
+     889: fadd
+     890: f2d
+     891: aload_0
+     892: getfield      #185                // Field j:F
+     895: aload_0
+     896: getfield      #47                 // Field a:I
+     899: i2f
+     900: fadd
+     901: fconst_1
+     902: fsub
+     903: f2d
+     904: dconst_0
+     905: invokevirtual #333                // Method buk.b:(DDD)Lbuk;
+     908: invokevirtual #334                // Method buk.d:()V
+     911: aload         9
+     913: invokevirtual #336                // Method bve.b:()V
+     916: invokestatic  #339                // Method bus.y:()V
+     919: aload_0
+     920: dup
+     921: getfield      #183                // Field i:F
+     924: fload         8
+     926: f2i
+     927: i2f
+     928: fadd
+     929: putfield      #183                // Field i:F
+     932: iinc          3, 1
+     935: goto          2
+     938: return
+
+  private int a(java.lang.String, int, int, int, int, boolean);
+    descriptor: (Ljava/lang/String;IIIIZ)I
+    Code:
+       0: aload_0
+       1: getfield      #344                // Field l:Z
+       4: ifeq          26
+       7: aload_0
+       8: aload_0
+       9: aload_1
+      10: invokespecial #346                // Method c:(Ljava/lang/String;)Ljava/lang/String;
+      13: invokevirtual #349                // Method a:(Ljava/lang/String;)I
+      16: istore        7
+      18: iload_2
+      19: iload         4
+      21: iadd
+      22: iload         7
+      24: isub
+      25: istore_2
+      26: aload_0
+      27: aload_1
+      28: iload_2
+      29: i2f
+      30: iload_3
+      31: i2f
+      32: iload         5
+      34: iload         6
+      36: invokespecial #225                // Method b:(Ljava/lang/String;FFIZ)I
+      39: ireturn
+
+  private int b(java.lang.String, float, float, int, boolean);
+    descriptor: (Ljava/lang/String;FFIZ)I
+    Code:
+       0: aload_1
+       1: ifnonnull     6
+       4: iconst_0
+       5: ireturn
+       6: aload_0
+       7: getfield      #344                // Field l:Z
+      10: ifeq          19
+      13: aload_0
+      14: aload_1
+      15: invokespecial #346                // Method c:(Ljava/lang/String;)Ljava/lang/String;
+      18: astore_1
+      19: iload         4
+      21: ldc_w         #350                // int -67108864
+      24: iand
+      25: ifne          36
+      28: iload         4
+      30: ldc_w         #351                // int -16777216
+      33: ior
+      34: istore        4
+      36: iload         5
+      38: ifeq          58
+      41: iload         4
+      43: ldc_w         #352                // int 16579836
+      46: iand
+      47: iconst_2
+      48: ishr
+      49: iload         4
+      51: ldc_w         #351                // int -16777216
+      54: iand
+      55: ior
+      56: istore        4
+      58: aload_0
+      59: iload         4
+      61: bipush        16
+      63: ishr
+      64: sipush        255
+      67: iand
+      68: i2f
+      69: ldc_w         #290                // float 255.0f
+      72: fdiv
+      73: putfield      #297                // Field m:F
+      76: aload_0
+      77: iload         4
+      79: bipush        8
+      81: ishr
+      82: sipush        255
+      85: iand
+      86: i2f
+      87: ldc_w         #290                // float 255.0f
+      90: fdiv
+      91: putfield      #299                // Field n:F
+      94: aload_0
+      95: iload         4
+      97: sipush        255
+     100: iand
+     101: i2f
+     102: ldc_w         #290                // float 255.0f
+     105: fdiv
+     106: putfield      #301                // Field o:F
+     109: aload_0
+     110: iload         4
+     112: bipush        24
+     114: ishr
+     115: sipush        255
+     118: iand
+     119: i2f
+     120: ldc_w         #290                // float 255.0f
+     123: fdiv
+     124: putfield      #292                // Field p:F
+     127: aload_0
+     128: getfield      #297                // Field m:F
+     131: aload_0
+     132: getfield      #299                // Field n:F
+     135: aload_0
+     136: getfield      #301                // Field o:F
+     139: aload_0
+     140: getfield      #292                // Field p:F
+     143: invokestatic  #295                // Method bus.c:(FFFF)V
+     146: aload_0
+     147: fload_2
+     148: putfield      #183                // Field i:F
+     151: aload_0
+     152: fload_3
+     153: putfield      #185                // Field j:F
+     156: aload_0
+     157: aload_1
+     158: iload         5
+     160: invokespecial #354                // Method a:(Ljava/lang/String;Z)V
+     163: aload_0
+     164: getfield      #183                // Field i:F
+     167: f2i
+     168: ireturn
+
+  public int a(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+    Code:
+       0: aload_1
+       1: ifnonnull     6
+       4: iconst_0
+       5: ireturn
+       6: iconst_0
+       7: istore_2
+       8: iconst_0
+       9: istore_3
+      10: iconst_0
+      11: istore        4
+      13: iload         4
+      15: aload_1
+      16: invokevirtual #268                // Method java/lang/String.length:()I
+      19: if_icmpge     126
+      22: aload_1
+      23: iload         4
+      25: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      28: istore        5
+      30: aload_0
+      31: iload         5
+      33: invokevirtual #304                // Method a:(C)I
+      36: istore        6
+      38: iload         6
+      40: ifge          103
+      43: iload         4
+      45: aload_1
+      46: invokevirtual #268                // Method java/lang/String.length:()I
+      49: iconst_1
+      50: isub
+      51: if_icmpge     103
+      54: aload_1
+      55: iinc          4, 1
+      58: iload         4
+      60: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      63: istore        5
+      65: iload         5
+      67: bipush        108
+      69: if_icmpeq     79
+      72: iload         5
+      74: bipush        76
+      76: if_icmpne     84
+      79: iconst_1
+      80: istore_3
+      81: goto          100
+      84: iload         5
+      86: bipush        114
+      88: if_icmpeq     98
+      91: iload         5
+      93: bipush        82
+      95: if_icmpne     100
+      98: iconst_0
+      99: istore_3
+     100: iconst_0
+     101: istore        6
+     103: iload_2
+     104: iload         6
+     106: iadd
+     107: istore_2
+     108: iload_3
+     109: ifeq          120
+     112: iload         6
+     114: ifle          120
+     117: iinc          2, 1
+     120: iinc          4, 1
+     123: goto          13
+     126: iload_2
+     127: ireturn
+
+  public int a(char);
+    descriptor: (C)I
+    Code:
+       0: iload_1
+       1: sipush        167
+       4: if_icmpne     9
+       7: iconst_m1
+       8: ireturn
+       9: iload_1
+      10: bipush        32
+      12: if_icmpne     17
+      15: iconst_4
+      16: ireturn
+      17: ldc           #159                // String ÀÁÂÈÊËÍÓÔÕÚßãõğİıŒœŞşŴŵžȇ\u0000\u0000\u0000\u0000\u0000\u0000\u0000 !\"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u0000ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αβΓπΣσμτΦΘΩδ∞∅∈∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■\u0000
+      19: iload_1
+      20: invokevirtual #165                // Method java/lang/String.indexOf:(I)I
+      23: istore_2
+      24: iload_1
+      25: ifle          47
+      28: iload_2
+      29: iconst_m1
+      30: if_icmpeq     47
+      33: aload_0
+      34: getfield      #63                 // Field k:Z
+      37: ifne          47
+      40: aload_0
+      41: getfield      #45                 // Field d:[I
+      44: iload_2
+      45: iaload
+      46: ireturn
+      47: aload_0
+      48: getfield      #55                 // Field e:[B
+      51: iload_1
+      52: baload
+      53: ifeq          91
+      56: aload_0
+      57: getfield      #55                 // Field e:[B
+      60: iload_1
+      61: baload
+      62: sipush        255
+      65: iand
+      66: istore_3
+      67: iload_3
+      68: iconst_4
+      69: iushr
+      70: istore        4
+      72: iload_3
+      73: bipush        15
+      75: iand
+      76: istore        5
+      78: iinc          5, 1
+      81: iload         5
+      83: iload         4
+      85: isub
+      86: iconst_2
+      87: idiv
+      88: iconst_1
+      89: iadd
+      90: ireturn
+      91: iconst_0
+      92: ireturn
+
+  public java.lang.String a(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: iconst_0
+       4: invokevirtual #358                // Method a:(Ljava/lang/String;IZ)Ljava/lang/String;
+       7: areturn
+
+  public java.lang.String a(java.lang.String, int, boolean);
+    descriptor: (Ljava/lang/String;IZ)Ljava/lang/String;
+    Code:
+       0: new           #360                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #361                // Method java/lang/StringBuilder."<init>":()V
+       7: astore        4
+       9: iconst_0
+      10: istore        5
+      12: iload_3
+      13: ifeq          25
+      16: aload_1
+      17: invokevirtual #268                // Method java/lang/String.length:()I
+      20: iconst_1
+      21: isub
+      22: goto          26
+      25: iconst_0
+      26: istore        6
+      28: iload_3
+      29: ifeq          36
+      32: iconst_m1
+      33: goto          37
+      36: iconst_1
+      37: istore        7
+      39: iconst_0
+      40: istore        8
+      42: iconst_0
+      43: istore        9
+      45: iload         6
+      47: istore        10
+      49: iload         10
+      51: iflt          202
+      54: iload         10
+      56: aload_1
+      57: invokevirtual #268                // Method java/lang/String.length:()I
+      60: if_icmpge     202
+      63: iload         5
+      65: iload_2
+      66: if_icmpge     202
+      69: aload_1
+      70: iload         10
+      72: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      75: istore        11
+      77: aload_0
+      78: iload         11
+      80: invokevirtual #304                // Method a:(C)I
+      83: istore        12
+      85: iload         8
+      87: ifeq          133
+      90: iconst_0
+      91: istore        8
+      93: iload         11
+      95: bipush        108
+      97: if_icmpeq     107
+     100: iload         11
+     102: bipush        76
+     104: if_icmpne     113
+     107: iconst_1
+     108: istore        9
+     110: goto          159
+     113: iload         11
+     115: bipush        114
+     117: if_icmpeq     127
+     120: iload         11
+     122: bipush        82
+     124: if_icmpne     159
+     127: iconst_0
+     128: istore        9
+     130: goto          159
+     133: iload         12
+     135: ifge          144
+     138: iconst_1
+     139: istore        8
+     141: goto          159
+     144: iload         5
+     146: iload         12
+     148: iadd
+     149: istore        5
+     151: iload         9
+     153: ifeq          159
+     156: iinc          5, 1
+     159: iload         5
+     161: iload_2
+     162: if_icmple     168
+     165: goto          202
+     168: iload_3
+     169: ifeq          184
+     172: aload         4
+     174: iconst_0
+     175: iload         11
+     177: invokevirtual #365                // Method java/lang/StringBuilder.insert:(IC)Ljava/lang/StringBuilder;
+     180: pop
+     181: goto          192
+     184: aload         4
+     186: iload         11
+     188: invokevirtual #369                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+     191: pop
+     192: iload         10
+     194: iload         7
+     196: iadd
+     197: istore        10
+     199: goto          49
+     202: aload         4
+     204: invokevirtual #373                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     207: areturn
+
+  private java.lang.String d(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_1
+       1: ifnull        29
+       4: aload_1
+       5: ldc_w         #376                // String \n
+       8: invokevirtual #380                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      11: ifeq          29
+      14: aload_1
+      15: iconst_0
+      16: aload_1
+      17: invokevirtual #268                // Method java/lang/String.length:()I
+      20: iconst_1
+      21: isub
+      22: invokevirtual #384                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      25: astore_1
+      26: goto          0
+      29: aload_1
+      30: areturn
+
+  public void a(java.lang.String, int, int, int, int);
+    descriptor: (Ljava/lang/String;IIII)V
+    Code:
+       0: aload_0
+       1: invokespecial #223                // Method e:()V
+       4: aload_0
+       5: iload         5
+       7: putfield      #289                // Field q:I
+      10: aload_0
+      11: aload_1
+      12: invokespecial #387                // Method d:(Ljava/lang/String;)Ljava/lang/String;
+      15: astore_1
+      16: aload_0
+      17: aload_1
+      18: iload_2
+      19: iload_3
+      20: iload         4
+      22: iconst_0
+      23: invokespecial #390                // Method a:(Ljava/lang/String;IIIZ)V
+      26: return
+
+  private void a(java.lang.String, int, int, int, boolean);
+    descriptor: (Ljava/lang/String;IIIZ)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload         4
+       4: invokevirtual #393                // Method c:(Ljava/lang/String;I)Ljava/util/List;
+       7: astore        6
+       9: aload         6
+      11: invokeinterface #399,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      16: astore        7
+      18: aload         7
+      20: invokeinterface #405,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      25: ifeq          67
+      28: aload         7
+      30: invokeinterface #409,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      35: checkcast     #161                // class java/lang/String
+      38: astore        8
+      40: aload_0
+      41: aload         8
+      43: iload_2
+      44: iload_3
+      45: iload         4
+      47: aload_0
+      48: getfield      #289                // Field q:I
+      51: iload         5
+      53: invokespecial #411                // Method a:(Ljava/lang/String;IIIIZ)I
+      56: pop
+      57: iload_3
+      58: aload_0
+      59: getfield      #47                 // Field a:I
+      62: iadd
+      63: istore_3
+      64: goto          18
+      67: return
+
+  public int b(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)I
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field a:I
+       4: aload_0
+       5: aload_1
+       6: iload_2
+       7: invokevirtual #393                // Method c:(Ljava/lang/String;I)Ljava/util/List;
+      10: invokeinterface #417,  1          // InterfaceMethod java/util/List.size:()I
+      15: imul
+      16: ireturn
+
+  public void a(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #63                 // Field k:Z
+       5: return
+
+  public boolean a();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #63                 // Field k:Z
+       4: ireturn
+
+  public void b(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #344                // Field l:Z
+       5: return
+
+  public java.util.List<java.lang.String> c(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Ljava/util/List;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokevirtual #420                // Method d:(Ljava/lang/String;I)Ljava/lang/String;
+       6: ldc_w         #376                // String \n
+       9: invokevirtual #424                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      12: invokestatic  #430                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      15: areturn
+
+  java.lang.String d(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #432                // Method e:(Ljava/lang/String;I)I
+       6: istore_3
+       7: aload_1
+       8: invokevirtual #268                // Method java/lang/String.length:()I
+      11: iload_3
+      12: if_icmpgt     17
+      15: aload_1
+      16: areturn
+      17: aload_1
+      18: iconst_0
+      19: iload_3
+      20: invokevirtual #384                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      23: astore        4
+      25: aload_1
+      26: iload_3
+      27: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      30: istore        5
+      32: iload         5
+      34: bipush        32
+      36: if_icmpeq     46
+      39: iload         5
+      41: bipush        10
+      43: if_icmpne     50
+      46: iconst_1
+      47: goto          51
+      50: iconst_0
+      51: istore        6
+      53: new           #360                // class java/lang/StringBuilder
+      56: dup
+      57: invokespecial #361                // Method java/lang/StringBuilder."<init>":()V
+      60: aload         4
+      62: invokestatic  #434                // Method b:(Ljava/lang/String;)Ljava/lang/String;
+      65: invokevirtual #437                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      68: aload_1
+      69: iload_3
+      70: iload         6
+      72: ifeq          79
+      75: iconst_1
+      76: goto          80
+      79: iconst_0
+      80: iadd
+      81: invokevirtual #439                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      84: invokevirtual #437                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      87: invokevirtual #373                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      90: astore        7
+      92: new           #360                // class java/lang/StringBuilder
+      95: dup
+      96: invokespecial #361                // Method java/lang/StringBuilder."<init>":()V
+      99: aload         4
+     101: invokevirtual #437                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     104: ldc_w         #376                // String \n
+     107: invokevirtual #437                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     110: aload_0
+     111: aload         7
+     113: iload_2
+     114: invokevirtual #420                // Method d:(Ljava/lang/String;I)Ljava/lang/String;
+     117: invokevirtual #437                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     120: invokevirtual #373                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     123: areturn
+
+  private int e(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)I
+    Code:
+       0: aload_1
+       1: invokevirtual #268                // Method java/lang/String.length:()I
+       4: istore_3
+       5: iconst_0
+       6: istore        4
+       8: iconst_0
+       9: istore        5
+      11: iconst_m1
+      12: istore        6
+      14: iconst_0
+      15: istore        7
+      17: iload         5
+      19: iload_3
+      20: if_icmpge     196
+      23: aload_1
+      24: iload         5
+      26: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      29: istore        8
+      31: iload         8
+      33: lookupswitch  { // 3
+
+                    10: 135
+
+                    32: 141
+
+                   167: 68
+               default: 145
+          }
+      68: iload         5
+      70: iload_3
+      71: iconst_1
+      72: isub
+      73: if_icmpge     164
+      76: aload_1
+      77: iinc          5, 1
+      80: iload         5
+      82: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      85: istore        9
+      87: iload         9
+      89: bipush        108
+      91: if_icmpeq     101
+      94: iload         9
+      96: bipush        76
+      98: if_icmpne     107
+     101: iconst_1
+     102: istore        7
+     104: goto          132
+     107: iload         9
+     109: bipush        114
+     111: if_icmpeq     129
+     114: iload         9
+     116: bipush        82
+     118: if_icmpeq     129
+     121: iload         9
+     123: invokestatic  #442                // Method c:(C)Z
+     126: ifeq          132
+     129: iconst_0
+     130: istore        7
+     132: goto          164
+     135: iinc          5, -1
+     138: goto          164
+     141: iload         5
+     143: istore        6
+     145: iload         4
+     147: aload_0
+     148: iload         8
+     150: invokevirtual #304                // Method a:(C)I
+     153: iadd
+     154: istore        4
+     156: iload         7
+     158: ifeq          164
+     161: iinc          4, 1
+     164: iload         8
+     166: bipush        10
+     168: if_icmpne     181
+     171: iinc          5, 1
+     174: iload         5
+     176: istore        6
+     178: goto          196
+     181: iload         4
+     183: iload_2
+     184: if_icmple     190
+     187: goto          196
+     190: iinc          5, 1
+     193: goto          17
+     196: iload         5
+     198: iload_3
+     199: if_icmpeq     218
+     202: iload         6
+     204: iconst_m1
+     205: if_icmpeq     218
+     208: iload         6
+     210: iload         5
+     212: if_icmpge     218
+     215: iload         6
+     217: ireturn
+     218: iload         5
+     220: ireturn
+
+  private static boolean c(char);
+    descriptor: (C)Z
+    Code:
+       0: iload_0
+       1: bipush        48
+       3: if_icmplt     12
+       6: iload_0
+       7: bipush        57
+       9: if_icmple     36
+      12: iload_0
+      13: bipush        97
+      15: if_icmplt     24
+      18: iload_0
+      19: bipush        102
+      21: if_icmple     36
+      24: iload_0
+      25: bipush        65
+      27: if_icmplt     40
+      30: iload_0
+      31: bipush        70
+      33: if_icmpgt     40
+      36: iconst_1
+      37: goto          41
+      40: iconst_0
+      41: ireturn
+
+  private static boolean d(char);
+    descriptor: (C)Z
+    Code:
+       0: iload_0
+       1: bipush        107
+       3: if_icmplt     12
+       6: iload_0
+       7: bipush        111
+       9: if_icmple     36
+      12: iload_0
+      13: bipush        75
+      15: if_icmplt     24
+      18: iload_0
+      19: bipush        79
+      21: if_icmple     36
+      24: iload_0
+      25: bipush        114
+      27: if_icmpeq     36
+      30: iload_0
+      31: bipush        82
+      33: if_icmpne     40
+      36: iconst_1
+      37: goto          41
+      40: iconst_0
+      41: ireturn
+
+  public static java.lang.String b(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: ldc_w         #444                // String
+       3: astore_1
+       4: iconst_m1
+       5: istore_2
+       6: aload_0
+       7: invokevirtual #268                // Method java/lang/String.length:()I
+      10: istore_3
+      11: aload_0
+      12: sipush        167
+      15: iload_2
+      16: iconst_1
+      17: iadd
+      18: invokevirtual #446                // Method java/lang/String.indexOf:(II)I
+      21: dup
+      22: istore_2
+      23: iconst_m1
+      24: if_icmpeq     113
+      27: iload_2
+      28: iload_3
+      29: iconst_1
+      30: isub
+      31: if_icmpge     11
+      34: aload_0
+      35: iload_2
+      36: iconst_1
+      37: iadd
+      38: invokevirtual #272                // Method java/lang/String.charAt:(I)C
+      41: istore        4
+      43: iload         4
+      45: invokestatic  #442                // Method c:(C)Z
+      48: ifeq          76
+      51: new           #360                // class java/lang/StringBuilder
+      54: dup
+      55: invokespecial #361                // Method java/lang/StringBuilder."<init>":()V
+      58: ldc_w         #448                // String §
+      61: invokevirtual #437                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      64: iload         4
+      66: invokevirtual #369                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      69: invokevirtual #373                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      72: astore_1
+      73: goto          110
+      76: iload         4
+      78: invokestatic  #450                // Method d:(C)Z
+      81: ifeq          110
+      84: new           #360                // class java/lang/StringBuilder
+      87: dup
+      88: invokespecial #361                // Method java/lang/StringBuilder."<init>":()V
+      91: aload_1
+      92: invokevirtual #437                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      95: ldc_w         #448                // String §
+      98: invokevirtual #437                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     101: iload         4
+     103: invokevirtual #369                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+     106: invokevirtual #373                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     109: astore_1
+     110: goto          11
+     113: aload_1
+     114: areturn
+
+  public boolean b();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #344                // Field l:Z
+       4: ireturn
+
+  public int b(char);
+    descriptor: (C)I
+    Code:
+       0: ldc_w         #452                // String 0123456789abcdef
+       3: iload_1
+       4: invokevirtual #165                // Method java/lang/String.indexOf:(I)I
+       7: istore_2
+       8: iload_2
+       9: iflt          21
+      12: iload_2
+      13: aload_0
+      14: getfield      #57                 // Field f:[I
+      17: arraylength
+      18: if_icmplt     23
+      21: iconst_m1
+      22: ireturn
+      23: aload_0
+      24: getfield      #57                 // Field f:[I
+      27: iload_2
+      28: iaload
+      29: ireturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: sipush        256
+       3: anewarray     #144                // class nf
+       6: putstatic     #195                // Field c:[Lnf;
+       9: return
+}

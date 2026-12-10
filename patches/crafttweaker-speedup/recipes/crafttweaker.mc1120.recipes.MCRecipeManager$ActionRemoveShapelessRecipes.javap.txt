@@ -1,0 +1,246 @@
+Compiled from "MCRecipeManager.java"
+public class crafttweaker.mc1120.recipes.MCRecipeManager$ActionRemoveShapelessRecipes extends crafttweaker.mc1120.recipes.MCRecipeManager$ActionBaseRemoveRecipes {
+  crafttweaker.api.item.IIngredient output;
+    descriptor: Lcrafttweaker/api/item/IIngredient;
+
+  crafttweaker.api.item.IIngredient[] ingredients;
+    descriptor: [Lcrafttweaker/api/item/IIngredient;
+
+  boolean wildcard;
+    descriptor: Z
+
+  public crafttweaker.mc1120.recipes.MCRecipeManager$ActionRemoveShapelessRecipes(crafttweaker.api.item.IIngredient, crafttweaker.api.item.IIngredient[], boolean);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;[Lcrafttweaker/api/item/IIngredient;Z)V
+    Code:
+         0: aload_0
+         1: invokespecial #25                 // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionBaseRemoveRecipes."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #27                 // Field output:Lcrafttweaker/api/item/IIngredient;
+         9: aload_0
+        10: aload_2
+        11: putfield      #29                 // Field ingredients:[Lcrafttweaker/api/item/IIngredient;
+        14: aload_0
+        15: iload_3
+        16: putfield      #31                 // Field wildcard:Z
+        19: return
+
+  public void apply();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #27                 // Field output:Lcrafttweaker/api/item/IIngredient;
+         4: ifnonnull     8
+         7: return
+         8: new           #36                 // class java/util/ArrayList
+        11: dup
+        12: invokespecial #37                 // Method java/util/ArrayList."<init>":()V
+        15: astore_1
+        16: getstatic     #41                 // Field crafttweaker/mc1120/recipes/MCRecipeManager.recipes:Ljava/util/Set;
+        19: invokeinterface #47,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        24: astore_2
+        25: aload_2
+        26: invokeinterface #55,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        31: ifeq          441
+        34: aload_2
+        35: invokeinterface #59,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        40: checkcast     #10                 // class java/util/Map$Entry
+        43: astore_3
+        44: aload_3
+        45: invokeinterface #62,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        50: checkcast     #64                 // class net/minecraft/item/crafting/IRecipe
+        53: astore        4
+        55: aload_3
+        56: invokeinterface #62,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        61: checkcast     #64                 // class net/minecraft/item/crafting/IRecipe
+        64: invokeinterface #68,  1           // InterfaceMethod net/minecraft/item/crafting/IRecipe.func_77571_b:()Lnet/minecraft/item/ItemStack;
+        69: invokevirtual #73                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        72: ifne          25
+        75: aload_0
+        76: getfield      #27                 // Field output:Lcrafttweaker/api/item/IIngredient;
+        79: aload_3
+        80: invokeinterface #62,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        85: checkcast     #64                 // class net/minecraft/item/crafting/IRecipe
+        88: invokeinterface #68,  1           // InterfaceMethod net/minecraft/item/crafting/IRecipe.func_77571_b:()Lnet/minecraft/item/ItemStack;
+        93: invokestatic  #79                 // Method crafttweaker/mc1120/item/MCItemStack.createNonCopy:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/mc1120/item/MCItemStack;
+        96: invokeinterface #85,  2           // InterfaceMethod crafttweaker/api/item/IIngredient.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+       101: ifne          107
+       104: goto          25
+       107: aload         4
+       109: instanceof    #87                 // class net/minecraftforge/common/crafting/IShapedRecipe
+       112: ifeq          118
+       115: goto          25
+       118: aload         4
+       120: instanceof    #89                 // class net/minecraft/item/crafting/ShapelessRecipes
+       123: ifne          137
+       126: aload         4
+       128: instanceof    #91                 // class net/minecraftforge/oredict/ShapelessOreRecipe
+       131: ifne          137
+       134: goto          25
+       137: aload_0
+       138: getfield      #29                 // Field ingredients:[Lcrafttweaker/api/item/IIngredient;
+       141: ifnull        425
+       144: aload         4
+       146: instanceof    #89                 // class net/minecraft/item/crafting/ShapelessRecipes
+       149: ifeq          287
+       152: aload         4
+       154: checkcast     #89                 // class net/minecraft/item/crafting/ShapelessRecipes
+       157: astore        5
+       159: aload_0
+       160: getfield      #29                 // Field ingredients:[Lcrafttweaker/api/item/IIngredient;
+       163: arraylength
+       164: aload         5
+       166: invokevirtual #95                 // Method net/minecraft/item/crafting/ShapelessRecipes.func_192400_c:()Lnet/minecraft/util/NonNullList;
+       169: invokevirtual #101                // Method net/minecraft/util/NonNullList.size:()I
+       172: if_icmple     178
+       175: goto          25
+       178: aload_0
+       179: getfield      #31                 // Field wildcard:Z
+       182: ifne          204
+       185: aload_0
+       186: getfield      #29                 // Field ingredients:[Lcrafttweaker/api/item/IIngredient;
+       189: arraylength
+       190: aload         5
+       192: invokevirtual #95                 // Method net/minecraft/item/crafting/ShapelessRecipes.func_192400_c:()Lnet/minecraft/util/NonNullList;
+       195: invokevirtual #101                // Method net/minecraft/util/NonNullList.size:()I
+       198: if_icmpge     204
+       201: goto          25
+       204: aload_0
+       205: getfield      #29                 // Field ingredients:[Lcrafttweaker/api/item/IIngredient;
+       208: astore        6
+       210: aload         6
+       212: arraylength
+       213: istore        7
+       215: iconst_0
+       216: istore        8
+       218: iload         8
+       220: iload         7
+       222: if_icmpge     284
+       225: aload         6
+       227: iload         8
+       229: aaload
+       230: astore        9
+       232: iconst_0
+       233: istore        10
+       235: iload         10
+       237: aload         5
+       239: invokevirtual #95                 // Method net/minecraft/item/crafting/ShapelessRecipes.func_192400_c:()Lnet/minecraft/util/NonNullList;
+       242: invokevirtual #101                // Method net/minecraft/util/NonNullList.size:()I
+       245: if_icmpge     275
+       248: aload         5
+       250: getfield      #106                // Field net/minecraft/item/crafting/ShapelessRecipes.field_77579_b:Lnet/minecraft/util/NonNullList;
+       253: iload         10
+       255: invokevirtual #110                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       258: aload         9
+       260: invokestatic  #114                // Method crafttweaker/mc1120/recipes/MCRecipeManager.access$100:(Ljava/lang/Object;Lcrafttweaker/api/item/IIngredient;)Z
+       263: ifeq          269
+       266: goto          278
+       269: iinc          10, 1
+       272: goto          235
+       275: goto          25
+       278: iinc          8, 1
+       281: goto          218
+       284: goto          425
+       287: aload         4
+       289: instanceof    #91                 // class net/minecraftforge/oredict/ShapelessOreRecipe
+       292: ifeq          425
+       295: aload         4
+       297: checkcast     #91                 // class net/minecraftforge/oredict/ShapelessOreRecipe
+       300: astore        5
+       302: aload         5
+       304: invokevirtual #115                // Method net/minecraftforge/oredict/ShapelessOreRecipe.func_192400_c:()Lnet/minecraft/util/NonNullList;
+       307: astore        6
+       309: aload         6
+       311: invokevirtual #101                // Method net/minecraft/util/NonNullList.size:()I
+       314: aload_0
+       315: getfield      #29                 // Field ingredients:[Lcrafttweaker/api/item/IIngredient;
+       318: arraylength
+       319: if_icmpge     325
+       322: goto          25
+       325: aload_0
+       326: getfield      #31                 // Field wildcard:Z
+       329: ifne          348
+       332: aload         6
+       334: invokevirtual #101                // Method net/minecraft/util/NonNullList.size:()I
+       337: aload_0
+       338: getfield      #29                 // Field ingredients:[Lcrafttweaker/api/item/IIngredient;
+       341: arraylength
+       342: if_icmple     348
+       345: goto          25
+       348: aload_0
+       349: getfield      #29                 // Field ingredients:[Lcrafttweaker/api/item/IIngredient;
+       352: astore        7
+       354: aload         7
+       356: arraylength
+       357: istore        8
+       359: iconst_0
+       360: istore        9
+       362: iload         9
+       364: iload         8
+       366: if_icmpge     425
+       369: aload         7
+       371: iload         9
+       373: aaload
+       374: astore        10
+       376: iconst_0
+       377: istore        11
+       379: iload         11
+       381: aload         5
+       383: invokevirtual #115                // Method net/minecraftforge/oredict/ShapelessOreRecipe.func_192400_c:()Lnet/minecraft/util/NonNullList;
+       386: invokevirtual #101                // Method net/minecraft/util/NonNullList.size:()I
+       389: if_icmpge     416
+       392: aload         6
+       394: iload         11
+       396: invokevirtual #110                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       399: aload         10
+       401: invokestatic  #114                // Method crafttweaker/mc1120/recipes/MCRecipeManager.access$100:(Ljava/lang/Object;Lcrafttweaker/api/item/IIngredient;)Z
+       404: ifeq          410
+       407: goto          419
+       410: iinc          11, 1
+       413: goto          379
+       416: goto          25
+       419: iinc          9, 1
+       422: goto          362
+       425: aload_1
+       426: aload_3
+       427: invokeinterface #118,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       432: invokeinterface #122,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       437: pop
+       438: goto          25
+       441: new           #124                // class java/lang/StringBuilder
+       444: dup
+       445: invokespecial #125                // Method java/lang/StringBuilder."<init>":()V
+       448: ldc           #127                // String Removing
+       450: invokevirtual #131                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       453: aload_1
+       454: invokeinterface #132,  1          // InterfaceMethod java/util/List.size:()I
+       459: invokevirtual #135                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       462: ldc           #137                // String  Shapeless recipes.
+       464: invokevirtual #131                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       467: invokevirtual #141                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       470: invokestatic  #147                // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+       473: aload_0
+       474: aload_1
+       475: invokespecial #151                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionBaseRemoveRecipes.removeRecipes:(Ljava/util/List;)V
+       478: return
+
+  public java.lang.String describe();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #27                 // Field output:Lcrafttweaker/api/item/IIngredient;
+         4: ifnull        33
+         7: new           #124                // class java/lang/StringBuilder
+        10: dup
+        11: invokespecial #125                // Method java/lang/StringBuilder."<init>":()V
+        14: ldc           #170                // String Removing Shapeless recipes for
+        16: invokevirtual #131                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: aload_0
+        20: getfield      #27                 // Field output:Lcrafttweaker/api/item/IIngredient;
+        23: invokevirtual #173                // Method java/lang/Object.toString:()Ljava/lang/String;
+        26: invokevirtual #131                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        29: invokevirtual #141                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        32: areturn
+        33: ldc           #175                // String Trying to remove recipes for invalid output
+        35: areturn
+}

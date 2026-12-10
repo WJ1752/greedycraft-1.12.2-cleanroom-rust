@@ -1,0 +1,522 @@
+Compiled from "MCLiquidStack.java"
+public class crafttweaker.mc1120.liquid.MCLiquidStack implements crafttweaker.api.liquid.ILiquidStack {
+  private final net.minecraftforge.fluids.FluidStack stack;
+    descriptor: Lnet/minecraftforge/fluids/FluidStack;
+
+  private final crafttweaker.api.item.IItemTransformerNew transformerNew;
+    descriptor: Lcrafttweaker/api/item/IItemTransformerNew;
+
+  private crafttweaker.api.data.IData tag;
+    descriptor: Lcrafttweaker/api/data/IData;
+
+  public crafttweaker.mc1120.liquid.MCLiquidStack(net.minecraftforge.fluids.FluidStack);
+    descriptor: (Lnet/minecraftforge/fluids/FluidStack;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aconst_null
+         3: aconst_null
+         4: invokespecial #18                 // Method "<init>":(Lnet/minecraftforge/fluids/FluidStack;Lcrafttweaker/api/data/IData;Lcrafttweaker/api/item/IItemTransformerNew;)V
+         7: return
+
+  private crafttweaker.mc1120.liquid.MCLiquidStack(net.minecraftforge.fluids.FluidStack, crafttweaker.api.data.IData, crafttweaker.api.item.IItemTransformerNew);
+    descriptor: (Lnet/minecraftforge/fluids/FluidStack;Lcrafttweaker/api/data/IData;Lcrafttweaker/api/item/IItemTransformerNew;)V
+    Code:
+         0: aload_0
+         1: invokespecial #23                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         9: aload_0
+        10: aload_2
+        11: putfield      #27                 // Field tag:Lcrafttweaker/api/data/IData;
+        14: aload_0
+        15: aload_3
+        16: putfield      #29                 // Field transformerNew:Lcrafttweaker/api/item/IItemTransformerNew;
+        19: return
+
+  public crafttweaker.api.liquid.ILiquidDefinition getDefinition();
+    descriptor: ()Lcrafttweaker/api/liquid/ILiquidDefinition;
+    Code:
+         0: new           #33                 // class crafttweaker/mc1120/liquid/MCLiquidDefinition
+         3: dup
+         4: aload_0
+         5: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         8: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        11: invokespecial #42                 // Method crafttweaker/mc1120/liquid/MCLiquidDefinition."<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+        14: areturn
+
+  public java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         7: invokevirtual #48                 // Method net/minecraftforge/fluids/Fluid.getName:()Ljava/lang/String;
+        10: areturn
+
+  public java.lang.String getDisplayName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         7: aload_0
+         8: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        11: invokevirtual #53                 // Method net/minecraftforge/fluids/Fluid.getLocalizedName:(Lnet/minecraftforge/fluids/FluidStack;)Ljava/lang/String;
+        14: areturn
+
+  public int getAmount();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: getfield      #59                 // Field net/minecraftforge/fluids/FluidStack.amount:I
+         7: ireturn
+
+  public crafttweaker.api.data.IData getTag();
+    descriptor: ()Lcrafttweaker/api/data/IData;
+    Code:
+         0: aload_0
+         1: getfield      #27                 // Field tag:Lcrafttweaker/api/data/IData;
+         4: ifnonnull     34
+         7: aload_0
+         8: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        11: getfield      #64                 // Field net/minecraftforge/fluids/FluidStack.tag:Lnet/minecraft/nbt/NBTTagCompound;
+        14: ifnonnull     19
+        17: aconst_null
+        18: areturn
+        19: aload_0
+        20: aload_0
+        21: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        24: getfield      #64                 // Field net/minecraftforge/fluids/FluidStack.tag:Lnet/minecraft/nbt/NBTTagCompound;
+        27: iconst_1
+        28: invokestatic  #70                 // Method crafttweaker/mc1120/data/NBTConverter.from:(Lnet/minecraft/nbt/NBTBase;Z)Lcrafttweaker/api/data/IData;
+        31: putfield      #27                 // Field tag:Lcrafttweaker/api/data/IData;
+        34: aload_0
+        35: getfield      #27                 // Field tag:Lcrafttweaker/api/data/IData;
+        38: areturn
+
+  public crafttweaker.api.liquid.ILiquidStack withTag(crafttweaker.api.data.IData);
+    descriptor: (Lcrafttweaker/api/data/IData;)Lcrafttweaker/api/liquid/ILiquidStack;
+    Code:
+         0: new           #35                 // class net/minecraftforge/fluids/FluidStack
+         3: dup
+         4: aload_0
+         5: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         8: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        11: aload_0
+        12: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        15: getfield      #59                 // Field net/minecraftforge/fluids/FluidStack.amount:I
+        18: invokespecial #75                 // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+        21: astore_2
+        22: aload_2
+        23: aload_1
+        24: invokestatic  #78                 // Method crafttweaker/mc1120/data/NBTConverter.from:(Lcrafttweaker/api/data/IData;)Lnet/minecraft/nbt/NBTBase;
+        27: checkcast     #80                 // class net/minecraft/nbt/NBTTagCompound
+        30: putfield      #64                 // Field net/minecraftforge/fluids/FluidStack.tag:Lnet/minecraft/nbt/NBTTagCompound;
+        33: new           #2                  // class crafttweaker/mc1120/liquid/MCLiquidStack
+        36: dup
+        37: aload_2
+        38: aload_1
+        39: invokeinterface #85,  1           // InterfaceMethod crafttweaker/api/data/IData.immutable:()Lcrafttweaker/api/data/IData;
+        44: aload_0
+        45: getfield      #29                 // Field transformerNew:Lcrafttweaker/api/item/IItemTransformerNew;
+        48: invokespecial #18                 // Method "<init>":(Lnet/minecraftforge/fluids/FluidStack;Lcrafttweaker/api/data/IData;Lcrafttweaker/api/item/IItemTransformerNew;)V
+        51: areturn
+
+  public crafttweaker.api.liquid.ILiquidStack withAmount(int);
+    descriptor: (I)Lcrafttweaker/api/liquid/ILiquidStack;
+    Code:
+         0: new           #35                 // class net/minecraftforge/fluids/FluidStack
+         3: dup
+         4: aload_0
+         5: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         8: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        11: iload_1
+        12: invokespecial #75                 // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+        15: astore_2
+        16: aload_2
+        17: aload_0
+        18: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        21: getfield      #64                 // Field net/minecraftforge/fluids/FluidStack.tag:Lnet/minecraft/nbt/NBTTagCompound;
+        24: putfield      #64                 // Field net/minecraftforge/fluids/FluidStack.tag:Lnet/minecraft/nbt/NBTTagCompound;
+        27: new           #2                  // class crafttweaker/mc1120/liquid/MCLiquidStack
+        30: dup
+        31: aload_2
+        32: aload_0
+        33: getfield      #27                 // Field tag:Lcrafttweaker/api/data/IData;
+        36: aload_0
+        37: getfield      #29                 // Field transformerNew:Lcrafttweaker/api/item/IItemTransformerNew;
+        40: invokespecial #18                 // Method "<init>":(Lnet/minecraftforge/fluids/FluidStack;Lcrafttweaker/api/data/IData;Lcrafttweaker/api/item/IItemTransformerNew;)V
+        43: areturn
+
+  public int getLuminosity();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         7: aload_0
+         8: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        11: invokevirtual #93                 // Method net/minecraftforge/fluids/Fluid.getLuminosity:(Lnet/minecraftforge/fluids/FluidStack;)I
+        14: ireturn
+
+  public int getDensity();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         7: aload_0
+         8: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        11: invokevirtual #96                 // Method net/minecraftforge/fluids/Fluid.getDensity:(Lnet/minecraftforge/fluids/FluidStack;)I
+        14: ireturn
+
+  public int getTemperature();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         7: aload_0
+         8: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        11: invokevirtual #99                 // Method net/minecraftforge/fluids/Fluid.getTemperature:(Lnet/minecraftforge/fluids/FluidStack;)I
+        14: ireturn
+
+  public int getViscosity();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         7: aload_0
+         8: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        11: invokevirtual #102                // Method net/minecraftforge/fluids/Fluid.getViscosity:(Lnet/minecraftforge/fluids/FluidStack;)I
+        14: ireturn
+
+  public boolean isGaseous();
+    descriptor: ()Z
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: invokevirtual #39                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         7: aload_0
+         8: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        11: invokevirtual #107                // Method net/minecraftforge/fluids/Fluid.isGaseous:(Lnet/minecraftforge/fluids/FluidStack;)Z
+        14: ireturn
+
+  public java.lang.Object getInternal();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: areturn
+
+  public java.lang.String getMark();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public java.util.List<crafttweaker.api.item.IItemStack> getItems();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         4: invokevirtual #116                // Method net/minecraftforge/fluids/FluidStack.copy:()Lnet/minecraftforge/fluids/FluidStack;
+         7: invokestatic  #122                // Method net/minecraftforge/fluids/FluidUtil.getFilledBucket:(Lnet/minecraftforge/fluids/FluidStack;)Lnet/minecraft/item/ItemStack;
+        10: invokestatic  #128                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+        13: astore_1
+        14: aload_1
+        15: ifnull        62
+        18: getstatic     #134                // Field net/minecraft/util/text/translation/LanguageMap.field_74817_a:Lnet/minecraft/util/text/translation/LanguageMap;
+        21: ldc           #136                // String crafttweaker.any_liquid_container
+        23: iconst_2
+        24: anewarray     #4                  // class java/lang/Object
+        27: dup
+        28: iconst_0
+        29: aload_0
+        30: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+        33: invokevirtual #138                // Method net/minecraftforge/fluids/FluidStack.getLocalizedName:()Ljava/lang/String;
+        36: aastore
+        37: dup
+        38: iconst_1
+        39: aload_0
+        40: invokevirtual #140                // Method getAmount:()I
+        43: invokestatic  #146                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        46: aastore
+        47: invokevirtual #150                // Method net/minecraft/util/text/translation/LanguageMap.func_74803_a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        50: astore_2
+        51: aload_1
+        52: aload_2
+        53: invokeinterface #156,  2          // InterfaceMethod crafttweaker/api/item/IItemStack.withDisplayName:(Ljava/lang/String;)Lcrafttweaker/api/item/IItemStack;
+        58: invokestatic  #162                // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+        61: areturn
+        62: invokestatic  #165                // Method java/util/Collections.emptyList:()Ljava/util/List;
+        65: areturn
+
+  public crafttweaker.api.item.IItemStack[] getItemArray();
+    descriptor: ()[Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_0
+         1: invokevirtual #172                // Method getItems:()Ljava/util/List;
+         4: iconst_0
+         5: anewarray     #152                // class crafttweaker/api/item/IItemStack
+         8: invokeinterface #178,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+        13: checkcast     #180                // class "[Lcrafttweaker/api/item/IItemStack;"
+        16: areturn
+
+  public java.util.List<crafttweaker.api.liquid.ILiquidStack> getLiquids();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: aload_0
+         1: invokestatic  #162                // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+         4: areturn
+
+  public crafttweaker.api.item.IIngredient amount(int);
+    descriptor: (I)Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokevirtual #184                // Method withAmount:(I)Lcrafttweaker/api/liquid/ILiquidStack;
+         5: areturn
+
+  public crafttweaker.api.item.IIngredient or(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: new           #188                // class crafttweaker/api/item/IngredientOr
+         3: dup
+         4: aload_0
+         5: aload_1
+         6: invokespecial #191                // Method crafttweaker/api/item/IngredientOr."<init>":(Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/item/IIngredient;)V
+         9: areturn
+
+  public crafttweaker.api.item.IIngredient transformNew(crafttweaker.api.item.IItemTransformerNew);
+    descriptor: (Lcrafttweaker/api/item/IItemTransformerNew;)Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: new           #2                  // class crafttweaker/mc1120/liquid/MCLiquidStack
+         3: dup
+         4: aload_0
+         5: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+         8: aload_0
+         9: getfield      #27                 // Field tag:Lcrafttweaker/api/data/IData;
+        12: aload_1
+        13: invokespecial #18                 // Method "<init>":(Lnet/minecraftforge/fluids/FluidStack;Lcrafttweaker/api/data/IData;Lcrafttweaker/api/item/IItemTransformerNew;)V
+        16: areturn
+
+  public crafttweaker.api.item.IIngredient only(crafttweaker.api.item.IItemCondition);
+    descriptor: (Lcrafttweaker/api/item/IItemCondition;)Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: new           #200                // class java/lang/UnsupportedOperationException
+         3: dup
+         4: ldc           #202                // String Liquid stack can\'t have conditions
+         6: invokespecial #205                // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+         9: athrow
+
+  public crafttweaker.api.item.IIngredient marked(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: new           #200                // class java/lang/UnsupportedOperationException
+         3: dup
+         4: ldc           #211                // String Liquid stack can\'t be marked
+         6: invokespecial #205                // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+         9: athrow
+
+  public boolean matches(crafttweaker.api.item.IItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;)Z
+    Code:
+         0: aload_1
+         1: invokestatic  #218                // Method crafttweaker/api/minecraft/CraftTweakerMC.getItemStack:(Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/item/ItemStack;
+         4: invokestatic  #222                // Method net/minecraftforge/fluids/FluidUtil.getFluidContained:(Lnet/minecraft/item/ItemStack;)Lnet/minecraftforge/fluids/FluidStack;
+         7: astore_2
+         8: aload_2
+         9: ifnull        27
+        12: aload_0
+        13: aload_2
+        14: invokestatic  #226                // Method crafttweaker/api/minecraft/CraftTweakerMC.getILiquidStack:(Lnet/minecraftforge/fluids/FluidStack;)Lcrafttweaker/api/liquid/ILiquidStack;
+        17: invokevirtual #229                // Method matches:(Lcrafttweaker/api/liquid/ILiquidStack;)Z
+        20: ifeq          27
+        23: iconst_1
+        24: goto          28
+        27: iconst_0
+        28: ireturn
+
+  public boolean matchesExact(crafttweaker.api.item.IItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #234                // Method matches:(Lcrafttweaker/api/item/IItemStack;)Z
+         5: ireturn
+
+  public boolean matches(crafttweaker.api.liquid.ILiquidStack);
+    descriptor: (Lcrafttweaker/api/liquid/ILiquidStack;)Z
+    Code:
+         0: aload_1
+         1: ifnull        37
+         4: aload_0
+         5: invokevirtual #236                // Method getDefinition:()Lcrafttweaker/api/liquid/ILiquidDefinition;
+         8: aload_1
+         9: invokeinterface #237,  1          // InterfaceMethod crafttweaker/api/liquid/ILiquidStack.getDefinition:()Lcrafttweaker/api/liquid/ILiquidDefinition;
+        14: invokevirtual #241                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+        17: ifeq          37
+        20: aload_0
+        21: invokevirtual #140                // Method getAmount:()I
+        24: aload_1
+        25: invokeinterface #242,  1          // InterfaceMethod crafttweaker/api/liquid/ILiquidStack.getAmount:()I
+        30: if_icmpgt     37
+        33: iconst_1
+        34: goto          38
+        37: iconst_0
+        38: ireturn
+
+  public boolean contains(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Z
+    Code:
+         0: aload_1
+         1: ifnonnull     6
+         4: iconst_0
+         5: ireturn
+         6: aload_1
+         7: invokeinterface #250,  1          // InterfaceMethod crafttweaker/api/item/IIngredient.getLiquids:()Ljava/util/List;
+        12: invokeinterface #254,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        17: astore_2
+        18: aload_2
+        19: invokeinterface #259,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        24: ifeq          50
+        27: aload_2
+        28: invokeinterface #262,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        33: checkcast     #6                  // class crafttweaker/api/liquid/ILiquidStack
+        36: astore_3
+        37: aload_0
+        38: aload_3
+        39: invokevirtual #229                // Method matches:(Lcrafttweaker/api/liquid/ILiquidStack;)Z
+        42: ifne          47
+        45: iconst_0
+        46: ireturn
+        47: goto          18
+        50: aload_1
+        51: invokeinterface #250,  1          // InterfaceMethod crafttweaker/api/item/IIngredient.getLiquids:()Ljava/util/List;
+        56: invokeinterface #265,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        61: ifne          68
+        64: iconst_1
+        65: goto          69
+        68: iconst_0
+        69: ireturn
+
+  public crafttweaker.api.item.IItemStack applyTransform(crafttweaker.api.item.IItemStack, crafttweaker.api.player.IPlayer);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;Lcrafttweaker/api/player/IPlayer;)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_1
+         1: areturn
+
+  public crafttweaker.api.item.IItemStack applyNewTransform(crafttweaker.api.item.IItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;)Lcrafttweaker/api/item/IItemStack;
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field transformerNew:Lcrafttweaker/api/item/IItemTransformerNew;
+         4: ifnull        18
+         7: aload_0
+         8: getfield      #29                 // Field transformerNew:Lcrafttweaker/api/item/IItemTransformerNew;
+        11: aload_1
+        12: invokeinterface #276,  2          // InterfaceMethod crafttweaker/api/item/IItemTransformerNew.transform:(Lcrafttweaker/api/item/IItemStack;)Lcrafttweaker/api/item/IItemStack;
+        17: areturn
+        18: aload_1
+        19: invokestatic  #218                // Method crafttweaker/api/minecraft/CraftTweakerMC.getItemStack:(Lcrafttweaker/api/item/IItemStack;)Lnet/minecraft/item/ItemStack;
+        22: astore_2
+        23: aload_2
+        24: invokevirtual #282                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        27: astore_3
+        28: aload_3
+        29: instanceof    #284                // class net/minecraft/item/ItemBucket
+        32: ifne          73
+        35: aload_3
+        36: instanceof    #286                // class net/minecraftforge/fluids/UniversalBucket
+        39: ifne          73
+        42: aload_3
+        43: getstatic     #292                // Field net/minecraft/init/Items.field_151117_aB:Lnet/minecraft/item/Item;
+        46: if_acmpeq     73
+        49: aload_3
+        50: getstatic     #295                // Field net/minecraft/init/Items.field_151131_as:Lnet/minecraft/item/Item;
+        53: if_acmpeq     73
+        56: aload_3
+        57: getstatic     #298                // Field net/minecraft/init/Items.field_151129_at:Lnet/minecraft/item/Item;
+        60: if_acmpeq     73
+        63: aload_3
+        64: invokestatic  #304                // Method net/minecraftforge/common/ForgeModContainer.getInstance:()Lnet/minecraftforge/common/ForgeModContainer;
+        67: getfield      #308                // Field net/minecraftforge/common/ForgeModContainer.universalBucket:Lnet/minecraftforge/fluids/UniversalBucket;
+        70: if_acmpne     92
+        73: new           #312                // class crafttweaker/mc1120/item/MCItemStack
+        76: dup
+        77: new           #278                // class net/minecraft/item/ItemStack
+        80: dup
+        81: getstatic     #315                // Field net/minecraft/init/Items.field_151133_ar:Lnet/minecraft/item/Item;
+        84: iconst_1
+        85: invokespecial #318                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;I)V
+        88: invokespecial #321                // Method crafttweaker/mc1120/item/MCItemStack."<init>":(Lnet/minecraft/item/ItemStack;)V
+        91: areturn
+        92: aload_2
+        93: invokestatic  #325                // Method net/minecraftforge/fluids/FluidUtil.getFluidHandler:(Lnet/minecraft/item/ItemStack;)Lnet/minecraftforge/fluids/capability/IFluidHandlerItem;
+        96: astore        4
+        98: aload         4
+       100: ifnonnull     111
+       103: aload_2
+       104: invokestatic  #331                // Method net/minecraftforge/common/ForgeHooks.getContainerItem:(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/item/ItemStack;
+       107: invokestatic  #128                // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+       110: areturn
+       111: aload         4
+       113: aload_0
+       114: getfield      #25                 // Field stack:Lnet/minecraftforge/fluids/FluidStack;
+       117: invokevirtual #116                // Method net/minecraftforge/fluids/FluidStack.copy:()Lnet/minecraftforge/fluids/FluidStack;
+       120: iconst_1
+       121: invokeinterface #337,  3          // InterfaceMethod net/minecraftforge/fluids/capability/IFluidHandlerItem.drain:(Lnet/minecraftforge/fluids/FluidStack;Z)Lnet/minecraftforge/fluids/FluidStack;
+       126: pop
+       127: aload_2
+       128: invokestatic  #341                // Method crafttweaker/mc1120/item/MCItemStack.createNonCopy:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/mc1120/item/MCItemStack;
+       131: areturn
+
+  public boolean hasNewTransformers();
+    descriptor: ()Z
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public boolean hasTransformers();
+    descriptor: ()Z
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public crafttweaker.api.item.IIngredient transform(crafttweaker.api.item.IItemTransformer);
+    descriptor: (Lcrafttweaker/api/item/IItemTransformer;)Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: new           #200                // class java/lang/UnsupportedOperationException
+         3: dup
+         4: ldc_w         #351                // String Liquid stack can\'t have transformers
+         7: invokespecial #205                // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+        10: athrow
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: new           #355                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #356                // Method java/lang/StringBuilder."<init>":()V
+         7: ldc_w         #358                // String <liquid:
+        10: invokevirtual #362                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        13: aload_0
+        14: invokevirtual #363                // Method getName:()Ljava/lang/String;
+        17: invokevirtual #362                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        20: ldc_w         #365                // String >
+        23: invokevirtual #362                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: invokevirtual #367                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        29: areturn
+
+  public java.lang.String toCommandString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #369                // Method toString:()Ljava/lang/String;
+         4: areturn
+}

@@ -1,0 +1,203 @@
+Compiled from "BracketHandlerLiquid.java"
+public class crafttweaker.mc1120.brackets.BracketHandlerLiquid implements crafttweaker.zenscript.IBracketHandler {
+  private static final java.util.Map<java.lang.String, net.minecraftforge.fluids.Fluid> fluidNames;
+    descriptor: Ljava/util/Map;
+
+  private final stanhebben.zenscript.type.natives.IJavaMethod method;
+    descriptor: Lstanhebben/zenscript/type/natives/IJavaMethod;
+
+  public crafttweaker.mc1120.brackets.BracketHandlerLiquid();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #25                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #31                 // Method crafttweaker/zenscript/GlobalRegistry.getTypes:()Lstanhebben/zenscript/compiler/TypeRegistry;
+         8: ldc           #2                  // class crafttweaker/mc1120/brackets/BracketHandlerLiquid
+        10: ldc           #33                 // String getLiquid
+        12: iconst_1
+        13: anewarray     #35                 // class java/lang/Class
+        16: dup
+        17: iconst_0
+        18: ldc           #37                 // class java/lang/String
+        20: aastore
+        21: invokestatic  #43                 // Method stanhebben/zenscript/type/natives/JavaMethod.get:(Lstanhebben/zenscript/compiler/ITypeRegistry;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Lstanhebben/zenscript/type/natives/IJavaMethod;
+        24: putfield      #45                 // Field method:Lstanhebben/zenscript/type/natives/IJavaMethod;
+        27: return
+
+  public static void rebuildLiquidRegistry();
+    descriptor: ()V
+    Code:
+         0: getstatic     #50                 // Field fluidNames:Ljava/util/Map;
+         3: invokeinterface #55,  1           // InterfaceMethod java/util/Map.clear:()V
+         8: invokestatic  #61                 // Method net/minecraftforge/fluids/FluidRegistry.getRegisteredFluids:()Ljava/util/Map;
+        11: invokeinterface #65,  1           // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+        16: invokeinterface #71,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        21: astore_0
+        22: aload_0
+        23: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        28: ifeq          65
+        31: aload_0
+        32: invokeinterface #81,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        37: checkcast     #37                 // class java/lang/String
+        40: astore_1
+        41: getstatic     #50                 // Field fluidNames:Ljava/util/Map;
+        44: aload_1
+        45: ldc           #83                 // String
+        47: ldc           #85                 // String
+        49: invokevirtual #89                 // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+        52: aload_1
+        53: invokestatic  #93                 // Method net/minecraftforge/fluids/FluidRegistry.getFluid:(Ljava/lang/String;)Lnet/minecraftforge/fluids/Fluid;
+        56: invokeinterface #97,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        61: pop
+        62: goto          22
+        65: return
+
+  public static crafttweaker.api.liquid.ILiquidStack getLiquid(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcrafttweaker/api/liquid/ILiquidStack;
+    Code:
+         0: getstatic     #50                 // Field fluidNames:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #103,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: checkcast     #105                // class net/minecraftforge/fluids/Fluid
+        12: astore_1
+        13: aload_1
+        14: ifnull        34
+        17: new           #107                // class crafttweaker/mc1120/liquid/MCLiquidStack
+        20: dup
+        21: new           #109                // class net/minecraftforge/fluids/FluidStack
+        24: dup
+        25: aload_1
+        26: iconst_1
+        27: invokespecial #112                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+        30: invokespecial #115                // Method crafttweaker/mc1120/liquid/MCLiquidStack."<init>":(Lnet/minecraftforge/fluids/FluidStack;)V
+        33: areturn
+        34: aconst_null
+        35: areturn
+
+  public stanhebben.zenscript.symbols.IZenSymbol resolve(stanhebben.zenscript.compiler.IEnvironmentGlobal, java.util.List<stanhebben.zenscript.parser.Token>);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/util/List;)Lstanhebben/zenscript/symbols/IZenSymbol;
+    Code:
+         0: aload_2
+         1: invokeinterface #126,  1          // InterfaceMethod java/util/List.size:()I
+         6: iconst_2
+         7: if_icmple     87
+        10: aload_2
+        11: iconst_0
+        12: invokeinterface #129,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        17: checkcast     #131                // class stanhebben/zenscript/parser/Token
+        20: invokevirtual #135                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        23: ldc           #137                // String liquid
+        25: invokevirtual #141                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        28: ifne          52
+        31: aload_2
+        32: iconst_0
+        33: invokeinterface #129,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        38: checkcast     #131                // class stanhebben/zenscript/parser/Token
+        41: invokevirtual #135                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        44: ldc           #142                // String fluid
+        46: invokevirtual #141                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        49: ifeq          87
+        52: aload_2
+        53: iconst_1
+        54: invokeinterface #129,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        59: checkcast     #131                // class stanhebben/zenscript/parser/Token
+        62: invokevirtual #135                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        65: ldc           #144                // String :
+        67: invokevirtual #141                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        70: ifeq          87
+        73: aload_0
+        74: aload_1
+        75: aload_2
+        76: iconst_2
+        77: aload_2
+        78: invokeinterface #126,  1          // InterfaceMethod java/util/List.size:()I
+        83: invokespecial #148                // Method find:(Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/util/List;II)Lstanhebben/zenscript/symbols/IZenSymbol;
+        86: areturn
+        87: aconst_null
+        88: areturn
+
+  private stanhebben.zenscript.symbols.IZenSymbol find(stanhebben.zenscript.compiler.IEnvironmentGlobal, java.util.List<stanhebben.zenscript.parser.Token>, int, int);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/util/List;II)Lstanhebben/zenscript/symbols/IZenSymbol;
+    Code:
+         0: new           #155                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #156                // Method java/lang/StringBuilder."<init>":()V
+         7: astore        5
+         9: iload_3
+        10: istore        6
+        12: iload         6
+        14: iload         4
+        16: if_icmpge     49
+        19: aload_2
+        20: iload         6
+        22: invokeinterface #129,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        27: checkcast     #131                // class stanhebben/zenscript/parser/Token
+        30: astore        7
+        32: aload         5
+        34: aload         7
+        36: invokevirtual #135                // Method stanhebben/zenscript/parser/Token.getValue:()Ljava/lang/String;
+        39: invokevirtual #160                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: pop
+        43: iinc          6, 1
+        46: goto          12
+        49: getstatic     #50                 // Field fluidNames:Ljava/util/Map;
+        52: aload         5
+        54: invokevirtual #163                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        57: invokeinterface #103,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        62: checkcast     #105                // class net/minecraftforge/fluids/Fluid
+        65: astore        6
+        67: aload         6
+        69: ifnull        82
+        72: aload_0
+        73: aload_1
+        74: aload         5
+        76: invokedynamic #181,  0            // InvokeDynamic #0:instance:(Lcrafttweaker/mc1120/brackets/BracketHandlerLiquid;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/lang/StringBuilder;)Lstanhebben/zenscript/symbols/IZenSymbol;
+        81: areturn
+        82: aconst_null
+        83: areturn
+
+  public java.lang.Class<?> getReturnedClass();
+    descriptor: ()Ljava/lang/Class;
+    Code:
+         0: ldc           #193                // class crafttweaker/api/liquid/ILiquidStack
+         2: areturn
+
+  public java.lang.String getRegexMatchingString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #196                // String (fluid|liquid):.*
+         2: areturn
+
+  private stanhebben.zenscript.expression.partial.IPartialExpression lambda$find$0(stanhebben.zenscript.compiler.IEnvironmentGlobal, java.lang.StringBuilder, stanhebben.zenscript.util.ZenPosition);
+    descriptor: (Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Ljava/lang/StringBuilder;Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/partial/IPartialExpression;
+    Code:
+         0: new           #198                // class stanhebben/zenscript/expression/ExpressionCallStatic
+         3: dup
+         4: aload_3
+         5: aload_1
+         6: aload_0
+         7: getfield      #45                 // Field method:Lstanhebben/zenscript/type/natives/IJavaMethod;
+        10: iconst_1
+        11: anewarray     #200                // class stanhebben/zenscript/expression/Expression
+        14: dup
+        15: iconst_0
+        16: new           #202                // class stanhebben/zenscript/expression/ExpressionString
+        19: dup
+        20: aload_3
+        21: aload_2
+        22: invokevirtual #163                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        25: invokespecial #205                // Method stanhebben/zenscript/expression/ExpressionString."<init>":(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+        28: aastore
+        29: invokespecial #208                // Method stanhebben/zenscript/expression/ExpressionCallStatic."<init>":(Lstanhebben/zenscript/util/ZenPosition;Lstanhebben/zenscript/compiler/IEnvironmentGlobal;Lstanhebben/zenscript/type/natives/IJavaMethod;[Lstanhebben/zenscript/expression/Expression;)V
+        32: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #213                // class java/util/HashMap
+         3: dup
+         4: invokespecial #214                // Method java/util/HashMap."<init>":()V
+         7: putstatic     #50                 // Field fluidNames:Ljava/util/Map;
+        10: return
+}

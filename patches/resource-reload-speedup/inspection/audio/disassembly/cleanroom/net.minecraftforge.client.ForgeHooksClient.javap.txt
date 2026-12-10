@@ -1,0 +1,2161 @@
+Source JAR: instance\libraries\com\cleanroommc\cleanroom\0.7.16-alpha\cleanroom-0.7.16-alpha-universal.jar
+Class input: net.minecraftforge.client.ForgeHooksClient
+Command options: javap -c -p -s
+
+Compiled from "ForgeHooksClient.java"
+public class net.minecraftforge.client.ForgeHooksClient {
+  static int renderPass;
+    descriptor: I
+
+  static final java.lang.ThreadLocal<amm> renderLayer;
+    descriptor: Ljava/lang/ThreadLocal;
+
+  private static int skyX;
+    descriptor: I
+
+  private static int skyZ;
+    descriptor: I
+
+  private static boolean skyInit;
+    descriptor: Z
+
+  private static int skyRGBMultiplier;
+    descriptor: I
+
+  private static int updatescrollcounter;
+    descriptor: I
+
+  static int worldRenderPass;
+    descriptor: I
+
+  private static final javax.vecmath.Matrix4f flipX;
+    descriptor: Ljavax/vecmath/Matrix4f;
+
+  private static final java.nio.FloatBuffer matrixBuf;
+    descriptor: Ljava/nio/FloatBuffer;
+
+  private static java.util.Map<org.apache.commons.lang3.tuple.Pair<ain, java.lang.Integer>, java.lang.Class<? extends avj>> tileItemMap;
+    descriptor: Ljava/util/Map;
+
+  private static final net.minecraftforge.client.ForgeHooksClient$LightGatheringTransformer lightGatherer;
+    descriptor: Lnet/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer;
+
+  private static int slotMainHand;
+    descriptor: I
+
+  private static boolean styleListenersRegistered;
+    descriptor: Z
+
+  public net.minecraftforge.client.ForgeHooksClient();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #122                // Method java/lang/Object."<init>":()V
+       4: return
+
+  static cdr engine();
+    descriptor: ()Lcdr;
+    Code:
+       0: invokestatic  #132                // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+       3: invokevirtual #136                // Method net/minecraftforge/fml/client/FMLClientHandler.getClient:()Lbib;
+       6: getfield      #142                // Field bib.Q:Lcdr;
+       9: areturn
+
+  public static java.lang.String getArmorTexture(vg, aip, java.lang.String, vl, java.lang.String);
+    descriptor: (Lvg;Laip;Ljava/lang/String;Lvl;Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_1
+       1: invokevirtual #150                // Method aip.c:()Lain;
+       4: aload_1
+       5: aload_0
+       6: aload_3
+       7: aload         4
+       9: invokevirtual #155                // Method ain.getArmorTexture:(Laip;Lvg;Lvl;Ljava/lang/String;)Ljava/lang/String;
+      12: astore        5
+      14: aload         5
+      16: ifnull        24
+      19: aload         5
+      21: goto          25
+      24: aload_2
+      25: areturn
+
+  public static void orientBedCamera(amy, et, awt, vg);
+    descriptor: (Lamy;Let;Lawt;Lvg;)V
+    Code:
+       0: aload_2
+       1: invokeinterface #175,  1          // InterfaceMethod awt.u:()Laow;
+       6: astore        4
+       8: aload         4
+      10: ifnull        46
+      13: aload         4
+      15: aload_2
+      16: aload_0
+      17: aload_1
+      18: aload_3
+      19: invokevirtual #181                // Method aow.isBed:(Lawt;Lamy;Let;Lvg;)Z
+      22: ifeq          46
+      25: aload         4
+      27: aload_2
+      28: aload_0
+      29: aload_1
+      30: invokevirtual #185                // Method aow.getBedDirection:(Lawt;Lamy;Let;)Lfa;
+      33: invokevirtual #190                // Method fa.b:()I
+      36: bipush        90
+      38: imul
+      39: i2f
+      40: fconst_0
+      41: fconst_1
+      42: fconst_0
+      43: invokestatic  #196                // Method org/lwjgl/opengl/GL11.glRotatef:(FFFF)V
+      46: return
+
+  public static boolean onDrawBlockHighlight(buy, aed, bhc, int, float);
+    descriptor: (Lbuy;Laed;Lbhc;IF)Z
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #214                // class net/minecraftforge/client/event/DrawBlockHighlightEvent
+       6: dup
+       7: aload_0
+       8: aload_1
+       9: aload_2
+      10: iload_3
+      11: fload         4
+      13: invokespecial #217                // Method net/minecraftforge/client/event/DrawBlockHighlightEvent."<init>":(Lbuy;Laed;Lbhc;IF)V
+      16: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      19: ireturn
+
+  public static void dispatchRenderLast(buy, float);
+    descriptor: (Lbuy;F)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #236                // class net/minecraftforge/client/event/RenderWorldLastEvent
+       6: dup
+       7: aload_0
+       8: fload_1
+       9: invokespecial #238                // Method net/minecraftforge/client/event/RenderWorldLastEvent."<init>":(Lbuy;F)V
+      12: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      15: pop
+      16: return
+
+  public static boolean renderFirstPersonHand(buy, float, int);
+    descriptor: (Lbuy;FI)Z
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #242                // class net/minecraftforge/client/event/RenderHandEvent
+       6: dup
+       7: aload_0
+       8: fload_1
+       9: iload_2
+      10: invokespecial #245                // Method net/minecraftforge/client/event/RenderHandEvent."<init>":(Lbuy;FI)V
+      13: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      16: ireturn
+
+  public static boolean renderSpecificFirstPersonHand(ub, float, float, float, float, aip);
+    descriptor: (Lub;FFFFLaip;)Z
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #249                // class net/minecraftforge/client/event/RenderSpecificHandEvent
+       6: dup
+       7: aload_0
+       8: fload_1
+       9: fload_2
+      10: fload_3
+      11: fload         4
+      13: aload         5
+      15: invokespecial #252                // Method net/minecraftforge/client/event/RenderSpecificHandEvent."<init>":(Lub;FFFFLaip;)V
+      18: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      21: ireturn
+
+  public static boolean renderSpecificFirstPersonArm(cct, bua, vo);
+    descriptor: (Lcct;Lbua;Lvo;)Z
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #262                // class net/minecraftforge/client/event/RenderArmEvent
+       6: dup
+       7: aload_0
+       8: aload_1
+       9: aload_2
+      10: invokespecial #265                // Method net/minecraftforge/client/event/RenderArmEvent."<init>":(Lcct;Lbua;Lvo;)V
+      13: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      16: ireturn
+
+  public static void onTextureStitchedPre(cdp);
+    descriptor: (Lcdp;)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #13                 // class net/minecraftforge/client/event/TextureStitchEvent$Pre
+       6: dup
+       7: aload_0
+       8: invokespecial #274                // Method net/minecraftforge/client/event/TextureStitchEvent$Pre."<init>":(Lcdp;)V
+      11: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      14: pop
+      15: getstatic     #278                // Field net/minecraftforge/client/model/ModelLoader$White.INSTANCE:Lnet/minecraftforge/client/model/ModelLoader$White;
+      18: aload_0
+      19: invokevirtual #281                // Method net/minecraftforge/client/model/ModelLoader$White.register:(Lcdp;)V
+      22: getstatic     #284                // Field net/minecraftforge/client/model/ModelDynBucket$LoaderDynBucket.INSTANCE:Lnet/minecraftforge/client/model/ModelDynBucket$LoaderDynBucket;
+      25: aload_0
+      26: invokevirtual #285                // Method net/minecraftforge/client/model/ModelDynBucket$LoaderDynBucket.register:(Lcdp;)V
+      29: return
+
+  public static void onTextureStitchedPost(cdp);
+    descriptor: (Lcdp;)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #28                 // class net/minecraftforge/client/event/TextureStitchEvent$Post
+       6: dup
+       7: aload_0
+       8: invokespecial #289                // Method net/minecraftforge/client/event/TextureStitchEvent$Post."<init>":(Lcdp;)V
+      11: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      14: pop
+      15: return
+
+  public static void onBlockColorsInit(bik);
+    descriptor: (Lbik;)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #31                 // class net/minecraftforge/client/event/ColorHandlerEvent$Block
+       6: dup
+       7: aload_0
+       8: invokespecial #293                // Method net/minecraftforge/client/event/ColorHandlerEvent$Block."<init>":(Lbik;)V
+      11: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      14: pop
+      15: return
+
+  public static void onItemColorsInit(bin, bik);
+    descriptor: (Lbin;Lbik;)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #36                 // class net/minecraftforge/client/event/ColorHandlerEvent$Item
+       6: dup
+       7: aload_0
+       8: aload_1
+       9: invokespecial #299                // Method net/minecraftforge/client/event/ColorHandlerEvent$Item."<init>":(Lbin;Lbik;)V
+      12: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      15: pop
+      16: return
+
+  public static void setRenderPass(int);
+    descriptor: (I)V
+    Code:
+       0: iload_0
+       1: putstatic     #305                // Field renderPass:I
+       4: return
+
+  public static void setRenderLayer(amm);
+    descriptor: (Lamm;)V
+    Code:
+       0: getstatic     #310                // Field renderLayer:Ljava/lang/ThreadLocal;
+       3: aload_0
+       4: invokevirtual #316                // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+       7: return
+
+  public static bpx getArmorModel(vp, aip, vl, bpx);
+    descriptor: (Lvp;Laip;Lvl;Lbpx;)Lbpx;
+    Code:
+       0: aload_1
+       1: invokevirtual #150                // Method aip.c:()Lain;
+       4: aload_0
+       5: aload_1
+       6: aload_2
+       7: aload_3
+       8: invokevirtual #322                // Method ain.getArmorModel:(Lvp;Laip;Lvl;Lbpx;)Lbpx;
+      11: astore        4
+      13: aload         4
+      15: ifnonnull     22
+      18: aload_3
+      19: goto          24
+      22: aload         4
+      24: areturn
+
+  public static java.lang.String fixDomain(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_1
+       1: bipush        58
+       3: invokevirtual #335                // Method java/lang/String.indexOf:(I)I
+       6: istore_2
+       7: iload_2
+       8: iconst_m1
+       9: if_icmpne     20
+      12: aload_0
+      13: aload_1
+      14: invokedynamic #346,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      19: areturn
+      20: aload_1
+      21: iload_2
+      22: iconst_1
+      23: iadd
+      24: aload_1
+      25: invokevirtual #349                // Method java/lang/String.length:()I
+      28: invokevirtual #353                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      31: astore_3
+      32: iload_2
+      33: iconst_1
+      34: if_icmple     55
+      37: aload_1
+      38: iconst_0
+      39: iload_2
+      40: invokevirtual #353                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      43: astore        4
+      45: aload         4
+      47: aload_0
+      48: aload_3
+      49: invokedynamic #358,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      54: areturn
+      55: aload_0
+      56: aload_3
+      57: invokedynamic #346,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      62: areturn
+
+  public static boolean postMouseEvent();
+    descriptor: ()Z
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #367                // class net/minecraftforge/client/event/MouseEvent
+       6: dup
+       7: invokespecial #368                // Method net/minecraftforge/client/event/MouseEvent."<init>":()V
+      10: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      13: ireturn
+
+  public static float getOffsetFOV(aed, float);
+    descriptor: (Laed;F)F
+    Code:
+       0: new           #372                // class net/minecraftforge/client/event/FOVUpdateEvent
+       3: dup
+       4: aload_0
+       5: fload_1
+       6: invokespecial #375                // Method net/minecraftforge/client/event/FOVUpdateEvent."<init>":(Laed;F)V
+       9: astore_2
+      10: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      13: aload_2
+      14: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: aload_2
+      19: invokevirtual #379                // Method net/minecraftforge/client/event/FOVUpdateEvent.getNewfov:()F
+      22: freturn
+
+  public static float getFOVModifier(buq, vg, awt, double, float);
+    descriptor: (Lbuq;Lvg;Lawt;DF)F
+    Code:
+       0: new           #39                 // class net/minecraftforge/client/event/EntityViewRenderEvent$FOVModifier
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: aload_2
+       7: dload_3
+       8: fload         5
+      10: invokespecial #387                // Method net/minecraftforge/client/event/EntityViewRenderEvent$FOVModifier."<init>":(Lbuq;Lvg;Lawt;DF)V
+      13: astore        6
+      15: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      18: aload         6
+      20: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      23: pop
+      24: aload         6
+      26: invokevirtual #390                // Method net/minecraftforge/client/event/EntityViewRenderEvent$FOVModifier.getFOV:()F
+      29: freturn
+
+  public static int getSkyBlendColour(amu, et);
+    descriptor: (Lamu;Let;)I
+    Code:
+       0: aload_1
+       1: invokevirtual #402                // Method et.p:()I
+       4: getstatic     #404                // Field skyX:I
+       7: if_icmpne     30
+      10: aload_1
+      11: invokevirtual #407                // Method et.r:()I
+      14: getstatic     #409                // Field skyZ:I
+      17: if_icmpne     30
+      20: getstatic     #411                // Field skyInit:Z
+      23: ifeq          30
+      26: getstatic     #413                // Field skyRGBMultiplier:I
+      29: ireturn
+      30: iconst_1
+      31: putstatic     #411                // Field skyInit:Z
+      34: invokestatic  #416                // Method bib.z:()Lbib;
+      37: getfield      #420                // Field bib.t:Lbid;
+      40: astore_2
+      41: getstatic     #426                // Field net/minecraftforge/common/ForgeModContainer.blendRanges:[I
+      44: astore_3
+      45: iconst_0
+      46: istore        4
+      48: aload_2
+      49: getfield      #431                // Field bid.k:Z
+      52: ifeq          76
+      55: aload_3
+      56: arraylength
+      57: ifle          76
+      60: aload_3
+      61: aload_2
+      62: getfield      #434                // Field bid.e:I
+      65: iconst_0
+      66: aload_3
+      67: arraylength
+      68: iconst_1
+      69: isub
+      70: invokestatic  #439                // Method rk.a:(III)I
+      73: iaload
+      74: istore        4
+      76: iconst_0
+      77: istore        5
+      79: iconst_0
+      80: istore        6
+      82: iconst_0
+      83: istore        7
+      85: iconst_0
+      86: istore        8
+      88: iload         4
+      90: ineg
+      91: istore        9
+      93: iload         9
+      95: iload         4
+      97: if_icmpgt     199
+     100: iload         4
+     102: ineg
+     103: istore        10
+     105: iload         10
+     107: iload         4
+     109: if_icmpgt     193
+     112: aload_1
+     113: iload         9
+     115: iconst_0
+     116: iload         10
+     118: invokevirtual #445                // Method et.a:(III)Let;
+     121: astore        11
+     123: aload_0
+     124: aload         11
+     126: invokevirtual #448                // Method amu.b:(Let;)Lanh;
+     129: astore        12
+     131: aload         12
+     133: aload         12
+     135: aload         11
+     137: invokevirtual #453                // Method anh.a:(Let;)F
+     140: invokevirtual #456                // Method anh.a:(F)I
+     143: istore        13
+     145: iload         5
+     147: iload         13
+     149: ldc_w         #457                // int 16711680
+     152: iand
+     153: bipush        16
+     155: ishr
+     156: iadd
+     157: istore        5
+     159: iload         6
+     161: iload         13
+     163: ldc_w         #458                // int 65280
+     166: iand
+     167: bipush        8
+     169: ishr
+     170: iadd
+     171: istore        6
+     173: iload         7
+     175: iload         13
+     177: sipush        255
+     180: iand
+     181: iadd
+     182: istore        7
+     184: iinc          8, 1
+     187: iinc          10, 1
+     190: goto          105
+     193: iinc          9, 1
+     196: goto          93
+     199: iload         5
+     201: iload         8
+     203: idiv
+     204: sipush        255
+     207: iand
+     208: bipush        16
+     210: ishl
+     211: iload         6
+     213: iload         8
+     215: idiv
+     216: sipush        255
+     219: iand
+     220: bipush        8
+     222: ishl
+     223: ior
+     224: iload         7
+     226: iload         8
+     228: idiv
+     229: sipush        255
+     232: iand
+     233: ior
+     234: istore        9
+     236: aload_1
+     237: invokevirtual #402                // Method et.p:()I
+     240: putstatic     #404                // Field skyX:I
+     243: aload_1
+     244: invokevirtual #407                // Method et.r:()I
+     247: putstatic     #409                // Field skyZ:I
+     250: iload         9
+     252: putstatic     #413                // Field skyRGBMultiplier:I
+     255: getstatic     #413                // Field skyRGBMultiplier:I
+     258: ireturn
+
+  public static java.lang.String renderMainMenu(blr, bip, int, int, java.lang.String);
+    descriptor: (Lblr;Lbip;IILjava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload         4
+       2: areturn
+
+  public static cgt playSound(chm, cgt);
+    descriptor: (Lchm;Lcgt;)Lcgt;
+    Code:
+       0: new           #483                // class net/minecraftforge/client/event/sound/PlaySoundEvent
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokespecial #486                // Method net/minecraftforge/client/event/sound/PlaySoundEvent."<init>":(Lchm;Lcgt;)V
+       9: astore_2
+      10: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      13: aload_2
+      14: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: aload_2
+      19: invokevirtual #490                // Method net/minecraftforge/client/event/sound/PlaySoundEvent.getResultSound:()Lcgt;
+      22: areturn
+
+  public static int getWorldRenderPass();
+    descriptor: ()I
+    Code:
+       0: getstatic     #498                // Field worldRenderPass:I
+       3: ireturn
+
+  public static void drawScreen(blk, int, int, float);
+    descriptor: (Lblk;IIF)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #49                 // class net/minecraftforge/client/event/GuiScreenEvent$DrawScreenEvent$Pre
+       6: dup
+       7: aload_0
+       8: iload_1
+       9: iload_2
+      10: fload_3
+      11: invokespecial #502                // Method net/minecraftforge/client/event/GuiScreenEvent$DrawScreenEvent$Pre."<init>":(Lblk;IIF)V
+      14: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: ifne          27
+      20: aload_0
+      21: iload_1
+      22: iload_2
+      23: fload_3
+      24: invokevirtual #507                // Method blk.a:(IIF)V
+      27: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      30: new           #51                 // class net/minecraftforge/client/event/GuiScreenEvent$DrawScreenEvent$Post
+      33: dup
+      34: aload_0
+      35: iload_1
+      36: iload_2
+      37: fload_3
+      38: invokespecial #508                // Method net/minecraftforge/client/event/GuiScreenEvent$DrawScreenEvent$Post."<init>":(Lblk;IIF)V
+      41: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      44: pop
+      45: return
+
+  public static float getFogDensity(buq, vg, awt, float, float);
+    descriptor: (Lbuq;Lvg;Lawt;FF)F
+    Code:
+       0: new           #53                 // class net/minecraftforge/client/event/EntityViewRenderEvent$FogDensity
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: aload_2
+       7: fload_3
+       8: f2d
+       9: fload         4
+      11: invokespecial #515                // Method net/minecraftforge/client/event/EntityViewRenderEvent$FogDensity."<init>":(Lbuq;Lvg;Lawt;DF)V
+      14: astore        5
+      16: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      19: aload         5
+      21: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      24: ifeq          33
+      27: aload         5
+      29: invokevirtual #518                // Method net/minecraftforge/client/event/EntityViewRenderEvent$FogDensity.getDensity:()F
+      32: freturn
+      33: ldc_w         #519                // float -1.0f
+      36: freturn
+
+  public static void onFogRender(buq, vg, awt, float, int, float);
+    descriptor: (Lbuq;Lvg;Lawt;FIF)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #56                 // class net/minecraftforge/client/event/EntityViewRenderEvent$RenderFogEvent
+       6: dup
+       7: aload_0
+       8: aload_1
+       9: aload_2
+      10: fload_3
+      11: f2d
+      12: iload         4
+      14: fload         5
+      16: invokespecial #527                // Method net/minecraftforge/client/event/EntityViewRenderEvent$RenderFogEvent."<init>":(Lbuq;Lvg;Lawt;DIF)V
+      19: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      22: pop
+      23: return
+
+  public static void onModelBake(cgc, fm<cgd, cfy>, net.minecraftforge.client.model.ModelLoader);
+    descriptor: (Lcgc;Lfm;Lnet/minecraftforge/client/model/ModelLoader;)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #533                // class net/minecraftforge/client/event/ModelBakeEvent
+       6: dup
+       7: aload_0
+       8: aload_1
+       9: aload_2
+      10: invokespecial #535                // Method net/minecraftforge/client/event/ModelBakeEvent."<init>":(Lcgc;Lfm;Lnet/minecraftforge/client/model/ModelLoader;)V
+      13: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      16: pop
+      17: aload_2
+      18: aload_1
+      19: invokevirtual #539                // Method net/minecraftforge/client/model/ModelLoader.onPostBakeEvent:(Lfm;)V
+      22: return
+
+  public static cfy handleCameraTransforms(cfy, bwc$b, boolean);
+    descriptor: (Lcfy;Lbwc$b;Z)Lcfy;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #554,  2          // InterfaceMethod cfy.handlePerspective:(Lbwc$b;)Lorg/apache/commons/lang3/tuple/Pair;
+       7: astore_3
+       8: aload_3
+       9: invokevirtual #560                // Method org/apache/commons/lang3/tuple/Pair.getRight:()Ljava/lang/Object;
+      12: ifnull        60
+      15: new           #562                // class javax/vecmath/Matrix4f
+      18: dup
+      19: aload_3
+      20: invokevirtual #560                // Method org/apache/commons/lang3/tuple/Pair.getRight:()Ljava/lang/Object;
+      23: checkcast     #562                // class javax/vecmath/Matrix4f
+      26: invokespecial #565                // Method javax/vecmath/Matrix4f."<init>":(Ljavax/vecmath/Matrix4f;)V
+      29: astore        4
+      31: iload_2
+      32: ifeq          55
+      35: aload         4
+      37: getstatic     #567                // Field flipX:Ljavax/vecmath/Matrix4f;
+      40: aload         4
+      42: invokevirtual #571                // Method javax/vecmath/Matrix4f.mul:(Ljavax/vecmath/Matrix4f;Ljavax/vecmath/Matrix4f;)V
+      45: aload         4
+      47: aload         4
+      49: getstatic     #567                // Field flipX:Ljavax/vecmath/Matrix4f;
+      52: invokevirtual #571                // Method javax/vecmath/Matrix4f.mul:(Ljavax/vecmath/Matrix4f;Ljavax/vecmath/Matrix4f;)V
+      55: aload         4
+      57: invokestatic  #574                // Method multiplyCurrentGlMatrix:(Ljavax/vecmath/Matrix4f;)V
+      60: aload_3
+      61: invokevirtual #577                // Method org/apache/commons/lang3/tuple/Pair.getLeft:()Ljava/lang/Object;
+      64: checkcast     #550                // class cfy
+      67: areturn
+
+  public static void multiplyCurrentGlMatrix(javax.vecmath.Matrix4f);
+    descriptor: (Ljavax/vecmath/Matrix4f;)V
+    Code:
+       0: getstatic     #587                // Field matrixBuf:Ljava/nio/FloatBuffer;
+       3: invokevirtual #593                // Method java/nio/FloatBuffer.clear:()Ljava/nio/FloatBuffer;
+       6: pop
+       7: iconst_4
+       8: newarray       float
+      10: astore_1
+      11: iconst_0
+      12: istore_2
+      13: iload_2
+      14: iconst_4
+      15: if_icmpge     38
+      18: aload_0
+      19: iload_2
+      20: aload_1
+      21: invokevirtual #599                // Method javax/vecmath/Matrix4f.getColumn:(I[F)V
+      24: getstatic     #587                // Field matrixBuf:Ljava/nio/FloatBuffer;
+      27: aload_1
+      28: invokevirtual #603                // Method java/nio/FloatBuffer.put:([F)Ljava/nio/FloatBuffer;
+      31: pop
+      32: iinc          2, 1
+      35: goto          13
+      38: getstatic     #587                // Field matrixBuf:Ljava/nio/FloatBuffer;
+      41: invokevirtual #606                // Method java/nio/FloatBuffer.flip:()Ljava/nio/FloatBuffer;
+      44: pop
+      45: getstatic     #587                // Field matrixBuf:Ljava/nio/FloatBuffer;
+      48: invokestatic  #610                // Method org/lwjgl/opengl/GL11.glMultMatrixf:(Ljava/nio/FloatBuffer;)V
+      51: return
+
+  public static void preDraw(ceb$b, cea, int, int, java.nio.ByteBuffer);
+    descriptor: (Lceb$b;Lcea;IILjava/nio/ByteBuffer;)V
+    Code:
+       0: aload_1
+       1: iload_2
+       2: invokevirtual #618                // Method cea.c:(I)Lceb;
+       5: astore        5
+       7: aload         5
+       9: invokevirtual #620                // Method ceb.c:()I
+      12: istore        6
+      14: aload         5
+      16: invokevirtual #623                // Method ceb.a:()Lceb$a;
+      19: invokevirtual #624                // Method ceb$a.c:()I
+      22: istore        7
+      24: aload         4
+      26: aload_1
+      27: iload_2
+      28: invokevirtual #627                // Method cea.d:(I)I
+      31: invokevirtual #633                // Method java/nio/ByteBuffer.position:(I)Ljava/nio/ByteBuffer;
+      34: pop
+      35: getstatic     #636                // Field net/minecraftforge/client/ForgeHooksClient$1.$SwitchMap$net$minecraft$client$renderer$vertex$VertexFormatElement$EnumUsage:[I
+      38: aload_0
+      39: invokevirtual #639                // Method ceb$b.ordinal:()I
+      42: iaload
+      43: tableswitch   { // 1 to 6
+
+                     1: 80
+
+                     2: 99
+
+                     3: 140
+
+                     4: 159
+
+                     5: 196
+
+                     6: 199
+               default: 226
+          }
+      80: iload         6
+      82: iload         7
+      84: iload_3
+      85: aload         4
+      87: invokestatic  #644                // Method bus.b:(IIILjava/nio/ByteBuffer;)V
+      90: ldc_w         #645                // int 32884
+      93: invokestatic  #648                // Method bus.q:(I)V
+      96: goto          241
+      99: iload         6
+     101: iconst_3
+     102: if_icmpeq     123
+     105: new           #650                // class java/lang/IllegalArgumentException
+     108: dup
+     109: aload         5
+     111: invokestatic  #654                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     114: invokedynamic #659,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     119: invokespecial #662                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+     122: athrow
+     123: iload         7
+     125: iload_3
+     126: aload         4
+     128: invokestatic  #665                // Method bus.a:(IILjava/nio/ByteBuffer;)V
+     131: ldc_w         #666                // int 32885
+     134: invokestatic  #648                // Method bus.q:(I)V
+     137: goto          241
+     140: iload         6
+     142: iload         7
+     144: iload_3
+     145: aload         4
+     147: invokestatic  #668                // Method bus.c:(IIILjava/nio/ByteBuffer;)V
+     150: ldc_w         #669                // int 32886
+     153: invokestatic  #648                // Method bus.q:(I)V
+     156: goto          241
+     159: getstatic     #673                // Field cii.q:I
+     162: aload         5
+     164: invokevirtual #675                // Method ceb.d:()I
+     167: iadd
+     168: invokestatic  #678                // Method cii.l:(I)V
+     171: iload         6
+     173: iload         7
+     175: iload_3
+     176: aload         4
+     178: invokestatic  #680                // Method bus.a:(IIILjava/nio/ByteBuffer;)V
+     181: ldc_w         #681                // int 32888
+     184: invokestatic  #648                // Method bus.q:(I)V
+     187: getstatic     #673                // Field cii.q:I
+     190: invokestatic  #678                // Method cii.l:(I)V
+     193: goto          241
+     196: goto          241
+     199: aload         5
+     201: invokevirtual #675                // Method ceb.d:()I
+     204: invokestatic  #686                // Method org/lwjgl/opengl/GL20.glEnableVertexAttribArray:(I)V
+     207: aload         5
+     209: invokevirtual #675                // Method ceb.d:()I
+     212: iload         6
+     214: iload         7
+     216: iconst_0
+     217: iload_3
+     218: aload         4
+     220: invokestatic  #690                // Method org/lwjgl/opengl/GL20.glVertexAttribPointer:(IIIZILjava/nio/ByteBuffer;)V
+     223: goto          241
+     226: getstatic     #696                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+     229: ldc_w         #698                // String Unimplemented vanilla attribute upload: {}
+     232: aload_0
+     233: invokevirtual #701                // Method ceb$b.a:()Ljava/lang/String;
+     236: invokeinterface #707,  3          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;Ljava/lang/Object;)V
+     241: return
+
+  public static void postDraw(ceb$b, cea, int, int, java.nio.ByteBuffer);
+    descriptor: (Lceb$b;Lcea;IILjava/nio/ByteBuffer;)V
+    Code:
+       0: aload_1
+       1: iload_2
+       2: invokevirtual #618                // Method cea.c:(I)Lceb;
+       5: astore        5
+       7: getstatic     #636                // Field net/minecraftforge/client/ForgeHooksClient$1.$SwitchMap$net$minecraft$client$renderer$vertex$VertexFormatElement$EnumUsage:[I
+      10: aload_0
+      11: invokevirtual #639                // Method ceb$b.ordinal:()I
+      14: iaload
+      15: tableswitch   { // 1 to 6
+
+                     1: 52
+
+                     2: 61
+
+                     3: 70
+
+                     4: 82
+
+                     5: 109
+
+                     6: 112
+               default: 123
+          }
+      52: ldc_w         #645                // int 32884
+      55: invokestatic  #722                // Method bus.p:(I)V
+      58: goto          138
+      61: ldc_w         #666                // int 32885
+      64: invokestatic  #722                // Method bus.p:(I)V
+      67: goto          138
+      70: ldc_w         #669                // int 32886
+      73: invokestatic  #722                // Method bus.p:(I)V
+      76: invokestatic  #724                // Method bus.I:()V
+      79: goto          138
+      82: getstatic     #673                // Field cii.q:I
+      85: aload         5
+      87: invokevirtual #675                // Method ceb.d:()I
+      90: iadd
+      91: invokestatic  #678                // Method cii.l:(I)V
+      94: ldc_w         #681                // int 32888
+      97: invokestatic  #722                // Method bus.p:(I)V
+     100: getstatic     #673                // Field cii.q:I
+     103: invokestatic  #678                // Method cii.l:(I)V
+     106: goto          138
+     109: goto          138
+     112: aload         5
+     114: invokevirtual #675                // Method ceb.d:()I
+     117: invokestatic  #727                // Method org/lwjgl/opengl/GL20.glDisableVertexAttribArray:(I)V
+     120: goto          138
+     123: getstatic     #696                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+     126: ldc_w         #698                // String Unimplemented vanilla attribute upload: {}
+     129: aload_0
+     130: invokevirtual #701                // Method ceb$b.a:()Ljava/lang/String;
+     133: invokeinterface #707,  3          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;Ljava/lang/Object;)V
+     138: return
+
+  public static void transform(org.lwjgl.util.vector.Vector3f, javax.vecmath.Matrix4f);
+    descriptor: (Lorg/lwjgl/util/vector/Vector3f;Ljavax/vecmath/Matrix4f;)V
+    Code:
+       0: new           #731                // class javax/vecmath/Vector4f
+       3: dup
+       4: aload_0
+       5: getfield      #735                // Field org/lwjgl/util/vector/Vector3f.x:F
+       8: aload_0
+       9: getfield      #738                // Field org/lwjgl/util/vector/Vector3f.y:F
+      12: aload_0
+      13: getfield      #740                // Field org/lwjgl/util/vector/Vector3f.z:F
+      16: fconst_1
+      17: invokespecial #742                // Method javax/vecmath/Vector4f."<init>":(FFFF)V
+      20: astore_2
+      21: aload_1
+      22: aload_2
+      23: invokevirtual #745                // Method javax/vecmath/Matrix4f.transform:(Ljavax/vecmath/Tuple4f;)V
+      26: aload_2
+      27: getfield      #748                // Field javax/vecmath/Vector4f.w:F
+      30: fconst_1
+      31: fsub
+      32: invokestatic  #754                // Method java/lang/Math.abs:(F)F
+      35: f2d
+      36: ldc2_w        #755                // double 1.0E-5d
+      39: dcmpl
+      40: ifle          53
+      43: aload_2
+      44: fconst_1
+      45: aload_2
+      46: getfield      #748                // Field javax/vecmath/Vector4f.w:F
+      49: fdiv
+      50: invokevirtual #760                // Method javax/vecmath/Vector4f.scale:(F)V
+      53: aload_0
+      54: aload_2
+      55: getfield      #761                // Field javax/vecmath/Vector4f.x:F
+      58: aload_2
+      59: getfield      #762                // Field javax/vecmath/Vector4f.y:F
+      62: aload_2
+      63: getfield      #763                // Field javax/vecmath/Vector4f.z:F
+      66: invokevirtual #766                // Method org/lwjgl/util/vector/Vector3f.set:(FFF)V
+      69: return
+
+  public static javax.vecmath.Matrix4f getMatrix(cfz);
+    descriptor: (Lcfz;)Ljavax/vecmath/Matrix4f;
+    Code:
+       0: new           #562                // class javax/vecmath/Matrix4f
+       3: dup
+       4: aload_0
+       5: invokevirtual #778                // Method cfz.a:()Lorg/lwjgl/util/vector/Matrix4f;
+       8: invokestatic  #784                // Method net/minecraftforge/common/model/TRSRTransformation.toVecmath:(Lorg/lwjgl/util/vector/Matrix4f;)Ljavax/vecmath/Matrix4f;
+      11: invokespecial #565                // Method javax/vecmath/Matrix4f."<init>":(Ljavax/vecmath/Matrix4f;)V
+      14: astore_1
+      15: new           #562                // class javax/vecmath/Matrix4f
+      18: dup
+      19: invokespecial #785                // Method javax/vecmath/Matrix4f."<init>":()V
+      22: astore_2
+      23: aload_2
+      24: invokevirtual #788                // Method javax/vecmath/Matrix4f.setIdentity:()V
+      27: aload_2
+      28: aload_2
+      29: aload_2
+      30: ldc_w         #789                // float 0.5f
+      33: dup_x1
+      34: putfield      #792                // Field javax/vecmath/Matrix4f.m23:F
+      37: dup_x1
+      38: putfield      #795                // Field javax/vecmath/Matrix4f.m13:F
+      41: putfield      #798                // Field javax/vecmath/Matrix4f.m03:F
+      44: aload_1
+      45: aload_2
+      46: aload_1
+      47: invokevirtual #571                // Method javax/vecmath/Matrix4f.mul:(Ljavax/vecmath/Matrix4f;Ljavax/vecmath/Matrix4f;)V
+      50: aload_2
+      51: invokevirtual #801                // Method javax/vecmath/Matrix4f.invert:()V
+      54: aload_1
+      55: aload_2
+      56: invokevirtual #803                // Method javax/vecmath/Matrix4f.mul:(Ljavax/vecmath/Matrix4f;)V
+      59: aload_1
+      60: areturn
+
+  public static void putQuadColor(buk, bvp, int);
+    descriptor: (Lbuk;Lbvp;I)V
+    Code:
+       0: iload_2
+       1: sipush        255
+       4: iand
+       5: i2f
+       6: fstore_3
+       7: iload_2
+       8: bipush        8
+      10: iushr
+      11: sipush        255
+      14: iand
+      15: i2f
+      16: fstore        4
+      18: iload_2
+      19: bipush        16
+      21: iushr
+      22: sipush        255
+      25: iand
+      26: i2f
+      27: fstore        5
+      29: iload_2
+      30: bipush        24
+      32: iushr
+      33: sipush        255
+      36: iand
+      37: i2f
+      38: fstore        6
+      40: aload_1
+      41: invokevirtual #814                // Method bvp.getFormat:()Lcea;
+      44: astore        7
+      46: aload         7
+      48: invokevirtual #817                // Method cea.f:()I
+      51: istore        8
+      53: aload         7
+      55: invokevirtual #819                // Method cea.e:()I
+      58: iconst_4
+      59: idiv
+      60: istore        9
+      62: aload         7
+      64: invokevirtual #821                // Method cea.d:()Z
+      67: istore        10
+      69: iconst_0
+      70: istore        11
+      72: iload         11
+      74: iconst_4
+      75: if_icmpge     244
+      78: iload         10
+      80: ifeq          99
+      83: aload_1
+      84: invokevirtual #826                // Method bvp.b:()[I
+      87: iload         9
+      89: iload         8
+      91: iload         11
+      93: imul
+      94: iadd
+      95: iaload
+      96: goto          100
+      99: iconst_m1
+     100: istore        12
+     102: iload         12
+     104: sipush        255
+     107: iand
+     108: i2f
+     109: fstore        13
+     111: iload         12
+     113: bipush        8
+     115: iushr
+     116: sipush        255
+     119: iand
+     120: i2f
+     121: fstore        14
+     123: iload         12
+     125: bipush        16
+     127: iushr
+     128: sipush        255
+     131: iand
+     132: i2f
+     133: fstore        15
+     135: iload         12
+     137: bipush        24
+     139: iushr
+     140: sipush        255
+     143: iand
+     144: i2f
+     145: fstore        16
+     147: sipush        255
+     150: fload         5
+     152: fload         13
+     154: fmul
+     155: ldc_w         #827                // float 255.0f
+     158: fdiv
+     159: f2i
+     160: invokestatic  #831                // Method java/lang/Math.min:(II)I
+     163: istore        17
+     165: sipush        255
+     168: fload         4
+     170: fload         14
+     172: fmul
+     173: ldc_w         #827                // float 255.0f
+     176: fdiv
+     177: f2i
+     178: invokestatic  #831                // Method java/lang/Math.min:(II)I
+     181: istore        18
+     183: sipush        255
+     186: fload_3
+     187: fload         15
+     189: fmul
+     190: ldc_w         #827                // float 255.0f
+     193: fdiv
+     194: f2i
+     195: invokestatic  #831                // Method java/lang/Math.min:(II)I
+     198: istore        19
+     200: sipush        255
+     203: fload         6
+     205: fload         16
+     207: fmul
+     208: ldc_w         #827                // float 255.0f
+     211: fdiv
+     212: f2i
+     213: invokestatic  #831                // Method java/lang/Math.min:(II)I
+     216: istore        20
+     218: aload_0
+     219: aload_0
+     220: iconst_4
+     221: iload         11
+     223: isub
+     224: invokevirtual #833                // Method buk.c:(I)I
+     227: iload         17
+     229: iload         18
+     231: iload         19
+     233: iload         20
+     235: invokevirtual #837                // Method buk.putColorRGBA:(IIIII)V
+     238: iinc          11, 1
+     241: goto          72
+     244: return
+
+  public static void renderTileItem(ain, int);
+    descriptor: (Lain;I)V
+    Code:
+       0: getstatic     #861                // Field tileItemMap:Ljava/util/Map;
+       3: aload_0
+       4: iload_1
+       5: invokestatic  #866                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       8: invokestatic  #870                // Method org/apache/commons/lang3/tuple/Pair.of:(Ljava/lang/Object;Ljava/lang/Object;)Lorg/apache/commons/lang3/tuple/Pair;
+      11: invokeinterface #876,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      16: checkcast     #878                // class java/lang/Class
+      19: astore_2
+      20: aload_2
+      21: ifnull        47
+      24: getstatic     #883                // Field bwx.a:Lbwx;
+      27: aload_2
+      28: invokevirtual #886                // Method bwx.a:(Ljava/lang/Class;)Lbwy;
+      31: astore_3
+      32: aload_3
+      33: ifnull        47
+      36: aload_3
+      37: aconst_null
+      38: dconst_0
+      39: dconst_0
+      40: dconst_0
+      41: fconst_0
+      42: iconst_m1
+      43: fconst_0
+      44: invokevirtual #891                // Method bwy.a:(Lavj;DDDFIF)V
+      47: return
+
+  public static void registerTESRItemStack(ain, int, java.lang.Class<? extends avj>);
+    descriptor: (Lain;ILjava/lang/Class;)V
+    Code:
+       0: getstatic     #861                // Field tileItemMap:Ljava/util/Map;
+       3: aload_0
+       4: iload_1
+       5: invokestatic  #866                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       8: invokestatic  #870                // Method org/apache/commons/lang3/tuple/Pair.of:(Ljava/lang/Object;Ljava/lang/Object;)Lorg/apache/commons/lang3/tuple/Pair;
+      11: aload_2
+      12: invokeinterface #906,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      17: pop
+      18: return
+
+  public static void renderLitItem(bzw, cfy, int, aip);
+    descriptor: (Lbzw;Lcfy;ILaip;)V
+    Code:
+       0: new           #911                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #912                // Method java/util/ArrayList."<init>":()V
+       7: astore        4
+       9: getstatic     #916                // Field fa.n:[Lfa;
+      12: astore        5
+      14: aload         5
+      16: arraylength
+      17: istore        6
+      19: iconst_0
+      20: istore        7
+      22: iload         7
+      24: iload         6
+      26: if_icmpge     60
+      29: aload         5
+      31: iload         7
+      33: aaload
+      34: astore        8
+      36: aload         4
+      38: aload_1
+      39: aconst_null
+      40: aload         8
+      42: lconst_0
+      43: invokeinterface #924,  5          // InterfaceMethod cfy.a:(Lawt;Lfa;J)Ljava/util/List;
+      48: invokeinterface #928,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+      53: pop
+      54: iinc          7, 1
+      57: goto          22
+      60: aload         4
+      62: aload_1
+      63: aconst_null
+      64: aconst_null
+      65: lconst_0
+      66: invokeinterface #924,  5          // InterfaceMethod cfy.a:(Lawt;Lfa;J)Ljava/util/List;
+      71: invokeinterface #928,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+      76: pop
+      77: aload         4
+      79: invokeinterface #931,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      84: ifeq          88
+      87: return
+      88: new           #911                // class java/util/ArrayList
+      91: dup
+      92: invokespecial #912                // Method java/util/ArrayList."<init>":()V
+      95: astore        5
+      97: iconst_0
+      98: istore        6
+     100: iconst_0
+     101: istore        7
+     103: iconst_1
+     104: istore        8
+     106: iconst_0
+     107: istore        9
+     109: iconst_0
+     110: istore        10
+     112: iconst_0
+     113: istore        11
+     115: iconst_0
+     116: istore        12
+     118: iload         12
+     120: aload         4
+     122: invokeinterface #933,  1          // InterfaceMethod java/util/List.size:()I
+     127: if_icmpge     364
+     130: aload         4
+     132: iload         12
+     134: invokeinterface #936,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     139: checkcast     #810                // class bvp
+     142: astore        13
+     144: iconst_0
+     145: istore        14
+     147: iconst_0
+     148: istore        15
+     150: aload         13
+     152: invokevirtual #814                // Method bvp.getFormat:()Lcea;
+     155: getstatic     #940                // Field cdy.b:Lcea;
+     158: if_acmpeq     206
+     161: aload         13
+     163: invokevirtual #814                // Method bvp.getFormat:()Lcea;
+     166: iconst_1
+     167: invokevirtual #943                // Method cea.a:(I)Z
+     170: ifeq          206
+     173: aload         13
+     175: getstatic     #945                // Field lightGatherer:Lnet/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer;
+     178: invokevirtual #949                // Method bvp.pipe:(Lnet/minecraftforge/client/model/pipeline/IVertexConsumer;)V
+     181: getstatic     #945                // Field lightGatherer:Lnet/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer;
+     184: invokevirtual #952                // Method net/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer.hasLighting:()Z
+     187: ifeq          206
+     190: getstatic     #945                // Field lightGatherer:Lnet/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer;
+     193: getfield      #955                // Field net/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer.blockLight:I
+     196: istore        14
+     198: getstatic     #945                // Field lightGatherer:Lnet/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer;
+     201: getfield      #958                // Field net/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer.skyLight:I
+     204: istore        15
+     206: aload         13
+     208: invokevirtual #961                // Method bvp.shouldApplyDiffuseLighting:()Z
+     211: istore        16
+     213: iload         6
+     215: iload         14
+     217: if_icmpne     227
+     220: iload         7
+     222: iload         15
+     224: if_icmpeq     231
+     227: iconst_1
+     228: goto          232
+     231: iconst_0
+     232: istore        17
+     234: iload         16
+     236: iload         8
+     238: if_icmpeq     245
+     241: iconst_1
+     242: goto          246
+     245: iconst_0
+     246: istore        18
+     248: iload         17
+     250: ifne          258
+     253: iload         18
+     255: ifeq          348
+     258: iload         12
+     260: ifle          306
+     263: aload_0
+     264: iload_2
+     265: aload_3
+     266: aload         5
+     268: iload         6
+     270: iload         7
+     272: iload         8
+     274: iload         9
+     276: ifeq          300
+     279: iload         11
+     281: ifne          296
+     284: aload         5
+     286: invokeinterface #933,  1          // InterfaceMethod java/util/List.size:()I
+     291: iload         12
+     293: if_icmpge     300
+     296: iconst_1
+     297: goto          301
+     300: iconst_0
+     301: iload         10
+     303: invokestatic  #965                // Method drawSegment:(Lbzw;ILaip;Ljava/util/List;IIZZZ)V
+     306: iload         14
+     308: istore        6
+     310: iload         15
+     312: istore        7
+     314: iload         16
+     316: istore        8
+     318: iload         17
+     320: istore        9
+     322: iload         18
+     324: istore        10
+     326: iload         6
+     328: ifgt          341
+     331: iload         7
+     333: ifgt          341
+     336: iload         8
+     338: ifne          345
+     341: iconst_1
+     342: goto          346
+     345: iconst_0
+     346: istore        11
+     348: aload         5
+     350: aload         13
+     352: invokeinterface #969,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     357: pop
+     358: iinc          12, 1
+     361: goto          118
+     364: aload_0
+     365: iload_2
+     366: aload_3
+     367: aload         5
+     369: iload         6
+     371: iload         7
+     373: iload         8
+     375: iload         9
+     377: ifeq          406
+     380: iload         11
+     382: ifne          402
+     385: aload         5
+     387: invokeinterface #933,  1          // InterfaceMethod java/util/List.size:()I
+     392: aload         4
+     394: invokeinterface #933,  1          // InterfaceMethod java/util/List.size:()I
+     399: if_icmpge     406
+     402: iconst_1
+     403: goto          407
+     406: iconst_0
+     407: iload         10
+     409: invokestatic  #965                // Method drawSegment:(Lbzw;ILaip;Ljava/util/List;IIZZZ)V
+     412: iload         11
+     414: ifeq          432
+     417: getstatic     #971                // Field cii.r:I
+     420: getstatic     #974                // Field cii.lastBrightnessX:F
+     423: getstatic     #977                // Field cii.lastBrightnessY:F
+     426: invokestatic  #980                // Method cii.a:(IFF)V
+     429: invokestatic  #982                // Method bus.f:()V
+     432: return
+
+  private static void drawSegment(bzw, int, aip, java.util.List<bvp>, int, int, boolean, boolean, boolean);
+    descriptor: (Lbzw;ILaip;Ljava/util/List;IIZZZ)V
+    Code:
+       0: invokestatic  #1006               // Method bve.a:()Lbve;
+       3: invokevirtual #1009               // Method bve.c:()Lbuk;
+       6: astore        9
+       8: aload         9
+      10: bipush        7
+      12: getstatic     #940                // Field cdy.b:Lcea;
+      15: invokevirtual #1012               // Method buk.a:(ILcea;)V
+      18: getstatic     #974                // Field cii.lastBrightnessX:F
+      21: fstore        10
+      23: getstatic     #977                // Field cii.lastBrightnessY:F
+      26: fstore        11
+      28: iload         8
+      30: ifeq          47
+      33: iload         6
+      35: ifeq          44
+      38: invokestatic  #982                // Method bus.f:()V
+      41: goto          47
+      44: invokestatic  #1014               // Method bus.g:()V
+      47: iload         7
+      49: ifeq          74
+      52: getstatic     #971                // Field cii.r:I
+      55: iload         4
+      57: i2f
+      58: fload         10
+      60: invokestatic  #1018               // Method java/lang/Math.max:(FF)F
+      63: iload         5
+      65: i2f
+      66: fload         11
+      68: invokestatic  #1018               // Method java/lang/Math.max:(FF)F
+      71: invokestatic  #980                // Method cii.a:(IFF)V
+      74: aload_0
+      75: aload         9
+      77: aload_3
+      78: iload_1
+      79: aload_2
+      80: invokevirtual #1021               // Method bzw.a:(Lbuk;Ljava/util/List;ILaip;)V
+      83: invokestatic  #1006               // Method bve.a:()Lbve;
+      86: invokevirtual #1023               // Method bve.b:()V
+      89: fload         10
+      91: putstatic     #974                // Field cii.lastBrightnessX:F
+      94: fload         11
+      96: putstatic     #977                // Field cii.lastBrightnessY:F
+      99: aload_3
+     100: invokeinterface #1025,  1         // InterfaceMethod java/util/List.clear:()V
+     105: return
+
+  public static void fillNormal(int[], fa);
+    descriptor: ([ILfa;)V
+    Code:
+       0: aload_0
+       1: iconst_3
+       2: invokestatic  #1037               // Method getVertexPos:([II)Ljavax/vecmath/Vector3f;
+       5: astore_2
+       6: aload_0
+       7: iconst_1
+       8: invokestatic  #1037               // Method getVertexPos:([II)Ljavax/vecmath/Vector3f;
+      11: astore_3
+      12: aload_0
+      13: iconst_2
+      14: invokestatic  #1037               // Method getVertexPos:([II)Ljavax/vecmath/Vector3f;
+      17: astore        4
+      19: aload_2
+      20: aload_3
+      21: invokevirtual #1043               // Method javax/vecmath/Vector3f.sub:(Ljavax/vecmath/Tuple3f;)V
+      24: aload_3
+      25: aload_0
+      26: iconst_0
+      27: invokestatic  #1037               // Method getVertexPos:([II)Ljavax/vecmath/Vector3f;
+      30: invokevirtual #1045               // Method javax/vecmath/Vector3f.set:(Ljavax/vecmath/Tuple3f;)V
+      33: aload         4
+      35: aload_3
+      36: invokevirtual #1043               // Method javax/vecmath/Vector3f.sub:(Ljavax/vecmath/Tuple3f;)V
+      39: aload_2
+      40: aload         4
+      42: aload_2
+      43: invokevirtual #1049               // Method javax/vecmath/Vector3f.cross:(Ljavax/vecmath/Vector3f;Ljavax/vecmath/Vector3f;)V
+      46: aload_2
+      47: invokevirtual #1052               // Method javax/vecmath/Vector3f.normalize:()V
+      50: aload_2
+      51: getfield      #1053               // Field javax/vecmath/Vector3f.x:F
+      54: ldc_w         #1054               // float 127.0f
+      57: fmul
+      58: invokestatic  #1057               // Method java/lang/Math.round:(F)I
+      61: i2b
+      62: sipush        255
+      65: iand
+      66: istore        5
+      68: aload_2
+      69: getfield      #1058               // Field javax/vecmath/Vector3f.y:F
+      72: ldc_w         #1054               // float 127.0f
+      75: fmul
+      76: invokestatic  #1057               // Method java/lang/Math.round:(F)I
+      79: i2b
+      80: sipush        255
+      83: iand
+      84: istore        6
+      86: aload_2
+      87: getfield      #1059               // Field javax/vecmath/Vector3f.z:F
+      90: ldc_w         #1054               // float 127.0f
+      93: fmul
+      94: invokestatic  #1057               // Method java/lang/Math.round:(F)I
+      97: i2b
+      98: sipush        255
+     101: iand
+     102: istore        7
+     104: iload         5
+     106: iload         6
+     108: bipush        8
+     110: ishl
+     111: ior
+     112: iload         7
+     114: bipush        16
+     116: ishl
+     117: ior
+     118: istore        8
+     120: iconst_0
+     121: istore        9
+     123: iload         9
+     125: iconst_4
+     126: if_icmpge     147
+     129: aload_0
+     130: iload         9
+     132: bipush        7
+     134: imul
+     135: bipush        6
+     137: iadd
+     138: iload         8
+     140: iastore
+     141: iinc          9, 1
+     144: goto          123
+     147: return
+
+  private static javax.vecmath.Vector3f getVertexPos(int[], int);
+    descriptor: ([II)Ljavax/vecmath/Vector3f;
+    Code:
+       0: iload_1
+       1: bipush        7
+       3: imul
+       4: istore_2
+       5: aload_0
+       6: iload_2
+       7: iaload
+       8: invokestatic  #1071               // Method java/lang/Float.intBitsToFloat:(I)F
+      11: fstore_3
+      12: aload_0
+      13: iload_2
+      14: iconst_1
+      15: iadd
+      16: iaload
+      17: invokestatic  #1071               // Method java/lang/Float.intBitsToFloat:(I)F
+      20: fstore        4
+      22: aload_0
+      23: iload_2
+      24: iconst_2
+      25: iadd
+      26: iaload
+      27: invokestatic  #1071               // Method java/lang/Float.intBitsToFloat:(I)F
+      30: fstore        5
+      32: new           #1039               // class javax/vecmath/Vector3f
+      35: dup
+      36: fload_3
+      37: fload         4
+      39: fload         5
+      41: invokespecial #1073               // Method javax/vecmath/Vector3f."<init>":(FFF)V
+      44: areturn
+
+  public static java.util.Optional<net.minecraftforge.common.model.TRSRTransformation> applyTransform(bwb, java.util.Optional<? extends net.minecraftforge.common.model.IModelPart>);
+    descriptor: (Lbwb;Ljava/util/Optional;)Ljava/util/Optional;
+    Code:
+       0: aload_1
+       1: invokevirtual #1083               // Method java/util/Optional.isPresent:()Z
+       4: ifeq          11
+       7: invokestatic  #1087               // Method java/util/Optional.empty:()Ljava/util/Optional;
+      10: areturn
+      11: aload_0
+      12: invokestatic  #1091               // Method net/minecraftforge/common/model/TRSRTransformation.from:(Lbwb;)Lnet/minecraftforge/common/model/TRSRTransformation;
+      15: invokestatic  #1095               // Method net/minecraftforge/common/model/TRSRTransformation.blockCenterToCorner:(Lnet/minecraftforge/common/model/TRSRTransformation;)Lnet/minecraftforge/common/model/TRSRTransformation;
+      18: invokestatic  #1098               // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      21: areturn
+
+  public static java.util.Optional<net.minecraftforge.common.model.TRSRTransformation> applyTransform(cfz, java.util.Optional<? extends net.minecraftforge.common.model.IModelPart>);
+    descriptor: (Lcfz;Ljava/util/Optional;)Ljava/util/Optional;
+    Code:
+       0: aload_1
+       1: invokevirtual #1083               // Method java/util/Optional.isPresent:()Z
+       4: ifeq          11
+       7: invokestatic  #1087               // Method java/util/Optional.empty:()Ljava/util/Optional;
+      10: areturn
+      11: aload_0
+      12: invokestatic  #1107               // Method net/minecraftforge/common/model/TRSRTransformation.from:(Lcfz;)Lnet/minecraftforge/common/model/TRSRTransformation;
+      15: invokestatic  #1098               // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      18: areturn
+
+  public static java.util.Optional<net.minecraftforge.common.model.TRSRTransformation> applyTransform(javax.vecmath.Matrix4f, java.util.Optional<? extends net.minecraftforge.common.model.IModelPart>);
+    descriptor: (Ljavax/vecmath/Matrix4f;Ljava/util/Optional;)Ljava/util/Optional;
+    Code:
+       0: aload_1
+       1: invokevirtual #1083               // Method java/util/Optional.isPresent:()Z
+       4: ifeq          11
+       7: invokestatic  #1087               // Method java/util/Optional.empty:()Ljava/util/Optional;
+      10: areturn
+      11: new           #780                // class net/minecraftforge/common/model/TRSRTransformation
+      14: dup
+      15: aload_0
+      16: invokespecial #1111               // Method net/minecraftforge/common/model/TRSRTransformation."<init>":(Ljavax/vecmath/Matrix4f;)V
+      19: invokestatic  #1098               // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      22: areturn
+
+  public static void loadEntityShader(vg, buq);
+    descriptor: (Lvg;Lbuq;)V
+    Code:
+       0: aload_0
+       1: ifnull        21
+       4: aload_0
+       5: invokevirtual #1117               // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       8: invokestatic  #1123               // Method net/minecraftforge/fml/client/registry/ClientRegistry.getEntityShader:(Ljava/lang/Class;)Lnf;
+      11: astore_2
+      12: aload_2
+      13: ifnull        21
+      16: aload_1
+      17: aload_2
+      18: invokevirtual #1128               // Method buq.a:(Lnf;)V
+      21: return
+
+  public static cfy getDamageModel(cfy, cdq, awt, amy, et);
+    descriptor: (Lcfy;Lcdq;Lawt;Lamy;Let;)Lcfy;
+    Code:
+       0: aload_2
+       1: invokeinterface #175,  1          // InterfaceMethod awt.u:()Laow;
+       6: aload_2
+       7: aload_3
+       8: aload         4
+      10: invokevirtual #1137               // Method aow.getExtendedState:(Lawt;Lamy;Let;)Lawt;
+      13: astore_2
+      14: new           #72                 // class cgf$a
+      17: dup
+      18: aload_2
+      19: aload_0
+      20: aload_1
+      21: aload         4
+      23: invokespecial #1140               // Method cgf$a."<init>":(Lawt;Lcfy;Lcdq;Let;)V
+      26: invokevirtual #1143               // Method cgf$a.b:()Lcfy;
+      29: areturn
+
+  public static boolean shouldCauseReequipAnimation(aip, aip, int);
+    descriptor: (Laip;Laip;I)Z
+    Code:
+       0: aload_0
+       1: invokevirtual #1151               // Method aip.b:()Z
+       4: istore_3
+       5: aload_1
+       6: invokevirtual #1151               // Method aip.b:()Z
+       9: istore        4
+      11: iload_3
+      12: ifeq          22
+      15: iload         4
+      17: ifeq          22
+      20: iconst_0
+      21: ireturn
+      22: iload_3
+      23: ifne          31
+      26: iload         4
+      28: ifeq          33
+      31: iconst_1
+      32: ireturn
+      33: iconst_0
+      34: istore        5
+      36: iload_2
+      37: iconst_m1
+      38: if_icmpeq     59
+      41: iload_2
+      42: getstatic     #1153               // Field slotMainHand:I
+      45: if_icmpeq     52
+      48: iconst_1
+      49: goto          53
+      52: iconst_0
+      53: istore        5
+      55: iload_2
+      56: putstatic     #1153               // Field slotMainHand:I
+      59: aload_0
+      60: invokevirtual #150                // Method aip.c:()Lain;
+      63: aload_0
+      64: aload_1
+      65: iload         5
+      67: invokevirtual #1156               // Method ain.shouldCauseReequipAnimation:(Laip;Laip;Z)Z
+      70: ireturn
+
+  public static boolean shouldCauseBlockBreakReset(aip, aip);
+    descriptor: (Laip;Laip;)Z
+    Code:
+       0: aload_0
+       1: invokevirtual #150                // Method aip.c:()Lain;
+       4: aload_0
+       5: aload_1
+       6: invokevirtual #1164               // Method ain.shouldCauseBlockBreakReset:(Laip;Laip;)Z
+       9: ireturn
+
+  public static bvt applyUVLock(bvt, fa, net.minecraftforge.common.model.ITransformation);
+    descriptor: (Lbvt;Lfa;Lnet/minecraftforge/common/model/ITransformation;)Lbvt;
+    Code:
+       0: new           #780                // class net/minecraftforge/common/model/TRSRTransformation
+       3: dup
+       4: aload_2
+       5: invokeinterface #1171,  1         // InterfaceMethod net/minecraftforge/common/model/ITransformation.getMatrix:()Ljavax/vecmath/Matrix4f;
+      10: invokespecial #1111               // Method net/minecraftforge/common/model/TRSRTransformation."<init>":(Ljavax/vecmath/Matrix4f;)V
+      13: astore_3
+      14: aload_3
+      15: aload_1
+      16: invokevirtual #1175               // Method net/minecraftforge/common/model/TRSRTransformation.getUVLockTransform:(Lfa;)Lnet/minecraftforge/common/model/TRSRTransformation;
+      19: invokevirtual #1176               // Method net/minecraftforge/common/model/TRSRTransformation.getMatrix:()Ljavax/vecmath/Matrix4f;
+      22: astore        4
+      24: new           #731                // class javax/vecmath/Vector4f
+      27: dup
+      28: fconst_0
+      29: fconst_0
+      30: fconst_0
+      31: fconst_1
+      32: invokespecial #742                // Method javax/vecmath/Vector4f."<init>":(FFFF)V
+      35: astore        5
+      37: aload_0
+      38: aload_0
+      39: iconst_0
+      40: invokevirtual #1179               // Method bvt.c:(I)I
+      43: invokevirtual #1181               // Method bvt.a:(I)F
+      46: fstore        6
+      48: aload_0
+      49: aload_0
+      50: iconst_0
+      51: invokevirtual #1179               // Method bvt.c:(I)I
+      54: invokevirtual #1183               // Method bvt.b:(I)F
+      57: fstore        7
+      59: aload         5
+      61: fload         6
+      63: ldc_w         #1184               // float 16.0f
+      66: fdiv
+      67: putfield      #761                // Field javax/vecmath/Vector4f.x:F
+      70: aload         5
+      72: fload         7
+      74: ldc_w         #1184               // float 16.0f
+      77: fdiv
+      78: putfield      #762                // Field javax/vecmath/Vector4f.y:F
+      81: aload         4
+      83: aload         5
+      85: invokevirtual #745                // Method javax/vecmath/Matrix4f.transform:(Ljavax/vecmath/Tuple4f;)V
+      88: ldc_w         #1184               // float 16.0f
+      91: aload         5
+      93: getfield      #761                // Field javax/vecmath/Vector4f.x:F
+      96: fmul
+      97: fstore        8
+      99: ldc_w         #1184               // float 16.0f
+     102: aload         5
+     104: getfield      #762                // Field javax/vecmath/Vector4f.y:F
+     107: fmul
+     108: fstore        9
+     110: aload_0
+     111: aload_0
+     112: iconst_2
+     113: invokevirtual #1179               // Method bvt.c:(I)I
+     116: invokevirtual #1181               // Method bvt.a:(I)F
+     119: fstore        10
+     121: aload_0
+     122: aload_0
+     123: iconst_2
+     124: invokevirtual #1179               // Method bvt.c:(I)I
+     127: invokevirtual #1183               // Method bvt.b:(I)F
+     130: fstore        11
+     132: aload         5
+     134: fload         10
+     136: ldc_w         #1184               // float 16.0f
+     139: fdiv
+     140: putfield      #761                // Field javax/vecmath/Vector4f.x:F
+     143: aload         5
+     145: fload         11
+     147: ldc_w         #1184               // float 16.0f
+     150: fdiv
+     151: putfield      #762                // Field javax/vecmath/Vector4f.y:F
+     154: aload         5
+     156: fconst_0
+     157: putfield      #763                // Field javax/vecmath/Vector4f.z:F
+     160: aload         5
+     162: fconst_1
+     163: putfield      #748                // Field javax/vecmath/Vector4f.w:F
+     166: aload         4
+     168: aload         5
+     170: invokevirtual #745                // Method javax/vecmath/Matrix4f.transform:(Ljavax/vecmath/Tuple4f;)V
+     173: ldc_w         #1184               // float 16.0f
+     176: aload         5
+     178: getfield      #761                // Field javax/vecmath/Vector4f.x:F
+     181: fmul
+     182: fstore        12
+     184: ldc_w         #1184               // float 16.0f
+     187: aload         5
+     189: getfield      #762                // Field javax/vecmath/Vector4f.y:F
+     192: fmul
+     193: fstore        13
+     195: fload         8
+     197: fload         12
+     199: fcmpl
+     200: ifle          211
+     203: fload         6
+     205: fload         10
+     207: fcmpg
+     208: iflt          227
+     211: fload         8
+     213: fload         12
+     215: fcmpg
+     216: ifge          239
+     219: fload         6
+     221: fload         10
+     223: fcmpl
+     224: ifle          239
+     227: fload         8
+     229: fstore        14
+     231: fload         12
+     233: fstore        8
+     235: fload         14
+     237: fstore        12
+     239: fload         9
+     241: fload         13
+     243: fcmpl
+     244: ifle          255
+     247: fload         7
+     249: fload         11
+     251: fcmpg
+     252: iflt          271
+     255: fload         9
+     257: fload         13
+     259: fcmpg
+     260: ifge          283
+     263: fload         7
+     265: fload         11
+     267: fcmpl
+     268: ifle          283
+     271: fload         9
+     273: fstore        14
+     275: fload         13
+     277: fstore        9
+     279: fload         14
+     281: fstore        13
+     283: aload_0
+     284: getfield      #1186               // Field bvt.b:I
+     287: i2d
+     288: invokestatic  #1190               // Method java/lang/Math.toRadians:(D)D
+     291: d2f
+     292: fstore        14
+     294: new           #1039               // class javax/vecmath/Vector3f
+     297: dup
+     298: fload         14
+     300: invokestatic  #1192               // Method rk.b:(F)F
+     303: fload         14
+     305: invokestatic  #1194               // Method rk.a:(F)F
+     308: fconst_0
+     309: invokespecial #1073               // Method javax/vecmath/Vector3f."<init>":(FFF)V
+     312: astore        15
+     314: new           #1196               // class javax/vecmath/Matrix3f
+     317: dup
+     318: invokespecial #1197               // Method javax/vecmath/Matrix3f."<init>":()V
+     321: astore        16
+     323: aload         4
+     325: aload         16
+     327: invokevirtual #1201               // Method javax/vecmath/Matrix4f.getRotationScale:(Ljavax/vecmath/Matrix3f;)V
+     330: aload         16
+     332: aload         15
+     334: invokevirtual #1203               // Method javax/vecmath/Matrix3f.transform:(Ljavax/vecmath/Tuple3f;)V
+     337: aload         15
+     339: getfield      #1058               // Field javax/vecmath/Vector3f.y:F
+     342: f2d
+     343: aload         15
+     345: getfield      #1053               // Field javax/vecmath/Vector3f.x:F
+     348: f2d
+     349: invokestatic  #1207               // Method java/lang/Math.atan2:(DD)D
+     352: invokestatic  #1210               // Method java/lang/Math.toDegrees:(D)D
+     355: ldc2_w        #1211               // double 90.0d
+     358: ddiv
+     359: invokestatic  #1215               // Method java/lang/Math.round:(D)J
+     362: l2i
+     363: ineg
+     364: bipush        90
+     366: imul
+     367: sipush        360
+     370: invokestatic  #1217               // Method rk.b:(II)I
+     373: istore        17
+     375: new           #1178               // class bvt
+     378: dup
+     379: iconst_4
+     380: newarray       float
+     382: dup
+     383: iconst_0
+     384: fload         8
+     386: fastore
+     387: dup
+     388: iconst_1
+     389: fload         9
+     391: fastore
+     392: dup
+     393: iconst_2
+     394: fload         12
+     396: fastore
+     397: dup
+     398: iconst_3
+     399: fload         13
+     401: fastore
+     402: iload         17
+     404: invokespecial #1220               // Method bvt."<init>":([FI)V
+     407: areturn
+
+  public static net.minecraftforge.client.event.RenderGameOverlayEvent$BossInfo bossBarRenderPre(bit, bjj, int, int, int);
+    descriptor: (Lbit;Lbjj;III)Lnet/minecraftforge/client/event/RenderGameOverlayEvent$BossInfo;
+    Code:
+       0: new           #76                 // class net/minecraftforge/client/event/RenderGameOverlayEvent$BossInfo
+       3: dup
+       4: new           #78                 // class net/minecraftforge/client/event/RenderGameOverlayEvent
+       7: dup
+       8: invokestatic  #1245               // Method net/minecraftforge/client/model/animation/Animation.getPartialTickTime:()F
+      11: aload_0
+      12: invokespecial #1248               // Method net/minecraftforge/client/event/RenderGameOverlayEvent."<init>":(FLbit;)V
+      15: getstatic     #1252               // Field net/minecraftforge/client/event/RenderGameOverlayEvent$ElementType.BOSSINFO:Lnet/minecraftforge/client/event/RenderGameOverlayEvent$ElementType;
+      18: aload_1
+      19: iload_2
+      20: iload_3
+      21: iload         4
+      23: invokespecial #1255               // Method net/minecraftforge/client/event/RenderGameOverlayEvent$BossInfo."<init>":(Lnet/minecraftforge/client/event/RenderGameOverlayEvent;Lnet/minecraftforge/client/event/RenderGameOverlayEvent$ElementType;Lbjj;III)V
+      26: astore        5
+      28: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      31: aload         5
+      33: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      36: pop
+      37: aload         5
+      39: areturn
+
+  public static void bossBarRenderPost(bit);
+    descriptor: (Lbit;)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #84                 // class net/minecraftforge/client/event/RenderGameOverlayEvent$Post
+       6: dup
+       7: new           #78                 // class net/minecraftforge/client/event/RenderGameOverlayEvent
+      10: dup
+      11: invokestatic  #1245               // Method net/minecraftforge/client/model/animation/Animation.getPartialTickTime:()F
+      14: aload_0
+      15: invokespecial #1248               // Method net/minecraftforge/client/event/RenderGameOverlayEvent."<init>":(FLbit;)V
+      18: getstatic     #1252               // Field net/minecraftforge/client/event/RenderGameOverlayEvent$ElementType.BOSSINFO:Lnet/minecraftforge/client/event/RenderGameOverlayEvent$ElementType;
+      21: invokespecial #1267               // Method net/minecraftforge/client/event/RenderGameOverlayEvent$Post."<init>":(Lnet/minecraftforge/client/event/RenderGameOverlayEvent;Lnet/minecraftforge/client/event/RenderGameOverlayEvent$ElementType;)V
+      24: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      27: pop
+      28: return
+
+  public static net.minecraftforge.client.event.ScreenshotEvent onScreenshot(java.awt.image.BufferedImage, java.io.File);
+    descriptor: (Ljava/awt/image/BufferedImage;Ljava/io/File;)Lnet/minecraftforge/client/event/ScreenshotEvent;
+    Code:
+       0: new           #1271               // class net/minecraftforge/client/event/ScreenshotEvent
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokespecial #1274               // Method net/minecraftforge/client/event/ScreenshotEvent."<init>":(Ljava/awt/image/BufferedImage;Ljava/io/File;)V
+       9: astore_2
+      10: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      13: aload_2
+      14: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: aload_2
+      19: areturn
+
+  public static org.apache.commons.lang3.tuple.Pair<? extends cfy, javax.vecmath.Matrix4f> handlePerspective(cfy, bwc$b);
+    descriptor: (Lcfy;Lbwc$b;)Lorg/apache/commons/lang3/tuple/Pair;
+    Code:
+       0: aload_0
+       1: invokeinterface #1284,  1         // InterfaceMethod cfy.e:()Lbwc;
+       6: aload_1
+       7: invokevirtual #1287               // Method bwc.b:(Lbwc$b;)Lbwb;
+      10: invokestatic  #1091               // Method net/minecraftforge/common/model/TRSRTransformation.from:(Lbwb;)Lnet/minecraftforge/common/model/TRSRTransformation;
+      13: astore_2
+      14: aconst_null
+      15: astore_3
+      16: aload_2
+      17: invokevirtual #1290               // Method net/minecraftforge/common/model/TRSRTransformation.isIdentity:()Z
+      20: ifne          28
+      23: aload_2
+      24: invokevirtual #1176               // Method net/minecraftforge/common/model/TRSRTransformation.getMatrix:()Ljavax/vecmath/Matrix4f;
+      27: astore_3
+      28: aload_0
+      29: aload_3
+      30: invokestatic  #870                // Method org/apache/commons/lang3/tuple/Pair.of:(Ljava/lang/Object;Ljava/lang/Object;)Lorg/apache/commons/lang3/tuple/Pair;
+      33: areturn
+
+  public static void onInputUpdate(aed, bub);
+    descriptor: (Laed;Lbub;)V
+    Code:
+       0: getstatic     #212                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       3: new           #1296               // class net/minecraftforge/client/event/InputUpdateEvent
+       6: dup
+       7: aload_0
+       8: aload_1
+       9: invokespecial #1298               // Method net/minecraftforge/client/event/InputUpdateEvent."<init>":(Laed;Lbub;)V
+      12: invokevirtual #223                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      15: pop
+      16: return
+
+  public static java.lang.String getHorseArmorTexture(aaq, aip);
+    descriptor: (Laaq;Laip;)Ljava/lang/String;
+    Code:
+       0: aload_1
+       1: invokevirtual #150                // Method aip.c:()Lain;
+       4: aload_0
+       5: aload_1
+       6: invokevirtual #1305               // Method ain.getHorseArmorTexture:(Lvq;Laip;)Ljava/lang/String;
+       9: astore_2
+      10: aload_2
+      11: ifnonnull     22
+      14: aload_0
+      15: invokevirtual #1311               // Method aaq.dt:()Laar;
+      18: invokevirtual #1315               // Method aar.d:()Ljava/lang/String;
+      21: astore_2
+      22: aload_2
+      23: areturn
+
+  public static boolean shouldUseVanillaReloadableListener(ceq);
+    descriptor: (Lceq;)Z
+    Code:
+       0: getstatic     #1325               // Field net/minecraftforge/client/resource/SelectiveReloadStateHandler.INSTANCE:Lnet/minecraftforge/client/resource/SelectiveReloadStateHandler;
+       3: invokevirtual #1328               // Method net/minecraftforge/client/resource/SelectiveReloadStateHandler.get:()Ljava/util/function/Predicate;
+       6: astore_1
+       7: aload_0
+       8: instanceof    #1330               // class cgc
+      11: ifne          21
+      14: aload_0
+      15: instanceof    #918                // class bzw
+      18: ifeq          31
+      21: aload_1
+      22: getstatic     #1338               // Field net/minecraftforge/client/resource/VanillaResourceType.MODELS:Lnet/minecraftforge/client/resource/VanillaResourceType;
+      25: invokeinterface #1341,  2         // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+      30: ireturn
+      31: aload_0
+      32: instanceof    #1343               // class bvm
+      35: ifne          45
+      38: aload_0
+      39: instanceof    #1345               // class buy
+      42: ifeq          55
+      45: aload_1
+      46: getstatic     #1338               // Field net/minecraftforge/client/resource/VanillaResourceType.MODELS:Lnet/minecraftforge/client/resource/VanillaResourceType;
+      49: invokeinterface #1341,  2         // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+      54: ireturn
+      55: aload_0
+      56: instanceof    #1347               // class cdr
+      59: ifne          69
+      62: aload_0
+      63: instanceof    #1349               // class bip
+      66: ifeq          79
+      69: aload_1
+      70: getstatic     #1352               // Field net/minecraftforge/client/resource/VanillaResourceType.TEXTURES:Lnet/minecraftforge/client/resource/VanillaResourceType;
+      73: invokeinterface #1341,  2         // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+      78: ireturn
+      79: aload_0
+      80: instanceof    #1354               // class cel
+      83: ifne          93
+      86: aload_0
+      87: instanceof    #1356               // class cem
+      90: ifeq          103
+      93: aload_1
+      94: getstatic     #1352               // Field net/minecraftforge/client/resource/VanillaResourceType.TEXTURES:Lnet/minecraftforge/client/resource/VanillaResourceType;
+      97: invokeinterface #1341,  2         // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+     102: ireturn
+     103: aload_0
+     104: instanceof    #1358               // class cho
+     107: ifeq          120
+     110: aload_1
+     111: getstatic     #1361               // Field net/minecraftforge/client/resource/VanillaResourceType.SOUNDS:Lnet/minecraftforge/client/resource/VanillaResourceType;
+     114: invokeinterface #1341,  2         // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+     119: ireturn
+     120: aload_0
+     121: instanceof    #1125               // class buq
+     124: ifeq          137
+     127: aload_1
+     128: getstatic     #1364               // Field net/minecraftforge/client/resource/VanillaResourceType.SHADERS:Lnet/minecraftforge/client/resource/VanillaResourceType;
+     131: invokeinterface #1341,  2         // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+     136: ireturn
+     137: aload_0
+     138: instanceof    #1366               // class cfa
+     141: ifne          151
+     144: aload_0
+     145: instanceof    #1368               // class cgx
+     148: ifeq          161
+     151: aload_1
+     152: getstatic     #1371               // Field net/minecraftforge/client/resource/VanillaResourceType.LANGUAGES:Lnet/minecraftforge/client/resource/VanillaResourceType;
+     155: invokeinterface #1341,  2         // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+     160: ireturn
+     161: iconst_1
+     162: ireturn
+
+  public static void invalidateLog4jThreadCache();
+    descriptor: ()V
+    Code:
+       0: ldc_w         #1383               // class org/apache/logging/log4j/core/async/ThreadNameCachingStrategy
+       3: ldc_w         #1385               // String THREADLOCAL_NAME
+       6: invokevirtual #1389               // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+       9: astore_0
+      10: ldc_w         #1391               // class org/apache/logging/log4j/core/impl/ReusableLogEventFactory
+      13: ldc_w         #1393               // String mutableLogEventThreadLocal
+      16: invokevirtual #1389               // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+      19: astore_1
+      20: aload_0
+      21: iconst_1
+      22: invokevirtual #1399               // Method java/lang/reflect/Field.setAccessible:(Z)V
+      25: aload_1
+      26: iconst_1
+      27: invokevirtual #1399               // Method java/lang/reflect/Field.setAccessible:(Z)V
+      30: aload_0
+      31: aconst_null
+      32: invokevirtual #1400               // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      35: checkcast     #312                // class java/lang/ThreadLocal
+      38: aconst_null
+      39: invokevirtual #316                // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+      42: aload_1
+      43: aconst_null
+      44: invokevirtual #1400               // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      47: checkcast     #312                // class java/lang/ThreadLocal
+      50: aconst_null
+      51: invokevirtual #316                // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+      54: goto          70
+      57: astore_0
+      58: getstatic     #696                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      61: ldc_w         #1404               // String Unable to invalidate log4j thread cache, thread fields in logs may be inaccurate
+      64: aload_0
+      65: invokeinterface #1408,  3         // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      70: return
+    Exception table:
+       from    to  target type
+           0    54    57   Class java/lang/ReflectiveOperationException
+           0    54    57   Class java/lang/NoClassDefFoundError
+
+  public static void setWindowStyle(boolean);
+    descriptor: (Z)V
+    Code:
+       0: getstatic     #1418               // Field org/apache/commons/lang3/SystemUtils.IS_OS_WINDOWS:Z
+       3: ifeq          16
+       6: invokestatic  #1421               // Method listenForStyleChanges:()V
+       9: iload_0
+      10: getstatic     #1427               // Field com/cleanroommc/client/windows/WindowsProperties.handle:J
+      13: invokestatic  #1433               // InterfaceMethod com/cleanroommc/client/windows/DwmApi.updateDwm:(ZJ)V
+      16: return
+
+  private static void updateWindowStyle();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #1441               // Method com/cleanroommc/client/sdl/SDL.window:()Lcom/cleanroommc/client/sdl/Window;
+       3: astore_0
+       4: aload_0
+       5: ifnull        19
+       8: aload_0
+       9: invokevirtual #1444               // Method com/cleanroommc/client/sdl/Window.fullscreen:()Z
+      12: ifeq          19
+      15: iconst_1
+      16: goto          20
+      19: iconst_0
+      20: invokestatic  #1446               // Method setWindowStyle:(Z)V
+      23: return
+
+  private static void listenForStyleChanges();
+    descriptor: ()V
+    Code:
+       0: getstatic     #1449               // Field styleListenersRegistered:Z
+       3: ifeq          7
+       6: return
+       7: iconst_1
+       8: putstatic     #1449               // Field styleListenersRegistered:Z
+      11: invokestatic  #1453               // Method com/cleanroommc/client/sdl/SDL.events:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      14: new           #9                  // class net/minecraftforge/client/ForgeHooksClient$WindowStyleListener
+      17: dup
+      18: invokespecial #1454               // Method net/minecraftforge/client/ForgeHooksClient$WindowStyleListener."<init>":()V
+      21: invokevirtual #1456               // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+      24: return
+
+  public static void initializeWindowsInformation();
+    descriptor: ()V
+    Code:
+       0: getstatic     #1418               // Field org/apache/commons/lang3/SystemUtils.IS_OS_WINDOWS:Z
+       3: ifeq          46
+       6: invokestatic  #1441               // Method com/cleanroommc/client/sdl/SDL.window:()Lcom/cleanroommc/client/sdl/Window;
+       9: astore_0
+      10: aload_0
+      11: ifnull        46
+      14: aload_0
+      15: invokevirtual #1461               // Method com/cleanroommc/client/sdl/Window.nativeWindow:()Lcom/cleanroommc/client/sdl/NativeWindow;
+      18: astore_1
+      19: aload_1
+      20: invokevirtual #1467               // Method com/cleanroommc/client/sdl/NativeWindow.compositor:()Lcom/cleanroommc/client/sdl/Compositor;
+      23: getstatic     #1473               // Field com/cleanroommc/client/sdl/Compositor.WIN32:Lcom/cleanroommc/client/sdl/Compositor;
+      26: if_acmpne     39
+      29: aload_1
+      30: invokevirtual #1476               // Method com/cleanroommc/client/sdl/NativeWindow.handle:()J
+      33: invokestatic  #1481               // InterfaceMethod com/cleanroommc/client/windows/NtDll.initializeWindowsInformation:(J)V
+      36: goto          46
+      39: aload_0
+      40: invokevirtual #1484               // Method com/cleanroommc/client/sdl/Window.nativeHandle:()J
+      43: invokestatic  #1481               // InterfaceMethod com/cleanroommc/client/windows/NtDll.initializeWindowsInformation:(J)V
+      46: return
+
+  public static void initializeTaskbarAPI();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #1491               // Method com/cleanroommc/client/LoadingTracker.init:()V
+       3: return
+
+  public static void clearTaskbarProgress();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #1497               // Method com/cleanroommc/client/LoadingTracker.finish:()V
+       3: invokestatic  #1441               // Method com/cleanroommc/client/sdl/SDL.window:()Lcom/cleanroommc/client/sdl/Window;
+       6: astore_0
+       7: aload_0
+       8: ifnull        35
+      11: aload_0
+      12: getstatic     #1501               // Field com/cleanroommc/client/sdl/Window$Progress.NONE:Lcom/cleanroommc/client/sdl/Window$Progress;
+      15: invokevirtual #1505               // Method com/cleanroommc/client/sdl/Window.progress:(Lcom/cleanroommc/client/sdl/Window$Progress;)Lcom/cleanroommc/client/sdl/Window;
+      18: pop
+      19: goto          35
+      22: astore_1
+      23: getstatic     #696                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      26: ldc_w         #1507               // String Unable to clear taskbar progress
+      29: aload_1
+      30: invokeinterface #1510,  3         // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      35: return
+    Exception table:
+       from    to  target type
+          11    19    22   Class java/lang/RuntimeException
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: iconst_m1
+       1: putstatic     #305                // Field renderPass:I
+       4: new           #312                // class java/lang/ThreadLocal
+       7: dup
+       8: invokespecial #1513               // Method java/lang/ThreadLocal."<init>":()V
+      11: putstatic     #310                // Field renderLayer:Ljava/lang/ThreadLocal;
+      14: iconst_0
+      15: putstatic     #1515               // Field updatescrollcounter:I
+      18: new           #562                // class javax/vecmath/Matrix4f
+      21: dup
+      22: invokespecial #785                // Method javax/vecmath/Matrix4f."<init>":()V
+      25: putstatic     #567                // Field flipX:Ljavax/vecmath/Matrix4f;
+      28: getstatic     #567                // Field flipX:Ljavax/vecmath/Matrix4f;
+      31: invokevirtual #788                // Method javax/vecmath/Matrix4f.setIdentity:()V
+      34: getstatic     #567                // Field flipX:Ljavax/vecmath/Matrix4f;
+      37: ldc_w         #519                // float -1.0f
+      40: putfield      #1518               // Field javax/vecmath/Matrix4f.m00:F
+      43: bipush        16
+      45: invokestatic  #1524               // Method org/lwjgl/BufferUtils.createFloatBuffer:(I)Ljava/nio/FloatBuffer;
+      48: putstatic     #587                // Field matrixBuf:Ljava/nio/FloatBuffer;
+      51: invokestatic  #1530               // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+      54: putstatic     #861                // Field tileItemMap:Ljava/util/Map;
+      57: new           #11                 // class net/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer
+      60: dup
+      61: invokespecial #1531               // Method net/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer."<init>":()V
+      64: putstatic     #945                // Field lightGatherer:Lnet/minecraftforge/client/ForgeHooksClient$LightGatheringTransformer;
+      67: iconst_0
+      68: putstatic     #1153               // Field slotMainHand:I
+      71: iconst_0
+      72: putstatic     #1449               // Field styleListenersRegistered:Z
+      75: return
+}

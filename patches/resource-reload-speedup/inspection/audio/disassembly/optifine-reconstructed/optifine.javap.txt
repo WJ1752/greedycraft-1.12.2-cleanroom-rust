@@ -1,0 +1,174 @@
+Source JAR: instance\game\mods\OptiFine_1.12.2_HD_U_G5.jar
+Class input: F:\反重力项目\GCR\.cache\repo-greedycraft-1.12.2-cleanroom-rust\patches\abyssalcraft-startup\.build\optifine.class
+Command options: javap -c -p -s
+
+Compiled from "AbstractResourcePack.java"
+public abstract class ced implements cer {
+  private static final org.apache.logging.log4j.Logger b;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public final java.io.File a;
+    descriptor: Ljava/io/File;
+
+  public ced(java.io.File);
+    descriptor: (Ljava/io/File;)V
+    Code:
+       0: aload_0
+       1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #18                 // Field a:Ljava/io/File;
+       9: return
+
+  private static java.lang.String c(nf);
+    descriptor: (Lnf;)Ljava/lang/String;
+    Code:
+       0: ldc           #25                 // String %s/%s/%s
+       2: iconst_3
+       3: anewarray     #4                  // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: ldc           #27                 // String assets
+      10: aastore
+      11: dup
+      12: iconst_1
+      13: aload_0
+      14: invokevirtual #32                 // Method nf.b:()Ljava/lang/String;
+      17: aastore
+      18: dup
+      19: iconst_2
+      20: aload_0
+      21: invokevirtual #34                 // Method nf.a:()Ljava/lang/String;
+      24: aastore
+      25: invokestatic  #40                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      28: areturn
+
+  protected static java.lang.String a(java.io.File, java.io.File);
+    descriptor: (Ljava/io/File;Ljava/io/File;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: invokevirtual #49                 // Method java/io/File.toURI:()Ljava/net/URI;
+       4: aload_1
+       5: invokevirtual #49                 // Method java/io/File.toURI:()Ljava/net/URI;
+       8: invokevirtual #55                 // Method java/net/URI.relativize:(Ljava/net/URI;)Ljava/net/URI;
+      11: invokevirtual #58                 // Method java/net/URI.getPath:()Ljava/lang/String;
+      14: areturn
+
+  public java.io.InputStream a(nf) throws java.io.IOException;
+    descriptor: (Lnf;)Ljava/io/InputStream;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #65                 // Method c:(Lnf;)Ljava/lang/String;
+       5: invokevirtual #68                 // Method a:(Ljava/lang/String;)Ljava/io/InputStream;
+       8: areturn
+
+  public boolean b(nf);
+    descriptor: (Lnf;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #65                 // Method c:(Lnf;)Ljava/lang/String;
+       5: invokevirtual #72                 // Method b:(Ljava/lang/String;)Z
+       8: ireturn
+
+  protected abstract java.io.InputStream a(java.lang.String) throws java.io.IOException;
+    descriptor: (Ljava/lang/String;)Ljava/io/InputStream;
+
+  protected abstract boolean b(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  protected void c(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: getstatic     #75                 // Field b:Lorg/apache/logging/log4j/Logger;
+       3: ldc           #77                 // String ResourcePack: ignored non-lowercase namespace: {} in {}
+       5: aload_1
+       6: aload_0
+       7: getfield      #18                 // Field a:Ljava/io/File;
+      10: invokeinterface #83,  4           // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      15: return
+
+  public <T extends cfe> T a(cfg, java.lang.String) throws java.io.IOException;
+    descriptor: (Lcfg;Ljava/lang/String;)Lcfe;
+    Code:
+       0: aload_1
+       1: aload_0
+       2: ldc           #88                 // String pack.mcmeta
+       4: invokevirtual #68                 // Method a:(Ljava/lang/String;)Ljava/io/InputStream;
+       7: aload_2
+       8: invokestatic  #91                 // Method a:(Lcfg;Ljava/io/InputStream;Ljava/lang/String;)Lcfe;
+      11: areturn
+
+  static <T extends cfe> T a(cfg, java.io.InputStream, java.lang.String);
+    descriptor: (Lcfg;Ljava/io/InputStream;Ljava/lang/String;)Lcfe;
+    Code:
+       0: aconst_null
+       1: astore_3
+       2: aconst_null
+       3: astore        4
+       5: new           #98                 // class java/io/BufferedReader
+       8: dup
+       9: new           #100                // class java/io/InputStreamReader
+      12: dup
+      13: aload_1
+      14: getstatic     #106                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      17: invokespecial #109                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+      20: invokespecial #112                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+      23: astore        4
+      25: new           #114                // class com/google/gson/JsonParser
+      28: dup
+      29: invokespecial #115                // Method com/google/gson/JsonParser."<init>":()V
+      32: aload         4
+      34: invokevirtual #119                // Method com/google/gson/JsonParser.parse:(Ljava/io/Reader;)Lcom/google/gson/JsonElement;
+      37: invokevirtual #125                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+      40: astore_3
+      41: aload         4
+      43: invokestatic  #130                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Reader;)V
+      46: goto          71
+      49: astore        5
+      51: new           #138                // class com/google/gson/JsonParseException
+      54: dup
+      55: aload         5
+      57: invokespecial #141                // Method com/google/gson/JsonParseException."<init>":(Ljava/lang/Throwable;)V
+      60: athrow
+      61: astore        6
+      63: aload         4
+      65: invokestatic  #130                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Reader;)V
+      68: aload         6
+      70: athrow
+      71: aload_0
+      72: aload_2
+      73: aload_3
+      74: invokevirtual #146                // Method cfg.a:(Ljava/lang/String;Lcom/google/gson/JsonObject;)Lcfe;
+      77: areturn
+    Exception table:
+       from    to  target type
+           5    41    49   Class java/lang/RuntimeException
+           5    41    61   any
+          49    63    61   any
+
+  public java.awt.image.BufferedImage a() throws java.io.IOException;
+    descriptor: ()Ljava/awt/image/BufferedImage;
+    Code:
+       0: aload_0
+       1: ldc           #158                // String pack.png
+       3: invokevirtual #68                 // Method a:(Ljava/lang/String;)Ljava/io/InputStream;
+       6: invokestatic  #163                // Method cdt.a:(Ljava/io/InputStream;)Ljava/awt/image/BufferedImage;
+       9: areturn
+
+  public java.lang.String b();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #18                 // Field a:Ljava/io/File;
+       4: invokevirtual #166                // Method java/io/File.getName:()Ljava/lang/String;
+       7: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: invokestatic  #173                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: putstatic     #75                 // Field b:Lorg/apache/logging/log4j/Logger;
+       6: return
+}

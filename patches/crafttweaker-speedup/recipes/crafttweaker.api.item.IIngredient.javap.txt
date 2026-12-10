@@ -1,0 +1,65 @@
+Compiled from "IIngredient.java"
+public interface crafttweaker.api.item.IIngredient {
+  public abstract java.lang.String getMark();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract int getAmount();
+    descriptor: ()I
+
+  public abstract java.util.List<crafttweaker.api.item.IItemStack> getItems();
+    descriptor: ()Ljava/util/List;
+
+  public abstract crafttweaker.api.item.IItemStack[] getItemArray();
+    descriptor: ()[Lcrafttweaker/api/item/IItemStack;
+
+  public abstract java.util.List<crafttweaker.api.liquid.ILiquidStack> getLiquids();
+    descriptor: ()Ljava/util/List;
+
+  public abstract crafttweaker.api.item.IIngredient amount(int);
+    descriptor: (I)Lcrafttweaker/api/item/IIngredient;
+
+  public abstract crafttweaker.api.item.IIngredient or(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Lcrafttweaker/api/item/IIngredient;
+
+  public abstract crafttweaker.api.item.IIngredient transformNew(crafttweaker.api.item.IItemTransformerNew);
+    descriptor: (Lcrafttweaker/api/item/IItemTransformerNew;)Lcrafttweaker/api/item/IIngredient;
+
+  public abstract crafttweaker.api.item.IIngredient only(crafttweaker.api.item.IItemCondition);
+    descriptor: (Lcrafttweaker/api/item/IItemCondition;)Lcrafttweaker/api/item/IIngredient;
+
+  public abstract crafttweaker.api.item.IIngredient marked(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcrafttweaker/api/item/IIngredient;
+
+  public abstract boolean matches(crafttweaker.api.item.IItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;)Z
+
+  public abstract boolean matchesExact(crafttweaker.api.item.IItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;)Z
+
+  public abstract boolean matches(crafttweaker.api.liquid.ILiquidStack);
+    descriptor: (Lcrafttweaker/api/liquid/ILiquidStack;)Z
+
+  public abstract boolean contains(crafttweaker.api.item.IIngredient);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;)Z
+
+  public abstract crafttweaker.api.item.IItemStack applyTransform(crafttweaker.api.item.IItemStack, crafttweaker.api.player.IPlayer);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;Lcrafttweaker/api/player/IPlayer;)Lcrafttweaker/api/item/IItemStack;
+
+  public abstract crafttweaker.api.item.IItemStack applyNewTransform(crafttweaker.api.item.IItemStack);
+    descriptor: (Lcrafttweaker/api/item/IItemStack;)Lcrafttweaker/api/item/IItemStack;
+
+  public abstract boolean hasNewTransformers();
+    descriptor: ()Z
+
+  public abstract boolean hasTransformers();
+    descriptor: ()Z
+
+  public abstract crafttweaker.api.item.IIngredient transform(crafttweaker.api.item.IItemTransformer);
+    descriptor: (Lcrafttweaker/api/item/IItemTransformer;)Lcrafttweaker/api/item/IIngredient;
+
+  public abstract java.lang.Object getInternal();
+    descriptor: ()Ljava/lang/Object;
+
+  public abstract java.lang.String toCommandString();
+    descriptor: ()Ljava/lang/String;
+}

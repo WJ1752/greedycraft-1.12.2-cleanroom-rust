@@ -1,0 +1,53 @@
+Compiled from "ITweaker.java"
+public interface crafttweaker.runtime.ITweaker {
+  public abstract void apply(crafttweaker.IAction);
+    descriptor: (Lcrafttweaker/IAction;)V
+
+  public abstract void setScriptProvider(crafttweaker.runtime.IScriptProvider);
+    descriptor: (Lcrafttweaker/runtime/IScriptProvider;)V
+
+  public abstract void load();
+    descriptor: ()V
+
+  public abstract boolean loadScript(boolean, java.lang.String);
+    descriptor: (ZLjava/lang/String;)Z
+
+  public abstract void loadScript(boolean, crafttweaker.runtime.ScriptLoader);
+    descriptor: (ZLcrafttweaker/runtime/ScriptLoader;)V
+
+  public abstract java.util.List<crafttweaker.IAction> getActions();
+    descriptor: ()Ljava/util/List;
+
+  public abstract void enableDebug();
+    descriptor: ()V
+
+  public abstract crafttweaker.preprocessor.PreprocessorManager getPreprocessorManager();
+    descriptor: ()Lcrafttweaker/preprocessor/PreprocessorManager;
+
+  public abstract crafttweaker.api.network.NetworkSide getNetworkSide();
+    descriptor: ()Lcrafttweaker/api/network/NetworkSide;
+
+  public abstract void setNetworkSide(crafttweaker.api.network.NetworkSide);
+    descriptor: (Lcrafttweaker/api/network/NetworkSide;)V
+
+  public abstract void registerLoadStartedEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTLoaderLoadingEvent$Started>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+
+  public abstract void registerLoadFinishedEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTLoaderLoadingEvent$Finished>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+
+  public abstract void registerLoadAbortedEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTLoaderLoadingEvent$Aborted>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+
+  public abstract void registerScriptLoadPreEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTScriptLoadingEvent$Pre>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+
+  public abstract void registerScriptLoadPostEvent(crafttweaker.util.IEventHandler<crafttweaker.runtime.events.CrTScriptLoadingEvent$Post>);
+    descriptor: (Lcrafttweaker/util/IEventHandler;)V
+
+  public abstract java.util.List<crafttweaker.runtime.ScriptLoader> getLoaders();
+    descriptor: ()Ljava/util/List;
+
+  public abstract crafttweaker.runtime.ScriptLoader getOrCreateLoader(java.lang.String...);
+    descriptor: ([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+}

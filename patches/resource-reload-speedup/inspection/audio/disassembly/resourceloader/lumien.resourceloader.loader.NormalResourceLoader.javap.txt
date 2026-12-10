@@ -1,0 +1,242 @@
+Source JAR: instance\game\mods\ResourceLoader-MC1.12.1-1.5.3.jar
+Class input: lumien.resourceloader.loader.NormalResourceLoader
+Command options: javap -c -p -s
+
+Compiled from "NormalResourceLoader.java"
+public class lumien.resourceloader.loader.NormalResourceLoader implements net.minecraft.client.resources.IResourcePack {
+  boolean debug;
+    descriptor: Z
+
+  public lumien.resourceloader.loader.NormalResourceLoader();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #13                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #15                 // Field debug:Z
+       9: return
+
+  public java.io.InputStream func_110590_a(net.minecraft.util.ResourceLocation) throws java.io.IOException;
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Ljava/io/InputStream;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #25                 // Method func_110589_b:(Lnet/minecraft/util/ResourceLocation;)Z
+       5: ifne          10
+       8: aconst_null
+       9: areturn
+      10: new           #27                 // class java/io/File
+      13: dup
+      14: new           #27                 // class java/io/File
+      17: dup
+      18: invokestatic  #33                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      21: getfield      #37                 // Field net/minecraft/client/Minecraft.field_71412_D:Ljava/io/File;
+      24: new           #39                 // class java/lang/StringBuilder
+      27: dup
+      28: invokespecial #40                 // Method java/lang/StringBuilder."<init>":()V
+      31: ldc           #42                 // String resources/
+      33: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      36: aload_1
+      37: invokevirtual #52                 // Method net/minecraft/util/ResourceLocation.func_110624_b:()Ljava/lang/String;
+      40: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      43: invokevirtual #55                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      46: invokespecial #58                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      49: aload_1
+      50: invokevirtual #61                 // Method net/minecraft/util/ResourceLocation.func_110623_a:()Ljava/lang/String;
+      53: invokespecial #58                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      56: astore_2
+      57: aload_2
+      58: invokevirtual #65                 // Method java/io/File.getCanonicalFile:()Ljava/io/File;
+      61: invokevirtual #68                 // Method java/io/File.getName:()Ljava/lang/String;
+      64: astore_3
+      65: aload_3
+      66: aload_2
+      67: invokevirtual #68                 // Method java/io/File.getName:()Ljava/lang/String;
+      70: invokevirtual #74                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      73: ifne          123
+      76: getstatic     #80                 // Field lumien/resourceloader/ResourceLoader.logger:Lorg/apache/logging/log4j/Logger;
+      79: getstatic     #86                 // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+      82: new           #39                 // class java/lang/StringBuilder
+      85: dup
+      86: invokespecial #40                 // Method java/lang/StringBuilder."<init>":()V
+      89: ldc           #88                 // String [NormalResourceLoader] Resource Location
+      91: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      94: aload_1
+      95: invokevirtual #89                 // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+      98: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     101: ldc           #91                 // String  only matches the file
+     103: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     106: aload_3
+     107: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     110: ldc           #93                 // String  because RL is running in an environment that isn\'t case sensitive in regards to file names. This will not work properly on for example Linux.
+     112: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     115: invokevirtual #55                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     118: invokeinterface #99,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     123: new           #101                // class java/io/FileInputStream
+     126: dup
+     127: aload_2
+     128: invokespecial #104                // Method java/io/FileInputStream."<init>":(Ljava/io/File;)V
+     131: areturn
+
+  public boolean func_110589_b(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Z
+    Code:
+       0: new           #27                 // class java/io/File
+       3: dup
+       4: new           #27                 // class java/io/File
+       7: dup
+       8: invokestatic  #33                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      11: getfield      #37                 // Field net/minecraft/client/Minecraft.field_71412_D:Ljava/io/File;
+      14: new           #39                 // class java/lang/StringBuilder
+      17: dup
+      18: invokespecial #40                 // Method java/lang/StringBuilder."<init>":()V
+      21: ldc           #42                 // String resources/
+      23: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      26: aload_1
+      27: invokevirtual #52                 // Method net/minecraft/util/ResourceLocation.func_110624_b:()Ljava/lang/String;
+      30: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      33: invokevirtual #55                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      36: invokespecial #58                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      39: aload_1
+      40: invokevirtual #61                 // Method net/minecraft/util/ResourceLocation.func_110623_a:()Ljava/lang/String;
+      43: invokespecial #58                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      46: astore_2
+      47: aload_0
+      48: getfield      #15                 // Field debug:Z
+      51: ifeq          106
+      54: aload_2
+      55: invokevirtual #113                // Method java/io/File.isFile:()Z
+      58: ifne          106
+      61: getstatic     #80                 // Field lumien/resourceloader/ResourceLoader.logger:Lorg/apache/logging/log4j/Logger;
+      64: getstatic     #116                // Field org/apache/logging/log4j/Level.DEBUG:Lorg/apache/logging/log4j/Level;
+      67: new           #39                 // class java/lang/StringBuilder
+      70: dup
+      71: invokespecial #40                 // Method java/lang/StringBuilder."<init>":()V
+      74: ldc           #118                // String [NormalResourceLoader] Asked for resource
+      76: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      79: aload_1
+      80: invokevirtual #89                 // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+      83: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      86: ldc           #120                // String  but can\'t find a file at
+      88: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      91: aload_2
+      92: invokevirtual #123                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      95: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      98: invokevirtual #55                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     101: invokeinterface #99,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     106: aload_2
+     107: invokevirtual #113                // Method java/io/File.isFile:()Z
+     110: ireturn
+
+  public java.util.Set func_110587_b();
+    descriptor: ()Ljava/util/Set;
+    Code:
+       0: new           #27                 // class java/io/File
+       3: dup
+       4: invokestatic  #33                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       7: getfield      #37                 // Field net/minecraft/client/Minecraft.field_71412_D:Ljava/io/File;
+      10: ldc           #128                // String resources
+      12: invokespecial #58                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      15: astore_1
+      16: aload_1
+      17: invokevirtual #131                // Method java/io/File.exists:()Z
+      20: ifne          28
+      23: aload_1
+      24: invokevirtual #134                // Method java/io/File.mkdir:()Z
+      27: pop
+      28: new           #136                // class java/util/HashSet
+      31: dup
+      32: invokespecial #137                // Method java/util/HashSet."<init>":()V
+      35: astore_2
+      36: getstatic     #80                 // Field lumien/resourceloader/ResourceLoader.logger:Lorg/apache/logging/log4j/Logger;
+      39: getstatic     #116                // Field org/apache/logging/log4j/Level.DEBUG:Lorg/apache/logging/log4j/Level;
+      42: ldc           #139                // String [NormalResourceLoader] Resource Loader Domains:
+      44: invokeinterface #99,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+      49: aload_1
+      50: getstatic     #145                // Field org/apache/commons/io/filefilter/DirectoryFileFilter.DIRECTORY:Lorg/apache/commons/io/filefilter/IOFileFilter;
+      53: invokevirtual #149                // Method java/io/File.listFiles:(Ljava/io/FileFilter;)[Ljava/io/File;
+      56: astore_3
+      57: aload_3
+      58: astore        4
+      60: aload         4
+      62: arraylength
+      63: istore        5
+      65: iconst_0
+      66: istore        6
+      68: iload         6
+      70: iload         5
+      72: if_icmpge     106
+      75: aload         4
+      77: iload         6
+      79: aaload
+      80: astore        7
+      82: aload         7
+      84: invokevirtual #68                 // Method java/io/File.getName:()Ljava/lang/String;
+      87: ldc           #152                // String debug
+      89: invokevirtual #74                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      92: ifeq          100
+      95: aload_0
+      96: iconst_1
+      97: putfield      #15                 // Field debug:Z
+     100: iinc          6, 1
+     103: goto          68
+     106: aload_3
+     107: astore        4
+     109: aload         4
+     111: arraylength
+     112: istore        5
+     114: iconst_0
+     115: istore        6
+     117: iload         6
+     119: iload         5
+     121: if_icmpge     194
+     124: aload         4
+     126: iload         6
+     128: aaload
+     129: astore        7
+     131: getstatic     #80                 // Field lumien/resourceloader/ResourceLoader.logger:Lorg/apache/logging/log4j/Logger;
+     134: getstatic     #116                // Field org/apache/logging/log4j/Level.DEBUG:Lorg/apache/logging/log4j/Level;
+     137: new           #39                 // class java/lang/StringBuilder
+     140: dup
+     141: invokespecial #40                 // Method java/lang/StringBuilder."<init>":()V
+     144: ldc           #154                // String [NormalResourceLoader]  -
+     146: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     149: aload         7
+     151: invokevirtual #68                 // Method java/io/File.getName:()Ljava/lang/String;
+     154: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     157: ldc           #156                // String  |
+     159: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     162: aload         7
+     164: invokevirtual #123                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     167: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     170: invokevirtual #55                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     173: invokeinterface #99,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+     178: aload_2
+     179: aload         7
+     181: invokevirtual #68                 // Method java/io/File.getName:()Ljava/lang/String;
+     184: invokevirtual #159                // Method java/util/HashSet.add:(Ljava/lang/Object;)Z
+     187: pop
+     188: iinc          6, 1
+     191: goto          117
+     194: aload_2
+     195: areturn
+
+  public net.minecraft.client.resources.data.IMetadataSection func_135058_a(net.minecraft.client.resources.data.MetadataSerializer, java.lang.String) throws java.io.IOException;
+    descriptor: (Lnet/minecraft/client/resources/data/MetadataSerializer;Ljava/lang/String;)Lnet/minecraft/client/resources/data/IMetadataSection;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public java.awt.image.BufferedImage func_110586_a() throws java.io.IOException;
+    descriptor: ()Ljava/awt/image/BufferedImage;
+    Code:
+       0: aconst_null
+       1: areturn
+
+  public java.lang.String func_130077_b();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: ldc           #175                // String CustomResources
+       2: areturn
+}

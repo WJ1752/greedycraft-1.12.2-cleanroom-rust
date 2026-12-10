@@ -1,0 +1,667 @@
+Compiled from "CraftTweaker.java"
+public class crafttweaker.mc1120.CraftTweaker {
+  public static final java.lang.String MODID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final org.apache.logging.log4j.Logger LOG;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public static final net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper NETWORK;
+    descriptor: Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+
+  public static net.minecraft.server.MinecraftServer server;
+    descriptor: Lnet/minecraft/server/MinecraftServer;
+
+  public static crafttweaker.mc1120.CraftTweaker INSTANCE;
+    descriptor: Lcrafttweaker/mc1120/CraftTweaker;
+
+  public static crafttweaker.mc1120.proxies.CommonProxy PROXY;
+    descriptor: Lcrafttweaker/mc1120/proxies/CommonProxy;
+
+  private static java.util.Set<java.lang.String> PATRON_LIST;
+    descriptor: Ljava/util/Set;
+
+  public static java.util.List<crafttweaker.IAction> LATE_ACTIONS;
+    descriptor: Ljava/util/List;
+
+  public crafttweaker.mc1120.recipes.MCRecipeManager recipes;
+    descriptor: Lcrafttweaker/mc1120/recipes/MCRecipeManager;
+
+  private crafttweaker.runtime.IScriptProvider scriptsGlobal;
+    descriptor: Lcrafttweaker/runtime/IScriptProvider;
+
+  private static boolean alreadyChangedThePlayer;
+    descriptor: Z
+
+  public crafttweaker.mc1120.CraftTweaker();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #98                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void onConstruction(net.minecraftforge.fml.common.event.FMLConstructionEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLConstructionEvent;)V
+    Code:
+         0: new           #104                // class java/lang/Thread
+         3: dup
+         4: invokedynamic #120,  0            // InvokeDynamic #0:run:()Ljava/lang/Runnable;
+         9: invokespecial #123                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+        12: invokevirtual #126                // Method java/lang/Thread.start:()V
+        15: new           #128                // class crafttweaker/mc1120/oredict/MCOreDict
+        18: dup
+        19: invokespecial #129                // Method crafttweaker/mc1120/oredict/MCOreDict."<init>":()V
+        22: aload_0
+        23: new           #46                 // class crafttweaker/mc1120/recipes/MCRecipeManager
+        26: dup
+        27: invokespecial #130                // Method crafttweaker/mc1120/recipes/MCRecipeManager."<init>":()V
+        30: dup_x1
+        31: putfield      #132                // Field recipes:Lcrafttweaker/mc1120/recipes/MCRecipeManager;
+        34: new           #134                // class crafttweaker/mc1120/furnace/MCFurnaceManager
+        37: dup
+        38: invokespecial #135                // Method crafttweaker/mc1120/furnace/MCFurnaceManager."<init>":()V
+        41: getstatic     #140                // Field crafttweaker/mc1120/game/MCGame.INSTANCE:Lcrafttweaker/mc1120/game/MCGame;
+        44: new           #142                // class crafttweaker/mc1120/mods/MCLoadedMods
+        47: dup
+        48: invokespecial #143                // Method crafttweaker/mc1120/mods/MCLoadedMods."<init>":()V
+        51: new           #145                // class crafttweaker/mc1120/formatting/MCFormatter
+        54: dup
+        55: invokespecial #146                // Method crafttweaker/mc1120/formatting/MCFormatter."<init>":()V
+        58: new           #148                // class crafttweaker/mc1120/vanilla/MCVanilla
+        61: dup
+        62: invokespecial #149                // Method crafttweaker/mc1120/vanilla/MCVanilla."<init>":()V
+        65: new           #151                // class crafttweaker/mc1120/item/MCItemUtils
+        68: dup
+        69: invokespecial #152                // Method crafttweaker/mc1120/item/MCItemUtils."<init>":()V
+        72: new           #154                // class crafttweaker/mc1120/brewing/MCBrewing
+        75: dup
+        76: invokespecial #155                // Method crafttweaker/mc1120/brewing/MCBrewing."<init>":()V
+        79: invokestatic  #161                // Method crafttweaker/CrafttweakerImplementationAPI.init:(Lcrafttweaker/api/oredict/IOreDict;Lcrafttweaker/api/recipes/IRecipeManager;Lcrafttweaker/api/recipes/IFurnaceManager;Lcrafttweaker/api/game/IGame;Lcrafttweaker/api/mods/ILoadedMods;Lcrafttweaker/api/formatting/IFormatter;Lcrafttweaker/api/vanilla/IVanilla;Lcrafttweaker/api/item/IItemUtils;Lcrafttweaker/api/recipes/IBrewingManager;)V
+        82: getstatic     #165                // Field crafttweaker/CrafttweakerImplementationAPI.logger:Lcrafttweaker/api/logger/MTLogger;
+        85: new           #167                // class crafttweaker/mc1120/logger/MCLogger
+        88: dup
+        89: new           #169                // class java/io/File
+        92: dup
+        93: ldc           #171                // String crafttweaker.log
+        95: invokespecial #174                // Method java/io/File."<init>":(Ljava/lang/String;)V
+        98: invokespecial #177                // Method crafttweaker/mc1120/logger/MCLogger."<init>":(Ljava/io/File;)V
+       101: invokevirtual #183                // Method crafttweaker/api/logger/MTLogger.addLogger:(Lcrafttweaker/runtime/ILogger;)V
+       104: getstatic     #188                // Field crafttweaker/mc1120/MCPlatformFunctions.INSTANCE:Lcrafttweaker/mc1120/MCPlatformFunctions;
+       107: putstatic     #192                // Field crafttweaker/CrafttweakerImplementationAPI.platform:Lcrafttweaker/IPlatformFunctions;
+       110: new           #169                // class java/io/File
+       113: dup
+       114: ldc           #194                // String scripts
+       116: invokespecial #174                // Method java/io/File."<init>":(Ljava/lang/String;)V
+       119: astore_2
+       120: aload_2
+       121: invokevirtual #198                // Method java/io/File.exists:()Z
+       124: ifne          132
+       127: aload_2
+       128: invokevirtual #201                // Method java/io/File.mkdirs:()Z
+       131: pop
+       132: aload_0
+       133: new           #203                // class crafttweaker/runtime/providers/ScriptProviderDirectory
+       136: dup
+       137: aload_2
+       138: invokespecial #204                // Method crafttweaker/runtime/providers/ScriptProviderDirectory."<init>":(Ljava/io/File;)V
+       141: putfield      #206                // Field scriptsGlobal:Lcrafttweaker/runtime/IScriptProvider;
+       144: aload_0
+       145: getfield      #206                // Field scriptsGlobal:Lcrafttweaker/runtime/IScriptProvider;
+       148: invokestatic  #210                // Method crafttweaker/CrafttweakerImplementationAPI.setScriptProvider:(Lcrafttweaker/runtime/IScriptProvider;)V
+       151: aload_1
+       152: invokevirtual #216                // Method net/minecraftforge/fml/common/event/FMLConstructionEvent.getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+       155: invokevirtual #221                // Method net/minecraftforge/fml/relauncher/Side.isServer:()Z
+       158: ifeq          175
+       161: getstatic     #227                // Field crafttweaker/CraftTweakerAPI.tweaker:Lcrafttweaker/runtime/ITweaker;
+       164: getstatic     #233                // Field crafttweaker/api/network/NetworkSide.SIDE_SERVER:Lcrafttweaker/api/network/NetworkSide;
+       167: invokeinterface #239,  2          // InterfaceMethod crafttweaker/runtime/ITweaker.setNetworkSide:(Lcrafttweaker/api/network/NetworkSide;)V
+       172: goto          186
+       175: getstatic     #227                // Field crafttweaker/CraftTweakerAPI.tweaker:Lcrafttweaker/runtime/ITweaker;
+       178: getstatic     #242                // Field crafttweaker/api/network/NetworkSide.SIDE_CLIENT:Lcrafttweaker/api/network/NetworkSide;
+       181: invokeinterface #239,  2          // InterfaceMethod crafttweaker/runtime/ITweaker.setNetworkSide:(Lcrafttweaker/api/network/NetworkSide;)V
+       186: getstatic     #227                // Field crafttweaker/CraftTweakerAPI.tweaker:Lcrafttweaker/runtime/ITweaker;
+       189: invokeinterface #246,  1          // InterfaceMethod crafttweaker/runtime/ITweaker.getPreprocessorManager:()Lcrafttweaker/preprocessor/PreprocessorManager;
+       194: ldc           #248                // String modloaded
+       196: invokedynamic #260,  0            // InvokeDynamic #1:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+       201: invokevirtual #266                // Method crafttweaker/preprocessor/PreprocessorManager.registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+       204: getstatic     #227                // Field crafttweaker/CraftTweakerAPI.tweaker:Lcrafttweaker/runtime/ITweaker;
+       207: invokeinterface #246,  1          // InterfaceMethod crafttweaker/runtime/ITweaker.getPreprocessorManager:()Lcrafttweaker/preprocessor/PreprocessorManager;
+       212: ldc_w         #268                // String zslint
+       215: invokedynamic #273,  0            // InvokeDynamic #2:createPreprocessor:()Lcrafttweaker/preprocessor/PreprocessorFactory;
+       220: invokevirtual #266                // Method crafttweaker/preprocessor/PreprocessorManager.registerPreprocessorAction:(Ljava/lang/String;Lcrafttweaker/preprocessor/PreprocessorFactory;)V
+       223: return
+
+  public void onPreInitialization(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: getstatic     #281                // Field PROXY:Lcrafttweaker/mc1120/proxies/CommonProxy;
+         3: invokevirtual #286                // Method crafttweaker/mc1120/proxies/CommonProxy.registerEvents:()V
+         6: aload_1
+         7: invokevirtual #292                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getAsmData:()Lnet/minecraftforge/fml/common/discovery/ASMDataTable;
+        10: ldc_w         #294                // class crafttweaker/annotations/ZenRegister
+        13: invokevirtual #300                // Method java/lang/Class.getCanonicalName:()Ljava/lang/String;
+        16: invokevirtual #304                // Method net/minecraftforge/fml/common/discovery/ASMDataTable.getAll:(Ljava/lang/String;)Ljava/util/Set;
+        19: invokedynamic #316,  0            // InvokeDynamic #3:accept:()Ljava/util/function/Consumer;
+        24: invokeinterface #322,  2          // InterfaceMethod java/util/Set.forEach:(Ljava/util/function/Consumer;)V
+        29: invokestatic  #327                // Method crafttweaker/mc1120/util/CraftTweakerPlatformUtils.isClient:()Z
+        32: ifeq          45
+        35: new           #329                // class crafttweaker/mc1120/client/MCClient
+        38: dup
+        39: invokespecial #330                // Method crafttweaker/mc1120/client/MCClient."<init>":()V
+        42: putstatic     #334                // Field crafttweaker/CraftTweakerAPI.client:Lcrafttweaker/api/client/IClient;
+        45: getstatic     #336                // Field PATRON_LIST:Ljava/util/Set;
+        48: invokeinterface #339,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+        53: ifne          161
+        56: new           #341                // class java/lang/StringBuilder
+        59: dup
+        60: ldc_w         #343                // String Thank you to the Patreon supporters below and others who make CraftTweaker possible!
+        63: invokespecial #344                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+        66: ldc_w         #346                // String \n
+        69: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        72: astore_2
+        73: new           #352                // class java/util/ArrayList
+        76: dup
+        77: getstatic     #336                // Field PATRON_LIST:Ljava/util/Set;
+        80: invokespecial #355                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+        83: astore_3
+        84: aload_3
+        85: invokestatic  #361                // Method java/util/Collections.shuffle:(Ljava/util/List;)V
+        88: iconst_0
+        89: istore        4
+        91: iload         4
+        93: bipush        20
+        95: aload_3
+        96: invokeinterface #367,  1          // InterfaceMethod java/util/List.size:()I
+       101: invokestatic  #373                // Method java/lang/Math.min:(II)I
+       104: if_icmpge     135
+       107: aload_2
+       108: aload_3
+       109: iload         4
+       111: invokeinterface #377,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       116: checkcast     #379                // class java/lang/String
+       119: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       122: ldc_w         #346                // String \n
+       125: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       128: pop
+       129: iinc          4, 1
+       132: goto          91
+       135: aload_2
+       136: ldc_w         #381                // String If you want to support the mod, checkout https://patreon.com/jaredlll08?s=crtmod
+       139: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       142: ldc_w         #346                // String \n
+       145: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       148: pop
+       149: invokestatic  #385                // Method crafttweaker/CraftTweakerAPI.getLogger:()Lcrafttweaker/runtime/ILogger;
+       152: aload_2
+       153: invokevirtual #388                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       156: invokeinterface #393,  2          // InterfaceMethod crafttweaker/runtime/ILogger.logInfo:(Ljava/lang/String;)V
+       161: new           #395                // class crafttweaker/runtime/providers/ScriptProviderCascade
+       164: dup
+       165: iconst_1
+       166: anewarray     #397                // class crafttweaker/runtime/IScriptProvider
+       169: dup
+       170: iconst_0
+       171: aload_0
+       172: getfield      #206                // Field scriptsGlobal:Lcrafttweaker/runtime/IScriptProvider;
+       175: aastore
+       176: invokespecial #400                // Method crafttweaker/runtime/providers/ScriptProviderCascade."<init>":([Lcrafttweaker/runtime/IScriptProvider;)V
+       179: astore_2
+       180: aload_2
+       181: invokestatic  #210                // Method crafttweaker/CrafttweakerImplementationAPI.setScriptProvider:(Lcrafttweaker/runtime/IScriptProvider;)V
+       184: getstatic     #227                // Field crafttweaker/CraftTweakerAPI.tweaker:Lcrafttweaker/runtime/ITweaker;
+       187: iconst_1
+       188: anewarray     #379                // class java/lang/String
+       191: dup
+       192: iconst_0
+       193: ldc_w         #402                // String preinit
+       196: aastore
+       197: invokeinterface #406,  2          // InterfaceMethod crafttweaker/runtime/ITweaker.getOrCreateLoader:([Ljava/lang/String;)Lcrafttweaker/runtime/ScriptLoader;
+       202: ldc_w         #402                // String preinit
+       205: invokevirtual #411                // Method crafttweaker/runtime/ScriptLoader.setMainName:(Ljava/lang/String;)V
+       208: getstatic     #227                // Field crafttweaker/CraftTweakerAPI.tweaker:Lcrafttweaker/runtime/ITweaker;
+       211: iconst_0
+       212: ldc_w         #402                // String preinit
+       215: invokeinterface #415,  3          // InterfaceMethod crafttweaker/runtime/ITweaker.loadScript:(ZLjava/lang/String;)Z
+       220: pop
+       221: return
+
+  public void onPostInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #434                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         3: new           #36                 // class crafttweaker/mc1120/events/ActionApplyEvent$Pre
+         6: dup
+         7: invokespecial #435                // Method crafttweaker/mc1120/events/ActionApplyEvent$Pre."<init>":()V
+        10: invokevirtual #441                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+        13: pop
+        14: invokestatic  #444                // Method crafttweaker/mc1120/recipes/MCRecipeManager.refreshRecipes:()V
+        17: aload_0
+        18: getstatic     #448                // Field crafttweaker/mc1120/recipes/MCRecipeManager.actionRemoveRecipesNoIngredients:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipesNoIngredients;
+        21: invokestatic  #452                // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+        24: ldc_w         #454                // String Applying remove recipes without ingredients action
+        27: ldc_w         #456                // String Failed to apply remove recipes without ingredient action
+        30: invokevirtual #460                // Method applyActions:(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+        33: aload_0
+        34: getstatic     #463                // Field crafttweaker/mc1120/recipes/MCRecipeManager.recipesToRemove:Ljava/util/List;
+        37: ldc_w         #465                // String Applying remove recipe actions
+        40: ldc_w         #467                // String Failed to apply remove recipe actions
+        43: invokevirtual #460                // Method applyActions:(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+        46: invokestatic  #444                // Method crafttweaker/mc1120/recipes/MCRecipeManager.refreshRecipes:()V
+        49: getstatic     #470                // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        52: invokevirtual #473                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.hasSubAction:()Z
+        55: ifeq          200
+        58: getstatic     #470                // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        61: invokevirtual #476                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.describeSubActions:()V
+        64: getstatic     #479                // Field crafttweaker/CraftTweakerAPI.recipes:Lcrafttweaker/api/recipes/IRecipeManager;
+        67: invokeinterface #484,  1          // InterfaceMethod crafttweaker/api/recipes/IRecipeManager.getAll:()Ljava/util/List;
+        72: astore_2
+        73: ldc_w         #486                // String Applying replace all occurences action
+        76: aload_2
+        77: invokeinterface #367,  1          // InterfaceMethod java/util/List.size:()I
+        82: invokestatic  #490                // Method net/minecraftforge/fml/common/ProgressManager.push:(Ljava/lang/String;I)Lnet/minecraftforge/fml/common/ProgressManager$ProgressBar;
+        85: astore_3
+        86: aload_2
+        87: invokeinterface #494,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        92: astore        4
+        94: aload         4
+        96: invokeinterface #499,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       101: ifeq          190
+       104: aload         4
+       106: invokeinterface #503,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       111: checkcast     #505                // class crafttweaker/api/recipes/ICraftingRecipe
+       114: astore        5
+       116: aload_3
+       117: aload         5
+       119: invokeinterface #508,  1          // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getFullResourceName:()Ljava/lang/String;
+       124: invokevirtual #511                // Method net/minecraftforge/fml/common/ProgressManager$ProgressBar.step:(Ljava/lang/String;)V
+       127: getstatic     #470                // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+       130: aload         5
+       132: invokevirtual #515                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.setCurrentModifiedRecipe:(Lcrafttweaker/api/recipes/ICraftingRecipe;)V
+       135: getstatic     #470                // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+       138: invokevirtual #518                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.apply:()V
+       141: goto          187
+       144: astore        6
+       146: getstatic     #522                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       149: aload         6
+       151: invokeinterface #528,  2          // InterfaceMethod org/apache/logging/log4j/Logger.catching:(Ljava/lang/Throwable;)V
+       156: new           #341                // class java/lang/StringBuilder
+       159: dup
+       160: invokespecial #529                // Method java/lang/StringBuilder."<init>":()V
+       163: ldc_w         #531                // String Failed to apply replace all occurences action at recipe
+       166: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       169: aload         5
+       171: invokeinterface #508,  1          // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getFullResourceName:()Ljava/lang/String;
+       176: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       179: invokevirtual #388                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       182: aload         6
+       184: invokestatic  #535                // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       187: goto          94
+       190: aload_3
+       191: invokestatic  #539                // Method net/minecraftforge/fml/common/ProgressManager.pop:(Lnet/minecraftforge/fml/common/ProgressManager$ProgressBar;)V
+       194: getstatic     #470                // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+       197: invokevirtual #542                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.removeOldRecipes:()V
+       200: aload_0
+       201: getstatic     #545                // Field crafttweaker/mc1120/recipes/MCRecipeManager.recipesToAdd:Ljava/util/List;
+       204: ldc_w         #547                // String Applying add recipe actions
+       207: ldc_w         #549                // String Failed to apply add recipe actions
+       210: invokevirtual #460                // Method applyActions:(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+       213: aload_0
+       214: getstatic     #550                // Field crafttweaker/mc1120/furnace/MCFurnaceManager.recipesToRemove:Ljava/util/List;
+       217: ldc_w         #552                // String Applying remove furnace recipe actions
+       220: ldc_w         #554                // String Failed to apply remove furnace recipe actions
+       223: invokevirtual #460                // Method applyActions:(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+       226: aload_0
+       227: getstatic     #555                // Field crafttweaker/mc1120/furnace/MCFurnaceManager.recipesToAdd:Ljava/util/List;
+       230: ldc_w         #557                // String Applying add furnace recipe actions
+       233: ldc_w         #559                // String Failed to apply add furnace recipe actions
+       236: invokevirtual #460                // Method applyActions:(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+       239: aload_0
+       240: getstatic     #561                // Field LATE_ACTIONS:Ljava/util/List;
+       243: ldc_w         #563                // String Applying late actions
+       246: ldc_w         #565                // String Failed to apply late actions
+       249: invokevirtual #460                // Method applyActions:(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+       252: invokestatic  #444                // Method crafttweaker/mc1120/recipes/MCRecipeManager.refreshRecipes:()V
+       255: getstatic     #470                // Field crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+       258: invokevirtual #568                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences.clear:()V
+       261: invokestatic  #571                // Method crafttweaker/mc1120/recipes/MCRecipeManager.cleanUpRecipeList:()V
+       264: getstatic     #434                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       267: new           #41                 // class crafttweaker/mc1120/events/ActionApplyEvent$Post
+       270: dup
+       271: invokespecial #572                // Method crafttweaker/mc1120/events/ActionApplyEvent$Post."<init>":()V
+       274: invokevirtual #441                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+       277: pop
+       278: return
+      Exception table:
+         from    to  target type
+           116   141   144   Class java/lang/Exception
+
+  public void onFMLLoadComplete(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+    Code:
+         0: invokestatic  #591                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: astore_2
+         4: getstatic     #593                // Field alreadyChangedThePlayer:Z
+         7: ifne          76
+        10: iconst_1
+        11: putstatic     #593                // Field alreadyChangedThePlayer:Z
+        14: invokestatic  #598                // Method net/minecraft/client/util/RecipeBookClient.rebuildTable:()V
+        17: getstatic     #601                // Field crafttweaker/CraftTweakerAPI.ENABLE_SEARCH_TREE_RECALCULATION:Z
+        20: ifeq          70
+        23: aload_2
+        24: invokevirtual #604                // Method net/minecraft/client/Minecraft.func_193986_ar:()V
+        27: aload_2
+        28: invokevirtual #608                // Method net/minecraft/client/Minecraft.getSearchTreeManager:()Lnet/minecraft/client/util/SearchTreeManager;
+        31: getstatic     #612                // Field net/minecraft/client/util/SearchTreeManager.field_194011_a:Lnet/minecraft/client/util/SearchTreeManager$Key;
+        34: invokevirtual #616                // Method net/minecraft/client/util/SearchTreeManager.func_194010_a:(Lnet/minecraft/client/util/SearchTreeManager$Key;)Lnet/minecraft/client/util/ISearchTree;
+        37: checkcast     #618                // class net/minecraft/client/util/SearchTree
+        40: invokevirtual #621                // Method net/minecraft/client/util/SearchTree.func_194040_a:()V
+        43: aload_2
+        44: invokevirtual #608                // Method net/minecraft/client/Minecraft.getSearchTreeManager:()Lnet/minecraft/client/util/SearchTreeManager;
+        47: getstatic     #624                // Field net/minecraft/client/util/SearchTreeManager.field_194012_b:Lnet/minecraft/client/util/SearchTreeManager$Key;
+        50: invokevirtual #616                // Method net/minecraft/client/util/SearchTreeManager.func_194010_a:(Lnet/minecraft/client/util/SearchTreeManager$Key;)Lnet/minecraft/client/util/ISearchTree;
+        53: checkcast     #618                // class net/minecraft/client/util/SearchTree
+        56: invokevirtual #621                // Method net/minecraft/client/util/SearchTree.func_194040_a:()V
+        59: goto          70
+        62: astore_3
+        63: ldc_w         #628                // String Error repopulating the SearchTree Managers. If this problem occurs more often you can disable it with \'#disable_search_tree\' in any CrT script.
+        66: aload_3
+        67: invokestatic  #535                // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        70: ldc_w         #630                // String Fixed the RecipeBook
+        73: invokestatic  #631                // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+        76: return
+      Exception table:
+         from    to  target type
+            23    59    62   Class java/lang/Exception
+
+  public void onInit(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: invokestatic  #640                // Method crafttweaker/mc1120/brewing/MCBrewing.fixBrewingRecipes:()V
+         3: getstatic     #281                // Field PROXY:Lcrafttweaker/mc1120/proxies/CommonProxy;
+         6: invokevirtual #643                // Method crafttweaker/mc1120/proxies/CommonProxy.registerReloadListener:()V
+         9: return
+
+  public void onServerAboutToStart(net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerAboutToStartEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #652                // Method net/minecraftforge/fml/common/event/FMLServerAboutToStartEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+         4: putstatic     #654                // Field server:Lnet/minecraft/server/MinecraftServer;
+         7: return
+
+  public void onServerStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #660                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+         4: putstatic     #654                // Field server:Lnet/minecraft/server/MinecraftServer;
+         7: invokestatic  #327                // Method crafttweaker/mc1120/util/CraftTweakerPlatformUtils.isClient:()Z
+        10: ifeq          23
+        13: new           #329                // class crafttweaker/mc1120/client/MCClient
+        16: dup
+        17: invokespecial #330                // Method crafttweaker/mc1120/client/MCClient."<init>":()V
+        20: putstatic     #334                // Field crafttweaker/CraftTweakerAPI.client:Lcrafttweaker/api/client/IClient;
+        23: new           #395                // class crafttweaker/runtime/providers/ScriptProviderCascade
+        26: dup
+        27: iconst_1
+        28: anewarray     #397                // class crafttweaker/runtime/IScriptProvider
+        31: dup
+        32: iconst_0
+        33: aload_0
+        34: getfield      #206                // Field scriptsGlobal:Lcrafttweaker/runtime/IScriptProvider;
+        37: aastore
+        38: invokespecial #400                // Method crafttweaker/runtime/providers/ScriptProviderCascade."<init>":([Lcrafttweaker/runtime/IScriptProvider;)V
+        41: astore_2
+        42: aload_2
+        43: invokestatic  #210                // Method crafttweaker/CrafttweakerImplementationAPI.setScriptProvider:(Lcrafttweaker/runtime/IScriptProvider;)V
+        46: new           #662                // class crafttweaker/mc1120/server/MCServer
+        49: dup
+        50: aload_1
+        51: invokevirtual #660                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+        54: invokespecial #665                // Method crafttweaker/mc1120/server/MCServer."<init>":(Lnet/minecraft/server/MinecraftServer;)V
+        57: invokestatic  #669                // Method crafttweaker/CrafttweakerImplementationAPI.onServerStart:(Lcrafttweaker/api/server/IServer;)V
+        60: aload_1
+        61: invokestatic  #674                // Method crafttweaker/mc1120/commands/CTChatCommand.register:(Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+        64: return
+
+  public void onServerStopped(net.minecraftforge.fml.common.event.FMLServerStoppedEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStoppedEvent;)V
+    Code:
+         0: invokestatic  #680                // Method crafttweaker/CrafttweakerImplementationAPI.onServerStop:()V
+         3: aload_0
+         4: getfield      #206                // Field scriptsGlobal:Lcrafttweaker/runtime/IScriptProvider;
+         7: invokestatic  #210                // Method crafttweaker/CrafttweakerImplementationAPI.setScriptProvider:(Lcrafttweaker/runtime/IScriptProvider;)V
+        10: aconst_null
+        11: putstatic     #654                // Field server:Lnet/minecraft/server/MinecraftServer;
+        14: return
+
+  public void applyActions(java.util.List<? extends crafttweaker.IAction>, java.lang.String, java.lang.String);
+    descriptor: (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+    Code:
+         0: aload_1
+         1: invokeinterface #682,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+         6: ifne          40
+         9: aload_2
+        10: aload_1
+        11: invokeinterface #367,  1          // InterfaceMethod java/util/List.size:()I
+        16: invokestatic  #490                // Method net/minecraftforge/fml/common/ProgressManager.push:(Ljava/lang/String;I)Lnet/minecraftforge/fml/common/ProgressManager$ProgressBar;
+        19: astore        4
+        21: aload_1
+        22: aload         4
+        24: aload_3
+        25: invokedynamic #692,  0            // InvokeDynamic #4:accept:(Lnet/minecraftforge/fml/common/ProgressManager$ProgressBar;Ljava/lang/String;)Ljava/util/function/Consumer;
+        30: invokeinterface #693,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        35: aload         4
+        37: invokestatic  #539                // Method net/minecraftforge/fml/common/ProgressManager.pop:(Lnet/minecraftforge/fml/common/ProgressManager$ProgressBar;)V
+        40: return
+
+  private static void lambda$applyActions$3(net.minecraftforge.fml.common.ProgressManager$ProgressBar, java.lang.String, crafttweaker.IAction);
+    descriptor: (Lnet/minecraftforge/fml/common/ProgressManager$ProgressBar;Ljava/lang/String;Lcrafttweaker/IAction;)V
+    Code:
+         0: aload_0
+         1: aload_2
+         2: invokeinterface #702,  1          // InterfaceMethod crafttweaker/IAction.describe:()Ljava/lang/String;
+         7: invokevirtual #511                // Method net/minecraftforge/fml/common/ProgressManager$ProgressBar.step:(Ljava/lang/String;)V
+        10: aload_2
+        11: invokestatic  #704                // Method crafttweaker/CraftTweakerAPI.apply:(Lcrafttweaker/IAction;)V
+        14: goto          60
+        17: astore_3
+        18: getstatic     #522                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        21: aload_3
+        22: invokeinterface #528,  2          // InterfaceMethod org/apache/logging/log4j/Logger.catching:(Ljava/lang/Throwable;)V
+        27: new           #341                // class java/lang/StringBuilder
+        30: dup
+        31: invokespecial #529                // Method java/lang/StringBuilder."<init>":()V
+        34: aload_1
+        35: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: ldc_w         #706                // String  at action
+        41: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        44: aload_2
+        45: invokeinterface #702,  1          // InterfaceMethod crafttweaker/IAction.describe:()Ljava/lang/String;
+        50: invokevirtual #350                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        53: invokevirtual #388                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        56: aload_3
+        57: invokestatic  #535                // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        60: return
+      Exception table:
+         from    to  target type
+            10    14    17   Class java/lang/Exception
+
+  private static void lambda$onPreInitialization$2(net.minecraftforge.fml.common.discovery.ASMDataTable$ASMData);
+    descriptor: (Lnet/minecraftforge/fml/common/discovery/ASMDataTable$ASMData;)V
+    Code:
+         0: aload_0
+         1: invokevirtual #713                // Method net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData.getClassName:()Ljava/lang/String;
+         4: iconst_0
+         5: ldc           #2                  // class crafttweaker/mc1120/CraftTweaker
+         7: invokevirtual #717                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        10: invokestatic  #721                // Method java/lang/Class.forName:(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+        13: astore_1
+        14: aload_1
+        15: ldc_w         #723                // class crafttweaker/annotations/ModOnly
+        18: invokevirtual #727                // Method java/lang/Class.isAnnotationPresent:(Ljava/lang/Class;)Z
+        21: ifeq          52
+        24: aload_1
+        25: ldc_w         #723                // class crafttweaker/annotations/ModOnly
+        28: invokevirtual #731                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+        31: checkcast     #723                // class crafttweaker/annotations/ModOnly
+        34: invokeinterface #733,  1          // InterfaceMethod crafttweaker/annotations/ModOnly.value:()Ljava/lang/String;
+        39: invokestatic  #739                // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+        42: ifeq          56
+        45: aload_1
+        46: invokestatic  #743                // Method crafttweaker/CraftTweakerAPI.registerClass:(Ljava/lang/Class;)V
+        49: goto          56
+        52: aload_1
+        53: invokestatic  #743                // Method crafttweaker/CraftTweakerAPI.registerClass:(Ljava/lang/Class;)V
+        56: goto          69
+        59: astore_1
+        60: getstatic     #522                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        63: aload_1
+        64: invokeinterface #528,  2          // InterfaceMethod org/apache/logging/log4j/Logger.catching:(Ljava/lang/Throwable;)V
+        69: return
+      Exception table:
+         from    to  target type
+             0    56    59   Class java/lang/ClassNotFoundException
+
+  private static void lambda$onConstruction$1();
+    descriptor: ()V
+    Code:
+         0: new           #755                // class java/net/URL
+         3: dup
+         4: ldc_w         #757                // String https://blamejared.com/patrons.txt
+         7: invokespecial #758                // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        10: astore_0
+        11: aload_0
+        12: invokevirtual #762                // Method java/net/URL.openConnection:()Ljava/net/URLConnection;
+        15: astore_1
+        16: aload_1
+        17: sipush        15000
+        20: invokevirtual #768                // Method java/net/URLConnection.setConnectTimeout:(I)V
+        23: aload_1
+        24: sipush        15000
+        27: invokevirtual #771                // Method java/net/URLConnection.setReadTimeout:(I)V
+        30: aload_1
+        31: ldc_w         #773                // String User-Agent
+        34: ldc_w         #775                // String CraftTweaker|1.12.2
+        37: invokevirtual #779                // Method java/net/URLConnection.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V
+        40: new           #781                // class java/io/BufferedReader
+        43: dup
+        44: new           #783                // class java/io/InputStreamReader
+        47: dup
+        48: aload_1
+        49: invokevirtual #787                // Method java/net/URLConnection.getInputStream:()Ljava/io/InputStream;
+        52: invokespecial #790                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        55: invokespecial #793                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        58: astore_2
+        59: aconst_null
+        60: astore_3
+        61: aload_2
+        62: invokevirtual #797                // Method java/io/BufferedReader.lines:()Ljava/util/stream/Stream;
+        65: invokedynamic #808,  0            // InvokeDynamic #5:test:()Ljava/util/function/Predicate;
+        70: invokeinterface #814,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        75: invokestatic  #820                // Method java/util/stream/Collectors.toSet:()Ljava/util/stream/Collector;
+        78: invokeinterface #824,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+        83: checkcast     #318                // class java/util/Set
+        86: putstatic     #336                // Field PATRON_LIST:Ljava/util/Set;
+        89: aload_2
+        90: ifnull        165
+        93: aload_3
+        94: ifnull        115
+        97: aload_2
+        98: invokevirtual #827                // Method java/io/BufferedReader.close:()V
+       101: goto          165
+       104: astore        4
+       106: aload_3
+       107: aload         4
+       109: invokevirtual #830                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       112: goto          165
+       115: aload_2
+       116: invokevirtual #827                // Method java/io/BufferedReader.close:()V
+       119: goto          165
+       122: astore        4
+       124: aload         4
+       126: astore_3
+       127: aload         4
+       129: athrow
+       130: astore        5
+       132: aload_2
+       133: ifnull        162
+       136: aload_3
+       137: ifnull        158
+       140: aload_2
+       141: invokevirtual #827                // Method java/io/BufferedReader.close:()V
+       144: goto          162
+       147: astore        6
+       149: aload_3
+       150: aload         6
+       152: invokevirtual #830                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       155: goto          162
+       158: aload_2
+       159: invokevirtual #827                // Method java/io/BufferedReader.close:()V
+       162: aload         5
+       164: athrow
+       165: goto          173
+       168: astore_0
+       169: aload_0
+       170: invokevirtual #833                // Method java/io/IOException.printStackTrace:()V
+       173: return
+      Exception table:
+         from    to  target type
+            97   101   104   Class java/lang/Throwable
+            61    89   122   Class java/lang/Throwable
+            61    89   130   any
+           140   144   147   Class java/lang/Throwable
+           122   132   130   any
+             0   165   168   Class java/io/IOException
+
+  private static boolean lambda$null$0(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+    Code:
+         0: aload_0
+         1: invokevirtual #841                // Method java/lang/String.isEmpty:()Z
+         4: ifne          11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc           #65                 // String Crafttweaker
+         2: invokestatic  #848                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         5: putstatic     #522                // Field LOG:Lorg/apache/logging/log4j/Logger;
+         8: getstatic     #853                // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+        11: ldc           #63                 // String crafttweaker
+        13: invokevirtual #857                // Method net/minecraftforge/fml/common/network/NetworkRegistry.newSimpleChannel:(Ljava/lang/String;)Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        16: putstatic     #859                // Field NETWORK:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        19: new           #861                // class java/util/HashSet
+        22: dup
+        23: invokespecial #862                // Method java/util/HashSet."<init>":()V
+        26: putstatic     #336                // Field PATRON_LIST:Ljava/util/Set;
+        29: new           #864                // class java/util/LinkedList
+        32: dup
+        33: invokespecial #865                // Method java/util/LinkedList."<init>":()V
+        36: putstatic     #561                // Field LATE_ACTIONS:Ljava/util/List;
+        39: iconst_0
+        40: istore_0
+        41: getstatic     #859                // Field NETWORK:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        44: ldc_w         #867                // class crafttweaker/mc1120/network/MessageOpenBrowser
+        47: ldc_w         #867                // class crafttweaker/mc1120/network/MessageOpenBrowser
+        50: iload_0
+        51: iinc          0, 1
+        54: getstatic     #869                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        57: invokevirtual #875                // Method net/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper.registerMessage:(Ljava/lang/Class;Ljava/lang/Class;ILnet/minecraftforge/fml/relauncher/Side;)V
+        60: getstatic     #859                // Field NETWORK:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        63: ldc_w         #877                // class crafttweaker/mc1120/network/MessageCopyClipboard
+        66: ldc_w         #877                // class crafttweaker/mc1120/network/MessageCopyClipboard
+        69: iload_0
+        70: getstatic     #869                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        73: invokevirtual #875                // Method net/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper.registerMessage:(Ljava/lang/Class;Ljava/lang/Class;ILnet/minecraftforge/fml/relauncher/Side;)V
+        76: iconst_0
+        77: putstatic     #593                // Field alreadyChangedThePlayer:Z
+        80: return
+}

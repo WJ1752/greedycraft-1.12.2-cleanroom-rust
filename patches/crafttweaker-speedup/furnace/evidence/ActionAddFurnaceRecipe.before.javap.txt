@@ -1,0 +1,77 @@
+Compiled from "ActionAddFurnaceRecipe.java"
+public class crafttweaker.mc1120.actions.ActionAddFurnaceRecipe implements crafttweaker.IAction {
+  private final crafttweaker.api.item.IIngredient ingredient;
+    descriptor: Lcrafttweaker/api/item/IIngredient;
+
+  private final net.minecraft.item.ItemStack[] input;
+    descriptor: [Lnet/minecraft/item/ItemStack;
+
+  private final net.minecraft.item.ItemStack output;
+    descriptor: Lnet/minecraft/item/ItemStack;
+
+  private final double xp;
+    descriptor: D
+
+  public crafttweaker.mc1120.actions.ActionAddFurnaceRecipe(crafttweaker.api.item.IIngredient, net.minecraft.item.ItemStack[], net.minecraft.item.ItemStack, double);
+    descriptor: (Lcrafttweaker/api/item/IIngredient;[Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;D)V
+    Code:
+         0: aload_0
+         1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #22                 // Field ingredient:Lcrafttweaker/api/item/IIngredient;
+         9: aload_0
+        10: aload_2
+        11: putfield      #24                 // Field input:[Lnet/minecraft/item/ItemStack;
+        14: aload_0
+        15: aload_3
+        16: putfield      #26                 // Field output:Lnet/minecraft/item/ItemStack;
+        19: aload_0
+        20: dload         4
+        22: putfield      #28                 // Field xp:D
+        25: return
+
+  public void apply();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #24                 // Field input:[Lnet/minecraft/item/ItemStack;
+         4: astore_1
+         5: aload_1
+         6: arraylength
+         7: istore_2
+         8: iconst_0
+         9: istore_3
+        10: iload_3
+        11: iload_2
+        12: if_icmpge     43
+        15: aload_1
+        16: iload_3
+        17: aaload
+        18: astore        4
+        20: invokestatic  #38                 // Method net/minecraft/item/crafting/FurnaceRecipes.func_77602_a:()Lnet/minecraft/item/crafting/FurnaceRecipes;
+        23: aload         4
+        25: aload_0
+        26: getfield      #26                 // Field output:Lnet/minecraft/item/ItemStack;
+        29: aload_0
+        30: getfield      #28                 // Field xp:D
+        33: d2f
+        34: invokevirtual #42                 // Method net/minecraft/item/crafting/FurnaceRecipes.func_151394_a:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V
+        37: iinc          3, 1
+        40: goto          10
+        43: return
+
+  public java.lang.String describe();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: new           #47                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #48                 // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #50                 // String Adding furnace recipe for
+         9: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: aload_0
+        13: getfield      #22                 // Field ingredient:Lcrafttweaker/api/item/IIngredient;
+        16: invokevirtual #57                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        19: invokevirtual #60                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        22: areturn
+}

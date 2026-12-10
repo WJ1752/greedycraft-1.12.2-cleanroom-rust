@@ -1,0 +1,77 @@
+Source JAR: instance\game\mods\ResourceLoader-MC1.12.1-1.5.3.jar
+Class input: lumien.resourceloader.ResourceLoader
+Command options: javap -c -p -s
+
+Compiled from "ResourceLoader.java"
+public class lumien.resourceloader.ResourceLoader {
+  public static final java.lang.String MOD_ID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MOD_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MOD_VERSION;
+    descriptor: Ljava/lang/String;
+
+  public static lumien.resourceloader.ResourceLoader INSTANCE;
+    descriptor: Llumien/resourceloader/ResourceLoader;
+
+  public static org.apache.logging.log4j.Logger logger;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  static lumien.resourceloader.loader.NormalResourceLoader normalResourceLoader;
+    descriptor: Llumien/resourceloader/loader/NormalResourceLoader;
+
+  static lumien.resourceloader.loader.OverridingResourceLoader overridingResourceLoader;
+    descriptor: Llumien/resourceloader/loader/OverridingResourceLoader;
+
+  public lumien.resourceloader.ResourceLoader();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #47                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+       0: return
+
+  public static void insertNormalPack(java.util.List);
+    descriptor: (Ljava/util/List;)V
+    Code:
+       0: getstatic     #57                 // Field normalResourceLoader:Llumien/resourceloader/loader/NormalResourceLoader;
+       3: ifnonnull     16
+       6: new           #59                 // class lumien/resourceloader/loader/NormalResourceLoader
+       9: dup
+      10: invokespecial #60                 // Method lumien/resourceloader/loader/NormalResourceLoader."<init>":()V
+      13: putstatic     #57                 // Field normalResourceLoader:Llumien/resourceloader/loader/NormalResourceLoader;
+      16: aload_0
+      17: getstatic     #57                 // Field normalResourceLoader:Llumien/resourceloader/loader/NormalResourceLoader;
+      20: invokeinterface #66,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      25: pop
+      26: return
+
+  public static void insertForcedPack(java.util.List);
+    descriptor: (Ljava/util/List;)V
+    Code:
+       0: getstatic     #71                 // Field overridingResourceLoader:Llumien/resourceloader/loader/OverridingResourceLoader;
+       3: ifnonnull     16
+       6: new           #73                 // class lumien/resourceloader/loader/OverridingResourceLoader
+       9: dup
+      10: invokespecial #74                 // Method lumien/resourceloader/loader/OverridingResourceLoader."<init>":()V
+      13: putstatic     #71                 // Field overridingResourceLoader:Llumien/resourceloader/loader/OverridingResourceLoader;
+      16: aload_0
+      17: getstatic     #71                 // Field overridingResourceLoader:Llumien/resourceloader/loader/OverridingResourceLoader;
+      20: invokeinterface #66,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      25: pop
+      26: return
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: ldc           #78                 // String ResourceLoader
+       2: invokestatic  #84                 // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+       5: putstatic     #86                 // Field logger:Lorg/apache/logging/log4j/Logger;
+       8: return
+}

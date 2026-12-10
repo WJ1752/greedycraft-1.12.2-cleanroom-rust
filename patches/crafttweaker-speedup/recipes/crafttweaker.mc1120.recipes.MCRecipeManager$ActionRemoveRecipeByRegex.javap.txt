@@ -1,0 +1,122 @@
+Compiled from "MCRecipeManager.java"
+public class crafttweaker.mc1120.recipes.MCRecipeManager$ActionRemoveRecipeByRegex extends crafttweaker.mc1120.recipes.MCRecipeManager$ActionBaseRemoveRecipes {
+  java.lang.String regexCheck;
+    descriptor: Ljava/lang/String;
+
+  crafttweaker.api.item.IItemStack filter;
+    descriptor: Lcrafttweaker/api/item/IItemStack;
+
+  public crafttweaker.mc1120.recipes.MCRecipeManager$ActionRemoveRecipeByRegex(java.lang.String, crafttweaker.api.item.IItemStack);
+    descriptor: (Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;)V
+    Code:
+         0: aload_0
+         1: invokespecial #23                 // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionBaseRemoveRecipes."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #25                 // Field regexCheck:Ljava/lang/String;
+         9: aload_0
+        10: aload_2
+        11: putfield      #27                 // Field filter:Lcrafttweaker/api/item/IItemStack;
+        14: return
+
+  public void apply();
+    descriptor: ()V
+    Code:
+         0: new           #32                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #33                 // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: getfield      #25                 // Field regexCheck:Ljava/lang/String;
+        12: invokestatic  #39                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+        15: astore_2
+        16: getstatic     #43                 // Field crafttweaker/mc1120/recipes/MCRecipeManager.recipes:Ljava/util/Set;
+        19: invokeinterface #49,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        24: astore_3
+        25: aload_3
+        26: invokeinterface #57,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        31: ifeq          142
+        34: aload_3
+        35: invokeinterface #61,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        40: checkcast     #10                 // class java/util/Map$Entry
+        43: astore        4
+        45: aload         4
+        47: invokeinterface #64,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        52: checkcast     #66                 // class net/minecraft/util/ResourceLocation
+        55: astore        5
+        57: aload_2
+        58: aload         5
+        60: invokevirtual #70                 // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+        63: invokevirtual #74                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+        66: astore        6
+        68: aload         6
+        70: invokevirtual #79                 // Method java/util/regex/Matcher.matches:()Z
+        73: ifeq          139
+        76: aload_0
+        77: getfield      #27                 // Field filter:Lcrafttweaker/api/item/IItemStack;
+        80: ifnull        130
+        83: aload_0
+        84: getfield      #27                 // Field filter:Lcrafttweaker/api/item/IItemStack;
+        87: aload         4
+        89: invokeinterface #82,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        94: checkcast     #84                 // class net/minecraft/item/crafting/IRecipe
+        97: invokeinterface #88,  1           // InterfaceMethod net/minecraft/item/crafting/IRecipe.func_77571_b:()Lnet/minecraft/item/ItemStack;
+       102: invokestatic  #94                 // Method crafttweaker/api/minecraft/CraftTweakerMC.getIItemStack:(Lnet/minecraft/item/ItemStack;)Lcrafttweaker/api/item/IItemStack;
+       105: invokeinterface #99,  2           // InterfaceMethod crafttweaker/api/item/IItemStack.matches:(Lcrafttweaker/api/item/IItemStack;)Z
+       110: ifeq          139
+       113: aload_1
+       114: aload         4
+       116: invokeinterface #64,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       121: invokeinterface #103,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       126: pop
+       127: goto          139
+       130: aload_1
+       131: aload         5
+       133: invokeinterface #103,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       138: pop
+       139: goto          25
+       142: aload_0
+       143: aload_1
+       144: invokespecial #107                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionBaseRemoveRecipes.removeRecipes:(Ljava/util/List;)V
+       147: return
+
+  public java.lang.String describe();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field regexCheck:Ljava/lang/String;
+         4: ifnull        82
+         7: aload_0
+         8: getfield      #27                 // Field filter:Lcrafttweaker/api/item/IItemStack;
+        11: ifnull        54
+        14: new           #122                // class java/lang/StringBuilder
+        17: dup
+        18: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+        21: ldc           #125                // String Removing all recipes matching this regex: \"
+        23: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: aload_0
+        27: getfield      #25                 // Field regexCheck:Ljava/lang/String;
+        30: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: ldc           #131                // String \", Matching filter:
+        35: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: aload_0
+        39: getfield      #27                 // Field filter:Lcrafttweaker/api/item/IItemStack;
+        42: invokeinterface #134,  1          // InterfaceMethod crafttweaker/api/item/IItemStack.getDisplayName:()Ljava/lang/String;
+        47: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        50: invokevirtual #135                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        53: areturn
+        54: new           #122                // class java/lang/StringBuilder
+        57: dup
+        58: invokespecial #123                // Method java/lang/StringBuilder."<init>":()V
+        61: ldc           #125                // String Removing all recipes matching this regex: \"
+        63: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        66: aload_0
+        67: getfield      #25                 // Field regexCheck:Ljava/lang/String;
+        70: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        73: ldc           #137                // String \"
+        75: invokevirtual #129                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        78: invokevirtual #135                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        81: areturn
+        82: ldc           #139                // String No regex String for the recipe to remove was given.
+        84: areturn
+}

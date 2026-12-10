@@ -1,0 +1,683 @@
+Compiled from "ChunkRenderDispatcher.java"
+public class bxm {
+  private static final org.apache.logging.log4j.Logger a;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  private static final java.util.concurrent.ThreadFactory b;
+    descriptor: Ljava/util/concurrent/ThreadFactory;
+
+  private final int c;
+    descriptor: I
+
+  private final java.util.List<java.lang.Thread> d;
+    descriptor: Ljava/util/List;
+
+  private final java.util.List<bxn> e;
+    descriptor: Ljava/util/List;
+
+  private final java.util.concurrent.PriorityBlockingQueue<bxl> f;
+    descriptor: Ljava/util/concurrent/PriorityBlockingQueue;
+
+  private final java.util.concurrent.BlockingQueue<bum> g;
+    descriptor: Ljava/util/concurrent/BlockingQueue;
+
+  private final bul h;
+    descriptor: Lbul;
+
+  private final bvg i;
+    descriptor: Lbvg;
+
+  private final java.util.Queue<bxm$a> j;
+    descriptor: Ljava/util/Queue;
+
+  private final bxn k;
+    descriptor: Lbxn;
+
+  public bxm();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: iconst_m1
+       2: invokespecial #44                 // Method "<init>":(I)V
+       5: return
+
+  public bxm(int);
+    descriptor: (I)V
+    Code:
+       0: aload_0
+       1: invokespecial #48                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #54                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+       8: putfield      #56                 // Field d:Ljava/util/List;
+      11: aload_0
+      12: invokestatic  #54                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      15: putfield      #58                 // Field e:Ljava/util/List;
+      18: aload_0
+      19: invokestatic  #64                 // Method com/google/common/collect/Queues.newPriorityBlockingQueue:()Ljava/util/concurrent/PriorityBlockingQueue;
+      22: putfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+      25: aload_0
+      26: new           #68                 // class bul
+      29: dup
+      30: invokespecial #69                 // Method bul."<init>":()V
+      33: putfield      #71                 // Field h:Lbul;
+      36: aload_0
+      37: new           #73                 // class bvg
+      40: dup
+      41: invokespecial #74                 // Method bvg."<init>":()V
+      44: putfield      #76                 // Field i:Lbvg;
+      47: aload_0
+      48: invokestatic  #80                 // Method com/google/common/collect/Queues.newPriorityQueue:()Ljava/util/PriorityQueue;
+      51: putfield      #82                 // Field j:Ljava/util/Queue;
+      54: iconst_1
+      55: invokestatic  #88                 // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+      58: invokevirtual #92                 // Method java/lang/Runtime.maxMemory:()J
+      61: l2d
+      62: ldc2_w        #93                 // double 0.3d
+      65: dmul
+      66: d2i
+      67: ldc           #95                 // int 10485760
+      69: idiv
+      70: invokestatic  #101                // Method java/lang/Math.max:(II)I
+      73: istore_2
+      74: iconst_1
+      75: invokestatic  #88                 // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+      78: invokevirtual #105                // Method java/lang/Runtime.availableProcessors:()I
+      81: iconst_1
+      82: iload_2
+      83: iconst_5
+      84: idiv
+      85: invokestatic  #110                // Method rk.a:(III)I
+      88: invokestatic  #101                // Method java/lang/Math.max:(II)I
+      91: istore_3
+      92: iload_1
+      93: ifge          106
+      96: iload_3
+      97: bipush        10
+      99: imul
+     100: iconst_1
+     101: iload_2
+     102: invokestatic  #110                // Method rk.a:(III)I
+     105: istore_1
+     106: aload_0
+     107: iload_1
+     108: putfield      #112                // Field c:I
+     111: iload_3
+     112: iconst_1
+     113: if_icmple     182
+     116: iconst_0
+     117: istore        4
+     119: iload         4
+     121: iload_3
+     122: if_icmpge     182
+     125: new           #114                // class bxn
+     128: dup
+     129: aload_0
+     130: invokespecial #117                // Method bxn."<init>":(Lbxm;)V
+     133: astore        5
+     135: getstatic     #119                // Field b:Ljava/util/concurrent/ThreadFactory;
+     138: aload         5
+     140: invokeinterface #125,  2          // InterfaceMethod java/util/concurrent/ThreadFactory.newThread:(Ljava/lang/Runnable;)Ljava/lang/Thread;
+     145: astore        6
+     147: aload         6
+     149: invokevirtual #130                // Method java/lang/Thread.start:()V
+     152: aload_0
+     153: getfield      #58                 // Field e:Ljava/util/List;
+     156: aload         5
+     158: invokeinterface #136,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     163: pop
+     164: aload_0
+     165: getfield      #56                 // Field d:Ljava/util/List;
+     168: aload         6
+     170: invokeinterface #136,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     175: pop
+     176: iinc          4, 1
+     179: goto          119
+     182: aload_0
+     183: aload_0
+     184: getfield      #112                // Field c:I
+     187: invokestatic  #140                // Method com/google/common/collect/Queues.newArrayBlockingQueue:(I)Ljava/util/concurrent/ArrayBlockingQueue;
+     190: putfield      #142                // Field g:Ljava/util/concurrent/BlockingQueue;
+     193: iconst_0
+     194: istore        4
+     196: iload         4
+     198: aload_0
+     199: getfield      #112                // Field c:I
+     202: if_icmpge     228
+     205: aload_0
+     206: getfield      #142                // Field g:Ljava/util/concurrent/BlockingQueue;
+     209: new           #144                // class bum
+     212: dup
+     213: invokespecial #145                // Method bum."<init>":()V
+     216: invokeinterface #148,  2          // InterfaceMethod java/util/concurrent/BlockingQueue.add:(Ljava/lang/Object;)Z
+     221: pop
+     222: iinc          4, 1
+     225: goto          196
+     228: aload_0
+     229: new           #114                // class bxn
+     232: dup
+     233: aload_0
+     234: new           #144                // class bum
+     237: dup
+     238: invokespecial #145                // Method bum."<init>":()V
+     241: invokespecial #151                // Method bxn."<init>":(Lbxm;Lbum;)V
+     244: putfield      #153                // Field k:Lbxn;
+     247: return
+
+  public java.lang.String a();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field d:Ljava/util/List;
+       4: invokeinterface #163,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       9: ifeq          37
+      12: ldc           #165                // String pC: %03d, single-threaded
+      14: iconst_1
+      15: anewarray     #4                  // class java/lang/Object
+      18: dup
+      19: iconst_0
+      20: aload_0
+      21: getfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+      24: invokevirtual #170                // Method java/util/concurrent/PriorityBlockingQueue.size:()I
+      27: invokestatic  #176                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      30: aastore
+      31: invokestatic  #182                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      34: goto          89
+      37: ldc           #184                // String pC: %03d, pU: %1d, aB: %1d
+      39: iconst_3
+      40: anewarray     #4                  // class java/lang/Object
+      43: dup
+      44: iconst_0
+      45: aload_0
+      46: getfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+      49: invokevirtual #170                // Method java/util/concurrent/PriorityBlockingQueue.size:()I
+      52: invokestatic  #176                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      55: aastore
+      56: dup
+      57: iconst_1
+      58: aload_0
+      59: getfield      #82                 // Field j:Ljava/util/Queue;
+      62: invokeinterface #187,  1          // InterfaceMethod java/util/Queue.size:()I
+      67: invokestatic  #176                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      70: aastore
+      71: dup
+      72: iconst_2
+      73: aload_0
+      74: getfield      #142                // Field g:Ljava/util/concurrent/BlockingQueue;
+      77: invokeinterface #188,  1          // InterfaceMethod java/util/concurrent/BlockingQueue.size:()I
+      82: invokestatic  #176                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      85: aastore
+      86: invokestatic  #182                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      89: areturn
+
+  public boolean a(long);
+    descriptor: (J)Z
+    Code:
+       0: iconst_0
+       1: istore_3
+       2: iconst_0
+       3: istore        4
+       5: aload_0
+       6: getfield      #56                 // Field d:Ljava/util/List;
+       9: invokeinterface #163,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      14: ifeq          61
+      17: aload_0
+      18: getfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+      21: invokevirtual #195                // Method java/util/concurrent/PriorityBlockingQueue.poll:()Ljava/lang/Object;
+      24: checkcast     #197                // class bxl
+      27: astore        5
+      29: aload         5
+      31: ifnull        61
+      34: aload_0
+      35: getfield      #153                // Field k:Lbxn;
+      38: aload         5
+      40: invokevirtual #200                // Method bxn.a:(Lbxl;)V
+      43: iconst_1
+      44: istore        4
+      46: goto          61
+      49: astore        6
+      51: getstatic     #202                // Field a:Lorg/apache/logging/log4j/Logger;
+      54: ldc           #204                // String Skipped task due to interrupt
+      56: invokeinterface #210,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+      61: aload_0
+      62: getfield      #82                 // Field j:Ljava/util/Queue;
+      65: dup
+      66: astore        5
+      68: monitorenter
+      69: aload_0
+      70: getfield      #82                 // Field j:Ljava/util/Queue;
+      73: invokeinterface #211,  1          // InterfaceMethod java/util/Queue.isEmpty:()Z
+      78: ifne          104
+      81: aload_0
+      82: getfield      #82                 // Field j:Ljava/util/Queue;
+      85: invokeinterface #212,  1          // InterfaceMethod java/util/Queue.poll:()Ljava/lang/Object;
+      90: checkcast     #7                  // class bxm$a
+      93: getfield      #215                // Field bxm$a.b:Lcom/google/common/util/concurrent/ListenableFutureTask;
+      96: invokevirtual #220                // Method com/google/common/util/concurrent/ListenableFutureTask.run:()V
+      99: iconst_1
+     100: istore        4
+     102: iconst_1
+     103: istore_3
+     104: aload         5
+     106: monitorexit
+     107: goto          118
+     110: astore        7
+     112: aload         5
+     114: monitorexit
+     115: aload         7
+     117: athrow
+     118: lload_1
+     119: lconst_0
+     120: lcmp
+     121: ifeq          137
+     124: iload         4
+     126: ifeq          137
+     129: lload_1
+     130: invokestatic  #227                // Method java/lang/System.nanoTime:()J
+     133: lcmp
+     134: ifge          2
+     137: iload_3
+     138: ireturn
+    Exception table:
+       from    to  target type
+          34    46    49   Class java/lang/InterruptedException
+          69   107   110   any
+         110   115   110   any
+
+  public boolean a(bxr);
+    descriptor: (Lbxr;)Z
+    Code:
+       0: aload_1
+       1: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+       4: invokevirtual #247                // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+       7: aload_1
+       8: invokevirtual #250                // Method bxr.d:()Lbxl;
+      11: astore_2
+      12: aload_2
+      13: new           #13                 // class bxm$1
+      16: dup
+      17: aload_0
+      18: aload_2
+      19: invokespecial #253                // Method bxm$1."<init>":(Lbxm;Lbxl;)V
+      22: invokevirtual #256                // Method bxl.a:(Ljava/lang/Runnable;)V
+      25: aload_0
+      26: getfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+      29: aload_2
+      30: invokevirtual #259                // Method java/util/concurrent/PriorityBlockingQueue.offer:(Ljava/lang/Object;)Z
+      33: istore_3
+      34: iload_3
+      35: ifne          42
+      38: aload_2
+      39: invokevirtual #261                // Method bxl.e:()V
+      42: iload_3
+      43: istore        4
+      45: aload_1
+      46: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+      49: invokevirtual #264                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+      52: iload         4
+      54: ireturn
+      55: astore        5
+      57: aload_1
+      58: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+      61: invokevirtual #264                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+      64: aload         5
+      66: athrow
+    Exception table:
+       from    to  target type
+           7    45    55   any
+          55    57    55   any
+
+  public boolean b(bxr);
+    descriptor: (Lbxr;)Z
+    Code:
+       0: aload_1
+       1: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+       4: invokevirtual #247                // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+       7: aload_1
+       8: invokevirtual #250                // Method bxr.d:()Lbxl;
+      11: astore_2
+      12: aload_0
+      13: getfield      #153                // Field k:Lbxn;
+      16: aload_2
+      17: invokevirtual #200                // Method bxn.a:(Lbxl;)V
+      20: goto          24
+      23: astore_3
+      24: iconst_1
+      25: istore_3
+      26: aload_1
+      27: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+      30: invokevirtual #264                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+      33: iload_3
+      34: ireturn
+      35: astore        4
+      37: aload_1
+      38: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+      41: invokevirtual #264                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+      44: aload         4
+      46: athrow
+    Exception table:
+       from    to  target type
+          12    20    23   Class java/lang/InterruptedException
+           7    26    35   any
+          35    37    35   any
+
+  public void b();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokevirtual #267                // Method e:()V
+       4: invokestatic  #54                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+       7: astore_1
+       8: aload_1
+       9: invokeinterface #268,  1          // InterfaceMethod java/util/List.size:()I
+      14: aload_0
+      15: getfield      #112                // Field c:I
+      18: if_icmpeq     47
+      21: aload_0
+      22: ldc2_w        #269                // long 9223372036854775807l
+      25: invokevirtual #272                // Method a:(J)Z
+      28: pop
+      29: aload_1
+      30: aload_0
+      31: invokevirtual #275                // Method c:()Lbum;
+      34: invokeinterface #136,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      39: pop
+      40: goto          8
+      43: astore_2
+      44: goto          8
+      47: aload_0
+      48: getfield      #142                // Field g:Ljava/util/concurrent/BlockingQueue;
+      51: aload_1
+      52: invokeinterface #279,  2          // InterfaceMethod java/util/concurrent/BlockingQueue.addAll:(Ljava/util/Collection;)Z
+      57: pop
+      58: return
+    Exception table:
+       from    to  target type
+          29    40    43   Class java/lang/InterruptedException
+
+  public void a(bum);
+    descriptor: (Lbum;)V
+    Code:
+       0: aload_0
+       1: getfield      #142                // Field g:Ljava/util/concurrent/BlockingQueue;
+       4: aload_1
+       5: invokeinterface #148,  2          // InterfaceMethod java/util/concurrent/BlockingQueue.add:(Ljava/lang/Object;)Z
+      10: pop
+      11: return
+
+  public bum c() throws java.lang.InterruptedException;
+    descriptor: ()Lbum;
+    Code:
+       0: aload_0
+       1: getfield      #142                // Field g:Ljava/util/concurrent/BlockingQueue;
+       4: invokeinterface #287,  1          // InterfaceMethod java/util/concurrent/BlockingQueue.take:()Ljava/lang/Object;
+       9: checkcast     #144                // class bum
+      12: areturn
+
+  public bxl d() throws java.lang.InterruptedException;
+    descriptor: ()Lbxl;
+    Code:
+       0: aload_0
+       1: getfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+       4: invokevirtual #288                // Method java/util/concurrent/PriorityBlockingQueue.take:()Ljava/lang/Object;
+       7: checkcast     #197                // class bxl
+      10: areturn
+
+  public boolean c(bxr);
+    descriptor: (Lbxr;)Z
+    Code:
+       0: aload_1
+       1: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+       4: invokevirtual #247                // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+       7: aload_1
+       8: invokevirtual #290                // Method bxr.e:()Lbxl;
+      11: astore_2
+      12: aload_2
+      13: ifnull        47
+      16: aload_2
+      17: new           #11                 // class bxm$2
+      20: dup
+      21: aload_0
+      22: aload_2
+      23: invokespecial #291                // Method bxm$2."<init>":(Lbxm;Lbxl;)V
+      26: invokevirtual #256                // Method bxl.a:(Ljava/lang/Runnable;)V
+      29: aload_0
+      30: getfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+      33: aload_2
+      34: invokevirtual #259                // Method java/util/concurrent/PriorityBlockingQueue.offer:(Ljava/lang/Object;)Z
+      37: istore_3
+      38: aload_1
+      39: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+      42: invokevirtual #264                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+      45: iload_3
+      46: ireturn
+      47: iconst_1
+      48: istore_3
+      49: aload_1
+      50: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+      53: invokevirtual #264                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+      56: iload_3
+      57: ireturn
+      58: astore        4
+      60: aload_1
+      61: invokevirtual #242                // Method bxr.c:()Ljava/util/concurrent/locks/ReentrantLock;
+      64: invokevirtual #264                // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+      67: aload         4
+      69: athrow
+    Exception table:
+       from    to  target type
+           7    38    58   any
+          47    49    58   any
+          58    60    58   any
+
+  public com.google.common.util.concurrent.ListenableFuture<java.lang.Object> a(amm, buk, bxr, bxo, double);
+    descriptor: (Lamm;Lbuk;Lbxr;Lbxo;D)Lcom/google/common/util/concurrent/ListenableFuture;
+    Code:
+       0: invokestatic  #299                // Method bib.z:()Lbib;
+       3: invokevirtual #302                // Method bib.aF:()Z
+       6: ifeq          59
+       9: invokestatic  #306                // Method cii.f:()Z
+      12: ifeq          31
+      15: aload_0
+      16: aload_2
+      17: aload_3
+      18: aload_1
+      19: invokevirtual #311                // Method amm.ordinal:()I
+      22: invokevirtual #314                // Method bxr.b:(I)Lcdz;
+      25: invokevirtual #317                // Method a:(Lbuk;Lcdz;)V
+      28: goto          47
+      31: aload_0
+      32: aload_2
+      33: aload_3
+      34: checkcast     #319                // class bxq
+      37: aload_1
+      38: aload         4
+      40: invokevirtual #322                // Method bxq.a:(Lamm;Lbxo;)I
+      43: aload_3
+      44: invokevirtual #325                // Method a:(Lbuk;ILbxr;)V
+      47: aload_2
+      48: dconst_0
+      49: dconst_0
+      50: dconst_0
+      51: invokevirtual #330                // Method buk.c:(DDD)V
+      54: aconst_null
+      55: invokestatic  #336                // Method com/google/common/util/concurrent/Futures.immediateFuture:(Ljava/lang/Object;)Lcom/google/common/util/concurrent/ListenableFuture;
+      58: areturn
+      59: new           #9                  // class bxm$3
+      62: dup
+      63: aload_0
+      64: aload_1
+      65: aload_2
+      66: aload_3
+      67: aload         4
+      69: dload         5
+      71: invokespecial #339                // Method bxm$3."<init>":(Lbxm;Lamm;Lbuk;Lbxr;Lbxo;D)V
+      74: aconst_null
+      75: invokestatic  #343                // Method com/google/common/util/concurrent/ListenableFutureTask.create:(Ljava/lang/Runnable;Ljava/lang/Object;)Lcom/google/common/util/concurrent/ListenableFutureTask;
+      78: astore        7
+      80: aload_0
+      81: getfield      #82                 // Field j:Ljava/util/Queue;
+      84: dup
+      85: astore        8
+      87: monitorenter
+      88: aload_0
+      89: getfield      #82                 // Field j:Ljava/util/Queue;
+      92: new           #7                  // class bxm$a
+      95: dup
+      96: aload_0
+      97: aload         7
+      99: dload         5
+     101: invokespecial #346                // Method bxm$a."<init>":(Lbxm;Lcom/google/common/util/concurrent/ListenableFutureTask;D)V
+     104: invokeinterface #347,  2          // InterfaceMethod java/util/Queue.add:(Ljava/lang/Object;)Z
+     109: pop
+     110: aload         7
+     112: aload         8
+     114: monitorexit
+     115: areturn
+     116: astore        9
+     118: aload         8
+     120: monitorexit
+     121: aload         9
+     123: athrow
+    Exception table:
+       from    to  target type
+          88   115   116   any
+         116   121   116   any
+
+  private void a(buk, int, bxr);
+    descriptor: (Lbuk;ILbxr;)V
+    Code:
+       0: iload_2
+       1: sipush        4864
+       4: invokestatic  #365                // Method bus.f:(II)V
+       7: invokestatic  #368                // Method bus.G:()V
+      10: aload_3
+      11: invokevirtual #370                // Method bxr.g:()V
+      14: aload_0
+      15: getfield      #71                 // Field h:Lbul;
+      18: aload_1
+      19: invokevirtual #373                // Method bul.a:(Lbuk;)V
+      22: invokestatic  #376                // Method bus.H:()V
+      25: invokestatic  #379                // Method bus.K:()V
+      28: return
+
+  private void a(buk, cdz);
+    descriptor: (Lbuk;Lcdz;)V
+    Code:
+       0: aload_0
+       1: getfield      #76                 // Field i:Lbvg;
+       4: aload_2
+       5: invokevirtual #383                // Method bvg.a:(Lcdz;)V
+       8: aload_0
+       9: getfield      #76                 // Field i:Lbvg;
+      12: aload_1
+      13: invokevirtual #384                // Method bvg.a:(Lbuk;)V
+      16: return
+
+  public void e();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+       4: invokevirtual #388                // Method java/util/concurrent/PriorityBlockingQueue.isEmpty:()Z
+       7: ifne          32
+      10: aload_0
+      11: getfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+      14: invokevirtual #195                // Method java/util/concurrent/PriorityBlockingQueue.poll:()Ljava/lang/Object;
+      17: checkcast     #197                // class bxl
+      20: astore_1
+      21: aload_1
+      22: ifnull        29
+      25: aload_1
+      26: invokevirtual #261                // Method bxl.e:()V
+      29: goto          0
+      32: return
+
+  public boolean f();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #66                 // Field f:Ljava/util/concurrent/PriorityBlockingQueue;
+       4: invokevirtual #388                // Method java/util/concurrent/PriorityBlockingQueue.isEmpty:()Z
+       7: ifeq          26
+      10: aload_0
+      11: getfield      #82                 // Field j:Ljava/util/Queue;
+      14: invokeinterface #211,  1          // InterfaceMethod java/util/Queue.isEmpty:()Z
+      19: ifeq          26
+      22: iconst_1
+      23: goto          27
+      26: iconst_0
+      27: ireturn
+
+  public void g();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokevirtual #267                // Method e:()V
+       4: aload_0
+       5: getfield      #58                 // Field e:Ljava/util/List;
+       8: invokeinterface #392,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      13: astore_1
+      14: aload_1
+      15: invokeinterface #397,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      20: ifeq          40
+      23: aload_1
+      24: invokeinterface #400,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      29: checkcast     #114                // class bxn
+      32: astore_2
+      33: aload_2
+      34: invokevirtual #402                // Method bxn.a:()V
+      37: goto          14
+      40: aload_0
+      41: getfield      #56                 // Field d:Ljava/util/List;
+      44: invokeinterface #392,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      49: astore_1
+      50: aload_1
+      51: invokeinterface #397,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      56: ifeq          96
+      59: aload_1
+      60: invokeinterface #400,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      65: checkcast     #127                // class java/lang/Thread
+      68: astore_2
+      69: aload_2
+      70: invokevirtual #405                // Method java/lang/Thread.interrupt:()V
+      73: aload_2
+      74: invokevirtual #408                // Method java/lang/Thread.join:()V
+      77: goto          93
+      80: astore_3
+      81: getstatic     #202                // Field a:Lorg/apache/logging/log4j/Logger;
+      84: ldc_w         #410                // String Interrupted whilst waiting for worker to die
+      87: aload_3
+      88: invokeinterface #413,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      93: goto          50
+      96: aload_0
+      97: getfield      #142                // Field g:Ljava/util/concurrent/BlockingQueue;
+     100: invokeinterface #416,  1          // InterfaceMethod java/util/concurrent/BlockingQueue.clear:()V
+     105: return
+    Exception table:
+       from    to  target type
+          69    77    80   Class java/lang/InterruptedException
+
+  public boolean h();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #142                // Field g:Ljava/util/concurrent/BlockingQueue;
+       4: invokeinterface #417,  1          // InterfaceMethod java/util/concurrent/BlockingQueue.isEmpty:()Z
+       9: ireturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: invokestatic  #424                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: putstatic     #202                // Field a:Lorg/apache/logging/log4j/Logger;
+       6: new           #426                // class com/google/common/util/concurrent/ThreadFactoryBuilder
+       9: dup
+      10: invokespecial #427                // Method com/google/common/util/concurrent/ThreadFactoryBuilder."<init>":()V
+      13: ldc_w         #429                // String Chunk Batcher %d
+      16: invokevirtual #433                // Method com/google/common/util/concurrent/ThreadFactoryBuilder.setNameFormat:(Ljava/lang/String;)Lcom/google/common/util/concurrent/ThreadFactoryBuilder;
+      19: iconst_1
+      20: invokevirtual #437                // Method com/google/common/util/concurrent/ThreadFactoryBuilder.setDaemon:(Z)Lcom/google/common/util/concurrent/ThreadFactoryBuilder;
+      23: invokevirtual #441                // Method com/google/common/util/concurrent/ThreadFactoryBuilder.build:()Ljava/util/concurrent/ThreadFactory;
+      26: putstatic     #119                // Field b:Ljava/util/concurrent/ThreadFactory;
+      29: return
+}

@@ -1,0 +1,87 @@
+Compiled from "SourceFile"
+public class bia {
+  public static synchronized int a(int);
+    descriptor: (I)I
+    Code:
+       0: iload_0
+       1: invokestatic  #12                 // Method bus.t:(I)I
+       4: istore_1
+       5: iload_1
+       6: ifne          70
+       9: invokestatic  #16                 // Method bus.L:()I
+      12: istore_2
+      13: ldc           #18                 // String No error code reported
+      15: astore_3
+      16: iload_2
+      17: ifeq          25
+      20: iload_2
+      21: invokestatic  #24                 // Method org/lwjgl/util/glu/GLU.gluErrorString:(I)Ljava/lang/String;
+      24: astore_3
+      25: new           #28                 // class java/lang/IllegalStateException
+      28: dup
+      29: new           #30                 // class java/lang/StringBuilder
+      32: dup
+      33: invokespecial #34                 // Method java/lang/StringBuilder."<init>":()V
+      36: ldc           #36                 // String glGenLists returned an ID of 0 for a count of
+      38: invokevirtual #40                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      41: iload_0
+      42: invokevirtual #43                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      45: ldc           #45                 // String , GL error (
+      47: invokevirtual #40                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      50: iload_2
+      51: invokevirtual #43                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      54: ldc           #47                 // String ):
+      56: invokevirtual #40                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      59: aload_3
+      60: invokevirtual #40                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      63: invokevirtual #51                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      66: invokespecial #54                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      69: athrow
+      70: iload_1
+      71: ireturn
+
+  public static synchronized void a(int, int);
+    descriptor: (II)V
+    Code:
+       0: iload_0
+       1: iload_1
+       2: invokestatic  #61                 // Method bus.e:(II)V
+       5: return
+
+  public static synchronized void b(int);
+    descriptor: (I)V
+    Code:
+       0: iload_0
+       1: iconst_1
+       2: invokestatic  #65                 // Method a:(II)V
+       5: return
+
+  public static synchronized java.nio.ByteBuffer c(int);
+    descriptor: (I)Ljava/nio/ByteBuffer;
+    Code:
+       0: iload_0
+       1: invokestatic  #72                 // Method java/nio/ByteBuffer.allocateDirect:(I)Ljava/nio/ByteBuffer;
+       4: invokestatic  #78                 // Method java/nio/ByteOrder.nativeOrder:()Ljava/nio/ByteOrder;
+       7: invokevirtual #82                 // Method java/nio/ByteBuffer.order:(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+      10: areturn
+
+  public static java.nio.IntBuffer f(int);
+    descriptor: (I)Ljava/nio/IntBuffer;
+    Code:
+       0: iload_0
+       1: iconst_2
+       2: ishl
+       3: invokestatic  #86                 // Method c:(I)Ljava/nio/ByteBuffer;
+       6: invokevirtual #90                 // Method java/nio/ByteBuffer.asIntBuffer:()Ljava/nio/IntBuffer;
+       9: areturn
+
+  public static java.nio.FloatBuffer h(int);
+    descriptor: (I)Ljava/nio/FloatBuffer;
+    Code:
+       0: iload_0
+       1: iconst_2
+       2: ishl
+       3: invokestatic  #86                 // Method c:(I)Ljava/nio/ByteBuffer;
+       6: invokevirtual #96                 // Method java/nio/ByteBuffer.asFloatBuffer:()Ljava/nio/FloatBuffer;
+       9: areturn
+}

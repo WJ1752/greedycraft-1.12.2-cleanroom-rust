@@ -1,0 +1,387 @@
+Compiled from "MixinWorldClient.java"
+public abstract class mods.Hileb.optirefine.mixin.defaults.minecraft.client.multiplayer.MixinWorldClient extends net.minecraft.world.World {
+  private net.minecraft.client.Minecraft field_73037_M;
+    descriptor: Lnet/minecraft/client/Minecraft;
+
+  private int field_184158_M;
+    descriptor: I
+
+  private int playerChunkX;
+    descriptor: I
+
+  private int playerChunkY;
+    descriptor: I
+
+  private boolean playerUpdate;
+    descriptor: Z
+
+  protected mods.Hileb.optirefine.mixin.defaults.minecraft.client.multiplayer.MixinWorldClient(net.minecraft.world.storage.ISaveHandler, net.minecraft.world.storage.WorldInfo, net.minecraft.world.WorldProvider, net.minecraft.profiler.Profiler, boolean);
+    descriptor: (Lnet/minecraft/world/storage/ISaveHandler;Lnet/minecraft/world/storage/WorldInfo;Lnet/minecraft/world/WorldProvider;Lnet/minecraft/profiler/Profiler;Z)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: iload         5
+       8: invokespecial #23                 // Method net/minecraft/world/World."<init>":(Lnet/minecraft/world/storage/ISaveHandler;Lnet/minecraft/world/storage/WorldInfo;Lnet/minecraft/world/WorldProvider;Lnet/minecraft/profiler/Profiler;Z)V
+      11: return
+
+  public void optiRefine$installCustomGuiPlayerController(net.minecraft.client.network.NetHandlerPlayClient, net.minecraft.world.WorldSettings, int, net.minecraft.world.EnumDifficulty, net.minecraft.profiler.Profiler, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    descriptor: (Lnet/minecraft/client/network/NetHandlerPlayClient;Lnet/minecraft/world/WorldSettings;ILnet/minecraft/world/EnumDifficulty;Lnet/minecraft/profiler/Profiler;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    Code:
+       0: aload_0
+       1: getfield      #43                 // Field field_73037_M:Lnet/minecraft/client/Minecraft;
+       4: getfield      #49                 // Field net/minecraft/client/Minecraft.field_71442_b:Lnet/minecraft/client/multiplayer/PlayerControllerMP;
+       7: ifnull        57
+      10: aload_0
+      11: getfield      #43                 // Field field_73037_M:Lnet/minecraft/client/Minecraft;
+      14: getfield      #49                 // Field net/minecraft/client/Minecraft.field_71442_b:Lnet/minecraft/client/multiplayer/PlayerControllerMP;
+      17: invokevirtual #55                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      20: ldc           #57                 // class net/minecraft/client/multiplayer/PlayerControllerMP
+      22: if_acmpne     57
+      25: aload_0
+      26: getfield      #43                 // Field field_73037_M:Lnet/minecraft/client/Minecraft;
+      29: new           #59                 // class net/optifine/override/PlayerControllerOF
+      32: dup
+      33: aload_0
+      34: getfield      #43                 // Field field_73037_M:Lnet/minecraft/client/Minecraft;
+      37: aload_1
+      38: invokespecial #62                 // Method net/optifine/override/PlayerControllerOF."<init>":(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/network/NetHandlerPlayClient;)V
+      41: putfield      #49                 // Field net/minecraft/client/Minecraft.field_71442_b:Lnet/minecraft/client/multiplayer/PlayerControllerMP;
+      44: aload_0
+      45: getfield      #43                 // Field field_73037_M:Lnet/minecraft/client/Minecraft;
+      48: getfield      #49                 // Field net/minecraft/client/Minecraft.field_71442_b:Lnet/minecraft/client/multiplayer/PlayerControllerMP;
+      51: checkcast     #59                 // class net/optifine/override/PlayerControllerOF
+      54: invokestatic  #68                 // Method net/optifine/CustomGuis.setPlayerControllerOF:(Lnet/optifine/override/PlayerControllerOF;)V
+      57: return
+
+  public void optiRefine$refreshVisibleChunksAfterPlayerMovement(com.llamalad7.mixinextras.injector.wrapoperation.Operation<java.lang.Void>);
+    descriptor: (Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V
+    Code:
+       0: aload_0
+       1: getfield      #43                 // Field field_73037_M:Lnet/minecraft/client/Minecraft;
+       4: getfield      #86                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+       7: getfield      #92                 // Field net/minecraft/client/entity/EntityPlayerSP.field_70165_t:D
+      10: ldc2_w        #93                 // double 16.0d
+      13: ddiv
+      14: invokestatic  #100                // Method net/minecraft/util/math/MathHelper.func_76128_c:(D)I
+      17: istore_2
+      18: aload_0
+      19: getfield      #43                 // Field field_73037_M:Lnet/minecraft/client/Minecraft;
+      22: getfield      #86                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+      25: getfield      #103                // Field net/minecraft/client/entity/EntityPlayerSP.field_70161_v:D
+      28: ldc2_w        #93                 // double 16.0d
+      31: ddiv
+      32: invokestatic  #100                // Method net/minecraft/util/math/MathHelper.func_76128_c:(D)I
+      35: istore_3
+      36: iload_2
+      37: aload_0
+      38: getfield      #105                // Field playerChunkX:I
+      41: if_icmpne     52
+      44: iload_3
+      45: aload_0
+      46: getfield      #107                // Field playerChunkY:I
+      49: if_icmpeq     73
+      52: aload_0
+      53: iload_2
+      54: putfield      #105                // Field playerChunkX:I
+      57: aload_0
+      58: iload_3
+      59: putfield      #107                // Field playerChunkY:I
+      62: aload_1
+      63: iconst_0
+      64: anewarray     #51                 // class java/lang/Object
+      67: invokeinterface #113,  2          // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+      72: pop
+      73: return
+
+  public void optiRefine$playMoodSoundAndCheckLight(int, int, net.minecraft.world.chunk.Chunk, com.llamalad7.mixinextras.injector.wrapoperation.Operation<java.lang.Void>);
+    descriptor: (IILnet/minecraft/world/chunk/Chunk;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: aload_3
+       4: invokespecial #126                // Method net/minecraft/world/World.func_147467_a:(IILnet/minecraft/world/chunk/Chunk;)V
+       7: aload_0
+       8: getfield      #128                // Field field_184158_M:I
+      11: ifne          350
+      14: aload_0
+      15: getfield      #43                 // Field field_73037_M:Lnet/minecraft/client/Minecraft;
+      18: getfield      #86                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+      21: astore        5
+      23: aload         5
+      25: ifnonnull     29
+      28: return
+      29: aload         5
+      31: getfield      #131                // Field net/minecraft/client/entity/EntityPlayerSP.field_70176_ah:I
+      34: aload_3
+      35: getfield      #136                // Field net/minecraft/world/chunk/Chunk.field_76635_g:I
+      38: isub
+      39: invokestatic  #142                // Method java/lang/Math.abs:(I)I
+      42: iconst_1
+      43: if_icmpgt     63
+      46: aload         5
+      48: getfield      #145                // Field net/minecraft/client/entity/EntityPlayerSP.field_70164_aj:I
+      51: aload_3
+      52: getfield      #148                // Field net/minecraft/world/chunk/Chunk.field_76647_h:I
+      55: isub
+      56: invokestatic  #142                // Method java/lang/Math.abs:(I)I
+      59: iconst_1
+      60: if_icmple     64
+      63: return
+      64: aload_0
+      65: aload_0
+      66: getfield      #151                // Field field_73005_l:I
+      69: iconst_3
+      70: imul
+      71: ldc           #152                // int 1013904223
+      73: iadd
+      74: putfield      #151                // Field field_73005_l:I
+      77: aload_0
+      78: getfield      #151                // Field field_73005_l:I
+      81: iconst_2
+      82: ishr
+      83: istore        6
+      85: iload         6
+      87: bipush        15
+      89: iand
+      90: istore        7
+      92: iload         6
+      94: bipush        8
+      96: ishr
+      97: bipush        15
+      99: iand
+     100: istore        8
+     102: iload         6
+     104: bipush        16
+     106: ishr
+     107: sipush        255
+     110: iand
+     111: istore        9
+     113: iload         9
+     115: iconst_2
+     116: idiv
+     117: istore        9
+     119: aload         5
+     121: getfield      #155                // Field net/minecraft/client/entity/EntityPlayerSP.field_70163_u:D
+     124: ldc2_w        #156                // double 160.0d
+     127: dcmpl
+     128: ifle          140
+     131: iinc_w        9, 128
+     137: goto          155
+     140: aload         5
+     142: getfield      #155                // Field net/minecraft/client/entity/EntityPlayerSP.field_70163_u:D
+     145: ldc2_w        #158                // double 96.0d
+     148: dcmpl
+     149: ifle          155
+     152: iinc          9, 64
+     155: new           #161                // class net/minecraft/util/math/BlockPos
+     158: dup
+     159: iload         7
+     161: iload_1
+     162: iadd
+     163: iload         9
+     165: iload         8
+     167: iload_2
+     168: iadd
+     169: invokespecial #164                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+     172: astore        10
+     174: aload_3
+     175: aload         10
+     177: invokevirtual #168                // Method net/minecraft/world/chunk/Chunk.func_177435_g:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+     180: astore        11
+     182: iload         7
+     184: iload_1
+     185: iadd
+     186: istore        7
+     188: iload         8
+     190: iload_2
+     191: iadd
+     192: istore        8
+     194: aload         5
+     196: iload         7
+     198: i2d
+     199: ldc2_w        #169                // double 0.5d
+     202: dadd
+     203: iload         9
+     205: i2d
+     206: ldc2_w        #169                // double 0.5d
+     209: dadd
+     210: iload         8
+     212: i2d
+     213: ldc2_w        #169                // double 0.5d
+     216: dadd
+     217: invokevirtual #174                // Method net/minecraft/client/entity/EntityPlayerSP.func_70092_e:(DDD)D
+     220: dstore        12
+     222: dload         12
+     224: ldc2_w        #175                // double 4.0d
+     227: dcmpg
+     228: ifge          232
+     231: return
+     232: dload         12
+     234: ldc2_w        #179                // double 255.0d
+     237: dcmpl
+     238: ifle          242
+     241: return
+     242: aload         11
+     244: invokeinterface #184,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_185904_a:()Lnet/minecraft/block/material/Material;
+     249: getstatic     #190                // Field net/minecraft/block/material/Material.field_151579_a:Lnet/minecraft/block/material/Material;
+     252: if_acmpne     350
+     255: aload_0
+     256: aload         10
+     258: invokevirtual #194                // Method func_175699_k:(Lnet/minecraft/util/math/BlockPos;)I
+     261: aload_0
+     262: getfield      #198                // Field field_73012_v:Ljava/util/Random;
+     265: bipush        8
+     267: invokevirtual #203                // Method java/util/Random.nextInt:(I)I
+     270: if_icmpgt     350
+     273: aload_0
+     274: getstatic     #209                // Field net/minecraft/world/EnumSkyBlock.SKY:Lnet/minecraft/world/EnumSkyBlock;
+     277: aload         10
+     279: invokevirtual #213                // Method func_175642_b:(Lnet/minecraft/world/EnumSkyBlock;Lnet/minecraft/util/math/BlockPos;)I
+     282: ifgt          350
+     285: aload_0
+     286: iload         7
+     288: i2d
+     289: ldc2_w        #169                // double 0.5d
+     292: dadd
+     293: iload         9
+     295: i2d
+     296: ldc2_w        #169                // double 0.5d
+     299: dadd
+     300: iload         8
+     302: i2d
+     303: ldc2_w        #169                // double 0.5d
+     306: dadd
+     307: getstatic     #219                // Field net/minecraft/init/SoundEvents.field_187674_a:Lnet/minecraft/util/SoundEvent;
+     310: getstatic     #225                // Field net/minecraft/util/SoundCategory.AMBIENT:Lnet/minecraft/util/SoundCategory;
+     313: ldc           #226                // float 0.7f
+     315: ldc           #227                // float 0.8f
+     317: aload_0
+     318: getfield      #198                // Field field_73012_v:Ljava/util/Random;
+     321: invokevirtual #231                // Method java/util/Random.nextFloat:()F
+     324: ldc           #232                // float 0.2f
+     326: fmul
+     327: fadd
+     328: iconst_0
+     329: invokevirtual #236                // Method func_184134_a:(DDDLnet/minecraft/util/SoundEvent;Lnet/minecraft/util/SoundCategory;FFZ)V
+     332: aload_0
+     333: aload_0
+     334: getfield      #198                // Field field_73012_v:Ljava/util/Random;
+     337: sipush        12000
+     340: invokevirtual #203                // Method java/util/Random.nextInt:(I)I
+     343: sipush        6000
+     346: iadd
+     347: putfield      #128                // Field field_184158_M:I
+     350: return
+
+  public net.minecraft.item.ItemStack optiRefine$getHeldItemForBarrier(net.minecraft.client.entity.EntityPlayerSP);
+    descriptor: (Lnet/minecraft/client/entity/EntityPlayerSP;)Lnet/minecraft/item/ItemStack;
+    Code:
+       0: aload_1
+       1: invokevirtual #261                // Method net/minecraft/client/entity/EntityPlayerSP.func_184614_ca:()Lnet/minecraft/item/ItemStack;
+       4: astore_2
+       5: aload_2
+       6: ifnull        22
+       9: aload_2
+      10: invokevirtual #267                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      13: invokestatic  #273                // Method net/minecraft/block/Block.func_149634_a:(Lnet/minecraft/item/Item;)Lnet/minecraft/block/Block;
+      16: getstatic     #279                // Field net/minecraft/init/Blocks.field_180401_cv:Lnet/minecraft/block/Block;
+      19: if_acmpeq     27
+      22: aload_1
+      23: invokevirtual #282                // Method net/minecraft/client/entity/EntityPlayerSP.func_184592_cb:()Lnet/minecraft/item/ItemStack;
+      26: areturn
+      27: aload_2
+      28: areturn
+
+  public int func_175626_b(net.minecraft.util.math.BlockPos, int);
+    descriptor: (Lnet/minecraft/util/math/BlockPos;I)I
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #290                // Method net/minecraft/world/World.func_175626_b:(Lnet/minecraft/util/math/BlockPos;I)I
+       6: istore_3
+       7: invokestatic  #296                // Method mods/Hileb/optirefine/optifine/Config.isDynamicLights:()Z
+      10: ifeq          19
+      13: aload_1
+      14: iload_3
+      15: invokestatic  #301                // Method net/optifine/DynamicLights.getCombinedLight:(Lnet/minecraft/util/math/BlockPos;I)I
+      18: istore_3
+      19: iload_3
+      20: ireturn
+
+  public boolean func_180501_a(net.minecraft.util.math.BlockPos, net.minecraft.block.state.IBlockState, int);
+    descriptor: (Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z
+    Code:
+       0: aload_0
+       1: getfield      #308                // Field playerUpdate:Z
+       4: istore        4
+       6: aload_0
+       7: aload_0
+       8: invokevirtual #311                // Method isPlayerActing:()Z
+      11: putfield      #308                // Field playerUpdate:Z
+      14: aload_0
+      15: aload_1
+      16: aload_2
+      17: iload_3
+      18: invokespecial #313                // Method net/minecraft/world/World.func_180501_a:(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z
+      21: istore        5
+      23: aload_0
+      24: iload         4
+      26: putfield      #308                // Field playerUpdate:Z
+      29: iload         5
+      31: ireturn
+      32: astore        6
+      34: aload_0
+      35: iload         4
+      37: putfield      #308                // Field playerUpdate:Z
+      40: aload         6
+      42: athrow
+    Exception table:
+       from    to  target type
+          14    23    32   any
+          32    34    32   any
+
+  private boolean isPlayerActing();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #43                 // Field field_73037_M:Lnet/minecraft/client/Minecraft;
+       4: getfield      #49                 // Field net/minecraft/client/Minecraft.field_71442_b:Lnet/minecraft/client/multiplayer/PlayerControllerMP;
+       7: astore_2
+       8: aload_2
+       9: instanceof    #59                 // class net/optifine/override/PlayerControllerOF
+      12: ifeq          25
+      15: aload_2
+      16: checkcast     #59                 // class net/optifine/override/PlayerControllerOF
+      19: astore_1
+      20: aload_1
+      21: invokevirtual #321                // Method net/optifine/override/PlayerControllerOF.isActing:()Z
+      24: ireturn
+      25: iconst_0
+      26: ireturn
+
+  public boolean isPlayerUpdate();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #308                // Field playerUpdate:Z
+       4: ireturn
+
+  private void optiRefine$initializeChunkRefreshState(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    descriptor: (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    Code:
+       0: aload_0
+       1: ldc_w         #328                // int -2147483648
+       4: putfield      #105                // Field playerChunkX:I
+       7: aload_0
+       8: ldc_w         #328                // int -2147483648
+      11: putfield      #107                // Field playerChunkY:I
+      14: aload_0
+      15: iconst_0
+      16: putfield      #308                // Field playerUpdate:Z
+      19: return
+}

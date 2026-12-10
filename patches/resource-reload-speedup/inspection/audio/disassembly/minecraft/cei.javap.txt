@@ -1,0 +1,254 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: cei
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class cei implements cep {
+  private static final org.apache.logging.log4j.Logger b;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  protected final java.util.List<cer> a;
+    descriptor: Ljava/util/List;
+
+  private final cfg c;
+    descriptor: Lcfg;
+
+  public cei(cfg);
+    descriptor: (Lcfg;)V
+    Code:
+       0: aload_0
+       1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #27                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+       8: putfield      #29                 // Field a:Ljava/util/List;
+      11: aload_0
+      12: aload_1
+      13: putfield      #31                 // Field c:Lcfg;
+      16: return
+
+  public void a(cer);
+    descriptor: (Lcer;)V
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field a:Ljava/util/List;
+       4: aload_1
+       5: invokeinterface #41,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      10: pop
+      11: return
+
+  public java.util.Set<java.lang.String> a();
+    descriptor: ()Ljava/util/Set;
+    Code:
+       0: invokestatic  #48                 // Method java/util/Collections.emptySet:()Ljava/util/Set;
+       3: areturn
+
+  public ceo a(nf) throws java.io.IOException;
+    descriptor: (Lnf;)Lceo;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #55                 // Method d:(Lnf;)V
+       5: aconst_null
+       6: astore_2
+       7: aload_1
+       8: invokestatic  #58                 // Method c:(Lnf;)Lnf;
+      11: astore_3
+      12: aload_0
+      13: getfield      #29                 // Field a:Ljava/util/List;
+      16: invokeinterface #62,  1           // InterfaceMethod java/util/List.size:()I
+      21: iconst_1
+      22: isub
+      23: istore        4
+      25: iload         4
+      27: iflt          125
+      30: aload_0
+      31: getfield      #29                 // Field a:Ljava/util/List;
+      34: iload         4
+      36: invokeinterface #70,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      41: checkcast     #64                 // class cer
+      44: astore        5
+      46: aload_2
+      47: ifnonnull     64
+      50: aload         5
+      52: aload_3
+      53: invokeinterface #73,  2           // InterfaceMethod cer.b:(Lnf;)Z
+      58: ifeq          64
+      61: aload         5
+      63: astore_2
+      64: aload         5
+      66: aload_1
+      67: invokeinterface #73,  2           // InterfaceMethod cer.b:(Lnf;)Z
+      72: ifeq          119
+      75: aconst_null
+      76: astore        6
+      78: aload_2
+      79: ifnull        90
+      82: aload_0
+      83: aload_3
+      84: aload_2
+      85: invokevirtual #76                 // Method a:(Lnf;Lcer;)Ljava/io/InputStream;
+      88: astore        6
+      90: new           #80                 // class cew
+      93: dup
+      94: aload         5
+      96: invokeinterface #83,  1           // InterfaceMethod cer.b:()Ljava/lang/String;
+     101: aload_1
+     102: aload_0
+     103: aload_1
+     104: aload         5
+     106: invokevirtual #76                 // Method a:(Lnf;Lcer;)Ljava/io/InputStream;
+     109: aload         6
+     111: aload_0
+     112: getfield      #31                 // Field c:Lcfg;
+     115: invokespecial #86                 // Method cew."<init>":(Ljava/lang/String;Lnf;Ljava/io/InputStream;Ljava/io/InputStream;Lcfg;)V
+     118: areturn
+     119: iinc          4, -1
+     122: goto          25
+     125: new           #88                 // class java/io/FileNotFoundException
+     128: dup
+     129: aload_1
+     130: invokevirtual #91                 // Method nf.toString:()Ljava/lang/String;
+     133: invokespecial #94                 // Method java/io/FileNotFoundException."<init>":(Ljava/lang/String;)V
+     136: athrow
+
+  protected java.io.InputStream a(nf, cer) throws java.io.IOException;
+    descriptor: (Lnf;Lcer;)Ljava/io/InputStream;
+    Code:
+       0: aload_2
+       1: aload_1
+       2: invokeinterface #100,  2          // InterfaceMethod cer.a:(Lnf;)Ljava/io/InputStream;
+       7: astore_3
+       8: getstatic     #102                // Field b:Lorg/apache/logging/log4j/Logger;
+      11: invokeinterface #108,  1          // InterfaceMethod org/apache/logging/log4j/Logger.isDebugEnabled:()Z
+      16: ifeq          37
+      19: new           #9                  // class cei$a
+      22: dup
+      23: aload_3
+      24: aload_1
+      25: aload_2
+      26: invokeinterface #83,  1           // InterfaceMethod cer.b:()Ljava/lang/String;
+      31: invokespecial #111                // Method cei$a."<init>":(Ljava/io/InputStream;Lnf;Ljava/lang/String;)V
+      34: goto          38
+      37: aload_3
+      38: areturn
+
+  private void d(nf) throws java.io.IOException;
+    descriptor: (Lnf;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #113                // Method nf.a:()Ljava/lang/String;
+       4: ldc           #115                // String ..
+       6: invokevirtual #121                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+       9: ifeq          39
+      12: new           #51                 // class java/io/IOException
+      15: dup
+      16: new           #123                // class java/lang/StringBuilder
+      19: dup
+      20: invokespecial #124                // Method java/lang/StringBuilder."<init>":()V
+      23: ldc           #126                // String Invalid relative path to resource:
+      25: invokevirtual #130                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      28: aload_1
+      29: invokevirtual #133                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      32: invokevirtual #134                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      35: invokespecial #135                // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+      38: athrow
+      39: return
+
+  public java.util.List<ceo> b(nf) throws java.io.IOException;
+    descriptor: (Lnf;)Ljava/util/List;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #55                 // Method d:(Lnf;)V
+       5: invokestatic  #27                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+       8: astore_2
+       9: aload_1
+      10: invokestatic  #58                 // Method c:(Lnf;)Lnf;
+      13: astore_3
+      14: aload_0
+      15: getfield      #29                 // Field a:Ljava/util/List;
+      18: invokeinterface #140,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      23: astore        4
+      25: aload         4
+      27: invokeinterface #147,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      32: ifeq          120
+      35: aload         4
+      37: invokeinterface #151,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      42: checkcast     #64                 // class cer
+      45: astore        5
+      47: aload         5
+      49: aload_1
+      50: invokeinterface #73,  2           // InterfaceMethod cer.b:(Lnf;)Z
+      55: ifeq          117
+      58: aload         5
+      60: aload_3
+      61: invokeinterface #73,  2           // InterfaceMethod cer.b:(Lnf;)Z
+      66: ifeq          79
+      69: aload_0
+      70: aload_3
+      71: aload         5
+      73: invokevirtual #76                 // Method a:(Lnf;Lcer;)Ljava/io/InputStream;
+      76: goto          80
+      79: aconst_null
+      80: astore        6
+      82: aload_2
+      83: new           #80                 // class cew
+      86: dup
+      87: aload         5
+      89: invokeinterface #83,  1           // InterfaceMethod cer.b:()Ljava/lang/String;
+      94: aload_1
+      95: aload_0
+      96: aload_1
+      97: aload         5
+      99: invokevirtual #76                 // Method a:(Lnf;Lcer;)Ljava/io/InputStream;
+     102: aload         6
+     104: aload_0
+     105: getfield      #31                 // Field c:Lcfg;
+     108: invokespecial #86                 // Method cew."<init>":(Ljava/lang/String;Lnf;Ljava/io/InputStream;Ljava/io/InputStream;Lcfg;)V
+     111: invokeinterface #41,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     116: pop
+     117: goto          25
+     120: aload_2
+     121: invokeinterface #154,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     126: ifeq          141
+     129: new           #88                 // class java/io/FileNotFoundException
+     132: dup
+     133: aload_1
+     134: invokevirtual #91                 // Method nf.toString:()Ljava/lang/String;
+     137: invokespecial #94                 // Method java/io/FileNotFoundException."<init>":(Ljava/lang/String;)V
+     140: athrow
+     141: aload_2
+     142: areturn
+
+  static nf c(nf);
+    descriptor: (Lnf;)Lnf;
+    Code:
+       0: new           #66                 // class nf
+       3: dup
+       4: aload_0
+       5: invokevirtual #156                // Method nf.b:()Ljava/lang/String;
+       8: new           #123                // class java/lang/StringBuilder
+      11: dup
+      12: invokespecial #124                // Method java/lang/StringBuilder."<init>":()V
+      15: aload_0
+      16: invokevirtual #113                // Method nf.a:()Ljava/lang/String;
+      19: invokevirtual #130                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      22: ldc           #158                // String .mcmeta
+      24: invokevirtual #130                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      27: invokevirtual #134                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      30: invokespecial #161                // Method nf."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      33: areturn
+
+  static org.apache.logging.log4j.Logger b();
+    descriptor: ()Lorg/apache/logging/log4j/Logger;
+    Code:
+       0: getstatic     #102                // Field b:Lorg/apache/logging/log4j/Logger;
+       3: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: invokestatic  #168                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: putstatic     #102                // Field b:Lorg/apache/logging/log4j/Logger;
+       6: return
+}

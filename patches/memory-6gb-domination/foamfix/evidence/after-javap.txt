@@ -1,0 +1,101 @@
+=== after-javap.log:1-132 ===
+1: Compiled from "ModelLoaderCleanup.java"
+2: public class pl.asie.foamfix.client.ModelLoaderCleanup {
+3:   private static final java.lang.invoke.MethodHandle LOADING_EXCEPTIONS_GETTER;
+4: 
+5:   private static final java.lang.invoke.MethodHandle STATE_MODELS_GETTER;
+6: 
+7:   public pl.asie.foamfix.client.ModelLoaderCleanup();
+8:     Code:
+9:          0: aload_0
+10:          1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+11:          4: return
+12: 
+13:   public static void cleanup(net.minecraftforge.client.model.ModelLoader);
+14:     Code:
+15:          0: getstatic     #24                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+16:          3: getfield      #30                 // Field pl/asie/foamfix/shared/FoamFixConfig.clModelLoaderCleanup:Z
+17:          6: ifeq          53
+18:          9: invokestatic  #36                 // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+19:         12: ldc           #38                 // String Cleaning up ModelLoader...
+20:         14: invokeinterface #44,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+21:         19: getstatic     #46                 // Field LOADING_EXCEPTIONS_GETTER:Ljava/lang/invoke/MethodHandle;
+22:         22: aload_0
+23:         23: ldc           #48                 // String loadingExceptions
+24:         25: invokestatic  #52                 // Method clearAndRelease:(Ljava/lang/invoke/MethodHandle;Lnet/minecraftforge/client/model/ModelLoader;Ljava/lang/String;)V
+25:         28: goto          36
+26:         31: astore_1
+27:         32: aload_1
+28:         33: invokevirtual #55                 // Method java/lang/Throwable.printStackTrace:()V
+29:         36: getstatic     #57                 // Field STATE_MODELS_GETTER:Ljava/lang/invoke/MethodHandle;
+30:         39: aload_0
+31:         40: ldc           #59                 // String stateModels
+32:         42: invokestatic  #52                 // Method clearAndRelease:(Ljava/lang/invoke/MethodHandle;Lnet/minecraftforge/client/model/ModelLoader;Ljava/lang/String;)V
+33:         45: goto          53
+34:         48: astore_1
+35:         49: aload_1
+36:         50: invokevirtual #55                 // Method java/lang/Throwable.printStackTrace:()V
+37:         53: return
+38:       Exception table:
+39:          from    to  target type
+40:             19    28    31   Class java/lang/Throwable
+41:             36    45    48   Class java/lang/Throwable
+42: 
+43:   static {};
+44:     Code:
+45:          0: ldc           #66                 // class net/minecraftforge/client/model/ModelLoader
+46:          2: iconst_1
+47:          3: anewarray     #68                 // class java/lang/String
+48:          6: dup
+49:          7: iconst_0
+50:          8: ldc           #48                 // String loadingExceptions
+51:         10: aastore
+52:         11: invokestatic  #74                 // Method pl/asie/foamfix/util/MethodHandleHelper.findFieldGetter:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/invoke/MethodHandle;
+53:         14: putstatic     #46                 // Field LOADING_EXCEPTIONS_GETTER:Ljava/lang/invoke/MethodHandle;
+54:         17: ldc           #66                 // class net/minecraftforge/client/model/ModelLoader
+55:         19: iconst_1
+56:         20: anewarray     #68                 // class java/lang/String
+57:         23: dup
+58:         24: iconst_0
+59:         25: ldc           #59                 // String stateModels
+60:         27: aastore
+61:         28: invokestatic  #74                 // Method pl/asie/foamfix/util/MethodHandleHelper.findFieldGetter:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/invoke/MethodHandle;
+62:         31: putstatic     #57                 // Field STATE_MODELS_GETTER:Ljava/lang/invoke/MethodHandle;
+63:         34: return
+64: 
+65:   private static void clearAndRelease(java.lang.invoke.MethodHandle, net.minecraftforge.client.model.ModelLoader, java.lang.String) throws java.lang.Throwable;
+66:     Code:
+67:          0: aload_0
+68:          1: aload_1
+69:          2: invokevirtual #80                 // Method java/lang/invoke/MethodHandle.invoke:(Lnet/minecraftforge/client/model/ModelLoader;)Ljava/util/Map;
+70:          5: astore_3
+71:          6: aload_3
+72:          7: invokeinterface #86,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+73:         12: istore        4
+74:         14: aload_3
+75:         15: invokeinterface #89,  1           // InterfaceMethod java/util/Map.clear:()V
+76:         20: iload         4
+77:         22: ifne          67
+78:         25: aload_3
+79:         26: invokevirtual #93                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+80:         29: ldc           #95                 // class java/util/HashMap
+81:         31: if_acmpne     67
+82:         34: ldc           #66                 // class net/minecraftforge/client/model/ModelLoader
+83:         36: iconst_1
+84:         37: anewarray     #68                 // class java/lang/String
+85:         40: dup
+86:         41: iconst_0
+87:         42: aload_2
+88:         43: aastore
+89:         44: invokestatic  #98                 // Method pl/asie/foamfix/util/MethodHandleHelper.findFieldSetter:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/invoke/MethodHandle;
+90:         47: astore        5
+91:         49: aload         5
+92:         51: ifnull        67
+93:         54: aload         5
+94:         56: aload_1
+95:         57: new           #95                 // class java/util/HashMap
+96:         60: dup
+97:         61: invokespecial #99                 // Method java/util/HashMap."<init>":()V
+98:         64: invokevirtual #102                // Method java/lang/invoke/MethodHandle.invoke:(Lnet/minecraftforge/client/model/ModelLoader;Ljava/util/Map;)V
+99:         67: return
+100: }

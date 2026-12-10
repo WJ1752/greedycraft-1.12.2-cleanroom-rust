@@ -1,0 +1,436 @@
+Classfile /F:/反重力项目/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/patches/memory-6gb-domination/optirefine/evidence/optirefine-before/mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer.class
+  Last modified 2026年12月10日; size 3967 bytes
+  SHA-256 checksum 193912d3c119794a75e81d46f54af3311c706425ef9047aa5ebc94392984b35e
+  Compiled from "MixinTileEntitySignRenderer.java"
+public abstract class mods.Hileb.optirefine.mixin.defaults.minecraft.client.renderer.tileentity.MixinTileEntitySignRenderer
+  minor version: 0
+  major version: 69
+  flags: (0x0421) ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+  this_class: #2                          // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 6, attributes: 2
+Constant pool:
+    #1 = Utf8               mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer
+    #2 = Class              #1            // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               MixinTileEntitySignRenderer.java
+    #6 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+    #7 = Utf8               value
+    #8 = Utf8               Lnet/minecraft/client/renderer/tileentity/TileEntitySignRenderer;
+    #9 = Utf8               textRenderDistanceSq
+   #10 = Utf8               D
+   #11 = Utf8               <init>
+   #12 = Utf8               ()V
+   #13 = NameAndType        #11:#12       // "<init>":()V
+   #14 = Methodref          #4.#13        // java/lang/Object."<init>":()V
+   #15 = Utf8               this
+   #16 = Utf8               Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer;
+   #17 = Utf8               optiRefine$drawCustomSignTextColor
+   #18 = Utf8               (Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;III)I
+   #19 = Utf8               Lorg/spongepowered/asm/mixin/injection/Redirect;
+   #20 = Utf8               method
+   #21 = Utf8               render(Lnet/minecraft/tileentity/TileEntitySign;DDDFIF)V
+   #22 = Utf8               at
+   #23 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+   #24 = Utf8               INVOKE
+   #25 = Utf8               target
+   #26 = Utf8               Lnet/minecraft/client/gui/FontRenderer;drawString(Ljava/lang/String;III)I
+   #27 = Utf8               mods/Hileb/optirefine/optifine/Config
+   #28 = Class              #27           // mods/Hileb/optirefine/optifine/Config
+   #29 = Utf8               isCustomColors
+   #30 = Utf8               ()Z
+   #31 = NameAndType        #29:#30       // isCustomColors:()Z
+   #32 = Methodref          #28.#31       // mods/Hileb/optirefine/optifine/Config.isCustomColors:()Z
+   #33 = Utf8               net/optifine/CustomColors
+   #34 = Class              #33           // net/optifine/CustomColors
+   #35 = Utf8               getSignTextColor
+   #36 = Utf8               (I)I
+   #37 = NameAndType        #35:#36       // getSignTextColor:(I)I
+   #38 = Methodref          #34.#37       // net/optifine/CustomColors.getSignTextColor:(I)I
+   #39 = Utf8               net/minecraft/client/gui/FontRenderer
+   #40 = Class              #39           // net/minecraft/client/gui/FontRenderer
+   #41 = Utf8               func_78276_b
+   #42 = Utf8               (Ljava/lang/String;III)I
+   #43 = NameAndType        #41:#42       // func_78276_b:(Ljava/lang/String;III)I
+   #44 = Methodref          #40.#43       // net/minecraft/client/gui/FontRenderer.func_78276_b:(Ljava/lang/String;III)I
+   #45 = Utf8               fontRenderer
+   #46 = Utf8               Lnet/minecraft/client/gui/FontRenderer;
+   #47 = Utf8               text
+   #48 = Utf8               Ljava/lang/String;
+   #49 = Utf8               x
+   #50 = Utf8               I
+   #51 = Utf8               y
+   #52 = Utf8               color
+   #53 = Utf8               optiRefine$cullDistantSignText
+   #54 = Utf8               (ZLnet/minecraft/tileentity/TileEntitySign;)Z
+   #55 = Utf8               Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;
+   #56 = Utf8               MIXINEXTRAS:EXPRESSION
+   #57 = Utf8               Lcom/llamalad7/mixinextras/expression/Definition;
+   #58 = Utf8               id
+   #59 = Utf8               destroyStage
+   #60 = Utf8               local
+   #61 = Utf8               Lcom/llamalad7/mixinextras/sugar/Local;
+   #62 = Utf8               type
+   #63 = Utf8               argsOnly
+   #64 = Integer            1
+   #65 = Utf8               Lcom/llamalad7/mixinextras/expression/Expression;
+   #66 = Utf8               destroyStage < 0
+   #67 = Utf8               isRenderText
+   #68 = Utf8               (Lnet/minecraft/tileentity/TileEntitySign;)Z
+   #69 = NameAndType        #67:#68       // isRenderText:(Lnet/minecraft/tileentity/TileEntitySign;)Z
+   #70 = Methodref          #2.#69        // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer.isRenderText:(Lnet/minecraft/tileentity/TileEntitySign;)Z
+   #71 = Utf8               original
+   #72 = Utf8               Z
+   #73 = Utf8               sign
+   #74 = Utf8               Lnet/minecraft/tileentity/TileEntitySign;
+   #75 = Utf8               Lorg/spongepowered/asm/mixin/Unique;
+   #76 = Utf8               net/optifine/shaders/Shaders
+   #77 = Class              #76           // net/optifine/shaders/Shaders
+   #78 = Utf8               isShadowPass
+   #79 = NameAndType        #78:#72       // isShadowPass:Z
+   #80 = Fieldref           #77.#79       // net/optifine/shaders/Shaders.isShadowPass:Z
+   #81 = Utf8               zoomMode
+   #82 = NameAndType        #81:#72       // zoomMode:Z
+   #83 = Fieldref           #28.#82       // mods/Hileb/optirefine/optifine/Config.zoomMode:Z
+   #84 = Utf8               net/minecraft/tileentity/TileEntitySign
+   #85 = Class              #84           // net/minecraft/tileentity/TileEntitySign
+   #86 = Utf8               field_145918_i
+   #87 = NameAndType        #86:#50       // field_145918_i:I
+   #88 = Fieldref           #85.#87       // net/minecraft/tileentity/TileEntitySign.field_145918_i:I
+   #89 = Utf8               getMinecraft
+   #90 = Utf8               ()Lnet/minecraft/client/Minecraft;
+   #91 = NameAndType        #89:#90       // getMinecraft:()Lnet/minecraft/client/Minecraft;
+   #92 = Methodref          #28.#91       // mods/Hileb/optirefine/optifine/Config.getMinecraft:()Lnet/minecraft/client/Minecraft;
+   #93 = Utf8               net/minecraft/client/Minecraft
+   #94 = Class              #93           // net/minecraft/client/Minecraft
+   #95 = Utf8               func_175606_aa
+   #96 = Utf8               ()Lnet/minecraft/entity/Entity;
+   #97 = NameAndType        #95:#96       // func_175606_aa:()Lnet/minecraft/entity/Entity;
+   #98 = Methodref          #94.#97       // net/minecraft/client/Minecraft.func_175606_aa:()Lnet/minecraft/entity/Entity;
+   #99 = Utf8               net/minecraft/entity/Entity
+  #100 = Class              #99           // net/minecraft/entity/Entity
+  #101 = Utf8               field_70165_t
+  #102 = NameAndType        #101:#10      // field_70165_t:D
+  #103 = Fieldref           #100.#102     // net/minecraft/entity/Entity.field_70165_t:D
+  #104 = Utf8               field_70163_u
+  #105 = NameAndType        #104:#10      // field_70163_u:D
+  #106 = Fieldref           #100.#105     // net/minecraft/entity/Entity.field_70163_u:D
+  #107 = Utf8               field_70161_v
+  #108 = NameAndType        #107:#10      // field_70161_v:D
+  #109 = Fieldref           #100.#108     // net/minecraft/entity/Entity.field_70161_v:D
+  #110 = Utf8               func_145835_a
+  #111 = Utf8               (DDD)D
+  #112 = NameAndType        #110:#111     // func_145835_a:(DDD)D
+  #113 = Methodref          #85.#112      // net/minecraft/tileentity/TileEntitySign.func_145835_a:(DDD)D
+  #114 = NameAndType        #9:#10        // textRenderDistanceSq:D
+  #115 = Fieldref           #2.#114       // mods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer.textRenderDistanceSq:D
+  #116 = Utf8               viewEntity
+  #117 = Utf8               Lnet/minecraft/entity/Entity;
+  #118 = Utf8               tileEntity
+  #119 = Utf8               updateTextRenderDistance
+  #120 = Utf8               Lmods/Hileb/optirefine/library/cursedmixinextensions/annotations/Public;
+  #121 = Utf8               field_71474_y
+  #122 = Utf8               Lnet/minecraft/client/settings/GameSettings;
+  #123 = NameAndType        #121:#122     // field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+  #124 = Fieldref           #94.#123      // net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+  #125 = Utf8               net/minecraft/client/settings/GameSettings
+  #126 = Class              #125          // net/minecraft/client/settings/GameSettings
+  #127 = Utf8               field_74334_X
+  #128 = Utf8               F
+  #129 = NameAndType        #127:#128     // field_74334_X:F
+  #130 = Fieldref           #126.#129     // net/minecraft/client/settings/GameSettings.field_74334_X:F
+  #131 = Float              120.0f
+  #132 = Utf8               limit
+  #133 = Utf8               (FFF)F
+  #134 = NameAndType        #132:#133     // limit:(FFF)F
+  #135 = Methodref          #28.#134      // mods/Hileb/optirefine/optifine/Config.limit:(FFF)F
+  #136 = Double             1.5d
+  #138 = Utf8               field_71440_d
+  #139 = NameAndType        #138:#50      // field_71440_d:I
+  #140 = Fieldref           #94.#139      // net/minecraft/client/Minecraft.field_71440_d:I
+  #141 = Double             16.0d
+  #143 = Utf8               java/lang/Math
+  #144 = Class              #143          // java/lang/Math
+  #145 = Utf8               max
+  #146 = Utf8               (DD)D
+  #147 = NameAndType        #145:#146     // max:(DD)D
+  #148 = Methodref          #144.#147     // java/lang/Math.max:(DD)D
+  #149 = Utf8               mc
+  #150 = Utf8               Lnet/minecraft/client/Minecraft;
+  #151 = Utf8               fov
+  #152 = Utf8               textRenderDistance
+  #153 = Utf8               <clinit>
+  #154 = Double             4096.0d
+  #156 = Utf8               Code
+  #157 = Utf8               LineNumberTable
+  #158 = Utf8               LocalVariableTable
+  #159 = Utf8               StackMapTable
+  #160 = Utf8               RuntimeVisibleAnnotations
+  #161 = Utf8               RuntimeInvisibleAnnotations
+  #162 = Utf8               RuntimeInvisibleParameterAnnotations
+  #163 = Utf8               SourceFile
+  #164 = Utf8               slice
+  #165 = Utf8               Lorg/spongepowered/asm/mixin/injection/Slice;
+  #166 = Utf8               from
+  #167 = Utf8               CONSTANT
+  #168 = Utf8               args
+  #169 = Utf8               floatValue=0.046666667
+  #170 = Utf8               to
+  #171 = Utf8               intValue=90
+  #172 = Utf8               require
+  #173 = Utf8               allow
+{
+  private static double textRenderDistanceSq;
+    descriptor: D
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  public mods.Hileb.optirefine.mixin.defaults.minecraft.client.renderer.tileentity.MixinTileEntitySignRenderer();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 21: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer;
+
+  public int optiRefine$drawCustomSignTextColor(net.minecraft.client.gui.FontRenderer, java.lang.String, int, int, int);
+    descriptor: (Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;III)I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=6, args_size=6
+         0: invokestatic  #32                 // Method mods/Hileb/optirefine/optifine/Config.isCustomColors:()Z
+         3: ifeq          20
+         6: aload_1
+         7: aload_2
+         8: iload_3
+         9: iload         4
+        11: iload         5
+        13: invokestatic  #38                 // Method net/optifine/CustomColors.getSignTextColor:(I)I
+        16: invokevirtual #44                 // Method net/minecraft/client/gui/FontRenderer.func_78276_b:(Ljava/lang/String;III)I
+        19: ireturn
+        20: aload_1
+        21: aload_2
+        22: iload_3
+        23: iload         4
+        25: iload         5
+        27: invokevirtual #44                 // Method net/minecraft/client/gui/FontRenderer.func_78276_b:(Ljava/lang/String;III)I
+        30: ireturn
+      StackMapTable: number_of_entries = 1
+        frame_type = 20 /* same */
+      LineNumberTable:
+        line 30: 0
+        line 31: 6
+        line 32: 20
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      31     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer;
+            0      31     1 fontRenderer   Lnet/minecraft/client/gui/FontRenderer;
+            0      31     2  text   Ljava/lang/String;
+            0      31     3     x   I
+            0      31     4     y   I
+            0      31     5 color   I
+    RuntimeVisibleAnnotations:
+      0: #19(#20=[s#21],#22=@#23(#7=s#24,#25=s#26))
+        org.spongepowered.asm.mixin.injection.Redirect(
+          method=["render(Lnet/minecraft/tileentity/TileEntitySign;DDDFIF)V"]
+          at=@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Lnet/minecraft/client/gui/FontRenderer;drawString(Ljava/lang/String;III)I"
+          )
+        )
+
+  public boolean optiRefine$cullDistantSignText(boolean, net.minecraft.tileentity.TileEntitySign);
+    descriptor: (ZLnet/minecraft/tileentity/TileEntitySign;)Z
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=3, args_size=3
+         0: iload_1
+         1: ifeq          15
+         4: aload_2
+         5: invokestatic  #70                 // Method isRenderText:(Lnet/minecraft/tileentity/TileEntitySign;)Z
+         8: ifeq          15
+        11: iconst_1
+        12: goto          16
+        15: iconst_0
+        16: ireturn
+      StackMapTable: number_of_entries = 2
+        frame_type = 15 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+      LineNumberTable:
+        line 41: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      17     0  this   Lmods/Hileb/optirefine/mixin/defaults/minecraft/client/renderer/tileentity/MixinTileEntitySignRenderer;
+            0      17     1 original   Z
+            0      17     2  sign   Lnet/minecraft/tileentity/TileEntitySign;
+    RuntimeVisibleAnnotations:
+      0: #55(#20=[s#21],#22=[@#23(#7=s#56)],#164=[@#165(#166=@#23(#7=s#167,#168=[s#169]),#170=@#23(#7=s#167,#168=[s#171]))],#172=I#64,#173=I#64)
+        com.llamalad7.mixinextras.injector.ModifyExpressionValue(
+          method=["render(Lnet/minecraft/tileentity/TileEntitySign;DDDFIF)V"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="MIXINEXTRAS:EXPRESSION"
+          )]
+          slice=[@org.spongepowered.asm.mixin.injection.Slice(
+            from=@org.spongepowered.asm.mixin.injection.At(
+              value="CONSTANT"
+              args=["floatValue=0.046666667"]
+            )
+            to=@org.spongepowered.asm.mixin.injection.At(
+              value="CONSTANT"
+              args=["intValue=90"]
+            )
+          )]
+          require=1
+          allow=1
+        )
+    RuntimeInvisibleAnnotations:
+      0: #57(#58=s#59,#60=[@#61(#62=c#50,#63=Z#64)])
+        com.llamalad7.mixinextras.expression.Definition(
+          id="destroyStage"
+          local=[@com.llamalad7.mixinextras.sugar.Local(
+            type=class I
+            argsOnly=true
+          )]
+        )
+      1: #65(#7=[s#66])
+        com.llamalad7.mixinextras.expression.Expression(
+          value=["destroyStage < 0"]
+        )
+    RuntimeInvisibleParameterAnnotations:
+      parameter 0:
+      parameter 1:
+        0: #61(#63=Z#64)
+          com.llamalad7.mixinextras.sugar.Local(
+            argsOnly=true
+          )
+
+  private static boolean isRenderText(net.minecraft.tileentity.TileEntitySign);
+    descriptor: (Lnet/minecraft/tileentity/TileEntitySign;)Z
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=7, locals=2, args_size=1
+         0: getstatic     #80                 // Field net/optifine/shaders/Shaders.isShadowPass:Z
+         3: ifeq          8
+         6: iconst_0
+         7: ireturn
+         8: getstatic     #83                 // Field mods/Hileb/optirefine/optifine/Config.zoomMode:Z
+        11: ifne          61
+        14: aload_0
+        15: getfield      #88                 // Field net/minecraft/tileentity/TileEntitySign.field_145918_i:I
+        18: ifge          61
+        21: invokestatic  #92                 // Method mods/Hileb/optirefine/optifine/Config.getMinecraft:()Lnet/minecraft/client/Minecraft;
+        24: invokevirtual #98                 // Method net/minecraft/client/Minecraft.func_175606_aa:()Lnet/minecraft/entity/Entity;
+        27: astore_1
+        28: aload_1
+        29: ifnull        55
+        32: aload_0
+        33: aload_1
+        34: getfield      #103                // Field net/minecraft/entity/Entity.field_70165_t:D
+        37: aload_1
+        38: getfield      #106                // Field net/minecraft/entity/Entity.field_70163_u:D
+        41: aload_1
+        42: getfield      #109                // Field net/minecraft/entity/Entity.field_70161_v:D
+        45: invokevirtual #113                // Method net/minecraft/tileentity/TileEntitySign.func_145835_a:(DDD)D
+        48: getstatic     #115                // Field textRenderDistanceSq:D
+        51: dcmpl
+        52: ifgt          59
+        55: iconst_1
+        56: goto          60
+        59: iconst_0
+        60: ireturn
+        61: iconst_1
+        62: ireturn
+      StackMapTable: number_of_entries = 5
+        frame_type = 8 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 46
+          locals = [ class net/minecraft/entity/Entity ]
+        frame_type = 3 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+        frame_type = 250 /* chop */
+          offset_delta = 0
+      LineNumberTable:
+        line 48: 0
+        line 49: 6
+        line 51: 8
+        line 52: 21
+        line 53: 28
+        line 55: 61
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           28      33     1 viewEntity   Lnet/minecraft/entity/Entity;
+            0      63     0 tileEntity   Lnet/minecraft/tileentity/TileEntitySign;
+    RuntimeVisibleAnnotations:
+      0: #75()
+        org.spongepowered.asm.mixin.Unique
+
+  private static void updateTextRenderDistance();
+    descriptor: ()V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=4, locals=5, args_size=0
+         0: invokestatic  #92                 // Method mods/Hileb/optirefine/optifine/Config.getMinecraft:()Lnet/minecraft/client/Minecraft;
+         3: astore_0
+         4: aload_0
+         5: getfield      #124                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+         8: getfield      #130                // Field net/minecraft/client/settings/GameSettings.field_74334_X:F
+        11: fconst_1
+        12: ldc           #131                // float 120.0f
+        14: invokestatic  #135                // Method mods/Hileb/optirefine/optifine/Config.limit:(FFF)F
+        17: f2d
+        18: dstore_1
+        19: ldc2_w        #136                // double 1.5d
+        22: aload_0
+        23: getfield      #140                // Field net/minecraft/client/Minecraft.field_71440_d:I
+        26: i2d
+        27: dmul
+        28: dload_1
+        29: ddiv
+        30: ldc2_w        #141                // double 16.0d
+        33: invokestatic  #148                // Method java/lang/Math.max:(DD)D
+        36: dstore_3
+        37: dload_3
+        38: dload_3
+        39: dmul
+        40: putstatic     #115                // Field textRenderDistanceSq:D
+        43: return
+      LineNumberTable:
+        line 63: 0
+        line 64: 4
+        line 65: 19
+        line 66: 37
+        line 67: 43
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            4      40     0    mc   Lnet/minecraft/client/Minecraft;
+           19      25     1   fov   D
+           37       7     3 textRenderDistance   D
+    RuntimeVisibleAnnotations:
+      0: #120()
+        mods.Hileb.optirefine.library.cursedmixinextensions.annotations.Public
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: ldc2_w        #154                // double 4096.0d
+         3: putstatic     #115                // Field textRenderDistanceSq:D
+         6: return
+      LineNumberTable:
+        line 25: 0
+}
+SourceFile: "MixinTileEntitySignRenderer.java"
+RuntimeInvisibleAnnotations:
+  0: #6(#7=[c#8])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/renderer/tileentity/TileEntitySignRenderer;]
+    )

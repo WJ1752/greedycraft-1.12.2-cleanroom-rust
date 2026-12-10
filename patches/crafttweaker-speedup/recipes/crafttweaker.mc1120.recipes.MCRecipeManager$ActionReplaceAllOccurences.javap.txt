@@ -1,0 +1,316 @@
+Compiled from "MCRecipeManager.java"
+public final class crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences extends java.lang.Enum<crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences> implements crafttweaker.IAction {
+  public static final crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences INSTANCE;
+    descriptor: Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+
+  private crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences first;
+    descriptor: Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+
+  private crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences last;
+    descriptor: Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+
+  private crafttweaker.api.recipes.ICraftingRecipe currentModifiedRecipe;
+    descriptor: Lcrafttweaker/api/recipes/ICraftingRecipe;
+
+  private crafttweaker.api.item.IIngredient[] ingredients1D;
+    descriptor: [Lcrafttweaker/api/item/IIngredient;
+
+  private crafttweaker.api.item.IIngredient[][] ingredients2D;
+    descriptor: [[Lcrafttweaker/api/item/IIngredient;
+
+  private boolean recipeModified;
+    descriptor: Z
+
+  private final java.util.List<crafttweaker.mc1120.recipes.MCRecipeManager$ActionRemoveRecipeByRecipeName> toRemoveRecipe;
+    descriptor: Ljava/util/List;
+
+  private static final crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences[] $VALUES;
+    descriptor: [Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+
+  public static crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences[] values();
+    descriptor: ()[Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+    Code:
+         0: getstatic     #39                 // Field $VALUES:[Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+         3: invokevirtual #44                 // Method "[Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;".clone:()Ljava/lang/Object;
+         6: checkcast     #40                 // class "[Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;"
+         9: areturn
+
+  public static crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+    Code:
+         0: ldc           #2                  // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences
+         2: aload_0
+         3: invokestatic  #49                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+         6: checkcast     #2                  // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences
+         9: areturn
+
+  private crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences();
+    descriptor: (Ljava/lang/String;I)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokespecial #55                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+         6: aload_0
+         7: iconst_0
+         8: putfield      #57                 // Field recipeModified:Z
+        11: aload_0
+        12: new           #59                 // class java/util/ArrayList
+        15: dup
+        16: invokespecial #62                 // Method java/util/ArrayList."<init>":()V
+        19: putfield      #64                 // Field toRemoveRecipe:Ljava/util/List;
+        22: return
+
+  public void setCurrentModifiedRecipe(crafttweaker.api.recipes.ICraftingRecipe);
+    descriptor: (Lcrafttweaker/api/recipes/ICraftingRecipe;)V
+    Code:
+         0: aload_1
+         1: ifnull        13
+         4: aload_1
+         5: invokeinterface #73,  1           // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getOutput:()Lcrafttweaker/api/item/IItemStack;
+        10: ifnonnull     14
+        13: return
+        14: aload_0
+        15: aload_1
+        16: putfield      #75                 // Field currentModifiedRecipe:Lcrafttweaker/api/recipes/ICraftingRecipe;
+        19: aload_1
+        20: invokeinterface #79,  1           // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.isShaped:()Z
+        25: ifeq          41
+        28: aload_0
+        29: aload_1
+        30: invokeinterface #83,  1           // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getIngredients2D:()[[Lcrafttweaker/api/item/IIngredient;
+        35: putfield      #85                 // Field ingredients2D:[[Lcrafttweaker/api/item/IIngredient;
+        38: goto          51
+        41: aload_0
+        42: aload_1
+        43: invokeinterface #89,  1           // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getIngredients1D:()[Lcrafttweaker/api/item/IIngredient;
+        48: putfield      #91                 // Field ingredients1D:[Lcrafttweaker/api/item/IIngredient;
+        51: return
+
+  public void addSubAction(crafttweaker.mc1120.recipes.MCRecipeManager$SubActionReplaceAllOccurences);
+    descriptor: (Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;)V
+    Code:
+         0: aload_0
+         1: getfield      #95                 // Field first:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+         4: ifnonnull     12
+         7: aload_0
+         8: aload_1
+         9: putfield      #95                 // Field first:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+        12: aload_0
+        13: getfield      #97                 // Field last:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+        16: ifnull        28
+        19: aload_0
+        20: getfield      #97                 // Field last:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+        23: aload_1
+        24: invokestatic  #101                // Method crafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences.access$902:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;)Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+        27: pop
+        28: aload_0
+        29: aload_1
+        30: putfield      #97                 // Field last:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+        33: return
+
+  public boolean hasSubAction();
+    descriptor: ()Z
+    Code:
+         0: aload_0
+         1: getfield      #95                 // Field first:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+         4: ifnull        11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  public void clear();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: aload_0
+         2: aconst_null
+         3: dup_x1
+         4: putfield      #97                 // Field last:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+         7: putfield      #95                 // Field first:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+        10: aload_0
+        11: getfield      #64                 // Field toRemoveRecipe:Ljava/util/List;
+        14: invokeinterface #108,  1          // InterfaceMethod java/util/List.clear:()V
+        19: return
+
+  public void apply();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #75                 // Field currentModifiedRecipe:Lcrafttweaker/api/recipes/ICraftingRecipe;
+         4: ifnonnull     8
+         7: return
+         8: aload_0
+         9: getfield      #95                 // Field first:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+        12: astore_1
+        13: aload_1
+        14: ifnull        29
+        17: aload_1
+        18: invokevirtual #111                // Method crafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences.apply:()V
+        21: aload_1
+        22: invokestatic  #115                // Method crafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences.access$900:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;)Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+        25: astore_1
+        26: goto          13
+        29: aload_0
+        30: getfield      #57                 // Field recipeModified:Z
+        33: ifeq          165
+        36: aload_0
+        37: getfield      #64                 // Field toRemoveRecipe:Ljava/util/List;
+        40: new           #16                 // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipeByRecipeName
+        43: dup
+        44: aload_0
+        45: getfield      #75                 // Field currentModifiedRecipe:Lcrafttweaker/api/recipes/ICraftingRecipe;
+        48: invokeinterface #119,  1          // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getFullResourceName:()Ljava/lang/String;
+        53: aconst_null
+        54: invokespecial #122                // Method crafttweaker/mc1120/recipes/MCRecipeManager$ActionRemoveRecipeByRecipeName."<init>":(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;)V
+        57: invokeinterface #126,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        62: pop
+        63: new           #128                // class java/lang/StringBuilder
+        66: dup
+        67: invokespecial #129                // Method java/lang/StringBuilder."<init>":()V
+        70: aload_0
+        71: getfield      #75                 // Field currentModifiedRecipe:Lcrafttweaker/api/recipes/ICraftingRecipe;
+        74: invokeinterface #132,  1          // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getResourceDomain:()Ljava/lang/String;
+        79: invokevirtual #136                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        82: ldc           #138                // String _
+        84: invokevirtual #136                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        87: aload_0
+        88: getfield      #75                 // Field currentModifiedRecipe:Lcrafttweaker/api/recipes/ICraftingRecipe;
+        91: invokeinterface #141,  1          // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getName:()Ljava/lang/String;
+        96: invokevirtual #136                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        99: ldc           #143                // String _modified
+       101: invokevirtual #136                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       104: invokevirtual #146                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       107: astore_2
+       108: aload_0
+       109: getfield      #75                 // Field currentModifiedRecipe:Lcrafttweaker/api/recipes/ICraftingRecipe;
+       112: invokeinterface #73,  1           // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.getOutput:()Lcrafttweaker/api/item/IItemStack;
+       117: astore_3
+       118: aload_0
+       119: getfield      #75                 // Field currentModifiedRecipe:Lcrafttweaker/api/recipes/ICraftingRecipe;
+       122: invokeinterface #79,  1           // InterfaceMethod crafttweaker/api/recipes/ICraftingRecipe.isShaped:()Z
+       127: ifeq          149
+       130: getstatic     #152                // Field crafttweaker/CraftTweakerAPI.recipes:Lcrafttweaker/api/recipes/IRecipeManager;
+       133: aload_2
+       134: aload_3
+       135: aload_0
+       136: getfield      #85                 // Field ingredients2D:[[Lcrafttweaker/api/item/IIngredient;
+       139: aconst_null
+       140: aconst_null
+       141: invokeinterface #158,  6          // InterfaceMethod crafttweaker/api/recipes/IRecipeManager.addShaped:(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+       146: goto          165
+       149: getstatic     #152                // Field crafttweaker/CraftTweakerAPI.recipes:Lcrafttweaker/api/recipes/IRecipeManager;
+       152: aload_2
+       153: aload_3
+       154: aload_0
+       155: getfield      #91                 // Field ingredients1D:[Lcrafttweaker/api/item/IIngredient;
+       158: aconst_null
+       159: aconst_null
+       160: invokeinterface #166,  6          // InterfaceMethod crafttweaker/api/recipes/IRecipeManager.addShapeless:(Ljava/lang/String;Lcrafttweaker/api/item/IItemStack;[Lcrafttweaker/api/item/IIngredient;Lcrafttweaker/api/recipes/IRecipeFunction;Lcrafttweaker/api/recipes/IRecipeAction;)V
+       165: aload_0
+       166: aconst_null
+       167: putfield      #75                 // Field currentModifiedRecipe:Lcrafttweaker/api/recipes/ICraftingRecipe;
+       170: aload_0
+       171: aconst_null
+       172: putfield      #91                 // Field ingredients1D:[Lcrafttweaker/api/item/IIngredient;
+       175: aload_0
+       176: aconst_null
+       177: checkcast     #167                // class "[[Lcrafttweaker/api/item/IIngredient;"
+       180: putfield      #85                 // Field ingredients2D:[[Lcrafttweaker/api/item/IIngredient;
+       183: aload_0
+       184: iconst_0
+       185: putfield      #57                 // Field recipeModified:Z
+       188: return
+
+  public void describeSubActions();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #95                 // Field first:Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+         4: astore_1
+         5: aload_1
+         6: ifnull        24
+         9: aload_1
+        10: invokevirtual #174                // Method crafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences.describe:()Ljava/lang/String;
+        13: invokestatic  #178                // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+        16: aload_1
+        17: invokestatic  #115                // Method crafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences.access$900:(Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;)Lcrafttweaker/mc1120/recipes/MCRecipeManager$SubActionReplaceAllOccurences;
+        20: astore_1
+        21: goto          5
+        24: return
+
+  public void removeOldRecipes();
+    descriptor: ()V
+    Code:
+         0: getstatic     #184                // Field crafttweaker/mc1120/CraftTweaker.INSTANCE:Lcrafttweaker/mc1120/CraftTweaker;
+         3: aload_0
+         4: getfield      #64                 // Field toRemoveRecipe:Ljava/util/List;
+         7: ldc           #186                // String Removing old recipes for replace occurrences action
+         9: ldc           #188                // String Failed to remove old recipes for replace occurrences action
+        11: invokevirtual #192                // Method crafttweaker/mc1120/CraftTweaker.applyActions:(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+        14: return
+
+  public java.lang.String describe();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aconst_null
+         1: areturn
+
+  static crafttweaker.api.recipes.ICraftingRecipe access$500(crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences);
+    descriptor: (Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)Lcrafttweaker/api/recipes/ICraftingRecipe;
+    Code:
+         0: aload_0
+         1: getfield      #75                 // Field currentModifiedRecipe:Lcrafttweaker/api/recipes/ICraftingRecipe;
+         4: areturn
+
+  static crafttweaker.api.item.IIngredient[] access$600(crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences);
+    descriptor: (Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: aload_0
+         1: getfield      #91                 // Field ingredients1D:[Lcrafttweaker/api/item/IIngredient;
+         4: areturn
+
+  static crafttweaker.api.item.IIngredient[] access$602(crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences, crafttweaker.api.item.IIngredient[]);
+    descriptor: (Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;[Lcrafttweaker/api/item/IIngredient;)[Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: dup_x1
+         3: putfield      #91                 // Field ingredients1D:[Lcrafttweaker/api/item/IIngredient;
+         6: areturn
+
+  static boolean access$702(crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences, boolean);
+    descriptor: (Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;Z)Z
+    Code:
+         0: aload_0
+         1: iload_1
+         2: dup_x1
+         3: putfield      #57                 // Field recipeModified:Z
+         6: ireturn
+
+  static crafttweaker.api.item.IIngredient[][] access$800(crafttweaker.mc1120.recipes.MCRecipeManager$ActionReplaceAllOccurences);
+    descriptor: (Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;)[[Lcrafttweaker/api/item/IIngredient;
+    Code:
+         0: aload_0
+         1: getfield      #85                 // Field ingredients2D:[[Lcrafttweaker/api/item/IIngredient;
+         4: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences
+         3: dup
+         4: ldc           #206                // String INSTANCE
+         6: iconst_0
+         7: invokespecial #207                // Method "<init>":(Ljava/lang/String;I)V
+        10: putstatic     #209                // Field INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        13: iconst_1
+        14: anewarray     #2                  // class crafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences
+        17: dup
+        18: iconst_0
+        19: getstatic     #209                // Field INSTANCE:Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        22: aastore
+        23: putstatic     #39                 // Field $VALUES:[Lcrafttweaker/mc1120/recipes/MCRecipeManager$ActionReplaceAllOccurences;
+        26: return
+}

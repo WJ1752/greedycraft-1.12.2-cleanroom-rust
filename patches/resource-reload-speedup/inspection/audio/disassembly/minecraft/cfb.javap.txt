@@ -1,0 +1,308 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: cfb
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class cfb {
+  private static final com.google.common.base.Splitter b;
+    descriptor: Lcom/google/common/base/Splitter;
+
+  private static final java.util.regex.Pattern c;
+    descriptor: Ljava/util/regex/Pattern;
+
+  java.util.Map<java.lang.String, java.lang.String> a;
+    descriptor: Ljava/util/Map;
+
+  private boolean d;
+    descriptor: Z
+
+  public cfb();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #18                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #24                 // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+       8: putfield      #26                 // Field a:Ljava/util/Map;
+      11: return
+
+  public synchronized void a(cep, java.util.List<java.lang.String>);
+    descriptor: (Lcep;Ljava/util/List;)V
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field a:Ljava/util/Map;
+       4: invokeinterface #36,  1           // InterfaceMethod java/util/Map.clear:()V
+       9: aload_2
+      10: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      15: astore_3
+      16: aload_3
+      17: invokeinterface #50,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      22: ifeq          119
+      25: aload_3
+      26: invokeinterface #54,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      31: checkcast     #56                 // class java/lang/String
+      34: astore        4
+      36: ldc           #58                 // String lang/%s.lang
+      38: iconst_1
+      39: anewarray     #4                  // class java/lang/Object
+      42: dup
+      43: iconst_0
+      44: aload         4
+      46: aastore
+      47: invokestatic  #62                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      50: astore        5
+      52: aload_1
+      53: invokeinterface #65,  1           // InterfaceMethod cep.a:()Ljava/util/Set;
+      58: invokeinterface #68,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      63: astore        6
+      65: aload         6
+      67: invokeinterface #50,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      72: ifeq          116
+      75: aload         6
+      77: invokeinterface #54,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      82: checkcast     #56                 // class java/lang/String
+      85: astore        7
+      87: aload_0
+      88: aload_1
+      89: new           #70                 // class nf
+      92: dup
+      93: aload         7
+      95: aload         5
+      97: invokespecial #73                 // Method nf."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+     100: invokeinterface #76,  2           // InterfaceMethod cep.b:(Lnf;)Ljava/util/List;
+     105: invokespecial #79                 // Method a:(Ljava/util/List;)V
+     108: goto          113
+     111: astore        8
+     113: goto          65
+     116: goto          16
+     119: aload_0
+     120: invokespecial #81                 // Method b:()V
+     123: return
+    Exception table:
+       from    to  target type
+          87   108   111   Class java/io/IOException
+
+  public boolean a();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #88                 // Field d:Z
+       4: ireturn
+
+  private void b();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: putfield      #88                 // Field d:Z
+       5: iconst_0
+       6: istore_1
+       7: iconst_0
+       8: istore_2
+       9: aload_0
+      10: getfield      #26                 // Field a:Ljava/util/Map;
+      13: invokeinterface #92,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      18: invokeinterface #95,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      23: astore_3
+      24: aload_3
+      25: invokeinterface #50,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      30: ifeq          91
+      33: aload_3
+      34: invokeinterface #54,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      39: checkcast     #56                 // class java/lang/String
+      42: astore        4
+      44: aload         4
+      46: invokevirtual #99                 // Method java/lang/String.length:()I
+      49: istore        5
+      51: iload_2
+      52: iload         5
+      54: iadd
+      55: istore_2
+      56: iconst_0
+      57: istore        6
+      59: iload         6
+      61: iload         5
+      63: if_icmpge     88
+      66: aload         4
+      68: iload         6
+      70: invokevirtual #103                // Method java/lang/String.charAt:(I)C
+      73: sipush        256
+      76: if_icmplt     82
+      79: iinc          1, 1
+      82: iinc          6, 1
+      85: goto          59
+      88: goto          24
+      91: iload_1
+      92: i2f
+      93: iload_2
+      94: i2f
+      95: fdiv
+      96: fstore_3
+      97: aload_0
+      98: fload_3
+      99: f2d
+     100: ldc2_w        #104                // double 0.1d
+     103: dcmpl
+     104: ifle          111
+     107: iconst_1
+     108: goto          112
+     111: iconst_0
+     112: putfield      #88                 // Field d:Z
+     115: return
+
+  private void a(java.util.List<ceo>) throws java.io.IOException;
+    descriptor: (Ljava/util/List;)V
+    Code:
+       0: aload_1
+       1: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       6: astore_2
+       7: aload_2
+       8: invokeinterface #50,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      13: ifeq          61
+      16: aload_2
+      17: invokeinterface #54,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      22: checkcast     #109                // class ceo
+      25: astore_3
+      26: aload_3
+      27: invokeinterface #112,  1          // InterfaceMethod ceo.b:()Ljava/io/InputStream;
+      32: astore        4
+      34: aload_0
+      35: aload         4
+      37: invokespecial #115                // Method a:(Ljava/io/InputStream;)V
+      40: aload         4
+      42: invokestatic  #120                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+      45: goto          58
+      48: astore        5
+      50: aload         4
+      52: invokestatic  #120                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+      55: aload         5
+      57: athrow
+      58: goto          7
+      61: return
+    Exception table:
+       from    to  target type
+          34    40    48   any
+          48    50    48   any
+
+  private void a(java.io.InputStream) throws java.io.IOException;
+    descriptor: (Ljava/io/InputStream;)V
+    Code:
+       0: aload_1
+       1: getstatic     #133                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+       4: invokestatic  #137                // Method org/apache/commons/io/IOUtils.readLines:(Ljava/io/InputStream;Ljava/nio/charset/Charset;)Ljava/util/List;
+       7: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      12: astore_2
+      13: aload_2
+      14: invokeinterface #50,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      19: ifeq          124
+      22: aload_2
+      23: invokeinterface #54,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #56                 // class java/lang/String
+      31: astore_3
+      32: aload_3
+      33: invokevirtual #140                // Method java/lang/String.isEmpty:()Z
+      36: ifne          13
+      39: aload_3
+      40: iconst_0
+      41: invokevirtual #103                // Method java/lang/String.charAt:(I)C
+      44: bipush        35
+      46: if_icmpne     52
+      49: goto          13
+      52: getstatic     #142                // Field b:Lcom/google/common/base/Splitter;
+      55: aload_3
+      56: invokevirtual #148                // Method com/google/common/base/Splitter.split:(Ljava/lang/CharSequence;)Ljava/lang/Iterable;
+      59: ldc           #56                 // class java/lang/String
+      61: invokestatic  #154                // Method com/google/common/collect/Iterables.toArray:(Ljava/lang/Iterable;Ljava/lang/Class;)[Ljava/lang/Object;
+      64: checkcast     #156                // class "[Ljava/lang/String;"
+      67: astore        4
+      69: aload         4
+      71: ifnull        13
+      74: aload         4
+      76: arraylength
+      77: iconst_2
+      78: if_icmpeq     84
+      81: goto          13
+      84: aload         4
+      86: iconst_0
+      87: aaload
+      88: astore        5
+      90: getstatic     #158                // Field c:Ljava/util/regex/Pattern;
+      93: aload         4
+      95: iconst_1
+      96: aaload
+      97: invokevirtual #164                // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+     100: ldc           #166                // String %$1s
+     102: invokevirtual #172                // Method java/util/regex/Matcher.replaceAll:(Ljava/lang/String;)Ljava/lang/String;
+     105: astore        6
+     107: aload_0
+     108: getfield      #26                 // Field a:Ljava/util/Map;
+     111: aload         5
+     113: aload         6
+     115: invokeinterface #176,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     120: pop
+     121: goto          13
+     124: return
+
+  private java.lang.String b(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field a:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #180,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #56                 // class java/lang/String
+      13: astore_2
+      14: aload_2
+      15: ifnonnull     22
+      18: aload_1
+      19: goto          23
+      22: aload_2
+      23: areturn
+
+  public java.lang.String a(java.lang.String, java.lang.Object[]);
+    descriptor: (Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #184                // Method b:(Ljava/lang/String;)Ljava/lang/String;
+       5: astore_3
+       6: aload_3
+       7: aload_2
+       8: invokestatic  #62                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      11: areturn
+      12: astore        4
+      14: new           #186                // class java/lang/StringBuilder
+      17: dup
+      18: invokespecial #187                // Method java/lang/StringBuilder."<init>":()V
+      21: ldc           #189                // String Format error:
+      23: invokevirtual #193                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      26: aload_3
+      27: invokevirtual #193                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      30: invokevirtual #197                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      33: areturn
+    Exception table:
+       from    to  target type
+           6    11    12   Class java/util/IllegalFormatException
+
+  public boolean a(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field a:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #204,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      10: ireturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: bipush        61
+       2: invokestatic  #209                // Method com/google/common/base/Splitter.on:(C)Lcom/google/common/base/Splitter;
+       5: iconst_2
+       6: invokevirtual #213                // Method com/google/common/base/Splitter.limit:(I)Lcom/google/common/base/Splitter;
+       9: putstatic     #142                // Field b:Lcom/google/common/base/Splitter;
+      12: ldc           #215                // String %(\\d+\\$)?[\\d\\.]*[df]
+      14: invokestatic  #219                // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+      17: putstatic     #158                // Field c:Ljava/util/regex/Pattern;
+      20: return
+}

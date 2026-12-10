@@ -1,0 +1,195 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: cgw
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class cgw<T> implements cgy<T> {
+  protected cgz<T> a;
+    descriptor: Lcgz;
+
+  protected cgz<T> b;
+    descriptor: Lcgz;
+
+  private final java.util.function.Function<T, java.lang.Iterable<java.lang.String>> c;
+    descriptor: Ljava/util/function/Function;
+
+  private final java.util.function.Function<T, java.lang.Iterable<nf>> d;
+    descriptor: Ljava/util/function/Function;
+
+  private final java.util.List<T> e;
+    descriptor: Ljava/util/List;
+
+  private it.unimi.dsi.fastutil.objects.Object2IntMap<T> f;
+    descriptor: Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+
+  public cgw(java.util.function.Function<T, java.lang.Iterable<java.lang.String>>, java.util.function.Function<T, java.lang.Iterable<nf>>);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Function;)V
+    Code:
+       0: aload_0
+       1: invokespecial #35                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #37                 // class cgz
+       8: dup
+       9: invokespecial #38                 // Method cgz."<init>":()V
+      12: putfield      #40                 // Field a:Lcgz;
+      15: aload_0
+      16: new           #37                 // class cgz
+      19: dup
+      20: invokespecial #38                 // Method cgz."<init>":()V
+      23: putfield      #42                 // Field b:Lcgz;
+      26: aload_0
+      27: invokestatic  #48                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      30: putfield      #50                 // Field e:Ljava/util/List;
+      33: aload_0
+      34: new           #52                 // class it/unimi/dsi/fastutil/objects/Object2IntOpenHashMap
+      37: dup
+      38: invokespecial #53                 // Method it/unimi/dsi/fastutil/objects/Object2IntOpenHashMap."<init>":()V
+      41: putfield      #55                 // Field f:Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+      44: aload_0
+      45: aload_1
+      46: putfield      #57                 // Field c:Ljava/util/function/Function;
+      49: aload_0
+      50: aload_2
+      51: putfield      #59                 // Field d:Ljava/util/function/Function;
+      54: return
+
+  public void a();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: new           #37                 // class cgz
+       4: dup
+       5: invokespecial #38                 // Method cgz."<init>":()V
+       8: putfield      #40                 // Field a:Lcgz;
+      11: aload_0
+      12: new           #37                 // class cgz
+      15: dup
+      16: invokespecial #38                 // Method cgz."<init>":()V
+      19: putfield      #42                 // Field b:Lcgz;
+      22: aload_0
+      23: getfield      #50                 // Field e:Ljava/util/List;
+      26: invokeinterface #69,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      31: astore_1
+      32: aload_1
+      33: invokeinterface #75,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      38: ifeq          56
+      41: aload_1
+      42: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      47: astore_2
+      48: aload_0
+      49: aload_2
+      50: invokespecial #82                 // Method b:(Ljava/lang/Object;)V
+      53: goto          32
+      56: aload_0
+      57: getfield      #40                 // Field a:Lcgz;
+      60: invokevirtual #84                 // Method cgz.a:()V
+      63: aload_0
+      64: getfield      #42                 // Field b:Lcgz;
+      67: invokevirtual #84                 // Method cgz.a:()V
+      70: return
+
+  public void a(T);
+    descriptor: (Ljava/lang/Object;)V
+    Code:
+       0: aload_0
+       1: getfield      #55                 // Field f:Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+       4: aload_1
+       5: aload_0
+       6: getfield      #50                 // Field e:Ljava/util/List;
+       9: invokeinterface #90,  1           // InterfaceMethod java/util/List.size:()I
+      14: invokeinterface #96,  3           // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2IntMap.put:(Ljava/lang/Object;I)I
+      19: pop
+      20: aload_0
+      21: getfield      #50                 // Field e:Ljava/util/List;
+      24: aload_1
+      25: invokeinterface #100,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      30: pop
+      31: aload_0
+      32: aload_1
+      33: invokespecial #82                 // Method b:(Ljava/lang/Object;)V
+      36: return
+
+  private void b(T);
+    descriptor: (Ljava/lang/Object;)V
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field d:Ljava/util/function/Function;
+       4: aload_1
+       5: invokeinterface #106,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #108                // class java/lang/Iterable
+      13: aload_0
+      14: aload_1
+      15: invokedynamic #126,  0            // InvokeDynamic #0:accept:(Lcgw;Ljava/lang/Object;)Ljava/util/function/Consumer;
+      20: invokeinterface #130,  2          // InterfaceMethod java/lang/Iterable.forEach:(Ljava/util/function/Consumer;)V
+      25: aload_0
+      26: getfield      #57                 // Field c:Ljava/util/function/Function;
+      29: aload_1
+      30: invokeinterface #106,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      35: checkcast     #108                // class java/lang/Iterable
+      38: aload_0
+      39: aload_1
+      40: invokedynamic #137,  0            // InvokeDynamic #1:accept:(Lcgw;Ljava/lang/Object;)Ljava/util/function/Consumer;
+      45: invokeinterface #130,  2          // InterfaceMethod java/lang/Iterable.forEach:(Ljava/util/function/Consumer;)V
+      50: return
+
+  public java.util.List<T> a(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/List;
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field a:Lcgz;
+       4: aload_1
+       5: invokevirtual #140                // Method cgz.a:(Ljava/lang/String;)Ljava/util/List;
+       8: astore_2
+       9: aload_1
+      10: bipush        58
+      12: invokevirtual #146                // Method java/lang/String.indexOf:(I)I
+      15: ifge          20
+      18: aload_2
+      19: areturn
+      20: aload_0
+      21: getfield      #42                 // Field b:Lcgz;
+      24: aload_1
+      25: invokevirtual #140                // Method cgz.a:(Ljava/lang/String;)Ljava/util/List;
+      28: astore_3
+      29: aload_3
+      30: invokeinterface #149,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      35: ifeq          40
+      38: aload_2
+      39: areturn
+      40: new           #10                 // class cgw$a
+      43: dup
+      44: aload_2
+      45: invokeinterface #69,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      50: aload_3
+      51: invokeinterface #69,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      56: aload_0
+      57: getfield      #55                 // Field f:Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+      60: invokespecial #152                // Method cgw$a."<init>":(Ljava/util/Iterator;Ljava/util/Iterator;Lit/unimi/dsi/fastutil/objects/Object2IntMap;)V
+      63: invokestatic  #155                // Method com/google/common/collect/Lists.newArrayList:(Ljava/util/Iterator;)Ljava/util/ArrayList;
+      66: areturn
+
+  private void a(java.lang.Object, java.lang.String);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field a:Lcgz;
+       4: aload_1
+       5: aload_2
+       6: getstatic     #162                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+       9: invokevirtual #166                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      12: invokevirtual #167                // Method cgz.a:(Ljava/lang/Object;Ljava/lang/String;)V
+      15: return
+
+  private void a(java.lang.Object, nf);
+    descriptor: (Ljava/lang/Object;Lnf;)V
+    Code:
+       0: aload_0
+       1: getfield      #42                 // Field b:Lcgz;
+       4: aload_1
+       5: aload_2
+       6: invokevirtual #173                // Method nf.toString:()Ljava/lang/String;
+       9: getstatic     #162                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      12: invokevirtual #166                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      15: invokevirtual #167                // Method cgz.a:(Ljava/lang/Object;Ljava/lang/String;)V
+      18: return
+}

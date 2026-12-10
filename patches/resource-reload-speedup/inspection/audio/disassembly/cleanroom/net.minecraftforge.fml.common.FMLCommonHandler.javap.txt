@@ -1,0 +1,1352 @@
+Source JAR: instance\libraries\com\cleanroommc\cleanroom\0.7.16-alpha\cleanroom-0.7.16-alpha-universal.jar
+Class input: net.minecraftforge.fml.common.FMLCommonHandler
+Command options: javap -c -p -s
+
+Compiled from "FMLCommonHandler.java"
+public class net.minecraftforge.fml.common.FMLCommonHandler {
+  private static final net.minecraftforge.fml.common.FMLCommonHandler INSTANCE;
+    descriptor: Lnet/minecraftforge/fml/common/FMLCommonHandler;
+
+  private net.minecraftforge.fml.common.IFMLSidedHandler sidedDelegate;
+    descriptor: Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+
+  private java.util.List<java.lang.String> brandings;
+    descriptor: Ljava/util/List;
+
+  private java.util.List<java.lang.String> brandingsNoMC;
+    descriptor: Ljava/util/List;
+
+  private java.util.List<net.minecraftforge.fml.common.ICrashCallable> crashCallables;
+    descriptor: Ljava/util/List;
+
+  private java.util.Set<bfb> handlerSet;
+    descriptor: Ljava/util/Set;
+
+  private java.lang.ref.WeakReference<bfb> handlerToCheck;
+    descriptor: Ljava/lang/ref/WeakReference;
+
+  private net.minecraftforge.fml.common.eventhandler.EventBus eventBus;
+    descriptor: Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+
+  private volatile java.util.concurrent.CountDownLatch exitLatch;
+    descriptor: Ljava/util/concurrent/CountDownLatch;
+
+  private net.minecraftforge.fml.common.FMLCommonHandler();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #104                // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_1
+       6: anewarray     #106                // class net/minecraftforge/fml/common/ICrashCallable
+       9: dup
+      10: iconst_0
+      11: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      14: invokevirtual #116                // Method net/minecraftforge/fml/common/Loader.getCallableCrashInformation:()Lnet/minecraftforge/fml/common/ICrashCallable;
+      17: aastore
+      18: invokestatic  #122                // Method com/google/common/collect/Lists.newArrayList:([Ljava/lang/Object;)Ljava/util/ArrayList;
+      21: putfield      #124                // Field crashCallables:Ljava/util/List;
+      24: aload_0
+      25: new           #126                // class com/google/common/collect/MapMaker
+      28: dup
+      29: invokespecial #127                // Method com/google/common/collect/MapMaker."<init>":()V
+      32: invokevirtual #131                // Method com/google/common/collect/MapMaker.weakKeys:()Lcom/google/common/collect/MapMaker;
+      35: invokevirtual #135                // Method com/google/common/collect/MapMaker.makeMap:()Ljava/util/concurrent/ConcurrentMap;
+      38: invokestatic  #141                // Method java/util/Collections.newSetFromMap:(Ljava/util/Map;)Ljava/util/Set;
+      41: putfield      #143                // Field handlerSet:Ljava/util/Set;
+      44: aload_0
+      45: getstatic     #148                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      48: putfield      #150                // Field eventBus:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+      51: aload_0
+      52: aconst_null
+      53: putfield      #152                // Field exitLatch:Ljava/util/concurrent/CountDownLatch;
+      56: aload_0
+      57: new           #9                  // class net/minecraftforge/fml/common/FMLCommonHandler$1
+      60: dup
+      61: aload_0
+      62: invokespecial #155                // Method net/minecraftforge/fml/common/FMLCommonHandler$1."<init>":(Lnet/minecraftforge/fml/common/FMLCommonHandler;)V
+      65: invokevirtual #159                // Method registerCrashCallable:(Lnet/minecraftforge/fml/common/ICrashCallable;)V
+      68: aload_0
+      69: new           #7                  // class net/minecraftforge/fml/common/FMLCommonHandler$2
+      72: dup
+      73: aload_0
+      74: invokespecial #160                // Method net/minecraftforge/fml/common/FMLCommonHandler$2."<init>":(Lnet/minecraftforge/fml/common/FMLCommonHandler;)V
+      77: invokevirtual #159                // Method registerCrashCallable:(Lnet/minecraftforge/fml/common/ICrashCallable;)V
+      80: return
+
+  public net.minecraftforge.fml.common.eventhandler.EventBus bus();
+    descriptor: ()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+    Code:
+       0: aload_0
+       1: getfield      #150                // Field eventBus:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: areturn
+
+  public java.util.List<java.lang.String> beginLoading(net.minecraftforge.fml.common.IFMLSidedHandler);
+    descriptor: (Lnet/minecraftforge/fml/common/IFMLSidedHandler;)Ljava/util/List;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       5: invokestatic  #172                // Method net/minecraftforge/common/MinecraftForge.initialize:()V
+       8: invokestatic  #176                // Method com/google/common/collect/ImmutableList.of:()Lcom/google/common/collect/ImmutableList;
+      11: areturn
+
+  public static net.minecraftforge.fml.common.FMLCommonHandler instance();
+    descriptor: ()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+    Code:
+       0: getstatic     #180                // Field INSTANCE:Lnet/minecraftforge/fml/common/FMLCommonHandler;
+       3: areturn
+
+  public net.minecraftforge.fml.common.ModContainer findContainerFor(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Lnet/minecraftforge/fml/common/ModContainer;
+    Code:
+       0: aload_1
+       1: instanceof    #184                // class java/lang/String
+       4: ifeq          23
+       7: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      10: invokevirtual #188                // Method net/minecraftforge/fml/common/Loader.getIndexedModList:()Ljava/util/Map;
+      13: aload_1
+      14: invokeinterface #192,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      19: checkcast     #194                // class net/minecraftforge/fml/common/ModContainer
+      22: areturn
+      23: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      26: invokevirtual #198                // Method net/minecraftforge/fml/common/Loader.getReversedModObjectList:()Lcom/google/common/collect/BiMap;
+      29: aload_1
+      30: invokeinterface #201,  2          // InterfaceMethod com/google/common/collect/BiMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      35: checkcast     #194                // class net/minecraftforge/fml/common/ModContainer
+      38: areturn
+
+  public org.apache.logging.log4j.Logger getFMLLogger();
+    descriptor: ()Lorg/apache/logging/log4j/Logger;
+    Code:
+       0: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+       3: areturn
+
+  public net.minecraftforge.fml.relauncher.Side getSide();
+    descriptor: ()Lnet/minecraftforge/fml/relauncher/Side;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #217,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+       9: areturn
+
+  public net.minecraftforge.fml.relauncher.Side getEffectiveSide();
+    descriptor: ()Lnet/minecraftforge/fml/relauncher/Side;
+    Code:
+       0: invokestatic  #224                // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+       3: invokevirtual #228                // Method java/lang/Thread.getThreadGroup:()Ljava/lang/ThreadGroup;
+       6: astore_1
+       7: aload_1
+       8: instanceof    #230                // class net/minecraftforge/fml/common/thread/SidedThreadGroup
+      11: ifeq          24
+      14: aload_1
+      15: checkcast     #230                // class net/minecraftforge/fml/common/thread/SidedThreadGroup
+      18: invokevirtual #231                // Method net/minecraftforge/fml/common/thread/SidedThreadGroup.getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+      21: goto          27
+      24: getstatic     #239                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+      27: areturn
+
+  public void raiseException(java.lang.Throwable, java.lang.String, boolean);
+    descriptor: (Ljava/lang/Throwable;Ljava/lang/String;Z)V
+    Code:
+       0: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+       3: ldc           #245                // String Something raised an exception. The message was \'{}\'. \'stopGame\' is {}
+       5: aload_2
+       6: iload_3
+       7: invokestatic  #251                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      10: aload_1
+      11: invokeinterface #257,  5          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+      16: iload_3
+      17: ifeq          31
+      20: aload_0
+      21: invokevirtual #261                // Method getSidedDelegate:()Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+      24: aload_2
+      25: aload_1
+      26: invokeinterface #265,  3          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.haltGame:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      31: return
+
+  public void computeBranding();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #274                // Field brandings:Ljava/util/List;
+       4: ifnonnull     224
+       7: invokestatic  #278                // Method com/google/common/collect/ImmutableList.builder:()Lcom/google/common/collect/ImmutableList$Builder;
+      10: astore_1
+      11: aload_1
+      12: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      15: invokevirtual #282                // Method net/minecraftforge/fml/common/Loader.getMCVersionString:()Ljava/lang/String;
+      18: invokevirtual #286                // Method com/google/common/collect/ImmutableList$Builder.add:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+      21: pop
+      22: aload_1
+      23: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      26: invokevirtual #289                // Method net/minecraftforge/fml/common/Loader.getMCPVersionString:()Ljava/lang/String;
+      29: invokevirtual #286                // Method com/google/common/collect/ImmutableList$Builder.add:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+      32: pop
+      33: aload_1
+      34: getstatic     #294                // Field com/cleanroommc/common/CleanroomVersion.BUILD_VERSION:Ljava/lang/String;
+      37: invokedynamic #306,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      42: invokevirtual #286                // Method com/google/common/collect/ImmutableList$Builder.add:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+      45: pop
+      46: aload_0
+      47: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+      50: ifnull        67
+      53: aload_1
+      54: aload_0
+      55: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+      58: invokeinterface #310,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.getAdditionalBrandingInformation:()Ljava/util/List;
+      63: invokevirtual #314                // Method com/google/common/collect/ImmutableList$Builder.addAll:(Ljava/lang/Iterable;)Lcom/google/common/collect/ImmutableList$Builder;
+      66: pop
+      67: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      70: invokevirtual #317                // Method net/minecraftforge/fml/common/Loader.getFMLBrandingProperties:()Ljava/util/Map;
+      73: ldc_w         #319                // String fmlbranding
+      76: invokeinterface #323,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      81: ifeq          106
+      84: aload_1
+      85: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      88: invokevirtual #317                // Method net/minecraftforge/fml/common/Loader.getFMLBrandingProperties:()Ljava/util/Map;
+      91: ldc_w         #319                // String fmlbranding
+      94: invokeinterface #192,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      99: checkcast     #184                // class java/lang/String
+     102: invokevirtual #286                // Method com/google/common/collect/ImmutableList$Builder.add:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+     105: pop
+     106: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+     109: invokevirtual #326                // Method net/minecraftforge/fml/common/Loader.getModList:()Ljava/util/List;
+     112: invokeinterface #332,  1          // InterfaceMethod java/util/List.size:()I
+     117: istore_2
+     118: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+     121: invokevirtual #335                // Method net/minecraftforge/fml/common/Loader.getActiveModList:()Ljava/util/List;
+     124: invokeinterface #332,  1          // InterfaceMethod java/util/List.size:()I
+     129: istore_3
+     130: aload_1
+     131: ldc_w         #337                // String %d mod%s loaded, %d mod%s active
+     134: iconst_4
+     135: anewarray     #4                  // class java/lang/Object
+     138: dup
+     139: iconst_0
+     140: iload_2
+     141: invokestatic  #342                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     144: aastore
+     145: dup
+     146: iconst_1
+     147: iload_2
+     148: iconst_1
+     149: if_icmpeq     158
+     152: ldc_w         #344                // String s
+     155: goto          161
+     158: ldc_w         #348                // String
+     161: aastore
+     162: dup
+     163: iconst_2
+     164: iload_3
+     165: invokestatic  #342                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     168: aastore
+     169: dup
+     170: iconst_3
+     171: iload_3
+     172: iconst_1
+     173: if_icmpeq     182
+     176: ldc_w         #344                // String s
+     179: goto          185
+     182: ldc_w         #348                // String
+     185: aastore
+     186: invokestatic  #352                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     189: invokevirtual #286                // Method com/google/common/collect/ImmutableList$Builder.add:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+     192: pop
+     193: aload_0
+     194: aload_1
+     195: invokevirtual #355                // Method com/google/common/collect/ImmutableList$Builder.build:()Lcom/google/common/collect/ImmutableList;
+     198: putfield      #274                // Field brandings:Ljava/util/List;
+     201: aload_0
+     202: aload_0
+     203: getfield      #274                // Field brandings:Ljava/util/List;
+     206: iconst_1
+     207: aload_0
+     208: getfield      #274                // Field brandings:Ljava/util/List;
+     211: invokeinterface #332,  1          // InterfaceMethod java/util/List.size:()I
+     216: invokeinterface #359,  3          // InterfaceMethod java/util/List.subList:(II)Ljava/util/List;
+     221: putfield      #361                // Field brandingsNoMC:Ljava/util/List;
+     224: return
+
+  public java.util.List<java.lang.String> getBrandings(boolean);
+    descriptor: (Z)Ljava/util/List;
+    Code:
+       0: aload_0
+       1: getfield      #274                // Field brandings:Ljava/util/List;
+       4: ifnonnull     11
+       7: aload_0
+       8: invokevirtual #372                // Method computeBranding:()V
+      11: iload_1
+      12: ifeq          25
+      15: aload_0
+      16: getfield      #274                // Field brandings:Ljava/util/List;
+      19: invokestatic  #376                // Method com/google/common/collect/ImmutableList.copyOf:(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;
+      22: goto          32
+      25: aload_0
+      26: getfield      #361                // Field brandingsNoMC:Ljava/util/List;
+      29: invokestatic  #376                // Method com/google/common/collect/ImmutableList.copyOf:(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;
+      32: areturn
+
+  public net.minecraftforge.fml.common.IFMLSidedHandler getSidedDelegate();
+    descriptor: ()Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: areturn
+
+  public void onPostServerTick();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #16                 // class net/minecraftforge/fml/common/gameevent/TickEvent$ServerTickEvent
+       7: dup
+       8: getstatic     #384                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      11: invokespecial #387                // Method net/minecraftforge/fml/common/gameevent/TickEvent$ServerTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;)V
+      14: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: return
+
+  public void onPostWorldTick(amu);
+    descriptor: (Lamu;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #24                 // class net/minecraftforge/fml/common/gameevent/TickEvent$WorldTickEvent
+       7: dup
+       8: getstatic     #398                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+      11: getstatic     #384                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      14: aload_1
+      15: invokespecial #401                // Method net/minecraftforge/fml/common/gameevent/TickEvent$WorldTickEvent."<init>":(Lnet/minecraftforge/fml/relauncher/Side;Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;Lamu;)V
+      18: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      21: pop
+      22: return
+
+  public void onPreServerTick();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #16                 // class net/minecraftforge/fml/common/gameevent/TickEvent$ServerTickEvent
+       7: dup
+       8: getstatic     #407                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.START:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      11: invokespecial #387                // Method net/minecraftforge/fml/common/gameevent/TickEvent$ServerTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;)V
+      14: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: return
+
+  public void onPreWorldTick(amu);
+    descriptor: (Lamu;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #24                 // class net/minecraftforge/fml/common/gameevent/TickEvent$WorldTickEvent
+       7: dup
+       8: getstatic     #398                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+      11: getstatic     #407                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.START:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      14: aload_1
+      15: invokespecial #401                // Method net/minecraftforge/fml/common/gameevent/TickEvent$WorldTickEvent."<init>":(Lnet/minecraftforge/fml/relauncher/Side;Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;Lamu;)V
+      18: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      21: pop
+      22: return
+
+  public boolean handleServerAboutToStart(net.minecraft.server.MinecraftServer);
+    descriptor: (Lnet/minecraft/server/MinecraftServer;)Z
+    Code:
+       0: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+       3: aload_1
+       4: invokevirtual #413                // Method net/minecraftforge/fml/common/Loader.serverAboutToStart:(Ljava/lang/Object;)Z
+       7: ireturn
+
+  public boolean handleServerStarting(net.minecraft.server.MinecraftServer);
+    descriptor: (Lnet/minecraft/server/MinecraftServer;)Z
+    Code:
+       0: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+       3: aload_1
+       4: invokevirtual #419                // Method net/minecraftforge/fml/common/Loader.serverStarting:(Ljava/lang/Object;)Z
+       7: ireturn
+
+  public void handleServerStarted();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+       3: invokevirtual #423                // Method net/minecraftforge/fml/common/Loader.serverStarted:()V
+       6: aload_0
+       7: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+      10: invokeinterface #426,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.allowLogins:()V
+      15: return
+
+  public void handleServerStopping();
+    descriptor: ()V
+    Code:
+       0: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+       3: invokevirtual #430                // Method net/minecraftforge/fml/common/Loader.serverStopping:()V
+       6: return
+
+  public java.io.File getSavesDirectory();
+    descriptor: ()Ljava/io/File;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #434,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.getSavesDirectory:()Ljava/io/File;
+       9: areturn
+
+  public net.minecraft.server.MinecraftServer getMinecraftServerInstance();
+    descriptor: ()Lnet/minecraft/server/MinecraftServer;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #439,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.getServer:()Lnet/minecraft/server/MinecraftServer;
+       9: areturn
+
+  public void showGuiScreen(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: aload_1
+       5: invokeinterface #443,  2          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.showGuiScreen:(Ljava/lang/Object;)V
+      10: return
+
+  public void queryUser(net.minecraftforge.fml.common.StartupQuery) throws java.lang.InterruptedException;
+    descriptor: (Lnet/minecraftforge/fml/common/StartupQuery;)V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: aload_1
+       5: invokeinterface #450,  2          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.queryUser:(Lnet/minecraftforge/fml/common/StartupQuery;)V
+      10: return
+
+  public void onServerStart(net.minecraft.server.MinecraftServer);
+    descriptor: (Lnet/minecraft/server/MinecraftServer;)V
+    Code:
+       0: invokestatic  #459                // Method net/minecraftforge/fml/server/FMLServerHandler.instance:()Lnet/minecraftforge/fml/server/FMLServerHandler;
+       3: pop
+       4: aload_0
+       5: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       8: aload_1
+       9: invokeinterface #462,  2          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.beginServerLoading:(Lnet/minecraft/server/MinecraftServer;)V
+      14: return
+
+  public void onServerStarted();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #467,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.finishServerLoading:()V
+       9: return
+
+  public void onPreClientTick();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #27                 // class net/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent
+       7: dup
+       8: getstatic     #407                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.START:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      11: invokespecial #469                // Method net/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;)V
+      14: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: return
+
+  public void onPostClientTick();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #27                 // class net/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent
+       7: dup
+       8: getstatic     #384                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      11: invokespecial #469                // Method net/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;)V
+      14: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: return
+
+  public void onRenderTickStart(float);
+    descriptor: (F)V
+    Code:
+       0: fload_1
+       1: invokestatic  #477                // Method net/minecraftforge/client/model/animation/Animation.setClientPartialTickTime:(F)V
+       4: aload_0
+       5: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       8: new           #30                 // class net/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent
+      11: dup
+      12: getstatic     #407                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.START:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      15: fload_1
+      16: invokespecial #480                // Method net/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;F)V
+      19: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      22: pop
+      23: return
+
+  public void onRenderTickEnd(float);
+    descriptor: (F)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #30                 // class net/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent
+       7: dup
+       8: getstatic     #384                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      11: fload_1
+      12: invokespecial #480                // Method net/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;F)V
+      15: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      18: pop
+      19: return
+
+  public void onPlayerPreTick(aed);
+    descriptor: (Laed;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #33                 // class net/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent
+       7: dup
+       8: getstatic     #407                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.START:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      11: aload_1
+      12: invokespecial #488                // Method net/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;Laed;)V
+      15: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      18: pop
+      19: return
+
+  public void onPlayerPostTick(aed);
+    descriptor: (Laed;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #33                 // class net/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent
+       7: dup
+       8: getstatic     #384                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      11: aload_1
+      12: invokespecial #488                // Method net/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent."<init>":(Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;Laed;)V
+      15: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      18: pop
+      19: return
+
+  public void registerCrashCallable(net.minecraftforge.fml.common.ICrashCallable);
+    descriptor: (Lnet/minecraftforge/fml/common/ICrashCallable;)V
+    Code:
+       0: aload_0
+       1: getfield      #124                // Field crashCallables:Ljava/util/List;
+       4: aload_1
+       5: invokeinterface #493,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      10: pop
+      11: return
+
+  public void enhanceCrashReport(b, c);
+    descriptor: (Lb;Lc;)V
+    Code:
+       0: aload_0
+       1: getfield      #124                // Field crashCallables:Ljava/util/List;
+       4: invokeinterface #501,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_3
+      10: aload_3
+      11: invokeinterface #507,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          46
+      19: aload_3
+      20: invokeinterface #511,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #106                // class net/minecraftforge/fml/common/ICrashCallable
+      28: astore        4
+      30: aload_2
+      31: aload         4
+      33: invokeinterface #514,  1          // InterfaceMethod net/minecraftforge/fml/common/ICrashCallable.getLabel:()Ljava/lang/String;
+      38: aload         4
+      40: invokevirtual #520                // Method c.a:(Ljava/lang/String;Ld;)V
+      43: goto          10
+      46: return
+
+  public void handleWorldDataSave(bfb, bfd, fy);
+    descriptor: (Lbfb;Lbfd;Lfy;)V
+    Code:
+       0: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+       3: invokevirtual #326                // Method net/minecraftforge/fml/common/Loader.getModList:()Ljava/util/List;
+       6: invokeinterface #501,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      11: astore        4
+      13: aload         4
+      15: invokeinterface #507,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      20: ifeq          85
+      23: aload         4
+      25: invokeinterface #511,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      30: checkcast     #194                // class net/minecraftforge/fml/common/ModContainer
+      33: astore        5
+      35: aload         5
+      37: instanceof    #529                // class net/minecraftforge/fml/common/InjectedModContainer
+      40: ifeq          82
+      43: aload         5
+      45: checkcast     #529                // class net/minecraftforge/fml/common/InjectedModContainer
+      48: invokevirtual #533                // Method net/minecraftforge/fml/common/InjectedModContainer.getWrappedWorldAccessContainer:()Lnet/minecraftforge/fml/common/WorldAccessContainer;
+      51: astore        6
+      53: aload         6
+      55: ifnull        82
+      58: aload         6
+      60: aload_1
+      61: aload_2
+      62: invokeinterface #539,  3          // InterfaceMethod net/minecraftforge/fml/common/WorldAccessContainer.getDataForWriting:(Lbfb;Lbfd;)Lfy;
+      67: astore        7
+      69: aload_3
+      70: aload         5
+      72: invokeinterface #542,  1          // InterfaceMethod net/minecraftforge/fml/common/ModContainer.getModId:()Ljava/lang/String;
+      77: aload         7
+      79: invokevirtual #547                // Method fy.a:(Ljava/lang/String;Lgn;)V
+      82: goto          13
+      85: return
+
+  public void handleWorldDataLoad(bfb, bfd, fy);
+    descriptor: (Lbfb;Lbfd;Lfy;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #560                // Method getEffectiveSide:()Lnet/minecraftforge/fml/relauncher/Side;
+       4: getstatic     #398                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+       7: if_acmpeq     11
+      10: return
+      11: aload_0
+      12: getfield      #143                // Field handlerSet:Ljava/util/Set;
+      15: aload_1
+      16: invokeinterface #565,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      21: ifeq          25
+      24: return
+      25: aload_0
+      26: getfield      #143                // Field handlerSet:Ljava/util/Set;
+      29: aload_1
+      30: invokeinterface #566,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      35: pop
+      36: aload_0
+      37: new           #568                // class java/lang/ref/WeakReference
+      40: dup
+      41: aload_1
+      42: invokespecial #570                // Method java/lang/ref/WeakReference."<init>":(Ljava/lang/Object;)V
+      45: putfield      #572                // Field handlerToCheck:Ljava/lang/ref/WeakReference;
+      48: invokestatic  #578                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+      51: astore        4
+      53: aload_2
+      54: aload         4
+      56: invokevirtual #584                // Method bfd.setAdditionalProperties:(Ljava/util/Map;)V
+      59: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      62: invokevirtual #326                // Method net/minecraftforge/fml/common/Loader.getModList:()Ljava/util/List;
+      65: invokeinterface #501,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      70: astore        5
+      72: aload         5
+      74: invokeinterface #507,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      79: ifeq          142
+      82: aload         5
+      84: invokeinterface #511,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      89: checkcast     #194                // class net/minecraftforge/fml/common/ModContainer
+      92: astore        6
+      94: aload         6
+      96: instanceof    #529                // class net/minecraftforge/fml/common/InjectedModContainer
+      99: ifeq          139
+     102: aload         6
+     104: checkcast     #529                // class net/minecraftforge/fml/common/InjectedModContainer
+     107: invokevirtual #533                // Method net/minecraftforge/fml/common/InjectedModContainer.getWrappedWorldAccessContainer:()Lnet/minecraftforge/fml/common/WorldAccessContainer;
+     110: astore        7
+     112: aload         7
+     114: ifnull        139
+     117: aload         7
+     119: aload_1
+     120: aload_2
+     121: aload         4
+     123: aload_3
+     124: aload         6
+     126: invokeinterface #542,  1          // InterfaceMethod net/minecraftforge/fml/common/ModContainer.getModId:()Ljava/lang/String;
+     131: invokevirtual #588                // Method fy.p:(Ljava/lang/String;)Lfy;
+     134: invokeinterface #592,  5          // InterfaceMethod net/minecraftforge/fml/common/WorldAccessContainer.readData:(Lbfb;Lbfd;Ljava/util/Map;Lfy;)V
+     139: goto          72
+     142: return
+
+  public void confirmBackupLevelDatUse(bfb);
+    descriptor: (Lbfb;)V
+    Code:
+       0: aload_0
+       1: getfield      #572                // Field handlerToCheck:Ljava/lang/ref/WeakReference;
+       4: ifnull        18
+       7: aload_0
+       8: getfield      #572                // Field handlerToCheck:Ljava/lang/ref/WeakReference;
+      11: invokevirtual #599                // Method java/lang/ref/WeakReference.get:()Ljava/lang/Object;
+      14: aload_1
+      15: if_acmpeq     24
+      18: aload_0
+      19: aconst_null
+      20: putfield      #572                // Field handlerToCheck:Ljava/lang/ref/WeakReference;
+      23: return
+      24: ldc_w         #601                // String Forge Mod Loader detected that the backup level.dat is being used.\n\nThis may happen due to a bug or corruption, continuing can damage\nyour world beyond repair or lose data / progress.\n\nIt\'s recommended to create a world backup before continuing.\n
+      27: astore_2
+      28: aload_2
+      29: invokestatic  #607                // Method net/minecraftforge/fml/common/StartupQuery.confirm:(Ljava/lang/String;)Z
+      32: istore_3
+      33: iload_3
+      34: ifne          40
+      37: invokestatic  #610                // Method net/minecraftforge/fml/common/StartupQuery.abort:()V
+      40: return
+
+  public boolean isDisplayCloseRequested();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: ifnull        23
+       7: aload_0
+       8: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+      11: invokeinterface #615,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.isDisplayCloseRequested:()Z
+      16: ifeq          23
+      19: iconst_1
+      20: goto          24
+      23: iconst_0
+      24: ireturn
+
+  public boolean shouldServerBeKilledQuietly();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: ifnonnull     9
+       7: iconst_0
+       8: ireturn
+       9: aload_0
+      10: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+      13: invokeinterface #619,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.shouldServerShouldBeKilledQuietly:()Z
+      18: ireturn
+
+  public void expectServerStopped();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: new           #622                // class java/util/concurrent/CountDownLatch
+       4: dup
+       5: iconst_1
+       6: invokespecial #625                // Method java/util/concurrent/CountDownLatch."<init>":(I)V
+       9: putfield      #152                // Field exitLatch:Ljava/util/concurrent/CountDownLatch;
+      12: return
+
+  public void handleExit(int);
+    descriptor: (I)V
+    Code:
+       0: aload_0
+       1: getfield      #152                // Field exitLatch:Ljava/util/concurrent/CountDownLatch;
+       4: astore_2
+       5: aload_2
+       6: ifnull        73
+       9: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      12: ldc_w         #628                // String Waiting for the server to terminate/save.
+      15: invokeinterface #632,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      20: aload_2
+      21: ldc2_w        #633                // long 10l
+      24: getstatic     #640                // Field java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+      27: invokevirtual #644                // Method java/util/concurrent/CountDownLatch.await:(JLjava/util/concurrent/TimeUnit;)Z
+      30: ifne          47
+      33: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      36: ldc_w         #646                // String The server didn\'t stop within 10 seconds, exiting anyway.
+      39: invokeinterface #649,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+      44: goto          58
+      47: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      50: ldc_w         #651                // String Server terminated.
+      53: invokeinterface #632,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      58: goto          73
+      61: astore_3
+      62: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      65: ldc_w         #653                // String Interrupted wait, exiting.
+      68: invokeinterface #649,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+      73: iload_1
+      74: invokestatic  #658                // Method java/lang/System.exit:(I)V
+      77: return
+    Exception table:
+       from    to  target type
+           9    58    61   Class java/lang/InterruptedException
+
+  public void handleServerStopped();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #666,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.serverStopped:()V
+       9: aload_0
+      10: invokevirtual #668                // Method getMinecraftServerInstance:()Lnet/minecraft/server/MinecraftServer;
+      13: astore_1
+      14: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      17: invokevirtual #669                // Method net/minecraftforge/fml/common/Loader.serverStopped:()V
+      20: aload_1
+      21: ifnull        38
+      24: ldc_w         #671                // class net/minecraft/server/MinecraftServer
+      27: aload_1
+      28: iconst_0
+      29: invokestatic  #251                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      32: ldc_w         #673                // String field_71316_v
+      35: invokestatic  #679                // Method net/minecraftforge/fml/common/ObfuscationReflectionHelper.setPrivateValue:(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)V
+      38: aload_0
+      39: getfield      #152                // Field exitLatch:Ljava/util/concurrent/CountDownLatch;
+      42: astore_2
+      43: aload_2
+      44: ifnull        56
+      47: aload_2
+      48: invokevirtual #682                // Method java/util/concurrent/CountDownLatch.countDown:()V
+      51: aload_0
+      52: aconst_null
+      53: putfield      #152                // Field exitLatch:Ljava/util/concurrent/CountDownLatch;
+      56: return
+
+  public java.lang.String getModName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: iconst_3
+       1: invokestatic  #687                // Method com/google/common/collect/Lists.newArrayListWithExpectedSize:(I)Ljava/util/ArrayList;
+       4: astore_1
+       5: aload_1
+       6: ldc_w         #689                // String fml
+       9: invokeinterface #493,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      14: pop
+      15: aload_1
+      16: ldc_w         #691                // String forge
+      19: invokeinterface #493,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      24: pop
+      25: aload_1
+      26: ldc_w         #693                // String cleanroom
+      29: invokeinterface #493,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      34: pop
+      35: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      38: invokevirtual #317                // Method net/minecraftforge/fml/common/Loader.getFMLBrandingProperties:()Ljava/util/Map;
+      41: ldc_w         #695                // String snooperbranding
+      44: invokeinterface #323,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      49: ifeq          76
+      52: aload_1
+      53: invokestatic  #112                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+      56: invokevirtual #317                // Method net/minecraftforge/fml/common/Loader.getFMLBrandingProperties:()Ljava/util/Map;
+      59: ldc_w         #695                // String snooperbranding
+      62: invokeinterface #192,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      67: checkcast     #184                // class java/lang/String
+      70: invokeinterface #493,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      75: pop
+      76: bipush        44
+      78: invokestatic  #701                // Method com/google/common/base/Joiner.on:(C)Lcom/google/common/base/Joiner;
+      81: aload_1
+      82: invokevirtual #705                // Method com/google/common/base/Joiner.join:(Ljava/lang/Iterable;)Ljava/lang/String;
+      85: areturn
+
+  public void addModToResourcePack(net.minecraftforge.fml.common.ModContainer);
+    descriptor: (Lnet/minecraftforge/fml/common/ModContainer;)V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: aload_1
+       5: invokeinterface #711,  2          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.addModAsResource:(Lnet/minecraftforge/fml/common/ModContainer;)V
+      10: return
+
+  public java.lang.String getCurrentLanguage();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #715,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.getCurrentLanguage:()Ljava/lang/String;
+       9: areturn
+
+  public void bootstrap();
+    descriptor: ()V
+    Code:
+       0: return
+
+  public gw getClientToServerNetworkManager();
+    descriptor: ()Lgw;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #720,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.getClientToServerNetworkManager:()Lgw;
+       9: areturn
+
+  public void fireMouseInput();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #36                 // class net/minecraftforge/fml/common/gameevent/InputEvent$MouseInputEvent
+       7: dup
+       8: invokespecial #722                // Method net/minecraftforge/fml/common/gameevent/InputEvent$MouseInputEvent."<init>":()V
+      11: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      14: pop
+      15: return
+
+  public void fireKeyInput();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #41                 // class net/minecraftforge/fml/common/gameevent/InputEvent$KeyInputEvent
+       7: dup
+       8: invokespecial #724                // Method net/minecraftforge/fml/common/gameevent/InputEvent$KeyInputEvent."<init>":()V
+      11: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      14: pop
+      15: return
+
+  public void firePlayerChangedDimensionEvent(aed, int, int);
+    descriptor: (Laed;II)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #44                 // class net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerChangedDimensionEvent
+       7: dup
+       8: aload_1
+       9: iload_2
+      10: iload_3
+      11: invokespecial #728                // Method net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerChangedDimensionEvent."<init>":(Laed;II)V
+      14: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: return
+
+  public void firePlayerLoggedIn(aed);
+    descriptor: (Laed;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #49                 // class net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent
+       7: dup
+       8: aload_1
+       9: invokespecial #733                // Method net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent."<init>":(Laed;)V
+      12: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      15: pop
+      16: return
+
+  public void firePlayerLoggedOut(aed);
+    descriptor: (Laed;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #52                 // class net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedOutEvent
+       7: dup
+       8: aload_1
+       9: invokespecial #735                // Method net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedOutEvent."<init>":(Laed;)V
+      12: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      15: pop
+      16: return
+
+  public void firePlayerRespawnEvent(aed, boolean);
+    descriptor: (Laed;Z)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #55                 // class net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerRespawnEvent
+       7: dup
+       8: aload_1
+       9: iload_2
+      10: invokespecial #739                // Method net/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerRespawnEvent."<init>":(Laed;Z)V
+      13: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      16: pop
+      17: return
+
+  public void firePlayerItemPickupEvent(aed, acl, aip);
+    descriptor: (Laed;Lacl;Laip;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #58                 // class net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemPickupEvent
+       7: dup
+       8: aload_1
+       9: aload_2
+      10: aload_3
+      11: invokespecial #744                // Method net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemPickupEvent."<init>":(Laed;Lacl;Laip;)V
+      14: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: return
+
+  public void firePlayerCraftingEvent(aed, aip, tv);
+    descriptor: (Laed;Laip;Ltv;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #61                 // class net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent
+       7: dup
+       8: aload_1
+       9: aload_2
+      10: aload_3
+      11: invokespecial #752                // Method net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemCraftedEvent."<init>":(Laed;Laip;Ltv;)V
+      14: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      17: pop
+      18: return
+
+  public void firePlayerSmeltedEvent(aed, aip);
+    descriptor: (Laed;Laip;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #64                 // class net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemSmeltedEvent
+       7: dup
+       8: aload_1
+       9: aload_2
+      10: invokespecial #759                // Method net/minecraftforge/fml/common/gameevent/PlayerEvent$ItemSmeltedEvent."<init>":(Laed;Laip;)V
+      13: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      16: pop
+      17: return
+
+  public hb getClientPlayHandler();
+    descriptor: ()Lhb;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #764,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.getClientPlayHandler:()Lhb;
+       9: areturn
+
+  public void fireNetRegistrationEvent(gw, java.util.Set<java.lang.String>, java.lang.String, net.minecraftforge.fml.relauncher.Side);
+    descriptor: (Lgw;Ljava/util/Set;Ljava/lang/String;Lnet/minecraftforge/fml/relauncher/Side;)V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: aload_0
+       5: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       8: aload_1
+       9: aload_2
+      10: aload_3
+      11: aload         4
+      13: invokeinterface #770,  6          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.fireNetRegistrationEvent:(Lnet/minecraftforge/fml/common/eventhandler/EventBus;Lgw;Ljava/util/Set;Ljava/lang/String;Lnet/minecraftforge/fml/relauncher/Side;)V
+      18: return
+
+  public boolean shouldAllowPlayerLogins();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #779,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.shouldAllowPlayerLogins:()Z
+       9: ireturn
+
+  public void fireServerConnectionEvent(gw);
+    descriptor: (Lgw;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       4: new           #67                 // class net/minecraftforge/fml/common/network/FMLNetworkEvent$ServerConnectionFromClientEvent
+       7: dup
+       8: aload_1
+       9: invokespecial #783                // Method net/minecraftforge/fml/common/network/FMLNetworkEvent$ServerConnectionFromClientEvent."<init>":(Lgw;)V
+      12: invokevirtual #393                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+      15: pop
+      16: return
+
+  public boolean handleServerHandshake(md, gw);
+    descriptor: (Lmd;Lgw;)Z
+    Code:
+       0: aload_0
+       1: invokevirtual #786                // Method shouldAllowPlayerLogins:()Z
+       4: ifne          62
+       7: new           #788                // class ho
+      10: dup
+      11: ldc_w         #790                // String Server is still starting! Please wait before reconnecting.
+      14: invokespecial #792                // Method ho."<init>":(Ljava/lang/String;)V
+      17: astore_3
+      18: aload_1
+      19: invokevirtual #797                // Method md.a:()Lgx;
+      22: getstatic     #802                // Field gx.c:Lgx;
+      25: if_acmpeq     55
+      28: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      31: ldc_w         #804                // String Disconnecting Player: {}
+      34: aload_3
+      35: invokevirtual #806                // Method ho.c:()Ljava/lang/String;
+      38: invokeinterface #809,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+      43: aload_2
+      44: new           #811                // class mk
+      47: dup
+      48: aload_3
+      49: invokespecial #814                // Method mk."<init>":(Lhh;)V
+      52: invokevirtual #819                // Method gw.a:(Lht;)V
+      55: aload_2
+      56: aload_3
+      57: invokevirtual #821                // Method gw.a:(Lhh;)V
+      60: iconst_0
+      61: ireturn
+      62: aload_1
+      63: invokevirtual #797                // Method md.a:()Lgx;
+      66: getstatic     #824                // Field gx.d:Lgx;
+      69: if_acmpne     152
+      72: getstatic     #829                // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+      75: getstatic     #239                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+      78: invokevirtual #833                // Method net/minecraftforge/fml/common/network/NetworkRegistry.isVanillaAccepted:(Lnet/minecraftforge/fml/relauncher/Side;)Z
+      81: ifne          152
+      84: aload_1
+      85: invokevirtual #836                // Method md.hasFMLMarker:()Z
+      88: ifne          152
+      91: aload_2
+      92: getstatic     #824                // Field gx.d:Lgx;
+      95: invokevirtual #839                // Method gw.a:(Lgx;)V
+      98: new           #788                // class ho
+     101: dup
+     102: ldc_w         #841                // String This server has mods that require FML/Forge to be installed on the client. Contact your server admin for more details.
+     105: invokespecial #792                // Method ho."<init>":(Ljava/lang/String;)V
+     108: astore_3
+     109: getstatic     #829                // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+     112: getstatic     #239                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+     115: invokevirtual #845                // Method net/minecraftforge/fml/common/network/NetworkRegistry.getRequiredMods:(Lnet/minecraftforge/fml/relauncher/Side;)Ljava/util/Collection;
+     118: astore        4
+     120: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+     123: ldc_w         #847                // String Disconnecting Player: This server has mods that require FML/Forge to be installed on the client: {}
+     126: aload         4
+     128: invokeinterface #809,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+     133: aload_2
+     134: new           #811                // class mk
+     137: dup
+     138: aload_3
+     139: invokespecial #814                // Method mk."<init>":(Lhh;)V
+     142: invokevirtual #819                // Method gw.a:(Lht;)V
+     145: aload_2
+     146: aload_3
+     147: invokevirtual #821                // Method gw.a:(Lhh;)V
+     150: iconst_0
+     151: ireturn
+     152: aload_2
+     153: invokevirtual #850                // Method gw.channel:()Lio/netty/channel/Channel;
+     156: getstatic     #854                // Field net/minecraftforge/fml/common/network/NetworkRegistry.FML_MARKER:Lio/netty/util/AttributeKey;
+     159: invokeinterface #860,  2          // InterfaceMethod io/netty/channel/Channel.attr:(Lio/netty/util/AttributeKey;)Lio/netty/util/Attribute;
+     164: aload_1
+     165: invokevirtual #836                // Method md.hasFMLMarker:()Z
+     168: invokestatic  #251                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     171: invokeinterface #865,  2          // InterfaceMethod io/netty/util/Attribute.set:(Ljava/lang/Object;)V
+     176: iconst_1
+     177: ireturn
+
+  public void processWindowMessages();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: ifnonnull     8
+       7: return
+       8: aload_0
+       9: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+      12: invokeinterface #873,  1          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.processWindowMessages:()V
+      17: return
+
+  public void exitJava(int, boolean);
+    descriptor: (IZ)V
+    Code:
+       0: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+       3: ldc_w         #877                // String Java has been asked to exit (code {})
+       6: iload_1
+       7: invokestatic  #342                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      10: invokeinterface #879,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+      15: iload_2
+      16: ifeq          30
+      19: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      22: ldc_w         #881                // String This is an abortive exit and could cause world corruption or other things
+      25: invokeinterface #649,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+      30: invokestatic  #224                // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+      33: invokevirtual #885                // Method java/lang/Thread.getStackTrace:()[Ljava/lang/StackTraceElement;
+      36: astore_3
+      37: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      40: ldc_w         #887                // String Exit trace:
+      43: invokeinterface #649,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+      48: iconst_2
+      49: istore        4
+      51: iload         4
+      53: aload_3
+      54: arraylength
+      55: if_icmpge     79
+      58: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      61: ldc_w         #891                // String \t{}
+      64: aload_3
+      65: iload         4
+      67: aaload
+      68: invokeinterface #879,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+      73: iinc          4, 1
+      76: goto          51
+      79: iload_2
+      80: ifeq          93
+      83: invokestatic  #897                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+      86: iload_1
+      87: invokevirtual #900                // Method java/lang/Runtime.halt:(I)V
+      90: goto          100
+      93: invokestatic  #897                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+      96: iload_1
+      97: invokevirtual #901                // Method java/lang/Runtime.exit:(I)V
+     100: return
+
+  public tr getWorldThread(hb);
+    descriptor: (Lhb;)Ltr;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: aload_1
+       5: invokeinterface #909,  2          // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.getWorldThread:(Lhb;)Ltr;
+      10: areturn
+
+  public static void callFuture(java.util.concurrent.FutureTask<?>);
+    descriptor: (Ljava/util/concurrent/FutureTask;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #921                // Method java/util/concurrent/FutureTask.run:()V
+       4: aload_0
+       5: invokevirtual #922                // Method java/util/concurrent/FutureTask.get:()Ljava/lang/Object;
+       8: pop
+       9: goto          29
+      12: astore_1
+      13: getstatic     #211                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+      16: ldc_w         #926                // String Exception caught executing FutureTask: {}
+      19: aload_1
+      20: invokevirtual #929                // Method java/lang/Exception.toString:()Ljava/lang/String;
+      23: aload_1
+      24: invokeinterface #933,  4          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      29: return
+    Exception table:
+       from    to  target type
+           0     9    12   Class java/lang/InterruptedException
+           0     9    12   Class java/util/concurrent/ExecutionException
+
+  public java.io.InputStream loadLanguage(java.util.Map<java.lang.String, java.lang.String>, java.io.InputStream) throws java.io.IOException;
+    descriptor: (Ljava/util/Map;Ljava/io/InputStream;)Ljava/io/InputStream;
+    Code:
+       0: aload_2
+       1: invokestatic  #949                // Method org/apache/commons/io/IOUtils.toByteArray:(Ljava/io/InputStream;)[B
+       4: astore_3
+       5: iconst_0
+       6: istore        4
+       8: new           #951                // class java/io/ByteArrayInputStream
+      11: dup
+      12: aload_3
+      13: invokespecial #954                // Method java/io/ByteArrayInputStream."<init>":([B)V
+      16: getstatic     #960                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      19: invokestatic  #964                // Method org/apache/commons/io/IOUtils.readLines:(Ljava/io/InputStream;Ljava/nio/charset/Charset;)Ljava/util/List;
+      22: invokeinterface #501,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      27: astore        5
+      29: aload         5
+      31: invokeinterface #507,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      36: ifeq          101
+      39: aload         5
+      41: invokeinterface #511,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      46: checkcast     #184                // class java/lang/String
+      49: astore        6
+      51: aload         6
+      53: invokevirtual #969                // Method java/lang/String.isEmpty:()Z
+      56: ifne          98
+      59: aload         6
+      61: iconst_0
+      62: invokevirtual #973                // Method java/lang/String.charAt:(I)C
+      65: bipush        35
+      67: if_icmpne     98
+      70: aload         6
+      72: iconst_1
+      73: invokevirtual #977                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      76: invokevirtual #980                // Method java/lang/String.trim:()Ljava/lang/String;
+      79: astore        6
+      81: aload         6
+      83: ldc_w         #982                // String PARSE_ESCAPES
+      86: invokevirtual #985                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      89: ifeq          98
+      92: iconst_1
+      93: istore        4
+      95: goto          101
+      98: goto          29
+     101: iload         4
+     103: ifne          115
+     106: new           #951                // class java/io/ByteArrayInputStream
+     109: dup
+     110: aload_3
+     111: invokespecial #954                // Method java/io/ByteArrayInputStream."<init>":([B)V
+     114: areturn
+     115: new           #987                // class java/util/Properties
+     118: dup
+     119: invokespecial #988                // Method java/util/Properties."<init>":()V
+     122: astore        5
+     124: aload         5
+     126: new           #990                // class java/io/InputStreamReader
+     129: dup
+     130: new           #951                // class java/io/ByteArrayInputStream
+     133: dup
+     134: aload_3
+     135: invokespecial #954                // Method java/io/ByteArrayInputStream."<init>":([B)V
+     138: getstatic     #960                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+     141: invokespecial #993                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+     144: invokevirtual #997                // Method java/util/Properties.load:(Ljava/io/Reader;)V
+     147: aload         5
+     149: invokevirtual #1001               // Method java/util/Properties.entrySet:()Ljava/util/Set;
+     152: invokeinterface #1002,  1         // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     157: astore        6
+     159: aload         6
+     161: invokeinterface #507,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     166: ifeq          211
+     169: aload         6
+     171: invokeinterface #511,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     176: checkcast     #72                 // class java/util/Map$Entry
+     179: astore        7
+     181: aload_1
+     182: aload         7
+     184: invokeinterface #1005,  1         // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     189: checkcast     #184                // class java/lang/String
+     192: aload         7
+     194: invokeinterface #1008,  1         // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     199: checkcast     #184                // class java/lang/String
+     202: invokeinterface #1012,  3         // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     207: pop
+     208: goto          159
+     211: aload         5
+     213: invokevirtual #1015               // Method java/util/Properties.clear:()V
+     216: aconst_null
+     217: areturn
+
+  public java.lang.String stripSpecialChars(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: ifnull        20
+       7: aload_0
+       8: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+      11: aload_1
+      12: invokeinterface #1029,  2         // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.stripSpecialChars:(Ljava/lang/String;)Ljava/lang/String;
+      17: goto          21
+      20: aload_1
+      21: areturn
+
+  public void reloadRenderers();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #1032,  1         // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.reloadRenderers:()V
+       9: return
+
+  public void fireSidedRegistryEvents();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #1035,  1         // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.fireSidedRegistryEvents:()V
+       9: return
+
+  public net.minecraftforge.common.util.CompoundDataFixer getDataFixer();
+    descriptor: ()Lnet/minecraftforge/common/util/CompoundDataFixer;
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #1039,  1         // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.getDataFixer:()Lnet/minecraftforge/common/util/CompoundDataFixer;
+       9: areturn
+
+  public boolean isDisplayVSyncForced();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #1042,  1         // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.isDisplayVSyncForced:()Z
+       9: ireturn
+
+  public void resetClientRecipeBook();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #1045,  1         // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.resetClientRecipeBook:()V
+       9: return
+
+  public void reloadSearchTrees();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #1048,  1         // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.reloadSearchTrees:()V
+       9: return
+
+  public void reloadCreativeSettings();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #169                // Field sidedDelegate:Lnet/minecraftforge/fml/common/IFMLSidedHandler;
+       4: invokeinterface #1051,  1         // InterfaceMethod net/minecraftforge/fml/common/IFMLSidedHandler.reloadCreativeSettings:()V
+       9: return
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: new           #2                  // class net/minecraftforge/fml/common/FMLCommonHandler
+       3: dup
+       4: invokespecial #1053               // Method "<init>":()V
+       7: putstatic     #180                // Field INSTANCE:Lnet/minecraftforge/fml/common/FMLCommonHandler;
+      10: return
+}

@@ -1,0 +1,37 @@
+Source JAR: instance\game\mods\AmbientSounds_v3.1.5_mc1.12.2.jar
+Class input: com.creativemd.ambientsounds.AmbientSoundEngine$1$1
+Command options: javap -c -p -s
+
+Compiled from "AmbientSoundEngine.java"
+class com.creativemd.ambientsounds.AmbientSoundEngine$1$1 extends java.net.URLConnection {
+  final com.creativemd.ambientsounds.AmbientSoundEngine$1 this$0;
+    descriptor: Lcom/creativemd/ambientsounds/AmbientSoundEngine$1;
+
+  com.creativemd.ambientsounds.AmbientSoundEngine$1$1(com.creativemd.ambientsounds.AmbientSoundEngine$1, java.net.URL);
+    descriptor: (Lcom/creativemd/ambientsounds/AmbientSoundEngine$1;Ljava/net/URL;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #16                 // Field this$0:Lcom/creativemd/ambientsounds/AmbientSoundEngine$1;
+       5: aload_0
+       6: aload_2
+       7: invokespecial #19                 // Method java/net/URLConnection."<init>":(Ljava/net/URL;)V
+      10: return
+
+  public void connect() throws java.io.IOException;
+    descriptor: ()V
+    Code:
+       0: return
+
+  public java.io.InputStream getInputStream() throws java.io.IOException;
+    descriptor: ()Ljava/io/InputStream;
+    Code:
+       0: invokestatic  #35                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       3: invokevirtual #39                 // Method net/minecraft/client/Minecraft.func_110442_L:()Lnet/minecraft/client/resources/IResourceManager;
+       6: aload_0
+       7: getfield      #16                 // Field this$0:Lcom/creativemd/ambientsounds/AmbientSoundEngine$1;
+      10: getfield      #43                 // Field com/creativemd/ambientsounds/AmbientSoundEngine$1.val$p_148612_0_:Lnet/minecraft/util/ResourceLocation;
+      13: invokeinterface #49,  2           // InterfaceMethod net/minecraft/client/resources/IResourceManager.func_110536_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/resources/IResource;
+      18: invokeinterface #54,  1           // InterfaceMethod net/minecraft/client/resources/IResource.func_110527_b:()Ljava/io/InputStream;
+      23: areturn
+}

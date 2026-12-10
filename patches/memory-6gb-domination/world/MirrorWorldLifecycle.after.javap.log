@@ -1,0 +1,229 @@
+Compiled from "MirrorWorldLifecycle.java"
+public final class com.mrcrayfish.furniture.client.MirrorWorldLifecycle {
+  private static final java.lang.reflect.Field globalTiles;
+    descriptor: Ljava/lang/reflect/Field;
+
+  private static net.minecraft.client.multiplayer.WorldClient boundWorld;
+    descriptor: Lnet/minecraft/client/multiplayer/WorldClient;
+
+  private com.mrcrayfish.furniture.client.MirrorWorldLifecycle();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static net.minecraft.client.renderer.RenderGlobal forRender(net.minecraft.client.renderer.RenderGlobal);
+    descriptor: (Lnet/minecraft/client/renderer/RenderGlobal;)Lnet/minecraft/client/renderer/RenderGlobal;
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: getfield      #13                 // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+         6: astore_1
+         7: getstatic     #17                 // Field boundWorld:Lnet/minecraft/client/multiplayer/WorldClient;
+        10: aload_1
+        11: if_acmpeq     19
+        14: aload_0
+        15: aload_1
+        16: invokestatic  #22                 // Method bind:(Lnet/minecraft/client/renderer/RenderGlobal;Lnet/minecraft/client/multiplayer/WorldClient;)V
+        19: aload_0
+        20: areturn
+
+  public static void unload(net.minecraft.world.World, net.minecraft.client.renderer.RenderGlobal, java.util.Map<com.mrcrayfish.furniture.entity.EntityMirror, java.lang.Integer>);
+    descriptor: (Lnet/minecraft/world/World;Lnet/minecraft/client/renderer/RenderGlobal;Ljava/util/Map;)V
+    Code:
+         0: aload_0
+         1: instanceof    #26                 // class net/minecraft/client/multiplayer/WorldClient
+         4: ifne          8
+         7: return
+         8: invokestatic  #7                  // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        11: astore_3
+        12: aload_3
+        13: invokevirtual #28                 // Method net/minecraft/client/Minecraft.func_152345_ab:()Z
+        16: ifne          33
+        19: aload_3
+        20: aload_0
+        21: aload_1
+        22: aload_2
+        23: invokedynamic #32,  0             // InvokeDynamic #0:run:(Lnet/minecraft/world/World;Lnet/minecraft/client/renderer/RenderGlobal;Ljava/util/Map;)Ljava/lang/Runnable;
+        28: invokevirtual #36                 // Method net/minecraft/client/Minecraft.func_152344_a:(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
+        31: pop
+        32: return
+        33: aload_2
+        34: invokeinterface #40,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        39: invokeinterface #46,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        44: astore        4
+        46: aload         4
+        48: invokeinterface #52,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        53: ifeq          111
+        56: aload         4
+        58: invokeinterface #57,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        63: checkcast     #61                 // class java/util/Map$Entry
+        66: astore        5
+        68: aload         5
+        70: invokeinterface #63,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        75: checkcast     #66                 // class com/mrcrayfish/furniture/entity/EntityMirror
+        78: getfield      #68                 // Field com/mrcrayfish/furniture/entity/EntityMirror.field_70170_p:Lnet/minecraft/world/World;
+        81: aload_0
+        82: if_acmpne     108
+        85: aload         5
+        87: invokeinterface #72,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        92: checkcast     #75                 // class java/lang/Integer
+        95: invokevirtual #77                 // Method java/lang/Integer.intValue:()I
+        98: invokestatic  #81                 // Method net/minecraft/client/renderer/GlStateManager.func_179150_h:(I)V
+       101: aload         4
+       103: invokeinterface #87,  1           // InterfaceMethod java/util/Iterator.remove:()V
+       108: goto          46
+       111: getstatic     #90                 // Field com/mrcrayfish/furniture/proxy/ClientProxy.backupEntity:Lnet/minecraft/entity/Entity;
+       114: ifnull        131
+       117: getstatic     #90                 // Field com/mrcrayfish/furniture/proxy/ClientProxy.backupEntity:Lnet/minecraft/entity/Entity;
+       120: getfield      #96                 // Field net/minecraft/entity/Entity.field_70170_p:Lnet/minecraft/world/World;
+       123: aload_0
+       124: if_acmpne     131
+       127: aconst_null
+       128: putstatic     #90                 // Field com/mrcrayfish/furniture/proxy/ClientProxy.backupEntity:Lnet/minecraft/entity/Entity;
+       131: getstatic     #99                 // Field com/mrcrayfish/furniture/proxy/ClientProxy.renderEntity:Lnet/minecraft/entity/Entity;
+       134: ifnull        155
+       137: getstatic     #99                 // Field com/mrcrayfish/furniture/proxy/ClientProxy.renderEntity:Lnet/minecraft/entity/Entity;
+       140: getfield      #96                 // Field net/minecraft/entity/Entity.field_70170_p:Lnet/minecraft/world/World;
+       143: aload_0
+       144: if_acmpne     155
+       147: aconst_null
+       148: putstatic     #99                 // Field com/mrcrayfish/furniture/proxy/ClientProxy.renderEntity:Lnet/minecraft/entity/Entity;
+       151: iconst_0
+       152: putstatic     #102                // Field com/mrcrayfish/furniture/proxy/ClientProxy.rendering:Z
+       155: getstatic     #17                 // Field boundWorld:Lnet/minecraft/client/multiplayer/WorldClient;
+       158: aload_0
+       159: if_acmpne     184
+       162: aload_3
+       163: getfield      #13                 // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+       166: astore        5
+       168: aload_1
+       169: aload         5
+       171: aload_0
+       172: if_acmpne     179
+       175: aconst_null
+       176: goto          181
+       179: aload         5
+       181: invokestatic  #22                 // Method bind:(Lnet/minecraft/client/renderer/RenderGlobal;Lnet/minecraft/client/multiplayer/WorldClient;)V
+       184: aload_0
+       185: aload_1
+       186: invokestatic  #106                // Method removeGlobalTiles:(Lnet/minecraft/world/World;Lnet/minecraft/client/renderer/RenderGlobal;)V
+       189: return
+
+  private static void removeGlobalTiles(net.minecraft.world.World, net.minecraft.client.renderer.RenderGlobal);
+    descriptor: (Lnet/minecraft/world/World;Lnet/minecraft/client/renderer/RenderGlobal;)V
+    Code:
+         0: getstatic     #110                // Field globalTiles:Ljava/lang/reflect/Field;
+         3: aload_1
+         4: invokevirtual #114                // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #47                 // class java/util/Set
+        10: astore_2
+        11: aload_2
+        12: dup
+        13: astore_3
+        14: monitorenter
+        15: new           #120                // class java/util/ArrayList
+        18: dup
+        19: invokespecial #122                // Method java/util/ArrayList."<init>":()V
+        22: astore        4
+        24: aload_2
+        25: invokeinterface #46,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        30: astore        5
+        32: aload         5
+        34: invokeinterface #52,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        39: ifeq          81
+        42: aload         5
+        44: invokeinterface #57,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        49: checkcast     #123                // class net/minecraft/tileentity/TileEntity
+        52: astore        6
+        54: aload         6
+        56: ifnull        78
+        59: aload         6
+        61: invokevirtual #125                // Method net/minecraft/tileentity/TileEntity.func_145831_w:()Lnet/minecraft/world/World;
+        64: aload_0
+        65: if_acmpne     78
+        68: aload         4
+        70: aload         6
+        72: invokeinterface #129,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        77: pop
+        78: goto          32
+        81: aload_1
+        82: aload         4
+        84: invokestatic  #135                // Method java/util/Collections.emptyList:()Ljava/util/List;
+        87: invokevirtual #141                // Method net/minecraft/client/renderer/RenderGlobal.func_181023_a:(Ljava/util/Collection;Ljava/util/Collection;)V
+        90: aload_3
+        91: monitorexit
+        92: goto          102
+        95: astore        7
+        97: aload_3
+        98: monitorexit
+        99: aload         7
+       101: athrow
+       102: goto          117
+       105: astore_2
+       106: new           #149                // class java/lang/IllegalStateException
+       109: dup
+       110: ldc           #151                // String Cannot access mirror renderer tile entities
+       112: aload_2
+       113: invokespecial #153                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       116: athrow
+       117: return
+      Exception table:
+         from    to  target type
+            15    92    95   any
+            95    99    95   any
+             0   102   105   Class java/lang/IllegalAccessException
+
+  private static void bind(net.minecraft.client.renderer.RenderGlobal, net.minecraft.client.multiplayer.WorldClient);
+    descriptor: (Lnet/minecraft/client/renderer/RenderGlobal;Lnet/minecraft/client/multiplayer/WorldClient;)V
+    Code:
+         0: aload_1
+         1: putstatic     #17                 // Field boundWorld:Lnet/minecraft/client/multiplayer/WorldClient;
+         4: aload_0
+         5: aload_1
+         6: invokevirtual #156                // Method net/minecraft/client/renderer/RenderGlobal.func_72732_a:(Lnet/minecraft/client/multiplayer/WorldClient;)V
+         9: return
+
+  public static void remove(com.mrcrayfish.furniture.entity.EntityMirror, java.util.Map<com.mrcrayfish.furniture.entity.EntityMirror, java.lang.Integer>, java.util.List<java.lang.Integer>);
+    descriptor: (Lcom/mrcrayfish/furniture/entity/EntityMirror;Ljava/util/Map;Ljava/util/List;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #160,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #75                 // class java/lang/Integer
+        10: astore_3
+        11: aload_3
+        12: ifnull        23
+        15: aload_2
+        16: aload_3
+        17: invokeinterface #129,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        22: pop
+        23: return
+
+  private static void lambda$unload$0(net.minecraft.world.World, net.minecraft.client.renderer.RenderGlobal, java.util.Map);
+    descriptor: (Lnet/minecraft/world/World;Lnet/minecraft/client/renderer/RenderGlobal;Ljava/util/Map;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokestatic  #162                // Method unload:(Lnet/minecraft/world/World;Lnet/minecraft/client/renderer/RenderGlobal;Ljava/util/Map;)V
+         6: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc           #142                // class net/minecraft/client/renderer/RenderGlobal
+         2: iconst_2
+         3: anewarray     #166                // class java/lang/String
+         6: dup
+         7: iconst_0
+         8: ldc           #168                // String field_181024_n
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: ldc           #170                // String tileEntities
+        15: aastore
+        16: invokestatic  #172                // Method net/minecraftforge/fml/relauncher/ReflectionHelper.findField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+        19: putstatic     #110                // Field globalTiles:Ljava/lang/reflect/Field;
+        22: return
+}

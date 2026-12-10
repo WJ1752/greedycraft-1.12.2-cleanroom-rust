@@ -1,0 +1,312 @@
+Classfile /F:/反重力项目/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/patches/memory-6gb-domination/optirefine/evidence/optirefine-before/mods/Hileb/optirefine/mixin/defaults/optifine/MixinConnectedTextures.class
+  Last modified 2026年12月10日; size 3956 bytes
+  SHA-256 checksum a174dae01ccf99e6995642a28fb10ff14ad2cb7acbcaf7e2057dcbe3eaa6936f
+  Compiled from "MixinConnectedTextures.java"
+public abstract class mods.Hileb.optirefine.mixin.defaults.optifine.MixinConnectedTextures
+  minor version: 0
+  major version: 69
+  flags: (0x0421) ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+  this_class: #2                          // mods/Hileb/optirefine/mixin/defaults/optifine/MixinConnectedTextures
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 4, attributes: 2
+Constant pool:
+    #1 = Utf8               mods/Hileb/optirefine/mixin/defaults/optifine/MixinConnectedTextures
+    #2 = Class              #1            // mods/Hileb/optirefine/mixin/defaults/optifine/MixinConnectedTextures
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               MixinConnectedTextures.java
+    #6 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+    #7 = Utf8               value
+    #8 = Utf8               Lnet/optifine/ConnectedTextures;
+    #9 = Utf8               remap
+   #10 = Integer            0
+   #11 = Utf8               <init>
+   #12 = Utf8               ()V
+   #13 = NameAndType        #11:#12       // "<init>":()V
+   #14 = Methodref          #4.#13        // java/lang/Object."<init>":()V
+   #15 = Utf8               this
+   #16 = Utf8               Lmods/Hileb/optirefine/mixin/defaults/optifine/MixinConnectedTextures;
+   #17 = Utf8               optiRefine$matchNeighborState
+   #18 = Utf8               (ZLnet/optifine/ConnectedProperties;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/block/state/IBlockState;)Z
+   #19 = Utf8               Lcom/llamalad7/mixinextras/injector/ModifyReturnValue;
+   #20 = Utf8               method
+   #21 = Utf8               isNeighbour(Lnet/optifine/ConnectedProperties;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;ILnet/minecraft/client/renderer/texture/TextureAtlasSprite;I)Z
+   #22 = Utf8               at
+   #23 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+   #24 = Utf8               RETURN
+   #25 = Utf8               Lcom/llamalad7/mixinextras/sugar/Local;
+   #26 = Utf8               argsOnly
+   #27 = Integer            1
+   #28 = Utf8               ordinal
+   #29 = Utf8               net/optifine/ConnectedProperties
+   #30 = Class              #29           // net/optifine/ConnectedProperties
+   #31 = Utf8               connect
+   #32 = Utf8               I
+   #33 = NameAndType        #31:#32       // connect:I
+   #34 = Fieldref           #30.#33       // net/optifine/ConnectedProperties.connect:I
+   #35 = Utf8               net/minecraftforge/common/property/IExtendedBlockState
+   #36 = Class              #35           // net/minecraftforge/common/property/IExtendedBlockState
+   #37 = Utf8               getClean
+   #38 = Utf8               ()Lnet/minecraft/block/state/IBlockState;
+   #39 = NameAndType        #37:#38       // getClean:()Lnet/minecraft/block/state/IBlockState;
+   #40 = InterfaceMethodref #36.#39       // net/minecraftforge/common/property/IExtendedBlockState.getClean:()Lnet/minecraft/block/state/IBlockState;
+   #41 = Utf8               net/minecraft/block/state/IBlockState
+   #42 = Class              #41           // net/minecraft/block/state/IBlockState
+   #43 = Utf8               equals
+   #44 = Utf8               (Ljava/lang/Object;)Z
+   #45 = NameAndType        #43:#44       // equals:(Ljava/lang/Object;)Z
+   #46 = InterfaceMethodref #42.#45       // net/minecraft/block/state/IBlockState.equals:(Ljava/lang/Object;)Z
+   #47 = Utf8               extended
+   #48 = Utf8               Lnet/minecraftforge/common/property/IExtendedBlockState;
+   #49 = Utf8               original
+   #50 = Utf8               Z
+   #51 = Utf8               properties
+   #52 = Utf8               Lnet/optifine/ConnectedProperties;
+   #53 = Utf8               state
+   #54 = Utf8               Lnet/minecraft/block/state/IBlockState;
+   #55 = Utf8               neighbor
+   #56 = Utf8               getConnectedTextureCtmIndex
+   #57 = Utf8               (Lnet/optifine/ConnectedProperties;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/optifine/render/RenderEnv;)I
+   #58 = Utf8               Lorg/spongepowered/asm/mixin/Shadow;
+   #59 = Utf8               java/lang/AssertionError
+   #60 = Class              #59           // java/lang/AssertionError
+   #61 = Methodref          #60.#13       // java/lang/AssertionError."<init>":()V
+   #62 = Utf8               world
+   #63 = Utf8               Lnet/minecraft/world/IBlockAccess;
+   #64 = Utf8               pos
+   #65 = Utf8               Lnet/minecraft/util/math/BlockPos;
+   #66 = Utf8               axis
+   #67 = Utf8               side
+   #68 = Utf8               sprite
+   #69 = Utf8               Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+   #70 = Utf8               metadata
+   #71 = Utf8               env
+   #72 = Utf8               Lnet/optifine/render/RenderEnv;
+   #73 = Utf8               getConnectedTextureCtmCompact
+   #74 = Utf8               (Lnet/optifine/ConnectedProperties;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;IILnet/minecraft/client/renderer/block/model/BakedQuad;ILnet/optifine/render/RenderEnv;)[Lnet/minecraft/client/renderer/block/model/BakedQuad;
+   #75 = Utf8               Lorg/spongepowered/asm/mixin/Overwrite;
+   #76 = Utf8               net/minecraft/client/renderer/block/model/BakedQuad
+   #77 = Class              #76           // net/minecraft/client/renderer/block/model/BakedQuad
+   #78 = Utf8               func_187508_a
+   #79 = Utf8               ()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+   #80 = NameAndType        #78:#79       // func_187508_a:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+   #81 = Methodref          #77.#80       // net/minecraft/client/renderer/block/model/BakedQuad.func_187508_a:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+   #82 = NameAndType        #56:#57       // getConnectedTextureCtmIndex:(Lnet/optifine/ConnectedProperties;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/optifine/render/RenderEnv;)I
+   #83 = Methodref          #2.#82        // mods/Hileb/optirefine/mixin/defaults/optifine/MixinConnectedTextures.getConnectedTextureCtmIndex:(Lnet/optifine/ConnectedProperties;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/optifine/render/RenderEnv;)I
+   #84 = Utf8               net/optifine/ConnectedTextures
+   #85 = Class              #84           // net/optifine/ConnectedTextures
+   #86 = Utf8               net/optifine/ConnectedTexturesCompact
+   #87 = Class              #86           // net/optifine/ConnectedTexturesCompact
+   #88 = Utf8               (ILnet/optifine/ConnectedProperties;ILnet/minecraft/client/renderer/block/model/BakedQuad;Lnet/optifine/render/RenderEnv;)[Lnet/minecraft/client/renderer/block/model/BakedQuad;
+   #89 = NameAndType        #73:#88       // getConnectedTextureCtmCompact:(ILnet/optifine/ConnectedProperties;ILnet/minecraft/client/renderer/block/model/BakedQuad;Lnet/optifine/render/RenderEnv;)[Lnet/minecraft/client/renderer/block/model/BakedQuad;
+   #90 = Methodref          #87.#89       // net/optifine/ConnectedTexturesCompact.getConnectedTextureCtmCompact:(ILnet/optifine/ConnectedProperties;ILnet/minecraft/client/renderer/block/model/BakedQuad;Lnet/optifine/render/RenderEnv;)[Lnet/minecraft/client/renderer/block/model/BakedQuad;
+   #91 = Utf8               net/minecraft/world/IBlockAccess
+   #92 = Class              #91           // net/minecraft/world/IBlockAccess
+   #93 = Utf8               net/minecraft/util/math/BlockPos
+   #94 = Class              #93           // net/minecraft/util/math/BlockPos
+   #95 = Utf8               net/optifine/render/RenderEnv
+   #96 = Class              #95           // net/optifine/render/RenderEnv
+   #97 = Utf8               java/lang/Throwable
+   #98 = Class              #97           // java/lang/Throwable
+   #99 = Utf8               quad
+  #100 = Utf8               Lnet/minecraft/client/renderer/block/model/BakedQuad;
+  #101 = Utf8               index
+  #102 = Utf8               Code
+  #103 = Utf8               LineNumberTable
+  #104 = Utf8               LocalVariableTable
+  #105 = Utf8               StackMapTable
+  #106 = Utf8               RuntimeVisibleAnnotations
+  #107 = Utf8               RuntimeInvisibleParameterAnnotations
+  #108 = Utf8               SourceFile
+  #109 = Utf8               RuntimeInvisibleAnnotations
+{
+  public mods.Hileb.optirefine.mixin.defaults.optifine.MixinConnectedTextures();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 22: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lmods/Hileb/optirefine/mixin/defaults/optifine/MixinConnectedTextures;
+
+  private static boolean optiRefine$matchNeighborState(boolean, net.optifine.ConnectedProperties, net.minecraft.block.state.IBlockState, net.minecraft.block.state.IBlockState);
+    descriptor: (ZLnet/optifine/ConnectedProperties;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/block/state/IBlockState;)Z
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=5, args_size=4
+         0: aload_1
+         1: getfield      #34                 // Field net/optifine/ConnectedProperties.connect:I
+         4: iconst_4
+         5: if_icmpeq     10
+         8: iload_0
+         9: ireturn
+        10: aload_2
+        11: instanceof    #36                 // class net/minecraftforge/common/property/IExtendedBlockState
+        14: ifeq          31
+        17: aload_2
+        18: checkcast     #36                 // class net/minecraftforge/common/property/IExtendedBlockState
+        21: astore        4
+        23: aload         4
+        25: invokeinterface #40,  1           // InterfaceMethod net/minecraftforge/common/property/IExtendedBlockState.getClean:()Lnet/minecraft/block/state/IBlockState;
+        30: astore_2
+        31: aload_3
+        32: instanceof    #36                 // class net/minecraftforge/common/property/IExtendedBlockState
+        35: ifeq          52
+        38: aload_3
+        39: checkcast     #36                 // class net/minecraftforge/common/property/IExtendedBlockState
+        42: astore        4
+        44: aload         4
+        46: invokeinterface #40,  1           // InterfaceMethod net/minecraftforge/common/property/IExtendedBlockState.getClean:()Lnet/minecraft/block/state/IBlockState;
+        51: astore_3
+        52: aload_2
+        53: aload_3
+        54: invokeinterface #46,  2           // InterfaceMethod net/minecraft/block/state/IBlockState.equals:(Ljava/lang/Object;)Z
+        59: ireturn
+      StackMapTable: number_of_entries = 3
+        frame_type = 10 /* same */
+        frame_type = 20 /* same */
+        frame_type = 20 /* same */
+      LineNumberTable:
+        line 28: 0
+        line 29: 10
+        line 30: 31
+        line 31: 52
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           23       8     4 extended   Lnet/minecraftforge/common/property/IExtendedBlockState;
+           44       8     4 extended   Lnet/minecraftforge/common/property/IExtendedBlockState;
+            0      60     0 original   Z
+            0      60     1 properties   Lnet/optifine/ConnectedProperties;
+            0      60     2 state   Lnet/minecraft/block/state/IBlockState;
+            0      60     3 neighbor   Lnet/minecraft/block/state/IBlockState;
+    RuntimeVisibleAnnotations:
+      0: #19(#20=[s#21],#22=[@#23(#7=s#24)])
+        com.llamalad7.mixinextras.injector.ModifyReturnValue(
+          method=["isNeighbour(Lnet/optifine/ConnectedProperties;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;ILnet/minecraft/client/renderer/texture/TextureAtlasSprite;I)Z"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="RETURN"
+          )]
+        )
+    RuntimeInvisibleParameterAnnotations:
+      parameter 0:
+      parameter 1:
+        0: #25(#26=Z#27)
+          com.llamalad7.mixinextras.sugar.Local(
+            argsOnly=true
+          )
+      parameter 2:
+        0: #25(#26=Z#27,#28=I#10)
+          com.llamalad7.mixinextras.sugar.Local(
+            argsOnly=true
+            ordinal=0
+          )
+      parameter 3:
+        0: #25(#26=Z#27,#28=I#27)
+          com.llamalad7.mixinextras.sugar.Local(
+            argsOnly=true
+            ordinal=1
+          )
+
+  private static int getConnectedTextureCtmIndex(net.optifine.ConnectedProperties, net.minecraft.world.IBlockAccess, net.minecraft.block.state.IBlockState, net.minecraft.util.math.BlockPos, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, net.optifine.render.RenderEnv);
+    descriptor: (Lnet/optifine/ConnectedProperties;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/optifine/render/RenderEnv;)I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=9, args_size=9
+         0: new           #60                 // class java/lang/AssertionError
+         3: dup
+         4: invokespecial #61                 // Method java/lang/AssertionError."<init>":()V
+         7: athrow
+      LineNumberTable:
+        line 38: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0 properties   Lnet/optifine/ConnectedProperties;
+            0       8     1 world   Lnet/minecraft/world/IBlockAccess;
+            0       8     2 state   Lnet/minecraft/block/state/IBlockState;
+            0       8     3   pos   Lnet/minecraft/util/math/BlockPos;
+            0       8     4  axis   I
+            0       8     5  side   I
+            0       8     6 sprite   Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+            0       8     7 metadata   I
+            0       8     8   env   Lnet/optifine/render/RenderEnv;
+    RuntimeVisibleAnnotations:
+      0: #58()
+        org.spongepowered.asm.mixin.Shadow
+
+  private static net.minecraft.client.renderer.block.model.BakedQuad[] getConnectedTextureCtmCompact(net.optifine.ConnectedProperties, net.minecraft.world.IBlockAccess, net.minecraft.block.state.IBlockState, net.minecraft.util.math.BlockPos, int, int, net.minecraft.client.renderer.block.model.BakedQuad, int, net.optifine.render.RenderEnv);
+    descriptor: (Lnet/optifine/ConnectedProperties;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;IILnet/minecraft/client/renderer/block/model/BakedQuad;ILnet/optifine/render/RenderEnv;)[Lnet/minecraft/client/renderer/block/model/BakedQuad;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=9, locals=12, args_size=9
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: iload         4
+         6: iload         5
+         8: aload         6
+        10: invokevirtual #81                 // Method net/minecraft/client/renderer/block/model/BakedQuad.func_187508_a:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        13: iload         7
+        15: aload         8
+        17: invokestatic  #83                 // Method getConnectedTextureCtmIndex:(Lnet/optifine/ConnectedProperties;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/optifine/render/RenderEnv;)I
+        20: istore        9
+        22: ldc           #85                 // class net/optifine/ConnectedTextures
+        24: dup
+        25: astore        10
+        27: monitorenter
+        28: iload         9
+        30: aload_0
+        31: iload         5
+        33: aload         6
+        35: aload         8
+        37: invokestatic  #90                 // Method net/optifine/ConnectedTexturesCompact.getConnectedTextureCtmCompact:(ILnet/optifine/ConnectedProperties;ILnet/minecraft/client/renderer/block/model/BakedQuad;Lnet/optifine/render/RenderEnv;)[Lnet/minecraft/client/renderer/block/model/BakedQuad;
+        40: aload         10
+        42: monitorexit
+        43: areturn
+        44: astore        11
+        46: aload         10
+        48: monitorexit
+        49: aload         11
+        51: athrow
+      Exception table:
+         from    to  target type
+            28    43    44   any
+            44    49    44   any
+      StackMapTable: number_of_entries = 1
+        frame_type = 255 /* full_frame */
+          offset_delta = 44
+          locals = [ class net/optifine/ConnectedProperties, class net/minecraft/world/IBlockAccess, class net/minecraft/block/state/IBlockState, class net/minecraft/util/math/BlockPos, int, int, class net/minecraft/client/renderer/block/model/BakedQuad, int, class net/optifine/render/RenderEnv, int, class java/lang/Object ]
+          stack = [ class java/lang/Throwable ]
+      LineNumberTable:
+        line 49: 0
+        line 50: 22
+        line 51: 28
+        line 52: 44
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      52     0 properties   Lnet/optifine/ConnectedProperties;
+            0      52     1 world   Lnet/minecraft/world/IBlockAccess;
+            0      52     2 state   Lnet/minecraft/block/state/IBlockState;
+            0      52     3   pos   Lnet/minecraft/util/math/BlockPos;
+            0      52     4  axis   I
+            0      52     5  side   I
+            0      52     6  quad   Lnet/minecraft/client/renderer/block/model/BakedQuad;
+            0      52     7 metadata   I
+            0      52     8   env   Lnet/optifine/render/RenderEnv;
+           22      30     9 index   I
+    RuntimeVisibleAnnotations:
+      0: #75()
+        org.spongepowered.asm.mixin.Overwrite
+}
+SourceFile: "MixinConnectedTextures.java"
+RuntimeInvisibleAnnotations:
+  0: #6(#7=[c#8],#9=Z#10)
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/optifine/ConnectedTextures;]
+      remap=false
+    )

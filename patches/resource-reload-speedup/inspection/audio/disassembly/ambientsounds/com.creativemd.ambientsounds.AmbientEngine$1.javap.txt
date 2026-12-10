@@ -1,0 +1,42 @@
+Source JAR: instance\game\mods\AmbientSounds_v3.1.5_mc1.12.2.jar
+Class input: com.creativemd.ambientsounds.AmbientEngine$1
+Command options: javap -c -p -s
+
+Compiled from "AmbientEngine.java"
+final class com.creativemd.ambientsounds.AmbientEngine$1 implements com.google.gson.JsonDeserializer<net.minecraft.util.ResourceLocation> {
+  com.creativemd.ambientsounds.AmbientEngine$1();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public net.minecraft.util.ResourceLocation deserialize(com.google.gson.JsonElement, java.lang.reflect.Type, com.google.gson.JsonDeserializationContext) throws com.google.gson.JsonParseException;
+    descriptor: (Lcom/google/gson/JsonElement;Ljava/lang/reflect/Type;Lcom/google/gson/JsonDeserializationContext;)Lnet/minecraft/util/ResourceLocation;
+    Code:
+       0: aload_1
+       1: invokevirtual #29                 // Method com/google/gson/JsonElement.isJsonPrimitive:()Z
+       4: ifeq          29
+       7: aload_1
+       8: invokevirtual #33                 // Method com/google/gson/JsonElement.getAsJsonPrimitive:()Lcom/google/gson/JsonPrimitive;
+      11: invokevirtual #38                 // Method com/google/gson/JsonPrimitive.isString:()Z
+      14: ifeq          29
+      17: new           #40                 // class net/minecraft/util/ResourceLocation
+      20: dup
+      21: aload_1
+      22: invokevirtual #44                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+      25: invokespecial #47                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+      28: areturn
+      29: aconst_null
+      30: areturn
+
+  public java.lang.Object deserialize(com.google.gson.JsonElement, java.lang.reflect.Type, com.google.gson.JsonDeserializationContext) throws com.google.gson.JsonParseException;
+    descriptor: (Lcom/google/gson/JsonElement;Ljava/lang/reflect/Type;Lcom/google/gson/JsonDeserializationContext;)Ljava/lang/Object;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: invokevirtual #56                 // Method deserialize:(Lcom/google/gson/JsonElement;Ljava/lang/reflect/Type;Lcom/google/gson/JsonDeserializationContext;)Lnet/minecraft/util/ResourceLocation;
+       7: areturn
+}

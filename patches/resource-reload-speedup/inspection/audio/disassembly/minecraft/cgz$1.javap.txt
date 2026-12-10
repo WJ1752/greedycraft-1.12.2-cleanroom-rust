@@ -1,0 +1,86 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: cgz$1
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+class cgz$1 implements it.unimi.dsi.fastutil.ints.IntComparator {
+  final int[] a;
+    descriptor: [I
+
+  final int[] b;
+    descriptor: [I
+
+  final cgz c;
+    descriptor: Lcgz;
+
+  cgz$1(cgz, int[], int[]);
+    descriptor: (Lcgz;[I[I)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #20                 // Field c:Lcgz;
+       5: aload_0
+       6: aload_2
+       7: putfield      #22                 // Field a:[I
+      10: aload_0
+      11: aload_3
+      12: putfield      #24                 // Field b:[I
+      15: aload_0
+      16: invokespecial #26                 // Method java/lang/Object."<init>":()V
+      19: return
+
+  public int compare(int, int);
+    descriptor: (II)I
+    Code:
+       0: aload_0
+       1: getfield      #22                 // Field a:[I
+       4: iload_1
+       5: iaload
+       6: aload_0
+       7: getfield      #22                 // Field a:[I
+      10: iload_2
+      11: iaload
+      12: if_icmpne     31
+      15: aload_0
+      16: getfield      #24                 // Field b:[I
+      19: iload_1
+      20: iaload
+      21: aload_0
+      22: getfield      #24                 // Field b:[I
+      25: iload_2
+      26: iaload
+      27: invokestatic  #35                 // Method java/lang/Integer.compare:(II)I
+      30: ireturn
+      31: aload_0
+      32: getfield      #22                 // Field a:[I
+      35: iload_1
+      36: iaload
+      37: aload_0
+      38: getfield      #22                 // Field a:[I
+      41: iload_2
+      42: iaload
+      43: invokestatic  #35                 // Method java/lang/Integer.compare:(II)I
+      46: ireturn
+
+  public int a(java.lang.Integer, java.lang.Integer);
+    descriptor: (Ljava/lang/Integer;Ljava/lang/Integer;)I
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #41                 // Method java/lang/Integer.intValue:()I
+       5: aload_2
+       6: invokevirtual #41                 // Method java/lang/Integer.intValue:()I
+       9: invokevirtual #42                 // Method compare:(II)I
+      12: ireturn
+
+  public int compare(java.lang.Object, java.lang.Object);
+    descriptor: (Ljava/lang/Object;Ljava/lang/Object;)I
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #33                 // class java/lang/Integer
+       5: aload_2
+       6: checkcast     #33                 // class java/lang/Integer
+       9: invokevirtual #46                 // Method a:(Ljava/lang/Integer;Ljava/lang/Integer;)I
+      12: ireturn
+}

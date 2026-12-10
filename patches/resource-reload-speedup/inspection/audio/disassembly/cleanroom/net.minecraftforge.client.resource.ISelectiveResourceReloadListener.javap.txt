@@ -1,0 +1,19 @@
+Source JAR: instance\libraries\com\cleanroommc\cleanroom\0.7.16-alpha\cleanroom-0.7.16-alpha-universal.jar
+Class input: net.minecraftforge.client.resource.ISelectiveResourceReloadListener
+Command options: javap -c -p -s
+
+Compiled from "ISelectiveResourceReloadListener.java"
+public interface net.minecraftforge.client.resource.ISelectiveResourceReloadListener extends ceq {
+  public default void a(cep);
+    descriptor: (Lcep;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: getstatic     #15                 // Field net/minecraftforge/client/resource/SelectiveReloadStateHandler.INSTANCE:Lnet/minecraftforge/client/resource/SelectiveReloadStateHandler;
+       5: invokevirtual #19                 // Method net/minecraftforge/client/resource/SelectiveReloadStateHandler.get:()Ljava/util/function/Predicate;
+       8: invokeinterface #23,  3           // InterfaceMethod onResourceManagerReload:(Lcep;Ljava/util/function/Predicate;)V
+      13: return
+
+  public abstract void onResourceManagerReload(cep, java.util.function.Predicate<net.minecraftforge.client.resource.IResourceType>);
+    descriptor: (Lcep;Ljava/util/function/Predicate;)V
+}

@@ -1,0 +1,224 @@
+Source JAR: instance\versions\1.12.2\1.12.2.jar
+Class input: cfa
+Command options: javap -c -p -s
+
+Compiled from "SourceFile"
+public class cfa implements ceq {
+  private static final org.apache.logging.log4j.Logger b;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  private final cfg c;
+    descriptor: Lcfg;
+
+  private java.lang.String d;
+    descriptor: Ljava/lang/String;
+
+  protected static final cfb a;
+    descriptor: Lcfb;
+
+  private final java.util.Map<java.lang.String, cez> e;
+    descriptor: Ljava/util/Map;
+
+  public cfa(cfg, java.lang.String);
+    descriptor: (Lcfg;Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: invokespecial #23                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #29                 // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+       8: putfield      #31                 // Field e:Ljava/util/Map;
+      11: aload_0
+      12: aload_1
+      13: putfield      #33                 // Field c:Lcfg;
+      16: aload_0
+      17: aload_2
+      18: putfield      #35                 // Field d:Ljava/lang/String;
+      21: getstatic     #37                 // Field a:Lcfb;
+      24: invokestatic  #42                 // Method cey.a:(Lcfb;)V
+      27: return
+
+  public void a(java.util.List<cer>);
+    descriptor: (Ljava/util/List;)V
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field e:Ljava/util/Map;
+       4: invokeinterface #55,  1           // InterfaceMethod java/util/Map.clear:()V
+       9: aload_1
+      10: invokeinterface #61,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      15: astore_2
+      16: aload_2
+      17: invokeinterface #67,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      22: ifeq          177
+      25: aload_2
+      26: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      31: checkcast     #73                 // class cer
+      34: astore_3
+      35: aload_3
+      36: aload_0
+      37: getfield      #33                 // Field c:Lcfg;
+      40: ldc           #75                 // String language
+      42: invokeinterface #78,  3           // InterfaceMethod cer.a:(Lcfg;Ljava/lang/String;)Lcfe;
+      47: checkcast     #80                 // class cfo
+      50: astore        4
+      52: aload         4
+      54: ifnull        128
+      57: aload         4
+      59: invokevirtual #83                 // Method cfo.a:()Ljava/util/Collection;
+      62: invokeinterface #86,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      67: astore        5
+      69: aload         5
+      71: invokeinterface #67,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      76: ifeq          128
+      79: aload         5
+      81: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      86: checkcast     #88                 // class cez
+      89: astore        6
+      91: aload_0
+      92: getfield      #31                 // Field e:Ljava/util/Map;
+      95: aload         6
+      97: invokevirtual #91                 // Method cez.a:()Ljava/lang/String;
+     100: invokeinterface #95,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+     105: ifne          125
+     108: aload_0
+     109: getfield      #31                 // Field e:Ljava/util/Map;
+     112: aload         6
+     114: invokevirtual #91                 // Method cez.a:()Ljava/lang/String;
+     117: aload         6
+     119: invokeinterface #99,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     124: pop
+     125: goto          69
+     128: goto          174
+     131: astore        4
+     133: getstatic     #101                // Field b:Lorg/apache/logging/log4j/Logger;
+     136: ldc           #103                // String Unable to parse language metadata section of resourcepack: {}
+     138: aload_3
+     139: invokeinterface #105,  1          // InterfaceMethod cer.b:()Ljava/lang/String;
+     144: aload         4
+     146: invokeinterface #111,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     151: goto          174
+     154: astore        4
+     156: getstatic     #101                // Field b:Lorg/apache/logging/log4j/Logger;
+     159: ldc           #103                // String Unable to parse language metadata section of resourcepack: {}
+     161: aload_3
+     162: invokeinterface #105,  1          // InterfaceMethod cer.b:()Ljava/lang/String;
+     167: aload         4
+     169: invokeinterface #111,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     174: goto          16
+     177: return
+    Exception table:
+       from    to  target type
+          35   128   131   Class java/lang/RuntimeException
+          35   128   154   Class java/io/IOException
+
+  public void a(cep);
+    descriptor: (Lcep;)V
+    Code:
+       0: iconst_1
+       1: anewarray     #121                // class java/lang/String
+       4: dup
+       5: iconst_0
+       6: ldc           #123                // String en_us
+       8: aastore
+       9: invokestatic  #129                // Method com/google/common/collect/Lists.newArrayList:([Ljava/lang/Object;)Ljava/util/ArrayList;
+      12: astore_2
+      13: ldc           #123                // String en_us
+      15: aload_0
+      16: getfield      #35                 // Field d:Ljava/lang/String;
+      19: invokevirtual #132                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      22: ifne          36
+      25: aload_2
+      26: aload_0
+      27: getfield      #35                 // Field d:Ljava/lang/String;
+      30: invokeinterface #135,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      35: pop
+      36: getstatic     #37                 // Field a:Lcfb;
+      39: aload_1
+      40: aload_2
+      41: invokevirtual #144                // Method cfb.a:(Lcep;Ljava/util/List;)V
+      44: getstatic     #37                 // Field a:Lcfb;
+      47: getfield      #146                // Field cfb.a:Ljava/util/Map;
+      50: invokestatic  #151                // Method fu.a:(Ljava/util/Map;)V
+      53: return
+
+  public boolean a();
+    descriptor: ()Z
+    Code:
+       0: getstatic     #37                 // Field a:Lcfb;
+       3: invokevirtual #155                // Method cfb.a:()Z
+       6: ireturn
+
+  public boolean b();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: invokevirtual #158                // Method c:()Lcez;
+       4: ifnull        21
+       7: aload_0
+       8: invokevirtual #158                // Method c:()Lcez;
+      11: invokevirtual #160                // Method cez.b:()Z
+      14: ifeq          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+
+  public void a(cez);
+    descriptor: (Lcez;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #91                 // Method cez.a:()Ljava/lang/String;
+       5: putfield      #35                 // Field d:Ljava/lang/String;
+       8: return
+
+  public cez c();
+    descriptor: ()Lcez;
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field e:Ljava/util/Map;
+       4: aload_0
+       5: getfield      #35                 // Field d:Ljava/lang/String;
+       8: invokeinterface #95,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      13: ifeq          23
+      16: aload_0
+      17: getfield      #35                 // Field d:Ljava/lang/String;
+      20: goto          25
+      23: ldc           #123                // String en_us
+      25: astore_1
+      26: aload_0
+      27: getfield      #31                 // Field e:Ljava/util/Map;
+      30: aload_1
+      31: invokeinterface #165,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      36: checkcast     #88                 // class cez
+      39: areturn
+
+  public java.util.SortedSet<cez> d();
+    descriptor: ()Ljava/util/SortedSet;
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field e:Ljava/util/Map;
+       4: invokeinterface #169,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       9: invokestatic  #175                // Method com/google/common/collect/Sets.newTreeSet:(Ljava/lang/Iterable;)Ljava/util/TreeSet;
+      12: areturn
+
+  public cez a(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcez;
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field e:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #165,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #88                 // class cez
+      13: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: invokestatic  #183                // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: putstatic     #101                // Field b:Lorg/apache/logging/log4j/Logger;
+       6: new           #141                // class cfb
+       9: dup
+      10: invokespecial #184                // Method cfb."<init>":()V
+      13: putstatic     #37                 // Field a:Lcfb;
+      16: return
+}

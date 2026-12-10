@@ -1,0 +1,349 @@
+Compiled from "CrTGlobalEnvironment.java"
+public class crafttweaker.zenscript.CrTGlobalEnvironment implements stanhebben.zenscript.compiler.IEnvironmentGlobal {
+  private final java.util.Map<java.lang.String, byte[]> classes;
+    descriptor: Ljava/util/Map;
+
+  private final java.util.Map<java.lang.String, stanhebben.zenscript.symbols.IZenSymbol> symbols;
+    descriptor: Ljava/util/Map;
+
+  private final stanhebben.zenscript.compiler.ClassNameGenerator generator;
+    descriptor: Lstanhebben/zenscript/compiler/ClassNameGenerator;
+
+  private java.util.List<crafttweaker.socket.SingleError> errors;
+    descriptor: Ljava/util/List;
+
+  public crafttweaker.zenscript.CrTGlobalEnvironment(java.util.Map<java.lang.String, byte[]>);
+    descriptor: (Ljava/util/Map;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: ldc           #1                  // String
+         4: invokespecial #2                  // Method "<init>":(Ljava/util/Map;Ljava/lang/String;)V
+         7: return
+
+  public crafttweaker.zenscript.CrTGlobalEnvironment(java.util.Map<java.lang.String, byte[]>, java.lang.String);
+    descriptor: (Ljava/util/Map;Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #4                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #5                  // Method java/util/ArrayList."<init>":()V
+        12: putfield      #6                  // Field errors:Ljava/util/List;
+        15: aload_0
+        16: aload_1
+        17: putfield      #7                  // Field classes:Ljava/util/Map;
+        20: aload_0
+        21: new           #8                  // class java/util/HashMap
+        24: dup
+        25: invokespecial #9                  // Method java/util/HashMap."<init>":()V
+        28: putfield      #10                 // Field symbols:Ljava/util/Map;
+        31: aload_0
+        32: new           #11                 // class stanhebben/zenscript/compiler/ClassNameGenerator
+        35: dup
+        36: new           #12                 // class java/lang/StringBuilder
+        39: dup
+        40: invokespecial #13                 // Method java/lang/StringBuilder."<init>":()V
+        43: ldc           #14                 // String ZenClass
+        45: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        48: aload_2
+        49: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        52: invokevirtual #16                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        55: invokespecial #17                 // Method stanhebben/zenscript/compiler/ClassNameGenerator."<init>":(Ljava/lang/String;)V
+        58: putfield      #18                 // Field generator:Lstanhebben/zenscript/compiler/ClassNameGenerator;
+        61: return
+
+  public stanhebben.zenscript.IZenCompileEnvironment getEnvironment();
+    descriptor: ()Lstanhebben/zenscript/IZenCompileEnvironment;
+    Code:
+         0: invokestatic  #19                 // Method crafttweaker/zenscript/GlobalRegistry.getEnvironment:()Lstanhebben/zenscript/IZenCompileEnvironment;
+         3: areturn
+
+  public stanhebben.zenscript.TypeExpansion getExpansion(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lstanhebben/zenscript/TypeExpansion;
+    Code:
+         0: invokestatic  #20                 // Method crafttweaker/zenscript/GlobalRegistry.getExpansions:()Ljava/util/Map;
+         3: aload_1
+         4: invokeinterface #21,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: checkcast     #22                 // class stanhebben/zenscript/TypeExpansion
+        12: areturn
+
+  public stanhebben.zenscript.compiler.ClassNameGenerator getClassNameGenerator();
+    descriptor: ()Lstanhebben/zenscript/compiler/ClassNameGenerator;
+    Code:
+         0: aload_0
+         1: getfield      #18                 // Field generator:Lstanhebben/zenscript/compiler/ClassNameGenerator;
+         4: areturn
+
+  public java.lang.String makeClassName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #18                 // Field generator:Lstanhebben/zenscript/compiler/ClassNameGenerator;
+         4: invokevirtual #23                 // Method stanhebben/zenscript/compiler/ClassNameGenerator.generate:()Ljava/lang/String;
+         7: areturn
+
+  public java.lang.String makeClassNameWithMiddleName(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #18                 // Field generator:Lstanhebben/zenscript/compiler/ClassNameGenerator;
+         4: aload_1
+         5: invokevirtual #24                 // Method stanhebben/zenscript/compiler/ClassNameGenerator.generateWithMiddleName:(Ljava/lang/String;)Ljava/lang/String;
+         8: areturn
+
+  public boolean containsClass(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field classes:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #25,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        10: ireturn
+
+  public void putClass(java.lang.String, byte[]);
+    descriptor: (Ljava/lang/String;[B)V
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field classes:Ljava/util/Map;
+         4: aload_1
+         5: aload_2
+         6: invokeinterface #26,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        11: pop
+        12: return
+
+  public stanhebben.zenscript.expression.partial.IPartialExpression getValue(java.lang.String, stanhebben.zenscript.util.ZenPosition);
+    descriptor: (Ljava/lang/String;Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/partial/IPartialExpression;
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field symbols:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #25,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        10: ifeq          33
+        13: aload_0
+        14: getfield      #10                 // Field symbols:Ljava/util/Map;
+        17: aload_1
+        18: invokeinterface #21,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        23: checkcast     #27                 // class stanhebben/zenscript/symbols/IZenSymbol
+        26: aload_2
+        27: invokeinterface #28,  2           // InterfaceMethod stanhebben/zenscript/symbols/IZenSymbol.instance:(Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/partial/IPartialExpression;
+        32: areturn
+        33: invokestatic  #29                 // Method crafttweaker/zenscript/GlobalRegistry.getGlobals:()Ljava/util/Map;
+        36: aload_1
+        37: invokeinterface #25,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        42: ifeq          64
+        45: invokestatic  #29                 // Method crafttweaker/zenscript/GlobalRegistry.getGlobals:()Ljava/util/Map;
+        48: aload_1
+        49: invokeinterface #21,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        54: checkcast     #27                 // class stanhebben/zenscript/symbols/IZenSymbol
+        57: aload_2
+        58: invokeinterface #28,  2           // InterfaceMethod stanhebben/zenscript/symbols/IZenSymbol.instance:(Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/partial/IPartialExpression;
+        63: areturn
+        64: invokestatic  #30                 // Method crafttweaker/zenscript/GlobalRegistry.getRoot:()Lstanhebben/zenscript/symbols/SymbolPackage;
+        67: aload_1
+        68: invokevirtual #31                 // Method stanhebben/zenscript/symbols/SymbolPackage.get:(Ljava/lang/String;)Lstanhebben/zenscript/symbols/IZenSymbol;
+        71: astore_3
+        72: aload_3
+        73: ifnonnull     78
+        76: aconst_null
+        77: areturn
+        78: aload_3
+        79: aload_2
+        80: invokeinterface #28,  2           // InterfaceMethod stanhebben/zenscript/symbols/IZenSymbol.instance:(Lstanhebben/zenscript/util/ZenPosition;)Lstanhebben/zenscript/expression/partial/IPartialExpression;
+        85: areturn
+
+  public void putValue(java.lang.String, stanhebben.zenscript.symbols.IZenSymbol, stanhebben.zenscript.util.ZenPosition);
+    descriptor: (Ljava/lang/String;Lstanhebben/zenscript/symbols/IZenSymbol;Lstanhebben/zenscript/util/ZenPosition;)V
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field symbols:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #25,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        10: ifeq          40
+        13: aload_0
+        14: aload_3
+        15: new           #12                 // class java/lang/StringBuilder
+        18: dup
+        19: invokespecial #13                 // Method java/lang/StringBuilder."<init>":()V
+        22: ldc           #32                 // String Value already defined in this scope:
+        24: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        27: aload_1
+        28: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        31: invokevirtual #16                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        34: invokevirtual #33                 // Method error:(Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+        37: goto          52
+        40: aload_0
+        41: getfield      #10                 // Field symbols:Ljava/util/Map;
+        44: aload_1
+        45: aload_2
+        46: invokeinterface #26,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        51: pop
+        52: return
+
+  public stanhebben.zenscript.type.ZenType getType(java.lang.reflect.Type);
+    descriptor: (Ljava/lang/reflect/Type;)Lstanhebben/zenscript/type/ZenType;
+    Code:
+         0: invokestatic  #34                 // Method crafttweaker/zenscript/GlobalRegistry.getTypes:()Lstanhebben/zenscript/compiler/TypeRegistry;
+         3: aload_1
+         4: invokevirtual #35                 // Method stanhebben/zenscript/compiler/TypeRegistry.getType:(Ljava/lang/reflect/Type;)Lstanhebben/zenscript/type/ZenType;
+         7: areturn
+
+  public void error(stanhebben.zenscript.util.ZenPosition, java.lang.String);
+    descriptor: (Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+    Code:
+         0: new           #12                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #13                 // Method java/lang/StringBuilder."<init>":()V
+         7: aload_1
+         8: invokevirtual #36                 // Method stanhebben/zenscript/util/ZenPosition.toString:()Ljava/lang/String;
+        11: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        14: ldc           #37                 // String  >
+        16: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: aload_2
+        20: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        23: invokevirtual #16                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        26: invokestatic  #38                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+        29: aload_0
+        30: getfield      #6                  // Field errors:Ljava/util/List;
+        33: new           #39                 // class crafttweaker/socket/SingleError
+        36: dup
+        37: aload_1
+        38: invokevirtual #40                 // Method stanhebben/zenscript/util/ZenPosition.getFileName:()Ljava/lang/String;
+        41: aload_1
+        42: invokevirtual #41                 // Method stanhebben/zenscript/util/ZenPosition.getLine:()I
+        45: aload_1
+        46: invokevirtual #42                 // Method stanhebben/zenscript/util/ZenPosition.getLineOffset:()I
+        49: aload_2
+        50: getstatic     #43                 // Field crafttweaker/socket/SingleError$Level.ERROR:Lcrafttweaker/socket/SingleError$Level;
+        53: invokespecial #44                 // Method crafttweaker/socket/SingleError."<init>":(Ljava/lang/String;IILjava/lang/String;Lcrafttweaker/socket/SingleError$Level;)V
+        56: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        61: pop
+        62: return
+
+  public void warning(stanhebben.zenscript.util.ZenPosition, java.lang.String);
+    descriptor: (Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+    Code:
+         0: new           #12                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #13                 // Method java/lang/StringBuilder."<init>":()V
+         7: aload_1
+         8: invokevirtual #36                 // Method stanhebben/zenscript/util/ZenPosition.toString:()Ljava/lang/String;
+        11: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        14: ldc           #37                 // String  >
+        16: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: aload_2
+        20: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        23: invokevirtual #16                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        26: invokestatic  #46                 // Method crafttweaker/CraftTweakerAPI.logWarning:(Ljava/lang/String;)V
+        29: aload_0
+        30: getfield      #6                  // Field errors:Ljava/util/List;
+        33: new           #39                 // class crafttweaker/socket/SingleError
+        36: dup
+        37: aload_1
+        38: invokevirtual #40                 // Method stanhebben/zenscript/util/ZenPosition.getFileName:()Ljava/lang/String;
+        41: aload_1
+        42: invokevirtual #41                 // Method stanhebben/zenscript/util/ZenPosition.getLine:()I
+        45: aload_1
+        46: invokevirtual #42                 // Method stanhebben/zenscript/util/ZenPosition.getLineOffset:()I
+        49: aload_2
+        50: getstatic     #47                 // Field crafttweaker/socket/SingleError$Level.WARN:Lcrafttweaker/socket/SingleError$Level;
+        53: invokespecial #44                 // Method crafttweaker/socket/SingleError."<init>":(Ljava/lang/String;IILjava/lang/String;Lcrafttweaker/socket/SingleError$Level;)V
+        56: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        61: pop
+        62: return
+
+  public void info(stanhebben.zenscript.util.ZenPosition, java.lang.String);
+    descriptor: (Lstanhebben/zenscript/util/ZenPosition;Ljava/lang/String;)V
+    Code:
+         0: new           #12                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #13                 // Method java/lang/StringBuilder."<init>":()V
+         7: aload_1
+         8: invokevirtual #36                 // Method stanhebben/zenscript/util/ZenPosition.toString:()Ljava/lang/String;
+        11: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        14: ldc           #37                 // String  >
+        16: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: aload_2
+        20: invokevirtual #15                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        23: invokevirtual #16                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        26: invokestatic  #48                 // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+        29: aload_0
+        30: getfield      #6                  // Field errors:Ljava/util/List;
+        33: new           #39                 // class crafttweaker/socket/SingleError
+        36: dup
+        37: aload_1
+        38: invokevirtual #40                 // Method stanhebben/zenscript/util/ZenPosition.getFileName:()Ljava/lang/String;
+        41: aload_1
+        42: invokevirtual #41                 // Method stanhebben/zenscript/util/ZenPosition.getLine:()I
+        45: aload_1
+        46: invokevirtual #42                 // Method stanhebben/zenscript/util/ZenPosition.getLineOffset:()I
+        49: aload_2
+        50: getstatic     #49                 // Field crafttweaker/socket/SingleError$Level.INFO:Lcrafttweaker/socket/SingleError$Level;
+        53: invokespecial #44                 // Method crafttweaker/socket/SingleError."<init>":(Ljava/lang/String;IILjava/lang/String;Lcrafttweaker/socket/SingleError$Level;)V
+        56: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        61: pop
+        62: return
+
+  public java.util.Set<java.lang.String> getClassNames();
+    descriptor: ()Ljava/util/Set;
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field classes:Ljava/util/Map;
+         4: invokeinterface #50,  1           // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+         9: areturn
+
+  public byte[] getClass(java.lang.String);
+    descriptor: (Ljava/lang/String;)[B
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field classes:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #21,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #51                 // class "[B"
+        13: areturn
+
+  public void error(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: aload_1
+         1: invokestatic  #38                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;)V
+         4: return
+
+  public void error(java.lang.String, java.lang.Throwable);
+    descriptor: (Ljava/lang/String;Ljava/lang/Throwable;)V
+    Code:
+         0: aload_1
+         1: aload_2
+         2: invokestatic  #52                 // Method crafttweaker/CraftTweakerAPI.logError:(Ljava/lang/String;Ljava/lang/Throwable;)V
+         5: return
+
+  public void warning(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: aload_1
+         1: invokestatic  #46                 // Method crafttweaker/CraftTweakerAPI.logWarning:(Ljava/lang/String;)V
+         4: return
+
+  public void info(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: aload_1
+         1: invokestatic  #48                 // Method crafttweaker/CraftTweakerAPI.logInfo:(Ljava/lang/String;)V
+         4: return
+
+  public void clear();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #6                  // Field errors:Ljava/util/List;
+         4: invokeinterface #53,  1           // InterfaceMethod java/util/List.clear:()V
+         9: return
+
+  public java.util.List<crafttweaker.socket.SingleError> getErrors();
+    descriptor: ()Ljava/util/List;
+    Code:
+         0: aload_0
+         1: getfield      #6                  // Field errors:Ljava/util/List;
+         4: areturn
+}

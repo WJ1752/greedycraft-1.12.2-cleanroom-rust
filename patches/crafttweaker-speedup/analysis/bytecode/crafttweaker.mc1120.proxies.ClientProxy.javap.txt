@@ -1,0 +1,57 @@
+Compiled from "ClientProxy.java"
+public class crafttweaker.mc1120.proxies.ClientProxy extends crafttweaker.mc1120.proxies.CommonProxy {
+  public crafttweaker.mc1120.proxies.ClientProxy();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #14                 // Method crafttweaker/mc1120/proxies/CommonProxy."<init>":()V
+         4: return
+
+  public void registerEvents();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #19                 // Method crafttweaker/mc1120/proxies/CommonProxy.registerEvents:()V
+         4: getstatic     #25                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         7: new           #27                 // class crafttweaker/mc1120/events/ClientEventHandler
+        10: dup
+        11: invokespecial #28                 // Method crafttweaker/mc1120/events/ClientEventHandler."<init>":()V
+        14: invokevirtual #34                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        17: return
+
+  public void registerReloadListener();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #37                 // Method crafttweaker/mc1120/proxies/CommonProxy.registerReloadListener:()V
+         4: invokestatic  #43                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         7: invokevirtual #47                 // Method net/minecraft/client/Minecraft.func_110442_L:()Lnet/minecraft/client/resources/IResourceManager;
+        10: checkcast     #49                 // class net/minecraft/client/resources/IReloadableResourceManager
+        13: astore_1
+        14: aload_1
+        15: invokedynamic #66,  0             // InvokeDynamic #0:onResourceManagerReload:()Lnet/minecraftforge/client/resource/ISelectiveResourceReloadListener;
+        20: invokeinterface #70,  2           // InterfaceMethod net/minecraft/client/resources/IReloadableResourceManager.func_110542_a:(Lnet/minecraft/client/resources/IResourceManagerReloadListener;)V
+        25: return
+
+  private static void lambda$registerReloadListener$0(net.minecraft.client.resources.IResourceManager, java.util.function.Predicate);
+    descriptor: (Lnet/minecraft/client/resources/IResourceManager;Ljava/util/function/Predicate;)V
+    Code:
+         0: aload_1
+         1: getstatic     #78                 // Field net/minecraftforge/client/resource/VanillaResourceType.LANGUAGES:Lnet/minecraftforge/client/resource/VanillaResourceType;
+         4: invokeinterface #84,  2           // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+         9: ifeq          47
+        12: getstatic     #90                 // Field crafttweaker/mc1120/game/MCGame.TRANSLATION_ACTIONS:Ljava/util/List;
+        15: invokeinterface #96,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        20: astore_2
+        21: aload_2
+        22: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        27: ifeq          47
+        30: aload_2
+        31: invokeinterface #106,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        36: checkcast     #108                // class crafttweaker/IAction
+        39: astore_3
+        40: aload_3
+        41: invokestatic  #114                // Method crafttweaker/CraftTweakerAPI.apply:(Lcrafttweaker/IAction;)V
+        44: goto          21
+        47: return
+}

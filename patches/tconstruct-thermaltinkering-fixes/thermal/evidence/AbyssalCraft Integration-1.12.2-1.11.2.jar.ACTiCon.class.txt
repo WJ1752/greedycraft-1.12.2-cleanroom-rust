@@ -1,0 +1,190 @@
+Compiled from "ACTiCon.java"
+public class com.shinoow.acintegration.integrations.tinkers.ACTiCon implements com.shinoow.abyssalcraft.api.integration.IACPlugin {
+  public static net.minecraftforge.fluids.Fluid fluid_molten_abyssalnite;
+
+  public static net.minecraftforge.fluids.Fluid fluid_molten_coralium;
+
+  public static net.minecraftforge.fluids.Fluid fluid_molten_dreadium;
+
+  public static net.minecraft.block.Block moltenAbyssalnite;
+
+  public static net.minecraft.block.Block moltenCoralium;
+
+  public static net.minecraft.block.Block moltenDreadium;
+
+  public static com.shinoow.acintegration.integrations.tinkers.ACTiCon instance;
+
+  public com.shinoow.acintegration.integrations.tinkers.ACTiCon();
+    Code:
+       0: aload_0
+       1: invokespecial #34                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public java.lang.String getModName();
+    Code:
+       0: ldc           #39                 // String Tinkers\' Construct
+       2: areturn
+
+  public boolean canLoad();
+    Code:
+       0: ldc           #43                 // String tconstruct
+       2: invokestatic  #49                 // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+       5: ifeq          18
+       8: getstatic     #55                 // Field com/shinoow/acintegration/ACIntegration.loadTiCon:Z
+      11: ifeq          18
+      14: iconst_1
+      15: goto          19
+      18: iconst_0
+      19: ireturn
+
+  public void preInit();
+    Code:
+       0: invokestatic  #60                 // Method com/shinoow/acintegration/integrations/tinkers/ACTiConMisc.preInit:()V
+       3: getstatic     #66                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       6: aload_0
+       7: invokevirtual #72                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+      10: return
+
+  public void init();
+    Code:
+       0: invokestatic  #75                 // Method com/shinoow/acintegration/integrations/tinkers/ACTiConMisc.init:()V
+       3: return
+
+  public void postInit();
+    Code:
+       0: return
+
+  public void registerBlocks(net.minecraftforge.event.RegistryEvent$Register<net.minecraft.block.Block>);
+    Code:
+       0: aload_1
+       1: invokevirtual #83                 // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+       4: getstatic     #85                 // Field moltenAbyssalnite:Lnet/minecraft/block/Block;
+       7: new           #87                 // class net/minecraft/util/ResourceLocation
+      10: dup
+      11: ldc           #89                 // String acintegration
+      13: ldc           #91                 // String moltenabyssalnite
+      15: invokespecial #94                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      18: invokevirtual #100                // Method net/minecraft/block/Block.setRegistryName:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+      21: invokeinterface #105,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+      26: aload_1
+      27: invokevirtual #83                 // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+      30: getstatic     #107                // Field moltenCoralium:Lnet/minecraft/block/Block;
+      33: new           #87                 // class net/minecraft/util/ResourceLocation
+      36: dup
+      37: ldc           #89                 // String acintegration
+      39: ldc           #109                // String moltencoralium
+      41: invokespecial #94                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      44: invokevirtual #100                // Method net/minecraft/block/Block.setRegistryName:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+      47: invokeinterface #105,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+      52: aload_1
+      53: invokevirtual #83                 // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+      56: getstatic     #111                // Field moltenDreadium:Lnet/minecraft/block/Block;
+      59: new           #87                 // class net/minecraft/util/ResourceLocation
+      62: dup
+      63: ldc           #89                 // String acintegration
+      65: ldc           #113                // String moltendreadium
+      67: invokespecial #94                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      70: invokevirtual #100                // Method net/minecraft/block/Block.setRegistryName:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+      73: invokeinterface #105,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+      78: return
+
+  public void registerItems(net.minecraftforge.event.RegistryEvent$Register<net.minecraft.item.Item>);
+    Code:
+       0: aload_1
+       1: invokevirtual #83                 // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+       4: new           #119                // class net/minecraft/item/ItemBlock
+       7: dup
+       8: getstatic     #85                 // Field moltenAbyssalnite:Lnet/minecraft/block/Block;
+      11: invokespecial #122                // Method net/minecraft/item/ItemBlock."<init>":(Lnet/minecraft/block/Block;)V
+      14: new           #87                 // class net/minecraft/util/ResourceLocation
+      17: dup
+      18: ldc           #89                 // String acintegration
+      20: ldc           #91                 // String moltenabyssalnite
+      22: invokespecial #94                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      25: invokevirtual #123                // Method net/minecraft/item/ItemBlock.setRegistryName:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+      28: invokeinterface #105,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+      33: aload_1
+      34: invokevirtual #83                 // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+      37: new           #119                // class net/minecraft/item/ItemBlock
+      40: dup
+      41: getstatic     #107                // Field moltenCoralium:Lnet/minecraft/block/Block;
+      44: invokespecial #122                // Method net/minecraft/item/ItemBlock."<init>":(Lnet/minecraft/block/Block;)V
+      47: new           #87                 // class net/minecraft/util/ResourceLocation
+      50: dup
+      51: ldc           #89                 // String acintegration
+      53: ldc           #109                // String moltencoralium
+      55: invokespecial #94                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      58: invokevirtual #123                // Method net/minecraft/item/ItemBlock.setRegistryName:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+      61: invokeinterface #105,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+      66: aload_1
+      67: invokevirtual #83                 // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+      70: new           #119                // class net/minecraft/item/ItemBlock
+      73: dup
+      74: getstatic     #111                // Field moltenDreadium:Lnet/minecraft/block/Block;
+      77: invokespecial #122                // Method net/minecraft/item/ItemBlock."<init>":(Lnet/minecraft/block/Block;)V
+      80: new           #87                 // class net/minecraft/util/ResourceLocation
+      83: dup
+      84: ldc           #89                 // String acintegration
+      86: ldc           #113                // String moltendreadium
+      88: invokespecial #94                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      91: invokevirtual #123                // Method net/minecraft/item/ItemBlock.setRegistryName:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+      94: invokeinterface #105,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+      99: return
+
+  public void registerModels(net.minecraftforge.client.event.ModelRegistryEvent);
+    Code:
+       0: aload_0
+       1: getstatic     #85                 // Field moltenAbyssalnite:Lnet/minecraft/block/Block;
+       4: ldc           #132                // String aby
+       6: invokespecial #136                // Method registerFluidModel:(Lnet/minecraft/block/Block;Ljava/lang/String;)V
+       9: aload_0
+      10: getstatic     #107                // Field moltenCoralium:Lnet/minecraft/block/Block;
+      13: ldc           #138                // String cor
+      15: invokespecial #136                // Method registerFluidModel:(Lnet/minecraft/block/Block;Ljava/lang/String;)V
+      18: aload_0
+      19: getstatic     #111                // Field moltenDreadium:Lnet/minecraft/block/Block;
+      22: ldc           #140                // String dre
+      24: invokespecial #136                // Method registerFluidModel:(Lnet/minecraft/block/Block;Ljava/lang/String;)V
+      27: return
+
+  private void registerFluidModel(net.minecraft.block.Block, java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #147                // Method net/minecraft/item/Item.func_150898_a:(Lnet/minecraft/block/Block;)Lnet/minecraft/item/Item;
+       4: astore_3
+       5: aload_3
+       6: iconst_0
+       7: anewarray     #87                 // class net/minecraft/util/ResourceLocation
+      10: invokestatic  #153                // Method net/minecraft/client/renderer/block/model/ModelBakery.registerItemVariants:(Lnet/minecraft/item/Item;[Lnet/minecraft/util/ResourceLocation;)V
+      13: new           #155                // class net/minecraft/client/renderer/block/model/ModelResourceLocation
+      16: dup
+      17: ldc           #157                // String acintegration:fluid
+      19: aload_2
+      20: invokespecial #158                // Method net/minecraft/client/renderer/block/model/ModelResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      23: astore        4
+      25: aload_3
+      26: aload         4
+      28: invokedynamic #176,  0            // InvokeDynamic #0:func_178113_a:(Lnet/minecraft/client/renderer/block/model/ModelResourceLocation;)Lnet/minecraft/client/renderer/ItemMeshDefinition;
+      33: invokestatic  #182                // Method net/minecraftforge/client/model/ModelLoader.setCustomMeshDefinition:(Lnet/minecraft/item/Item;Lnet/minecraft/client/renderer/ItemMeshDefinition;)V
+      36: aload_1
+      37: new           #10                 // class com/shinoow/acintegration/integrations/tinkers/ACTiCon$1
+      40: dup
+      41: aload_0
+      42: aload         4
+      44: invokespecial #185                // Method com/shinoow/acintegration/integrations/tinkers/ACTiCon$1."<init>":(Lcom/shinoow/acintegration/integrations/tinkers/ACTiCon;Lnet/minecraft/client/renderer/block/model/ModelResourceLocation;)V
+      47: invokestatic  #189                // Method net/minecraftforge/client/model/ModelLoader.setCustomStateMapper:(Lnet/minecraft/block/Block;Lnet/minecraft/client/renderer/block/statemap/IStateMapper;)V
+      50: return
+
+  private static net.minecraft.client.renderer.block.model.ModelResourceLocation lambda$registerFluidModel$0(net.minecraft.client.renderer.block.model.ModelResourceLocation, net.minecraft.item.ItemStack);
+    Code:
+       0: aload_0
+       1: areturn
+
+  static {};
+    Code:
+       0: new           #2                  // class com/shinoow/acintegration/integrations/tinkers/ACTiCon
+       3: dup
+       4: invokespecial #200                // Method "<init>":()V
+       7: putstatic     #202                // Field instance:Lcom/shinoow/acintegration/integrations/tinkers/ACTiCon;
+      10: return
+}

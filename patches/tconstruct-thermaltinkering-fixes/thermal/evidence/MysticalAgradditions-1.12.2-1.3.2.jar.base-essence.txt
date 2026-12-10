@@ -1,0 +1,1286 @@
+Compiled from "CompatTConstruct.java"
+public class com.blakebr0.mysticalagradditions.tinkers.CompatTConstruct {
+  public static slimeknights.tconstruct.library.materials.Material prosperity;
+
+  public static slimeknights.tconstruct.library.materials.Material soulium;
+
+  public static slimeknights.tconstruct.library.materials.Material baseEssence;
+
+  public static slimeknights.tconstruct.library.materials.Material inferium;
+
+  public static slimeknights.tconstruct.library.materials.Material prudentium;
+
+  public static slimeknights.tconstruct.library.materials.Material intermedium;
+
+  public static slimeknights.tconstruct.library.materials.Material superium;
+
+  public static slimeknights.tconstruct.library.materials.Material supremium;
+
+  public static slimeknights.tconstruct.library.fluid.FluidMolten moltenSoulium;
+
+  public static slimeknights.tconstruct.library.fluid.FluidMolten moltenBaseEssence;
+
+  public static slimeknights.tconstruct.library.fluid.FluidMolten moltenInferium;
+
+  public static slimeknights.tconstruct.library.fluid.FluidMolten moltenPrudentium;
+
+  public static slimeknights.tconstruct.library.fluid.FluidMolten moltenIntermedium;
+
+  public static slimeknights.tconstruct.library.fluid.FluidMolten moltenSuperium;
+
+  public static slimeknights.tconstruct.library.fluid.FluidMolten moltenSupremium;
+
+  public com.blakebr0.mysticalagradditions.tinkers.CompatTConstruct();
+    Code:
+       0: aload_0
+       1: invokespecial #31                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void init();
+    Code:
+       0: getstatic     #40                 // Field com/blakebr0/mysticalagradditions/config/ModConfig.confTConstructSupport:Z
+       3: ifeq          12
+       6: getstatic     #45                 // Field com/blakebr0/mysticalagriculture/util/ModChecker.TINKERS_CONSTRUCT:Z
+       9: ifne          13
+      12: return
+      13: new           #47                 // class slimeknights/tconstruct/library/materials/Material
+      16: dup
+      17: ldc           #49                 // String ma.prosperity
+      19: ldc           #50                 // int 10732997
+      21: invokespecial #53                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+      24: putstatic     #55                 // Field prosperity:Lslimeknights/tconstruct/library/materials/Material;
+      27: getstatic     #55                 // Field prosperity:Lslimeknights/tconstruct/library/materials/Material;
+      30: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+      33: pop
+      34: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+      37: pop
+      38: getstatic     #73                 // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemProsperityShard:Lnet/minecraft/item/ItemStack;
+      41: iconst_1
+      42: bipush        36
+      44: invokevirtual #77                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/ItemStack;II)V
+      47: getstatic     #55                 // Field prosperity:Lslimeknights/tconstruct/library/materials/Material;
+      50: iconst_1
+      51: invokevirtual #81                 // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      54: pop
+      55: getstatic     #55                 // Field prosperity:Lslimeknights/tconstruct/library/materials/Material;
+      58: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+      61: pop
+      62: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+      65: pop
+      66: getstatic     #73                 // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemProsperityShard:Lnet/minecraft/item/ItemStack;
+      69: invokevirtual #85                 // Method slimeknights/tconstruct/library/materials/Material.setRepresentativeItem:(Lnet/minecraft/item/ItemStack;)V
+      72: getstatic     #55                 // Field prosperity:Lslimeknights/tconstruct/library/materials/Material;
+      75: new           #87                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+      78: dup
+      79: bipush        36
+      81: ldc           #88                 // float 0.83f
+      83: ldc           #89                 // float 0.1f
+      85: iconst_0
+      86: invokespecial #92                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+      89: iconst_3
+      90: anewarray     #94                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+      93: dup
+      94: iconst_0
+      95: new           #96                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+      98: dup
+      99: ldc           #97                 // float 0.23f
+     101: bipush        8
+     103: invokespecial #100                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+     106: aastore
+     107: dup
+     108: iconst_1
+     109: new           #102                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+     112: dup
+     113: bipush        20
+     115: invokespecial #105                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+     118: aastore
+     119: dup
+     120: iconst_2
+     121: new           #107                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+     124: dup
+     125: ldc           #108                // float 1.4f
+     127: ldc           #109                // float 0.63f
+     129: ldc           #110                // float -1.2f
+     131: invokespecial #113                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+     134: aastore
+     135: invokestatic  #119                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+     138: new           #47                 // class slimeknights/tconstruct/library/materials/Material
+     141: dup
+     142: ldc           #121                // String ma.soulium
+     144: ldc           #122                // int 5653047
+     146: invokespecial #53                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+     149: putstatic     #124                // Field soulium:Lslimeknights/tconstruct/library/materials/Material;
+     152: getstatic     #124                // Field soulium:Lslimeknights/tconstruct/library/materials/Material;
+     155: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     158: pop
+     159: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     162: pop
+     163: getstatic     #127                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSouliumIngot:Lnet/minecraft/item/ItemStack;
+     166: iconst_1
+     167: sipush        144
+     170: invokevirtual #77                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/ItemStack;II)V
+     173: getstatic     #124                // Field soulium:Lslimeknights/tconstruct/library/materials/Material;
+     176: iconst_1
+     177: invokevirtual #81                 // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+     180: pop
+     181: getstatic     #124                // Field soulium:Lslimeknights/tconstruct/library/materials/Material;
+     184: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     187: pop
+     188: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     191: pop
+     192: getstatic     #127                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSouliumIngot:Lnet/minecraft/item/ItemStack;
+     195: invokevirtual #85                 // Method slimeknights/tconstruct/library/materials/Material.setRepresentativeItem:(Lnet/minecraft/item/ItemStack;)V
+     198: getstatic     #124                // Field soulium:Lslimeknights/tconstruct/library/materials/Material;
+     201: new           #87                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+     204: dup
+     205: sipush        310
+     208: ldc           #128                // float 6.35f
+     210: ldc           #129                // float 4.6f
+     212: iconst_1
+     213: invokespecial #92                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+     216: iconst_3
+     217: anewarray     #94                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+     220: dup
+     221: iconst_0
+     222: new           #96                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+     225: dup
+     226: ldc           #130                // float 0.8f
+     228: bipush        55
+     230: invokespecial #100                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+     233: aastore
+     234: dup
+     235: iconst_1
+     236: new           #102                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+     239: dup
+     240: bipush        48
+     242: invokespecial #105                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+     245: aastore
+     246: dup
+     247: iconst_2
+     248: new           #107                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+     251: dup
+     252: ldc           #131                // float 0.5f
+     254: ldc           #132                // float 1.5f
+     256: ldc           #133                // float 3.1f
+     258: invokespecial #113                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+     261: aastore
+     262: invokestatic  #119                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+     265: new           #135                // class slimeknights/tconstruct/library/fluid/FluidMolten
+     268: dup
+     269: ldc           #136                // String soulium
+     271: ldc           #122                // int 5653047
+     273: invokespecial #137                // Method slimeknights/tconstruct/library/fluid/FluidMolten."<init>":(Ljava/lang/String;I)V
+     276: putstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     279: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     282: invokestatic  #145                // Method net/minecraftforge/fluids/FluidRegistry.registerFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+     285: pop
+     286: getstatic     #151                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.BLOCKS:Lnet/minecraftforge/registries/IForgeRegistry;
+     289: new           #153                // class com/blakebr0/mysticalagradditions/tinkers/BlockMolten
+     292: dup
+     293: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     296: invokespecial #156                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten."<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+     299: new           #158                // class java/lang/StringBuilder
+     302: dup
+     303: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+     306: ldc           #161                // String molten_
+     308: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     311: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     314: invokevirtual #169                // Method slimeknights/tconstruct/library/fluid/FluidMolten.getName:()Ljava/lang/String;
+     317: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     320: invokevirtual #172                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     323: invokevirtual #176                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+     326: invokeinterface #182,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+     331: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     334: invokestatic  #185                // Method net/minecraftforge/fluids/FluidRegistry.addBucketForFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+     337: pop
+     338: getstatic     #124                // Field soulium:Lslimeknights/tconstruct/library/materials/Material;
+     341: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     344: invokevirtual #189                // Method slimeknights/tconstruct/library/materials/Material.setFluid:(Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/materials/Material;
+     347: pop
+     348: getstatic     #124                // Field soulium:Lslimeknights/tconstruct/library/materials/Material;
+     351: iconst_1
+     352: invokevirtual #192                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+     355: pop
+     356: new           #47                 // class slimeknights/tconstruct/library/materials/Material
+     359: dup
+     360: ldc           #194                // String ma.base_essence
+     362: ldc           #195                // int 13762559
+     364: invokespecial #53                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+     367: putstatic     #197                // Field baseEssence:Lslimeknights/tconstruct/library/materials/Material;
+     370: getstatic     #197                // Field baseEssence:Lslimeknights/tconstruct/library/materials/Material;
+     373: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     376: pop
+     377: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     380: pop
+     381: getstatic     #200                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemBaseEssenceIngot:Lnet/minecraft/item/ItemStack;
+     384: iconst_1
+     385: sipush        144
+     388: invokevirtual #77                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/ItemStack;II)V
+     391: getstatic     #197                // Field baseEssence:Lslimeknights/tconstruct/library/materials/Material;
+     394: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     397: pop
+     398: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     401: pop
+     402: getstatic     #200                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemBaseEssenceIngot:Lnet/minecraft/item/ItemStack;
+     405: invokevirtual #85                 // Method slimeknights/tconstruct/library/materials/Material.setRepresentativeItem:(Lnet/minecraft/item/ItemStack;)V
+     408: getstatic     #197                // Field baseEssence:Lslimeknights/tconstruct/library/materials/Material;
+     411: new           #87                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+     414: dup
+     415: sipush        244
+     418: ldc           #201                // float 6.65f
+     420: ldc           #202                // float 4.33f
+     422: iconst_2
+     423: invokespecial #92                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+     426: iconst_3
+     427: anewarray     #94                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+     430: dup
+     431: iconst_0
+     432: new           #96                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+     435: dup
+     436: ldc           #203                // float 0.7f
+     438: bipush        65
+     440: invokespecial #100                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+     443: aastore
+     444: dup
+     445: iconst_1
+     446: new           #102                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+     449: dup
+     450: bipush        50
+     452: invokespecial #105                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+     455: aastore
+     456: dup
+     457: iconst_2
+     458: new           #107                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+     461: dup
+     462: ldc           #131                // float 0.5f
+     464: ldc           #132                // float 1.5f
+     466: ldc           #204                // float 1.02f
+     468: invokespecial #113                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+     471: aastore
+     472: invokestatic  #119                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+     475: new           #135                // class slimeknights/tconstruct/library/fluid/FluidMolten
+     478: dup
+     479: ldc           #206                // String base_essence
+     481: ldc           #195                // int 13762559
+     483: invokespecial #137                // Method slimeknights/tconstruct/library/fluid/FluidMolten."<init>":(Ljava/lang/String;I)V
+     486: putstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     489: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     492: invokestatic  #145                // Method net/minecraftforge/fluids/FluidRegistry.registerFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+     495: pop
+     496: getstatic     #151                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.BLOCKS:Lnet/minecraftforge/registries/IForgeRegistry;
+     499: new           #153                // class com/blakebr0/mysticalagradditions/tinkers/BlockMolten
+     502: dup
+     503: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     506: invokespecial #156                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten."<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+     509: new           #158                // class java/lang/StringBuilder
+     512: dup
+     513: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+     516: ldc           #161                // String molten_
+     518: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     521: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     524: invokevirtual #169                // Method slimeknights/tconstruct/library/fluid/FluidMolten.getName:()Ljava/lang/String;
+     527: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     530: invokevirtual #172                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     533: invokevirtual #176                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+     536: invokeinterface #182,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+     541: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     544: invokestatic  #185                // Method net/minecraftforge/fluids/FluidRegistry.addBucketForFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+     547: pop
+     548: getstatic     #197                // Field baseEssence:Lslimeknights/tconstruct/library/materials/Material;
+     551: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     554: invokevirtual #189                // Method slimeknights/tconstruct/library/materials/Material.setFluid:(Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/materials/Material;
+     557: pop
+     558: getstatic     #197                // Field baseEssence:Lslimeknights/tconstruct/library/materials/Material;
+     561: iconst_1
+     562: invokevirtual #192                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+     565: pop
+     566: new           #47                 // class slimeknights/tconstruct/library/materials/Material
+     569: dup
+     570: ldc           #210                // String ma.inferium
+     572: ldc           #211                // int 7638528
+     574: invokespecial #53                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+     577: putstatic     #213                // Field inferium:Lslimeknights/tconstruct/library/materials/Material;
+     580: getstatic     #213                // Field inferium:Lslimeknights/tconstruct/library/materials/Material;
+     583: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     586: pop
+     587: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     590: pop
+     591: getstatic     #216                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemInferiumIngot:Lnet/minecraft/item/ItemStack;
+     594: iconst_1
+     595: sipush        144
+     598: invokevirtual #77                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/ItemStack;II)V
+     601: getstatic     #213                // Field inferium:Lslimeknights/tconstruct/library/materials/Material;
+     604: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     607: pop
+     608: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     611: pop
+     612: getstatic     #216                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemInferiumIngot:Lnet/minecraft/item/ItemStack;
+     615: invokevirtual #85                 // Method slimeknights/tconstruct/library/materials/Material.setRepresentativeItem:(Lnet/minecraft/item/ItemStack;)V
+     618: getstatic     #213                // Field inferium:Lslimeknights/tconstruct/library/materials/Material;
+     621: new           #87                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+     624: dup
+     625: sipush        345
+     628: ldc           #217                // float 7.02f
+     630: ldc           #218                // float 4.5f
+     632: iconst_2
+     633: invokespecial #92                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+     636: iconst_3
+     637: anewarray     #94                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+     640: dup
+     641: iconst_0
+     642: new           #96                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+     645: dup
+     646: ldc           #109                // float 0.63f
+     648: bipush        50
+     650: invokespecial #100                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+     653: aastore
+     654: dup
+     655: iconst_1
+     656: new           #102                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+     659: dup
+     660: bipush        75
+     662: invokespecial #105                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+     665: aastore
+     666: dup
+     667: iconst_2
+     668: new           #107                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+     671: dup
+     672: ldc           #219                // float 0.58f
+     674: ldc           #220                // float 0.99f
+     676: ldc           #221                // float 1.91f
+     678: invokespecial #113                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+     681: aastore
+     682: invokestatic  #119                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+     685: new           #135                // class slimeknights/tconstruct/library/fluid/FluidMolten
+     688: dup
+     689: ldc           #222                // String inferium
+     691: ldc           #211                // int 7638528
+     693: invokespecial #137                // Method slimeknights/tconstruct/library/fluid/FluidMolten."<init>":(Ljava/lang/String;I)V
+     696: putstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     699: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     702: invokestatic  #145                // Method net/minecraftforge/fluids/FluidRegistry.registerFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+     705: pop
+     706: getstatic     #151                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.BLOCKS:Lnet/minecraftforge/registries/IForgeRegistry;
+     709: new           #153                // class com/blakebr0/mysticalagradditions/tinkers/BlockMolten
+     712: dup
+     713: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     716: invokespecial #156                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten."<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+     719: new           #158                // class java/lang/StringBuilder
+     722: dup
+     723: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+     726: ldc           #161                // String molten_
+     728: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     731: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     734: invokevirtual #169                // Method slimeknights/tconstruct/library/fluid/FluidMolten.getName:()Ljava/lang/String;
+     737: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     740: invokevirtual #172                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     743: invokevirtual #176                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+     746: invokeinterface #182,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+     751: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     754: invokestatic  #185                // Method net/minecraftforge/fluids/FluidRegistry.addBucketForFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+     757: pop
+     758: getstatic     #213                // Field inferium:Lslimeknights/tconstruct/library/materials/Material;
+     761: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     764: invokevirtual #189                // Method slimeknights/tconstruct/library/materials/Material.setFluid:(Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/materials/Material;
+     767: pop
+     768: getstatic     #213                // Field inferium:Lslimeknights/tconstruct/library/materials/Material;
+     771: iconst_1
+     772: invokevirtual #192                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+     775: pop
+     776: new           #47                 // class slimeknights/tconstruct/library/materials/Material
+     779: dup
+     780: ldc           #226                // String ma.prudentium
+     782: ldc           #227                // int 35875
+     784: invokespecial #53                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+     787: putstatic     #229                // Field prudentium:Lslimeknights/tconstruct/library/materials/Material;
+     790: getstatic     #229                // Field prudentium:Lslimeknights/tconstruct/library/materials/Material;
+     793: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     796: pop
+     797: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     800: pop
+     801: getstatic     #232                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemPrudentiumIngot:Lnet/minecraft/item/ItemStack;
+     804: iconst_1
+     805: sipush        144
+     808: invokevirtual #77                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/ItemStack;II)V
+     811: getstatic     #229                // Field prudentium:Lslimeknights/tconstruct/library/materials/Material;
+     814: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     817: pop
+     818: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     821: pop
+     822: getstatic     #232                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemPrudentiumIngot:Lnet/minecraft/item/ItemStack;
+     825: invokevirtual #85                 // Method slimeknights/tconstruct/library/materials/Material.setRepresentativeItem:(Lnet/minecraft/item/ItemStack;)V
+     828: getstatic     #229                // Field prudentium:Lslimeknights/tconstruct/library/materials/Material;
+     831: new           #87                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+     834: dup
+     835: sipush        690
+     838: ldc           #233                // float 8.01f
+     840: ldc           #234                // float 6.62f
+     842: iconst_2
+     843: invokespecial #92                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+     846: iconst_3
+     847: anewarray     #94                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+     850: dup
+     851: iconst_0
+     852: new           #96                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+     855: dup
+     856: ldc           #235                // float 0.78f
+     858: bipush        75
+     860: invokespecial #100                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+     863: aastore
+     864: dup
+     865: iconst_1
+     866: new           #102                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+     869: dup
+     870: bipush        100
+     872: invokespecial #105                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+     875: aastore
+     876: dup
+     877: iconst_2
+     878: new           #107                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+     881: dup
+     882: ldc           #236                // float 0.73f
+     884: ldc           #237                // float 1.34f
+     886: ldc           #238                // float 2.32f
+     888: invokespecial #113                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+     891: aastore
+     892: invokestatic  #119                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+     895: new           #135                // class slimeknights/tconstruct/library/fluid/FluidMolten
+     898: dup
+     899: ldc           #239                // String prudentium
+     901: ldc           #227                // int 35875
+     903: invokespecial #137                // Method slimeknights/tconstruct/library/fluid/FluidMolten."<init>":(Ljava/lang/String;I)V
+     906: putstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     909: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     912: invokestatic  #145                // Method net/minecraftforge/fluids/FluidRegistry.registerFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+     915: pop
+     916: getstatic     #151                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.BLOCKS:Lnet/minecraftforge/registries/IForgeRegistry;
+     919: new           #153                // class com/blakebr0/mysticalagradditions/tinkers/BlockMolten
+     922: dup
+     923: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     926: invokespecial #156                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten."<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+     929: new           #158                // class java/lang/StringBuilder
+     932: dup
+     933: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+     936: ldc           #161                // String molten_
+     938: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     941: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     944: invokevirtual #169                // Method slimeknights/tconstruct/library/fluid/FluidMolten.getName:()Ljava/lang/String;
+     947: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     950: invokevirtual #172                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     953: invokevirtual #176                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+     956: invokeinterface #182,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+     961: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     964: invokestatic  #185                // Method net/minecraftforge/fluids/FluidRegistry.addBucketForFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+     967: pop
+     968: getstatic     #229                // Field prudentium:Lslimeknights/tconstruct/library/materials/Material;
+     971: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     974: invokevirtual #189                // Method slimeknights/tconstruct/library/materials/Material.setFluid:(Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/materials/Material;
+     977: pop
+     978: getstatic     #229                // Field prudentium:Lslimeknights/tconstruct/library/materials/Material;
+     981: iconst_1
+     982: invokevirtual #192                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+     985: pop
+     986: new           #47                 // class slimeknights/tconstruct/library/materials/Material
+     989: dup
+     990: ldc           #243                // String ma.intermedium
+     992: ldc           #244                // int 12011776
+     994: invokespecial #53                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+     997: putstatic     #246                // Field intermedium:Lslimeknights/tconstruct/library/materials/Material;
+    1000: getstatic     #246                // Field intermedium:Lslimeknights/tconstruct/library/materials/Material;
+    1003: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+    1006: pop
+    1007: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+    1010: pop
+    1011: getstatic     #249                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemIntermediumIngot:Lnet/minecraft/item/ItemStack;
+    1014: iconst_1
+    1015: sipush        144
+    1018: invokevirtual #77                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/ItemStack;II)V
+    1021: getstatic     #246                // Field intermedium:Lslimeknights/tconstruct/library/materials/Material;
+    1024: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+    1027: pop
+    1028: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+    1031: pop
+    1032: getstatic     #249                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemIntermediumIngot:Lnet/minecraft/item/ItemStack;
+    1035: invokevirtual #85                 // Method slimeknights/tconstruct/library/materials/Material.setRepresentativeItem:(Lnet/minecraft/item/ItemStack;)V
+    1038: getstatic     #246                // Field intermedium:Lslimeknights/tconstruct/library/materials/Material;
+    1041: new           #87                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+    1044: dup
+    1045: sipush        1380
+    1048: ldc           #250                // float 11.08f
+    1050: ldc           #251                // float 9.23f
+    1052: iconst_3
+    1053: invokespecial #92                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+    1056: iconst_3
+    1057: anewarray     #94                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+    1060: dup
+    1061: iconst_0
+    1062: new           #96                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+    1065: dup
+    1066: ldc           #252                // float 0.97f
+    1068: bipush        100
+    1070: invokespecial #100                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+    1073: aastore
+    1074: dup
+    1075: iconst_1
+    1076: new           #102                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+    1079: dup
+    1080: sipush        150
+    1083: invokespecial #105                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+    1086: aastore
+    1087: dup
+    1088: iconst_2
+    1089: new           #107                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+    1092: dup
+    1093: ldc           #253                // float 1.07f
+    1095: ldc           #254                // float 1.63f
+    1097: ldc           #255                // float 4.02f
+    1099: invokespecial #113                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+    1102: aastore
+    1103: invokestatic  #119                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+    1106: new           #135                // class slimeknights/tconstruct/library/fluid/FluidMolten
+    1109: dup
+    1110: ldc_w         #256                // String intermedium
+    1113: ldc           #244                // int 12011776
+    1115: invokespecial #137                // Method slimeknights/tconstruct/library/fluid/FluidMolten."<init>":(Ljava/lang/String;I)V
+    1118: putstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1121: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1124: invokestatic  #145                // Method net/minecraftforge/fluids/FluidRegistry.registerFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+    1127: pop
+    1128: getstatic     #151                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.BLOCKS:Lnet/minecraftforge/registries/IForgeRegistry;
+    1131: new           #153                // class com/blakebr0/mysticalagradditions/tinkers/BlockMolten
+    1134: dup
+    1135: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1138: invokespecial #156                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten."<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+    1141: new           #158                // class java/lang/StringBuilder
+    1144: dup
+    1145: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+    1148: ldc           #161                // String molten_
+    1150: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1153: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1156: invokevirtual #169                // Method slimeknights/tconstruct/library/fluid/FluidMolten.getName:()Ljava/lang/String;
+    1159: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1162: invokevirtual #172                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1165: invokevirtual #176                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+    1168: invokeinterface #182,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+    1173: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1176: invokestatic  #185                // Method net/minecraftforge/fluids/FluidRegistry.addBucketForFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+    1179: pop
+    1180: getstatic     #246                // Field intermedium:Lslimeknights/tconstruct/library/materials/Material;
+    1183: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1186: invokevirtual #189                // Method slimeknights/tconstruct/library/materials/Material.setFluid:(Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/materials/Material;
+    1189: pop
+    1190: getstatic     #246                // Field intermedium:Lslimeknights/tconstruct/library/materials/Material;
+    1193: iconst_1
+    1194: invokevirtual #192                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+    1197: pop
+    1198: new           #47                 // class slimeknights/tconstruct/library/materials/Material
+    1201: dup
+    1202: ldc_w         #260                // String ma.superium
+    1205: sipush        32731
+    1208: invokespecial #53                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+    1211: putstatic     #262                // Field superium:Lslimeknights/tconstruct/library/materials/Material;
+    1214: getstatic     #262                // Field superium:Lslimeknights/tconstruct/library/materials/Material;
+    1217: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+    1220: pop
+    1221: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+    1224: pop
+    1225: getstatic     #265                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSuperiumIngot:Lnet/minecraft/item/ItemStack;
+    1228: iconst_1
+    1229: sipush        144
+    1232: invokevirtual #77                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/ItemStack;II)V
+    1235: getstatic     #262                // Field superium:Lslimeknights/tconstruct/library/materials/Material;
+    1238: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+    1241: pop
+    1242: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+    1245: pop
+    1246: getstatic     #265                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSuperiumIngot:Lnet/minecraft/item/ItemStack;
+    1249: invokevirtual #85                 // Method slimeknights/tconstruct/library/materials/Material.setRepresentativeItem:(Lnet/minecraft/item/ItemStack;)V
+    1252: getstatic     #262                // Field superium:Lslimeknights/tconstruct/library/materials/Material;
+    1255: new           #87                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+    1258: dup
+    1259: sipush        2760
+    1262: ldc_w         #266                // float 16.53f
+    1265: ldc_w         #267                // float 11.62f
+    1268: iconst_4
+    1269: invokespecial #92                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+    1272: iconst_3
+    1273: anewarray     #94                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+    1276: dup
+    1277: iconst_0
+    1278: new           #96                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+    1281: dup
+    1282: ldc_w         #268                // float 1.12f
+    1285: sipush        165
+    1288: invokespecial #100                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+    1291: aastore
+    1292: dup
+    1293: iconst_1
+    1294: new           #102                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+    1297: dup
+    1298: sipush        225
+    1301: invokespecial #105                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+    1304: aastore
+    1305: dup
+    1306: iconst_2
+    1307: new           #107                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+    1310: dup
+    1311: ldc_w         #269                // float 1.21f
+    1314: ldc           #221                // float 1.91f
+    1316: ldc_w         #270                // float 5.94f
+    1319: invokespecial #113                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+    1322: aastore
+    1323: invokestatic  #119                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+    1326: new           #135                // class slimeknights/tconstruct/library/fluid/FluidMolten
+    1329: dup
+    1330: ldc_w         #271                // String superium
+    1333: sipush        32731
+    1336: invokespecial #137                // Method slimeknights/tconstruct/library/fluid/FluidMolten."<init>":(Ljava/lang/String;I)V
+    1339: putstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1342: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1345: invokestatic  #145                // Method net/minecraftforge/fluids/FluidRegistry.registerFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+    1348: pop
+    1349: getstatic     #151                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.BLOCKS:Lnet/minecraftforge/registries/IForgeRegistry;
+    1352: new           #153                // class com/blakebr0/mysticalagradditions/tinkers/BlockMolten
+    1355: dup
+    1356: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1359: invokespecial #156                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten."<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+    1362: new           #158                // class java/lang/StringBuilder
+    1365: dup
+    1366: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+    1369: ldc           #161                // String molten_
+    1371: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1374: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1377: invokevirtual #169                // Method slimeknights/tconstruct/library/fluid/FluidMolten.getName:()Ljava/lang/String;
+    1380: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1383: invokevirtual #172                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1386: invokevirtual #176                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+    1389: invokeinterface #182,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+    1394: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1397: invokestatic  #185                // Method net/minecraftforge/fluids/FluidRegistry.addBucketForFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+    1400: pop
+    1401: getstatic     #262                // Field superium:Lslimeknights/tconstruct/library/materials/Material;
+    1404: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1407: invokevirtual #189                // Method slimeknights/tconstruct/library/materials/Material.setFluid:(Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/materials/Material;
+    1410: pop
+    1411: getstatic     #262                // Field superium:Lslimeknights/tconstruct/library/materials/Material;
+    1414: iconst_1
+    1415: invokevirtual #192                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+    1418: pop
+    1419: new           #47                 // class slimeknights/tconstruct/library/materials/Material
+    1422: dup
+    1423: ldc_w         #275                // String ma.supremium
+    1426: ldc_w         #276                // int 12845056
+    1429: invokespecial #53                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+    1432: putstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+    1435: getstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+    1438: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+    1441: pop
+    1442: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+    1445: pop
+    1446: getstatic     #281                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSupremiumIngot:Lnet/minecraft/item/ItemStack;
+    1449: iconst_1
+    1450: sipush        144
+    1453: invokevirtual #77                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/ItemStack;II)V
+    1456: getstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+    1459: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+    1462: pop
+    1463: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+    1466: pop
+    1467: getstatic     #281                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSupremiumIngot:Lnet/minecraft/item/ItemStack;
+    1470: invokevirtual #85                 // Method slimeknights/tconstruct/library/materials/Material.setRepresentativeItem:(Lnet/minecraft/item/ItemStack;)V
+    1473: getstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+    1476: new           #87                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+    1479: dup
+    1480: sipush        5520
+    1483: ldc_w         #282                // float 22.25f
+    1486: ldc_w         #283                // float 15.03f
+    1489: iconst_4
+    1490: invokespecial #92                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+    1493: iconst_3
+    1494: anewarray     #94                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+    1497: dup
+    1498: iconst_0
+    1499: new           #96                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+    1502: dup
+    1503: ldc_w         #284                // float 1.35f
+    1506: sipush        200
+    1509: invokespecial #100                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+    1512: aastore
+    1513: dup
+    1514: iconst_1
+    1515: new           #102                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+    1518: dup
+    1519: sipush        300
+    1522: invokespecial #105                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+    1525: aastore
+    1526: dup
+    1527: iconst_2
+    1528: new           #107                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+    1531: dup
+    1532: ldc_w         #285                // float 1.33f
+    1535: ldc_w         #286                // float 2.35f
+    1538: ldc_w         #287                // float 7.32f
+    1541: invokespecial #113                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+    1544: aastore
+    1545: invokestatic  #119                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+    1548: new           #135                // class slimeknights/tconstruct/library/fluid/FluidMolten
+    1551: dup
+    1552: ldc_w         #288                // String supremium
+    1555: ldc_w         #276                // int 12845056
+    1558: invokespecial #137                // Method slimeknights/tconstruct/library/fluid/FluidMolten."<init>":(Ljava/lang/String;I)V
+    1561: putstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1564: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1567: invokestatic  #145                // Method net/minecraftforge/fluids/FluidRegistry.registerFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+    1570: pop
+    1571: getstatic     #151                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.BLOCKS:Lnet/minecraftforge/registries/IForgeRegistry;
+    1574: new           #153                // class com/blakebr0/mysticalagradditions/tinkers/BlockMolten
+    1577: dup
+    1578: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1581: invokespecial #156                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten."<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+    1584: new           #158                // class java/lang/StringBuilder
+    1587: dup
+    1588: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+    1591: ldc           #161                // String molten_
+    1593: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1596: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1599: invokevirtual #169                // Method slimeknights/tconstruct/library/fluid/FluidMolten.getName:()Ljava/lang/String;
+    1602: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1605: invokevirtual #172                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1608: invokevirtual #176                // Method com/blakebr0/mysticalagradditions/tinkers/BlockMolten.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+    1611: invokeinterface #182,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+    1616: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1619: invokestatic  #185                // Method net/minecraftforge/fluids/FluidRegistry.addBucketForFluid:(Lnet/minecraftforge/fluids/Fluid;)Z
+    1622: pop
+    1623: getstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+    1626: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1629: invokevirtual #189                // Method slimeknights/tconstruct/library/materials/Material.setFluid:(Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/materials/Material;
+    1632: pop
+    1633: getstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+    1636: iconst_1
+    1637: invokevirtual #192                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+    1640: pop
+    1641: getstatic     #55                 // Field prosperity:Lslimeknights/tconstruct/library/materials/Material;
+    1644: invokestatic  #294                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/materials/Material;)Lslimeknights/tconstruct/library/MaterialIntegration;
+    1647: invokevirtual #299                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+    1650: getstatic     #124                // Field soulium:Lslimeknights/tconstruct/library/materials/Material;
+    1653: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1656: invokestatic  #302                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/materials/Material;Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/MaterialIntegration;
+    1659: invokevirtual #299                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+    1662: getstatic     #197                // Field baseEssence:Lslimeknights/tconstruct/library/materials/Material;
+    1665: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1668: invokestatic  #302                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/materials/Material;Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/MaterialIntegration;
+    1671: invokevirtual #299                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+    1674: getstatic     #213                // Field inferium:Lslimeknights/tconstruct/library/materials/Material;
+    1677: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1680: invokestatic  #302                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/materials/Material;Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/MaterialIntegration;
+    1683: invokevirtual #299                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+    1686: getstatic     #229                // Field prudentium:Lslimeknights/tconstruct/library/materials/Material;
+    1689: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1692: invokestatic  #302                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/materials/Material;Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/MaterialIntegration;
+    1695: invokevirtual #299                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+    1698: getstatic     #246                // Field intermedium:Lslimeknights/tconstruct/library/materials/Material;
+    1701: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1704: invokestatic  #302                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/materials/Material;Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/MaterialIntegration;
+    1707: invokevirtual #299                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+    1710: getstatic     #262                // Field superium:Lslimeknights/tconstruct/library/materials/Material;
+    1713: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1716: invokestatic  #302                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/materials/Material;Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/MaterialIntegration;
+    1719: invokevirtual #299                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+    1722: getstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+    1725: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+    1728: invokestatic  #302                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/materials/Material;Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/MaterialIntegration;
+    1731: invokevirtual #299                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+    1734: return
+
+  public void registerRecipes(net.minecraftforge.event.RegistryEvent$Register<net.minecraft.item.crafting.IRecipe>);
+    Code:
+       0: getstatic     #40                 // Field com/blakebr0/mysticalagradditions/config/ModConfig.confTConstructSupport:Z
+       3: ifeq          12
+       6: getstatic     #45                 // Field com/blakebr0/mysticalagriculture/util/ModChecker.TINKERS_CONSTRUCT:Z
+       9: ifne          13
+      12: return
+      13: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+      16: pop
+      17: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+      20: pop
+      21: getstatic     #308                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSouliumNugget:Lnet/minecraft/item/ItemStack;
+      24: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      27: bipush        16
+      29: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+      32: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+      35: pop
+      36: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+      39: pop
+      40: getstatic     #127                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSouliumIngot:Lnet/minecraft/item/ItemStack;
+      43: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      46: sipush        144
+      49: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+      52: new           #314                // class net/minecraft/item/ItemStack
+      55: dup
+      56: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+      59: pop
+      60: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+      63: iconst_1
+      64: bipush        6
+      66: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+      69: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      72: sipush        1296
+      75: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+      78: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+      81: pop
+      82: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+      85: pop
+      86: getstatic     #330                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemBaseEssenceNugget:Lnet/minecraft/item/ItemStack;
+      89: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      92: bipush        16
+      94: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+      97: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     100: pop
+     101: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     104: pop
+     105: getstatic     #200                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemBaseEssenceIngot:Lnet/minecraft/item/ItemStack;
+     108: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     111: sipush        144
+     114: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     117: new           #314                // class net/minecraft/item/ItemStack
+     120: dup
+     121: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     124: pop
+     125: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     128: iconst_1
+     129: iconst_0
+     130: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     133: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     136: sipush        1296
+     139: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     142: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     145: pop
+     146: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     149: pop
+     150: getstatic     #333                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemInferiumNugget:Lnet/minecraft/item/ItemStack;
+     153: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     156: bipush        16
+     158: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     161: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     164: pop
+     165: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     168: pop
+     169: getstatic     #216                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemInferiumIngot:Lnet/minecraft/item/ItemStack;
+     172: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     175: sipush        144
+     178: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     181: new           #314                // class net/minecraft/item/ItemStack
+     184: dup
+     185: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     188: pop
+     189: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     192: iconst_1
+     193: iconst_1
+     194: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     197: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     200: sipush        1296
+     203: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     206: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     209: pop
+     210: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     213: pop
+     214: getstatic     #336                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemPrudentiumNugget:Lnet/minecraft/item/ItemStack;
+     217: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     220: bipush        16
+     222: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     225: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     228: pop
+     229: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     232: pop
+     233: getstatic     #232                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemPrudentiumIngot:Lnet/minecraft/item/ItemStack;
+     236: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     239: sipush        144
+     242: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     245: new           #314                // class net/minecraft/item/ItemStack
+     248: dup
+     249: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     252: pop
+     253: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     256: iconst_1
+     257: iconst_2
+     258: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     261: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     264: sipush        1296
+     267: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     270: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     273: pop
+     274: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     277: pop
+     278: getstatic     #339                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemIntermediumNugget:Lnet/minecraft/item/ItemStack;
+     281: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     284: bipush        16
+     286: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     289: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     292: pop
+     293: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     296: pop
+     297: getstatic     #249                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemIntermediumIngot:Lnet/minecraft/item/ItemStack;
+     300: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     303: sipush        144
+     306: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     309: new           #314                // class net/minecraft/item/ItemStack
+     312: dup
+     313: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     316: pop
+     317: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     320: iconst_1
+     321: iconst_3
+     322: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     325: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     328: sipush        1296
+     331: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     334: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     337: pop
+     338: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     341: pop
+     342: getstatic     #342                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSuperiumNugget:Lnet/minecraft/item/ItemStack;
+     345: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     348: bipush        16
+     350: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     353: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     356: pop
+     357: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     360: pop
+     361: getstatic     #265                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSuperiumIngot:Lnet/minecraft/item/ItemStack;
+     364: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     367: sipush        144
+     370: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     373: new           #314                // class net/minecraft/item/ItemStack
+     376: dup
+     377: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     380: pop
+     381: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     384: iconst_1
+     385: iconst_4
+     386: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     389: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     392: sipush        1296
+     395: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     398: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     401: pop
+     402: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     405: pop
+     406: getstatic     #345                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSupremiumNugget:Lnet/minecraft/item/ItemStack;
+     409: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     412: bipush        16
+     414: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     417: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     420: pop
+     421: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     424: pop
+     425: getstatic     #281                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSupremiumIngot:Lnet/minecraft/item/ItemStack;
+     428: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     431: sipush        144
+     434: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     437: new           #314                // class net/minecraft/item/ItemStack
+     440: dup
+     441: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     444: pop
+     445: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     448: iconst_1
+     449: iconst_5
+     450: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     453: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     456: sipush        1296
+     459: invokestatic  #312                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     462: getstatic     #351                // Field slimeknights/tconstruct/TConstruct.pulseManager:Lslimeknights/mantle/pulsar/control/PulseManager;
+     465: ldc_w         #353                // String TinkerSmeltery
+     468: invokevirtual #359                // Method slimeknights/mantle/pulsar/control/PulseManager.isPulseLoaded:(Ljava/lang/String;)Z
+     471: ifeq          986
+     474: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     477: pop
+     478: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     481: pop
+     482: getstatic     #330                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemBaseEssenceNugget:Lnet/minecraft/item/ItemStack;
+     485: getstatic     #364                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castNugget:Lnet/minecraft/item/ItemStack;
+     488: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     491: bipush        16
+     493: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     496: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     499: pop
+     500: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     503: pop
+     504: getstatic     #333                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemInferiumNugget:Lnet/minecraft/item/ItemStack;
+     507: getstatic     #364                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castNugget:Lnet/minecraft/item/ItemStack;
+     510: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     513: bipush        16
+     515: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     518: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     521: pop
+     522: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     525: pop
+     526: getstatic     #336                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemPrudentiumNugget:Lnet/minecraft/item/ItemStack;
+     529: getstatic     #364                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castNugget:Lnet/minecraft/item/ItemStack;
+     532: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     535: bipush        16
+     537: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     540: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     543: pop
+     544: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     547: pop
+     548: getstatic     #339                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemIntermediumNugget:Lnet/minecraft/item/ItemStack;
+     551: getstatic     #364                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castNugget:Lnet/minecraft/item/ItemStack;
+     554: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     557: bipush        16
+     559: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     562: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     565: pop
+     566: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     569: pop
+     570: getstatic     #342                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSuperiumNugget:Lnet/minecraft/item/ItemStack;
+     573: getstatic     #364                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castNugget:Lnet/minecraft/item/ItemStack;
+     576: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     579: bipush        16
+     581: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     584: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     587: pop
+     588: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     591: pop
+     592: getstatic     #345                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSupremiumNugget:Lnet/minecraft/item/ItemStack;
+     595: getstatic     #364                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castNugget:Lnet/minecraft/item/ItemStack;
+     598: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     601: bipush        16
+     603: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     606: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     609: pop
+     610: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     613: pop
+     614: getstatic     #308                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSouliumNugget:Lnet/minecraft/item/ItemStack;
+     617: getstatic     #364                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castNugget:Lnet/minecraft/item/ItemStack;
+     620: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     623: bipush        16
+     625: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     628: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     631: pop
+     632: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     635: pop
+     636: getstatic     #200                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemBaseEssenceIngot:Lnet/minecraft/item/ItemStack;
+     639: getstatic     #371                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castIngot:Lnet/minecraft/item/ItemStack;
+     642: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     645: sipush        144
+     648: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     651: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     654: pop
+     655: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     658: pop
+     659: getstatic     #216                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemInferiumIngot:Lnet/minecraft/item/ItemStack;
+     662: getstatic     #371                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castIngot:Lnet/minecraft/item/ItemStack;
+     665: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     668: sipush        144
+     671: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     674: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     677: pop
+     678: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     681: pop
+     682: getstatic     #232                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemPrudentiumIngot:Lnet/minecraft/item/ItemStack;
+     685: getstatic     #371                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castIngot:Lnet/minecraft/item/ItemStack;
+     688: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     691: sipush        144
+     694: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     697: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     700: pop
+     701: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     704: pop
+     705: getstatic     #249                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemIntermediumIngot:Lnet/minecraft/item/ItemStack;
+     708: getstatic     #371                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castIngot:Lnet/minecraft/item/ItemStack;
+     711: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     714: sipush        144
+     717: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     720: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     723: pop
+     724: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     727: pop
+     728: getstatic     #265                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSuperiumIngot:Lnet/minecraft/item/ItemStack;
+     731: getstatic     #371                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castIngot:Lnet/minecraft/item/ItemStack;
+     734: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     737: sipush        144
+     740: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     743: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     746: pop
+     747: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     750: pop
+     751: getstatic     #281                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSupremiumIngot:Lnet/minecraft/item/ItemStack;
+     754: getstatic     #371                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castIngot:Lnet/minecraft/item/ItemStack;
+     757: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     760: sipush        144
+     763: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     766: getstatic     #61                 // Field com/blakebr0/mysticalagradditions/lib/MAHelper.items:Lcom/blakebr0/mysticalagriculture/items/ModItems;
+     769: pop
+     770: getstatic     #67                 // Field com/blakebr0/mysticalagriculture/items/ModItems.itemCrafting:Lcom/blakebr0/mysticalagriculture/items/ItemCrafting;
+     773: pop
+     774: getstatic     #127                // Field com/blakebr0/mysticalagriculture/items/ItemCrafting.itemSouliumIngot:Lnet/minecraft/item/ItemStack;
+     777: getstatic     #371                // Field slimeknights/tconstruct/smeltery/TinkerSmeltery.castIngot:Lnet/minecraft/item/ItemStack;
+     780: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     783: sipush        144
+     786: invokestatic  #368                // Method slimeknights/tconstruct/library/TinkerRegistry.registerTableCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     789: new           #314                // class net/minecraft/item/ItemStack
+     792: dup
+     793: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     796: pop
+     797: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     800: iconst_1
+     801: iconst_0
+     802: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     805: getstatic     #374                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+     808: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     811: sipush        1296
+     814: invokestatic  #377                // Method slimeknights/tconstruct/library/TinkerRegistry.registerBasinCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     817: new           #314                // class net/minecraft/item/ItemStack
+     820: dup
+     821: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     824: pop
+     825: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     828: iconst_1
+     829: iconst_1
+     830: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     833: getstatic     #374                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+     836: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     839: sipush        1296
+     842: invokestatic  #377                // Method slimeknights/tconstruct/library/TinkerRegistry.registerBasinCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     845: new           #314                // class net/minecraft/item/ItemStack
+     848: dup
+     849: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     852: pop
+     853: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     856: iconst_1
+     857: iconst_2
+     858: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     861: getstatic     #374                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+     864: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     867: sipush        1296
+     870: invokestatic  #377                // Method slimeknights/tconstruct/library/TinkerRegistry.registerBasinCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     873: new           #314                // class net/minecraft/item/ItemStack
+     876: dup
+     877: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     880: pop
+     881: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     884: iconst_1
+     885: iconst_3
+     886: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     889: getstatic     #374                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+     892: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     895: sipush        1296
+     898: invokestatic  #377                // Method slimeknights/tconstruct/library/TinkerRegistry.registerBasinCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     901: new           #314                // class net/minecraft/item/ItemStack
+     904: dup
+     905: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     908: pop
+     909: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     912: iconst_1
+     913: iconst_4
+     914: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     917: getstatic     #374                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+     920: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     923: sipush        1296
+     926: invokestatic  #377                // Method slimeknights/tconstruct/library/TinkerRegistry.registerBasinCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     929: new           #314                // class net/minecraft/item/ItemStack
+     932: dup
+     933: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     936: pop
+     937: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     940: iconst_1
+     941: iconst_5
+     942: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     945: getstatic     #374                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+     948: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     951: sipush        1296
+     954: invokestatic  #377                // Method slimeknights/tconstruct/library/TinkerRegistry.registerBasinCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     957: new           #314                // class net/minecraft/item/ItemStack
+     960: dup
+     961: getstatic     #318                // Field com/blakebr0/mysticalagradditions/lib/MAHelper.blocks:Lcom/blakebr0/mysticalagriculture/blocks/ModBlocks;
+     964: pop
+     965: getstatic     #324                // Field com/blakebr0/mysticalagriculture/blocks/ModBlocks.blockIngotStorage:Lcom/blakebr0/mysticalagriculture/blocks/BlockIngotStorage;
+     968: iconst_1
+     969: bipush        6
+     971: invokespecial #327                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+     974: getstatic     #374                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+     977: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+     980: sipush        1296
+     983: invokestatic  #377                // Method slimeknights/tconstruct/library/TinkerRegistry.registerBasinCasting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;I)V
+     986: return
+
+  public static void initTraits();
+    Code:
+       0: getstatic     #40                 // Field com/blakebr0/mysticalagradditions/config/ModConfig.confTConstructSupport:Z
+       3: ifeq          12
+       6: getstatic     #45                 // Field com/blakebr0/mysticalagriculture/util/ModChecker.TINKERS_CONSTRUCT:Z
+       9: ifne          13
+      12: return
+      13: getstatic     #55                 // Field prosperity:Lslimeknights/tconstruct/library/materials/Material;
+      16: getstatic     #387                // Field slimeknights/tconstruct/tools/TinkerTraits.writable2:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+      19: ldc_w         #389                // String head
+      22: invokevirtual #393                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+      25: pop
+      26: getstatic     #55                 // Field prosperity:Lslimeknights/tconstruct/library/materials/Material;
+      29: getstatic     #396                // Field slimeknights/tconstruct/tools/TinkerTraits.writable:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+      32: invokevirtual #399                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      35: pop
+      36: getstatic     #124                // Field soulium:Lslimeknights/tconstruct/library/materials/Material;
+      39: invokestatic  #405                // Method com/blakebr0/mysticalagradditions/tinkers/TraitChunky.getTrait:()Lslimeknights/tconstruct/library/traits/AbstractTrait;
+      42: ldc_w         #389                // String head
+      45: invokevirtual #393                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+      48: pop
+      49: getstatic     #197                // Field baseEssence:Lslimeknights/tconstruct/library/materials/Material;
+      52: invokestatic  #408                // Method com/blakebr0/mysticalagradditions/tinkers/TraitProsperous.getTrait:()Lslimeknights/tconstruct/library/traits/AbstractTrait;
+      55: invokevirtual #399                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      58: pop
+      59: getstatic     #213                // Field inferium:Lslimeknights/tconstruct/library/materials/Material;
+      62: invokestatic  #408                // Method com/blakebr0/mysticalagradditions/tinkers/TraitProsperous.getTrait:()Lslimeknights/tconstruct/library/traits/AbstractTrait;
+      65: invokevirtual #399                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      68: pop
+      69: getstatic     #229                // Field prudentium:Lslimeknights/tconstruct/library/materials/Material;
+      72: invokestatic  #408                // Method com/blakebr0/mysticalagradditions/tinkers/TraitProsperous.getTrait:()Lslimeknights/tconstruct/library/traits/AbstractTrait;
+      75: invokevirtual #399                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      78: pop
+      79: getstatic     #246                // Field intermedium:Lslimeknights/tconstruct/library/materials/Material;
+      82: invokestatic  #408                // Method com/blakebr0/mysticalagradditions/tinkers/TraitProsperous.getTrait:()Lslimeknights/tconstruct/library/traits/AbstractTrait;
+      85: invokevirtual #399                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      88: pop
+      89: getstatic     #262                // Field superium:Lslimeknights/tconstruct/library/materials/Material;
+      92: invokestatic  #408                // Method com/blakebr0/mysticalagradditions/tinkers/TraitProsperous.getTrait:()Lslimeknights/tconstruct/library/traits/AbstractTrait;
+      95: invokevirtual #399                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      98: pop
+      99: getstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+     102: invokestatic  #408                // Method com/blakebr0/mysticalagradditions/tinkers/TraitProsperous.getTrait:()Lslimeknights/tconstruct/library/traits/AbstractTrait;
+     105: invokevirtual #399                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+     108: pop
+     109: getstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+     112: invokestatic  #408                // Method com/blakebr0/mysticalagradditions/tinkers/TraitProsperous.getTrait:()Lslimeknights/tconstruct/library/traits/AbstractTrait;
+     115: ldc_w         #389                // String head
+     118: invokevirtual #393                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+     121: pop
+     122: getstatic     #278                // Field supremium:Lslimeknights/tconstruct/library/materials/Material;
+     125: getstatic     #411                // Field slimeknights/tconstruct/tools/TinkerTraits.duritos:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+     128: ldc_w         #389                // String head
+     131: invokevirtual #393                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+     134: pop
+     135: return
+
+  public static void initFluidModels();
+    Code:
+       0: getstatic     #40                 // Field com/blakebr0/mysticalagradditions/config/ModConfig.confTConstructSupport:Z
+       3: ifeq          12
+       6: getstatic     #45                 // Field com/blakebr0/mysticalagriculture/util/ModChecker.TINKERS_CONSTRUCT:Z
+       9: ifne          13
+      12: return
+      13: getstatic     #139                // Field moltenSoulium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      16: invokestatic  #421                // Method com/blakebr0/mysticalagradditions/lib/FluidRender.mapFluidState:(Lnet/minecraftforge/fluids/Fluid;)V
+      19: getstatic     #208                // Field moltenBaseEssence:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      22: invokestatic  #421                // Method com/blakebr0/mysticalagradditions/lib/FluidRender.mapFluidState:(Lnet/minecraftforge/fluids/Fluid;)V
+      25: getstatic     #224                // Field moltenInferium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      28: invokestatic  #421                // Method com/blakebr0/mysticalagradditions/lib/FluidRender.mapFluidState:(Lnet/minecraftforge/fluids/Fluid;)V
+      31: getstatic     #241                // Field moltenPrudentium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      34: invokestatic  #421                // Method com/blakebr0/mysticalagradditions/lib/FluidRender.mapFluidState:(Lnet/minecraftforge/fluids/Fluid;)V
+      37: getstatic     #258                // Field moltenIntermedium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      40: invokestatic  #421                // Method com/blakebr0/mysticalagradditions/lib/FluidRender.mapFluidState:(Lnet/minecraftforge/fluids/Fluid;)V
+      43: getstatic     #273                // Field moltenSuperium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      46: invokestatic  #421                // Method com/blakebr0/mysticalagradditions/lib/FluidRender.mapFluidState:(Lnet/minecraftforge/fluids/Fluid;)V
+      49: getstatic     #290                // Field moltenSupremium:Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      52: invokestatic  #421                // Method com/blakebr0/mysticalagradditions/lib/FluidRender.mapFluidState:(Lnet/minecraftforge/fluids/Fluid;)V
+      55: return
+}

@@ -1,0 +1,289 @@
+Compiled from "RawGeometryTree.java"
+public class software.bernie.geckolib3.geo.raw.tree.RawGeometryTree {
+  public java.util.HashMap<java.lang.String, software.bernie.geckolib3.geo.raw.tree.RawBoneGroup> topLevelBones;
+
+  public software.bernie.geckolib3.geo.raw.pojo.ModelProperties properties;
+
+  public software.bernie.geckolib3.geo.raw.tree.RawGeometryTree();
+    Code:
+         0: aload_0
+         1: invokespecial #19                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #21                 // class java/util/HashMap
+         8: dup
+         9: invokespecial #22                 // Method java/util/HashMap."<init>":()V
+        12: putfield      #24                 // Field topLevelBones:Ljava/util/HashMap;
+        15: return
+
+  public static software.bernie.geckolib3.geo.raw.tree.RawGeometryTree parseHierarchy(software.bernie.geckolib3.geo.raw.pojo.RawGeoModel, net.minecraft.util.ResourceLocation);
+    Code:
+         0: new           #2                  // class software/bernie/geckolib3/geo/raw/tree/RawGeometryTree
+         3: dup
+         4: invokespecial #29                 // Method "<init>":()V
+         7: astore_2
+         8: aload_0
+         9: invokevirtual #35                 // Method software/bernie/geckolib3/geo/raw/pojo/RawGeoModel.getMinecraftGeometry:()[Lsoftware/bernie/geckolib3/geo/raw/pojo/MinecraftGeometry;
+        12: iconst_0
+        13: aaload
+        14: astore_3
+        15: aload_2
+        16: aload_3
+        17: invokevirtual #41                 // Method software/bernie/geckolib3/geo/raw/pojo/MinecraftGeometry.getProperties:()Lsoftware/bernie/geckolib3/geo/raw/pojo/ModelProperties;
+        20: putfield      #43                 // Field properties:Lsoftware/bernie/geckolib3/geo/raw/pojo/ModelProperties;
+        23: new           #45                 // class java/util/ArrayList
+        26: dup
+        27: aload_3
+        28: invokevirtual #49                 // Method software/bernie/geckolib3/geo/raw/pojo/MinecraftGeometry.getBones:()[Lsoftware/bernie/geckolib3/geo/raw/pojo/Bone;
+        31: invokestatic  #55                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        34: invokespecial #58                 // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+        37: astore        4
+        39: aload         4
+        41: invokeinterface #64,  1           // InterfaceMethod java/util/List.size:()I
+        46: iconst_1
+        47: isub
+        48: istore        5
+        50: iconst_0
+        51: istore        6
+        53: iinc          6, 1
+        56: iload         6
+        58: sipush        10000
+        61: if_icmple     140
+        64: getstatic     #72                 // Field software/bernie/geckolib3/GeckoLib.LOGGER:Lorg/apache/logging/log4j/Logger;
+        67: new           #74                 // class java/lang/StringBuilder
+        70: dup
+        71: invokespecial #75                 // Method java/lang/StringBuilder."<init>":()V
+        74: ldc           #77                 // String Some bones in
+        76: invokevirtual #81                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        79: aload_1
+        80: invokevirtual #85                 // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+        83: invokevirtual #81                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        86: ldc           #87                 // String  do not have existing parents:
+        88: invokevirtual #81                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        91: invokevirtual #88                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        94: invokeinterface #94,  2           // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        99: getstatic     #72                 // Field software/bernie/geckolib3/GeckoLib.LOGGER:Lorg/apache/logging/log4j/Logger;
+       102: aload         4
+       104: invokeinterface #98,  1           // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       109: invokedynamic #117,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       114: invokeinterface #123,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       119: ldc           #125                // String ,
+       121: invokestatic  #131                // Method java/util/stream/Collectors.joining:(Ljava/lang/CharSequence;)Ljava/util/stream/Collector;
+       124: invokeinterface #135,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       129: checkcast     #137                // class java/lang/String
+       132: invokeinterface #94,  2           // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+       137: goto          283
+       140: aload         4
+       142: iload         5
+       144: invokeinterface #141,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       149: checkcast     #143                // class software/bernie/geckolib3/geo/raw/pojo/Bone
+       152: astore        7
+       154: aload         7
+       156: invokestatic  #147                // Method hasParent:(Lsoftware/bernie/geckolib3/geo/raw/pojo/Bone;)Z
+       159: ifne          200
+       162: aload_2
+       163: getfield      #24                 // Field topLevelBones:Ljava/util/HashMap;
+       166: aload         7
+       168: invokevirtual #150                // Method software/bernie/geckolib3/geo/raw/pojo/Bone.getName:()Ljava/lang/String;
+       171: new           #152                // class software/bernie/geckolib3/geo/raw/tree/RawBoneGroup
+       174: dup
+       175: aload         7
+       177: invokespecial #155                // Method software/bernie/geckolib3/geo/raw/tree/RawBoneGroup."<init>":(Lsoftware/bernie/geckolib3/geo/raw/pojo/Bone;)V
+       180: invokevirtual #159                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       183: pop
+       184: aload         4
+       186: aload         7
+       188: invokeinterface #163,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+       193: pop
+       194: iconst_0
+       195: istore        6
+       197: goto          252
+       200: aload_2
+       201: aload         7
+       203: invokevirtual #166                // Method software/bernie/geckolib3/geo/raw/pojo/Bone.getParent:()Ljava/lang/String;
+       206: invokestatic  #170                // Method getGroupFromHierarchy:(Lsoftware/bernie/geckolib3/geo/raw/tree/RawGeometryTree;Ljava/lang/String;)Lsoftware/bernie/geckolib3/geo/raw/tree/RawBoneGroup;
+       209: astore        8
+       211: aload         8
+       213: ifnull        252
+       216: aload         8
+       218: getfield      #173                // Field software/bernie/geckolib3/geo/raw/tree/RawBoneGroup.children:Ljava/util/HashMap;
+       221: aload         7
+       223: invokevirtual #150                // Method software/bernie/geckolib3/geo/raw/pojo/Bone.getName:()Ljava/lang/String;
+       226: new           #152                // class software/bernie/geckolib3/geo/raw/tree/RawBoneGroup
+       229: dup
+       230: aload         7
+       232: invokespecial #155                // Method software/bernie/geckolib3/geo/raw/tree/RawBoneGroup."<init>":(Lsoftware/bernie/geckolib3/geo/raw/pojo/Bone;)V
+       235: invokevirtual #159                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       238: pop
+       239: aload         4
+       241: aload         7
+       243: invokeinterface #163,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+       248: pop
+       249: iconst_0
+       250: istore        6
+       252: iload         5
+       254: ifne          277
+       257: aload         4
+       259: invokeinterface #64,  1           // InterfaceMethod java/util/List.size:()I
+       264: iconst_1
+       265: isub
+       266: istore        5
+       268: iload         5
+       270: iconst_m1
+       271: if_icmpne     280
+       274: goto          283
+       277: iinc          5, -1
+       280: goto          53
+       283: aload_2
+       284: areturn
+
+  public static boolean hasParent(software.bernie.geckolib3.geo.raw.pojo.Bone);
+    Code:
+         0: aload_0
+         1: invokevirtual #166                // Method software/bernie/geckolib3/geo/raw/pojo/Bone.getParent:()Ljava/lang/String;
+         4: ifnull        11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  public static software.bernie.geckolib3.geo.raw.tree.RawBoneGroup getGroupFromHierarchy(software.bernie.geckolib3.geo.raw.tree.RawGeometryTree, java.lang.String);
+    Code:
+         0: new           #21                 // class java/util/HashMap
+         3: dup
+         4: invokespecial #22                 // Method java/util/HashMap."<init>":()V
+         7: astore_2
+         8: aload_0
+         9: getfield      #24                 // Field topLevelBones:Ljava/util/HashMap;
+        12: invokevirtual #194                // Method java/util/HashMap.values:()Ljava/util/Collection;
+        15: invokeinterface #200,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        20: astore_3
+        21: aload_3
+        22: invokeinterface #206,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        27: ifeq          65
+        30: aload_3
+        31: invokeinterface #210,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        36: checkcast     #152                // class software/bernie/geckolib3/geo/raw/tree/RawBoneGroup
+        39: astore        4
+        41: aload_2
+        42: aload         4
+        44: getfield      #213                // Field software/bernie/geckolib3/geo/raw/tree/RawBoneGroup.selfBone:Lsoftware/bernie/geckolib3/geo/raw/pojo/Bone;
+        47: invokevirtual #150                // Method software/bernie/geckolib3/geo/raw/pojo/Bone.getName:()Ljava/lang/String;
+        50: aload         4
+        52: invokevirtual #159                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        55: pop
+        56: aload_2
+        57: aload         4
+        59: invokestatic  #217                // Method traverse:(Ljava/util/HashMap;Lsoftware/bernie/geckolib3/geo/raw/tree/RawBoneGroup;)V
+        62: goto          21
+        65: aload_2
+        66: aload_1
+        67: invokevirtual #219                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        70: checkcast     #152                // class software/bernie/geckolib3/geo/raw/tree/RawBoneGroup
+        73: areturn
+
+  public static void traverse(java.util.HashMap<java.lang.String, software.bernie.geckolib3.geo.raw.tree.RawBoneGroup>, software.bernie.geckolib3.geo.raw.tree.RawBoneGroup);
+    Code:
+         0: aload_1
+         1: getfield      #173                // Field software/bernie/geckolib3/geo/raw/tree/RawBoneGroup.children:Ljava/util/HashMap;
+         4: invokevirtual #194                // Method java/util/HashMap.values:()Ljava/util/Collection;
+         7: invokeinterface #200,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        12: astore_2
+        13: aload_2
+        14: invokeinterface #206,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        19: ifeq          53
+        22: aload_2
+        23: invokeinterface #210,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        28: checkcast     #152                // class software/bernie/geckolib3/geo/raw/tree/RawBoneGroup
+        31: astore_3
+        32: aload_0
+        33: aload_3
+        34: getfield      #213                // Field software/bernie/geckolib3/geo/raw/tree/RawBoneGroup.selfBone:Lsoftware/bernie/geckolib3/geo/raw/pojo/Bone;
+        37: invokevirtual #150                // Method software/bernie/geckolib3/geo/raw/pojo/Bone.getName:()Ljava/lang/String;
+        40: aload_3
+        41: invokevirtual #159                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        44: pop
+        45: aload_0
+        46: aload_3
+        47: invokestatic  #217                // Method traverse:(Ljava/util/HashMap;Lsoftware/bernie/geckolib3/geo/raw/tree/RawBoneGroup;)V
+        50: goto          13
+        53: return
+
+  private static java.lang.String lambda$parseHierarchy$0(software.bernie.geckolib3.geo.raw.pojo.Bone);
+    Code:
+         0: aload_0
+         1: invokevirtual #150                // Method software/bernie/geckolib3/geo/raw/pojo/Bone.getName:()Ljava/lang/String;
+         4: areturn
+}
+Compiled from "RawBoneGroup.java"
+public class software.bernie.geckolib3.geo.raw.tree.RawBoneGroup {
+  public java.util.HashMap<java.lang.String, software.bernie.geckolib3.geo.raw.tree.RawBoneGroup> children;
+
+  public software.bernie.geckolib3.geo.raw.pojo.Bone selfBone;
+
+  public software.bernie.geckolib3.geo.raw.tree.RawBoneGroup(software.bernie.geckolib3.geo.raw.pojo.Bone);
+    Code:
+         0: aload_0
+         1: invokespecial #15                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #17                 // class java/util/HashMap
+         8: dup
+         9: invokespecial #18                 // Method java/util/HashMap."<init>":()V
+        12: putfield      #20                 // Field children:Ljava/util/HashMap;
+        15: aload_0
+        16: aload_1
+        17: putfield      #22                 // Field selfBone:Lsoftware/bernie/geckolib3/geo/raw/pojo/Bone;
+        20: return
+}
+Compiled from "GeoModelLoader.java"
+public class software.bernie.geckolib3.file.GeoModelLoader {
+  public software.bernie.geckolib3.file.GeoModelLoader();
+    Code:
+         0: aload_0
+         1: invokespecial #9                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public software.bernie.geckolib3.geo.render.built.GeoModel loadModel(net.minecraft.client.resources.IResourceManager, net.minecraft.util.ResourceLocation);
+    Code:
+         0: aload_2
+         1: aload_1
+         2: invokestatic  #21                 // Method software/bernie/geckolib3/file/AnimationFileLoader.getResourceAsString:(Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/resources/IResourceManager;)Ljava/lang/String;
+         5: invokestatic  #27                 // Method software/bernie/geckolib3/geo/raw/pojo/Converter.fromJsonString:(Ljava/lang/String;)Lsoftware/bernie/geckolib3/geo/raw/pojo/RawGeoModel;
+         8: astore_3
+         9: aload_3
+        10: invokevirtual #33                 // Method software/bernie/geckolib3/geo/raw/pojo/RawGeoModel.getFormatVersion:()Lsoftware/bernie/geckolib3/geo/raw/pojo/FormatVersion;
+        13: getstatic     #39                 // Field software/bernie/geckolib3/geo/raw/pojo/FormatVersion.VERSION_1_12_0:Lsoftware/bernie/geckolib3/geo/raw/pojo/FormatVersion;
+        16: if_acmpeq     30
+        19: new           #41                 // class software/bernie/geckolib3/geo/exception/GeoModelException
+        22: dup
+        23: aload_2
+        24: ldc           #43                 // String Wrong geometry json version, expected 1.12.0
+        26: invokespecial #46                 // Method software/bernie/geckolib3/geo/exception/GeoModelException."<init>":(Lnet/minecraft/util/ResourceLocation;Ljava/lang/String;)V
+        29: athrow
+        30: aload_3
+        31: aload_2
+        32: invokestatic  #52                 // Method software/bernie/geckolib3/geo/raw/tree/RawGeometryTree.parseHierarchy:(Lsoftware/bernie/geckolib3/geo/raw/pojo/RawGeoModel;Lnet/minecraft/util/ResourceLocation;)Lsoftware/bernie/geckolib3/geo/raw/tree/RawGeometryTree;
+        35: astore        4
+        37: aload         4
+        39: invokestatic  #58                 // Method software/bernie/geckolib3/geo/render/GeoBuilder.constructGeoModel:(Lsoftware/bernie/geckolib3/geo/raw/tree/RawGeometryTree;)Lsoftware/bernie/geckolib3/geo/render/built/GeoModel;
+        42: areturn
+        43: astore_3
+        44: getstatic     #68                 // Field software/bernie/geckolib3/GeckoLib.LOGGER:Lorg/apache/logging/log4j/Logger;
+        47: ldc           #70                 // String Error parsing %S
+        49: iconst_1
+        50: anewarray     #4                  // class java/lang/Object
+        53: dup
+        54: iconst_0
+        55: aload_2
+        56: aastore
+        57: invokestatic  #76                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        60: aload_3
+        61: invokeinterface #82,  3           // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        66: new           #84                 // class java/lang/RuntimeException
+        69: dup
+        70: aload_3
+        71: invokespecial #87                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        74: athrow
+      Exception table:
+         from    to  target type
+             0    42    43   Class java/lang/Exception
+}

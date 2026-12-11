@@ -1,0 +1,82 @@
+Compiled from "GuiLanguageListPatch.java"
+public final class com.therandomlabs.randompatches.patch.client.GuiLanguageListPatch extends com.therandomlabs.randompatches.core.Patch {
+  public com.therandomlabs.randompatches.patch.client.GuiLanguageListPatch();
+    Code:
+         0: aload_0
+         1: invokespecial #9                  // Method com/therandomlabs/randompatches/core/Patch."<init>":()V
+         4: return
+
+  public boolean apply(org.objectweb.asm.tree.ClassNode);
+    Code:
+         0: aload_1
+         1: ldc           #15                 // String elementClicked
+         3: ldc           #17                 // String func_148144_a
+         5: invokestatic  #21                 // Method findInstructions:(Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Ljava/lang/String;)Lorg/objectweb/asm/tree/InsnList;
+         8: astore_2
+         9: aconst_null
+        10: astore_3
+        11: iconst_0
+        12: istore        4
+        14: iload         4
+        16: aload_2
+        17: invokevirtual #29                 // Method org/objectweb/asm/tree/InsnList.size:()I
+        20: if_icmpge     83
+        23: aload_2
+        24: iload         4
+        26: invokevirtual #33                 // Method org/objectweb/asm/tree/InsnList.get:(I)Lorg/objectweb/asm/tree/AbstractInsnNode;
+        29: astore        5
+        31: aload         5
+        33: invokevirtual #38                 // Method org/objectweb/asm/tree/AbstractInsnNode.getOpcode:()I
+        36: sipush        182
+        39: if_icmpne     77
+        42: aload         5
+        44: checkcast     #25                 // class org/objectweb/asm/tree/MethodInsnNode
+        47: astore_3
+        48: ldc           #40                 // String refreshResources
+        50: aload_3
+        51: getfield      #44                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+        54: invokevirtual #50                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        57: ifne          83
+        60: ldc           #52                 // String func_110436_a
+        62: aload_3
+        63: getfield      #44                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+        66: invokevirtual #50                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        69: ifeq          75
+        72: goto          83
+        75: aconst_null
+        76: astore_3
+        77: iinc          4, 1
+        80: goto          14
+        83: aload_2
+        84: aload_3
+        85: new           #25                 // class org/objectweb/asm/tree/MethodInsnNode
+        88: dup
+        89: sipush        184
+        92: aload_0
+        93: getfield      #55                 // Field hookClass:Ljava/lang/String;
+        96: ldc           #57                 // String reloadLanguage
+        98: ldc           #58                 // String ()V
+       100: iconst_0
+       101: invokespecial #61                 // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+       104: invokevirtual #65                 // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       107: aload_3
+       108: invokevirtual #69                 // Method org/objectweb/asm/tree/MethodInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+       111: astore        4
+       113: aload_2
+       114: aload         4
+       116: invokevirtual #70                 // Method org/objectweb/asm/tree/AbstractInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+       119: invokevirtual #74                 // Method org/objectweb/asm/tree/InsnList.remove:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       122: aload_2
+       123: aload         4
+       125: invokevirtual #74                 // Method org/objectweb/asm/tree/InsnList.remove:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       128: aload_2
+       129: aload_3
+       130: invokevirtual #74                 // Method org/objectweb/asm/tree/InsnList.remove:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       133: iconst_1
+       134: ireturn
+
+  public boolean computeFrames();
+    Code:
+         0: iconst_1
+         1: ireturn
+}

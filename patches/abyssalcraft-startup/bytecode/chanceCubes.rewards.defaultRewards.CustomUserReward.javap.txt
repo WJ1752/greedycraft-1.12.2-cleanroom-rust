@@ -1,0 +1,332 @@
+Compiled from "CustomUserReward.java"
+public class chanceCubes.rewards.defaultRewards.CustomUserReward extends chanceCubes.rewards.defaultRewards.BaseCustomReward {
+  private java.lang.String userName;
+    descriptor: Ljava/lang/String;
+
+  private java.util.UUID uuid;
+    descriptor: Ljava/util/UUID;
+
+  private java.lang.String type;
+    descriptor: Ljava/lang/String;
+
+  private java.util.List<chanceCubes.rewards.defaultRewards.BasicReward> customRewards;
+    descriptor: Ljava/util/List;
+
+  public static void getCustomUserReward(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)V
+    Code:
+         0: getstatic     #35                 // Field chanceCubes/config/CCubesSettings.userSpecificRewards:Z
+         3: ifne          7
+         6: return
+         7: ldc           #37                 // String GET
+         9: ldc           #39                 // String https://api.theprogrammingturkey.com/chance_cubes/custom_rewards/UserList.json
+        11: iconst_0
+        12: anewarray     #41                 // class chanceCubes/util/CustomEntry
+        15: invokestatic  #47                 // Method chanceCubes/util/HTTPUtil.getWebFile:(Ljava/lang/String;Ljava/lang/String;[LchanceCubes/util/CustomEntry;)Lcom/google/gson/JsonElement;
+        18: astore_1
+        19: goto          41
+        22: astore_2
+        23: aload_2
+        24: invokevirtual #51                 // Method java/lang/Exception.printStackTrace:()V
+        27: getstatic     #57                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+        30: getstatic     #63                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+        33: ldc           #65                 // String Chance Cubes failed to get the list of users with custom rewards!
+        35: invokeinterface #71,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        40: return
+        41: ldc           #75                 // String
+        43: astore_2
+        44: ldc           #75                 // String
+        46: astore_3
+        47: aload_1
+        48: invokevirtual #79                 // Method com/google/gson/JsonElement.getAsJsonArray:()Lcom/google/gson/JsonArray;
+        51: invokevirtual #85                 // Method com/google/gson/JsonArray.iterator:()Ljava/util/Iterator;
+        54: astore        4
+        56: aload         4
+        58: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        63: ifeq          132
+        66: aload         4
+        68: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        73: checkcast     #73                 // class com/google/gson/JsonElement
+        76: astore        5
+        78: aload         5
+        80: invokevirtual #101                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+        83: ldc           #103                // String UUID
+        85: invokevirtual #109                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        88: invokevirtual #113                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+        91: aload_0
+        92: invokevirtual #118                // Method java/util/UUID.toString:()Ljava/lang/String;
+        95: invokevirtual #122                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+        98: ifeq          129
+       101: aload         5
+       103: invokevirtual #101                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       106: ldc           #124                // String Name
+       108: invokevirtual #109                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       111: invokevirtual #113                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+       114: astore_2
+       115: aload         5
+       117: invokevirtual #101                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       120: ldc           #126                // String Type
+       122: invokevirtual #109                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       125: invokevirtual #113                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+       128: astore_3
+       129: goto          56
+       132: aload_2
+       133: ldc           #75                 // String
+       135: invokevirtual #130                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       138: ifeq          155
+       141: getstatic     #57                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       144: getstatic     #133                // Field org/apache/logging/log4j/Level.INFO:Lorg/apache/logging/log4j/Level;
+       147: ldc           #135                // String No custom rewards detected for the current user!
+       149: invokeinterface #71,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       154: return
+       155: ldc           #37                 // String GET
+       157: new           #137                // class java/lang/StringBuilder
+       160: dup
+       161: invokespecial #140                // Method java/lang/StringBuilder."<init>":()V
+       164: ldc           #142                // String https://api.theprogrammingturkey.com/chance_cubes/custom_rewards/users/
+       166: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       169: aload_2
+       170: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       173: ldc           #148                // String .json
+       175: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       178: invokevirtual #149                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       181: iconst_0
+       182: anewarray     #41                 // class chanceCubes/util/CustomEntry
+       185: invokestatic  #47                 // Method chanceCubes/util/HTTPUtil.getWebFile:(Ljava/lang/String;Ljava/lang/String;[LchanceCubes/util/CustomEntry;)Lcom/google/gson/JsonElement;
+       188: astore        4
+       190: goto          247
+       193: astore        5
+       195: getstatic     #57                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       198: getstatic     #63                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+       201: new           #137                // class java/lang/StringBuilder
+       204: dup
+       205: invokespecial #140                // Method java/lang/StringBuilder."<init>":()V
+       208: ldc           #151                // String Chance Cubes failed to get the custom list for
+       210: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       213: aload_2
+       214: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       217: ldc           #153                // String !
+       219: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       222: invokevirtual #149                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       225: invokeinterface #71,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       230: getstatic     #57                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       233: getstatic     #63                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+       236: aload         5
+       238: invokevirtual #156                // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+       241: invokeinterface #71,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       246: return
+       247: new           #158                // class java/util/ArrayList
+       250: dup
+       251: invokespecial #159                // Method java/util/ArrayList."<init>":()V
+       254: astore        5
+       256: aload         4
+       258: invokevirtual #101                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       261: invokevirtual #163                // Method com/google/gson/JsonObject.entrySet:()Ljava/util/Set;
+       264: invokeinterface #166,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       269: astore        6
+       271: aload         6
+       273: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       278: ifeq          312
+       281: aload         6
+       283: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       288: checkcast     #9                  // class java/util/Map$Entry
+       291: astore        7
+       293: aload         5
+       295: aload         7
+       297: invokestatic  #174                // Method chanceCubes/parsers/RewardParser.parseReward:(Ljava/util/Map$Entry;)LchanceCubes/util/CustomEntry;
+       300: invokevirtual #177                // Method chanceCubes/util/CustomEntry.getKey:()Ljava/lang/Object;
+       303: invokeinterface #180,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       308: pop
+       309: goto          271
+       312: aload_2
+       313: astore        6
+       315: aload_3
+       316: astore        7
+       318: invokestatic  #186                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+       321: invokevirtual #190                // Method net/minecraftforge/fml/common/FMLCommonHandler.getMinecraftServerInstance:()Lnet/minecraft/server/MinecraftServer;
+       324: aload         6
+       326: aload_0
+       327: aload         7
+       329: aload         5
+       331: invokedynamic #207,  0            // InvokeDynamic #0:run:(Ljava/lang/String;Ljava/util/UUID;Ljava/lang/String;Ljava/util/List;)Ljava/lang/Runnable;
+       336: invokevirtual #213                // Method net/minecraft/server/MinecraftServer.func_152344_a:(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
+       339: pop
+       340: return
+      Exception table:
+         from    to  target type
+             7    19    22   Class java/lang/Exception
+           155   190   193   Class java/lang/Exception
+
+  public chanceCubes.rewards.defaultRewards.CustomUserReward(java.lang.String, java.util.UUID, java.lang.String, java.util.List<chanceCubes.rewards.defaultRewards.BasicReward>);
+    descriptor: (Ljava/lang/String;Ljava/util/UUID;Ljava/lang/String;Ljava/util/List;)V
+    Code:
+         0: aload_0
+         1: new           #137                // class java/lang/StringBuilder
+         4: dup
+         5: invokespecial #140                // Method java/lang/StringBuilder."<init>":()V
+         8: ldc           #226                // String chancecubes:cr_
+        10: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        13: aload_1
+        14: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        17: invokevirtual #149                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        20: iconst_0
+        21: invokespecial #229                // Method chanceCubes/rewards/defaultRewards/BaseCustomReward."<init>":(Ljava/lang/String;I)V
+        24: aload_0
+        25: aload_1
+        26: putfield      #231                // Field userName:Ljava/lang/String;
+        29: aload_0
+        30: aload_2
+        31: putfield      #233                // Field uuid:Ljava/util/UUID;
+        34: aload_0
+        35: aload_3
+        36: putfield      #235                // Field type:Ljava/lang/String;
+        39: aload_0
+        40: aload         4
+        42: putfield      #237                // Field customRewards:Ljava/util/List;
+        45: return
+
+  public void trigger(net.minecraft.world.World, net.minecraft.util.math.BlockPos, net.minecraft.entity.player.EntityPlayer, java.util.Map<java.lang.String, java.lang.Object>);
+    descriptor: (Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/player/EntityPlayer;Ljava/util/Map;)V
+    Code:
+         0: aload_0
+         1: getfield      #233                // Field uuid:Ljava/util/UUID;
+         4: invokestatic  #249                // Method net/minecraftforge/common/UsernameCache.getLastKnownUsername:(Ljava/util/UUID;)Ljava/lang/String;
+         7: aload_3
+         8: invokevirtual #254                // Method net/minecraft/entity/player/EntityPlayer.func_70005_c_:()Ljava/lang/String;
+        11: invokevirtual #122                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+        14: ifne          101
+        17: aload_3
+        18: new           #256                // class net/minecraft/util/text/TextComponentString
+        21: dup
+        22: new           #137                // class java/lang/StringBuilder
+        25: dup
+        26: invokespecial #140                // Method java/lang/StringBuilder."<init>":()V
+        29: ldc_w         #258                // String Hey you aren\'t
+        32: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        35: aload_0
+        36: getfield      #231                // Field userName:Ljava/lang/String;
+        39: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: ldc_w         #260                // String ! You can\'t have their reward! Try again!
+        45: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        48: invokevirtual #149                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        51: invokespecial #263                // Method net/minecraft/util/text/TextComponentString."<init>":(Ljava/lang/String;)V
+        54: invokevirtual #267                // Method net/minecraft/entity/player/EntityPlayer.func_145747_a:(Lnet/minecraft/util/text/ITextComponent;)V
+        57: new           #269                // class net/minecraft/entity/item/EntityItem
+        60: dup
+        61: aload_1
+        62: aload_2
+        63: invokevirtual #275                // Method net/minecraft/util/math/BlockPos.func_177958_n:()I
+        66: i2d
+        67: aload_2
+        68: invokevirtual #278                // Method net/minecraft/util/math/BlockPos.func_177956_o:()I
+        71: i2d
+        72: aload_2
+        73: invokevirtual #281                // Method net/minecraft/util/math/BlockPos.func_177952_p:()I
+        76: i2d
+        77: new           #283                // class net/minecraft/item/ItemStack
+        80: dup
+        81: getstatic     #289                // Field chanceCubes/blocks/CCubesBlocks.CHANCE_CUBE:LchanceCubes/blocks/BaseChanceBlock;
+        84: iconst_1
+        85: invokespecial #292                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;I)V
+        88: invokespecial #295                // Method net/minecraft/entity/item/EntityItem."<init>":(Lnet/minecraft/world/World;DDDLnet/minecraft/item/ItemStack;)V
+        91: astore        5
+        93: aload_1
+        94: aload         5
+        96: invokevirtual #301                // Method net/minecraft/world/World.func_72838_d:(Lnet/minecraft/entity/Entity;)Z
+        99: pop
+       100: return
+       101: aload_3
+       102: new           #256                // class net/minecraft/util/text/TextComponentString
+       105: dup
+       106: new           #137                // class java/lang/StringBuilder
+       109: dup
+       110: invokespecial #140                // Method java/lang/StringBuilder."<init>":()V
+       113: ldc_w         #303                // String Selecting best (possibly deadly) reward for
+       116: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       119: aload_0
+       120: getfield      #235                // Field type:Ljava/lang/String;
+       123: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       126: ldc_w         #305                // String
+       129: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       132: aload_0
+       133: getfield      #231                // Field userName:Ljava/lang/String;
+       136: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       139: invokevirtual #149                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       142: invokespecial #263                // Method net/minecraft/util/text/TextComponentString."<init>":(Ljava/lang/String;)V
+       145: invokevirtual #267                // Method net/minecraft/entity/player/EntityPlayer.func_145747_a:(Lnet/minecraft/util/text/ITextComponent;)V
+       148: new           #7                  // class chanceCubes/rewards/defaultRewards/CustomUserReward$1
+       151: dup
+       152: aload_0
+       153: ldc_w         #307                // String Custom Reward
+       156: bipush        100
+       158: aload_1
+       159: aload_2
+       160: aload_3
+       161: aload         4
+       163: invokespecial #310                // Method chanceCubes/rewards/defaultRewards/CustomUserReward$1."<init>":(LchanceCubes/rewards/defaultRewards/CustomUserReward;Ljava/lang/String;ILnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/player/EntityPlayer;Ljava/util/Map;)V
+       166: invokestatic  #316                // Method chanceCubes/util/Scheduler.scheduleTask:(LchanceCubes/util/Task;)Z
+       169: pop
+       170: return
+
+  private static void lambda$getCustomUserReward$0(java.lang.String, java.util.UUID, java.lang.String, java.util.List);
+    descriptor: (Ljava/lang/String;Ljava/util/UUID;Ljava/lang/String;Ljava/util/List;)V
+    Code:
+         0: getstatic     #333                // Field chanceCubes/registry/global/GlobalCCRewardRegistry.DEFAULT:LchanceCubes/registry/global/GlobalCCRewardRegistry;
+         3: new           #2                  // class chanceCubes/rewards/defaultRewards/CustomUserReward
+         6: dup
+         7: aload_0
+         8: aload_1
+         9: aload_2
+        10: aload_3
+        11: invokespecial #335                // Method "<init>":(Ljava/lang/String;Ljava/util/UUID;Ljava/lang/String;Ljava/util/List;)V
+        14: invokevirtual #339                // Method chanceCubes/registry/global/GlobalCCRewardRegistry.registerReward:(LchanceCubes/rewards/IChanceCubeReward;)V
+        17: getstatic     #333                // Field chanceCubes/registry/global/GlobalCCRewardRegistry.DEFAULT:LchanceCubes/registry/global/GlobalCCRewardRegistry;
+        20: aload_1
+        21: invokevirtual #118                // Method java/util/UUID.toString:()Ljava/lang/String;
+        24: invokevirtual #343                // Method chanceCubes/registry/global/GlobalCCRewardRegistry.getPlayerRewardRegistry:(Ljava/lang/String;)LchanceCubes/registry/player/PlayerCCRewardRegistry;
+        27: new           #137                // class java/lang/StringBuilder
+        30: dup
+        31: invokespecial #140                // Method java/lang/StringBuilder."<init>":()V
+        34: ldc           #226                // String chancecubes:cr_
+        36: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        39: aload_0
+        40: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        43: invokevirtual #149                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        46: invokevirtual #348                // Method chanceCubes/registry/player/PlayerCCRewardRegistry.enableReward:(Ljava/lang/String;)Z
+        49: pop
+        50: invokestatic  #186                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+        53: invokevirtual #190                // Method net/minecraftforge/fml/common/FMLCommonHandler.getMinecraftServerInstance:()Lnet/minecraft/server/MinecraftServer;
+        56: invokevirtual #352                // Method net/minecraft/server/MinecraftServer.func_184103_al:()Lnet/minecraft/server/management/PlayerList;
+        59: aload_1
+        60: invokevirtual #358                // Method net/minecraft/server/management/PlayerList.func_177451_a:(Ljava/util/UUID;)Lnet/minecraft/entity/player/EntityPlayerMP;
+        63: astore        4
+        65: aload         4
+        67: new           #256                // class net/minecraft/util/text/TextComponentString
+        70: dup
+        71: new           #137                // class java/lang/StringBuilder
+        74: dup
+        75: invokespecial #140                // Method java/lang/StringBuilder."<init>":()V
+        78: ldc_w         #360                // String Seems you have some custom Chance Cubes rewards
+        81: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        84: aload_0
+        85: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        88: ldc_w         #362                // String ....
+        91: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        94: invokevirtual #149                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        97: invokespecial #263                // Method net/minecraft/util/text/TextComponentString."<init>":(Ljava/lang/String;)V
+       100: invokevirtual #267                // Method net/minecraft/entity/player/EntityPlayer.func_145747_a:(Lnet/minecraft/util/text/ITextComponent;)V
+       103: aload         4
+       105: new           #256                // class net/minecraft/util/text/TextComponentString
+       108: dup
+       109: ldc_w         #364                // String Let the fun begin! >:)
+       112: invokespecial #263                // Method net/minecraft/util/text/TextComponentString."<init>":(Ljava/lang/String;)V
+       115: invokevirtual #267                // Method net/minecraft/entity/player/EntityPlayer.func_145747_a:(Lnet/minecraft/util/text/ITextComponent;)V
+       118: return
+
+  static java.util.List access$000(chanceCubes.rewards.defaultRewards.CustomUserReward);
+    descriptor: (LchanceCubes/rewards/defaultRewards/CustomUserReward;)Ljava/util/List;
+    Code:
+         0: aload_0
+         1: getfield      #237                // Field customRewards:Ljava/util/List;
+         4: areturn
+}

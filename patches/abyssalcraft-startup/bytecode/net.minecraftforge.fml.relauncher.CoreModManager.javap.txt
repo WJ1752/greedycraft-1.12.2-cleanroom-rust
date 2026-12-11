@@ -1,0 +1,147 @@
+Compiled from "CoreModManager.java"
+public class net.minecraftforge.fml.relauncher.CoreModManager {
+  private static void handleCascadingTweak(java.io.File, java.util.jar.JarFile, java.lang.String, net.minecraft.launchwrapper.LaunchClassLoader, java.lang.Integer) throws java.net.MalformedURLException;
+    descriptor: (Ljava/io/File;Ljava/util/jar/JarFile;Ljava/lang/String;Lnet/minecraft/launchwrapper/LaunchClassLoader;Ljava/lang/Integer;)V
+    Code:
+         0: aload_0
+         1: aload_2
+         2: aload_3
+         3: getstatic     #70                 // Field tweaker:Lnet/minecraftforge/fml/common/launcher/FMLTweaker;
+         6: aload         4
+         8: invokevirtual #264                // Method java/lang/Integer.intValue:()I
+        11: invokestatic  #268                // Method injectDiscoveredCascadingTweaker:(Ljava/io/File;Ljava/lang/String;Lnet/minecraft/launchwrapper/LaunchClassLoader;Lnet/minecraftforge/fml/common/launcher/FMLTweaker;I)V
+        14: return
+
+  public static void injectDiscoveredCascadingTweaker(java.io.File, java.lang.String, net.minecraft.launchwrapper.LaunchClassLoader, net.minecraftforge.fml.common.launcher.FMLTweaker, int) throws java.net.MalformedURLException;
+    descriptor: (Ljava/io/File;Ljava/lang/String;Lnet/minecraft/launchwrapper/LaunchClassLoader;Lnet/minecraftforge/fml/common/launcher/FMLTweaker;I)V
+    Code:
+         0: aload_2
+         1: aload_0
+         2: invokevirtual #203                // Method java/io/File.toURI:()Ljava/net/URI;
+         5: invokevirtual #209                // Method java/net/URI.toURL:()Ljava/net/URL;
+         8: invokevirtual #213                // Method net/minecraft/launchwrapper/LaunchClassLoader.addURL:(Ljava/net/URL;)V
+        11: aload_3
+        12: aload_1
+        13: invokevirtual #129                // Method net/minecraftforge/fml/common/launcher/FMLTweaker.injectCascadingTweak:(Ljava/lang/String;)V
+        16: getstatic     #289                // Field tweakSorting:Ljava/util/Map;
+        19: aload_1
+        20: iload         4
+        22: invokestatic  #293                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        25: invokeinterface #299,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        30: pop
+        31: goto          60
+        34: astore        5
+        36: getstatic     #84                 // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+        39: ldc_w         #301                // String There was a problem trying to load tweaker {} from {}
+        42: aload_1
+        43: invokevirtual #305                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        46: invokevirtual #311                // Method java/lang/Class.getName:()Ljava/lang/String;
+        49: aload_0
+        50: invokevirtual #314                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+        53: aload         5
+        55: invokeinterface #317,  5          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+        60: return
+      Exception table:
+         from    to  target type
+             0    31    34   Class java/lang/Exception
+
+  private static net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper loadCoreMod(net.minecraft.launchwrapper.LaunchClassLoader, java.lang.String, java.io.File);
+    descriptor: (Lnet/minecraft/launchwrapper/LaunchClassLoader;Ljava/lang/String;Ljava/io/File;)Lnet/minecraftforge/fml/relauncher/CoreModManager$FMLPluginWrapper;
+    Code:
+    // SortingIndex annotation excerpt:
+       326: aload         4
+       328: ldc           #24                 // class net/minecraftforge/fml/relauncher/IFMLLoadingPlugin$SortingIndex
+       330: invokevirtual #362                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+       333: checkcast     #24                 // class net/minecraftforge/fml/relauncher/IFMLLoadingPlugin$SortingIndex
+       336: astore        10
+       338: aload         10
+       340: ifnull        353
+       343: aload         10
+       345: invokeinterface #407,  1          // InterfaceMethod net/minecraftforge/fml/relauncher/IFMLLoadingPlugin$SortingIndex.value:()I
+       350: goto          354
+       353: iconst_0
+       354: istore        11
+       356: aload         4
+       358: invokevirtual #411                // Method java/lang/Class.getProtectionDomain:()Ljava/security/ProtectionDomain;
+       361: invokevirtual #417                // Method java/security/ProtectionDomain.getCodeSource:()Ljava/security/CodeSource;
+       364: invokevirtual #423                // Method java/security/CodeSource.getCertificates:()[Ljava/security/cert/Certificate;
+       367: astore        12
+       369: aload         12
+  public static void sortTweakList();
+    descriptor: ()V
+    Code:
+         0: getstatic     #549                // Field net/minecraft/launchwrapper/Launch.blackboard:Ljava/util/Map;
+         3: ldc_w         #562                // String Tweaks
+         6: invokeinterface #566,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        11: checkcast     #168                // class java/util/List
+        14: astore_0
+        15: aload_0
+        16: iconst_0
+        17: anewarray     #590                // class net/minecraft/launchwrapper/ITweaker
+        20: invokeinterface #594,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+        25: checkcast     #596                // class "[Lnet/minecraft/launchwrapper/ITweaker;"
+        28: astore_1
+        29: invokedynamic #615,  0            // InvokeDynamic #0:applyAsInt:()Ljava/util/function/ToIntFunction;
+        34: astore_2
+        35: aload_1
+        36: aload_2
+        37: invokedynamic #628,  0            // InvokeDynamic #1:compare:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+        42: invokestatic  #632                // Method java/util/Arrays.sort:([Ljava/lang/Object;Ljava/util/Comparator;)V
+        45: iconst_0
+        46: istore_3
+        47: iload_3
+        48: aload_1
+        49: arraylength
+        50: if_icmpge     70
+        53: aload_0
+        54: iload_3
+        55: aload_1
+        56: iload_3
+        57: aaload
+        58: invokeinterface #638,  3          // InterfaceMethod java/util/List.set:(ILjava/lang/Object;)Ljava/lang/Object;
+        63: pop
+        64: iinc          3, 1
+        67: goto          47
+        70: return
+
+  private static int lambda$sortTweakList$1(java.util.function.ToIntFunction, net.minecraft.launchwrapper.ITweaker, net.minecraft.launchwrapper.ITweaker);
+    descriptor: (Ljava/util/function/ToIntFunction;Lnet/minecraft/launchwrapper/ITweaker;Lnet/minecraft/launchwrapper/ITweaker;)I
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #672,  2          // InterfaceMethod java/util/function/ToIntFunction.applyAsInt:(Ljava/lang/Object;)I
+         7: i2l
+         8: aload_0
+         9: aload_2
+        10: invokeinterface #672,  2          // InterfaceMethod java/util/function/ToIntFunction.applyAsInt:(Ljava/lang/Object;)I
+        15: i2l
+        16: lsub
+        17: invokestatic  #678                // Method com/google/common/primitives/Ints.saturatedCast:(J)I
+        20: ireturn
+
+  private static int lambda$sortTweakList$0(net.minecraft.launchwrapper.ITweaker);
+    descriptor: (Lnet/minecraft/launchwrapper/ITweaker;)I
+    Code:
+         0: aload_0
+         1: instanceof    #683                // class net/minecraftforge/fml/common/launcher/FMLInjectionAndSortingTweaker
+         4: ifeq          13
+         7: ldc_w         #684                // int -2147483648
+        10: goto          57
+        13: aload_0
+        14: instanceof    #7                  // class net/minecraftforge/fml/relauncher/CoreModManager$FMLPluginWrapper
+        17: ifeq          30
+        20: aload_0
+        21: checkcast     #7                  // class net/minecraftforge/fml/relauncher/CoreModManager$FMLPluginWrapper
+        24: getfield      #686                // Field net/minecraftforge/fml/relauncher/CoreModManager$FMLPluginWrapper.sortIndex:I
+        27: goto          57
+        30: getstatic     #289                // Field tweakSorting:Ljava/util/Map;
+        33: aload_0
+        34: invokeinterface #687,  1          // InterfaceMethod net/minecraft/launchwrapper/ITweaker.getClass:()Ljava/lang/Class;
+        39: invokevirtual #311                // Method java/lang/Class.getName:()Ljava/lang/String;
+        42: iconst_0
+        43: invokestatic  #293                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        46: invokeinterface #690,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        51: checkcast     #260                // class java/lang/Integer
+        54: invokevirtual #264                // Method java/lang/Integer.intValue:()I
+        57: ireturn
+

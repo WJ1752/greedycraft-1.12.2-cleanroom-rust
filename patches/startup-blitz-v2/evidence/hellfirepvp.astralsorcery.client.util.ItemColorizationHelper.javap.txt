@@ -1,0 +1,460 @@
+Compiled from "ItemColorizationHelper.java"
+public class hellfirepvp.astralsorcery.client.util.ItemColorizationHelper implements net.minecraft.client.resources.IResourceManagerReloadListener {
+  public static hellfirepvp.astralsorcery.client.util.ItemColorizationHelper instance;
+
+  private com.google.common.collect.Table<net.minecraft.item.Item, java.lang.Integer, java.awt.Color> colorizationMap;
+
+  private hellfirepvp.astralsorcery.client.util.ItemColorizationHelper();
+    Code:
+         0: aload_0
+         1: invokespecial #26                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #32                 // Method com/google/common/collect/HashBasedTable.create:()Lcom/google/common/collect/HashBasedTable;
+         8: putfield      #34                 // Field colorizationMap:Lcom/google/common/collect/Table;
+        11: return
+
+  private void setupRegistry();
+    Code:
+         0: aload_0
+         1: invokespecial #40                 // Method collectNecessaryItemStacks:()Ljava/util/List;
+         4: astore_1
+         5: aload_1
+         6: invokeinterface #46,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        11: astore_2
+        12: aload_2
+        13: invokeinterface #52,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        18: ifeq          49
+        21: aload_2
+        22: invokeinterface #56,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        27: checkcast     #58                 // class net/minecraft/item/ItemStack
+        30: astore_3
+        31: aload_3
+        32: invokevirtual #61                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        35: ifeq          41
+        38: goto          12
+        41: aload_0
+        42: aload_3
+        43: invokespecial #65                 // Method resolveColor:(Lnet/minecraft/item/ItemStack;)V
+        46: goto          12
+        49: return
+
+  private void resolveColor(net.minecraft.item.ItemStack);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #74                 // Method getDominantColorFromStack:(Lnet/minecraft/item/ItemStack;)Ljava/awt/Color;
+         5: astore_2
+         6: aload_2
+         7: ifnull        32
+        10: aload_0
+        11: getfield      #34                 // Field colorizationMap:Lcom/google/common/collect/Table;
+        14: aload_1
+        15: invokevirtual #78                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        18: aload_1
+        19: invokestatic  #82                 // Method getMeta:(Lnet/minecraft/item/ItemStack;)I
+        22: invokestatic  #88                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        25: aload_2
+        26: invokeinterface #94,  4           // InterfaceMethod com/google/common/collect/Table.put:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        31: pop
+        32: return
+
+  private static int getMeta(net.minecraft.item.ItemStack);
+    Code:
+         0: aload_0
+         1: invokevirtual #78                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+         4: instanceof    #100                // class net/minecraft/item/ItemBlock
+         7: ifeq          15
+        10: aload_0
+        11: invokevirtual #104                // Method net/minecraft/item/ItemStack.func_77960_j:()I
+        14: ireturn
+        15: aload_0
+        16: invokevirtual #107                // Method net/minecraft/item/ItemStack.func_77952_i:()I
+        19: ireturn
+
+  public static java.awt.Color getDominantColorFromItemStack(net.minecraft.item.ItemStack);
+    Code:
+         0: aload_0
+         1: invokevirtual #61                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+         4: ifeq          9
+         7: aconst_null
+         8: areturn
+         9: aload_0
+        10: invokestatic  #82                 // Method getMeta:(Lnet/minecraft/item/ItemStack;)I
+        13: istore_1
+        14: getstatic     #111                // Field instance:Lhellfirepvp/astralsorcery/client/util/ItemColorizationHelper;
+        17: getfield      #34                 // Field colorizationMap:Lcom/google/common/collect/Table;
+        20: aload_0
+        21: invokevirtual #78                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        24: iload_1
+        25: invokestatic  #88                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        28: invokeinterface #115,  3          // InterfaceMethod com/google/common/collect/Table.get:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        33: checkcast     #96                 // class java/awt/Color
+        36: astore_2
+        37: aload_2
+        38: ifnonnull     48
+        41: getstatic     #111                // Field instance:Lhellfirepvp/astralsorcery/client/util/ItemColorizationHelper;
+        44: aload_0
+        45: invokespecial #65                 // Method resolveColor:(Lnet/minecraft/item/ItemStack;)V
+        48: getstatic     #111                // Field instance:Lhellfirepvp/astralsorcery/client/util/ItemColorizationHelper;
+        51: getfield      #34                 // Field colorizationMap:Lcom/google/common/collect/Table;
+        54: aload_0
+        55: invokevirtual #78                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        58: iload_1
+        59: invokestatic  #88                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        62: invokeinterface #115,  3          // InterfaceMethod com/google/common/collect/Table.get:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        67: checkcast     #96                 // class java/awt/Color
+        70: areturn
+
+  private java.util.List<net.minecraft.item.ItemStack> collectNecessaryItemStacks();
+    Code:
+         0: new           #120                // class hellfirepvp/astralsorcery/common/util/data/OreDictUniqueStackList
+         3: dup
+         4: invokespecial #121                // Method hellfirepvp/astralsorcery/common/util/data/OreDictUniqueStackList."<init>":()V
+         7: astore_1
+         8: getstatic     #125                // Field hellfirepvp/astralsorcery/common/tile/TileAltar$AltarLevel.TRAIT_CRAFT:Lhellfirepvp/astralsorcery/common/tile/TileAltar$AltarLevel;
+        11: invokestatic  #131                // Method hellfirepvp/astralsorcery/common/crafting/altar/AltarRecipeRegistry.getRecipesForLevel:(Lhellfirepvp/astralsorcery/common/tile/TileAltar$AltarLevel;)Ljava/util/Collection;
+        14: invokeinterface #134,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        19: astore_2
+        20: aload_2
+        21: invokeinterface #52,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        26: ifeq          132
+        29: aload_2
+        30: invokeinterface #56,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        35: checkcast     #136                // class hellfirepvp/astralsorcery/common/crafting/altar/AbstractAltarRecipe
+        38: astore_3
+        39: aload_3
+        40: instanceof    #138                // class hellfirepvp/astralsorcery/common/crafting/altar/recipes/TraitRecipe
+        43: ifeq          129
+        46: aload_3
+        47: checkcast     #138                // class hellfirepvp/astralsorcery/common/crafting/altar/recipes/TraitRecipe
+        50: astore        4
+        52: aload_1
+        53: aload         4
+        55: invokevirtual #142                // Method hellfirepvp/astralsorcery/common/crafting/altar/recipes/TraitRecipe.getOutputForRender:()Lnet/minecraft/item/ItemStack;
+        58: invokeinterface #146,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        63: pop
+        64: aload         4
+        66: invokevirtual #149                // Method hellfirepvp/astralsorcery/common/crafting/altar/recipes/TraitRecipe.getTraitItemHandles:()Ljava/util/List;
+        69: invokeinterface #46,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        74: astore        5
+        76: aload         5
+        78: invokeinterface #52,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        83: ifeq          129
+        86: aload         5
+        88: invokeinterface #56,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        93: checkcast     #16                 // class hellfirepvp/astralsorcery/common/crafting/ItemHandle
+        96: astore        6
+        98: aload         6
+       100: ifnull        126
+       103: aload         6
+       105: getfield      #153                // Field hellfirepvp/astralsorcery/common/crafting/ItemHandle.handleType:Lhellfirepvp/astralsorcery/common/crafting/ItemHandle$Type;
+       108: getstatic     #156                // Field hellfirepvp/astralsorcery/common/crafting/ItemHandle$Type.OREDICT:Lhellfirepvp/astralsorcery/common/crafting/ItemHandle$Type;
+       111: if_acmpeq     126
+       114: aload_1
+       115: aload         6
+       117: invokevirtual #160                // Method hellfirepvp/astralsorcery/common/crafting/ItemHandle.getApplicableItemsForRender:()Lnet/minecraft/util/NonNullList;
+       120: invokeinterface #164,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+       125: pop
+       126: goto          76
+       129: goto          20
+       132: getstatic     #167                // Field hellfirepvp/astralsorcery/common/tile/TileAltar$AltarLevel.BRILLIANCE:Lhellfirepvp/astralsorcery/common/tile/TileAltar$AltarLevel;
+       135: invokestatic  #131                // Method hellfirepvp/astralsorcery/common/crafting/altar/AltarRecipeRegistry.getRecipesForLevel:(Lhellfirepvp/astralsorcery/common/tile/TileAltar$AltarLevel;)Ljava/util/Collection;
+       138: invokeinterface #134,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+       143: astore_2
+       144: aload_2
+       145: invokeinterface #52,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       150: ifeq          256
+       153: aload_2
+       154: invokeinterface #56,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       159: checkcast     #136                // class hellfirepvp/astralsorcery/common/crafting/altar/AbstractAltarRecipe
+       162: astore_3
+       163: aload_3
+       164: instanceof    #138                // class hellfirepvp/astralsorcery/common/crafting/altar/recipes/TraitRecipe
+       167: ifeq          253
+       170: aload_3
+       171: checkcast     #138                // class hellfirepvp/astralsorcery/common/crafting/altar/recipes/TraitRecipe
+       174: astore        4
+       176: aload_1
+       177: aload         4
+       179: invokevirtual #142                // Method hellfirepvp/astralsorcery/common/crafting/altar/recipes/TraitRecipe.getOutputForRender:()Lnet/minecraft/item/ItemStack;
+       182: invokeinterface #146,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       187: pop
+       188: aload         4
+       190: invokevirtual #149                // Method hellfirepvp/astralsorcery/common/crafting/altar/recipes/TraitRecipe.getTraitItemHandles:()Ljava/util/List;
+       193: invokeinterface #46,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       198: astore        5
+       200: aload         5
+       202: invokeinterface #52,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       207: ifeq          253
+       210: aload         5
+       212: invokeinterface #56,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       217: checkcast     #16                 // class hellfirepvp/astralsorcery/common/crafting/ItemHandle
+       220: astore        6
+       222: aload         6
+       224: ifnull        250
+       227: aload         6
+       229: getfield      #153                // Field hellfirepvp/astralsorcery/common/crafting/ItemHandle.handleType:Lhellfirepvp/astralsorcery/common/crafting/ItemHandle$Type;
+       232: getstatic     #156                // Field hellfirepvp/astralsorcery/common/crafting/ItemHandle$Type.OREDICT:Lhellfirepvp/astralsorcery/common/crafting/ItemHandle$Type;
+       235: if_acmpeq     250
+       238: aload_1
+       239: aload         6
+       241: invokevirtual #160                // Method hellfirepvp/astralsorcery/common/crafting/ItemHandle.getApplicableItemsForRender:()Lnet/minecraft/util/NonNullList;
+       244: invokeinterface #164,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+       249: pop
+       250: goto          200
+       253: goto          144
+       256: aload_1
+       257: areturn
+
+  private java.awt.Color getDominantColorFromStack(net.minecraft.item.ItemStack);
+    Code:
+         0: aload_1
+         1: invokestatic  #182                // Method hellfirepvp/astralsorcery/client/util/RenderingUtils.tryGetMainTextureOfItemStack:(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         4: astore_2
+         5: aload_2
+         6: ifnonnull     11
+         9: aconst_null
+        10: areturn
+        11: aload_0
+        12: aload_1
+        13: invokespecial #187                // Method getOverlayColor:(Lnet/minecraft/item/ItemStack;)I
+        16: istore_3
+        17: aload_0
+        18: aload_2
+        19: invokespecial #191                // Method extractImage:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Ljava/awt/image/BufferedImage;
+        22: astore        4
+        24: aload         4
+        26: invokestatic  #197                // Method hellfirepvp/astralsorcery/client/util/image/ColorThief.getColor:(Ljava/awt/image/BufferedImage;)[I
+        29: astore        5
+        31: aload         5
+        33: iconst_0
+        34: iaload
+        35: iconst_1
+        36: isub
+        37: i2f
+        38: iload_3
+        39: bipush        16
+        41: ishr
+        42: sipush        255
+        45: iand
+        46: i2f
+        47: fmul
+        48: ldc           #198                // float 255.0f
+        50: fdiv
+        51: f2i
+        52: istore        6
+        54: aload         5
+        56: iconst_1
+        57: iaload
+        58: iconst_1
+        59: isub
+        60: i2f
+        61: iload_3
+        62: bipush        8
+        64: ishr
+        65: sipush        255
+        68: iand
+        69: i2f
+        70: fmul
+        71: ldc           #198                // float 255.0f
+        73: fdiv
+        74: f2i
+        75: istore        7
+        77: aload         5
+        79: iconst_2
+        80: iaload
+        81: iconst_1
+        82: isub
+        83: i2f
+        84: iload_3
+        85: iconst_0
+        86: ishr
+        87: sipush        255
+        90: iand
+        91: i2f
+        92: fmul
+        93: ldc           #198                // float 255.0f
+        95: fdiv
+        96: f2i
+        97: istore        8
+        99: iload         6
+       101: iconst_0
+       102: sipush        255
+       105: invokestatic  #204                // Method net/minecraft/util/math/MathHelper.func_76125_a:(III)I
+       108: istore        6
+       110: iload         7
+       112: iconst_0
+       113: sipush        255
+       116: invokestatic  #204                // Method net/minecraft/util/math/MathHelper.func_76125_a:(III)I
+       119: istore        7
+       121: iload         8
+       123: iconst_0
+       124: sipush        255
+       127: invokestatic  #204                // Method net/minecraft/util/math/MathHelper.func_76125_a:(III)I
+       130: istore        8
+       132: new           #96                 // class java/awt/Color
+       135: dup
+       136: iload         6
+       138: iload         7
+       140: iload         8
+       142: invokespecial #207                // Method java/awt/Color."<init>":(III)V
+       145: invokevirtual #211                // Method java/awt/Color.brighter:()Ljava/awt/Color;
+       148: areturn
+       149: astore        4
+       151: getstatic     #217                // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+       154: new           #219                // class java/lang/StringBuilder
+       157: dup
+       158: invokespecial #220                // Method java/lang/StringBuilder."<init>":()V
+       161: ldc           #222                // String Item Colorization Helper: Ignoring non-resolvable image
+       163: invokevirtual #226                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       166: aload_2
+       167: invokevirtual #230                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94215_i:()Ljava/lang/String;
+       170: invokevirtual #226                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       173: invokevirtual #233                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       176: invokeinterface #239,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+       181: aload         4
+       183: invokevirtual #242                // Method java/lang/Exception.printStackTrace:()V
+       186: aconst_null
+       187: areturn
+      Exception table:
+         from    to  target type
+            17   148   149   Class java/lang/Exception
+
+  private java.awt.image.BufferedImage extractImage(net.minecraft.client.renderer.texture.TextureAtlasSprite);
+    Code:
+         0: aload_1
+         1: invokevirtual #257                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94211_a:()I
+         4: istore_2
+         5: aload_1
+         6: invokevirtual #260                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94216_b:()I
+         9: istore_3
+        10: aload_1
+        11: invokevirtual #263                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_110970_k:()I
+        14: istore        4
+        16: iload_2
+        17: ifle          29
+        20: iload_3
+        21: ifle          29
+        24: iload         4
+        26: ifgt          31
+        29: aconst_null
+        30: areturn
+        31: new           #265                // class java/awt/image/BufferedImage
+        34: dup
+        35: iload_2
+        36: iload_3
+        37: iload         4
+        39: imul
+        40: bipush        6
+        42: invokespecial #266                // Method java/awt/image/BufferedImage."<init>":(III)V
+        45: astore        5
+        47: iconst_0
+        48: istore        6
+        50: iload         6
+        52: iload         4
+        54: if_icmpge     85
+        57: aload         5
+        59: iconst_0
+        60: iload         6
+        62: iload_3
+        63: imul
+        64: iload_2
+        65: iload_3
+        66: aload_1
+        67: iload         6
+        69: invokevirtual #270                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_147965_a:(I)[[I
+        72: iconst_0
+        73: aaload
+        74: iconst_0
+        75: iload_2
+        76: invokevirtual #274                // Method java/awt/image/BufferedImage.setRGB:(IIII[III)V
+        79: iinc          6, 1
+        82: goto          50
+        85: aload         5
+        87: areturn
+
+  private int getOverlayColor(net.minecraft.item.ItemStack);
+    Code:
+         0: aload_1
+         1: invokevirtual #61                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+         4: ifeq          9
+         7: iconst_m1
+         8: ireturn
+         9: aload_1
+        10: invokevirtual #78                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        13: instanceof    #100                // class net/minecraft/item/ItemBlock
+        16: ifeq          44
+        19: aload_1
+        20: invokestatic  #285                // Method hellfirepvp/astralsorcery/common/util/ItemUtils.createBlockState:(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/block/state/IBlockState;
+        23: astore_2
+        24: aload_2
+        25: ifnonnull     30
+        28: iconst_m1
+        29: ireturn
+        30: invokestatic  #293                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        33: invokevirtual #297                // Method net/minecraft/client/Minecraft.func_184125_al:()Lnet/minecraft/client/renderer/color/BlockColors;
+        36: aload_2
+        37: aconst_null
+        38: aconst_null
+        39: iconst_0
+        40: invokevirtual #303                // Method net/minecraft/client/renderer/color/BlockColors.func_186724_a:(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;I)I
+        43: ireturn
+        44: invokestatic  #293                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        47: invokevirtual #307                // Method net/minecraft/client/Minecraft.getItemColors:()Lnet/minecraft/client/renderer/color/ItemColors;
+        50: aload_1
+        51: iconst_0
+        52: invokevirtual #313                // Method net/minecraft/client/renderer/color/ItemColors.func_186728_a:(Lnet/minecraft/item/ItemStack;I)I
+        55: ireturn
+
+  private void nukeRegistry();
+    Code:
+         0: aload_0
+         1: getfield      #34                 // Field colorizationMap:Lcom/google/common/collect/Table;
+         4: invokeinterface #319,  1          // InterfaceMethod com/google/common/collect/Table.clear:()V
+         9: return
+
+  public void reloadRegistry();
+    Code:
+         0: getstatic     #217                // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #322                // String Item Colorization Helper: Rebuilding colorization cache! This might take longer for higher-res texture packs...
+         6: invokeinterface #325,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        11: invokestatic  #331                // Method java/lang/System.currentTimeMillis:()J
+        14: lstore_1
+        15: aload_0
+        16: invokespecial #333                // Method nukeRegistry:()V
+        19: aload_0
+        20: invokespecial #335                // Method setupRegistry:()V
+        23: getstatic     #217                // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+        26: new           #219                // class java/lang/StringBuilder
+        29: dup
+        30: invokespecial #220                // Method java/lang/StringBuilder."<init>":()V
+        33: ldc_w         #337                // String Item Colorization Helper: Cache rebuilt! Time required:
+        36: invokevirtual #226                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        39: invokestatic  #331                // Method java/lang/System.currentTimeMillis:()J
+        42: lload_1
+        43: lsub
+        44: invokevirtual #340                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+        47: ldc_w         #342                // String ms - Entries cached:
+        50: invokevirtual #226                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        53: aload_0
+        54: getfield      #34                 // Field colorizationMap:Lcom/google/common/collect/Table;
+        57: invokeinterface #345,  1          // InterfaceMethod com/google/common/collect/Table.size:()I
+        62: invokevirtual #348                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+        65: invokevirtual #233                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        68: invokeinterface #325,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        73: return
+
+  public void func_110549_a(net.minecraft.client.resources.IResourceManager);
+    Code:
+         0: aload_0
+         1: invokevirtual #354                // Method reloadRegistry:()V
+         4: return
+
+  static {};
+    Code:
+         0: new           #2                  // class hellfirepvp/astralsorcery/client/util/ItemColorizationHelper
+         3: dup
+         4: invokespecial #358                // Method "<init>":()V
+         7: putstatic     #111                // Field instance:Lhellfirepvp/astralsorcery/client/util/ItemColorizationHelper;
+        10: return
+}

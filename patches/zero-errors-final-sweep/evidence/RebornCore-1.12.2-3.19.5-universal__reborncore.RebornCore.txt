@@ -1,0 +1,420 @@
+Compiled from "RebornCore.java"
+public class reborncore.RebornCore implements reborncore.common.IModInfo {
+  public static final java.lang.String MOD_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MOD_ID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MOD_VERSION;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String WEB_URL;
+    descriptor: Ljava/lang/String;
+
+  public static reborncore.common.util.LogHelper logHelper;
+    descriptor: Lreborncore/common/util/LogHelper;
+
+  public static reborncore.RebornCore INSTANCE;
+    descriptor: Lreborncore/RebornCore;
+
+  public static reborncore.CommonProxy proxy;
+    descriptor: Lreborncore/CommonProxy;
+
+  public static java.io.File configDir;
+    descriptor: Ljava/io/File;
+
+  public reborncore.RebornCore();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #66                 // Method java/lang/Object."<init>":()V
+         4: new           #68                 // class reborncore/common/util/LogHelper
+         7: dup
+         8: aload_0
+         9: invokespecial #71                 // Method reborncore/common/util/LogHelper."<init>":(Lreborncore/common/IModInfo;)V
+        12: putstatic     #73                 // Field logHelper:Lreborncore/common/util/LogHelper;
+        15: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_0
+         1: putstatic     #79                 // Field INSTANCE:Lreborncore/RebornCore;
+         4: invokestatic  #85                 // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+         7: new           #87                 // class reborncore/common/util/CrashHandler
+        10: dup
+        11: invokespecial #88                 // Method reborncore/common/util/CrashHandler."<init>":()V
+        14: invokevirtual #92                 // Method net/minecraftforge/fml/common/FMLCommonHandler.registerCrashCallable:(Lnet/minecraftforge/fml/common/ICrashCallable;)V
+        17: new           #94                 // class java/io/File
+        20: dup
+        21: aload_1
+        22: invokevirtual #100                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModConfigurationDirectory:()Ljava/io/File;
+        25: ldc           #102                // String teamreborn
+        27: invokespecial #105                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        30: putstatic     #107                // Field configDir:Ljava/io/File;
+        33: getstatic     #107                // Field configDir:Ljava/io/File;
+        36: invokevirtual #111                // Method java/io/File.exists:()Z
+        39: ifne          49
+        42: getstatic     #107                // Field configDir:Ljava/io/File;
+        45: invokevirtual #114                // Method java/io/File.mkdir:()Z
+        48: pop
+        49: getstatic     #120                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        52: ldc           #122                // class reborncore/common/registration/impl/ConfigRegistryFactory
+        54: invokevirtual #128                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        57: getstatic     #107                // Field configDir:Ljava/io/File;
+        60: invokestatic  #132                // Method reborncore/common/registration/impl/ConfigRegistryFactory.setConfigDir:(Ljava/io/File;)V
+        63: aload_1
+        64: invokestatic  #137                // Method reborncore/common/registration/RegistrationManager.init:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        67: new           #139                // class reborncore/common/registration/RegistryConstructionEvent
+        70: dup
+        71: invokespecial #140                // Method reborncore/common/registration/RegistryConstructionEvent."<init>":()V
+        74: invokestatic  #144                // Method reborncore/common/registration/RegistrationManager.load:(Lnet/minecraftforge/fml/common/event/FMLStateEvent;)V
+        77: invokestatic  #147                // Method reborncore/common/registration/impl/ConfigRegistryFactory.saveAll:()V
+        80: getstatic     #120                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        83: ldc           #149                // class reborncore/common/util/OreRegistationEvent
+        85: invokevirtual #128                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        88: new           #94                 // class java/io/File
+        91: dup
+        92: getstatic     #107                // Field configDir:Ljava/io/File;
+        95: ldc           #151                // String reborncore/selected_energy.json
+        97: invokespecial #105                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       100: putstatic     #154                // Field reborncore/common/powerSystem/PowerSystem.selectedFile:Ljava/io/File;
+       103: invokestatic  #157                // Method reborncore/common/powerSystem/PowerSystem.readFile:()V
+       106: invokestatic  #162                // Method reborncore/common/util/CalenderUtils.loadCalender:()V
+       109: getstatic     #164                // Field proxy:Lreborncore/CommonProxy;
+       112: aload_1
+       113: invokevirtual #168                // Method reborncore/CommonProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+       116: getstatic     #173                // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+       119: getstatic     #79                 // Field INSTANCE:Lreborncore/RebornCore;
+       122: new           #175                // class reborncore/common/logic/LogicControllerGuiHandler
+       125: dup
+       126: invokespecial #176                // Method reborncore/common/logic/LogicControllerGuiHandler."<init>":()V
+       129: invokevirtual #180                // Method net/minecraftforge/fml/common/network/NetworkRegistry.registerGuiHandler:(Ljava/lang/Object;Lnet/minecraftforge/fml/common/network/IGuiHandler;)V
+       132: getstatic     #120                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       135: aload_0
+       136: invokevirtual #128                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       139: aload_1
+       140: invokestatic  #144                // Method reborncore/common/registration/RegistrationManager.load:(Lnet/minecraftforge/fml/common/event/FMLStateEvent;)V
+       143: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       146: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       149: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       152: dup
+       153: new           #193                // class net/minecraft/util/ResourceLocation
+       156: dup
+       157: ldc           #195                // String ic2:wrench
+       159: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       162: iconst_1
+       163: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       166: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       171: pop
+       172: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       175: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       178: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       181: dup
+       182: new           #193                // class net/minecraft/util/ResourceLocation
+       185: dup
+       186: ldc           #209                // String forestry:wrench
+       188: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       191: iconst_0
+       192: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       195: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       200: pop
+       201: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       204: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       207: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       210: dup
+       211: new           #193                // class net/minecraft/util/ResourceLocation
+       214: dup
+       215: ldc           #211                // String actuallyadditions:item_laser_wrench
+       217: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       220: iconst_0
+       221: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       224: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       229: pop
+       230: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       233: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       236: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       239: dup
+       240: new           #193                // class net/minecraft/util/ResourceLocation
+       243: dup
+       244: ldc           #213                // String thermalfoundation:wrench
+       246: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       249: iconst_0
+       250: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       253: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       258: pop
+       259: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       262: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       265: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       268: dup
+       269: new           #193                // class net/minecraft/util/ResourceLocation
+       272: dup
+       273: ldc           #215                // String charset:wrench
+       275: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       278: iconst_0
+       279: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       282: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       287: pop
+       288: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       291: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       294: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       297: dup
+       298: new           #193                // class net/minecraft/util/ResourceLocation
+       301: dup
+       302: ldc           #217                // String teslacorelib:wrench
+       304: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       307: iconst_0
+       308: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       311: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       316: pop
+       317: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       320: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       323: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       326: dup
+       327: new           #193                // class net/minecraft/util/ResourceLocation
+       330: dup
+       331: ldc           #219                // String rftools:smartwrench
+       333: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       336: iconst_0
+       337: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       340: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       345: pop
+       346: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       349: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       352: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       355: dup
+       356: new           #193                // class net/minecraft/util/ResourceLocation
+       359: dup
+       360: ldc           #221                // String intergrateddynamics:smartwrench
+       362: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       365: iconst_0
+       366: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       369: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       374: pop
+       375: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       378: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       381: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       384: dup
+       385: new           #193                // class net/minecraft/util/ResourceLocation
+       388: dup
+       389: ldc           #223                // String correlated:weldthrower
+       391: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       394: iconst_0
+       395: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       398: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       403: pop
+       404: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       407: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       410: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       413: dup
+       414: new           #193                // class net/minecraft/util/ResourceLocation
+       417: dup
+       418: ldc           #225                // String chiselsandbits:wrench_wood
+       420: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       423: iconst_0
+       424: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       427: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       432: pop
+       433: getstatic     #185                // Field reborncore/api/ToolManager.INSTANCE:Lreborncore/api/ToolManager;
+       436: getfield      #189                // Field reborncore/api/ToolManager.customToolHandlerList:Ljava/util/List;
+       439: new           #191                // class reborncore/common/util/GenericWrenchHelper
+       442: dup
+       443: new           #193                // class net/minecraft/util/ResourceLocation
+       446: dup
+       447: ldc           #227                // String redstonearsenal:tool.wrench_flux
+       449: invokespecial #198                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       452: iconst_0
+       453: invokespecial #201                // Method reborncore/common/util/GenericWrenchHelper."<init>":(Lnet/minecraft/util/ResourceLocation;Z)V
+       456: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       461: pop
+       462: getstatic     #231                // Field reborncore/common/powerSystem/PowerSystem$EnergySystem.FE:Lreborncore/common/powerSystem/PowerSystem$EnergySystem;
+       465: invokedynamic #250,  0            // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+       470: putfield      #254                // Field reborncore/common/powerSystem/PowerSystem$EnergySystem.enabled:Ljava/util/function/Supplier;
+       473: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: invokestatic  #262                // Method reborncore/common/util/OreUtil.scanForOres:()V
+         3: invokestatic  #266                // Method reborncore/common/network/NetworkManager.load:()V
+         6: invokestatic  #270                // Method reborncore/common/util/RebornPermissions.init:()V
+         9: getstatic     #120                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        12: getstatic     #275                // Field reborncore/common/LootManager.INSTANCE:Lreborncore/common/LootManager;
+        15: invokevirtual #128                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        18: getstatic     #120                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        21: new           #277                // class reborncore/common/multiblock/MultiblockEventHandler
+        24: dup
+        25: invokespecial #278                // Method reborncore/common/multiblock/MultiblockEventHandler."<init>":()V
+        28: invokevirtual #128                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        31: getstatic     #120                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        34: new           #280                // class reborncore/common/multiblock/MultiblockServerTickHandler
+        37: dup
+        38: invokespecial #281                // Method reborncore/common/multiblock/MultiblockServerTickHandler."<init>":()V
+        41: invokevirtual #128                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        44: getstatic     #120                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        47: ldc_w         #283                // class reborncore/common/blocks/BlockWrenchEventHandler
+        50: invokevirtual #128                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        53: getstatic     #120                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        56: ldc_w         #285                // class reborncore/common/blocks/RebornMachineBlock
+        59: invokevirtual #128                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        62: getstatic     #291                // Field reborncore/modcl/manual/ItemTeamRebornManual.isManualEnabled:Z
+        65: ifeq          94
+        68: new           #287                // class reborncore/modcl/manual/ItemTeamRebornManual
+        71: dup
+        72: invokespecial #292                // Method reborncore/modcl/manual/ItemTeamRebornManual."<init>":()V
+        75: invokestatic  #298                // Method reborncore/RebornRegistry.registerItem:(Lnet/minecraft/item/Item;)V
+        78: getstatic     #173                // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+        81: getstatic     #79                 // Field INSTANCE:Lreborncore/RebornCore;
+        84: new           #300                // class reborncore/client/gui/ManualGuiHandler
+        87: dup
+        88: invokespecial #301                // Method reborncore/client/gui/ManualGuiHandler."<init>":()V
+        91: invokevirtual #180                // Method net/minecraftforge/fml/common/network/NetworkRegistry.registerGuiHandler:(Ljava/lang/Object;Lnet/minecraftforge/fml/common/network/IGuiHandler;)V
+        94: getstatic     #164                // Field proxy:Lreborncore/CommonProxy;
+        97: aload_1
+        98: invokevirtual #303                // Method reborncore/CommonProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+       101: aload_1
+       102: invokestatic  #144                // Method reborncore/common/registration/RegistrationManager.load:(Lnet/minecraftforge/fml/common/event/FMLStateEvent;)V
+       105: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #164                // Field proxy:Lreborncore/CommonProxy;
+         3: aload_1
+         4: invokevirtual #310                // Method reborncore/CommonProxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         7: aload_1
+         8: invokestatic  #144                // Method reborncore/common/registration/RegistrationManager.load:(Lnet/minecraftforge/fml/common/event/FMLStateEvent;)V
+        11: ldc_w         #312                // String blockMetal
+        14: invokestatic  #315                // Method reborncore/common/util/OreUtil.remove:(Ljava/lang/String;)V
+        17: goto          37
+        20: astore_2
+        21: getstatic     #73                 // Field logHelper:Lreborncore/common/util/LogHelper;
+        24: ldc_w         #317                // String Failed to remove ore
+        27: invokevirtual #320                // Method reborncore/common/util/LogHelper.error:(Ljava/lang/Object;)V
+        30: getstatic     #73                 // Field logHelper:Lreborncore/common/util/LogHelper;
+        33: aload_2
+        34: invokevirtual #320                // Method reborncore/common/util/LogHelper.error:(Ljava/lang/Object;)V
+        37: return
+      Exception table:
+         from    to  target type
+            11    17    20   Class java/lang/Exception
+
+  public void loaded(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+    Code:
+         0: invokestatic  #328                // Method reborncore/common/util/OreRegistationEvent.loadComplete:()V
+         3: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #73                 // Field logHelper:Lreborncore/common/util/LogHelper;
+         3: ldc_w         #333                // String Invalid fingerprint detected for RebornCore!
+         6: invokevirtual #320                // Method reborncore/common/util/LogHelper.error:(Ljava/lang/Object;)V
+         9: getstatic     #164                // Field proxy:Lreborncore/CommonProxy;
+        12: getfield      #336                // Field reborncore/CommonProxy.invalidFingerprints:Ljava/util/List;
+        15: ldc_w         #333                // String Invalid fingerprint detected for RebornCore!
+        18: invokeinterface #207,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        23: pop
+        24: return
+
+  public void registerPackets(reborncore.common.network.RegisterPacketEvent);
+    descriptor: (Lreborncore/common/network/RegisterPacketEvent;)V
+    Code:
+         0: aload_1
+         1: ldc_w         #342                // class reborncore/common/logic/PacketButtonID
+         4: getstatic     #348                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+         7: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+        10: aload_1
+        11: ldc_w         #356                // class reborncore/common/network/packet/CustomDescriptionPacket
+        14: getstatic     #359                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        17: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+        20: aload_1
+        21: ldc_w         #361                // class reborncore/common/network/packet/PacketSlotSave
+        24: getstatic     #348                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+        27: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+        30: aload_1
+        31: ldc_w         #363                // class reborncore/common/network/packet/PacketFluidConfigSave
+        34: getstatic     #348                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+        37: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+        40: aload_1
+        41: ldc_w         #365                // class reborncore/common/network/packet/PacketConfigSave
+        44: getstatic     #348                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+        47: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+        50: aload_1
+        51: ldc_w         #367                // class reborncore/common/network/packet/PacketSlotSync
+        54: getstatic     #359                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        57: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+        60: aload_1
+        61: ldc_w         #369                // class reborncore/common/network/packet/PacketFluidConfigSync
+        64: getstatic     #359                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        67: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+        70: aload_1
+        71: ldc_w         #371                // class reborncore/common/network/packet/PacketIOSave
+        74: getstatic     #348                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+        77: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+        80: aload_1
+        81: ldc_w         #373                // class reborncore/common/network/packet/PacketFluidIOSave
+        84: getstatic     #348                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+        87: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+        90: aload_1
+        91: ldc_w         #375                // class reborncore/common/network/packet/PacketSendLong
+        94: getstatic     #359                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        97: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+       100: aload_1
+       101: ldc_w         #377                // class reborncore/common/network/packet/PacketSendObject
+       104: getstatic     #359                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+       107: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+       110: aload_1
+       111: ldc_w         #379                // class reborncore/common/network/packet/PacketSendFluidStack
+       114: getstatic     #359                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+       117: invokevirtual #354                // Method reborncore/common/network/RegisterPacketEvent.registerPacket:(Ljava/lang/Class;Lnet/minecraftforge/fml/relauncher/Side;)V
+       120: return
+
+  public void serverStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: aload_1
+         1: new           #384                // class reborncore/common/commands/CommandListRecipes
+         4: dup
+         5: invokespecial #385                // Method reborncore/common/commands/CommandListRecipes."<init>":()V
+         8: invokevirtual #391                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        11: aload_1
+        12: new           #393                // class reborncore/common/commands/CommandListMods
+        15: dup
+        16: invokespecial #394                // Method reborncore/common/commands/CommandListMods."<init>":()V
+        19: invokevirtual #391                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        22: return
+
+  public java.lang.String MOD_NAME();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #41                 // String Reborn Core
+         2: areturn
+
+  public java.lang.String MOD_ID();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #43                 // String reborncore
+         2: areturn
+
+  public java.lang.String MOD_VERSION();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #45                 // String 3.19.5
+         2: areturn
+
+  public java.lang.String MOD_DEPENDENCIES();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc_w         #399                // String
+         3: areturn
+
+  private static java.lang.Boolean lambda$preInit$0();
+    descriptor: ()Ljava/lang/Boolean;
+    Code:
+         0: getstatic     #404                // Field reborncore/common/RebornCoreConfig.enableFE:Z
+         3: invokestatic  #410                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+         6: areturn
+}

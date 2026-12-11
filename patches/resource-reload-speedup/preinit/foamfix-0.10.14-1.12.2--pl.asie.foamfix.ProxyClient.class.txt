@@ -1,0 +1,146 @@
+Compiled from "ProxyClient.java"
+public class pl.asie.foamfix.ProxyClient extends pl.asie.foamfix.ProxyCommon {
+  public static int bakingStage;
+
+  public static final net.minecraft.client.renderer.block.model.IBakedModel DUMMY_MODEL;
+
+  public pl.asie.foamfix.ProxyClient();
+    Code:
+         0: aload_0
+         1: invokespecial #20                 // Method pl/asie/foamfix/ProxyCommon."<init>":()V
+         4: return
+
+  public void onModelRegistry(net.minecraftforge.client.event.ModelRegistryEvent);
+    Code:
+         0: iconst_0
+         1: putstatic     #30                 // Field bakingStage:I
+         4: return
+
+  public void onModelBake(net.minecraftforge.client.event.ModelBakeEvent);
+    Code:
+         0: iconst_1
+         1: putstatic     #30                 // Field bakingStage:I
+         4: getstatic     #41                 // Field pl/asie/foamfix/client/deduplicator/FoamFixModelDeduplicate.INSTANCE:Lpl/asie/foamfix/client/deduplicator/FoamFixModelDeduplicate;
+         7: aload_1
+         8: invokevirtual #43                 // Method pl/asie/foamfix/client/deduplicator/FoamFixModelDeduplicate.onModelBake:(Lnet/minecraftforge/client/event/ModelBakeEvent;)V
+        11: return
+
+  public void preInit();
+    Code:
+         0: aload_0
+         1: invokespecial #49                 // Method pl/asie/foamfix/ProxyCommon.preInit:()V
+         4: getstatic     #55                 // Field pl/asie/foamfix/shared/FoamFixShared.isCoremod:Z
+         7: ifeq          32
+        10: getstatic     #61                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        13: ldc           #63                 // String pl.asie.foamfix.coremod.VertexLighterOverrideHandler
+        15: invokestatic  #69                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+        18: invokevirtual #73                 // Method java/lang/Class.newInstance:()Ljava/lang/Object;
+        21: invokevirtual #79                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        24: goto          32
+        27: astore_1
+        28: aload_1
+        29: invokevirtual #82                 // Method java/lang/Exception.printStackTrace:()V
+        32: getstatic     #86                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        35: getfield      #91                 // Field pl/asie/foamfix/shared/FoamFixConfig.clDynamicItemModels:Z
+        38: ifeq          44
+        41: invokestatic  #95                 // Method pl/asie/foamfix/client/FoamFixDynamicItemModels.register:()V
+        44: aload_0
+        45: invokevirtual #98                 // Method updateFasterAnimationFlag:()V
+        48: return
+      Exception table:
+         from    to  target type
+            10    24    27   Class java/lang/Exception
+
+  public void updateFasterAnimationFlag();
+    Code:
+         0: getstatic     #86                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+         3: getfield      #103                // Field pl/asie/foamfix/shared/FoamFixConfig.txFasterAnimation:I
+         6: ifle          102
+         9: invokestatic  #109                // Method org/lwjgl/opengl/GLContext.getCapabilities:()Lorg/lwjgl/opengl/ContextCapabilities;
+        12: astore_1
+        13: aload_1
+        14: getfield      #114                // Field org/lwjgl/opengl/ContextCapabilities.OpenGL43:Z
+        17: ifne          27
+        20: aload_1
+        21: getfield      #117                // Field org/lwjgl/opengl/ContextCapabilities.GL_ARB_copy_image:Z
+        24: ifeq          31
+        27: iconst_1
+        28: goto          32
+        31: iconst_0
+        32: istore_2
+        33: iload_2
+        34: ifne          64
+        37: getstatic     #86                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        40: getfield      #103                // Field pl/asie/foamfix/shared/FoamFixConfig.txFasterAnimation:I
+        43: iconst_2
+        44: if_icmpne     57
+        47: invokestatic  #123                // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+        50: ldc           #125                // String Fast animated textures require OpenGL 4.3 or ARB_copy_image extension, which were not detected. Using original slow path.
+        52: invokeinterface #131,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        57: iconst_0
+        58: putstatic     #134                // Field pl/asie/foamfix/FoamFix.shouldFasterAnimation:Z
+        61: goto          102
+        64: sipush        7936
+        67: invokestatic  #140                // Method org/lwjgl/opengl/GL11.glGetString:(I)Ljava/lang/String;
+        70: astore_3
+        71: getstatic     #86                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        74: getfield      #103                // Field pl/asie/foamfix/shared/FoamFixConfig.txFasterAnimation:I
+        77: iconst_2
+        78: if_icmpne     98
+        81: invokestatic  #123                // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+        84: ldc           #142                // String Using fast animated textures.
+        86: invokeinterface #145,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        91: iconst_1
+        92: putstatic     #134                // Field pl/asie/foamfix/FoamFix.shouldFasterAnimation:Z
+        95: goto          102
+        98: iconst_0
+        99: putstatic     #134                // Field pl/asie/foamfix/FoamFix.shouldFasterAnimation:Z
+       102: return
+
+  public void init();
+    Code:
+         0: aload_0
+         1: invokespecial #155                // Method pl/asie/foamfix/ProxyCommon.init:()V
+         4: getstatic     #86                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+         7: getfield      #158                // Field pl/asie/foamfix/shared/FoamFixConfig.gbNotifyNonUnloadedWorlds:Z
+        10: ifeq          16
+        13: invokestatic  #163                // Method pl/asie/foamfix/common/WorldNuller.initClient:()V
+        16: getstatic     #86                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        19: getfield      #166                // Field pl/asie/foamfix/shared/FoamFixConfig.clCleanRedundantModelRegistry:Z
+        22: ifeq          38
+        25: getstatic     #61                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        28: new           #168                // class pl/asie/foamfix/client/FoamFixModelRegistryDuplicateWipe
+        31: dup
+        32: invokespecial #169                // Method pl/asie/foamfix/client/FoamFixModelRegistryDuplicateWipe."<init>":()V
+        35: invokevirtual #79                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        38: return
+
+  public void postInit();
+    Code:
+         0: aload_0
+         1: invokespecial #172                // Method pl/asie/foamfix/ProxyCommon.postInit:()V
+         4: return
+
+  public void refreshResources();
+    Code:
+         0: invokestatic  #179                // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+         3: invokedynamic #198,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+         8: invokevirtual #202                // Method net/minecraftforge/fml/client/FMLClientHandler.scheduleResourcesRefresh:(Ljava/util/function/Predicate;)Lcom/google/common/util/concurrent/ListenableFuture;
+        11: pop
+        12: return
+
+  private static boolean lambda$refreshResources$0(net.minecraftforge.client.resource.IResourceType);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  static {};
+    Code:
+         0: iconst_0
+         1: putstatic     #30                 // Field bakingStage:I
+         4: new           #7                  // class pl/asie/foamfix/ProxyClient$1
+         7: dup
+         8: invokespecial #206                // Method pl/asie/foamfix/ProxyClient$1."<init>":()V
+        11: putstatic     #208                // Field DUMMY_MODEL:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        14: return
+}

@@ -1,0 +1,163 @@
+Compiled from "AbyssalCraft.java"
+public class com.shinoow.abyssalcraft.AbyssalCraft {
+  public static final java.lang.String version;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String modid;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String name;
+    descriptor: Ljava/lang/String;
+
+  public static net.minecraftforge.fml.common.ModMetadata metadata;
+    descriptor: Lnet/minecraftforge/fml/common/ModMetadata;
+
+  public static com.shinoow.abyssalcraft.AbyssalCraft instance;
+    descriptor: Lcom/shinoow/abyssalcraft/AbyssalCraft;
+
+  public static com.shinoow.abyssalcraft.common.CommonProxy proxy;
+    descriptor: Lcom/shinoow/abyssalcraft/common/CommonProxy;
+
+  private static java.util.List<com.shinoow.abyssalcraft.init.ILifeCycleHandler> handlers;
+    descriptor: Ljava/util/List;
+
+  public com.shinoow.abyssalcraft.AbyssalCraft();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #72                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: getstatic     #78                 // Field handlers:Ljava/util/List;
+         3: aload_1
+         4: invokedynamic #98,  0             // InvokeDynamic #0:accept:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)Ljava/util/function/Consumer;
+         9: invokeinterface #104,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        14: getstatic     #106                // Field proxy:Lcom/shinoow/abyssalcraft/common/CommonProxy;
+        17: invokevirtual #110                // Method com/shinoow/abyssalcraft/common/CommonProxy.preInit:()V
+        20: return
+
+  public void Init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #106                // Field proxy:Lcom/shinoow/abyssalcraft/common/CommonProxy;
+         3: invokevirtual #117                // Method com/shinoow/abyssalcraft/common/CommonProxy.init:()V
+         6: getstatic     #78                 // Field handlers:Ljava/util/List;
+         9: aload_1
+        10: invokedynamic #125,  0            // InvokeDynamic #1:accept:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)Ljava/util/function/Consumer;
+        15: invokeinterface #104,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        20: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #106                // Field proxy:Lcom/shinoow/abyssalcraft/common/CommonProxy;
+         3: invokevirtual #130                // Method com/shinoow/abyssalcraft/common/CommonProxy.postInit:()V
+         6: getstatic     #78                 // Field handlers:Ljava/util/List;
+         9: aload_1
+        10: invokedynamic #138,  0            // InvokeDynamic #2:accept:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)Ljava/util/function/Consumer;
+        15: invokeinterface #104,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        20: return
+
+  public void loadComplete(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+    Code:
+         0: getstatic     #78                 // Field handlers:Ljava/util/List;
+         3: aload_1
+         4: invokedynamic #149,  0            // InvokeDynamic #3:accept:(Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)Ljava/util/function/Consumer;
+         9: invokeinterface #104,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        14: return
+
+  public void serverStart(net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerAboutToStartEvent;)V
+    Code:
+         0: getstatic     #158                // Field com/shinoow/abyssalcraft/init/InitHandler.INSTANCE:Lcom/shinoow/abyssalcraft/init/InitHandler;
+         3: aload_1
+         4: invokevirtual #160                // Method com/shinoow/abyssalcraft/init/InitHandler.serverStart:(Lnet/minecraftforge/fml/common/event/FMLServerAboutToStartEvent;)V
+         7: return
+
+  public void serverStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: aload_1
+         1: new           #165                // class com/shinoow/abyssalcraft/common/command/CommandUnlockAllKnowledge
+         4: dup
+         5: invokespecial #166                // Method com/shinoow/abyssalcraft/common/command/CommandUnlockAllKnowledge."<init>":()V
+         8: invokevirtual #172                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        11: return
+
+  public void handleIMC(net.minecraftforge.fml.common.event.FMLInterModComms$IMCEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInterModComms$IMCEvent;)V
+    Code:
+         0: aload_1
+         1: invokestatic  #179                // Method com/shinoow/abyssalcraft/common/handlers/IMCHandler.handleIMC:(Lnet/minecraftforge/fml/common/event/FMLInterModComms$IMCEvent;)V
+         4: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: new           #184                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #185                // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #187                // String Invalid fingerprint detected! The file
+         9: invokevirtual #191                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: aload_1
+        13: invokevirtual #197                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        16: invokevirtual #203                // Method java/io/File.getName:()Ljava/lang/String;
+        19: invokevirtual #191                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        22: ldc           #205                // String  may have been tampered with. This version will NOT be supported by the author!
+        24: invokevirtual #191                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        27: invokevirtual #208                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        30: iconst_0
+        31: anewarray     #4                  // class java/lang/Object
+        34: invokestatic  #214                // Method com/shinoow/abyssalcraft/common/util/ACLogger.warning:(Ljava/lang/String;[Ljava/lang/Object;)V
+        37: return
+
+  private static void lambda$loadComplete$3(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent, com.shinoow.abyssalcraft.init.ILifeCycleHandler);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;Lcom/shinoow/abyssalcraft/init/ILifeCycleHandler;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #219,  2          // InterfaceMethod com/shinoow/abyssalcraft/init/ILifeCycleHandler.loadComplete:(Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+         7: return
+
+  private static void lambda$postInit$2(net.minecraftforge.fml.common.event.FMLPostInitializationEvent, com.shinoow.abyssalcraft.init.ILifeCycleHandler);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;Lcom/shinoow/abyssalcraft/init/ILifeCycleHandler;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #223,  2          // InterfaceMethod com/shinoow/abyssalcraft/init/ILifeCycleHandler.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         7: return
+
+  private static void lambda$Init$1(net.minecraftforge.fml.common.event.FMLInitializationEvent, com.shinoow.abyssalcraft.init.ILifeCycleHandler);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;Lcom/shinoow/abyssalcraft/init/ILifeCycleHandler;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #225,  2          // InterfaceMethod com/shinoow/abyssalcraft/init/ILifeCycleHandler.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         7: return
+
+  private static void lambda$preInit$0(net.minecraftforge.fml.common.event.FMLPreInitializationEvent, com.shinoow.abyssalcraft.init.ILifeCycleHandler);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;Lcom/shinoow/abyssalcraft/init/ILifeCycleHandler;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #227,  2          // InterfaceMethod com/shinoow/abyssalcraft/init/ILifeCycleHandler.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+         7: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class com/shinoow/abyssalcraft/AbyssalCraft
+         3: dup
+         4: invokespecial #229                // Method "<init>":()V
+         7: putstatic     #231                // Field instance:Lcom/shinoow/abyssalcraft/AbyssalCraft;
+        10: new           #26                 // class com/shinoow/abyssalcraft/AbyssalCraft$1
+        13: dup
+        14: invokespecial #232                // Method com/shinoow/abyssalcraft/AbyssalCraft$1."<init>":()V
+        17: putstatic     #78                 // Field handlers:Ljava/util/List;
+        20: invokestatic  #237                // Method net/minecraftforge/fluids/FluidRegistry.enableUniversalBucket:()V
+        23: return
+}

@@ -1,0 +1,29 @@
+Compiled from "MixinTextureMapLoadedSprites.java"
+public class github.kasuminova.stellarcore.mixin.minecraft.texturemap.MixinTextureMapLoadedSprites {
+  private java.util.Set<net.minecraft.util.ResourceLocation> loadedSprites;
+
+  public github.kasuminova.stellarcore.mixin.minecraft.texturemap.MixinTextureMapLoadedSprites();
+    Code:
+         0: aload_0
+         1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private void stellar_core$initializeLoadedSpriteLocations(java.lang.String, net.minecraft.client.renderer.texture.ITextureMapPopulator, boolean, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: aload_0
+         1: new           #34                 // class it/unimi/dsi/fastutil/objects/ObjectOpenHashSet
+         4: dup
+         5: invokespecial #35                 // Method it/unimi/dsi/fastutil/objects/ObjectOpenHashSet."<init>":()V
+         8: putfield      #37                 // Field loadedSprites:Ljava/util/Set;
+        11: return
+
+  private void stellar_core$releaseLoadedSpriteLocations(net.minecraft.client.resources.IResourceManager, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: aload_0
+         1: new           #34                 // class it/unimi/dsi/fastutil/objects/ObjectOpenHashSet
+         4: dup
+         5: iconst_0
+         6: invokespecial #51                 // Method it/unimi/dsi/fastutil/objects/ObjectOpenHashSet."<init>":(I)V
+         9: putfield      #37                 // Field loadedSprites:Ljava/util/Set;
+        12: return
+}

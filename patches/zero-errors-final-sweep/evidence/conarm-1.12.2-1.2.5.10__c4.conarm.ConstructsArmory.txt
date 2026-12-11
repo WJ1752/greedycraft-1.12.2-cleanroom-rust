@@ -1,0 +1,89 @@
+Compiled from "ConstructsArmory.java"
+public class c4.conarm.ConstructsArmory {
+  public static final java.lang.String MODID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MODNAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MODVER;
+    descriptor: Ljava/lang/String;
+
+  private static final boolean DEBUG;
+    descriptor: Z
+
+  public static c4.conarm.proxy.CommonProxy proxy;
+    descriptor: Lc4/conarm/proxy/CommonProxy;
+
+  public static c4.conarm.ConstructsArmory instance;
+    descriptor: Lc4/conarm/ConstructsArmory;
+
+  public static org.apache.logging.log4j.Logger logger;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public c4.conarm.ConstructsArmory();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #52                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #62                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModLog:()Lorg/apache/logging/log4j/Logger;
+         4: putstatic     #64                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         7: getstatic     #66                 // Field proxy:Lc4/conarm/proxy/CommonProxy;
+        10: aload_1
+        11: invokevirtual #70                 // Method c4/conarm/proxy/CommonProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        14: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #66                 // Field proxy:Lc4/conarm/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #76                 // Method c4/conarm/proxy/CommonProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         7: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #66                 // Field proxy:Lc4/conarm/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #81                 // Method c4/conarm/proxy/CommonProxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         7: return
+
+  public void onFingerPrintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #89                 // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+         3: getstatic     #95                 // Field org/apache/logging/log4j/Level.INFO:Lorg/apache/logging/log4j/Level;
+         6: new           #97                 // class java/lang/StringBuilder
+         9: dup
+        10: invokespecial #98                 // Method java/lang/StringBuilder."<init>":()V
+        13: ldc           #100                // String Invalid fingerprint detected! The file
+        15: invokevirtual #104                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        18: aload_1
+        19: invokevirtual #110                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        22: invokevirtual #116                // Method java/io/File.getName:()Ljava/lang/String;
+        25: invokevirtual #104                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        28: ldc           #118                // String  may have been tampered with. This version will NOT be supported by the author!
+        30: invokevirtual #104                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: invokevirtual #121                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        36: invokeinterface #126,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        41: return
+
+  public void serverLoad(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: getstatic     #135                // Field c4/conarm/integrations/tinkertoolleveling/ModArmorLeveling.modArmorLeveling:Lc4/conarm/integrations/tinkertoolleveling/ModArmorLeveling;
+         3: ifnull        17
+         6: aload_1
+         7: new           #137                // class c4/conarm/integrations/tinkertoolleveling/CommandLevelArmor
+        10: dup
+        11: invokespecial #138                // Method c4/conarm/integrations/tinkertoolleveling/CommandLevelArmor."<init>":()V
+        14: invokevirtual #144                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        17: return
+}

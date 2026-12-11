@@ -1,0 +1,89 @@
+Compiled from "ModModuleDependency.java"
+public class com.teamacronymcoders.base.modulesystem.dependencies.ModModuleDependency extends com.teamacronymcoders.base.modulesystem.dependencies.ModDependency {
+  private com.teamacronymcoders.base.IBaseMod mod;
+    descriptor: Lcom/teamacronymcoders/base/IBaseMod;
+
+  private java.lang.String modid;
+    descriptor: Ljava/lang/String;
+
+  private java.lang.String moduleName;
+    descriptor: Ljava/lang/String;
+
+  public com.teamacronymcoders.base.modulesystem.dependencies.ModModuleDependency(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #15                 // Method com/teamacronymcoders/base/modulesystem/dependencies/ModDependency."<init>":(Ljava/lang/String;)V
+         5: aload_0
+         6: aload_1
+         7: invokestatic  #21                 // Method com/teamacronymcoders/base/BaseMods.getBaseMod:(Ljava/lang/String;)Lcom/teamacronymcoders/base/IBaseMod;
+        10: putfield      #23                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+        13: aload_0
+        14: aload_2
+        15: putfield      #25                 // Field moduleName:Ljava/lang/String;
+        18: return
+
+  public boolean isMet(com.teamacronymcoders.base.modulesystem.ModuleHandler);
+    descriptor: (Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #31                 // Method com/teamacronymcoders/base/modulesystem/dependencies/ModDependency.isMet:(Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)Z
+         5: ifeq          38
+         8: aload_0
+         9: invokevirtual #35                 // Method getMod:()Lcom/teamacronymcoders/base/IBaseMod;
+        12: ifnull        38
+        15: aload_0
+        16: invokevirtual #35                 // Method getMod:()Lcom/teamacronymcoders/base/IBaseMod;
+        19: invokeinterface #41,  1           // InterfaceMethod com/teamacronymcoders/base/IBaseMod.getModuleHandler:()Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;
+        24: aload_0
+        25: invokevirtual #45                 // Method getModuleName:()Ljava/lang/String;
+        28: invokevirtual #51                 // Method com/teamacronymcoders/base/modulesystem/ModuleHandler.isModuleEnabled:(Ljava/lang/String;)Z
+        31: ifeq          38
+        34: iconst_1
+        35: goto          39
+        38: iconst_0
+        39: ireturn
+
+  public java.lang.String notMetMessage();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #35                 // Method getMod:()Lcom/teamacronymcoders/base/IBaseMod;
+         4: ifnonnull     14
+         7: aload_0
+         8: invokespecial #56                 // Method com/teamacronymcoders/base/modulesystem/dependencies/ModDependency.notMetMessage:()Ljava/lang/String;
+        11: goto          53
+        14: new           #58                 // class java/lang/StringBuilder
+        17: dup
+        18: invokespecial #61                 // Method java/lang/StringBuilder."<init>":()V
+        21: ldc           #63                 // String Module
+        23: invokevirtual #67                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: aload_0
+        27: invokevirtual #45                 // Method getModuleName:()Ljava/lang/String;
+        30: invokevirtual #67                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: ldc           #69                 // String  from
+        35: invokevirtual #67                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: aload_0
+        39: invokevirtual #72                 // Method getModid:()Ljava/lang/String;
+        42: invokevirtual #67                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        45: ldc           #74                 // String  is not active.
+        47: invokevirtual #67                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        50: invokevirtual #77                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        53: areturn
+
+  public com.teamacronymcoders.base.IBaseMod getMod();
+    descriptor: ()Lcom/teamacronymcoders/base/IBaseMod;
+    Code:
+         0: aload_0
+         1: getfield      #23                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+         4: areturn
+
+  public java.lang.String getModuleName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field moduleName:Ljava/lang/String;
+         4: areturn
+}

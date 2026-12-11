@@ -1,0 +1,131 @@
+Compiled from "AssetLibrary.java"
+public class hellfirepvp.astralsorcery.client.util.resource.AssetLibrary implements net.minecraft.client.resources.IResourceManagerReloadListener {
+  public static hellfirepvp.astralsorcery.client.util.resource.AssetLibrary resReloadInstance;
+    descriptor: Lhellfirepvp/astralsorcery/client/util/resource/AssetLibrary;
+
+  public static boolean reloading;
+    descriptor: Z
+
+  private static java.util.Map<hellfirepvp.astralsorcery.client.util.resource.AssetLoader$SubLocation, java.util.Map<java.lang.String, hellfirepvp.astralsorcery.client.util.resource.BindableResource>> loadedTextures;
+    descriptor: Ljava/util/Map;
+
+  private hellfirepvp.astralsorcery.client.util.resource.AssetLibrary();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #34                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static hellfirepvp.astralsorcery.client.util.resource.BindableResource loadTexture(hellfirepvp.astralsorcery.client.util.resource.AssetLoader$TextureLocation, java.lang.String);
+    descriptor: (Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+    Code:
+       0: aload_1
+       1: ldc           #39                 // String .png
+       3: invokevirtual #45                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       6: ifeq          19
+       9: new           #47                 // class java/lang/IllegalArgumentException
+      12: dup
+      13: ldc           #49                 // String Tried to loadTexture with appended .png from the AssetLibrary!
+      15: invokespecial #52                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      18: athrow
+      19: getstatic     #54                 // Field loadedTextures:Ljava/util/Map;
+      22: aload_0
+      23: invokedynamic #73,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      28: invokeinterface #79,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      33: checkcast     #75                 // class java/util/Map
+      36: astore_2
+      37: aload_2
+      38: aload_1
+      39: invokeinterface #83,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      44: ifeq          58
+      47: aload_2
+      48: aload_1
+      49: invokeinterface #86,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      54: checkcast     #88                 // class hellfirepvp/astralsorcery/client/util/resource/BindableResource
+      57: areturn
+      58: getstatic     #92                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation.TEXTURES:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;
+      61: aload_0
+      62: aload_1
+      63: ldc           #39                 // String .png
+      65: invokestatic  #96                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLoader.load:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$SubLocation;Ljava/lang/String;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      68: astore_3
+      69: aload_2
+      70: aload_1
+      71: aload_3
+      72: invokeinterface #100,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      77: pop
+      78: aload_3
+      79: areturn
+
+  public void func_110549_a(net.minecraft.client.resources.IResourceManager);
+    descriptor: (Lnet/minecraft/client/resources/IResourceManager;)V
+    Code:
+       0: getstatic     #113                // Field reloading:Z
+       3: ifeq          7
+       6: return
+       7: iconst_1
+       8: putstatic     #113                // Field reloading:Z
+      11: getstatic     #119                // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+      14: ldc           #121                // String [AssetLibrary] Refreshing and Invalidating Resources
+      16: invokeinterface #126,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      21: getstatic     #54                 // Field loadedTextures:Ljava/util/Map;
+      24: invokeinterface #130,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      29: invokeinterface #136,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      34: astore_2
+      35: aload_2
+      36: invokeinterface #142,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      41: ifeq          100
+      44: aload_2
+      45: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      50: checkcast     #75                 // class java/util/Map
+      53: astore_3
+      54: aload_3
+      55: invokeinterface #130,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      60: invokeinterface #136,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      65: astore        4
+      67: aload         4
+      69: invokeinterface #142,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      74: ifeq          97
+      77: aload         4
+      79: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      84: checkcast     #88                 // class hellfirepvp/astralsorcery/client/util/resource/BindableResource
+      87: astore        5
+      89: aload         5
+      91: invokevirtual #149                // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.invalidateAndReload:()V
+      94: goto          67
+      97: goto          35
+     100: iconst_0
+     101: putstatic     #113                // Field reloading:Z
+     104: getstatic     #119                // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+     107: ldc           #151                // String [AssetLibrary] Finished reloading, rebinding textures...
+     109: invokeinterface #126,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+     114: invokestatic  #156                // Method hellfirepvp/astralsorcery/client/util/TexturePreloader.doPreloadRoutine:()V
+     117: invokestatic  #161                // Method hellfirepvp/astralsorcery/client/sky/RenderSkybox.resetAstralSkybox:()V
+     120: getstatic     #119                // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+     123: ldc           #163                // String [AssetLibrary] Successfully reloaded and rebound library.
+     125: invokeinterface #126,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+     130: return
+
+  private static java.util.Map lambda$loadTexture$0(hellfirepvp.astralsorcery.client.util.resource.AssetLoader$SubLocation);
+    descriptor: (Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$SubLocation;)Ljava/util/Map;
+    Code:
+       0: new           #168                // class java/util/HashMap
+       3: dup
+       4: invokespecial #169                // Method java/util/HashMap."<init>":()V
+       7: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: new           #2                  // class hellfirepvp/astralsorcery/client/util/resource/AssetLibrary
+       3: dup
+       4: invokespecial #173                // Method "<init>":()V
+       7: putstatic     #175                // Field resReloadInstance:Lhellfirepvp/astralsorcery/client/util/resource/AssetLibrary;
+      10: iconst_0
+      11: putstatic     #113                // Field reloading:Z
+      14: new           #168                // class java/util/HashMap
+      17: dup
+      18: invokespecial #169                // Method java/util/HashMap."<init>":()V
+      21: putstatic     #54                 // Field loadedTextures:Ljava/util/Map;
+      24: return
+}

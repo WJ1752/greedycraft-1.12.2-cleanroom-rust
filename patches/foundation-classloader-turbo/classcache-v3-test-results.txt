@@ -1,0 +1,64 @@
+PASS ASM BasicVerifier + JVM -Xverify:all classes=6 methods=130
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/F:/%e5%8f%8d%e9%87%8d%e5%8a%9b%e9%a1%b9%e7%9b%ae/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/instance/libraries/org/jline/jline/4.1.3/jline-4.1.3.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+
+PASS disabled by default: no I/O, worker, or recording state
+
+[93m[00:09:30][m [36m[main|Foundation][m 970gbFormatPASS record/flush/fresh-loader playback: behavior, CodeSource, manifest title/version
+
+[93m[00:09:30][m [36m[main|Foundation][m 995gbFormatPASS non-pure modifying transformer excluded and executed on reload
+
+[93m[00:09:30][m [36m[main|Foundation][m 1010gbFormatPASS recursive superclass qualification and failed inner definition recovery
+
+PASS record overload guards, explicit qualification, and legacy API
+
+[93m[00:09:30][m [33m[main|Foundation][m 1028gbFormatPASS fingerprint mismatch removes stale files and re-records (including same filename prefix)
+
+[93m[00:09:30][m [36m[main|Foundation][m 1157gbFormat[93m[00:09:30][m [36m[main|Foundation][m 1214gbFormatBENCH class-cache cold-ZIP+10-transformers=36.667ms playback=19.646ms speedup=1.866x classes=200 (fresh loaders; OS file cache uncontrolled)
+
+[93m[00:09:30][m [36m[main|Foundation][m 1348gbFormatPASS real X.509 signers, timestamps, multiple signers, mixed unsigned URL, fingerprint bytes and playback memory
+
+[93m[00:09:30][m [33m[main|Foundation][m 1357gbFormat[93m[00:09:30][m [36m[main|Foundation][m 1364gbFormatPASS version 1 rejected, rebuilt as version 3, and replayed
+
+[93m[00:09:30][m [33m[main|Foundation][m 1372gbFormat[93m[00:09:30][m [36m[main|Foundation][m 1379gbFormatPASS version 2 rejected, rebuilt as version 3, and replayed
+
+[93m[00:09:30][m [36m[main|Foundation][m 1425gbFormatBENCH mmap reads=40000 bytesPerRead=4096 MemorySegment=4.148ms FileChannel.read=70.446ms speedup=16.985x (warm synthetic fixture)
+
+[93m[00:09:30][m [36m[main|Foundation][m 1549gbFormat[93m[00:09:30][m [36m[main|Foundation][m 1565gbFormat[93m[00:09:30][m [36m[main|Foundation][m 1582gbFormat[93m[00:09:31][m [36m[main|Foundation][m 2585gbFormat[93m[00:09:32][m [36m[main|Foundation][m 3589gbFormatPASS mmap/channel equivalence, explicit/idempotent release, disableMmap, 800 concurrent hits, quiet/timeout automatic unmap and cleanup
+
+PASS ALL ClassCacheTests checks=135; JVM -Xverify:all enabled
+
+PASS ASM BasicVerifier candidate-foundation.jar classes=9
+
+PASS ASM BasicVerifier BetterFps-1.4.8.jar classes=3
+
+PASS PrefixMatcher randomized differential + null/Unicode/snapshot parity
+
+PASS BetterFps Mappings.is differential enums=40 + mutable name refresh; MathTransformer resolved
+
+PASS archive 1.12.2.jar classes=3310 authenticated=3310 metadata/bytes/closed handles
+
+PASS archive BetterFps-1.4.8.jar classes=83 authenticated=0 metadata/bytes/closed handles
+
+PASS encoded path/entry names and post-retirement fallback
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/F:/%e5%8f%8d%e9%87%8d%e5%8a%9b%e9%a1%b9%e7%9b%ae/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/instance/libraries/org/jline/jline/4.1.3/jline-4.1.3.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+
+PASS ActualClassLoader constructors/getClassBytes/code source/post-init release/close integration
+
+BENCH PrefixMatcher-128 baseline=40.1 ns/op patched=39.8 ns/op speedup=1.008x operations=80000 median=5 warmed-cache
+
+BENCH Mappings.is baseline=12.7 ns/op patched=36.0 ns/op speedup=0.354x operations=40000 median=5 warmed-cache
+
+BENCH unsigned-JAR-read baseline=21260.1 ns/op patched=20381.5 ns/op speedup=1.043x operations=3000 median=5 warmed-cache
+
+PASS ALL checks=21601; JVM -Xverify:all enabled; no game startup benchmark claimed
+

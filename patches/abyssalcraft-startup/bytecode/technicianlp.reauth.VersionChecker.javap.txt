@@ -1,0 +1,288 @@
+Compiled from "VersionChecker.java"
+final class technicianlp.reauth.VersionChecker implements java.lang.Runnable {
+  private static final java.lang.String url;
+    descriptor: Ljava/lang/String;
+
+  private static final java.lang.String group;
+    descriptor: Ljava/lang/String;
+
+  private static boolean isLatestVersion;
+    descriptor: Z
+
+  private static java.lang.String latestMessage;
+    descriptor: Ljava/lang/String;
+
+  private static boolean isVersionAllowed;
+    descriptor: Z
+
+  private static java.lang.String allowedMessage;
+    descriptor: Ljava/lang/String;
+
+  private static boolean forgeCheck;
+    descriptor: Z
+
+  private static long run;
+    descriptor: J
+
+  technicianlp.reauth.VersionChecker();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #26                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void run();
+    descriptor: ()V
+    Code:
+         0: getstatic     #36                 // Field technicianlp/reauth/Main.log:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #38                 // String Looking for Updates
+         5: invokeinterface #44,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        10: invokestatic  #50                 // Method net/minecraftforge/common/ForgeModContainer.getConfig:()Lnet/minecraftforge/common/config/Configuration;
+        13: ldc           #52                 // String version_checking
+        15: ldc           #54                 // String Global
+        17: iconst_1
+        18: invokevirtual #60                 // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;Z)Lnet/minecraftforge/common/config/Property;
+        21: invokevirtual #66                 // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+        24: putstatic     #68                 // Field forgeCheck:Z
+        27: getstatic     #68                 // Field forgeCheck:Z
+        30: invokestatic  #50                 // Method net/minecraftforge/common/ForgeModContainer.getConfig:()Lnet/minecraftforge/common/config/Configuration;
+        33: ldc           #52                 // String version_checking
+        35: getstatic     #72                 // Field technicianlp/reauth/Main.meta:Lnet/minecraftforge/fml/common/ModMetadata;
+        38: getfield      #77                 // Field net/minecraftforge/fml/common/ModMetadata.modId:Ljava/lang/String;
+        41: iconst_1
+        42: invokevirtual #60                 // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;Z)Lnet/minecraftforge/common/config/Property;
+        45: invokevirtual #66                 // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+        48: iand
+        49: putstatic     #68                 // Field forgeCheck:Z
+        52: aconst_null
+        53: astore_1
+        54: new           #79                 // class java/net/URL
+        57: dup
+        58: ldc           #11                 // String https://raw.githubusercontent.com/TechnicianLP/ReAuth/master/version.json
+        60: invokespecial #81                 // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        63: invokevirtual #85                 // Method java/net/URL.openStream:()Ljava/io/InputStream;
+        66: astore_1
+        67: new           #87                 // class com/google/gson/JsonParser
+        70: dup
+        71: invokespecial #88                 // Method com/google/gson/JsonParser."<init>":()V
+        74: new           #90                 // class java/io/InputStreamReader
+        77: dup
+        78: aload_1
+        79: ldc           #92                 // String UTF-8
+        81: invokespecial #95                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+        84: invokevirtual #99                 // Method com/google/gson/JsonParser.parse:(Ljava/io/Reader;)Lcom/google/gson/JsonElement;
+        87: invokevirtual #105                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+        90: astore_2
+        91: aload_2
+        92: ldc           #14                 // String 1.12
+        94: invokevirtual #111                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+        97: ifeq          328
+       100: aload_2
+       101: ldc           #14                 // String 1.12
+       103: invokevirtual #114                // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+       106: astore_3
+       107: aload_3
+       108: ldc           #116                // String latest
+       110: invokevirtual #120                // Method com/google/gson/JsonObject.getAsJsonPrimitive:(Ljava/lang/String;)Lcom/google/gson/JsonPrimitive;
+       113: invokevirtual #126                // Method com/google/gson/JsonPrimitive.getAsString:()Ljava/lang/String;
+       116: astore        4
+       118: ldc           #128                // String §aUpdate Available!
+       120: putstatic     #130                // Field latestMessage:Ljava/lang/String;
+       123: aload_3
+       124: ldc           #132                // String latest-message
+       126: invokevirtual #111                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+       129: ifeq          168
+       132: new           #134                // class java/lang/StringBuilder
+       135: dup
+       136: invokespecial #135                // Method java/lang/StringBuilder."<init>":()V
+       139: getstatic     #130                // Field latestMessage:Ljava/lang/String;
+       142: invokevirtual #139                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       145: ldc           #141                // String  -
+       147: invokevirtual #139                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       150: aload_3
+       151: ldc           #132                // String latest-message
+       153: invokevirtual #120                // Method com/google/gson/JsonObject.getAsJsonPrimitive:(Ljava/lang/String;)Lcom/google/gson/JsonPrimitive;
+       156: invokevirtual #126                // Method com/google/gson/JsonPrimitive.getAsString:()Ljava/lang/String;
+       159: invokevirtual #139                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       162: invokevirtual #144                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       165: putstatic     #130                // Field latestMessage:Ljava/lang/String;
+       168: aconst_null
+       169: astore        5
+       171: aload_3
+       172: ldc           #150                // String allowed
+       174: invokevirtual #111                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+       177: ifeq          191
+       180: aload_3
+       181: ldc           #150                // String allowed
+       183: invokevirtual #120                // Method com/google/gson/JsonObject.getAsJsonPrimitive:(Ljava/lang/String;)Lcom/google/gson/JsonPrimitive;
+       186: invokevirtual #126                // Method com/google/gson/JsonPrimitive.getAsString:()Ljava/lang/String;
+       189: astore        5
+       191: ldc           #152                // String §4Critical Update Available!
+       193: putstatic     #154                // Field allowedMessage:Ljava/lang/String;
+       196: aload_3
+       197: ldc           #156                // String allowed-message
+       199: invokevirtual #111                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+       202: ifeq          241
+       205: new           #134                // class java/lang/StringBuilder
+       208: dup
+       209: invokespecial #135                // Method java/lang/StringBuilder."<init>":()V
+       212: getstatic     #154                // Field allowedMessage:Ljava/lang/String;
+       215: invokevirtual #139                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       218: ldc           #141                // String  -
+       220: invokevirtual #139                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       223: aload_3
+       224: ldc           #156                // String allowed-message
+       226: invokevirtual #120                // Method com/google/gson/JsonObject.getAsJsonPrimitive:(Ljava/lang/String;)Lcom/google/gson/JsonPrimitive;
+       229: invokevirtual #126                // Method com/google/gson/JsonPrimitive.getAsString:()Ljava/lang/String;
+       232: invokevirtual #139                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       235: invokevirtual #144                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       238: putstatic     #154                // Field allowedMessage:Ljava/lang/String;
+       241: new           #158                // class net/minecraftforge/fml/common/versioning/ComparableVersion
+       244: dup
+       245: getstatic     #72                 // Field technicianlp/reauth/Main.meta:Lnet/minecraftforge/fml/common/ModMetadata;
+       248: getfield      #161                // Field net/minecraftforge/fml/common/ModMetadata.version:Ljava/lang/String;
+       251: invokespecial #162                // Method net/minecraftforge/fml/common/versioning/ComparableVersion."<init>":(Ljava/lang/String;)V
+       254: astore        6
+       256: new           #158                // class net/minecraftforge/fml/common/versioning/ComparableVersion
+       259: dup
+       260: aload         4
+       262: invokespecial #162                // Method net/minecraftforge/fml/common/versioning/ComparableVersion."<init>":(Ljava/lang/String;)V
+       265: astore        7
+       267: aload         6
+       269: aload         7
+       271: invokevirtual #166                // Method net/minecraftforge/fml/common/versioning/ComparableVersion.compareTo:(Lnet/minecraftforge/fml/common/versioning/ComparableVersion;)I
+       274: iflt          281
+       277: iconst_1
+       278: goto          282
+       281: iconst_0
+       282: putstatic     #168                // Field isLatestVersion:Z
+       285: aload         5
+       287: ifnonnull     297
+       290: iconst_1
+       291: putstatic     #170                // Field isVersionAllowed:Z
+       294: goto          325
+       297: aload         5
+       299: invokestatic  #176                // Method net/minecraftforge/fml/common/versioning/VersionParser.parseRange:(Ljava/lang/String;)Lnet/minecraftforge/fml/common/versioning/VersionRange;
+       302: astore        8
+       304: aload         8
+       306: new           #178                // class net/minecraftforge/fml/common/versioning/DefaultArtifactVersion
+       309: dup
+       310: getstatic     #72                 // Field technicianlp/reauth/Main.meta:Lnet/minecraftforge/fml/common/ModMetadata;
+       313: getfield      #161                // Field net/minecraftforge/fml/common/ModMetadata.version:Ljava/lang/String;
+       316: invokespecial #179                // Method net/minecraftforge/fml/common/versioning/DefaultArtifactVersion."<init>":(Ljava/lang/String;)V
+       319: invokevirtual #185                // Method net/minecraftforge/fml/common/versioning/VersionRange.containsVersion:(Lnet/minecraftforge/fml/common/versioning/ArtifactVersion;)Z
+       322: putstatic     #170                // Field isVersionAllowed:Z
+       325: goto          338
+       328: getstatic     #36                 // Field technicianlp/reauth/Main.log:Lorg/apache/logging/log4j/Logger;
+       331: ldc           #187                // String Looking for Updates - Failed: Unknown Version: \"1.12\"
+       333: invokeinterface #190,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+       338: invokestatic  #196                // Method java/lang/System.currentTimeMillis:()J
+       341: putstatic     #198                // Field run:J
+       344: getstatic     #36                 // Field technicianlp/reauth/Main.log:Lorg/apache/logging/log4j/Logger;
+       347: ldc           #200                // String Looking for Updates - Finished
+       349: invokeinterface #44,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       354: aload_1
+       355: invokestatic  #206                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+       358: return
+       359: astore_2
+       360: getstatic     #36                 // Field technicianlp/reauth/Main.log:Lorg/apache/logging/log4j/Logger;
+       363: ldc           #208                // String Looking for Updates - Failed
+       365: aload_2
+       366: invokeinterface #211,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       371: aload_1
+       372: invokestatic  #206                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+       375: goto          387
+       378: astore        9
+       380: aload_1
+       381: invokestatic  #206                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+       384: aload         9
+       386: athrow
+       387: invokestatic  #196                // Method java/lang/System.currentTimeMillis:()J
+       390: ldc2_w        #214                // long 2700000l
+       393: lsub
+       394: putstatic     #198                // Field run:J
+       397: return
+      Exception table:
+         from    to  target type
+            54   354   359   Class java/lang/Exception
+            54   354   378   any
+           359   371   378   any
+           378   380   378   any
+
+  static boolean isLatestVersion();
+    descriptor: ()Z
+    Code:
+         0: getstatic     #168                // Field isLatestVersion:Z
+         3: ireturn
+
+  static boolean isVersionAllowed();
+    descriptor: ()Z
+    Code:
+         0: getstatic     #170                // Field isVersionAllowed:Z
+         3: ireturn
+
+  static java.lang.String getUpdateMessage();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: getstatic     #170                // Field isVersionAllowed:Z
+         3: ifne          10
+         6: getstatic     #154                // Field allowedMessage:Ljava/lang/String;
+         9: areturn
+        10: getstatic     #168                // Field isLatestVersion:Z
+        13: ifne          26
+        16: getstatic     #68                 // Field forgeCheck:Z
+        19: ifeq          26
+        22: getstatic     #130                // Field latestMessage:Ljava/lang/String;
+        25: areturn
+        26: aconst_null
+        27: areturn
+
+  static boolean shouldRun();
+    descriptor: ()Z
+    Code:
+         0: invokestatic  #196                // Method java/lang/System.currentTimeMillis:()J
+         3: getstatic     #198                // Field run:J
+         6: lsub
+         7: ldc2_w        #230                // long 3600000l
+        10: lcmp
+        11: ifle          18
+        14: iconst_1
+        15: goto          19
+        18: iconst_0
+        19: ireturn
+
+  static void update();
+    descriptor: ()V
+    Code:
+         0: new           #234                // class java/lang/Thread
+         3: dup
+         4: new           #2                  // class technicianlp/reauth/VersionChecker
+         7: dup
+         8: invokespecial #235                // Method "<init>":()V
+        11: ldc           #237                // String ReAuth-VersionChecker
+        13: invokespecial #240                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;Ljava/lang/String;)V
+        16: astore_0
+        17: aload_0
+        18: iconst_1
+        19: invokevirtual #244                // Method java/lang/Thread.setDaemon:(Z)V
+        22: aload_0
+        23: invokevirtual #247                // Method java/lang/Thread.start:()V
+        26: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: iconst_1
+         1: putstatic     #168                // Field isLatestVersion:Z
+         4: ldc           #128                // String §aUpdate Available!
+         6: putstatic     #130                // Field latestMessage:Ljava/lang/String;
+         9: iconst_1
+        10: putstatic     #170                // Field isVersionAllowed:Z
+        13: ldc           #152                // String §4Critical Update Available!
+        15: putstatic     #154                // Field allowedMessage:Ljava/lang/String;
+        18: iconst_1
+        19: putstatic     #68                 // Field forgeCheck:Z
+        22: lconst_0
+        23: putstatic     #198                // Field run:J
+        26: return
+}

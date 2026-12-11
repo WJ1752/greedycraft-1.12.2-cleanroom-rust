@@ -1,0 +1,285 @@
+Compiled from "Ambience.java"
+public class vazkii.ambience.Ambience {
+  public static final net.minecraft.creativetab.CreativeTabs AmbienceTab;
+    descriptor: Lnet/minecraft/creativetab/CreativeTabs;
+
+  public static final java.lang.String[] OBF_MC_MUSIC_TICKER;
+    descriptor: [Ljava/lang/String;
+
+  public static final java.lang.String[] OBF_MAP_BOSS_INFOS;
+    descriptor: [Ljava/lang/String;
+
+  public static vazkii.ambience.PlayerThread thread;
+    descriptor: Lvazkii/ambience/PlayerThread;
+
+  public static java.lang.Boolean attacked;
+    descriptor: Ljava/lang/Boolean;
+
+  public static java.lang.Boolean forcePlay;
+    descriptor: Ljava/lang/Boolean;
+
+  public static boolean playingJuckebox;
+    descriptor: Z
+
+  public static java.io.File ambienceDir;
+    descriptor: Ljava/io/File;
+
+  public static java.io.File resourcesDir;
+    descriptor: Ljava/io/File;
+
+  public static vazkii.ambience.World.Biomes.Area selectedArea;
+    descriptor: Lvazkii/ambience/World/Biomes/Area;
+
+  public static vazkii.ambience.World.Biomes.Area previewArea;
+    descriptor: Lvazkii/ambience/World/Biomes/Area;
+
+  public static int multiArea;
+    descriptor: I
+
+  public static int dimension;
+    descriptor: I
+
+  private static vazkii.ambience.Util.WorldData worldData;
+    descriptor: Lvazkii/ambience/Util/WorldData;
+
+  public static boolean sync;
+    descriptor: Z
+
+  public static boolean instantPlaying;
+    descriptor: Z
+
+  public static boolean overideBackMusicDimension;
+    descriptor: Z
+
+  public static boolean showUpdateNotification;
+    descriptor: Z
+
+  public static vazkii.ambience.AmbienceEventEvent ExternalEvent;
+    descriptor: Lvazkii/ambience/AmbienceEventEvent;
+
+  public static vazkii.ambience.Ambience instance;
+    descriptor: Lvazkii/ambience/Ambience;
+
+  public static vazkii.ambience.proxy.CommonProxy proxy;
+    descriptor: Lvazkii/ambience/proxy/CommonProxy;
+
+  public static vazkii.ambience.proxy.ClientProxy proxyClient;
+    descriptor: Lvazkii/ambience/proxy/ClientProxy;
+
+  public vazkii.ambience.Ambience();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #72                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static vazkii.ambience.Util.WorldData getWorldData();
+    descriptor: ()Lvazkii/ambience/Util/WorldData;
+    Code:
+         0: getstatic     #77                 // Field worldData:Lvazkii/ambience/Util/WorldData;
+         3: areturn
+
+  public static void setWorldData(vazkii.ambience.Util.WorldData);
+    descriptor: (Lvazkii/ambience/Util/WorldData;)V
+    Code:
+         0: aload_0
+         1: putstatic     #77                 // Field worldData:Lvazkii/ambience/Util/WorldData;
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: invokestatic  #87                 // Method vaskii/ambience/network4/NetworkHandler4.init:()V
+         3: getstatic     #91                 // Field vaskii/ambience/network4/NetworkHandler4.INSTANCE:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+         6: ldc           #93                 // class vaskii/ambience/network4/ClientHandler
+         8: ldc           #95                 // class vaskii/ambience/network4/MyMessage4
+        10: iconst_2
+        11: getstatic     #99                 // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        14: invokevirtual #105                // Method net/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper.registerMessage:(Ljava/lang/Class;Ljava/lang/Class;ILnet/minecraftforge/fml/relauncher/Side;)V
+        17: invokestatic  #108                // Method vaskii/ambience/network4/OcarinaNetworkHandler.init:()V
+        20: getstatic     #113                // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+        23: aload_0
+        24: new           #115                // class vaskii/ambience/GUI/GuiHandler
+        27: dup
+        28: invokespecial #116                // Method vaskii/ambience/GUI/GuiHandler."<init>":()V
+        31: invokevirtual #120                // Method net/minecraftforge/fml/common/network/NetworkRegistry.registerGuiHandler:(Ljava/lang/Object;Lnet/minecraftforge/fml/common/network/IGuiHandler;)V
+        34: getstatic     #122                // Field proxy:Lvazkii/ambience/proxy/CommonProxy;
+        37: aload_1
+        38: invokevirtual #126                // Method vazkii/ambience/proxy/CommonProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        41: getstatic     #122                // Field proxy:Lvazkii/ambience/proxy/CommonProxy;
+        44: pop
+        45: invokestatic  #129                // Method vazkii/ambience/proxy/CommonProxy.registerTileEntities:()V
+        48: aload_1
+        49: invokevirtual #135                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSuggestedConfigurationFile:()Ljava/io/File;
+        52: invokevirtual #140                // Method java/io/File.getParentFile:()Ljava/io/File;
+        55: astore_2
+        56: new           #137                // class java/io/File
+        59: dup
+        60: aload_2
+        61: invokevirtual #140                // Method java/io/File.getParentFile:()Ljava/io/File;
+        64: ldc           #142                // String ambience_music
+        66: invokespecial #145                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        69: putstatic     #147                // Field ambienceDir:Ljava/io/File;
+        72: getstatic     #147                // Field ambienceDir:Ljava/io/File;
+        75: invokevirtual #151                // Method java/io/File.exists:()Z
+        78: ifne          88
+        81: getstatic     #147                // Field ambienceDir:Ljava/io/File;
+        84: invokevirtual #154                // Method java/io/File.mkdir:()Z
+        87: pop
+        88: new           #137                // class java/io/File
+        91: dup
+        92: aload_2
+        93: invokevirtual #140                // Method java/io/File.getParentFile:()Ljava/io/File;
+        96: ldc           #156                // String resourcepacks\\AmbienceSounds\\assets\\ambience
+        98: invokespecial #145                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       101: putstatic     #158                // Field resourcesDir:Ljava/io/File;
+       104: invokestatic  #163                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+       107: invokevirtual #167                // Method net/minecraftforge/fml/common/FMLCommonHandler.getEffectiveSide:()Lnet/minecraftforge/fml/relauncher/Side;
+       110: invokevirtual #170                // Method net/minecraftforge/fml/relauncher/Side.isServer:()Z
+       113: ifeq          117
+       116: return
+       117: new           #172                // class vazkii/ambience/Util/Handlers/EventHandlers
+       120: dup
+       121: aload_0
+       122: invokespecial #175                // Method vazkii/ambience/Util/Handlers/EventHandlers."<init>":(Lvazkii/ambience/Ambience;)V
+       125: astore_3
+       126: invokestatic  #163                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+       129: invokevirtual #179                // Method net/minecraftforge/fml/common/FMLCommonHandler.bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       132: aload_3
+       133: invokevirtual #185                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       136: getstatic     #191                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       139: aload_3
+       140: invokevirtual #185                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       143: invokestatic  #163                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+       146: invokevirtual #179                // Method net/minecraftforge/fml/common/FMLCommonHandler.bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       149: aload_0
+       150: invokevirtual #185                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       153: getstatic     #191                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       156: aload_0
+       157: invokevirtual #185                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       160: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: invokestatic  #163                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+         3: invokevirtual #179                // Method net/minecraftforge/fml/common/FMLCommonHandler.bus:()Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         6: new           #199                // class vazkii/ambience/Util/Handlers/EventHandlerServer
+         9: dup
+        10: invokespecial #200                // Method vazkii/ambience/Util/Handlers/EventHandlerServer."<init>":()V
+        13: invokevirtual #185                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        16: invokestatic  #163                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+        19: invokevirtual #167                // Method net/minecraftforge/fml/common/FMLCommonHandler.getEffectiveSide:()Lnet/minecraftforge/fml/relauncher/Side;
+        22: invokevirtual #170                // Method net/minecraftforge/fml/relauncher/Side.isServer:()Z
+        25: ifeq          29
+        28: return
+        29: getstatic     #147                // Field ambienceDir:Ljava/io/File;
+        32: invokestatic  #206                // Method vazkii/ambience/SongLoader.loadFrom:(Ljava/io/File;)V
+        35: getstatic     #209                // Field vazkii/ambience/SongLoader.enabled:Z
+        38: ifeq          51
+        41: new           #211                // class vazkii/ambience/PlayerThread
+        44: dup
+        45: invokespecial #212                // Method vazkii/ambience/PlayerThread."<init>":()V
+        48: putstatic     #214                // Field thread:Lvazkii/ambience/PlayerThread;
+        51: getstatic     #122                // Field proxy:Lvazkii/ambience/proxy/CommonProxy;
+        54: aload_1
+        55: invokevirtual #216                // Method vazkii/ambience/proxy/CommonProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+        58: invokestatic  #222                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        61: astore_2
+        62: new           #224                // class vazkii/ambience/NilMusicTicker
+        65: dup
+        66: aload_2
+        67: invokespecial #227                // Method vazkii/ambience/NilMusicTicker."<init>":(Lnet/minecraft/client/Minecraft;)V
+        70: astore_3
+        71: ldc           #218                // class net/minecraft/client/Minecraft
+        73: aload_2
+        74: aload_3
+        75: getstatic     #229                // Field OBF_MC_MUSIC_TICKER:[Ljava/lang/String;
+        78: invokestatic  #235                // Method net/minecraftforge/fml/relauncher/ReflectionHelper.setPrivateValue:(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)V
+        81: return
+
+  public void initServer(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: aload_1
+         1: invokestatic  #247                // Method vazkii/ambience/Util/Handlers/RegistryHandler.serverRegistries:(Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+         4: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #251                // class vaskii/ambience/tabs/AmbienceTab
+         3: dup
+         4: ldc           #252                // String AmbienceTab
+         6: invokespecial #255                // Method vaskii/ambience/tabs/AmbienceTab."<init>":(Ljava/lang/String;)V
+         9: putstatic     #257                // Field AmbienceTab:Lnet/minecraft/creativetab/CreativeTabs;
+        12: iconst_3
+        13: anewarray     #259                // class java/lang/String
+        16: dup
+        17: iconst_0
+        18: ldc_w         #261                // String aM
+        21: aastore
+        22: dup
+        23: iconst_1
+        24: ldc_w         #263                // String field_147126_aw
+        27: aastore
+        28: dup
+        29: iconst_2
+        30: ldc_w         #265                // String mcMusicTicker
+        33: aastore
+        34: putstatic     #229                // Field OBF_MC_MUSIC_TICKER:[Ljava/lang/String;
+        37: iconst_3
+        38: anewarray     #259                // class java/lang/String
+        41: dup
+        42: iconst_0
+        43: ldc_w         #267                // String g
+        46: aastore
+        47: dup
+        48: iconst_1
+        49: ldc_w         #269                // String field_184060_g
+        52: aastore
+        53: dup
+        54: iconst_2
+        55: ldc_w         #271                // String mapBossInfos
+        58: aastore
+        59: putstatic     #273                // Field OBF_MAP_BOSS_INFOS:[Ljava/lang/String;
+        62: iconst_0
+        63: invokestatic  #279                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        66: putstatic     #281                // Field attacked:Ljava/lang/Boolean;
+        69: iconst_0
+        70: invokestatic  #279                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        73: putstatic     #283                // Field forcePlay:Ljava/lang/Boolean;
+        76: iconst_0
+        77: putstatic     #285                // Field playingJuckebox:Z
+        80: new           #287                // class vazkii/ambience/World/Biomes/Area
+        83: dup
+        84: ldc_w         #289                // String Area1
+        87: invokespecial #290                // Method vazkii/ambience/World/Biomes/Area."<init>":(Ljava/lang/String;)V
+        90: putstatic     #292                // Field selectedArea:Lvazkii/ambience/World/Biomes/Area;
+        93: new           #287                // class vazkii/ambience/World/Biomes/Area
+        96: dup
+        97: ldc_w         #289                // String Area1
+       100: invokespecial #290                // Method vazkii/ambience/World/Biomes/Area."<init>":(Ljava/lang/String;)V
+       103: putstatic     #294                // Field previewArea:Lvazkii/ambience/World/Biomes/Area;
+       106: iconst_0
+       107: putstatic     #296                // Field multiArea:I
+       110: sipush        -25412
+       113: putstatic     #298                // Field dimension:I
+       116: new           #300                // class vazkii/ambience/Util/WorldData
+       119: dup
+       120: invokespecial #301                // Method vazkii/ambience/Util/WorldData."<init>":()V
+       123: putstatic     #77                 // Field worldData:Lvazkii/ambience/Util/WorldData;
+       126: iconst_0
+       127: putstatic     #303                // Field sync:Z
+       130: iconst_0
+       131: putstatic     #305                // Field instantPlaying:Z
+       134: iconst_0
+       135: putstatic     #307                // Field overideBackMusicDimension:Z
+       138: iconst_0
+       139: putstatic     #309                // Field showUpdateNotification:Z
+       142: new           #311                // class vazkii/ambience/AmbienceEventEvent
+       145: dup
+       146: invokespecial #312                // Method vazkii/ambience/AmbienceEventEvent."<init>":()V
+       149: putstatic     #314                // Field ExternalEvent:Lvazkii/ambience/AmbienceEventEvent;
+       152: return
+}

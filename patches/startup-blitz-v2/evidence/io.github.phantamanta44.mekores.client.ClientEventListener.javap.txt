@@ -1,0 +1,122 @@
+Compiled from "ClientEventListener.java"
+public class io.github.phantamanta44.mekores.client.ClientEventListener {
+  private static io.github.phantamanta44.mekores.client.CachedAtlas cachedAtlas;
+
+  public io.github.phantamanta44.mekores.client.ClientEventListener();
+    Code:
+         0: aload_0
+         1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void onTextureStitch(net.minecraftforge.client.event.TextureStitchEvent$Post);
+    Code:
+         0: getstatic     #30                 // Field io/github/phantamanta44/mekores/MekOres.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #32                 // String Texture stitch event caught.
+         5: invokeinterface #38,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        10: aload_1
+        11: invokevirtual #42                 // Method net/minecraftforge/client/event/TextureStitchEvent$Post.getMap:()Lnet/minecraft/client/renderer/texture/TextureMap;
+        14: invokevirtual #48                 // Method net/minecraft/client/renderer/texture/TextureMap.func_110552_b:()I
+        17: invokestatic  #54                 // Method net/minecraft/client/renderer/GlStateManager.func_179144_i:(I)V
+        20: sipush        3553
+        23: iconst_0
+        24: sipush        4096
+        27: invokestatic  #60                 // Method org/lwjgl/opengl/GL11.glGetTexLevelParameteri:(III)I
+        30: istore_2
+        31: sipush        3553
+        34: iconst_0
+        35: sipush        4097
+        38: invokestatic  #60                 // Method org/lwjgl/opengl/GL11.glGetTexLevelParameteri:(III)I
+        41: istore_3
+        42: iload_2
+        43: bipush        16
+        45: if_icmple     137
+        48: iload_3
+        49: bipush        16
+        51: if_icmple     137
+        54: getstatic     #30                 // Field io/github/phantamanta44/mekores/MekOres.LOGGER:Lorg/apache/logging/log4j/Logger;
+        57: ldc           #62                 // String Caching {}x{} texture atlas...
+        59: iload_2
+        60: invokestatic  #68                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        63: iload_3
+        64: invokestatic  #68                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        67: invokeinterface #71,  4           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        72: iconst_4
+        73: iload_2
+        74: imul
+        75: iload_3
+        76: imul
+        77: invokestatic  #77                 // Method java/nio/ByteBuffer.allocateDirect:(I)Ljava/nio/ByteBuffer;
+        80: invokevirtual #81                 // Method java/nio/ByteBuffer.asIntBuffer:()Ljava/nio/IntBuffer;
+        83: astore        4
+        85: sipush        3553
+        88: iconst_0
+        89: ldc           #82                 // int 32993
+        91: ldc           #83                 // int 33639
+        93: aload         4
+        95: invokestatic  #87                 // Method org/lwjgl/opengl/GL11.glGetTexImage:(IIIILjava/nio/IntBuffer;)V
+        98: new           #89                 // class io/github/phantamanta44/mekores/client/CachedAtlas
+       101: dup
+       102: aload         4
+       104: invokevirtual #94                 // Method java/nio/IntBuffer.remaining:()I
+       107: newarray       int
+       109: iload_2
+       110: invokespecial #97                 // Method io/github/phantamanta44/mekores/client/CachedAtlas."<init>":([II)V
+       113: putstatic     #99                 // Field cachedAtlas:Lio/github/phantamanta44/mekores/client/CachedAtlas;
+       116: aload         4
+       118: getstatic     #99                 // Field cachedAtlas:Lio/github/phantamanta44/mekores/client/CachedAtlas;
+       121: getfield      #103                // Field io/github/phantamanta44/mekores/client/CachedAtlas.data:[I
+       124: invokevirtual #107                // Method java/nio/IntBuffer.get:([I)Ljava/nio/IntBuffer;
+       127: pop
+       128: getstatic     #111                // Field io/github/phantamanta44/mekores/MekOres.PROXY:Lio/github/phantamanta44/mekores/CommonProxy;
+       131: invokevirtual #116                // Method io/github/phantamanta44/mekores/CommonProxy.cacheOreColours:()V
+       134: goto          155
+       137: getstatic     #30                 // Field io/github/phantamanta44/mekores/MekOres.LOGGER:Lorg/apache/logging/log4j/Logger;
+       140: ldc           #118                // String Ignoring {}x{} atlas stitch event.
+       142: iload_2
+       143: invokestatic  #68                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       146: iload_3
+       147: invokestatic  #68                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       150: invokeinterface #71,  4           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       155: goto          170
+       158: astore_2
+       159: getstatic     #30                 // Field io/github/phantamanta44/mekores/MekOres.LOGGER:Lorg/apache/logging/log4j/Logger;
+       162: ldc           #120                // String Failed to cache texture atlas!
+       164: aload_2
+       165: invokeinterface #124,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       170: return
+      Exception table:
+         from    to  target type
+            10   155   158   Class java/lang/Exception
+
+  public void onGuiOpen(net.minecraftforge.client.event.GuiOpenEvent);
+    Code:
+         0: aload_1
+         1: invokevirtual #141                // Method net/minecraftforge/client/event/GuiOpenEvent.getGui:()Lnet/minecraft/client/gui/GuiScreen;
+         4: instanceof    #143                // class net/minecraft/client/gui/GuiMainMenu
+         7: ifeq          16
+        10: getstatic     #111                // Field io/github/phantamanta44/mekores/MekOres.PROXY:Lio/github/phantamanta44/mekores/CommonProxy;
+        13: invokevirtual #146                // Method io/github/phantamanta44/mekores/CommonProxy.gameInit:()V
+        16: return
+
+  public static io.github.phantamanta44.mekores.client.CachedAtlas getAndEvictCachedAtlas();
+    Code:
+         0: getstatic     #99                 // Field cachedAtlas:Lio/github/phantamanta44/mekores/client/CachedAtlas;
+         3: ifnull        10
+         6: iconst_1
+         7: goto          11
+        10: iconst_0
+        11: ldc           #151                // String No texture atlas is cached!
+        13: invokestatic  #157                // Method com/google/common/base/Preconditions.checkState:(ZLjava/lang/Object;)V
+        16: getstatic     #99                 // Field cachedAtlas:Lio/github/phantamanta44/mekores/client/CachedAtlas;
+        19: astore_0
+        20: aconst_null
+        21: putstatic     #99                 // Field cachedAtlas:Lio/github/phantamanta44/mekores/client/CachedAtlas;
+        24: aload_0
+        25: areturn
+
+  static {};
+    Code:
+         0: aconst_null
+         1: putstatic     #99                 // Field cachedAtlas:Lio/github/phantamanta44/mekores/client/CachedAtlas;
+         4: return
+}

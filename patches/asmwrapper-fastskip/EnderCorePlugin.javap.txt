@@ -1,0 +1,380 @@
+Compiled from "EnderCorePlugin.java"
+public class com.enderio.core.common.transform.EnderCorePlugin implements net.minecraftforge.fml.relauncher.IFMLLoadingPlugin {
+  static final org.apache.logging.log4j.Logger mainLogger;
+
+  static final org.apache.logging.log4j.Logger mixinLogger;
+
+  public static boolean runtimeDeobfEnabled;
+
+  private static com.enderio.core.common.transform.EnderCorePlugin instance;
+
+  java.util.Set<com.enderio.core.common.transform.EnderCorePlugin$MixinData> mixins;
+
+  public com.enderio.core.common.transform.EnderCorePlugin();
+    Code:
+         0: aload_0
+         1: invokespecial #45                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #47                 // class java/util/LinkedHashSet
+         8: dup
+         9: invokespecial #48                 // Method java/util/LinkedHashSet."<init>":()V
+        12: putfield      #50                 // Field mixins:Ljava/util/Set;
+        15: getstatic     #52                 // Field instance:Lcom/enderio/core/common/transform/EnderCorePlugin;
+        18: ifnull        31
+        21: new           #54                 // class java/lang/IllegalStateException
+        24: dup
+        25: ldc           #56                 // String EnderCorePlugin was instantiated twice?
+        27: invokespecial #59                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        30: athrow
+        31: aload_0
+        32: putstatic     #52                 // Field instance:Lcom/enderio/core/common/transform/EnderCorePlugin;
+        35: return
+
+  public static com.enderio.core.common.transform.EnderCorePlugin instance();
+    Code:
+         0: getstatic     #52                 // Field instance:Lcom/enderio/core/common/transform/EnderCorePlugin;
+         3: astore_0
+         4: aload_0
+         5: ifnonnull     18
+         8: new           #54                 // class java/lang/IllegalStateException
+        11: dup
+        12: ldc           #64                 // String EnderCorePlugin accessed too early!
+        14: invokespecial #59                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        17: athrow
+        18: aload_0
+        19: areturn
+
+  public void loadMixinSources(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #71                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+         5: invokevirtual #77                 // Method java/lang/Class.getPackage:()Ljava/lang/Package;
+         8: invokevirtual #80                 // Method loadMixinSources:(Ljava/lang/Package;)V
+        11: return
+
+  public void loadMixinSources(java.lang.Package);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #88                 // Method java/lang/Package.getName:()Ljava/lang/String;
+         5: invokevirtual #90                 // Method loadMixinSources:(Ljava/lang/String;)V
+         8: return
+
+  public void loadMixinSources(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #96                 // Method findAnnotationMixins:(Ljava/lang/String;)Ljava/util/List;
+         5: astore_2
+         6: aload_2
+         7: aload_0
+         8: getfield      #50                 // Field mixins:Ljava/util/Set;
+        11: dup
+        12: invokevirtual #71                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        15: pop
+        16: invokedynamic #117,  0            // InvokeDynamic #0:accept:(Ljava/util/Set;)Ljava/util/function/Consumer;
+        21: invokeinterface #123,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        26: aload_2
+        27: invokedynamic #130,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+        32: invokeinterface #123,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        37: aload_2
+        38: invokedynamic #135,  0            // InvokeDynamic #2:accept:()Ljava/util/function/Consumer;
+        43: invokeinterface #123,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        48: return
+
+  private java.util.List<com.enderio.core.common.transform.EnderCorePlugin$MixinData> findAnnotationMixins(java.lang.String);
+    Code:
+         0: new           #144                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #145                // Method java/util/ArrayList."<init>":()V
+         7: astore_2
+         8: ldc           #147                // class net/minecraftforge/fml/common/Loader
+        10: ldc           #149                // String discoverer
+        12: invokevirtual #153                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+        15: astore_3
+        16: aload_3
+        17: iconst_1
+        18: invokevirtual #159                // Method java/lang/reflect/Field.setAccessible:(Z)V
+        21: aload_3
+        22: invokestatic  #162                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+        25: invokevirtual #166                // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        28: checkcast     #168                // class net/minecraftforge/fml/common/discovery/ModDiscoverer
+        31: astore        4
+        33: aload         4
+        35: invokevirtual #172                // Method net/minecraftforge/fml/common/discovery/ModDiscoverer.getASMTable:()Lnet/minecraftforge/fml/common/discovery/ASMDataTable;
+        38: astore        5
+        40: new           #174                // class java/util/HashSet
+        43: dup
+        44: invokespecial #175                // Method java/util/HashSet."<init>":()V
+        47: astore        6
+        49: aload         6
+        51: aload         5
+        53: ldc           #177                // class com/enderio/core/common/mixin/SimpleMixin
+        55: invokevirtual #178                // Method java/lang/Class.getName:()Ljava/lang/String;
+        58: invokevirtual #182                // Method net/minecraftforge/fml/common/discovery/ASMDataTable.getAll:(Ljava/lang/String;)Ljava/util/Set;
+        61: invokeinterface #186,  2          // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+        66: pop
+        67: aload         6
+        69: aload         5
+        71: ldc           #188                // class com/enderio/core/common/transform/SimpleMixin
+        73: invokevirtual #178                // Method java/lang/Class.getName:()Ljava/lang/String;
+        76: invokevirtual #182                // Method net/minecraftforge/fml/common/discovery/ASMDataTable.getAll:(Ljava/lang/String;)Ljava/util/Set;
+        79: invokeinterface #186,  2          // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+        84: pop
+        85: aload         6
+        87: invokeinterface #192,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        92: astore        7
+        94: aload         7
+        96: invokeinterface #200,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       101: ifeq          280
+       104: aload         7
+       106: invokeinterface #204,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       111: checkcast     #17                 // class net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData
+       114: astore        8
+       116: aload         8
+       118: invokevirtual #207                // Method net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData.getClassName:()Ljava/lang/String;
+       121: aload_1
+       122: invokevirtual #211                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       125: ifne          131
+       128: goto          94
+       131: getstatic     #213                // Field mixinLogger:Lorg/apache/logging/log4j/Logger;
+       134: ldc           #215                // String Found annotation mixin: {}
+       136: aload         8
+       138: invokevirtual #207                // Method net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData.getClassName:()Ljava/lang/String;
+       141: invokeinterface #221,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+       146: aload         8
+       148: invokevirtual #225                // Method net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData.getAnnotationInfo:()Ljava/util/Map;
+       151: ldc           #227                // String dependencies
+       153: invokeinterface #230,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       158: checkcast     #119                // class java/util/List
+       161: invokestatic  #236                // Method java/util/Collections.emptyList:()Ljava/util/List;
+       164: invokestatic  #242                // Method com/google/common/base/MoreObjects.firstNonNull:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       167: checkcast     #119                // class java/util/List
+       170: astore        9
+       172: aload         9
+       174: invokeinterface #246,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       179: invokedynamic #256,  0            // InvokeDynamic #3:test:()Ljava/util/function/Predicate;
+       184: invokeinterface #261,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       189: invokestatic  #267                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+       192: invokeinterface #271,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       197: checkcast     #119                // class java/util/List
+       200: astore        10
+       202: aload         10
+       204: invokeinterface #275,  1          // InterfaceMethod java/util/List.size:()I
+       209: ifne          264
+       212: aload_2
+       213: new           #14                 // class com/enderio/core/common/transform/EnderCorePlugin$MixinData
+       216: dup
+       217: aload         8
+       219: invokevirtual #207                // Method net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData.getClassName:()Ljava/lang/String;
+       222: aload         8
+       224: invokevirtual #225                // Method net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData.getAnnotationInfo:()Ljava/util/Map;
+       227: ldc_w         #276                // String value
+       230: invokeinterface #230,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       235: checkcast     #278                // class org/objectweb/asm/Type
+       238: invokevirtual #279                // Method org/objectweb/asm/Type.getClassName:()Ljava/lang/String;
+       241: invokespecial #282                // Method com/enderio/core/common/transform/EnderCorePlugin$MixinData."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       244: invokeinterface #283,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       249: pop
+       250: getstatic     #213                // Field mixinLogger:Lorg/apache/logging/log4j/Logger;
+       253: ldc_w         #285                // String Registered mixin.
+       256: invokeinterface #287,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       261: goto          277
+       264: getstatic     #213                // Field mixinLogger:Lorg/apache/logging/log4j/Logger;
+       267: ldc_w         #289                // String Skipping mixin due to missing dependencies: {}
+       270: aload         10
+       272: invokeinterface #221,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+       277: goto          94
+       280: goto          288
+       283: astore_3
+       284: aload_3
+       285: invokevirtual #292                // Method java/lang/Exception.printStackTrace:()V
+       288: aload_2
+       289: areturn
+      Exception table:
+         from    to  target type
+             8   280   283   Class java/lang/Exception
+
+  public java.lang.String[] getASMTransformerClass();
+    Code:
+         0: iconst_2
+         1: anewarray     #194                // class java/lang/String
+         4: dup
+         5: iconst_0
+         6: ldc_w         #310                // String com.enderio.core.common.transform.EnderCoreTransformer
+         9: aastore
+        10: dup
+        11: iconst_1
+        12: ldc_w         #312                // String com.enderio.core.common.transform.SimpleMixinPatcher
+        15: aastore
+        16: areturn
+
+  public java.lang.String getModContainerClass();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public java.lang.String getSetupClass();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public void injectData(java.util.Map<java.lang.String, java.lang.Object>);
+    Code:
+         0: aload_1
+         1: ldc_w         #318                // String runtimeDeobfuscationEnabled
+         4: invokeinterface #230,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: checkcast     #320                // class java/lang/Boolean
+        12: invokevirtual #323                // Method java/lang/Boolean.booleanValue:()Z
+        15: putstatic     #325                // Field runtimeDeobfEnabled:Z
+        18: return
+
+  public java.lang.String getAccessTransformerClass();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  private static boolean lambda$findAnnotationMixins$2(java.lang.String);
+    Code:
+         0: aload_0
+         1: invokestatic  #331                // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+         4: ifne          21
+         7: getstatic     #337                // Field net/minecraftforge/fml/common/ModAPIManager.INSTANCE:Lnet/minecraftforge/fml/common/ModAPIManager;
+        10: aload_0
+        11: invokevirtual #340                // Method net/minecraftforge/fml/common/ModAPIManager.hasAPI:(Ljava/lang/String;)Z
+        14: ifne          21
+        17: iconst_1
+        18: goto          22
+        21: iconst_0
+        22: ireturn
+
+  private static void lambda$loadMixinSources$1(com.enderio.core.common.transform.EnderCorePlugin$MixinData);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #344                // Field com/enderio/core/common/transform/EnderCorePlugin$MixinData.target:Ljava/lang/String;
+         5: invokevirtual #347                // Method com/enderio/core/common/transform/EnderCorePlugin$MixinData.initialize:(Ljava/lang/String;)V
+         8: return
+
+  private static void lambda$loadMixinSources$0(com.enderio.core.common.transform.EnderCorePlugin$MixinData);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #351                // Field com/enderio/core/common/transform/EnderCorePlugin$MixinData.source:Ljava/lang/String;
+         5: invokevirtual #347                // Method com/enderio/core/common/transform/EnderCorePlugin$MixinData.initialize:(Ljava/lang/String;)V
+         8: return
+
+  static {};
+    Code:
+         0: ldc_w         #354                // String EnderCore ASM
+         3: invokestatic  #360                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         6: putstatic     #362                // Field mainLogger:Lorg/apache/logging/log4j/Logger;
+         9: ldc_w         #364                // String EnderCore Mixins
+        12: invokestatic  #360                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+        15: putstatic     #213                // Field mixinLogger:Lorg/apache/logging/log4j/Logger;
+        18: iconst_0
+        19: putstatic     #325                // Field runtimeDeobfEnabled:Z
+        22: return
+}
+Compiled from "EnderCorePlugin.java"
+class com.enderio.core.common.transform.EnderCorePlugin$MixinData {
+  public final java.lang.String source;
+
+  public final java.lang.String target;
+
+  com.enderio.core.common.transform.EnderCorePlugin$MixinData(java.lang.String, java.lang.String);
+    Code:
+         0: aload_0
+         1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #18                 // Field source:Ljava/lang/String;
+         9: aload_0
+        10: aload_2
+        11: putfield      #20                 // Field target:Ljava/lang/String;
+        14: return
+
+  void initialize(java.lang.String);
+    Code:
+         0: aload_1
+         1: invokestatic  #32                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+         4: astore_2
+         5: aload_2
+         6: invokevirtual #36                 // Method java/lang/Class.getName:()Ljava/lang/String;
+         9: pop
+        10: goto          23
+        13: astore_2
+        14: new           #38                 // class java/lang/RuntimeException
+        17: dup
+        18: aload_2
+        19: invokespecial #41                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        22: athrow
+        23: return
+      Exception table:
+         from    to  target type
+             0    10    13   Class java/lang/ClassNotFoundException
+
+  public int hashCode();
+    Code:
+         0: bipush        31
+         2: istore_1
+         3: iconst_1
+         4: istore_2
+         5: bipush        31
+         7: iload_2
+         8: imul
+         9: aload_0
+        10: getfield      #18                 // Field source:Ljava/lang/String;
+        13: invokevirtual #53                 // Method java/lang/String.hashCode:()I
+        16: iadd
+        17: istore_2
+        18: bipush        31
+        20: iload_2
+        21: imul
+        22: aload_0
+        23: getfield      #20                 // Field target:Ljava/lang/String;
+        26: invokevirtual #53                 // Method java/lang/String.hashCode:()I
+        29: iadd
+        30: istore_2
+        31: iload_2
+        32: ireturn
+
+  public boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: if_acmpne     7
+         5: iconst_1
+         6: ireturn
+         7: aload_1
+         8: ifnonnull     13
+        11: iconst_0
+        12: ireturn
+        13: aload_0
+        14: invokevirtual #62                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        17: aload_1
+        18: invokevirtual #62                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        21: if_acmpeq     26
+        24: iconst_0
+        25: ireturn
+        26: aload_1
+        27: checkcast     #2                  // class com/enderio/core/common/transform/EnderCorePlugin$MixinData
+        30: astore_2
+        31: aload_0
+        32: getfield      #18                 // Field source:Ljava/lang/String;
+        35: aload_2
+        36: getfield      #18                 // Field source:Ljava/lang/String;
+        39: invokevirtual #64                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        42: ifeq          63
+        45: aload_0
+        46: getfield      #20                 // Field target:Ljava/lang/String;
+        49: aload_2
+        50: getfield      #20                 // Field target:Ljava/lang/String;
+        53: invokevirtual #64                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        56: ifeq          63
+        59: iconst_1
+        60: goto          64
+        63: iconst_0
+        64: ireturn
+}

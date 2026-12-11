@@ -1,0 +1,66 @@
+Compiled from "TextureUtil.java"
+public class team.cqr.cqrepoured.customtextures.TextureUtil {
+  public team.cqr.cqrepoured.customtextures.TextureUtil();
+    Code:
+         0: aload_0
+         1: invokespecial #9                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static boolean loadTextureInternal(java.io.File, net.minecraft.util.ResourceLocation);
+    Code:
+         0: aload_0
+         1: ifnull        23
+         4: aload_0
+         5: invokevirtual #25                 // Method java/io/File.exists:()Z
+         8: ifeq          23
+        11: aload_1
+        12: ifnull        23
+        15: aload_1
+        16: aload_0
+        17: invokestatic  #31                 // Method team/cqr/cqrepoured/customtextures/CTResourcepack.add:(Lnet/minecraft/util/ResourceLocation;Ljava/io/File;)V
+        20: iconst_1
+        21: ireturn
+        22: astore_2
+        23: iconst_0
+        24: ireturn
+      Exception table:
+         from    to  target type
+            15    21    22   Class java/lang/Exception
+
+  public static boolean unloadTexture(net.minecraft.util.ResourceLocation);
+    Code:
+         0: aload_0
+         1: invokestatic  #41                 // Method team/cqr/cqrepoured/customtextures/CTResourcepack.remove:(Lnet/minecraft/util/ResourceLocation;)V
+         4: iconst_1
+         5: ireturn
+         6: astore_1
+         7: iconst_0
+         8: ireturn
+      Exception table:
+         from    to  target type
+             0     5     6   Class java/lang/Exception
+
+  public static void reloadResourcepacks();
+    Code:
+         0: invokestatic  #46                 // Method team/cqr/cqrepoured/customtextures/CTResourcepack.loadAllTextures:()V
+         3: invokestatic  #52                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         6: invokevirtual #56                 // Method net/minecraft/client/Minecraft.func_110442_L:()Lnet/minecraft/client/resources/IResourceManager;
+         9: astore_0
+        10: aload_0
+        11: instanceof    #58                 // class net/minecraft/client/resources/SimpleReloadableResourceManager
+        14: ifeq          30
+        17: aload_0
+        18: checkcast     #58                 // class net/minecraft/client/resources/SimpleReloadableResourceManager
+        21: invokestatic  #62                 // Method team/cqr/cqrepoured/customtextures/CTResourcepack.getInstance:()Lteam/cqr/cqrepoured/customtextures/CTResourcepack;
+        24: invokevirtual #66                 // Method net/minecraft/client/resources/SimpleReloadableResourceManager.func_110545_a:(Lnet/minecraft/client/resources/IResourcePack;)V
+        27: goto          46
+        30: invokestatic  #74                 // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+        33: iconst_1
+        34: anewarray     #76                 // class net/minecraftforge/client/resource/IResourceType
+        37: dup
+        38: iconst_0
+        39: getstatic     #82                 // Field net/minecraftforge/client/resource/VanillaResourceType.TEXTURES:Lnet/minecraftforge/client/resource/VanillaResourceType;
+        42: aastore
+        43: invokevirtual #86                 // Method net/minecraftforge/fml/client/FMLClientHandler.refreshResources:([Lnet/minecraftforge/client/resource/IResourceType;)V
+        46: return
+}

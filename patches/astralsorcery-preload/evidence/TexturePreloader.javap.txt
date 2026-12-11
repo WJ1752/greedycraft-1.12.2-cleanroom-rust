@@ -1,0 +1,403 @@
+Compiled from "TexturePreloader.java"
+public class hellfirepvp.astralsorcery.client.util.TexturePreloader {
+  public hellfirepvp.astralsorcery.client.util.TexturePreloader();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void doPreloadRoutine();
+    descriptor: ()V
+    Code:
+       0: getstatic     #23                 // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+       3: ldc           #25                 // String [AssetLibrary] Preload mandatory textures
+       5: invokeinterface #31,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      10: invokestatic  #34                 // Method preloadMandatoryTextures:()V
+      13: getstatic     #40                 // Field hellfirepvp/astralsorcery/common/data/config/Config.clientPreloadTextures:Z
+      16: ifeq          88
+      19: invokestatic  #46                 // Method java/lang/System.currentTimeMillis:()J
+      22: lstore_0
+      23: getstatic     #23                 // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+      26: ldc           #48                 // String [AssetLibrary] Preload textures
+      28: invokeinterface #31,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      33: invokestatic  #51                 // Method preloadTextures:()V
+      36: getstatic     #23                 // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+      39: ldc           #53                 // String [AssetLibrary] Initializing sprite library
+      41: invokeinterface #31,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      46: invokestatic  #58                 // Method hellfirepvp/astralsorcery/client/util/SpriteLibrary.init:()V
+      49: getstatic     #23                 // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+      52: new           #60                 // class java/lang/StringBuilder
+      55: dup
+      56: invokespecial #61                 // Method java/lang/StringBuilder."<init>":()V
+      59: ldc           #63                 // String [AssetLibrary] Texture Preloading took
+      61: invokevirtual #67                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      64: invokestatic  #46                 // Method java/lang/System.currentTimeMillis:()J
+      67: lload_0
+      68: lsub
+      69: invokevirtual #70                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+      72: ldc           #72                 // String ms!
+      74: invokevirtual #67                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      77: invokevirtual #76                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      80: invokeinterface #31,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      85: goto          98
+      88: getstatic     #23                 // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+      91: ldc           #78                 // String [AssetLibrary] Skipping preloading textures (configured).
+      93: invokeinterface #31,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      98: return
+
+  private static void preloadMandatoryTextures();
+    descriptor: ()V
+    Code:
+       0: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+       3: ldc           #86                 // String guijblankbook
+       5: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+       8: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      11: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      14: ldc           #99                 // String guijspacebook
+      16: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      19: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      22: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      25: ldc           #101                // String guijspaceconstellation
+      27: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      30: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      33: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      36: ldc           #103                // String guicontippaper
+      38: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      41: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      44: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      47: ldc           #105                // String guicontippaper_blank
+      49: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      52: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      55: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      58: ldc           #107                // String guijbookmark
+      60: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      63: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      66: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      69: ldc           #109                // String guijbookmarkstretched
+      71: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      74: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      77: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      80: ldc           #111                // String guiknowledgebookmark
+      82: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      85: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      88: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      91: ldc           #113                // String guiknowledgebookmarkstretched
+      93: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      96: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      99: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     102: ldc           #115                // String guijarrow
+     104: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     107: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     110: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     113: ldc           #120                // String underline
+     115: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     118: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     121: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     124: ldc           #122                // String guiresbg
+     126: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     129: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     132: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     135: ldc           #124                // String guiresbg2
+     137: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     140: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     143: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     146: ldc           #126                // String guiresbgcst
+     148: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     151: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     154: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     157: ldc           #128                // String guijresoverlay
+     159: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     162: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     165: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     168: ldc           #130                // String hud_charge_frame
+     170: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     173: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     176: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     179: ldc           #132                // String hud_charge_charge
+     181: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     184: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     187: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     190: ldc           #134                // String hud_item_frame
+     192: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     195: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     198: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     201: ldc           #136                // String hud_item_frame_extender
+     203: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     206: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     209: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     212: ldc           #138                // String observatoryframe
+     214: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     217: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     220: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     223: ldc           #140                // String gridsextant
+     225: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     228: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     231: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     234: ldc           #142                // String guiscructpreviewicons
+     236: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     239: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     242: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     245: ldc           #144                // String slotgemcontext
+     247: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     250: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     253: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     256: ldc           #149                // String connectionperks
+     258: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     261: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     264: getstatic     #152                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.ENVIRONMENT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     267: ldc           #154                // String star1
+     269: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     272: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     275: getstatic     #152                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.ENVIRONMENT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     278: ldc           #156                // String star2
+     280: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     283: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     286: getstatic     #152                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.ENVIRONMENT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     289: ldc           #158                // String connection
+     291: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     294: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     297: getstatic     #152                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.ENVIRONMENT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     300: ldc           #160                // String solareclipse
+     302: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     305: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     308: return
+
+  private static void preloadTextures();
+    descriptor: ()V
+    Code:
+       0: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+       3: ldc           #162                // String cloud1
+       5: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+       8: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      11: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      14: ldc           #164                // String cloud2
+      16: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      19: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      22: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      25: ldc           #166                // String cloud3
+      27: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      30: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      33: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      36: ldc           #168                // String cloud4
+      38: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      41: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      44: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      47: ldc           #170                // String cloud5
+      49: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      52: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      55: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      58: ldc           #172                // String cloud6
+      60: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      63: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      66: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      69: ldc           #174                // String cloud7
+      71: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      74: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      77: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      80: ldc           #176                // String cloud8
+      82: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      85: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      88: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      91: ldc           #178                // String guiconpaper
+      93: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      96: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+      99: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     102: ldc           #180                // String guialtar1
+     104: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     107: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     110: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     113: ldc           #182                // String guialtar2
+     115: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     118: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     121: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     124: ldc           #184                // String guialtar3
+     126: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     129: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     132: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     135: ldc           #186                // String griddisc
+     137: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     140: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     143: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     146: ldc           #188                // String gridatt
+     148: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     151: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     154: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     157: ldc           #190                // String gridcst
+     159: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     162: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     165: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     168: ldc           #192                // String guijstoragebook
+     170: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     173: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     176: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     179: ldc           #194                // String guidrawing
+     181: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     184: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     187: getstatic     #84                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.GUI:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     190: ldc           #196                // String guidrawing_empty
+     192: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     195: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     198: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     201: ldc           #198                // String lightbeam
+     203: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     206: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     209: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     212: ldc           #200                // String burst1
+     214: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     217: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     220: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     223: ldc           #202                // String burst2
+     225: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     228: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     231: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     234: ldc           #204                // String burst3
+     236: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     239: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     242: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     245: ldc           #206                // String ceffect1
+     247: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     250: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     253: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     256: ldc           #208                // String ceffect2
+     258: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     261: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     264: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     267: ldc           #210                // String ceffect3
+     269: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     272: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     275: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     278: ldc           #212                // String lightningpart
+     280: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     283: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     286: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     289: ldc           #214                // String starlight_store
+     291: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     294: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     297: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     300: ldc           #216                // String halo1
+     302: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     305: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     308: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     311: ldc           #218                // String halo2
+     313: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     316: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     319: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     322: ldc           #220                // String halo7
+     324: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     327: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     330: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     333: ldc           #154                // String star1
+     335: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     338: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     341: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     344: ldc           #156                // String star2
+     346: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     349: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     352: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     355: ldc           #222                // String flarestar
+     357: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     360: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     363: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     366: ldc           #224                // String flarestatic
+     368: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     371: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     374: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     377: ldc           #226                // String flaresmall
+     379: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     382: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     385: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     388: ldc           #228                // String flareperkinactive
+     390: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     393: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     396: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     399: ldc           #230                // String flareperkactive
+     401: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     404: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     407: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     410: ldc           #232                // String flareperkactivateable
+     412: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     415: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     418: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     421: ldc           #234                // String unlock_perk
+     423: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     426: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     429: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     432: ldc           #236                // String flare1
+     434: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     437: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     440: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     443: ldc           #238                // String flare2
+     445: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     448: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     451: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     454: ldc           #240                // String charge
+     456: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     459: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     462: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     465: ldc           #242                // String vortex1
+     467: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     470: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     473: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     476: ldc           #244                // String g_explode_blue
+     478: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     481: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     484: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     487: ldc           #246                // String g_explode_gray
+     489: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     492: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     495: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     498: ldc           #248                // String g_explode_red
+     500: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     503: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     506: getstatic     #147                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.EFFECT:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     509: ldc           #250                // String g_explode_white
+     511: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     514: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     517: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     520: ldc           #252                // String potion_cheatdeath
+     522: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     525: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     528: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     531: ldc           #254                // String potion_bleed
+     533: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     536: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     539: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     542: ldc_w         #256                // String moon_full
+     545: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     548: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     551: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     554: ldc_w         #258                // String moon_waning1
+     557: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     560: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     563: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     566: ldc_w         #260                // String moon_waning2
+     569: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     572: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     575: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     578: ldc_w         #262                // String moon_waning3
+     581: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     584: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     587: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     590: ldc_w         #264                // String moon_new
+     593: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     596: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     599: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     602: ldc_w         #266                // String moon_waxing1
+     605: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     608: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     611: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     614: ldc_w         #268                // String moon_waxing2
+     617: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     620: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     623: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     626: ldc_w         #270                // String moon_waxing3
+     629: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     632: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     635: getstatic     #118                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation.MISC:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+     638: ldc_w         #272                // String smoke
+     641: invokestatic  #92                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+     644: invokevirtual #97                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource.allocateGlId:()V
+     647: invokestatic  #58                 // Method hellfirepvp/astralsorcery/client/util/SpriteLibrary.init:()V
+     650: return
+}

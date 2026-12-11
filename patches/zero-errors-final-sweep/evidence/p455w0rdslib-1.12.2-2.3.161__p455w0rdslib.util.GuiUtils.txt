@@ -1,0 +1,1934 @@
+Compiled from "GuiUtils.java"
+public class p455w0rdslib.util.GuiUtils {
+  public p455w0rdslib.util.GuiUtils();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private static net.minecraft.client.Minecraft mc();
+    descriptor: ()Lnet/minecraft/client/Minecraft;
+    Code:
+         0: invokestatic  #29                 // Method p455w0rdslib/util/MCUtils.mc:()Lnet/minecraft/client/Minecraft;
+         3: areturn
+
+  public static void bindTexture(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: new           #33                 // class net/minecraft/util/ResourceLocation
+         3: dup
+         4: aload_0
+         5: invokespecial #35                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+         8: invokestatic  #38                 // Method bindTexture:(Lnet/minecraft/util/ResourceLocation;)V
+        11: return
+
+  public static void bindTexture(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+    Code:
+         0: new           #33                 // class net/minecraft/util/ResourceLocation
+         3: dup
+         4: aload_0
+         5: aload_1
+         6: invokespecial #43                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+         9: invokestatic  #38                 // Method bindTexture:(Lnet/minecraft/util/ResourceLocation;)V
+        12: return
+
+  public static void bindTexture(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)V
+    Code:
+         0: invokestatic  #50                 // Method p455w0rdslib/util/RenderUtils.getTextureManager:()Lnet/minecraft/client/renderer/texture/TextureManager;
+         3: aload_0
+         4: invokevirtual #55                 // Method net/minecraft/client/renderer/texture/TextureManager.func_110577_a:(Lnet/minecraft/util/ResourceLocation;)V
+         7: return
+
+  public static void drawItem(net.minecraft.item.ItemStack, int, int);
+    descriptor: (Lnet/minecraft/item/ItemStack;II)V
+    Code:
+         0: invokestatic  #64                 // Method net/minecraft/client/renderer/RenderHelper.func_74520_c:()V
+         3: invokestatic  #68                 // Method p455w0rdslib/util/RenderUtils.getRenderItem:()Lnet/minecraft/client/renderer/RenderItem;
+         6: aload_0
+         7: iload_1
+         8: iload_2
+         9: invokevirtual #73                 // Method net/minecraft/client/renderer/RenderItem.func_180450_b:(Lnet/minecraft/item/ItemStack;II)V
+        12: invokestatic  #76                 // Method net/minecraft/client/renderer/RenderHelper.func_74518_a:()V
+        15: return
+
+  public static void drawFluid(net.minecraft.client.gui.Gui, int, int, net.minecraftforge.fluids.FluidStack, int, int);
+    descriptor: (Lnet/minecraft/client/gui/Gui;IILnet/minecraftforge/fluids/FluidStack;II)V
+    Code:
+         0: aload_3
+         1: ifnull        11
+         4: aload_3
+         5: invokevirtual #89                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         8: ifnonnull     12
+        11: return
+        12: invokestatic  #92                 // Method setBlockTextureSheet:()V
+        15: aload_3
+        16: invokevirtual #89                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        19: aload_3
+        20: invokevirtual #98                 // Method net/minecraftforge/fluids/Fluid.getColor:(Lnet/minecraftforge/fluids/FluidStack;)I
+        23: istore        6
+        25: iload         6
+        27: bipush        16
+        29: ishr
+        30: sipush        255
+        33: iand
+        34: i2f
+        35: iload         6
+        37: bipush        8
+        39: ishr
+        40: sipush        255
+        43: iand
+        44: i2f
+        45: iload         6
+        47: sipush        255
+        50: iand
+        51: i2f
+        52: iload         6
+        54: bipush        24
+        56: ishr
+        57: sipush        255
+        60: iand
+        61: i2f
+        62: invokestatic  #102                // Method net/minecraft/client/renderer/GlStateManager.func_179131_c:(FFFF)V
+        65: aload_0
+        66: iload_1
+        67: iload_2
+        68: aload_3
+        69: invokestatic  #106                // Method getFluidTexture:(Lnet/minecraftforge/fluids/FluidStack;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        72: iload         4
+        74: iload         5
+        76: invokestatic  #110                // Method drawTiledTexture:(Lnet/minecraft/client/gui/Gui;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;II)V
+        79: return
+
+  public static net.minecraft.client.renderer.texture.TextureAtlasSprite getFluidTexture(net.minecraftforge.fluids.Fluid);
+    descriptor: (Lnet/minecraftforge/fluids/Fluid;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: getstatic     #124                // Field net/minecraftforge/fluids/FluidRegistry.LAVA:Lnet/minecraftforge/fluids/Fluid;
+         7: astore_0
+         8: aload_0
+         9: invokevirtual #128                // Method net/minecraftforge/fluids/Fluid.getStill:()Lnet/minecraft/util/ResourceLocation;
+        12: invokestatic  #132                // Method getTexture:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        15: areturn
+
+  public static net.minecraft.client.renderer.texture.TextureAtlasSprite getFluidTexture(net.minecraftforge.fluids.FluidStack);
+    descriptor: (Lnet/minecraftforge/fluids/FluidStack;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: ifnull        22
+         4: aload_0
+         5: invokevirtual #89                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         8: ifnull        22
+        11: aload_0
+        12: invokevirtual #89                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        15: aload_0
+        16: invokevirtual #135                // Method net/minecraftforge/fluids/Fluid.getStill:(Lnet/minecraftforge/fluids/FluidStack;)Lnet/minecraft/util/ResourceLocation;
+        19: ifnonnull     34
+        22: new           #85                 // class net/minecraftforge/fluids/FluidStack
+        25: dup
+        26: getstatic     #124                // Field net/minecraftforge/fluids/FluidRegistry.LAVA:Lnet/minecraftforge/fluids/Fluid;
+        29: iconst_1
+        30: invokespecial #138                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+        33: astore_0
+        34: aload_0
+        35: invokevirtual #89                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        38: aload_0
+        39: invokevirtual #135                // Method net/minecraftforge/fluids/Fluid.getStill:(Lnet/minecraftforge/fluids/FluidStack;)Lnet/minecraft/util/ResourceLocation;
+        42: invokestatic  #132                // Method getTexture:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        45: areturn
+
+  public static net.minecraft.client.renderer.texture.TextureAtlasSprite getTexture(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: invokevirtual #142                // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+         4: invokestatic  #145                // Method getTexture:(Ljava/lang/String;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         7: areturn
+
+  public static net.minecraft.client.renderer.texture.TextureAtlasSprite getTexture(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: invokestatic  #149                // Method textureMap:()Lnet/minecraft/client/renderer/texture/TextureMap;
+         3: aload_0
+         4: invokevirtual #154                // Method net/minecraft/client/renderer/texture/TextureMap.func_110572_b:(Ljava/lang/String;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         7: areturn
+
+  public static net.minecraft.client.renderer.texture.TextureMap textureMap();
+    descriptor: ()Lnet/minecraft/client/renderer/texture/TextureMap;
+    Code:
+         0: invokestatic  #155                // Method mc:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #160                // Method net/minecraft/client/Minecraft.func_147117_R:()Lnet/minecraft/client/renderer/texture/TextureMap;
+         6: areturn
+
+  public static void setBlockTextureSheet();
+    descriptor: ()V
+    Code:
+         0: new           #33                 // class net/minecraft/util/ResourceLocation
+         3: dup
+         4: ldc           #162                // String textures/atlas/blocks.png
+         6: invokespecial #35                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+         9: invokestatic  #38                 // Method bindTexture:(Lnet/minecraft/util/ResourceLocation;)V
+        12: return
+
+  public static void drawTiledTexture(net.minecraft.client.gui.Gui, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int);
+    descriptor: (Lnet/minecraft/client/gui/Gui;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;II)V
+    Code:
+         0: iconst_0
+         1: istore        6
+         3: iconst_0
+         4: istore        7
+         6: iconst_0
+         7: istore        8
+         9: iconst_0
+        10: istore        9
+        12: iconst_0
+        13: istore        6
+        15: iload         6
+        17: iload         4
+        19: if_icmpge     85
+        22: iconst_0
+        23: istore        7
+        25: iload         7
+        27: iload         5
+        29: if_icmpge     79
+        32: iload         4
+        34: iload         6
+        36: isub
+        37: bipush        16
+        39: invokestatic  #172                // Method java/lang/Math.min:(II)I
+        42: istore        9
+        44: iload         5
+        46: iload         7
+        48: isub
+        49: bipush        16
+        51: invokestatic  #172                // Method java/lang/Math.min:(II)I
+        54: istore        8
+        56: aload_0
+        57: iload_1
+        58: iload         6
+        60: iadd
+        61: iload_2
+        62: iload         7
+        64: iadd
+        65: aload_3
+        66: iload         9
+        68: iload         8
+        70: invokestatic  #175                // Method drawScaledTexturedModelRectFromIcon:(Lnet/minecraft/client/gui/Gui;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;II)V
+        73: iinc          7, 16
+        76: goto          25
+        79: iinc          6, 16
+        82: goto          15
+        85: fconst_1
+        86: fconst_1
+        87: fconst_1
+        88: fconst_1
+        89: invokestatic  #102                // Method net/minecraft/client/renderer/GlStateManager.func_179131_c:(FFFF)V
+        92: return
+
+  public static void drawScaledTexturedModelRectFromIcon(net.minecraft.client.gui.Gui, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int);
+    descriptor: (Lnet/minecraft/client/gui/Gui;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;II)V
+    Code:
+         0: aload_3
+         1: ifnonnull     5
+         4: return
+         5: aload_3
+         6: invokevirtual #185                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94209_e:()F
+         9: f2d
+        10: dstore        6
+        12: aload_3
+        13: invokevirtual #188                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94212_f:()F
+        16: f2d
+        17: dstore        8
+        19: aload_3
+        20: invokevirtual #191                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+        23: f2d
+        24: dstore        10
+        26: aload_3
+        27: invokevirtual #194                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94210_h:()F
+        30: f2d
+        31: dstore        12
+        33: invokestatic  #200                // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+        36: invokevirtual #204                // Method net/minecraft/client/renderer/Tessellator.func_178180_c:()Lnet/minecraft/client/renderer/BufferBuilder;
+        39: astore        14
+        41: aload         14
+        43: bipush        7
+        45: getstatic     #210                // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181707_g:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+        48: invokevirtual #216                // Method net/minecraft/client/renderer/BufferBuilder.func_181668_a:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+        51: aload         14
+        53: iload_1
+        54: iconst_0
+        55: iadd
+        56: i2d
+        57: iload_2
+        58: iload         5
+        60: iadd
+        61: i2d
+        62: aload_0
+        63: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+        66: f2d
+        67: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        70: dload         6
+        72: dload         10
+        74: dload         12
+        76: dload         10
+        78: dsub
+        79: iload         5
+        81: i2d
+        82: dmul
+        83: ldc2_w        #225                // double 16.0d
+        86: ddiv
+        87: dadd
+        88: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        91: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+        94: aload         14
+        96: iload_1
+        97: iload         4
+        99: iadd
+       100: i2d
+       101: iload_2
+       102: iload         5
+       104: iadd
+       105: i2d
+       106: aload_0
+       107: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+       110: f2d
+       111: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       114: dload         6
+       116: dload         8
+       118: dload         6
+       120: dsub
+       121: iload         4
+       123: i2d
+       124: dmul
+       125: ldc2_w        #225                // double 16.0d
+       128: ddiv
+       129: dadd
+       130: dload         10
+       132: dload         12
+       134: dload         10
+       136: dsub
+       137: iload         5
+       139: i2d
+       140: dmul
+       141: ldc2_w        #225                // double 16.0d
+       144: ddiv
+       145: dadd
+       146: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       149: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       152: aload         14
+       154: iload_1
+       155: iload         4
+       157: iadd
+       158: i2d
+       159: iload_2
+       160: iconst_0
+       161: iadd
+       162: i2d
+       163: aload_0
+       164: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+       167: f2d
+       168: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       171: dload         6
+       173: dload         8
+       175: dload         6
+       177: dsub
+       178: iload         4
+       180: i2d
+       181: dmul
+       182: ldc2_w        #225                // double 16.0d
+       185: ddiv
+       186: dadd
+       187: dload         10
+       189: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       192: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       195: aload         14
+       197: iload_1
+       198: iconst_0
+       199: iadd
+       200: i2d
+       201: iload_2
+       202: iconst_0
+       203: iadd
+       204: i2d
+       205: aload_0
+       206: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+       209: f2d
+       210: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       213: dload         6
+       215: dload         10
+       217: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       220: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       223: invokestatic  #200                // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+       226: invokevirtual #236                // Method net/minecraft/client/renderer/Tessellator.func_78381_a:()V
+       229: return
+
+  public static void drawVanillaTooltip(net.minecraft.client.gui.GuiScreen, java.util.List<java.lang.String>, int, int);
+    descriptor: (Lnet/minecraft/client/gui/GuiScreen;Ljava/util/List;II)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+         7: ldc           #250                // int -267386864
+         9: ldc           #251                // int 1347420415
+        11: ldc           #252                // int 1344798847
+        13: invokestatic  #256                // Method drawHoveringText:(Lnet/minecraft/client/gui/GuiScreen;Ljava/util/List;IILnet/minecraft/client/gui/FontRenderer;III)V
+        16: return
+
+  public static void drawToolTipWithBorderColor(net.minecraft.client.gui.GuiScreen, java.util.List<java.lang.String>, int, int, int, int);
+    descriptor: (Lnet/minecraft/client/gui/GuiScreen;Ljava/util/List;IIII)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+         7: ldc           #250                // int -267386864
+         9: iload         4
+        11: iload         5
+        13: invokestatic  #256                // Method drawHoveringText:(Lnet/minecraft/client/gui/GuiScreen;Ljava/util/List;IILnet/minecraft/client/gui/FontRenderer;III)V
+        16: return
+
+  public static void drawContinuousTexturedBox(net.minecraft.client.gui.Gui, net.minecraft.util.ResourceLocation, int, int, int, int, int, int, int, int, int);
+    descriptor: (Lnet/minecraft/client/gui/Gui;Lnet/minecraft/util/ResourceLocation;IIIIIIIII)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: iload         4
+         6: iload         5
+         8: iload         6
+        10: iload         7
+        12: iload         8
+        14: iload         9
+        16: iload         10
+        18: iload         10
+        20: iload         10
+        22: iload         10
+        24: invokestatic  #269                // Method drawContinuousTexturedBox:(Lnet/minecraft/client/gui/Gui;Lnet/minecraft/util/ResourceLocation;IIIIIIIIIIII)V
+        27: return
+
+  public static void drawContinuousTexturedBox(net.minecraft.client.gui.Gui, net.minecraft.util.ResourceLocation, int, int, int, int, int, int, int, int, int, int, int, int);
+    descriptor: (Lnet/minecraft/client/gui/Gui;Lnet/minecraft/util/ResourceLocation;IIIIIIIIIIII)V
+    Code:
+         0: aload_1
+         1: invokestatic  #38                 // Method bindTexture:(Lnet/minecraft/util/ResourceLocation;)V
+         4: aload_0
+         5: iload_2
+         6: iload_3
+         7: iload         4
+         9: iload         5
+        11: iload         6
+        13: iload         7
+        15: iload         8
+        17: iload         9
+        19: iload         10
+        21: iload         11
+        23: iload         12
+        25: iload         13
+        27: invokestatic  #278                // Method drawContinuousTexturedBox:(Lnet/minecraft/client/gui/Gui;IIIIIIIIIIII)V
+        30: return
+
+  public static void drawContinuousTexturedBox(net.minecraft.client.gui.Gui, int, int, int, int, int, int, int, int, int, int, int, int);
+    descriptor: (Lnet/minecraft/client/gui/Gui;IIIIIIIIIIII)V
+    Code:
+         0: aload_0
+         1: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+         4: fstore        13
+         6: fconst_1
+         7: fconst_1
+         8: fconst_1
+         9: fconst_1
+        10: invokestatic  #102                // Method net/minecraft/client/renderer/GlStateManager.func_179131_c:(FFFF)V
+        13: invokestatic  #285                // Method net/minecraft/client/renderer/GlStateManager.func_179147_l:()V
+        16: sipush        770
+        19: sipush        771
+        22: iconst_1
+        23: iconst_0
+        24: invokestatic  #289                // Method net/minecraft/client/renderer/GlStateManager.func_179120_a:(IIII)V
+        27: iload         7
+        29: iload         11
+        31: isub
+        32: iload         12
+        34: isub
+        35: istore        14
+        37: iload         8
+        39: iload         9
+        41: isub
+        42: iload         10
+        44: isub
+        45: istore        15
+        47: iload         5
+        49: iload         11
+        51: isub
+        52: iload         12
+        54: isub
+        55: istore        16
+        57: iload         6
+        59: iload         9
+        61: isub
+        62: iload         10
+        64: isub
+        65: istore        17
+        67: iload         16
+        69: iload         14
+        71: idiv
+        72: istore        18
+        74: iload         16
+        76: iload         14
+        78: irem
+        79: istore        19
+        81: iload         17
+        83: iload         15
+        85: idiv
+        86: istore        20
+        88: iload         17
+        90: iload         15
+        92: irem
+        93: istore        21
+        95: iload_1
+        96: iload_2
+        97: iload_3
+        98: iload         4
+       100: iload         11
+       102: iload         9
+       104: fload         13
+       106: invokestatic  #293                // Method drawTexturedModalRect:(IIIIIIF)V
+       109: iload_1
+       110: iload         11
+       112: iadd
+       113: iload         16
+       115: iadd
+       116: iload_2
+       117: iload_3
+       118: iload         11
+       120: iadd
+       121: iload         14
+       123: iadd
+       124: iload         4
+       126: iload         12
+       128: iload         9
+       130: fload         13
+       132: invokestatic  #293                // Method drawTexturedModalRect:(IIIIIIF)V
+       135: iload_1
+       136: iload_2
+       137: iload         9
+       139: iadd
+       140: iload         17
+       142: iadd
+       143: iload_3
+       144: iload         4
+       146: iload         9
+       148: iadd
+       149: iload         15
+       151: iadd
+       152: iload         11
+       154: iload         10
+       156: fload         13
+       158: invokestatic  #293                // Method drawTexturedModalRect:(IIIIIIF)V
+       161: iload_1
+       162: iload         11
+       164: iadd
+       165: iload         16
+       167: iadd
+       168: iload_2
+       169: iload         9
+       171: iadd
+       172: iload         17
+       174: iadd
+       175: iload_3
+       176: iload         11
+       178: iadd
+       179: iload         14
+       181: iadd
+       182: iload         4
+       184: iload         9
+       186: iadd
+       187: iload         15
+       189: iadd
+       190: iload         12
+       192: iload         10
+       194: fload         13
+       196: invokestatic  #293                // Method drawTexturedModalRect:(IIIIIIF)V
+       199: iconst_0
+       200: istore        22
+       202: iload         22
+       204: iload         18
+       206: iload         19
+       208: ifle          215
+       211: iconst_1
+       212: goto          216
+       215: iconst_0
+       216: iadd
+       217: if_icmpge     403
+       220: iload_1
+       221: iload         11
+       223: iadd
+       224: iload         22
+       226: iload         14
+       228: imul
+       229: iadd
+       230: iload_2
+       231: iload_3
+       232: iload         11
+       234: iadd
+       235: iload         4
+       237: iload         22
+       239: iload         18
+       241: if_icmpne     249
+       244: iload         19
+       246: goto          251
+       249: iload         14
+       251: iload         9
+       253: fload         13
+       255: invokestatic  #293                // Method drawTexturedModalRect:(IIIIIIF)V
+       258: iload_1
+       259: iload         11
+       261: iadd
+       262: iload         22
+       264: iload         14
+       266: imul
+       267: iadd
+       268: iload_2
+       269: iload         9
+       271: iadd
+       272: iload         17
+       274: iadd
+       275: iload_3
+       276: iload         11
+       278: iadd
+       279: iload         4
+       281: iload         9
+       283: iadd
+       284: iload         15
+       286: iadd
+       287: iload         22
+       289: iload         18
+       291: if_icmpne     299
+       294: iload         19
+       296: goto          301
+       299: iload         14
+       301: iload         10
+       303: fload         13
+       305: invokestatic  #293                // Method drawTexturedModalRect:(IIIIIIF)V
+       308: iconst_0
+       309: istore        23
+       311: iload         23
+       313: iload         20
+       315: iload         21
+       317: ifle          324
+       320: iconst_1
+       321: goto          325
+       324: iconst_0
+       325: iadd
+       326: if_icmpge     397
+       329: iload_1
+       330: iload         11
+       332: iadd
+       333: iload         22
+       335: iload         14
+       337: imul
+       338: iadd
+       339: iload_2
+       340: iload         9
+       342: iadd
+       343: iload         23
+       345: iload         15
+       347: imul
+       348: iadd
+       349: iload_3
+       350: iload         11
+       352: iadd
+       353: iload         4
+       355: iload         9
+       357: iadd
+       358: iload         22
+       360: iload         18
+       362: if_icmpne     370
+       365: iload         19
+       367: goto          372
+       370: iload         14
+       372: iload         23
+       374: iload         20
+       376: if_icmpne     384
+       379: iload         21
+       381: goto          386
+       384: iload         15
+       386: fload         13
+       388: invokestatic  #293                // Method drawTexturedModalRect:(IIIIIIF)V
+       391: iinc          23, 1
+       394: goto          311
+       397: iinc          22, 1
+       400: goto          202
+       403: iconst_0
+       404: istore        22
+       406: iload         22
+       408: iload         20
+       410: iload         21
+       412: ifle          419
+       415: iconst_1
+       416: goto          420
+       419: iconst_0
+       420: iadd
+       421: if_icmpge     518
+       424: iload_1
+       425: iload_2
+       426: iload         9
+       428: iadd
+       429: iload         22
+       431: iload         15
+       433: imul
+       434: iadd
+       435: iload_3
+       436: iload         4
+       438: iload         9
+       440: iadd
+       441: iload         11
+       443: iload         22
+       445: iload         20
+       447: if_icmpne     455
+       450: iload         21
+       452: goto          457
+       455: iload         15
+       457: fload         13
+       459: invokestatic  #293                // Method drawTexturedModalRect:(IIIIIIF)V
+       462: iload_1
+       463: iload         11
+       465: iadd
+       466: iload         16
+       468: iadd
+       469: iload_2
+       470: iload         9
+       472: iadd
+       473: iload         22
+       475: iload         15
+       477: imul
+       478: iadd
+       479: iload_3
+       480: iload         11
+       482: iadd
+       483: iload         14
+       485: iadd
+       486: iload         4
+       488: iload         9
+       490: iadd
+       491: iload         12
+       493: iload         22
+       495: iload         20
+       497: if_icmpne     505
+       500: iload         21
+       502: goto          507
+       505: iload         15
+       507: fload         13
+       509: invokestatic  #293                // Method drawTexturedModalRect:(IIIIIIF)V
+       512: iinc          22, 1
+       515: goto          406
+       518: return
+
+  public static void drawTexturedModalRect(int, int, int, int, int, int, float);
+    descriptor: (IIIIIIF)V
+    Code:
+         0: ldc_w         #303                // float 0.00390625f
+         3: fstore        7
+         5: ldc_w         #303                // float 0.00390625f
+         8: fstore        8
+        10: invokestatic  #200                // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+        13: astore        9
+        15: aload         9
+        17: invokevirtual #204                // Method net/minecraft/client/renderer/Tessellator.func_178180_c:()Lnet/minecraft/client/renderer/BufferBuilder;
+        20: astore        10
+        22: aload         10
+        24: bipush        7
+        26: getstatic     #210                // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181707_g:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+        29: invokevirtual #216                // Method net/minecraft/client/renderer/BufferBuilder.func_181668_a:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+        32: aload         10
+        34: iload_0
+        35: i2d
+        36: iload_1
+        37: iload         5
+        39: iadd
+        40: i2d
+        41: fload         6
+        43: f2d
+        44: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        47: iload_2
+        48: i2f
+        49: ldc_w         #303                // float 0.00390625f
+        52: fmul
+        53: f2d
+        54: iload_3
+        55: iload         5
+        57: iadd
+        58: i2f
+        59: ldc_w         #303                // float 0.00390625f
+        62: fmul
+        63: f2d
+        64: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        67: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+        70: aload         10
+        72: iload_0
+        73: iload         4
+        75: iadd
+        76: i2d
+        77: iload_1
+        78: iload         5
+        80: iadd
+        81: i2d
+        82: fload         6
+        84: f2d
+        85: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        88: iload_2
+        89: iload         4
+        91: iadd
+        92: i2f
+        93: ldc_w         #303                // float 0.00390625f
+        96: fmul
+        97: f2d
+        98: iload_3
+        99: iload         5
+       101: iadd
+       102: i2f
+       103: ldc_w         #303                // float 0.00390625f
+       106: fmul
+       107: f2d
+       108: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       111: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       114: aload         10
+       116: iload_0
+       117: iload         4
+       119: iadd
+       120: i2d
+       121: iload_1
+       122: i2d
+       123: fload         6
+       125: f2d
+       126: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       129: iload_2
+       130: iload         4
+       132: iadd
+       133: i2f
+       134: ldc_w         #303                // float 0.00390625f
+       137: fmul
+       138: f2d
+       139: iload_3
+       140: i2f
+       141: ldc_w         #303                // float 0.00390625f
+       144: fmul
+       145: f2d
+       146: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       149: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       152: aload         10
+       154: iload_0
+       155: i2d
+       156: iload_1
+       157: i2d
+       158: fload         6
+       160: f2d
+       161: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       164: iload_2
+       165: i2f
+       166: ldc_w         #303                // float 0.00390625f
+       169: fmul
+       170: f2d
+       171: iload_3
+       172: i2f
+       173: ldc_w         #303                // float 0.00390625f
+       176: fmul
+       177: f2d
+       178: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       181: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       184: aload         9
+       186: invokevirtual #236                // Method net/minecraft/client/renderer/Tessellator.func_78381_a:()V
+       189: return
+
+  private static void drawHoveringText(net.minecraft.client.gui.GuiScreen, java.util.List<java.lang.String>, int, int, net.minecraft.client.gui.FontRenderer, int, int, int);
+    descriptor: (Lnet/minecraft/client/gui/GuiScreen;Ljava/util/List;IILnet/minecraft/client/gui/FontRenderer;III)V
+    Code:
+         0: aload_1
+         1: invokeinterface #314,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+         6: ifne          567
+         9: invokestatic  #317                // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+        12: invokestatic  #320                // Method net/minecraft/client/renderer/GlStateManager.func_179101_C:()V
+        15: invokestatic  #76                 // Method net/minecraft/client/renderer/RenderHelper.func_74518_a:()V
+        18: invokestatic  #323                // Method net/minecraft/client/renderer/GlStateManager.func_179140_f:()V
+        21: invokestatic  #285                // Method net/minecraft/client/renderer/GlStateManager.func_179147_l:()V
+        24: invokestatic  #326                // Method net/minecraft/client/renderer/GlStateManager.func_179141_d:()V
+        27: invokestatic  #329                // Method net/minecraft/client/renderer/GlStateManager.func_179097_i:()V
+        30: iconst_0
+        31: istore        8
+        33: aload_1
+        34: invokeinterface #333,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        39: astore        9
+        41: aload         9
+        43: invokeinterface #338,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        48: ifeq          87
+        51: aload         9
+        53: invokeinterface #342,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        58: checkcast     #344                // class java/lang/String
+        61: astore        10
+        63: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+        66: aload         10
+        68: invokevirtual #350                // Method net/minecraft/client/gui/FontRenderer.func_78256_a:(Ljava/lang/String;)I
+        71: istore        11
+        73: iload         11
+        75: iload         8
+        77: if_icmple     84
+        80: iload         11
+        82: istore        8
+        84: goto          41
+        87: iload_2
+        88: bipush        12
+        90: iadd
+        91: istore        9
+        93: iload_3
+        94: bipush        12
+        96: isub
+        97: istore        10
+        99: bipush        8
+       101: istore        11
+       103: aload_1
+       104: invokeinterface #354,  1          // InterfaceMethod java/util/List.size:()I
+       109: iconst_1
+       110: if_icmple     131
+       113: iload         11
+       115: iconst_2
+       116: aload_1
+       117: invokeinterface #354,  1          // InterfaceMethod java/util/List.size:()I
+       122: iconst_1
+       123: isub
+       124: bipush        10
+       126: imul
+       127: iadd
+       128: iadd
+       129: istore        11
+       131: iload         9
+       133: iload         8
+       135: iadd
+       136: aload_0
+       137: getfield      #359                // Field net/minecraft/client/gui/GuiScreen.field_146294_l:I
+       140: if_icmple     153
+       143: iload         9
+       145: bipush        28
+       147: iload         8
+       149: iadd
+       150: isub
+       151: istore        9
+       153: iload         10
+       155: iload         11
+       157: iadd
+       158: bipush        8
+       160: iadd
+       161: aload_0
+       162: getfield      #362                // Field net/minecraft/client/gui/GuiScreen.field_146295_m:I
+       165: if_icmple     180
+       168: aload_0
+       169: getfield      #362                // Field net/minecraft/client/gui/GuiScreen.field_146295_m:I
+       172: iload         11
+       174: isub
+       175: bipush        8
+       177: isub
+       178: istore        10
+       180: aload_0
+       181: ldc_w         #363                // float 300.0f
+       184: putfield      #364                // Field net/minecraft/client/gui/GuiScreen.field_73735_i:F
+       187: aload_0
+       188: getfield      #368                // Field net/minecraft/client/gui/GuiScreen.field_146296_j:Lnet/minecraft/client/renderer/RenderItem;
+       191: ldc_w         #363                // float 300.0f
+       194: putfield      #371                // Field net/minecraft/client/renderer/RenderItem.field_77023_b:F
+       197: aload_0
+       198: iload         9
+       200: iconst_3
+       201: isub
+       202: iload         10
+       204: iconst_4
+       205: isub
+       206: iload         9
+       208: iload         8
+       210: iadd
+       211: iconst_3
+       212: iadd
+       213: iload         10
+       215: iconst_3
+       216: isub
+       217: iload         5
+       219: iload         5
+       221: invokestatic  #375                // Method drawGradientRect:(Lnet/minecraft/client/gui/Gui;IIIIII)V
+       224: aload_0
+       225: iload         9
+       227: iconst_3
+       228: isub
+       229: iload         10
+       231: iload         11
+       233: iadd
+       234: iconst_3
+       235: iadd
+       236: iload         9
+       238: iload         8
+       240: iadd
+       241: iconst_3
+       242: iadd
+       243: iload         10
+       245: iload         11
+       247: iadd
+       248: iconst_4
+       249: iadd
+       250: iload         5
+       252: iload         5
+       254: invokestatic  #375                // Method drawGradientRect:(Lnet/minecraft/client/gui/Gui;IIIIII)V
+       257: aload_0
+       258: iload         9
+       260: iconst_3
+       261: isub
+       262: iload         10
+       264: iconst_3
+       265: isub
+       266: iload         9
+       268: iload         8
+       270: iadd
+       271: iconst_3
+       272: iadd
+       273: iload         10
+       275: iload         11
+       277: iadd
+       278: iconst_3
+       279: iadd
+       280: iload         5
+       282: iload         5
+       284: invokestatic  #375                // Method drawGradientRect:(Lnet/minecraft/client/gui/Gui;IIIIII)V
+       287: aload_0
+       288: iload         9
+       290: iconst_4
+       291: isub
+       292: iload         10
+       294: iconst_3
+       295: isub
+       296: iload         9
+       298: iconst_3
+       299: isub
+       300: iload         10
+       302: iload         11
+       304: iadd
+       305: iconst_3
+       306: iadd
+       307: iload         5
+       309: iload         5
+       311: invokestatic  #375                // Method drawGradientRect:(Lnet/minecraft/client/gui/Gui;IIIIII)V
+       314: aload_0
+       315: iload         9
+       317: iload         8
+       319: iadd
+       320: iconst_3
+       321: iadd
+       322: iload         10
+       324: iconst_3
+       325: isub
+       326: iload         9
+       328: iload         8
+       330: iadd
+       331: iconst_4
+       332: iadd
+       333: iload         10
+       335: iload         11
+       337: iadd
+       338: iconst_3
+       339: iadd
+       340: iload         5
+       342: iload         5
+       344: invokestatic  #375                // Method drawGradientRect:(Lnet/minecraft/client/gui/Gui;IIIIII)V
+       347: aload_0
+       348: iload         9
+       350: iconst_3
+       351: isub
+       352: iload         10
+       354: iconst_3
+       355: isub
+       356: iconst_1
+       357: iadd
+       358: iload         9
+       360: iconst_3
+       361: isub
+       362: iconst_1
+       363: iadd
+       364: iload         10
+       366: iload         11
+       368: iadd
+       369: iconst_3
+       370: iadd
+       371: iconst_1
+       372: isub
+       373: iload         6
+       375: iload         7
+       377: invokestatic  #375                // Method drawGradientRect:(Lnet/minecraft/client/gui/Gui;IIIIII)V
+       380: aload_0
+       381: iload         9
+       383: iload         8
+       385: iadd
+       386: iconst_2
+       387: iadd
+       388: iload         10
+       390: iconst_3
+       391: isub
+       392: iconst_1
+       393: iadd
+       394: iload         9
+       396: iload         8
+       398: iadd
+       399: iconst_3
+       400: iadd
+       401: iload         10
+       403: iload         11
+       405: iadd
+       406: iconst_3
+       407: iadd
+       408: iconst_1
+       409: isub
+       410: iload         6
+       412: iload         7
+       414: invokestatic  #375                // Method drawGradientRect:(Lnet/minecraft/client/gui/Gui;IIIIII)V
+       417: aload_0
+       418: iload         9
+       420: iconst_3
+       421: isub
+       422: iload         10
+       424: iconst_3
+       425: isub
+       426: iload         9
+       428: iload         8
+       430: iadd
+       431: iconst_3
+       432: iadd
+       433: iload         10
+       435: iconst_3
+       436: isub
+       437: iconst_1
+       438: iadd
+       439: iload         6
+       441: iload         6
+       443: invokestatic  #375                // Method drawGradientRect:(Lnet/minecraft/client/gui/Gui;IIIIII)V
+       446: aload_0
+       447: iload         9
+       449: iconst_3
+       450: isub
+       451: iload         10
+       453: iload         11
+       455: iadd
+       456: iconst_2
+       457: iadd
+       458: iload         9
+       460: iload         8
+       462: iadd
+       463: iconst_3
+       464: iadd
+       465: iload         10
+       467: iload         11
+       469: iadd
+       470: iconst_3
+       471: iadd
+       472: iload         7
+       474: iload         7
+       476: invokestatic  #375                // Method drawGradientRect:(Lnet/minecraft/client/gui/Gui;IIIIII)V
+       479: iconst_0
+       480: istore        12
+       482: iload         12
+       484: aload_1
+       485: invokeinterface #354,  1          // InterfaceMethod java/util/List.size:()I
+       490: if_icmpge     539
+       493: aload_1
+       494: iload         12
+       496: invokeinterface #379,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       501: checkcast     #344                // class java/lang/String
+       504: astore        13
+       506: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+       509: aload         13
+       511: iload         9
+       513: i2f
+       514: iload         10
+       516: i2f
+       517: iconst_m1
+       518: invokevirtual #383                // Method net/minecraft/client/gui/FontRenderer.func_175063_a:(Ljava/lang/String;FFI)I
+       521: pop
+       522: iload         12
+       524: ifne          530
+       527: iinc          10, 2
+       530: iinc          10, 10
+       533: iinc          12, 1
+       536: goto          482
+       539: aload_0
+       540: fconst_0
+       541: putfield      #364                // Field net/minecraft/client/gui/GuiScreen.field_73735_i:F
+       544: aload_0
+       545: getfield      #368                // Field net/minecraft/client/gui/GuiScreen.field_146296_j:Lnet/minecraft/client/renderer/RenderItem;
+       548: fconst_0
+       549: putfield      #371                // Field net/minecraft/client/renderer/RenderItem.field_77023_b:F
+       552: invokestatic  #386                // Method net/minecraft/client/renderer/GlStateManager.func_179145_e:()V
+       555: invokestatic  #389                // Method net/minecraft/client/renderer/GlStateManager.func_179126_j:()V
+       558: invokestatic  #392                // Method net/minecraft/client/renderer/RenderHelper.func_74519_b:()V
+       561: invokestatic  #395                // Method net/minecraft/client/renderer/GlStateManager.func_179091_B:()V
+       564: invokestatic  #398                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+       567: return
+
+  public static void drawCenteredString(java.lang.String, int, int, int);
+    descriptor: (Ljava/lang/String;III)V
+    Code:
+         0: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+         3: aload_0
+         4: iload_1
+         5: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+         8: aload_0
+         9: invokevirtual #350                // Method net/minecraft/client/gui/FontRenderer.func_78256_a:(Ljava/lang/String;)I
+        12: iconst_2
+        13: idiv
+        14: isub
+        15: i2f
+        16: iload_2
+        17: i2f
+        18: iload_3
+        19: invokevirtual #383                // Method net/minecraft/client/gui/FontRenderer.func_175063_a:(Ljava/lang/String;FFI)I
+        22: pop
+        23: return
+
+  public static void drawScaledString(java.lang.String, int, int, float, int);
+    descriptor: (Ljava/lang/String;IIFI)V
+    Code:
+         0: invokestatic  #317                // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+         3: fload_3
+         4: fload_3
+         5: fload_3
+         6: invokestatic  #417                // Method net/minecraft/client/renderer/GlStateManager.func_179152_a:(FFF)V
+         9: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+        12: aload_0
+        13: iload_1
+        14: i2f
+        15: iload_2
+        16: i2f
+        17: iload         4
+        19: invokevirtual #383                // Method net/minecraft/client/gui/FontRenderer.func_175063_a:(Ljava/lang/String;FFI)I
+        22: pop
+        23: invokestatic  #398                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+        26: return
+
+  public static void drawStringNoShadow(java.lang.String, int, int, int);
+    descriptor: (Ljava/lang/String;III)V
+    Code:
+         0: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+         3: aload_0
+         4: iload_1
+         5: i2f
+         6: iload_2
+         7: i2f
+         8: iload_3
+         9: iconst_0
+        10: invokevirtual #423                // Method net/minecraft/client/gui/FontRenderer.func_175065_a:(Ljava/lang/String;FFIZ)I
+        13: pop
+        14: return
+
+  public static void drawGradientRect(net.minecraft.client.gui.Gui, int, int, int, int, int, int);
+    descriptor: (Lnet/minecraft/client/gui/Gui;IIIIII)V
+    Code:
+         0: iload         5
+         2: bipush        24
+         4: ishr
+         5: sipush        255
+         8: iand
+         9: i2f
+        10: ldc_w         #424                // float 255.0f
+        13: fdiv
+        14: fstore        7
+        16: iload         5
+        18: bipush        16
+        20: ishr
+        21: sipush        255
+        24: iand
+        25: i2f
+        26: ldc_w         #424                // float 255.0f
+        29: fdiv
+        30: fstore        8
+        32: iload         5
+        34: bipush        8
+        36: ishr
+        37: sipush        255
+        40: iand
+        41: i2f
+        42: ldc_w         #424                // float 255.0f
+        45: fdiv
+        46: fstore        9
+        48: iload         5
+        50: sipush        255
+        53: iand
+        54: i2f
+        55: ldc_w         #424                // float 255.0f
+        58: fdiv
+        59: fstore        10
+        61: iload         6
+        63: bipush        24
+        65: ishr
+        66: sipush        255
+        69: iand
+        70: i2f
+        71: ldc_w         #424                // float 255.0f
+        74: fdiv
+        75: fstore        11
+        77: iload         6
+        79: bipush        16
+        81: ishr
+        82: sipush        255
+        85: iand
+        86: i2f
+        87: ldc_w         #424                // float 255.0f
+        90: fdiv
+        91: fstore        12
+        93: iload         6
+        95: bipush        8
+        97: ishr
+        98: sipush        255
+       101: iand
+       102: i2f
+       103: ldc_w         #424                // float 255.0f
+       106: fdiv
+       107: fstore        13
+       109: iload         6
+       111: sipush        255
+       114: iand
+       115: i2f
+       116: ldc_w         #424                // float 255.0f
+       119: fdiv
+       120: fstore        14
+       122: invokestatic  #427                // Method net/minecraft/client/renderer/GlStateManager.func_179090_x:()V
+       125: invokestatic  #285                // Method net/minecraft/client/renderer/GlStateManager.func_179147_l:()V
+       128: invokestatic  #430                // Method net/minecraft/client/renderer/GlStateManager.func_179118_c:()V
+       131: getstatic     #434                // Field net/minecraft/client/renderer/GlStateManager$SourceFactor.SRC_ALPHA:Lnet/minecraft/client/renderer/GlStateManager$SourceFactor;
+       134: getstatic     #438                // Field net/minecraft/client/renderer/GlStateManager$DestFactor.ONE_MINUS_SRC_ALPHA:Lnet/minecraft/client/renderer/GlStateManager$DestFactor;
+       137: getstatic     #441                // Field net/minecraft/client/renderer/GlStateManager$SourceFactor.ONE:Lnet/minecraft/client/renderer/GlStateManager$SourceFactor;
+       140: getstatic     #444                // Field net/minecraft/client/renderer/GlStateManager$DestFactor.ZERO:Lnet/minecraft/client/renderer/GlStateManager$DestFactor;
+       143: invokestatic  #448                // Method net/minecraft/client/renderer/GlStateManager.func_187428_a:(Lnet/minecraft/client/renderer/GlStateManager$SourceFactor;Lnet/minecraft/client/renderer/GlStateManager$DestFactor;Lnet/minecraft/client/renderer/GlStateManager$SourceFactor;Lnet/minecraft/client/renderer/GlStateManager$DestFactor;)V
+       146: sipush        7425
+       149: invokestatic  #452                // Method net/minecraft/client/renderer/GlStateManager.func_179103_j:(I)V
+       152: invokestatic  #200                // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+       155: astore        15
+       157: aload         15
+       159: invokevirtual #204                // Method net/minecraft/client/renderer/Tessellator.func_178180_c:()Lnet/minecraft/client/renderer/BufferBuilder;
+       162: astore        16
+       164: aload         16
+       166: bipush        7
+       168: getstatic     #455                // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181706_f:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+       171: invokevirtual #216                // Method net/minecraft/client/renderer/BufferBuilder.func_181668_a:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+       174: aload         16
+       176: iload_3
+       177: i2d
+       178: iload_2
+       179: i2d
+       180: aload_0
+       181: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+       184: f2d
+       185: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       188: fload         8
+       190: fload         9
+       192: fload         10
+       194: fload         7
+       196: invokevirtual #459                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       199: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       202: aload         16
+       204: iload_1
+       205: i2d
+       206: iload_2
+       207: i2d
+       208: aload_0
+       209: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+       212: f2d
+       213: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       216: fload         8
+       218: fload         9
+       220: fload         10
+       222: fload         7
+       224: invokevirtual #459                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       227: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       230: aload         16
+       232: iload_1
+       233: i2d
+       234: iload         4
+       236: i2d
+       237: aload_0
+       238: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+       241: f2d
+       242: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       245: fload         12
+       247: fload         13
+       249: fload         14
+       251: fload         11
+       253: invokevirtual #459                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       256: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       259: aload         16
+       261: iload_3
+       262: i2d
+       263: iload         4
+       265: i2d
+       266: aload_0
+       267: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+       270: f2d
+       271: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       274: fload         12
+       276: fload         13
+       278: fload         14
+       280: fload         11
+       282: invokevirtual #459                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       285: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       288: aload         15
+       290: invokevirtual #236                // Method net/minecraft/client/renderer/Tessellator.func_78381_a:()V
+       293: sipush        7424
+       296: invokestatic  #452                // Method net/minecraft/client/renderer/GlStateManager.func_179103_j:(I)V
+       299: invokestatic  #462                // Method net/minecraft/client/renderer/GlStateManager.func_179084_k:()V
+       302: invokestatic  #326                // Method net/minecraft/client/renderer/GlStateManager.func_179141_d:()V
+       305: invokestatic  #465                // Method net/minecraft/client/renderer/GlStateManager.func_179098_w:()V
+       308: return
+
+  public static void drawSlot(net.minecraft.client.gui.inventory.GuiContainer, net.minecraft.inventory.Slot);
+    descriptor: (Lnet/minecraft/client/gui/inventory/GuiContainer;Lnet/minecraft/inventory/Slot;)V
+    Code:
+         0: aload_1
+         1: invokestatic  #488                // Method p455w0rdslib/util/EasyMappings.slotPosX:(Lnet/minecraft/inventory/Slot;)I
+         4: istore_2
+         5: aload_1
+         6: invokestatic  #491                // Method p455w0rdslib/util/EasyMappings.slotPosY:(Lnet/minecraft/inventory/Slot;)I
+         9: istore_3
+        10: aload_1
+        11: invokevirtual #497                // Method net/minecraft/inventory/Slot.func_75211_c:()Lnet/minecraft/item/ItemStack;
+        14: astore        4
+        16: iconst_0
+        17: istore        5
+        19: aload_1
+        20: aload_0
+        21: getfield      #503                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147005_v:Lnet/minecraft/inventory/Slot;
+        24: if_acmpne     45
+        27: aload_0
+        28: getfield      #506                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147012_x:Lnet/minecraft/item/ItemStack;
+        31: ifnull        45
+        34: aload_0
+        35: getfield      #510                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147004_w:Z
+        38: ifne          45
+        41: iconst_1
+        42: goto          46
+        45: iconst_0
+        46: istore        6
+        48: invokestatic  #516                // Method p455w0rdslib/util/EasyMappings.player:()Lnet/minecraft/entity/player/EntityPlayer;
+        51: getfield      #522                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+        54: invokevirtual #527                // Method net/minecraft/entity/player/InventoryPlayer.func_70445_o:()Lnet/minecraft/item/ItemStack;
+        57: astore        7
+        59: aconst_null
+        60: astore        8
+        62: aload_1
+        63: aload_0
+        64: getfield      #503                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147005_v:Lnet/minecraft/inventory/Slot;
+        67: if_acmpne     111
+        70: aload_0
+        71: getfield      #506                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147012_x:Lnet/minecraft/item/ItemStack;
+        74: ifnull        111
+        77: aload_0
+        78: getfield      #510                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147004_w:Z
+        81: ifeq          111
+        84: aload         4
+        86: ifnull        111
+        89: aload         4
+        91: invokevirtual #530                // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+        94: astore        4
+        96: aload         4
+        98: aload         4
+       100: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+       103: iconst_2
+       104: idiv
+       105: invokevirtual #536                // Method net/minecraft/item/ItemStack.func_190920_e:(I)V
+       108: goto          343
+       111: aload_0
+       112: getfield      #539                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147007_t:Z
+       115: ifeq          343
+       118: aload_0
+       119: getfield      #543                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147008_s:Ljava/util/Set;
+       122: aload_1
+       123: invokeinterface #549,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+       128: ifeq          343
+       131: aload         7
+       133: ifnull        343
+       136: aload_0
+       137: getfield      #543                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147008_s:Ljava/util/Set;
+       140: invokeinterface #550,  1          // InterfaceMethod java/util/Set.size:()I
+       145: iconst_1
+       146: if_icmpne     150
+       149: return
+       150: aload_1
+       151: aload         7
+       153: iconst_1
+       154: invokestatic  #556                // Method net/minecraft/inventory/Container.func_94527_a:(Lnet/minecraft/inventory/Slot;Lnet/minecraft/item/ItemStack;Z)Z
+       157: ifeq          328
+       160: aload_0
+       161: getfield      #560                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147002_h:Lnet/minecraft/inventory/Container;
+       164: aload_1
+       165: invokevirtual #564                // Method net/minecraft/inventory/Container.func_94531_b:(Lnet/minecraft/inventory/Slot;)Z
+       168: ifeq          328
+       171: aload         7
+       173: invokevirtual #530                // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+       176: astore        4
+       178: iconst_1
+       179: istore        5
+       181: aload_0
+       182: getfield      #543                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147008_s:Ljava/util/Set;
+       185: aload_0
+       186: getfield      #567                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146987_F:I
+       189: aload         4
+       191: aload_1
+       192: invokevirtual #497                // Method net/minecraft/inventory/Slot.func_75211_c:()Lnet/minecraft/item/ItemStack;
+       195: ifnonnull     202
+       198: iconst_0
+       199: goto          209
+       202: aload_1
+       203: invokevirtual #497                // Method net/minecraft/inventory/Slot.func_75211_c:()Lnet/minecraft/item/ItemStack;
+       206: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+       209: invokestatic  #571                // Method net/minecraft/inventory/Container.func_94525_a:(Ljava/util/Set;ILnet/minecraft/item/ItemStack;I)V
+       212: aload         4
+       214: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+       217: aload         4
+       219: invokevirtual #574                // Method net/minecraft/item/ItemStack.func_77976_d:()I
+       222: if_icmple     267
+       225: new           #576                // class java/lang/StringBuilder
+       228: dup
+       229: invokespecial #577                // Method java/lang/StringBuilder."<init>":()V
+       232: getstatic     #583                // Field net/minecraft/util/text/TextFormatting.YELLOW:Lnet/minecraft/util/text/TextFormatting;
+       235: invokevirtual #587                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       238: ldc_w         #589                // String
+       241: invokevirtual #592                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       244: aload         4
+       246: invokevirtual #574                // Method net/minecraft/item/ItemStack.func_77976_d:()I
+       249: invokevirtual #595                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       252: invokevirtual #596                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       255: astore        8
+       257: aload         4
+       259: aload         4
+       261: invokevirtual #574                // Method net/minecraft/item/ItemStack.func_77976_d:()I
+       264: invokevirtual #536                // Method net/minecraft/item/ItemStack.func_190920_e:(I)V
+       267: aload         4
+       269: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+       272: aload_1
+       273: aload         4
+       275: invokevirtual #600                // Method net/minecraft/inventory/Slot.func_178170_b:(Lnet/minecraft/item/ItemStack;)I
+       278: if_icmple     343
+       281: new           #576                // class java/lang/StringBuilder
+       284: dup
+       285: invokespecial #577                // Method java/lang/StringBuilder."<init>":()V
+       288: getstatic     #583                // Field net/minecraft/util/text/TextFormatting.YELLOW:Lnet/minecraft/util/text/TextFormatting;
+       291: invokevirtual #587                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       294: ldc_w         #589                // String
+       297: invokevirtual #592                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       300: aload_1
+       301: aload         4
+       303: invokevirtual #600                // Method net/minecraft/inventory/Slot.func_178170_b:(Lnet/minecraft/item/ItemStack;)I
+       306: invokevirtual #595                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       309: invokevirtual #596                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       312: astore        8
+       314: aload         4
+       316: aload_1
+       317: aload         4
+       319: invokevirtual #600                // Method net/minecraft/inventory/Slot.func_178170_b:(Lnet/minecraft/item/ItemStack;)I
+       322: invokevirtual #536                // Method net/minecraft/item/ItemStack.func_190920_e:(I)V
+       325: goto          343
+       328: aload_0
+       329: getfield      #543                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147008_s:Ljava/util/Set;
+       332: aload_1
+       333: invokeinterface #603,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+       338: pop
+       339: aload_0
+       340: invokestatic  #607                // Method updateDragSplitting:(Lnet/minecraft/client/gui/inventory/GuiContainer;)V
+       343: aload_0
+       344: ldc_w         #608                // float 100.0f
+       347: putfield      #609                // Field net/minecraft/client/gui/inventory/GuiContainer.field_73735_i:F
+       350: aload_0
+       351: getfield      #610                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146296_j:Lnet/minecraft/client/renderer/RenderItem;
+       354: ldc_w         #608                // float 100.0f
+       357: putfield      #371                // Field net/minecraft/client/renderer/RenderItem.field_77023_b:F
+       360: aload         4
+       362: ifnonnull     411
+       365: aload_1
+       366: invokevirtual #613                // Method net/minecraft/inventory/Slot.func_111238_b:()Z
+       369: ifeq          411
+       372: aload_1
+       373: invokevirtual #617                // Method net/minecraft/inventory/Slot.getBackgroundSprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       376: astore        9
+       378: aload         9
+       380: ifnull        411
+       383: invokestatic  #323                // Method net/minecraft/client/renderer/GlStateManager.func_179140_f:()V
+       386: aload_1
+       387: invokevirtual #620                // Method net/minecraft/inventory/Slot.getBackgroundLocation:()Lnet/minecraft/util/ResourceLocation;
+       390: invokestatic  #38                 // Method bindTexture:(Lnet/minecraft/util/ResourceLocation;)V
+       393: aload_0
+       394: iload_2
+       395: iload_3
+       396: aload         9
+       398: bipush        16
+       400: bipush        16
+       402: invokestatic  #622                // Method drawTexturedModalRect:(Lnet/minecraft/client/gui/Gui;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;II)V
+       405: invokestatic  #386                // Method net/minecraft/client/renderer/GlStateManager.func_179145_e:()V
+       408: iconst_1
+       409: istore        6
+       411: iload         6
+       413: ifne          469
+       416: iload         5
+       418: ifeq          437
+       421: iload_2
+       422: iload_3
+       423: iload_2
+       424: bipush        16
+       426: iadd
+       427: iload_3
+       428: bipush        16
+       430: iadd
+       431: ldc_w         #623                // int -2130706433
+       434: invokestatic  #627                // Method net/minecraft/client/gui/Gui.func_73734_a:(IIIII)V
+       437: invokestatic  #389                // Method net/minecraft/client/renderer/GlStateManager.func_179126_j:()V
+       440: invokestatic  #630                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       443: invokevirtual #633                // Method net/minecraft/client/Minecraft.func_175599_af:()Lnet/minecraft/client/renderer/RenderItem;
+       446: aload         4
+       448: iload_2
+       449: iload_3
+       450: invokevirtual #73                 // Method net/minecraft/client/renderer/RenderItem.func_180450_b:(Lnet/minecraft/item/ItemStack;II)V
+       453: aload_0
+       454: getfield      #610                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146296_j:Lnet/minecraft/client/renderer/RenderItem;
+       457: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+       460: aload         4
+       462: iload_2
+       463: iload_3
+       464: aload         8
+       466: invokevirtual #637                // Method net/minecraft/client/renderer/RenderItem.func_180453_a:(Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V
+       469: aload_0
+       470: fconst_0
+       471: putfield      #609                // Field net/minecraft/client/gui/inventory/GuiContainer.field_73735_i:F
+       474: aload_0
+       475: getfield      #610                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146296_j:Lnet/minecraft/client/renderer/RenderItem;
+       478: fconst_0
+       479: putfield      #371                // Field net/minecraft/client/renderer/RenderItem.field_77023_b:F
+       482: return
+
+  public static void drawTexturedModalRect(net.minecraft.client.gui.Gui, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int);
+    descriptor: (Lnet/minecraft/client/gui/Gui;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;II)V
+    Code:
+         0: invokestatic  #200                // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+         3: astore        6
+         5: aload         6
+         7: invokevirtual #204                // Method net/minecraft/client/renderer/Tessellator.func_178180_c:()Lnet/minecraft/client/renderer/BufferBuilder;
+        10: astore        7
+        12: aload         7
+        14: bipush        7
+        16: getstatic     #210                // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181707_g:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+        19: invokevirtual #216                // Method net/minecraft/client/renderer/BufferBuilder.func_181668_a:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+        22: aload         7
+        24: iload_1
+        25: iconst_0
+        26: iadd
+        27: i2d
+        28: iload_2
+        29: iload         5
+        31: iadd
+        32: i2d
+        33: aload_0
+        34: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+        37: f2d
+        38: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        41: aload_3
+        42: invokevirtual #185                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94209_e:()F
+        45: f2d
+        46: aload_3
+        47: invokevirtual #194                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94210_h:()F
+        50: f2d
+        51: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        54: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+        57: aload         7
+        59: iload_1
+        60: iload         4
+        62: iadd
+        63: i2d
+        64: iload_2
+        65: iload         5
+        67: iadd
+        68: i2d
+        69: aload_0
+        70: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+        73: f2d
+        74: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        77: aload_3
+        78: invokevirtual #188                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94212_f:()F
+        81: f2d
+        82: aload_3
+        83: invokevirtual #194                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94210_h:()F
+        86: f2d
+        87: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        90: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+        93: aload         7
+        95: iload_1
+        96: iload         4
+        98: iadd
+        99: i2d
+       100: iload_2
+       101: iconst_0
+       102: iadd
+       103: i2d
+       104: aload_0
+       105: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+       108: f2d
+       109: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       112: aload_3
+       113: invokevirtual #188                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94212_f:()F
+       116: f2d
+       117: aload_3
+       118: invokevirtual #191                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+       121: f2d
+       122: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       125: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       128: aload         7
+       130: iload_1
+       131: iconst_0
+       132: iadd
+       133: i2d
+       134: iload_2
+       135: iconst_0
+       136: iadd
+       137: i2d
+       138: aload_0
+       139: getfield      #220                // Field net/minecraft/client/gui/Gui.field_73735_i:F
+       142: f2d
+       143: invokevirtual #224                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       146: aload_3
+       147: invokevirtual #185                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94209_e:()F
+       150: f2d
+       151: aload_3
+       152: invokevirtual #191                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+       155: f2d
+       156: invokevirtual #230                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       159: invokevirtual #233                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       162: aload         6
+       164: invokevirtual #236                // Method net/minecraft/client/renderer/Tessellator.func_78381_a:()V
+       167: return
+
+  public static void updateDragSplitting(net.minecraft.client.gui.inventory.GuiContainer);
+    descriptor: (Lnet/minecraft/client/gui/inventory/GuiContainer;)V
+    Code:
+         0: invokestatic  #516                // Method p455w0rdslib/util/EasyMappings.player:()Lnet/minecraft/entity/player/EntityPlayer;
+         3: getfield      #522                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+         6: invokevirtual #527                // Method net/minecraft/entity/player/InventoryPlayer.func_70445_o:()Lnet/minecraft/item/ItemStack;
+         9: astore_1
+        10: aload_1
+        11: ifnull        167
+        14: aload_0
+        15: getfield      #539                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147007_t:Z
+        18: ifeq          167
+        21: aload_0
+        22: aload_1
+        23: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+        26: putfield      #652                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146996_I:I
+        29: aload_0
+        30: getfield      #543                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147008_s:Ljava/util/Set;
+        33: invokeinterface #653,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        38: astore_2
+        39: aload_2
+        40: invokeinterface #338,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        45: ifeq          167
+        48: aload_2
+        49: invokeinterface #342,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        54: checkcast     #493                // class net/minecraft/inventory/Slot
+        57: astore_3
+        58: aload_1
+        59: invokevirtual #530                // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+        62: astore        4
+        64: aload_3
+        65: invokevirtual #497                // Method net/minecraft/inventory/Slot.func_75211_c:()Lnet/minecraft/item/ItemStack;
+        68: ifnonnull     75
+        71: iconst_0
+        72: goto          82
+        75: aload_3
+        76: invokevirtual #497                // Method net/minecraft/inventory/Slot.func_75211_c:()Lnet/minecraft/item/ItemStack;
+        79: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+        82: istore        5
+        84: aload_0
+        85: getfield      #543                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147008_s:Ljava/util/Set;
+        88: aload_0
+        89: getfield      #567                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146987_F:I
+        92: aload         4
+        94: iload         5
+        96: invokestatic  #571                // Method net/minecraft/inventory/Container.func_94525_a:(Ljava/util/Set;ILnet/minecraft/item/ItemStack;I)V
+        99: aload         4
+       101: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+       104: aload         4
+       106: invokevirtual #574                // Method net/minecraft/item/ItemStack.func_77976_d:()I
+       109: if_icmple     122
+       112: aload         4
+       114: aload         4
+       116: invokevirtual #574                // Method net/minecraft/item/ItemStack.func_77976_d:()I
+       119: invokevirtual #536                // Method net/minecraft/item/ItemStack.func_190920_e:(I)V
+       122: aload         4
+       124: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+       127: aload_3
+       128: aload         4
+       130: invokevirtual #600                // Method net/minecraft/inventory/Slot.func_178170_b:(Lnet/minecraft/item/ItemStack;)I
+       133: if_icmple     147
+       136: aload         4
+       138: aload_3
+       139: aload         4
+       141: invokevirtual #600                // Method net/minecraft/inventory/Slot.func_178170_b:(Lnet/minecraft/item/ItemStack;)I
+       144: invokevirtual #536                // Method net/minecraft/item/ItemStack.func_190920_e:(I)V
+       147: aload_0
+       148: aload_0
+       149: getfield      #652                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146996_I:I
+       152: aload         4
+       154: invokevirtual #533                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+       157: iload         5
+       159: isub
+       160: isub
+       161: putfield      #652                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146996_I:I
+       164: goto          39
+       167: return
+
+  public static void drawItemStack(net.minecraft.client.gui.inventory.GuiContainer, net.minecraft.item.ItemStack, int, int, java.lang.String);
+    descriptor: (Lnet/minecraft/client/gui/inventory/GuiContainer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V
+    Code:
+         0: fconst_0
+         1: fconst_0
+         2: ldc_w         #657                // float 32.0f
+         5: invokestatic  #660                // Method net/minecraft/client/renderer/GlStateManager.func_179109_b:(FFF)V
+         8: aload_0
+         9: ldc_w         #661                // float 200.0f
+        12: putfield      #609                // Field net/minecraft/client/gui/inventory/GuiContainer.field_73735_i:F
+        15: aload_0
+        16: getfield      #610                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146296_j:Lnet/minecraft/client/renderer/RenderItem;
+        19: ldc_w         #661                // float 200.0f
+        22: putfield      #371                // Field net/minecraft/client/renderer/RenderItem.field_77023_b:F
+        25: aconst_null
+        26: astore        5
+        28: aload_1
+        29: ifnull        42
+        32: aload_1
+        33: invokevirtual #665                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        36: aload_1
+        37: invokevirtual #670                // Method net/minecraft/item/Item.getFontRenderer:(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/client/gui/FontRenderer;
+        40: astore        5
+        42: aload         5
+        44: ifnonnull     52
+        47: invokestatic  #249                // Method p455w0rdslib/util/RenderUtils.getFontRenderer:()Lnet/minecraft/client/gui/FontRenderer;
+        50: astore        5
+        52: aload_0
+        53: getfield      #610                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146296_j:Lnet/minecraft/client/renderer/RenderItem;
+        56: aload_1
+        57: iload_2
+        58: iload_3
+        59: invokevirtual #73                 // Method net/minecraft/client/renderer/RenderItem.func_180450_b:(Lnet/minecraft/item/ItemStack;II)V
+        62: aload_0
+        63: getfield      #610                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146296_j:Lnet/minecraft/client/renderer/RenderItem;
+        66: aload         5
+        68: aload_1
+        69: iload_2
+        70: iload_3
+        71: aload_0
+        72: getfield      #506                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147012_x:Lnet/minecraft/item/ItemStack;
+        75: ifnonnull     82
+        78: iconst_0
+        79: goto          84
+        82: bipush        8
+        84: isub
+        85: aload         4
+        87: invokevirtual #637                // Method net/minecraft/client/renderer/RenderItem.func_180453_a:(Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V
+        90: aload_0
+        91: fconst_0
+        92: putfield      #609                // Field net/minecraft/client/gui/inventory/GuiContainer.field_73735_i:F
+        95: aload_0
+        96: getfield      #610                // Field net/minecraft/client/gui/inventory/GuiContainer.field_146296_j:Lnet/minecraft/client/renderer/RenderItem;
+        99: fconst_0
+       100: putfield      #371                // Field net/minecraft/client/renderer/RenderItem.field_77023_b:F
+       103: fconst_0
+       104: fconst_0
+       105: ldc_w         #671                // float -32.0f
+       108: invokestatic  #660                // Method net/minecraft/client/renderer/GlStateManager.func_179109_b:(FFF)V
+       111: return
+
+  public static net.minecraft.inventory.Slot getSlotAtPos(int, int);
+    descriptor: (II)Lnet/minecraft/inventory/Slot;
+    Code:
+         0: invokestatic  #630                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: getfield      #678                // Field net/minecraft/client/Minecraft.field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+         6: instanceof    #499                // class net/minecraft/client/gui/inventory/GuiContainer
+         9: ifeq          163
+        12: invokestatic  #630                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        15: getfield      #678                // Field net/minecraft/client/Minecraft.field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+        18: checkcast     #499                // class net/minecraft/client/gui/inventory/GuiContainer
+        21: astore_2
+        22: iconst_0
+        23: istore_3
+        24: iload_3
+        25: aload_2
+        26: getfield      #560                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147002_h:Lnet/minecraft/inventory/Container;
+        29: getfield      #681                // Field net/minecraft/inventory/Container.field_75151_b:Ljava/util/List;
+        32: invokeinterface #354,  1          // InterfaceMethod java/util/List.size:()I
+        37: if_icmpge     163
+        40: aload_2
+        41: getfield      #560                // Field net/minecraft/client/gui/inventory/GuiContainer.field_147002_h:Lnet/minecraft/inventory/Container;
+        44: getfield      #681                // Field net/minecraft/inventory/Container.field_75151_b:Ljava/util/List;
+        47: iload_3
+        48: invokeinterface #379,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        53: checkcast     #493                // class net/minecraft/inventory/Slot
+        56: astore        4
+        58: aload         4
+        60: getfield      #684                // Field net/minecraft/inventory/Slot.field_75223_e:I
+        63: istore        5
+        65: aload         4
+        67: getfield      #687                // Field net/minecraft/inventory/Slot.field_75221_f:I
+        70: istore        6
+        72: iload_0
+        73: istore        7
+        75: iload_1
+        76: istore        8
+        78: aload_2
+        79: invokevirtual #690                // Method net/minecraft/client/gui/inventory/GuiContainer.getGuiLeft:()I
+        82: istore        9
+        84: aload_2
+        85: invokevirtual #693                // Method net/minecraft/client/gui/inventory/GuiContainer.getGuiTop:()I
+        88: istore        10
+        90: iload         7
+        92: iload         9
+        94: isub
+        95: istore        7
+        97: iload         8
+        99: iload         10
+       101: isub
+       102: istore        8
+       104: iload         7
+       106: iload         5
+       108: iconst_1
+       109: isub
+       110: if_icmplt     157
+       113: iload         7
+       115: iload         5
+       117: bipush        16
+       119: iadd
+       120: iconst_1
+       121: iadd
+       122: if_icmpge     157
+       125: iload         8
+       127: iload         6
+       129: iconst_1
+       130: isub
+       131: if_icmplt     157
+       134: iload         8
+       136: iload         6
+       138: bipush        16
+       140: iadd
+       141: iconst_1
+       142: iadd
+       143: if_icmpge     157
+       146: aload         4
+       148: invokevirtual #613                // Method net/minecraft/inventory/Slot.func_111238_b:()Z
+       151: ifeq          157
+       154: aload         4
+       156: areturn
+       157: iinc          3, 1
+       160: goto          24
+       163: aconst_null
+       164: areturn
+}

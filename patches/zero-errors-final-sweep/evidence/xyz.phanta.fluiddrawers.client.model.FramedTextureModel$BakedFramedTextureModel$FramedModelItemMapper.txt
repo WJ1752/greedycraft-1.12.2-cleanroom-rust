@@ -1,0 +1,40 @@
+Compiled from "FramedTextureModel.java"
+class xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper extends net.minecraft.client.renderer.block.model.ItemOverrideList {
+  final xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel this$0;
+    descriptor: Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;
+
+  xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper(xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel);
+    descriptor: (Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #17                 // Field this$0:Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;
+         5: aload_0
+         6: invokestatic  #23                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+         9: invokespecial #26                 // Method net/minecraft/client/renderer/block/model/ItemOverrideList."<init>":(Ljava/util/List;)V
+        12: return
+
+  public net.minecraft.client.renderer.block.model.IBakedModel handleItemState(net.minecraft.client.renderer.block.model.IBakedModel, net.minecraft.item.ItemStack, net.minecraft.world.World, net.minecraft.entity.EntityLivingBase);
+    descriptor: (Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/entity/EntityLivingBase;)Lnet/minecraft/client/renderer/block/model/IBakedModel;
+    Code:
+         0: aload_2
+         1: invokevirtual #37                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+         4: astore        5
+         6: aload         5
+         8: instanceof    #39                 // class xyz/phanta/fluiddrawers/item/base/FramedItem
+        11: ifeq          40
+        14: aload_0
+        15: getfield      #17                 // Field this$0:Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;
+        18: new           #41                 // class xyz/phanta/fluiddrawers/client/util/FramedModelData
+        21: dup
+        22: aload         5
+        24: checkcast     #39                 // class xyz/phanta/fluiddrawers/item/base/FramedItem
+        27: aload_2
+        28: invokeinterface #45,  2           // InterfaceMethod xyz/phanta/fluiddrawers/item/base/FramedItem.getMaterialData:(Lnet/minecraft/item/ItemStack;)Lcom/jaquadro/minecraft/storagedrawers/block/tile/tiledata/MaterialData;
+        33: invokespecial #48                 // Method xyz/phanta/fluiddrawers/client/util/FramedModelData."<init>":(Lcom/jaquadro/minecraft/storagedrawers/block/tile/tiledata/MaterialData;)V
+        36: invokestatic  #52                 // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel.access$000:(Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;Lxyz/phanta/fluiddrawers/client/util/FramedModelData;)Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        39: areturn
+        40: aload_0
+        41: getfield      #17                 // Field this$0:Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;
+        44: areturn
+}

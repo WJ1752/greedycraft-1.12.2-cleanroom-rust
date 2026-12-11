@@ -1,0 +1,216 @@
+Compiled from "SpriteSheetResource.java"
+public class hellfirepvp.astralsorcery.client.util.resource.SpriteSheetResource extends hellfirepvp.astralsorcery.client.util.resource.AbstractRenderableTexture {
+  protected double uPart;
+    descriptor: D
+
+  protected double vPart;
+    descriptor: D
+
+  protected int frameCount;
+    descriptor: I
+
+  protected int rows;
+    descriptor: I
+
+  protected int columns;
+    descriptor: I
+
+  private final hellfirepvp.astralsorcery.client.util.resource.AbstractRenderableTexture resource;
+    descriptor: Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;
+
+  public hellfirepvp.astralsorcery.client.util.resource.SpriteSheetResource(hellfirepvp.astralsorcery.client.util.resource.AbstractRenderableTexture, int, int);
+    descriptor: (Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;II)V
+    Code:
+       0: aload_0
+       1: invokespecial #24                 // Method hellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture."<init>":()V
+       4: iload_2
+       5: ifle          12
+       8: iload_3
+       9: ifgt          22
+      12: new           #26                 // class java/lang/IllegalArgumentException
+      15: dup
+      16: ldc           #28                 // String Can\'t instantiate a sprite sheet without any rows or columns!
+      18: invokespecial #31                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      21: athrow
+      22: aload_0
+      23: iload_2
+      24: iload_3
+      25: imul
+      26: putfield      #33                 // Field frameCount:I
+      29: aload_0
+      30: iload_2
+      31: putfield      #35                 // Field rows:I
+      34: aload_0
+      35: iload_3
+      36: putfield      #37                 // Field columns:I
+      39: aload_0
+      40: aload_1
+      41: putfield      #39                 // Field resource:Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;
+      44: aload_0
+      45: dconst_1
+      46: iload_3
+      47: i2d
+      48: ddiv
+      49: putfield      #41                 // Field uPart:D
+      52: aload_0
+      53: dconst_1
+      54: iload_2
+      55: i2d
+      56: ddiv
+      57: putfield      #43                 // Field vPart:D
+      60: return
+
+  public void bindTexture();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #39                 // Field resource:Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;
+       4: invokevirtual #48                 // Method hellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture.bindTexture:()V
+       7: return
+
+  public java.awt.geom.Point2D$Double getUVOffset();
+    descriptor: ()Ljava/awt/geom/Point2D$Double;
+    Code:
+       0: invokestatic  #56                 // Method hellfirepvp/astralsorcery/client/ClientScheduler.getClientTick:()J
+       3: lstore_1
+       4: aload_0
+       5: lload_1
+       6: invokevirtual #59                 // Method getUVOffset:(J)Lhellfirepvp/astralsorcery/common/util/data/Tuple;
+       9: astore_3
+      10: new           #7                  // class java/awt/geom/Point2D$Double
+      13: dup
+      14: aload_3
+      15: getfield      #65                 // Field hellfirepvp/astralsorcery/common/util/data/Tuple.key:Ljava/lang/Object;
+      18: checkcast     #67                 // class java/lang/Double
+      21: invokevirtual #71                 // Method java/lang/Double.doubleValue:()D
+      24: aload_3
+      25: getfield      #74                 // Field hellfirepvp/astralsorcery/common/util/data/Tuple.value:Ljava/lang/Object;
+      28: checkcast     #67                 // class java/lang/Double
+      31: invokevirtual #71                 // Method java/lang/Double.doubleValue:()D
+      34: invokespecial #77                 // Method java/awt/geom/Point2D$Double."<init>":(DD)V
+      37: areturn
+
+  public double getUWidth();
+    descriptor: ()D
+    Code:
+       0: aload_0
+       1: invokevirtual #86                 // Method getULength:()D
+       4: dreturn
+
+  public double getVWidth();
+    descriptor: ()D
+    Code:
+       0: aload_0
+       1: invokevirtual #90                 // Method getVLength:()D
+       4: dreturn
+
+  public hellfirepvp.astralsorcery.client.util.resource.AbstractRenderableTexture getResource();
+    descriptor: ()Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;
+    Code:
+       0: aload_0
+       1: getfield      #39                 // Field resource:Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;
+       4: areturn
+
+  public double getULength();
+    descriptor: ()D
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field uPart:D
+       4: dreturn
+
+  public double getVLength();
+    descriptor: ()D
+    Code:
+       0: aload_0
+       1: getfield      #43                 // Field vPart:D
+       4: dreturn
+
+  public hellfirepvp.astralsorcery.common.util.data.Tuple<java.lang.Double, java.lang.Double> getUVOffset(long);
+    descriptor: (J)Lhellfirepvp/astralsorcery/common/util/data/Tuple;
+    Code:
+       0: lload_1
+       1: aload_0
+       2: getfield      #33                 // Field frameCount:I
+       5: i2l
+       6: lrem
+       7: l2i
+       8: istore_3
+       9: new           #61                 // class hellfirepvp/astralsorcery/common/util/data/Tuple
+      12: dup
+      13: iload_3
+      14: aload_0
+      15: getfield      #37                 // Field columns:I
+      18: irem
+      19: i2d
+      20: aload_0
+      21: getfield      #41                 // Field uPart:D
+      24: dmul
+      25: invokestatic  #96                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      28: iload_3
+      29: aload_0
+      30: getfield      #37                 // Field columns:I
+      33: idiv
+      34: i2d
+      35: aload_0
+      36: getfield      #43                 // Field vPart:D
+      39: dmul
+      40: invokestatic  #96                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      43: invokespecial #99                 // Method hellfirepvp/astralsorcery/common/util/data/Tuple."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+      46: areturn
+
+  public int getFrameCount();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field frameCount:I
+       4: ireturn
+
+  public int getRows();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field rows:I
+       4: ireturn
+
+  public int getColumns();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field columns:I
+       4: ireturn
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: if_acmpne     7
+       5: iconst_1
+       6: ireturn
+       7: aload_1
+       8: ifnull        22
+      11: aload_0
+      12: invokevirtual #113                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      15: aload_1
+      16: invokevirtual #113                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      19: if_acmpeq     24
+      22: iconst_0
+      23: ireturn
+      24: aload_1
+      25: checkcast     #2                  // class hellfirepvp/astralsorcery/client/util/resource/SpriteSheetResource
+      28: astore_2
+      29: aload_0
+      30: getfield      #39                 // Field resource:Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;
+      33: aload_2
+      34: getfield      #39                 // Field resource:Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;
+      37: invokestatic  #118                // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      40: ireturn
+
+  public int hashCode();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #39                 // Field resource:Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;
+       4: invokevirtual #123                // Method hellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture.hashCode:()I
+       7: ireturn
+}

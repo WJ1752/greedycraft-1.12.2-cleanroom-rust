@@ -1,0 +1,1490 @@
+{
+  "schema_version": 1,
+  "version": "v1.3.6",
+  "mode": "verify-logs",
+  "source": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01",
+  "checks": [
+    {
+      "name": "runtime_log_evidence",
+      "passed": true,
+      "actual": [
+        "instance\\game\\logs\\latest.log",
+        "client.log",
+        "instance\\game\\logs\\cleanmix.log",
+        "instance\\game\\crafttweaker.log",
+        "client.log.stderr.log"
+      ],
+      "expected": "nonempty runtime log"
+    },
+    {
+      "name": "summary_json",
+      "passed": true,
+      "actual": [],
+      "expected": "valid UTF-8 JSON objects"
+    },
+    {
+      "name": "launcher_to_menu_ms",
+      "passed": false,
+      "actual": [
+        {
+          "file": "menu-jfr-summary.json",
+          "value": 184103
+        },
+        {
+          "file": "qa-run.json",
+          "value": 184103
+        }
+      ],
+      "expected": "0 <= launcher_to_menu_ms <= 90000 (measured by launcher)"
+    },
+    {
+      "name": "launcher_exit",
+      "passed": true,
+      "actual": [
+        {
+          "file": "menu-jfr-summary.json",
+          "value": 0
+        },
+        {
+          "file": "qa-run.json",
+          "value": 0
+        }
+      ],
+      "expected": "observed exit code 0"
+    },
+    {
+      "name": "crash_reports",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "cleanmix_log_evidence",
+      "passed": true,
+      "actual": [
+        "instance\\game\\logs\\cleanmix.log"
+      ],
+      "expected": "nonempty cleanmix.log"
+    },
+    {
+      "name": "cleanmix_critical",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "crafttweaker_log_evidence",
+      "passed": true,
+      "actual": [
+        "instance\\game\\crafttweaker.log"
+      ],
+      "expected": "nonempty crafttweaker.log"
+    },
+    {
+      "name": "crafttweaker_errors",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "crafttweaker_warnings",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "runtime_errors",
+      "passed": false,
+      "actual": 6,
+      "expected": 0
+    },
+    {
+      "name": "chisel_ctm_sprites",
+      "passed": true,
+      "actual": [
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_vanilla.dat",
+          "count": 420
+        }
+      ],
+      "expected": ">= 420 actual CTM atlas holders"
+    },
+    {
+      "name": "enderio_alloy_recipes",
+      "passed": true,
+      "actual": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 13100,
+          "count": 1083
+        }
+      ],
+      "expected": 1083
+    },
+    {
+      "name": "atlas_stitch_cache_hit",
+      "passed": false,
+      "actual": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 5114,
+          "sprites": 47488,
+          "state": "UNAVAILABLE",
+          "elapsed_ms": 9548,
+          "cache_hit": false
+        }
+      ],
+      "expected": "main atlas cached, AVAILABLE (small auxiliary atlases reported separately)"
+    },
+    {
+      "name": "inworld_memory_6gib_budget",
+      "passed": false,
+      "actual": {
+        "evidence": [
+          {
+            "file": "memory-samples.json",
+            "sample_count": 178,
+            "inworld_sample_count": 0,
+            "peak_working_set_bytes": 7237480448,
+            "peak_working_set_mib": 6902.199,
+            "peak_private_working_set_bytes": 7115681792,
+            "peak_private_working_set_mib": 6786.043,
+            "peak_commit_bytes": 7566196736,
+            "peak_commit_mib": 7215.688,
+            "steady_working_set_mib": null,
+            "steady_working_set_p95_mib": null,
+            "steady_working_set_mib_stats": {
+              "median": null,
+              "p95": null
+            },
+            "steady_private_working_set_mib": null,
+            "steady_private_working_set_p95_mib": null,
+            "steady_private_working_set_mib_stats": {
+              "median": null,
+              "p95": null
+            },
+            "peak_private_working_set_scope": "sampled EX2 PrivateWorkingSetSize; not a lifetime OS counter",
+            "peak_working_set_scope": "includes OS lifetime PeakWorkingSetSize",
+            "render_distance_chunks": 6,
+            "render_distance_settings": [
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+                "key": "renderDistance",
+                "value": 6
+              },
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+                "key": "ofRenderDistanceChunks",
+                "value": 6
+              },
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+                "key": "renderDistance",
+                "value": 6
+              },
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+                "key": "ofRenderDistanceChunks",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "launcher_to_menu_ms": 184103,
+            "launcher_exit": 0,
+            "started_utc": "2026-12-10T09:02:34.945724+00:00",
+            "finished_utc": "2026-12-10T09:05:40.913571+00:00",
+            "timed_out": false,
+            "mode": "menu",
+            "launch_kind": "cold",
+            "suite": "technical-coverage",
+            "requested_cases": [],
+            "isolated_instance": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game",
+            "jfr_exists": false,
+            "max_menu_ms": 90000,
+            "max_memory_mib": 6144,
+            "extra_jvm_args": [],
+            "caches_before": [
+              {
+                "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+                "bytes": 616,
+                "modified_ns": 1796187278269803500
+              }
+            ],
+            "caches_after": [
+              {
+                "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+                "bytes": 618,
+                "modified_ns": 1796893488691274300
+              },
+              {
+                "file": "instance\\game\\config\\stellarcore_stitcher_cache_vanilla.dat",
+                "bytes": 997053,
+                "modified_ns": 1796893465814000900
+              }
+            ],
+            "sample_count": 178,
+            "inworld_sample_count": 0,
+            "peak_working_set_bytes": 7237480448,
+            "peak_working_set_mib": 6902.199,
+            "peak_private_working_set_bytes": 7115681792,
+            "peak_private_working_set_mib": 6786.043,
+            "peak_commit_bytes": 7566196736,
+            "peak_commit_mib": 7215.688,
+            "steady_working_set_mib": null,
+            "steady_working_set_p95_mib": null,
+            "steady_working_set_mib_stats": {
+              "median": null,
+              "p95": null
+            },
+            "steady_private_working_set_mib": null,
+            "steady_private_working_set_p95_mib": null,
+            "steady_private_working_set_mib_stats": {
+              "median": null,
+              "p95": null
+            },
+            "peak_private_working_set_scope": "sampled EX2 PrivateWorkingSetSize; not a lifetime OS counter",
+            "peak_working_set_scope": "includes OS lifetime PeakWorkingSetSize",
+            "render_distance_chunks": 6,
+            "render_distance_settings": [
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+                "key": "renderDistance",
+                "value": 6
+              },
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+                "key": "ofRenderDistanceChunks",
+                "value": 6
+              },
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+                "key": "renderDistance",
+                "value": 6
+              },
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+                "key": "ofRenderDistanceChunks",
+                "value": 6
+              }
+            ],
+            "sampling_overhead_ms": {
+              "p95": 13.9784,
+              "max": 59.2641
+            },
+            "file": "menu-jfr-summary.json"
+          },
+          {
+            "launcher_to_menu_ms": 184103,
+            "launcher_exit": 0,
+            "started_utc": "2026-12-10T09:02:34.945724+00:00",
+            "finished_utc": "2026-12-10T09:05:40.913571+00:00",
+            "timed_out": false,
+            "mode": "menu",
+            "launch_kind": "cold",
+            "suite": "technical-coverage",
+            "requested_cases": [],
+            "isolated_instance": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game",
+            "jfr_exists": false,
+            "max_menu_ms": 90000,
+            "max_memory_mib": 6144,
+            "extra_jvm_args": [],
+            "caches_before": [
+              {
+                "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+                "bytes": 616,
+                "modified_ns": 1796187278269803500
+              }
+            ],
+            "caches_after": [
+              {
+                "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+                "bytes": 618,
+                "modified_ns": 1796893488691274300
+              },
+              {
+                "file": "instance\\game\\config\\stellarcore_stitcher_cache_vanilla.dat",
+                "bytes": 997053,
+                "modified_ns": 1796893465814000900
+              }
+            ],
+            "sample_count": 178,
+            "inworld_sample_count": 0,
+            "peak_working_set_bytes": 7237480448,
+            "peak_working_set_mib": 6902.199,
+            "peak_private_working_set_bytes": 7115681792,
+            "peak_private_working_set_mib": 6786.043,
+            "peak_commit_bytes": 7566196736,
+            "peak_commit_mib": 7215.688,
+            "steady_working_set_mib": null,
+            "steady_working_set_p95_mib": null,
+            "steady_working_set_mib_stats": {
+              "median": null,
+              "p95": null
+            },
+            "steady_private_working_set_mib": null,
+            "steady_private_working_set_p95_mib": null,
+            "steady_private_working_set_mib_stats": {
+              "median": null,
+              "p95": null
+            },
+            "peak_private_working_set_scope": "sampled EX2 PrivateWorkingSetSize; not a lifetime OS counter",
+            "peak_working_set_scope": "includes OS lifetime PeakWorkingSetSize",
+            "render_distance_chunks": 6,
+            "render_distance_settings": [
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+                "key": "renderDistance",
+                "value": 6
+              },
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+                "key": "ofRenderDistanceChunks",
+                "value": 6
+              },
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+                "key": "renderDistance",
+                "value": 6
+              },
+              {
+                "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+                "key": "ofRenderDistanceChunks",
+                "value": 6
+              }
+            ],
+            "sampling_overhead_ms": {
+              "p95": 13.9784,
+              "max": 59.2641
+            },
+            "file": "qa-run.json"
+          }
+        ],
+        "invalid": [],
+        "render_distances": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "inworld_sample_count": 0,
+        "limit_bytes": 6442450944
+      },
+      "expected": "peak_private_working_set_bytes <= 6442450944 AND peak_working_set_bytes <= 6442450944; render_distance == 6"
+    },
+    {
+      "name": "qa_timeout",
+      "passed": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "windows_memory_sampling",
+      "passed": true,
+      "actual": {
+        "samples": 178,
+        "errors": [],
+        "processes": [
+          {
+            "pid": 28896,
+            "parent_pid": 35692,
+            "executable": "java.exe",
+            "creation_time_100ns": 134413669570330025
+          }
+        ]
+      },
+      "expected": "real Windows samples of this launcher's Minecraft descendant"
+    }
+  ],
+  "notes": [
+    "Mirrored events are deduplicated by timestamp/thread/severity/logger suffix/message using the maximum per-file count. All file/line locations and differing records remain in error_events.",
+    "Forge missing-signature notices are classified separately; this does not establish JAR authenticity. --zero-errors includes them.",
+    "Menu-only evidence: in-world machine coverage and frame/TPS acceptance have not been demonstrated.",
+    "TICK records measure tick work, not elapsed wall-clock TPS; tps_capacity_estimate is explicitly an estimate. No frame/TPS budget is invented when samples are absent."
+  ],
+  "metrics": {
+    "launcher_to_menu_ms": [
+      {
+        "file": "menu-jfr-summary.json",
+        "value": 184103
+      },
+      {
+        "file": "qa-run.json",
+        "value": 184103
+      }
+    ],
+    "chisel_ctm_sprites": [
+      {
+        "file": "instance\\game\\config\\stellarcore_stitcher_cache_vanilla.dat",
+        "count": 420
+      }
+    ],
+    "enderio_alloy_recipes": [
+      {
+        "file": "instance\\game\\logs\\latest.log",
+        "line": 13100,
+        "count": 1083
+      }
+    ],
+    "atlas_stitches": [
+      {
+        "file": "instance\\game\\logs\\latest.log",
+        "line": 5114,
+        "sprites": 47488,
+        "state": "UNAVAILABLE",
+        "elapsed_ms": 9548,
+        "cache_hit": false
+      },
+      {
+        "file": "instance\\game\\logs\\latest.log",
+        "line": 5524,
+        "sprites": 21,
+        "state": "AVAILABLE",
+        "elapsed_ms": 0,
+        "cache_hit": true
+      }
+    ],
+    "server_lag": [],
+    "frames": [],
+    "ticks": [],
+    "windows_memory": [
+      {
+        "file": "memory-samples.json",
+        "sample_count": 178,
+        "inworld_sample_count": 0,
+        "peak_working_set_bytes": 7237480448,
+        "peak_working_set_mib": 6902.199,
+        "peak_private_working_set_bytes": 7115681792,
+        "peak_private_working_set_mib": 6786.043,
+        "peak_commit_bytes": 7566196736,
+        "peak_commit_mib": 7215.688,
+        "steady_working_set_mib": null,
+        "steady_working_set_p95_mib": null,
+        "steady_working_set_mib_stats": {
+          "median": null,
+          "p95": null
+        },
+        "steady_private_working_set_mib": null,
+        "steady_private_working_set_p95_mib": null,
+        "steady_private_working_set_mib_stats": {
+          "median": null,
+          "p95": null
+        },
+        "peak_private_working_set_scope": "sampled EX2 PrivateWorkingSetSize; not a lifetime OS counter",
+        "peak_working_set_scope": "includes OS lifetime PeakWorkingSetSize",
+        "render_distance_chunks": 6,
+        "render_distance_settings": [
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+            "key": "renderDistance",
+            "value": 6
+          },
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+            "key": "ofRenderDistanceChunks",
+            "value": 6
+          },
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+            "key": "renderDistance",
+            "value": 6
+          },
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+            "key": "ofRenderDistanceChunks",
+            "value": 6
+          }
+        ]
+      },
+      {
+        "launcher_to_menu_ms": 184103,
+        "launcher_exit": 0,
+        "started_utc": "2026-12-10T09:02:34.945724+00:00",
+        "finished_utc": "2026-12-10T09:05:40.913571+00:00",
+        "timed_out": false,
+        "mode": "menu",
+        "launch_kind": "cold",
+        "suite": "technical-coverage",
+        "requested_cases": [],
+        "isolated_instance": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game",
+        "jfr_exists": false,
+        "max_menu_ms": 90000,
+        "max_memory_mib": 6144,
+        "extra_jvm_args": [],
+        "caches_before": [
+          {
+            "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+            "bytes": 616,
+            "modified_ns": 1796187278269803500
+          }
+        ],
+        "caches_after": [
+          {
+            "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+            "bytes": 618,
+            "modified_ns": 1796893488691274300
+          },
+          {
+            "file": "instance\\game\\config\\stellarcore_stitcher_cache_vanilla.dat",
+            "bytes": 997053,
+            "modified_ns": 1796893465814000900
+          }
+        ],
+        "sample_count": 178,
+        "inworld_sample_count": 0,
+        "peak_working_set_bytes": 7237480448,
+        "peak_working_set_mib": 6902.199,
+        "peak_private_working_set_bytes": 7115681792,
+        "peak_private_working_set_mib": 6786.043,
+        "peak_commit_bytes": 7566196736,
+        "peak_commit_mib": 7215.688,
+        "steady_working_set_mib": null,
+        "steady_working_set_p95_mib": null,
+        "steady_working_set_mib_stats": {
+          "median": null,
+          "p95": null
+        },
+        "steady_private_working_set_mib": null,
+        "steady_private_working_set_p95_mib": null,
+        "steady_private_working_set_mib_stats": {
+          "median": null,
+          "p95": null
+        },
+        "peak_private_working_set_scope": "sampled EX2 PrivateWorkingSetSize; not a lifetime OS counter",
+        "peak_working_set_scope": "includes OS lifetime PeakWorkingSetSize",
+        "render_distance_chunks": 6,
+        "render_distance_settings": [
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+            "key": "renderDistance",
+            "value": 6
+          },
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+            "key": "ofRenderDistanceChunks",
+            "value": 6
+          },
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+            "key": "renderDistance",
+            "value": 6
+          },
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+            "key": "ofRenderDistanceChunks",
+            "value": 6
+          }
+        ],
+        "sampling_overhead_ms": {
+          "p95": 13.9784,
+          "max": 59.2641
+        },
+        "file": "menu-jfr-summary.json"
+      },
+      {
+        "launcher_to_menu_ms": 184103,
+        "launcher_exit": 0,
+        "started_utc": "2026-12-10T09:02:34.945724+00:00",
+        "finished_utc": "2026-12-10T09:05:40.913571+00:00",
+        "timed_out": false,
+        "mode": "menu",
+        "launch_kind": "cold",
+        "suite": "technical-coverage",
+        "requested_cases": [],
+        "isolated_instance": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game",
+        "jfr_exists": false,
+        "max_menu_ms": 90000,
+        "max_memory_mib": 6144,
+        "extra_jvm_args": [],
+        "caches_before": [
+          {
+            "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+            "bytes": 616,
+            "modified_ns": 1796187278269803500
+          }
+        ],
+        "caches_after": [
+          {
+            "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+            "bytes": 618,
+            "modified_ns": 1796893488691274300
+          },
+          {
+            "file": "instance\\game\\config\\stellarcore_stitcher_cache_vanilla.dat",
+            "bytes": 997053,
+            "modified_ns": 1796893465814000900
+          }
+        ],
+        "sample_count": 178,
+        "inworld_sample_count": 0,
+        "peak_working_set_bytes": 7237480448,
+        "peak_working_set_mib": 6902.199,
+        "peak_private_working_set_bytes": 7115681792,
+        "peak_private_working_set_mib": 6786.043,
+        "peak_commit_bytes": 7566196736,
+        "peak_commit_mib": 7215.688,
+        "steady_working_set_mib": null,
+        "steady_working_set_p95_mib": null,
+        "steady_working_set_mib_stats": {
+          "median": null,
+          "p95": null
+        },
+        "steady_private_working_set_mib": null,
+        "steady_private_working_set_p95_mib": null,
+        "steady_private_working_set_mib_stats": {
+          "median": null,
+          "p95": null
+        },
+        "peak_private_working_set_scope": "sampled EX2 PrivateWorkingSetSize; not a lifetime OS counter",
+        "peak_working_set_scope": "includes OS lifetime PeakWorkingSetSize",
+        "render_distance_chunks": 6,
+        "render_distance_settings": [
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+            "key": "renderDistance",
+            "value": 6
+          },
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+            "key": "ofRenderDistanceChunks",
+            "value": 6
+          },
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+            "key": "renderDistance",
+            "value": 6
+          },
+          {
+            "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+            "key": "ofRenderDistanceChunks",
+            "value": 6
+          }
+        ],
+        "sampling_overhead_ms": {
+          "p95": 13.9784,
+          "max": 59.2641
+        },
+        "file": "qa-run.json"
+      }
+    ],
+    "jvm_memory": []
+  },
+  "log_files": {
+    "instance\\game\\logs\\latest.log": {
+      "bytes": 1776875,
+      "utf8_replacement_characters": 0
+    },
+    "client.log": {
+      "bytes": 97493,
+      "utf8_replacement_characters": 32
+    },
+    "instance\\game\\logs\\cleanmix.log": {
+      "bytes": 231124,
+      "utf8_replacement_characters": 0
+    },
+    "instance\\game\\crafttweaker.log": {
+      "bytes": 16485117,
+      "utf8_replacement_characters": 0
+    },
+    "client.log.stderr.log": {
+      "bytes": 1724,
+      "utf8_replacement_characters": 8
+    }
+  },
+  "summaries": {
+    "menu-jfr-summary.json": {
+      "launcher_to_menu_ms": 184103,
+      "launcher_exit": 0,
+      "started_utc": "2026-12-10T09:02:34.945724+00:00",
+      "finished_utc": "2026-12-10T09:05:40.913571+00:00",
+      "timed_out": false,
+      "mode": "menu",
+      "launch_kind": "cold",
+      "suite": "technical-coverage",
+      "requested_cases": [],
+      "isolated_instance": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game",
+      "jfr_exists": false,
+      "max_menu_ms": 90000,
+      "max_memory_mib": 6144,
+      "extra_jvm_args": [],
+      "caches_before": [
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+          "bytes": 616,
+          "modified_ns": 1796187278269803500
+        }
+      ],
+      "caches_after": [
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+          "bytes": 618,
+          "modified_ns": 1796893488691274300
+        },
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_vanilla.dat",
+          "bytes": 997053,
+          "modified_ns": 1796893465814000900
+        }
+      ],
+      "sample_count": 178,
+      "inworld_sample_count": 0,
+      "peak_working_set_bytes": 7237480448,
+      "peak_working_set_mib": 6902.199,
+      "peak_private_working_set_bytes": 7115681792,
+      "peak_private_working_set_mib": 6786.043,
+      "peak_commit_bytes": 7566196736,
+      "peak_commit_mib": 7215.688,
+      "steady_working_set_mib": null,
+      "steady_working_set_p95_mib": null,
+      "steady_working_set_mib_stats": {
+        "median": null,
+        "p95": null
+      },
+      "steady_private_working_set_mib": null,
+      "steady_private_working_set_p95_mib": null,
+      "steady_private_working_set_mib_stats": {
+        "median": null,
+        "p95": null
+      },
+      "peak_private_working_set_scope": "sampled EX2 PrivateWorkingSetSize; not a lifetime OS counter",
+      "peak_working_set_scope": "includes OS lifetime PeakWorkingSetSize",
+      "render_distance_chunks": 6,
+      "render_distance_settings": [
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+          "key": "renderDistance",
+          "value": 6
+        },
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+          "key": "ofRenderDistanceChunks",
+          "value": 6
+        },
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+          "key": "renderDistance",
+          "value": 6
+        },
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+          "key": "ofRenderDistanceChunks",
+          "value": 6
+        }
+      ],
+      "sampling_overhead_ms": {
+        "p95": 13.9784,
+        "max": 59.2641
+      }
+    },
+    "qa-run.json": {
+      "launcher_to_menu_ms": 184103,
+      "launcher_exit": 0,
+      "started_utc": "2026-12-10T09:02:34.945724+00:00",
+      "finished_utc": "2026-12-10T09:05:40.913571+00:00",
+      "timed_out": false,
+      "mode": "menu",
+      "launch_kind": "cold",
+      "suite": "technical-coverage",
+      "requested_cases": [],
+      "isolated_instance": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game",
+      "jfr_exists": false,
+      "max_menu_ms": 90000,
+      "max_memory_mib": 6144,
+      "extra_jvm_args": [],
+      "caches_before": [
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+          "bytes": 616,
+          "modified_ns": 1796187278269803500
+        }
+      ],
+      "caches_after": [
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+          "bytes": 618,
+          "modified_ns": 1796893488691274300
+        },
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_vanilla.dat",
+          "bytes": 997053,
+          "modified_ns": 1796893465814000900
+        }
+      ],
+      "sample_count": 178,
+      "inworld_sample_count": 0,
+      "peak_working_set_bytes": 7237480448,
+      "peak_working_set_mib": 6902.199,
+      "peak_private_working_set_bytes": 7115681792,
+      "peak_private_working_set_mib": 6786.043,
+      "peak_commit_bytes": 7566196736,
+      "peak_commit_mib": 7215.688,
+      "steady_working_set_mib": null,
+      "steady_working_set_p95_mib": null,
+      "steady_working_set_mib_stats": {
+        "median": null,
+        "p95": null
+      },
+      "steady_private_working_set_mib": null,
+      "steady_private_working_set_p95_mib": null,
+      "steady_private_working_set_mib_stats": {
+        "median": null,
+        "p95": null
+      },
+      "peak_private_working_set_scope": "sampled EX2 PrivateWorkingSetSize; not a lifetime OS counter",
+      "peak_working_set_scope": "includes OS lifetime PeakWorkingSetSize",
+      "render_distance_chunks": 6,
+      "render_distance_settings": [
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+          "key": "renderDistance",
+          "value": 6
+        },
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+          "key": "ofRenderDistanceChunks",
+          "value": 6
+        },
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+          "key": "renderDistance",
+          "value": 6
+        },
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+          "key": "ofRenderDistanceChunks",
+          "value": 6
+        }
+      ],
+      "sampling_overhead_ms": {
+        "p95": 13.9784,
+        "max": 59.2641
+      }
+    }
+  },
+  "crash_report_files": [],
+  "error_events": [
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod redstoneflux is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source RedstoneFlux-1.12-2.1.1.1-universal.jar, however there is no signature matching that description",
+      "timestamp": "17:03:01",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:01] [Client thread/ERROR] [FML]: The mod redstoneflux is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source RedstoneFlux-1.12-2.1.1.1-universal.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1360
+        },
+        {
+          "file": "client.log",
+          "line": 110
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod cofhworld is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source CoFHWorld-1.12.2-1.4.0.1-universal.jar, however there is no signature matching that description",
+      "timestamp": "17:03:01",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:01] [Client thread/ERROR] [FML]: The mod cofhworld is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source CoFHWorld-1.12.2-1.4.0.1-universal.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1365
+        },
+        {
+          "file": "client.log",
+          "line": 111
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod thermalfoundation is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source ThermalFoundation-1.12.2-2.6.7.1-universal.jar, however there is no signature matching that description",
+      "timestamp": "17:03:01",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:01] [Client thread/ERROR] [FML]: The mod thermalfoundation is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source ThermalFoundation-1.12.2-2.6.7.1-universal.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1366
+        },
+        {
+          "file": "client.log",
+          "line": 112
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod thermalexpansion is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source ThermalExpansion-1.12.2-5.5.7.1-universal.jar, however there is no signature matching that description",
+      "timestamp": "17:03:01",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:01] [Client thread/ERROR] [FML]: The mod thermalexpansion is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source ThermalExpansion-1.12.2-5.5.7.1-universal.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1368
+        },
+        {
+          "file": "client.log",
+          "line": 113
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod appliedenergistics2 is expecting signature dfa4d3ac143316c6f32aa1a1beda1e34d42132e5 for source appliedenergistics2-rv6-stable-7.jar, however there is no signature matching that description",
+      "timestamp": "17:03:02",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:02] [Client thread/ERROR] [FML]: The mod appliedenergistics2 is expecting signature dfa4d3ac143316c6f32aa1a1beda1e34d42132e5 for source appliedenergistics2-rv6-stable-7.jar, however there is no signature matching that description",
+        "[17:03:02] [Client thread/INFO] [Hammer Core [ASM]]: Transforming net.minecraft.client.renderer.entity.RenderManager (bzf)...",
+        "[17:03:02] [Client thread/INFO] [Hammer Core [ASM]]:   -Patched renderEntity!"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1429
+        },
+        {
+          "file": "client.log",
+          "line": 121
+        }
+      ],
+      "record_variants": [
+        {
+          "location": {
+            "file": "client.log",
+            "line": 121
+          },
+          "record": [
+            "[17:03:02] [Client thread/ERROR] [FML]: The mod appliedenergistics2 is expecting signature dfa4d3ac143316c6f32aa1a1beda1e34d42132e5 for source appliedenergistics2-rv6-stable-7.jar, however there is no signature matching that description"
+          ]
+        }
+      ],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod biggerpacketsplz is expecting signature 266588b191a3e2974a4a577f282858a3bc07da42 for source biggerpacketsplz-since1.8-1.2.jar, however there is no signature matching that description",
+      "timestamp": "17:03:03",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:03] [Client thread/ERROR] [FML]: The mod biggerpacketsplz is expecting signature 266588b191a3e2974a4a577f282858a3bc07da42 for source biggerpacketsplz-since1.8-1.2.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1522
+        },
+        {
+          "file": "client.log",
+          "line": 122
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod reborncore is expecting signature 8727a3141c8ec7f173b87aa78b9b9807867c4e6b for source RebornCore-1.12.2-3.19.5-universal.jar, however there is no signature matching that description",
+      "timestamp": "17:03:14",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:14] [Client thread/ERROR] [FML]: The mod reborncore is expecting signature 8727a3141c8ec7f173b87aa78b9b9807867c4e6b for source RebornCore-1.12.2-3.19.5-universal.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1686
+        },
+        {
+          "file": "client.log",
+          "line": 128
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod logisticspipes is expecting signature e0c86912b2f7cc0cc646ad57799574aea43dbd45 for source logisticspipes-0.10.4.3.jar, however there is no signature matching that description",
+      "timestamp": "17:03:14",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:14] [Client thread/ERROR] [FML]: The mod logisticspipes is expecting signature e0c86912b2f7cc0cc646ad57799574aea43dbd45 for source logisticspipes-0.10.4.3.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1688
+        },
+        {
+          "file": "client.log",
+          "line": 129
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod magicfeather is expecting signature @FINGERPRINT@ for source magicfeather-1.12.2-2.2.0.jar, however there is no signature matching that description",
+      "timestamp": "17:03:14",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:14] [Client thread/ERROR] [FML]: The mod magicfeather is expecting signature @FINGERPRINT@ for source magicfeather-1.12.2-2.2.0.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1693
+        },
+        {
+          "file": "client.log",
+          "line": 130
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod modularmachinery is expecting signature a0f0b759d895c15ceb3e3bcb5f3c2db7c582edf0 for source modularmachinery-1.12.2-1.11.1.jar, however there is no signature matching that description",
+      "timestamp": "17:03:14",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:14] [Client thread/ERROR] [FML]: The mod modularmachinery is expecting signature a0f0b759d895c15ceb3e3bcb5f3c2db7c582edf0 for source modularmachinery-1.12.2-1.11.1.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1695
+        },
+        {
+          "file": "client.log",
+          "line": 131
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod redstonearsenal is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source RedstoneArsenal-1.12.2-2.6.6.1-universal.jar, however there is no signature matching that description",
+      "timestamp": "17:03:15",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:15] [Client thread/ERROR] [FML]: The mod redstonearsenal is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source RedstoneArsenal-1.12.2-2.6.6.1-universal.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1697
+        },
+        {
+          "file": "client.log",
+          "line": 132
+        }
+      ],
+      "record_variants": [],
+      "count": 1
+    },
+    {
+      "category": "forge_signature_notice",
+      "severity": "ERROR",
+      "logger": "FML",
+      "message": "The mod snad is expecting signature @FINGERPRINT@ for source Snad-1.12.1-1.7.09.16a.jar, however there is no signature matching that description",
+      "timestamp": "17:03:15",
+      "thread": "Client thread",
+      "record": [
+        "[17:03:15] [Client thread/ERROR] [FML]: The mod snad is expecting signature @FINGERPRINT@ for source Snad-1.12.1-1.7.09.16a.jar, however there is no signature matching that description"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 1698
+        },
+        {
+          "file": "client.log",
+          "line": 133
+        }
+      ],
+      "record_variants": [
+        {
+          "location": {
+            "file": "client.log",
+            "line": 133
+          },
+          "record": [
+            "[17:03:15] [Client thread/ERROR] [FML]: The mod snad is expecting signature @FINGERPRINT@ for source Snad-1.12.1-1.7.09.16a.jar, however there is no signature matching that description",
+            "renderTravelingItems: 1DC89045B3843119F8E37D8B13D6D81C34DF7CA4"
+          ]
+        }
+      ],
+      "count": 1
+    },
+    {
+      "category": "runtime_error",
+      "severity": "ERROR",
+      "logger": "net.minecraft.client.renderer.texture.TextureMap",
+      "message": "Using missing texture, unable to load minecraft:textures/missingno.png, java.io.FileNotFoundException",
+      "timestamp": "17:04:11",
+      "thread": "Client thread",
+      "record": [
+        "[17:04:11] [Client thread/ERROR] [net.minecraft.client.renderer.texture.TextureMap]: Using missing texture, unable to load minecraft:textures/missingno.png, java.io.FileNotFoundException"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 5106
+        },
+        {
+          "file": "client.log",
+          "line": 583
+        }
+      ],
+      "record_variants": [
+        {
+          "location": {
+            "file": "client.log",
+            "line": 583
+          },
+          "record": [
+            "[17:04:11] [Client thread/ERROR] [minecraft/TextureMap]: Using missing texture, unable to load minecraft:textures/missingno.png, java.io.FileNotFoundException"
+          ]
+        }
+      ],
+      "count": 1
+    },
+    {
+      "category": "runtime_error",
+      "severity": "ERROR",
+      "logger": "net.minecraft.client.renderer.texture.TextureMap",
+      "message": "Using missing texture, unable to load fluiddrawers:textures/generated/framing/side.png, java.io.FileNotFoundException",
+      "timestamp": "17:04:13",
+      "thread": "Client thread",
+      "record": [
+        "[17:04:13] [Client thread/ERROR] [net.minecraft.client.renderer.texture.TextureMap]: Using missing texture, unable to load fluiddrawers:textures/generated/framing/side.png, java.io.FileNotFoundException"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 5107
+        },
+        {
+          "file": "client.log",
+          "line": 584
+        }
+      ],
+      "record_variants": [
+        {
+          "location": {
+            "file": "client.log",
+            "line": 584
+          },
+          "record": [
+            "[17:04:13] [Client thread/ERROR] [minecraft/TextureMap]: Using missing texture, unable to load fluiddrawers:textures/generated/framing/side.png, java.io.FileNotFoundException"
+          ]
+        }
+      ],
+      "count": 1
+    },
+    {
+      "category": "runtime_error",
+      "severity": "ERROR",
+      "logger": "net.minecraft.client.renderer.texture.TextureMap",
+      "message": "Using missing texture, unable to load minecraft:textures/.png, java.io.FileNotFoundException",
+      "timestamp": "17:04:13",
+      "thread": "Client thread",
+      "record": [
+        "[17:04:13] [Client thread/ERROR] [net.minecraft.client.renderer.texture.TextureMap]: Using missing texture, unable to load minecraft:textures/.png, java.io.FileNotFoundException"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 5108
+        },
+        {
+          "file": "client.log",
+          "line": 585
+        }
+      ],
+      "record_variants": [
+        {
+          "location": {
+            "file": "client.log",
+            "line": 585
+          },
+          "record": [
+            "[17:04:13] [Client thread/ERROR] [minecraft/TextureMap]: Using missing texture, unable to load minecraft:textures/.png, java.io.FileNotFoundException"
+          ]
+        }
+      ],
+      "count": 1
+    },
+    {
+      "category": "runtime_error",
+      "severity": "ERROR",
+      "logger": "net.minecraft.client.renderer.texture.TextureMap",
+      "message": "Using missing texture, unable to load minecraft:textures/textures/atlas/blocks.png.png, java.io.FileNotFoundException",
+      "timestamp": "17:04:15",
+      "thread": "Client thread",
+      "record": [
+        "[17:04:15] [Client thread/ERROR] [net.minecraft.client.renderer.texture.TextureMap]: Using missing texture, unable to load minecraft:textures/textures/atlas/blocks.png.png, java.io.FileNotFoundException"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 5109
+        },
+        {
+          "file": "client.log",
+          "line": 586
+        }
+      ],
+      "record_variants": [
+        {
+          "location": {
+            "file": "client.log",
+            "line": 586
+          },
+          "record": [
+            "[17:04:15] [Client thread/ERROR] [minecraft/TextureMap]: Using missing texture, unable to load minecraft:textures/textures/atlas/blocks.png.png, java.io.FileNotFoundException"
+          ]
+        }
+      ],
+      "count": 1
+    },
+    {
+      "category": "runtime_error",
+      "severity": "ERROR",
+      "logger": "net.minecraft.client.renderer.texture.TextureMap",
+      "message": "Using missing texture, unable to load fluiddrawers:textures/generated/framing/front.png, java.io.FileNotFoundException",
+      "timestamp": "17:04:15",
+      "thread": "Client thread",
+      "record": [
+        "[17:04:15] [Client thread/ERROR] [net.minecraft.client.renderer.texture.TextureMap]: Using missing texture, unable to load fluiddrawers:textures/generated/framing/front.png, java.io.FileNotFoundException"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 5110
+        },
+        {
+          "file": "client.log",
+          "line": 587
+        }
+      ],
+      "record_variants": [
+        {
+          "location": {
+            "file": "client.log",
+            "line": 587
+          },
+          "record": [
+            "[17:04:15] [Client thread/ERROR] [minecraft/TextureMap]: Using missing texture, unable to load fluiddrawers:textures/generated/framing/front.png, java.io.FileNotFoundException"
+          ]
+        }
+      ],
+      "count": 1
+    },
+    {
+      "category": "runtime_error",
+      "severity": "ERROR",
+      "logger": "net.minecraft.client.renderer.texture.TextureMap",
+      "message": "Using missing texture, unable to load fluiddrawers:textures/generated/framing/trim.png, java.io.FileNotFoundException",
+      "timestamp": "17:04:15",
+      "thread": "Client thread",
+      "record": [
+        "[17:04:15] [Client thread/ERROR] [net.minecraft.client.renderer.texture.TextureMap]: Using missing texture, unable to load fluiddrawers:textures/generated/framing/trim.png, java.io.FileNotFoundException"
+      ],
+      "locations": [
+        {
+          "file": "instance\\game\\logs\\latest.log",
+          "line": 5111
+        },
+        {
+          "file": "client.log",
+          "line": 588
+        }
+      ],
+      "record_variants": [
+        {
+          "location": {
+            "file": "client.log",
+            "line": 588
+          },
+          "record": [
+            "[17:04:15] [Client thread/ERROR] [minecraft/TextureMap]: Using missing texture, unable to load fluiddrawers:textures/generated/framing/trim.png, java.io.FileNotFoundException"
+          ]
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "error_counts": {
+    "forge_signature_notice": 12,
+    "runtime_error": 6
+  },
+  "raw_error_events_per_file": {
+    "instance\\game\\logs\\latest.log": 18,
+    "client.log": 18
+  },
+  "crafttweaker_findings": [],
+  "machine_reports": [
+    {
+      "file": "instance\\game\\mixed-factory-results.txt",
+      "machines": [],
+      "failures": [],
+      "smoke": false,
+      "end": false,
+      "suites_finished": false,
+      "mixed_pass": false,
+      "mixed_validation_error": null
+    }
+  ],
+  "passed": false,
+  "failed_checks": [
+    "launcher_to_menu_ms",
+    "runtime_errors",
+    "atlas_stitch_cache_hit",
+    "inworld_memory_6gib_budget"
+  ],
+  "runs": {
+    "cold": {
+      "launcher_to_menu_ms": 184103,
+      "launcher_exit": 0,
+      "started_utc": "2026-12-10T09:02:34.945724+00:00",
+      "finished_utc": "2026-12-10T09:05:40.913571+00:00",
+      "timed_out": false,
+      "mode": "menu",
+      "launch_kind": "cold",
+      "suite": "technical-coverage",
+      "requested_cases": [],
+      "isolated_instance": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game",
+      "jfr_exists": false,
+      "max_menu_ms": 90000,
+      "max_memory_mib": 6144,
+      "extra_jvm_args": [],
+      "caches_before": [
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+          "bytes": 616,
+          "modified_ns": 1796187278269803500
+        }
+      ],
+      "caches_after": [
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_jei.dat",
+          "bytes": 618,
+          "modified_ns": 1796893488691274300
+        },
+        {
+          "file": "instance\\game\\config\\stellarcore_stitcher_cache_vanilla.dat",
+          "bytes": 997053,
+          "modified_ns": 1796893465814000900
+        }
+      ],
+      "sample_count": 178,
+      "inworld_sample_count": 0,
+      "peak_working_set_bytes": 7237480448,
+      "peak_working_set_mib": 6902.199,
+      "peak_private_working_set_bytes": 7115681792,
+      "peak_private_working_set_mib": 6786.043,
+      "peak_commit_bytes": 7566196736,
+      "peak_commit_mib": 7215.688,
+      "steady_working_set_mib": null,
+      "steady_working_set_p95_mib": null,
+      "steady_working_set_mib_stats": {
+        "median": null,
+        "p95": null
+      },
+      "steady_private_working_set_mib": null,
+      "steady_private_working_set_p95_mib": null,
+      "steady_private_working_set_mib_stats": {
+        "median": null,
+        "p95": null
+      },
+      "peak_private_working_set_scope": "sampled EX2 PrivateWorkingSetSize; not a lifetime OS counter",
+      "peak_working_set_scope": "includes OS lifetime PeakWorkingSetSize",
+      "render_distance_chunks": 6,
+      "render_distance_settings": [
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+          "key": "renderDistance",
+          "value": 6
+        },
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+          "key": "ofRenderDistanceChunks",
+          "value": 6
+        },
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\options.txt",
+          "key": "renderDistance",
+          "value": 6
+        },
+        {
+          "file": "F:\\反重力项目\\GCR\\.cache\\repo-greedycraft-1.12.2-cleanroom-rust\\patches\\zero-errors-final-sweep\\live-menu-01\\instance\\game\\optionsof.txt",
+          "key": "ofRenderDistanceChunks",
+          "value": 6
+        }
+      ],
+      "sampling_overhead_ms": {
+        "p95": 13.9784,
+        "max": 59.2641
+      }
+    }
+  }
+}

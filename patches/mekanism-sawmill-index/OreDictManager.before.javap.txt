@@ -1,0 +1,2430 @@
+Compiled from "OreDictManager.java"
+public final class mekanism.common.integration.OreDictManager {
+  private static final java.util.List<java.lang.String> minorCompatIngot;
+
+  private static final java.util.List<java.lang.String> minorCompatGem;
+
+  public mekanism.common.integration.OreDictManager();
+    Code:
+         0: aload_0
+         1: invokespecial #48                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void init(net.minecraftforge.event.RegistryEvent$Register<net.minecraft.item.crafting.IRecipe>);
+    Code:
+         0: invokestatic  #59                 // Method addLogRecipes:()V
+         3: ldc           #61                 // String plankWood
+         5: iconst_0
+         6: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+         9: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+        12: astore_2
+        13: aload_2
+        14: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        19: ifeq          135
+        22: aload_2
+        23: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        28: checkcast     #85                 // class net/minecraft/item/ItemStack
+        31: astore_3
+        32: aload_3
+        33: iconst_1
+        34: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+        37: astore_3
+        38: getstatic     #95                 // Field mekanism/common/recipe/RecipeHandler$Recipe.PRECISION_SAWMILL:Lmekanism/common/recipe/RecipeHandler$Recipe;
+        41: aload_3
+        42: invokevirtual #99                 // Method mekanism/common/recipe/RecipeHandler$Recipe.containsRecipe:(Lnet/minecraft/item/ItemStack;)Z
+        45: ifne          86
+        48: aload_3
+        49: new           #85                 // class net/minecraft/item/ItemStack
+        52: dup
+        53: getstatic     #105                // Field net/minecraft/init/Items.field_151055_y:Lnet/minecraft/item/Item;
+        56: bipush        6
+        58: invokespecial #108                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;I)V
+        61: new           #85                 // class net/minecraft/item/ItemStack
+        64: dup
+        65: getstatic     #113                // Field mekanism/common/MekanismItems.Sawdust:Lnet/minecraft/item/Item;
+        68: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+        71: invokestatic  #122                // Method mekanism/common/config/MekanismConfig.current:()Lmekanism/common/config/MekanismConfig;
+        74: getfield      #126                // Field mekanism/common/config/MekanismConfig.general:Lmekanism/common/config/GeneralConfig;
+        77: getfield      #132                // Field mekanism/common/config/GeneralConfig.sawdustChancePlank:Lmekanism/common/config/options/DoubleOption;
+        80: invokevirtual #138                // Method mekanism/common/config/options/DoubleOption.val:()D
+        83: invokestatic  #142                // Method mekanism/common/recipe/RecipeHandler.addPrecisionSawmillRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;D)V
+        86: aload_3
+        87: new           #144                // class net/minecraftforge/fluids/FluidStack
+        90: dup
+        91: getstatic     #150                // Field net/minecraftforge/fluids/FluidRegistry.WATER:Lnet/minecraftforge/fluids/Fluid;
+        94: bipush        20
+        96: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+        99: new           #155                // class mekanism/api/gas/GasStack
+       102: dup
+       103: getstatic     #161                // Field mekanism/common/MekanismFluids.Oxygen:Lmekanism/api/gas/Gas;
+       106: bipush        20
+       108: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       111: getstatic     #168                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+       114: new           #155                // class mekanism/api/gas/GasStack
+       117: dup
+       118: getstatic     #171                // Field mekanism/common/MekanismFluids.Hydrogen:Lmekanism/api/gas/Gas;
+       121: bipush        20
+       123: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       126: dconst_0
+       127: bipush        30
+       129: invokestatic  #175                // Method mekanism/common/recipe/RecipeHandler.addPRCRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/FluidStack;Lmekanism/api/gas/GasStack;Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;DI)V
+       132: goto          13
+       135: ldc           #177                // String slabWood
+       137: iconst_0
+       138: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       141: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       144: astore_2
+       145: aload_2
+       146: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       151: ifeq          270
+       154: aload_2
+       155: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       160: checkcast     #85                 // class net/minecraft/item/ItemStack
+       163: astore_3
+       164: aload_3
+       165: iconst_1
+       166: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       169: astore_3
+       170: getstatic     #95                 // Field mekanism/common/recipe/RecipeHandler$Recipe.PRECISION_SAWMILL:Lmekanism/common/recipe/RecipeHandler$Recipe;
+       173: aload_3
+       174: invokevirtual #99                 // Method mekanism/common/recipe/RecipeHandler$Recipe.containsRecipe:(Lnet/minecraft/item/ItemStack;)Z
+       177: ifne          221
+       180: aload_3
+       181: new           #85                 // class net/minecraft/item/ItemStack
+       184: dup
+       185: getstatic     #105                // Field net/minecraft/init/Items.field_151055_y:Lnet/minecraft/item/Item;
+       188: iconst_3
+       189: invokespecial #108                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;I)V
+       192: new           #85                 // class net/minecraft/item/ItemStack
+       195: dup
+       196: getstatic     #113                // Field mekanism/common/MekanismItems.Sawdust:Lnet/minecraft/item/Item;
+       199: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+       202: invokestatic  #122                // Method mekanism/common/config/MekanismConfig.current:()Lmekanism/common/config/MekanismConfig;
+       205: getfield      #126                // Field mekanism/common/config/MekanismConfig.general:Lmekanism/common/config/GeneralConfig;
+       208: getfield      #132                // Field mekanism/common/config/GeneralConfig.sawdustChancePlank:Lmekanism/common/config/options/DoubleOption;
+       211: invokevirtual #138                // Method mekanism/common/config/options/DoubleOption.val:()D
+       214: ldc2_w        #178                // double 2.0d
+       217: ddiv
+       218: invokestatic  #142                // Method mekanism/common/recipe/RecipeHandler.addPrecisionSawmillRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;D)V
+       221: aload_3
+       222: new           #144                // class net/minecraftforge/fluids/FluidStack
+       225: dup
+       226: getstatic     #150                // Field net/minecraftforge/fluids/FluidRegistry.WATER:Lnet/minecraftforge/fluids/Fluid;
+       229: bipush        10
+       231: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+       234: new           #155                // class mekanism/api/gas/GasStack
+       237: dup
+       238: getstatic     #161                // Field mekanism/common/MekanismFluids.Oxygen:Lmekanism/api/gas/Gas;
+       241: bipush        10
+       243: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       246: getstatic     #168                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+       249: new           #155                // class mekanism/api/gas/GasStack
+       252: dup
+       253: getstatic     #171                // Field mekanism/common/MekanismFluids.Hydrogen:Lmekanism/api/gas/Gas;
+       256: bipush        10
+       258: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       261: dconst_0
+       262: bipush        15
+       264: invokestatic  #175                // Method mekanism/common/recipe/RecipeHandler.addPRCRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/FluidStack;Lmekanism/api/gas/GasStack;Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;DI)V
+       267: goto          145
+       270: ldc           #181                // String stickWood
+       272: iconst_0
+       273: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       276: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       279: astore_2
+       280: aload_2
+       281: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       286: ifeq          375
+       289: aload_2
+       290: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       295: checkcast     #85                 // class net/minecraft/item/ItemStack
+       298: astore_3
+       299: aload_3
+       300: iconst_1
+       301: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       304: astore_3
+       305: getstatic     #95                 // Field mekanism/common/recipe/RecipeHandler$Recipe.PRECISION_SAWMILL:Lmekanism/common/recipe/RecipeHandler$Recipe;
+       308: aload_3
+       309: invokevirtual #99                 // Method mekanism/common/recipe/RecipeHandler$Recipe.containsRecipe:(Lnet/minecraft/item/ItemStack;)Z
+       312: ifne          329
+       315: aload_3
+       316: new           #85                 // class net/minecraft/item/ItemStack
+       319: dup
+       320: getstatic     #113                // Field mekanism/common/MekanismItems.Sawdust:Lnet/minecraft/item/Item;
+       323: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+       326: invokestatic  #184                // Method mekanism/common/recipe/RecipeHandler.addPrecisionSawmillRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       329: aload_3
+       330: new           #144                // class net/minecraftforge/fluids/FluidStack
+       333: dup
+       334: getstatic     #150                // Field net/minecraftforge/fluids/FluidRegistry.WATER:Lnet/minecraftforge/fluids/Fluid;
+       337: iconst_4
+       338: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+       341: new           #155                // class mekanism/api/gas/GasStack
+       344: dup
+       345: getstatic     #161                // Field mekanism/common/MekanismFluids.Oxygen:Lmekanism/api/gas/Gas;
+       348: iconst_4
+       349: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       352: getstatic     #168                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+       355: new           #155                // class mekanism/api/gas/GasStack
+       358: dup
+       359: getstatic     #171                // Field mekanism/common/MekanismFluids.Hydrogen:Lmekanism/api/gas/Gas;
+       362: iconst_4
+       363: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       366: dconst_0
+       367: bipush        6
+       369: invokestatic  #175                // Method mekanism/common/recipe/RecipeHandler.addPRCRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/FluidStack;Lmekanism/api/gas/GasStack;Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;DI)V
+       372: goto          280
+       375: ldc           #186                // String oreNetherSteel
+       377: iconst_0
+       378: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       381: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       384: astore_2
+       385: aload_2
+       386: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       391: ifeq          427
+       394: aload_2
+       395: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       400: checkcast     #85                 // class net/minecraft/item/ItemStack
+       403: astore_3
+       404: aload_3
+       405: iconst_1
+       406: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       409: new           #85                 // class net/minecraft/item/ItemStack
+       412: dup
+       413: getstatic     #189                // Field mekanism/common/MekanismItems.OtherDust:Lnet/minecraft/item/Item;
+       416: iconst_4
+       417: iconst_1
+       418: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       421: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       424: goto          385
+       427: ldc           #197                // String itemRubber
+       429: iconst_0
+       430: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       433: astore_1
+       434: aload_1
+       435: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+       440: ifle          519
+       443: aload_1
+       444: iconst_0
+       445: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       450: checkcast     #85                 // class net/minecraft/item/ItemStack
+       453: iconst_1
+       454: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       457: astore_2
+       458: ldc           #208                // String woodRubber
+       460: iconst_0
+       461: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       464: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       467: astore_3
+       468: aload_3
+       469: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       474: ifeq          519
+       477: aload_3
+       478: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       483: checkcast     #85                 // class net/minecraft/item/ItemStack
+       486: astore        4
+       488: aload         4
+       490: iconst_1
+       491: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       494: new           #85                 // class net/minecraft/item/ItemStack
+       497: dup
+       498: getstatic     #214                // Field net/minecraft/init/Blocks.field_150344_f:Lnet/minecraft/block/Block;
+       501: getstatic     #218                // Field net/minecraft/block/BlockPlanks$EnumType.JUNGLE:Lnet/minecraft/block/BlockPlanks$EnumType;
+       504: invokevirtual #221                // Method net/minecraft/block/BlockPlanks$EnumType.func_176839_a:()I
+       507: iconst_4
+       508: invokespecial #224                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;II)V
+       511: aload_2
+       512: dconst_1
+       513: invokestatic  #142                // Method mekanism/common/recipe/RecipeHandler.addPrecisionSawmillRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;D)V
+       516: goto          468
+       519: ldc           #226                // String dustSulfur
+       521: iconst_0
+       522: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       525: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       528: astore_2
+       529: aload_2
+       530: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       535: ifeq          587
+       538: aload_2
+       539: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       544: checkcast     #85                 // class net/minecraft/item/ItemStack
+       547: astore_3
+       548: aload_3
+       549: iconst_1
+       550: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       553: astore_3
+       554: aload_3
+       555: new           #155                // class mekanism/api/gas/GasStack
+       558: dup
+       559: getstatic     #229                // Field mekanism/common/MekanismFluids.SulfurDioxide:Lmekanism/api/gas/Gas;
+       562: bipush        100
+       564: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       567: invokestatic  #233                // Method mekanism/common/recipe/RecipeHandler.addChemicalOxidizerRecipe:(Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;)V
+       570: aload_3
+       571: new           #85                 // class net/minecraft/item/ItemStack
+       574: dup
+       575: getstatic     #236                // Field net/minecraft/init/Items.field_151016_H:Lnet/minecraft/item/Item;
+       578: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+       581: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       584: goto          529
+       587: ldc           #238                // String dustSalt
+       589: iconst_0
+       590: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       593: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       596: astore_2
+       597: aload_2
+       598: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       603: ifeq          639
+       606: aload_2
+       607: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       612: checkcast     #85                 // class net/minecraft/item/ItemStack
+       615: astore_3
+       616: aload_3
+       617: iconst_1
+       618: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       621: new           #155                // class mekanism/api/gas/GasStack
+       624: dup
+       625: getstatic     #241                // Field mekanism/common/MekanismFluids.Brine:Lmekanism/api/gas/Gas;
+       628: bipush        15
+       630: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       633: invokestatic  #233                // Method mekanism/common/recipe/RecipeHandler.addChemicalOxidizerRecipe:(Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;)V
+       636: goto          597
+       639: ldc           #243                // String dustRefinedObsidian
+       641: iconst_0
+       642: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       645: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       648: astore_2
+       649: aload_2
+       650: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       655: ifeq          726
+       658: aload_2
+       659: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       664: checkcast     #85                 // class net/minecraft/item/ItemStack
+       667: astore_3
+       668: aload_3
+       669: iconst_1
+       670: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       673: astore_3
+       674: aload_3
+       675: new           #85                 // class net/minecraft/item/ItemStack
+       678: dup
+       679: getstatic     #246                // Field mekanism/common/MekanismItems.Ingot:Lnet/minecraft/item/Item;
+       682: iconst_1
+       683: iconst_0
+       684: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       687: invokestatic  #249                // Method mekanism/common/recipe/RecipeHandler.addOsmiumCompressorRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       690: aload_3
+       691: new           #85                 // class net/minecraft/item/ItemStack
+       694: dup
+       695: getstatic     #252                // Field mekanism/common/MekanismItems.CompressedObsidian:Lnet/minecraft/item/Item;
+       698: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+       701: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       704: aload_3
+       705: new           #254                // class mekanism/api/infuse/InfuseObject
+       708: dup
+       709: ldc_w         #256                // String OBSIDIAN
+       712: invokestatic  #261                // Method mekanism/api/infuse/InfuseRegistry.get:(Ljava/lang/String;)Lmekanism/api/infuse/InfuseType;
+       715: bipush        10
+       717: invokespecial #264                // Method mekanism/api/infuse/InfuseObject."<init>":(Lmekanism/api/infuse/InfuseType;I)V
+       720: invokestatic  #268                // Method mekanism/api/infuse/InfuseRegistry.registerInfuseObject:(Lnet/minecraft/item/ItemStack;Lmekanism/api/infuse/InfuseObject;)V
+       723: goto          649
+       726: invokestatic  #274                // Method mekanism/common/Resource.values:()[Lmekanism/common/Resource;
+       729: astore_2
+       730: aload_2
+       731: arraylength
+       732: istore_3
+       733: iconst_0
+       734: istore        4
+       736: iload         4
+       738: iload_3
+       739: if_icmpge     1469
+       742: aload_2
+       743: iload         4
+       745: aaload
+       746: astore        5
+       748: new           #278                // class java/lang/StringBuilder
+       751: dup
+       752: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+       755: ldc_w         #281                // String clump
+       758: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       761: aload         5
+       763: invokevirtual #289                // Method mekanism/common/Resource.getName:()Ljava/lang/String;
+       766: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       769: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       772: iconst_0
+       773: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       776: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       779: astore        6
+       781: aload         6
+       783: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       788: ifeq          831
+       791: aload         6
+       793: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       798: checkcast     #85                 // class net/minecraft/item/ItemStack
+       801: astore        7
+       803: aload         7
+       805: iconst_1
+       806: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       809: new           #85                 // class net/minecraft/item/ItemStack
+       812: dup
+       813: getstatic     #295                // Field mekanism/common/MekanismItems.DirtyDust:Lnet/minecraft/item/Item;
+       816: iconst_1
+       817: aload         5
+       819: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+       822: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       825: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       828: goto          781
+       831: new           #278                // class java/lang/StringBuilder
+       834: dup
+       835: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+       838: ldc_w         #303                // String shard
+       841: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       844: aload         5
+       846: invokevirtual #289                // Method mekanism/common/Resource.getName:()Ljava/lang/String;
+       849: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       852: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       855: iconst_0
+       856: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       859: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       862: astore        6
+       864: aload         6
+       866: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       871: ifeq          914
+       874: aload         6
+       876: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       881: checkcast     #85                 // class net/minecraft/item/ItemStack
+       884: astore        7
+       886: aload         7
+       888: iconst_1
+       889: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       892: new           #85                 // class net/minecraft/item/ItemStack
+       895: dup
+       896: getstatic     #306                // Field mekanism/common/MekanismItems.Clump:Lnet/minecraft/item/Item;
+       899: iconst_1
+       900: aload         5
+       902: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+       905: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       908: invokestatic  #309                // Method mekanism/common/recipe/RecipeHandler.addPurificationChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       911: goto          864
+       914: new           #278                // class java/lang/StringBuilder
+       917: dup
+       918: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+       921: ldc_w         #311                // String crystal
+       924: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       927: aload         5
+       929: invokevirtual #289                // Method mekanism/common/Resource.getName:()Ljava/lang/String;
+       932: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       935: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       938: iconst_0
+       939: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       942: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       945: astore        6
+       947: aload         6
+       949: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       954: ifeq          1000
+       957: aload         6
+       959: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       964: checkcast     #85                 // class net/minecraft/item/ItemStack
+       967: astore        7
+       969: aload         7
+       971: iconst_1
+       972: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       975: getstatic     #314                // Field mekanism/common/MekanismFluids.HydrogenChloride:Lmekanism/api/gas/Gas;
+       978: new           #85                 // class net/minecraft/item/ItemStack
+       981: dup
+       982: getstatic     #317                // Field mekanism/common/MekanismItems.Shard:Lnet/minecraft/item/Item;
+       985: iconst_1
+       986: aload         5
+       988: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+       991: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       994: invokestatic  #321                // Method mekanism/common/recipe/RecipeHandler.addChemicalInjectionChamberRecipe:(Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/Gas;Lnet/minecraft/item/ItemStack;)V
+       997: goto          947
+      1000: new           #278                // class java/lang/StringBuilder
+      1003: dup
+      1004: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+      1007: ldc_w         #323                // String dustDirty
+      1010: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1013: aload         5
+      1015: invokevirtual #289                // Method mekanism/common/Resource.getName:()Ljava/lang/String;
+      1018: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1021: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      1024: iconst_0
+      1025: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1028: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1031: astore        6
+      1033: aload         6
+      1035: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1040: ifeq          1083
+      1043: aload         6
+      1045: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1050: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1053: astore        7
+      1055: aload         7
+      1057: iconst_1
+      1058: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1061: new           #85                 // class net/minecraft/item/ItemStack
+      1064: dup
+      1065: getstatic     #326                // Field mekanism/common/MekanismItems.Dust:Lnet/minecraft/item/Item;
+      1068: iconst_1
+      1069: aload         5
+      1071: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+      1074: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      1077: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1080: goto          1033
+      1083: new           #278                // class java/lang/StringBuilder
+      1086: dup
+      1087: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+      1090: ldc_w         #328                // String ore
+      1093: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1096: aload         5
+      1098: invokevirtual #289                // Method mekanism/common/Resource.getName:()Ljava/lang/String;
+      1101: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1104: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      1107: iconst_0
+      1108: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1111: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1114: astore        6
+      1116: aload         6
+      1118: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1123: ifeq          1246
+      1126: aload         6
+      1128: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1133: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1136: astore        7
+      1138: aload         7
+      1140: iconst_1
+      1141: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1144: new           #85                 // class net/minecraft/item/ItemStack
+      1147: dup
+      1148: getstatic     #326                // Field mekanism/common/MekanismItems.Dust:Lnet/minecraft/item/Item;
+      1151: iconst_2
+      1152: aload         5
+      1154: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+      1157: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      1160: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1163: aload         7
+      1165: iconst_1
+      1166: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1169: new           #85                 // class net/minecraft/item/ItemStack
+      1172: dup
+      1173: getstatic     #306                // Field mekanism/common/MekanismItems.Clump:Lnet/minecraft/item/Item;
+      1176: iconst_3
+      1177: aload         5
+      1179: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+      1182: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      1185: invokestatic  #309                // Method mekanism/common/recipe/RecipeHandler.addPurificationChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1188: aload         7
+      1190: iconst_1
+      1191: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1194: getstatic     #314                // Field mekanism/common/MekanismFluids.HydrogenChloride:Lmekanism/api/gas/Gas;
+      1197: new           #85                 // class net/minecraft/item/ItemStack
+      1200: dup
+      1201: getstatic     #317                // Field mekanism/common/MekanismItems.Shard:Lnet/minecraft/item/Item;
+      1204: iconst_4
+      1205: aload         5
+      1207: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+      1210: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      1213: invokestatic  #321                // Method mekanism/common/recipe/RecipeHandler.addChemicalInjectionChamberRecipe:(Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/Gas;Lnet/minecraft/item/ItemStack;)V
+      1216: aload         7
+      1218: iconst_1
+      1219: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1222: new           #155                // class mekanism/api/gas/GasStack
+      1225: dup
+      1226: aload         5
+      1228: invokevirtual #289                // Method mekanism/common/Resource.getName:()Ljava/lang/String;
+      1231: invokestatic  #334                // Method mekanism/api/gas/GasRegistry.getGas:(Ljava/lang/String;)Lmekanism/api/gas/Gas;
+      1234: sipush        1000
+      1237: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      1240: invokestatic  #337                // Method mekanism/common/recipe/RecipeHandler.addChemicalDissolutionChamberRecipe:(Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;)V
+      1243: goto          1116
+      1246: new           #278                // class java/lang/StringBuilder
+      1249: dup
+      1250: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+      1253: ldc_w         #339                // String ingot
+      1256: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1259: aload         5
+      1261: invokevirtual #289                // Method mekanism/common/Resource.getName:()Ljava/lang/String;
+      1264: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1267: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      1270: iconst_0
+      1271: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1274: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1277: astore        6
+      1279: aload         6
+      1281: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1286: ifeq          1329
+      1289: aload         6
+      1291: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1296: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1299: astore        7
+      1301: aload         7
+      1303: iconst_1
+      1304: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1307: new           #85                 // class net/minecraft/item/ItemStack
+      1310: dup
+      1311: getstatic     #326                // Field mekanism/common/MekanismItems.Dust:Lnet/minecraft/item/Item;
+      1314: iconst_1
+      1315: aload         5
+      1317: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+      1320: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      1323: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1326: goto          1279
+      1329: new           #278                // class java/lang/StringBuilder
+      1332: dup
+      1333: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+      1336: ldc_w         #328                // String ore
+      1339: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1342: aload         5
+      1344: invokevirtual #289                // Method mekanism/common/Resource.getName:()Ljava/lang/String;
+      1347: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1350: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      1353: iconst_0
+      1354: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1357: astore_1
+      1358: aload_1
+      1359: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      1364: ifle          1463
+      1367: aload_1
+      1368: iconst_0
+      1369: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      1374: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1377: iconst_1
+      1378: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1381: astore        6
+      1383: new           #278                // class java/lang/StringBuilder
+      1386: dup
+      1387: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+      1390: ldc_w         #341                // String dust
+      1393: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1396: aload         5
+      1398: invokevirtual #289                // Method mekanism/common/Resource.getName:()Ljava/lang/String;
+      1401: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      1404: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      1407: iconst_0
+      1408: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1411: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1414: astore        7
+      1416: aload         7
+      1418: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1423: ifeq          1463
+      1426: aload         7
+      1428: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1433: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1436: astore        8
+      1438: aload         8
+      1440: bipush        8
+      1442: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1445: new           #85                 // class net/minecraft/item/ItemStack
+      1448: dup
+      1449: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+      1452: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      1455: aload         6
+      1457: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1460: goto          1416
+      1463: iinc          4, 1
+      1466: goto          736
+      1469: getstatic     #353                // Field minorCompatIngot:Ljava/util/List;
+      1472: invokedynamic #372,  0            // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+      1477: invokeinterface #376,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      1482: getstatic     #378                // Field minorCompatGem:Ljava/util/List;
+      1485: invokedynamic #383,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+      1490: invokeinterface #376,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      1495: ldc_w         #385                // String dustYellorium
+      1498: iconst_0
+      1499: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1502: astore_1
+      1503: aload_1
+      1504: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      1509: ifle          1571
+      1512: aload_1
+      1513: iconst_0
+      1514: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      1519: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1522: iconst_2
+      1523: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1526: astore_2
+      1527: ldc_w         #387                // String oreYellorite
+      1530: iconst_0
+      1531: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1534: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1537: astore_3
+      1538: aload_3
+      1539: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1544: ifeq          1571
+      1547: aload_3
+      1548: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1553: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1556: astore        4
+      1558: aload         4
+      1560: iconst_1
+      1561: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1564: aload_2
+      1565: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1568: goto          1538
+      1571: ldc_w         #389                // String dustNetherQuartz
+      1574: iconst_0
+      1575: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1578: astore_1
+      1579: aload_1
+      1580: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      1585: ifle          1647
+      1588: aload_1
+      1589: iconst_0
+      1590: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      1595: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1598: iconst_1
+      1599: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1602: astore_2
+      1603: ldc_w         #391                // String gemQuartz
+      1606: iconst_0
+      1607: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1610: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1613: astore_3
+      1614: aload_3
+      1615: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1620: ifeq          1647
+      1623: aload_3
+      1624: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1629: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1632: astore        4
+      1634: aload         4
+      1636: iconst_1
+      1637: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1640: aload_2
+      1641: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1644: goto          1614
+      1647: ldc_w         #393                // String oreQuartz
+      1650: iconst_0
+      1651: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1654: astore_1
+      1655: aload_1
+      1656: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      1661: ifle          1805
+      1664: aload_1
+      1665: iconst_0
+      1666: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      1671: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1674: iconst_1
+      1675: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1678: astore_2
+      1679: ldc_w         #395                // String dustQuartz
+      1682: iconst_0
+      1683: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1686: astore_1
+      1687: aload_1
+      1688: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      1693: ifle          1750
+      1696: aload_1
+      1697: invokeinterface #396,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      1702: astore_3
+      1703: aload_3
+      1704: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1709: ifeq          1747
+      1712: aload_3
+      1713: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1718: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1721: astore        4
+      1723: aload         4
+      1725: bipush        8
+      1727: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1730: new           #85                 // class net/minecraft/item/ItemStack
+      1733: dup
+      1734: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+      1737: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      1740: aload_2
+      1741: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1744: goto          1703
+      1747: goto          1805
+      1750: ldc_w         #391                // String gemQuartz
+      1753: iconst_0
+      1754: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1757: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1760: astore_3
+      1761: aload_3
+      1762: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1767: ifeq          1805
+      1770: aload_3
+      1771: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1776: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1779: astore        4
+      1781: aload         4
+      1783: bipush        8
+      1785: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1788: new           #85                 // class net/minecraft/item/ItemStack
+      1791: dup
+      1792: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+      1795: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      1798: aload_2
+      1799: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1802: goto          1761
+      1805: ldc_w         #391                // String gemQuartz
+      1808: iconst_0
+      1809: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1812: astore_1
+      1813: aload_1
+      1814: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      1819: ifle          1932
+      1822: aload_1
+      1823: iconst_0
+      1824: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      1829: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1832: iconst_1
+      1833: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1836: astore_2
+      1837: ldc_w         #389                // String dustNetherQuartz
+      1840: iconst_0
+      1841: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1844: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1847: astore_3
+      1848: aload_3
+      1849: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1854: ifeq          1881
+      1857: aload_3
+      1858: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1863: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1866: astore        4
+      1868: aload         4
+      1870: iconst_1
+      1871: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1874: aload_2
+      1875: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1878: goto          1848
+      1881: aload_2
+      1882: bipush        6
+      1884: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1887: astore_2
+      1888: ldc_w         #393                // String oreQuartz
+      1891: iconst_0
+      1892: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1895: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1898: astore_3
+      1899: aload_3
+      1900: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1905: ifeq          1932
+      1908: aload_3
+      1909: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1914: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1917: astore        4
+      1919: aload         4
+      1921: iconst_1
+      1922: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1925: aload_2
+      1926: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      1929: goto          1899
+      1932: ldc_w         #398                // String dustLapis
+      1935: iconst_0
+      1936: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1939: astore_1
+      1940: aload_1
+      1941: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      1946: ifle          2008
+      1949: aload_1
+      1950: iconst_0
+      1951: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      1956: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1959: iconst_1
+      1960: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      1963: astore_2
+      1964: ldc_w         #400                // String gemLapis
+      1967: iconst_0
+      1968: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      1971: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      1974: astore_3
+      1975: aload_3
+      1976: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1981: ifeq          2008
+      1984: aload_3
+      1985: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1990: checkcast     #85                 // class net/minecraft/item/ItemStack
+      1993: astore        4
+      1995: aload         4
+      1997: iconst_1
+      1998: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2001: aload_2
+      2002: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2005: goto          1975
+      2008: ldc_w         #402                // String oreLapis
+      2011: iconst_0
+      2012: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2015: astore_1
+      2016: aload_1
+      2017: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2022: ifle          2166
+      2025: aload_1
+      2026: iconst_0
+      2027: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      2032: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2035: iconst_1
+      2036: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2039: astore_2
+      2040: ldc_w         #398                // String dustLapis
+      2043: iconst_0
+      2044: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2047: astore_1
+      2048: aload_1
+      2049: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2054: ifle          2111
+      2057: aload_1
+      2058: invokeinterface #396,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      2063: astore_3
+      2064: aload_3
+      2065: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2070: ifeq          2108
+      2073: aload_3
+      2074: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2079: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2082: astore        4
+      2084: aload         4
+      2086: bipush        16
+      2088: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2091: new           #85                 // class net/minecraft/item/ItemStack
+      2094: dup
+      2095: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+      2098: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      2101: aload_2
+      2102: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2105: goto          2064
+      2108: goto          2166
+      2111: ldc_w         #400                // String gemLapis
+      2114: iconst_0
+      2115: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2118: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2121: astore_3
+      2122: aload_3
+      2123: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2128: ifeq          2166
+      2131: aload_3
+      2132: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2137: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2140: astore        4
+      2142: aload         4
+      2144: bipush        16
+      2146: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2149: new           #85                 // class net/minecraft/item/ItemStack
+      2152: dup
+      2153: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+      2156: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      2159: aload_2
+      2160: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2163: goto          2122
+      2166: ldc_w         #400                // String gemLapis
+      2169: iconst_0
+      2170: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2173: astore_1
+      2174: aload_1
+      2175: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2180: ifle          2293
+      2183: aload_1
+      2184: iconst_0
+      2185: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      2190: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2193: iconst_1
+      2194: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2197: astore_2
+      2198: ldc_w         #398                // String dustLapis
+      2201: iconst_0
+      2202: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2205: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2208: astore_3
+      2209: aload_3
+      2210: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2215: ifeq          2242
+      2218: aload_3
+      2219: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2224: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2227: astore        4
+      2229: aload         4
+      2231: iconst_1
+      2232: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2235: aload_2
+      2236: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2239: goto          2209
+      2242: aload_2
+      2243: bipush        12
+      2245: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2248: astore_2
+      2249: ldc_w         #402                // String oreLapis
+      2252: iconst_0
+      2253: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2256: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2259: astore_3
+      2260: aload_3
+      2261: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2266: ifeq          2293
+      2269: aload_3
+      2270: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2275: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2278: astore        4
+      2280: aload         4
+      2282: iconst_1
+      2283: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2286: aload_2
+      2287: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2290: goto          2260
+      2293: ldc_w         #404                // String oreRedstone
+      2296: iconst_0
+      2297: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2300: astore_1
+      2301: aload_1
+      2302: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2307: ifle          2380
+      2310: aload_1
+      2311: iconst_0
+      2312: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      2317: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2320: iconst_1
+      2321: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2324: astore_2
+      2325: ldc_w         #406                // String dustRedstone
+      2328: iconst_0
+      2329: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2332: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2335: astore_3
+      2336: aload_3
+      2337: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2342: ifeq          2380
+      2345: aload_3
+      2346: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2351: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2354: astore        4
+      2356: aload         4
+      2358: bipush        16
+      2360: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2363: new           #85                 // class net/minecraft/item/ItemStack
+      2366: dup
+      2367: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+      2370: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      2373: aload_2
+      2374: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2377: goto          2336
+      2380: ldc_w         #406                // String dustRedstone
+      2383: iconst_0
+      2384: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2387: astore_1
+      2388: aload_1
+      2389: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2394: ifle          2457
+      2397: aload_1
+      2398: iconst_0
+      2399: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      2404: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2407: bipush        12
+      2409: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2412: astore_2
+      2413: ldc_w         #404                // String oreRedstone
+      2416: iconst_0
+      2417: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2420: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2423: astore_3
+      2424: aload_3
+      2425: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2430: ifeq          2457
+      2433: aload_3
+      2434: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2439: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2442: astore        4
+      2444: aload         4
+      2446: iconst_1
+      2447: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2450: aload_2
+      2451: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2454: goto          2424
+      2457: ldc_w         #408                // String oreCoal
+      2460: iconst_0
+      2461: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2464: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2467: astore_2
+      2468: aload_2
+      2469: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2474: ifeq          2509
+      2477: aload_2
+      2478: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2483: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2486: astore_3
+      2487: aload_3
+      2488: iconst_1
+      2489: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2492: new           #85                 // class net/minecraft/item/ItemStack
+      2495: dup
+      2496: getstatic     #411                // Field net/minecraft/init/Items.field_151044_h:Lnet/minecraft/item/Item;
+      2499: iconst_2
+      2500: invokespecial #108                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;I)V
+      2503: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2506: goto          2468
+      2509: ldc_w         #413                // String oreAmethyst
+      2512: iconst_0
+      2513: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2516: astore_1
+      2517: aload_1
+      2518: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2523: ifle          2665
+      2526: aload_1
+      2527: iconst_0
+      2528: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      2533: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2536: iconst_1
+      2537: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2540: astore_2
+      2541: ldc_w         #415                // String dustAmethyst
+      2544: iconst_0
+      2545: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2548: astore_1
+      2549: aload_1
+      2550: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2555: ifle          2611
+      2558: aload_1
+      2559: invokeinterface #396,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      2564: astore_3
+      2565: aload_3
+      2566: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2571: ifeq          2608
+      2574: aload_3
+      2575: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2580: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2583: astore        4
+      2585: aload         4
+      2587: iconst_3
+      2588: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2591: new           #85                 // class net/minecraft/item/ItemStack
+      2594: dup
+      2595: getstatic     #418                // Field net/minecraft/init/Blocks.field_150377_bs:Lnet/minecraft/block/Block;
+      2598: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      2601: aload_2
+      2602: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2605: goto          2565
+      2608: goto          2665
+      2611: ldc_w         #420                // String gemAmethyst
+      2614: iconst_0
+      2615: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2618: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2621: astore_3
+      2622: aload_3
+      2623: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2628: ifeq          2665
+      2631: aload_3
+      2632: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2637: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2640: astore        4
+      2642: aload         4
+      2644: iconst_3
+      2645: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2648: new           #85                 // class net/minecraft/item/ItemStack
+      2651: dup
+      2652: getstatic     #418                // Field net/minecraft/init/Blocks.field_150377_bs:Lnet/minecraft/block/Block;
+      2655: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      2658: aload_2
+      2659: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2662: goto          2622
+      2665: ldc_w         #420                // String gemAmethyst
+      2668: iconst_0
+      2669: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2672: astore_1
+      2673: aload_1
+      2674: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2679: ifle          2741
+      2682: aload_1
+      2683: iconst_0
+      2684: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      2689: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2692: iconst_2
+      2693: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2696: astore_2
+      2697: ldc_w         #413                // String oreAmethyst
+      2700: iconst_0
+      2701: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2704: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2707: astore_3
+      2708: aload_3
+      2709: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2714: ifeq          2741
+      2717: aload_3
+      2718: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2723: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2726: astore        4
+      2728: aload         4
+      2730: iconst_1
+      2731: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2734: aload_2
+      2735: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2738: goto          2708
+      2741: ldc_w         #422                // String oreApatite
+      2744: iconst_0
+      2745: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2748: astore_1
+      2749: aload_1
+      2750: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2755: ifle          2899
+      2758: aload_1
+      2759: iconst_0
+      2760: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      2765: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2768: iconst_1
+      2769: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2772: astore_2
+      2773: ldc_w         #424                // String dustApatite
+      2776: iconst_0
+      2777: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2780: astore_1
+      2781: aload_1
+      2782: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2787: ifle          2844
+      2790: aload_1
+      2791: invokeinterface #396,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      2796: astore_3
+      2797: aload_3
+      2798: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2803: ifeq          2841
+      2806: aload_3
+      2807: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2812: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2815: astore        4
+      2817: aload         4
+      2819: bipush        6
+      2821: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2824: new           #85                 // class net/minecraft/item/ItemStack
+      2827: dup
+      2828: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+      2831: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      2834: aload_2
+      2835: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2838: goto          2797
+      2841: goto          2899
+      2844: ldc_w         #426                // String gemApatite
+      2847: iconst_0
+      2848: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2851: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2854: astore_3
+      2855: aload_3
+      2856: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2861: ifeq          2899
+      2864: aload_3
+      2865: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2870: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2873: astore        4
+      2875: aload         4
+      2877: bipush        6
+      2879: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2882: new           #85                 // class net/minecraft/item/ItemStack
+      2885: dup
+      2886: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+      2889: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      2892: aload_2
+      2893: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2896: goto          2855
+      2899: ldc_w         #426                // String gemApatite
+      2902: iconst_0
+      2903: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2906: astore_1
+      2907: aload_1
+      2908: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      2913: ifle          2975
+      2916: aload_1
+      2917: iconst_0
+      2918: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      2923: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2926: iconst_4
+      2927: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2930: astore_2
+      2931: ldc_w         #422                // String oreApatite
+      2934: iconst_0
+      2935: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2938: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2941: astore_3
+      2942: aload_3
+      2943: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2948: ifeq          2975
+      2951: aload_3
+      2952: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2957: checkcast     #85                 // class net/minecraft/item/ItemStack
+      2960: astore        4
+      2962: aload         4
+      2964: iconst_1
+      2965: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      2968: aload_2
+      2969: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      2972: goto          2942
+      2975: ldc_w         #428                // String TIN
+      2978: invokestatic  #261                // Method mekanism/api/infuse/InfuseRegistry.get:(Ljava/lang/String;)Lmekanism/api/infuse/InfuseType;
+      2981: astore_2
+      2982: ldc_w         #430                // String ingotCopper
+      2985: iconst_0
+      2986: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      2989: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      2992: astore_3
+      2993: aload_3
+      2994: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2999: ifeq          3040
+      3002: aload_3
+      3003: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3008: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3011: astore        4
+      3013: aload_2
+      3014: bipush        10
+      3016: aload         4
+      3018: iconst_3
+      3019: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3022: new           #85                 // class net/minecraft/item/ItemStack
+      3025: dup
+      3026: getstatic     #246                // Field mekanism/common/MekanismItems.Ingot:Lnet/minecraft/item/Item;
+      3029: iconst_4
+      3030: iconst_2
+      3031: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3034: invokestatic  #436                // Method mekanism/common/recipe/RecipeHandler.addMetallurgicInfuserRecipe:(Lmekanism/api/infuse/InfuseType;ILnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3037: goto          2993
+      3040: ldc_w         #438                // String ingotRefinedObsidian
+      3043: iconst_0
+      3044: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3047: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      3050: astore_3
+      3051: aload_3
+      3052: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3057: ifeq          3095
+      3060: aload_3
+      3061: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3066: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3069: astore        4
+      3071: aload         4
+      3073: iconst_1
+      3074: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3077: new           #85                 // class net/minecraft/item/ItemStack
+      3080: dup
+      3081: getstatic     #189                // Field mekanism/common/MekanismItems.OtherDust:Lnet/minecraft/item/Item;
+      3084: iconst_1
+      3085: iconst_5
+      3086: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3089: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3092: goto          3051
+      3095: ldc_w         #440                // String REDSTONE
+      3098: invokestatic  #261                // Method mekanism/api/infuse/InfuseRegistry.get:(Ljava/lang/String;)Lmekanism/api/infuse/InfuseType;
+      3101: astore_3
+      3102: ldc_w         #442                // String ingotOsmium
+      3105: iconst_0
+      3106: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3109: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      3112: astore        4
+      3114: aload         4
+      3116: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3121: ifeq          3163
+      3124: aload         4
+      3126: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3131: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3134: astore        5
+      3136: aload_3
+      3137: bipush        10
+      3139: aload         5
+      3141: iconst_1
+      3142: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3145: new           #85                 // class net/minecraft/item/ItemStack
+      3148: dup
+      3149: getstatic     #445                // Field mekanism/common/MekanismItems.ControlCircuit:Lnet/minecraft/item/Item;
+      3152: iconst_1
+      3153: iconst_0
+      3154: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3157: invokestatic  #436                // Method mekanism/common/recipe/RecipeHandler.addMetallurgicInfuserRecipe:(Lmekanism/api/infuse/InfuseType;ILnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3160: goto          3114
+      3163: ldc_w         #447                // String ingotRedstone
+      3166: iconst_0
+      3167: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3170: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      3173: astore        4
+      3175: aload         4
+      3177: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3182: ifeq          3219
+      3185: aload         4
+      3187: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3192: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3195: astore        5
+      3197: aload         5
+      3199: iconst_1
+      3200: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3203: new           #85                 // class net/minecraft/item/ItemStack
+      3206: dup
+      3207: getstatic     #450                // Field net/minecraft/init/Items.field_151137_ax:Lnet/minecraft/item/Item;
+      3210: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+      3213: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3216: goto          3175
+      3219: ldc_w         #452                // String ingotRefinedGlowstone
+      3222: iconst_0
+      3223: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3226: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      3229: astore        4
+      3231: aload         4
+      3233: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3238: ifeq          3275
+      3241: aload         4
+      3243: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3248: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3251: astore        5
+      3253: aload         5
+      3255: iconst_1
+      3256: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3259: new           #85                 // class net/minecraft/item/ItemStack
+      3262: dup
+      3263: getstatic     #455                // Field net/minecraft/init/Items.field_151114_aO:Lnet/minecraft/item/Item;
+      3266: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+      3269: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3272: goto          3231
+      3275: ldc_w         #457                // String dustBronze
+      3278: iconst_0
+      3279: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3282: astore_1
+      3283: aload_1
+      3284: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      3289: ifle          3325
+      3292: aload_1
+      3293: iconst_0
+      3294: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      3299: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3302: iconst_1
+      3303: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3306: astore        4
+      3308: new           #85                 // class net/minecraft/item/ItemStack
+      3311: dup
+      3312: getstatic     #246                // Field mekanism/common/MekanismItems.Ingot:Lnet/minecraft/item/Item;
+      3315: iconst_1
+      3316: iconst_2
+      3317: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3320: aload         4
+      3322: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3325: getstatic     #463                // Field mekanism/common/Mekanism.hooks:Lmekanism/common/integration/MekanismHooks;
+      3328: getfield      #469                // Field mekanism/common/integration/MekanismHooks.IC2Loaded:Z
+      3331: ifeq          3337
+      3334: invokestatic  #472                // Method addIC2BronzeRecipe:()V
+      3337: ldc_w         #474                // String ingotSilver
+      3340: iconst_0
+      3341: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3344: astore_1
+      3345: aload_1
+      3346: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      3351: ifle          3396
+      3354: aload_1
+      3355: iconst_0
+      3356: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      3361: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3364: iconst_1
+      3365: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3368: astore        4
+      3370: invokestatic  #480                // Method net/minecraft/item/crafting/FurnaceRecipes.func_77602_a:()Lnet/minecraft/item/crafting/FurnaceRecipes;
+      3373: new           #85                 // class net/minecraft/item/ItemStack
+      3376: dup
+      3377: getstatic     #326                // Field mekanism/common/MekanismItems.Dust:Lnet/minecraft/item/Item;
+      3380: iconst_1
+      3381: getstatic     #484                // Field mekanism/common/Resource.SILVER:Lmekanism/common/Resource;
+      3384: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+      3387: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3390: aload         4
+      3392: fconst_0
+      3393: invokevirtual #488                // Method net/minecraft/item/crafting/FurnaceRecipes.func_151394_a:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V
+      3396: ldc_w         #490                // String ingotLead
+      3399: iconst_0
+      3400: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3403: astore_1
+      3404: aload_1
+      3405: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      3410: ifle          3455
+      3413: aload_1
+      3414: iconst_0
+      3415: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      3420: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3423: iconst_1
+      3424: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3427: astore        4
+      3429: invokestatic  #480                // Method net/minecraft/item/crafting/FurnaceRecipes.func_77602_a:()Lnet/minecraft/item/crafting/FurnaceRecipes;
+      3432: new           #85                 // class net/minecraft/item/ItemStack
+      3435: dup
+      3436: getstatic     #326                // Field mekanism/common/MekanismItems.Dust:Lnet/minecraft/item/Item;
+      3439: iconst_1
+      3440: getstatic     #493                // Field mekanism/common/Resource.LEAD:Lmekanism/common/Resource;
+      3443: invokevirtual #298                // Method mekanism/common/Resource.ordinal:()I
+      3446: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3449: aload         4
+      3451: fconst_0
+      3452: invokevirtual #488                // Method net/minecraft/item/crafting/FurnaceRecipes.func_151394_a:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V
+      3455: ldc_w         #495                // String dustCoal
+      3458: iconst_0
+      3459: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3462: astore_1
+      3463: aload_1
+      3464: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      3469: ifle          3615
+      3472: aload_1
+      3473: iconst_0
+      3474: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      3479: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3482: iconst_1
+      3483: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3486: astore        4
+      3488: new           #85                 // class net/minecraft/item/ItemStack
+      3491: dup
+      3492: getstatic     #411                // Field net/minecraft/init/Items.field_151044_h:Lnet/minecraft/item/Item;
+      3495: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+      3498: aload         4
+      3500: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3503: aload_1
+      3504: invokeinterface #396,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      3509: astore        5
+      3511: aload         5
+      3513: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3518: ifeq          3615
+      3521: aload         5
+      3523: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3528: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3531: astore        6
+      3533: aload         6
+      3535: iconst_1
+      3536: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3539: astore        6
+      3541: aload         6
+      3543: new           #85                 // class net/minecraft/item/ItemStack
+      3546: dup
+      3547: getstatic     #411                // Field net/minecraft/init/Items.field_151044_h:Lnet/minecraft/item/Item;
+      3550: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+      3553: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3556: aload         6
+      3558: new           #144                // class net/minecraftforge/fluids/FluidStack
+      3561: dup
+      3562: getstatic     #150                // Field net/minecraftforge/fluids/FluidRegistry.WATER:Lnet/minecraftforge/fluids/Fluid;
+      3565: bipush        100
+      3567: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+      3570: new           #155                // class mekanism/api/gas/GasStack
+      3573: dup
+      3574: getstatic     #161                // Field mekanism/common/MekanismFluids.Oxygen:Lmekanism/api/gas/Gas;
+      3577: bipush        100
+      3579: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      3582: new           #85                 // class net/minecraft/item/ItemStack
+      3585: dup
+      3586: getstatic     #189                // Field mekanism/common/MekanismItems.OtherDust:Lnet/minecraft/item/Item;
+      3589: iconst_1
+      3590: iconst_3
+      3591: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3594: new           #155                // class mekanism/api/gas/GasStack
+      3597: dup
+      3598: getstatic     #171                // Field mekanism/common/MekanismFluids.Hydrogen:Lmekanism/api/gas/Gas;
+      3601: bipush        100
+      3603: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      3606: dconst_0
+      3607: bipush        100
+      3609: invokestatic  #175                // Method mekanism/common/recipe/RecipeHandler.addPRCRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/FluidStack;Lmekanism/api/gas/GasStack;Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;DI)V
+      3612: goto          3511
+      3615: ldc_w         #497                // String dustCharcoal
+      3618: iconst_0
+      3619: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3622: astore_1
+      3623: aload_1
+      3624: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      3629: ifle          3779
+      3632: aload_1
+      3633: iconst_0
+      3634: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      3639: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3642: iconst_1
+      3643: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3646: astore        4
+      3648: new           #85                 // class net/minecraft/item/ItemStack
+      3651: dup
+      3652: getstatic     #411                // Field net/minecraft/init/Items.field_151044_h:Lnet/minecraft/item/Item;
+      3655: iconst_1
+      3656: iconst_1
+      3657: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3660: aload         4
+      3662: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3665: aload_1
+      3666: invokeinterface #396,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      3671: astore        5
+      3673: aload         5
+      3675: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3680: ifeq          3779
+      3683: aload         5
+      3685: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3690: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3693: astore        6
+      3695: aload         6
+      3697: iconst_1
+      3698: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3701: astore        6
+      3703: aload         6
+      3705: new           #85                 // class net/minecraft/item/ItemStack
+      3708: dup
+      3709: getstatic     #411                // Field net/minecraft/init/Items.field_151044_h:Lnet/minecraft/item/Item;
+      3712: iconst_1
+      3713: iconst_1
+      3714: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3717: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3720: aload         6
+      3722: new           #144                // class net/minecraftforge/fluids/FluidStack
+      3725: dup
+      3726: getstatic     #150                // Field net/minecraftforge/fluids/FluidRegistry.WATER:Lnet/minecraftforge/fluids/Fluid;
+      3729: bipush        100
+      3731: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+      3734: new           #155                // class mekanism/api/gas/GasStack
+      3737: dup
+      3738: getstatic     #161                // Field mekanism/common/MekanismFluids.Oxygen:Lmekanism/api/gas/Gas;
+      3741: bipush        100
+      3743: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      3746: new           #85                 // class net/minecraft/item/ItemStack
+      3749: dup
+      3750: getstatic     #189                // Field mekanism/common/MekanismItems.OtherDust:Lnet/minecraft/item/Item;
+      3753: iconst_1
+      3754: iconst_3
+      3755: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      3758: new           #155                // class mekanism/api/gas/GasStack
+      3761: dup
+      3762: getstatic     #171                // Field mekanism/common/MekanismFluids.Hydrogen:Lmekanism/api/gas/Gas;
+      3765: bipush        100
+      3767: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      3770: dconst_0
+      3771: bipush        100
+      3773: invokestatic  #175                // Method mekanism/common/recipe/RecipeHandler.addPRCRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/FluidStack;Lmekanism/api/gas/GasStack;Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;DI)V
+      3776: goto          3673
+      3779: ldc_w         #499                // String dustSaltpeter
+      3782: iconst_0
+      3783: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3786: astore_1
+      3787: aload_1
+      3788: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      3793: ifle          3879
+      3796: aload_1
+      3797: iconst_0
+      3798: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      3803: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3806: iconst_1
+      3807: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3810: astore        4
+      3812: new           #85                 // class net/minecraft/item/ItemStack
+      3815: dup
+      3816: getstatic     #236                // Field net/minecraft/init/Items.field_151016_H:Lnet/minecraft/item/Item;
+      3819: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+      3822: aload         4
+      3824: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3827: aload_1
+      3828: invokeinterface #396,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      3833: astore        5
+      3835: aload         5
+      3837: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3842: ifeq          3879
+      3845: aload         5
+      3847: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3852: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3855: astore        6
+      3857: aload         6
+      3859: iconst_1
+      3860: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3863: new           #85                 // class net/minecraft/item/ItemStack
+      3866: dup
+      3867: getstatic     #236                // Field net/minecraft/init/Items.field_151016_H:Lnet/minecraft/item/Item;
+      3870: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+      3873: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3876: goto          3835
+      3879: ldc_w         #501                // String itemSilicon
+      3882: iconst_0
+      3883: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3886: astore_1
+      3887: aload_1
+      3888: invokeinterface #202,  1          // InterfaceMethod java/util/List.size:()I
+      3893: ifle          3960
+      3896: aload_1
+      3897: iconst_0
+      3898: invokeinterface #206,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      3903: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3906: iconst_1
+      3907: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3910: astore        4
+      3912: ldc_w         #503                // String sand
+      3915: iconst_0
+      3916: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3919: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      3922: astore        5
+      3924: aload         5
+      3926: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3931: ifeq          3960
+      3934: aload         5
+      3936: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3941: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3944: astore        6
+      3946: aload         6
+      3948: iconst_1
+      3949: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      3952: aload         4
+      3954: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      3957: goto          3924
+      3960: ldc_w         #505                // String ingotSteel
+      3963: iconst_0
+      3964: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      3967: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      3970: astore        4
+      3972: aload         4
+      3974: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3979: ifeq          4018
+      3982: aload         4
+      3984: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3989: checkcast     #85                 // class net/minecraft/item/ItemStack
+      3992: astore        5
+      3994: aload         5
+      3996: iconst_1
+      3997: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4000: new           #85                 // class net/minecraft/item/ItemStack
+      4003: dup
+      4004: getstatic     #189                // Field mekanism/common/MekanismItems.OtherDust:Lnet/minecraft/item/Item;
+      4007: iconst_1
+      4008: iconst_1
+      4009: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      4012: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      4015: goto          3972
+      4018: ldc_w         #507                // String dustLithium
+      4021: iconst_0
+      4022: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      4025: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      4028: astore        4
+      4030: aload         4
+      4032: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4037: ifeq          4076
+      4040: aload         4
+      4042: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4047: checkcast     #85                 // class net/minecraft/item/ItemStack
+      4050: astore        5
+      4052: aload         5
+      4054: iconst_1
+      4055: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4058: new           #155                // class mekanism/api/gas/GasStack
+      4061: dup
+      4062: getstatic     #510                // Field mekanism/common/MekanismFluids.Lithium:Lmekanism/api/gas/Gas;
+      4065: bipush        100
+      4067: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      4070: invokestatic  #233                // Method mekanism/common/recipe/RecipeHandler.addChemicalOxidizerRecipe:(Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;)V
+      4073: goto          4030
+      4076: ldc_w         #512                // String DIAMOND
+      4079: invokestatic  #261                // Method mekanism/api/infuse/InfuseRegistry.get:(Ljava/lang/String;)Lmekanism/api/infuse/InfuseType;
+      4082: astore        4
+      4084: ldc_w         #514                // String dustObsidian
+      4087: iconst_0
+      4088: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      4091: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      4094: astore        5
+      4096: aload         5
+      4098: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4103: ifeq          4175
+      4106: aload         5
+      4108: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4113: checkcast     #85                 // class net/minecraft/item/ItemStack
+      4116: astore        6
+      4118: aload         6
+      4120: iconst_4
+      4121: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4124: new           #85                 // class net/minecraft/item/ItemStack
+      4127: dup
+      4128: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+      4131: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      4134: new           #85                 // class net/minecraft/item/ItemStack
+      4137: dup
+      4138: getstatic     #517                // Field net/minecraft/init/Blocks.field_150343_Z:Lnet/minecraft/block/Block;
+      4141: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+      4144: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      4147: aload         4
+      4149: bipush        10
+      4151: aload         6
+      4153: iconst_1
+      4154: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4157: new           #85                 // class net/minecraft/item/ItemStack
+      4160: dup
+      4161: getstatic     #189                // Field mekanism/common/MekanismItems.OtherDust:Lnet/minecraft/item/Item;
+      4164: iconst_1
+      4165: iconst_5
+      4166: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      4169: invokestatic  #436                // Method mekanism/common/recipe/RecipeHandler.addMetallurgicInfuserRecipe:(Lmekanism/api/infuse/InfuseType;ILnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      4172: goto          4096
+      4175: ldc_w         #519                // String dustDiamond
+      4178: iconst_0
+      4179: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      4182: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      4185: astore        5
+      4187: aload         5
+      4189: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4194: ifeq          4232
+      4197: aload         5
+      4199: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4204: checkcast     #85                 // class net/minecraft/item/ItemStack
+      4207: astore        6
+      4209: aload         6
+      4211: iconst_1
+      4212: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4215: new           #254                // class mekanism/api/infuse/InfuseObject
+      4218: dup
+      4219: aload         4
+      4221: bipush        10
+      4223: invokespecial #264                // Method mekanism/api/infuse/InfuseObject."<init>":(Lmekanism/api/infuse/InfuseType;I)V
+      4226: invokestatic  #268                // Method mekanism/api/infuse/InfuseRegistry.registerInfuseObject:(Lnet/minecraft/item/ItemStack;Lmekanism/api/infuse/InfuseObject;)V
+      4229: goto          4187
+      4232: ldc_w         #521                // String dustTin
+      4235: iconst_0
+      4236: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      4239: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      4242: astore        5
+      4244: aload         5
+      4246: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4251: ifeq          4288
+      4254: aload         5
+      4256: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4261: checkcast     #85                 // class net/minecraft/item/ItemStack
+      4264: astore        6
+      4266: aload         6
+      4268: iconst_1
+      4269: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4272: new           #254                // class mekanism/api/infuse/InfuseObject
+      4275: dup
+      4276: aload_2
+      4277: bipush        10
+      4279: invokespecial #264                // Method mekanism/api/infuse/InfuseObject."<init>":(Lmekanism/api/infuse/InfuseType;I)V
+      4282: invokestatic  #268                // Method mekanism/api/infuse/InfuseRegistry.registerInfuseObject:(Lnet/minecraft/item/ItemStack;Lmekanism/api/infuse/InfuseObject;)V
+      4285: goto          4244
+      4288: ldc_w         #523                // String treeSapling
+      4291: iconst_0
+      4292: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      4295: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      4298: astore        5
+      4300: aload         5
+      4302: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4307: ifeq          4374
+      4310: aload         5
+      4312: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4317: checkcast     #85                 // class net/minecraft/item/ItemStack
+      4320: astore        6
+      4322: aload         6
+      4324: invokevirtual #526                // Method net/minecraft/item/ItemStack.func_77952_i:()I
+      4327: ifeq          4341
+      4330: aload         6
+      4332: invokevirtual #526                // Method net/minecraft/item/ItemStack.func_77952_i:()I
+      4335: sipush        32767
+      4338: if_icmpne     4371
+      4341: new           #85                 // class net/minecraft/item/ItemStack
+      4344: dup
+      4345: aload         6
+      4347: invokevirtual #530                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      4350: iconst_1
+      4351: sipush        32767
+      4354: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      4357: new           #85                 // class net/minecraft/item/ItemStack
+      4360: dup
+      4361: getstatic     #533                // Field mekanism/common/MekanismItems.BioFuel:Lnet/minecraft/item/Item;
+      4364: iconst_2
+      4365: invokespecial #108                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;I)V
+      4368: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      4371: goto          4300
+      4374: ldc_w         #535                // String blockCoal
+      4377: iconst_0
+      4378: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      4381: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      4384: astore        5
+      4386: aload         5
+      4388: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4393: ifeq          4476
+      4396: aload         5
+      4398: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4403: checkcast     #85                 // class net/minecraft/item/ItemStack
+      4406: astore        6
+      4408: aload         6
+      4410: iconst_1
+      4411: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4414: new           #144                // class net/minecraftforge/fluids/FluidStack
+      4417: dup
+      4418: getstatic     #150                // Field net/minecraftforge/fluids/FluidRegistry.WATER:Lnet/minecraftforge/fluids/Fluid;
+      4421: sipush        1000
+      4424: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+      4427: new           #155                // class mekanism/api/gas/GasStack
+      4430: dup
+      4431: getstatic     #161                // Field mekanism/common/MekanismFluids.Oxygen:Lmekanism/api/gas/Gas;
+      4434: sipush        1000
+      4437: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      4440: new           #85                 // class net/minecraft/item/ItemStack
+      4443: dup
+      4444: getstatic     #189                // Field mekanism/common/MekanismItems.OtherDust:Lnet/minecraft/item/Item;
+      4447: bipush        9
+      4449: iconst_3
+      4450: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      4453: new           #155                // class mekanism/api/gas/GasStack
+      4456: dup
+      4457: getstatic     #171                // Field mekanism/common/MekanismFluids.Hydrogen:Lmekanism/api/gas/Gas;
+      4460: sipush        1000
+      4463: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      4466: dconst_0
+      4467: sipush        900
+      4470: invokestatic  #175                // Method mekanism/common/recipe/RecipeHandler.addPRCRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/FluidStack;Lmekanism/api/gas/GasStack;Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;DI)V
+      4473: goto          4386
+      4476: ldc_w         #537                // String blockCharcoal
+      4479: iconst_0
+      4480: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      4483: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      4486: astore        5
+      4488: aload         5
+      4490: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4495: ifeq          4578
+      4498: aload         5
+      4500: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4505: checkcast     #85                 // class net/minecraft/item/ItemStack
+      4508: astore        6
+      4510: aload         6
+      4512: iconst_1
+      4513: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4516: new           #144                // class net/minecraftforge/fluids/FluidStack
+      4519: dup
+      4520: getstatic     #150                // Field net/minecraftforge/fluids/FluidRegistry.WATER:Lnet/minecraftforge/fluids/Fluid;
+      4523: sipush        1000
+      4526: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+      4529: new           #155                // class mekanism/api/gas/GasStack
+      4532: dup
+      4533: getstatic     #161                // Field mekanism/common/MekanismFluids.Oxygen:Lmekanism/api/gas/Gas;
+      4536: sipush        1000
+      4539: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      4542: new           #85                 // class net/minecraft/item/ItemStack
+      4545: dup
+      4546: getstatic     #189                // Field mekanism/common/MekanismItems.OtherDust:Lnet/minecraft/item/Item;
+      4549: bipush        9
+      4551: iconst_3
+      4552: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      4555: new           #155                // class mekanism/api/gas/GasStack
+      4558: dup
+      4559: getstatic     #171                // Field mekanism/common/MekanismFluids.Hydrogen:Lmekanism/api/gas/Gas;
+      4562: sipush        1000
+      4565: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      4568: dconst_0
+      4569: sipush        900
+      4572: invokestatic  #175                // Method mekanism/common/recipe/RecipeHandler.addPRCRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/FluidStack;Lmekanism/api/gas/GasStack;Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;DI)V
+      4575: goto          4488
+      4578: ldc_w         #539                // String dustWood
+      4581: iconst_0
+      4582: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+      4585: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+      4588: astore        5
+      4590: aload         5
+      4592: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4597: ifeq          4688
+      4600: aload         5
+      4602: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4607: checkcast     #85                 // class net/minecraft/item/ItemStack
+      4610: astore        6
+      4612: aload         6
+      4614: bipush        8
+      4616: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4619: new           #85                 // class net/minecraft/item/ItemStack
+      4622: dup
+      4623: getstatic     #411                // Field net/minecraft/init/Items.field_151044_h:Lnet/minecraft/item/Item;
+      4626: iconst_1
+      4627: iconst_1
+      4628: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+      4631: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      4634: aload         6
+      4636: iconst_1
+      4637: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+      4640: new           #144                // class net/minecraftforge/fluids/FluidStack
+      4643: dup
+      4644: getstatic     #150                // Field net/minecraftforge/fluids/FluidRegistry.WATER:Lnet/minecraftforge/fluids/Fluid;
+      4647: bipush        20
+      4649: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+      4652: new           #155                // class mekanism/api/gas/GasStack
+      4655: dup
+      4656: getstatic     #161                // Field mekanism/common/MekanismFluids.Oxygen:Lmekanism/api/gas/Gas;
+      4659: bipush        20
+      4661: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      4664: getstatic     #168                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+      4667: new           #155                // class mekanism/api/gas/GasStack
+      4670: dup
+      4671: getstatic     #171                // Field mekanism/common/MekanismFluids.Hydrogen:Lmekanism/api/gas/Gas;
+      4674: bipush        20
+      4676: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+      4679: dconst_0
+      4680: bipush        30
+      4682: invokestatic  #175                // Method mekanism/common/recipe/RecipeHandler.addPRCRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/FluidStack;Lmekanism/api/gas/GasStack;Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;DI)V
+      4685: goto          4590
+      4688: return
+
+  private static void addIC2BronzeRecipe();
+    Code:
+         0: getstatic     #568                // Field ic2/api/recipe/Recipes.macerator:Lic2/api/recipe/IBasicMachineRecipeManager;
+         3: getstatic     #572                // Field ic2/api/recipe/Recipes.inputFactory:Lic2/api/recipe/IRecipeInputFactory;
+         6: ldc_w         #574                // String ingotBronze
+         9: invokeinterface #580,  2          // InterfaceMethod ic2/api/recipe/IRecipeInputFactory.forOreDict:(Ljava/lang/String;)Lic2/api/recipe/IRecipeInput;
+        14: aconst_null
+        15: iconst_0
+        16: iconst_1
+        17: anewarray     #85                 // class net/minecraft/item/ItemStack
+        20: dup
+        21: iconst_0
+        22: ldc_w         #457                // String dustBronze
+        25: iconst_0
+        26: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+        29: iconst_0
+        30: invokevirtual #581                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+        33: checkcast     #85                 // class net/minecraft/item/ItemStack
+        36: iconst_1
+        37: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+        40: aastore
+        41: invokeinterface #587,  5          // InterfaceMethod ic2/api/recipe/IBasicMachineRecipeManager.addRecipe:(Lic2/api/recipe/IRecipeInput;Lnet/minecraft/nbt/NBTTagCompound;Z[Lnet/minecraft/item/ItemStack;)Z
+        46: pop
+        47: return
+
+  private static void addLogRecipes();
+    Code:
+         0: new           #10                 // class mekanism/common/integration/OreDictManager$1
+         3: dup
+         4: invokespecial #590                // Method mekanism/common/integration/OreDictManager$1."<init>":()V
+         7: astore_0
+         8: aconst_null
+         9: astore_1
+        10: new           #592                // class mekanism/common/world/DummyWorld
+        13: dup
+        14: invokespecial #593                // Method mekanism/common/world/DummyWorld."<init>":()V
+        17: astore_1
+        18: goto          22
+        21: astore_2
+        22: new           #597                // class net/minecraft/inventory/InventoryCrafting
+        25: dup
+        26: aload_0
+        27: iconst_3
+        28: iconst_3
+        29: invokespecial #600                // Method net/minecraft/inventory/InventoryCrafting."<init>":(Lnet/minecraft/inventory/Container;II)V
+        32: astore_2
+        33: iconst_1
+        34: istore_3
+        35: iload_3
+        36: bipush        9
+        38: if_icmpge     55
+        41: aload_2
+        42: iload_3
+        43: getstatic     #168                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+        46: invokevirtual #604                // Method net/minecraft/inventory/InventoryCrafting.func_70299_a:(ILnet/minecraft/item/ItemStack;)V
+        49: iinc          3, 1
+        52: goto          35
+        55: ldc_w         #606                // String logWood
+        58: iconst_0
+        59: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+        62: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+        65: astore_3
+        66: aload_3
+        67: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        72: ifeq          202
+        75: aload_3
+        76: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        81: checkcast     #85                 // class net/minecraft/item/ItemStack
+        84: astore        4
+        86: aload         4
+        88: invokevirtual #526                // Method net/minecraft/item/ItemStack.func_77952_i:()I
+        91: sipush        32767
+        94: if_icmpne     136
+        97: iconst_0
+        98: istore        5
+       100: iload         5
+       102: bipush        16
+       104: if_icmpge     133
+       107: aload_2
+       108: new           #85                 // class net/minecraft/item/ItemStack
+       111: dup
+       112: aload         4
+       114: invokevirtual #530                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+       117: iconst_1
+       118: iload         5
+       120: invokespecial #192                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       123: aload_1
+       124: invokestatic  #610                // Method addSawmillLog:(Lnet/minecraft/inventory/InventoryCrafting;Lnet/minecraft/item/ItemStack;Lmekanism/common/world/DummyWorld;)V
+       127: iinc          5, 1
+       130: goto          100
+       133: goto          147
+       136: aload_2
+       137: aload         4
+       139: iconst_1
+       140: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       143: aload_1
+       144: invokestatic  #610                // Method addSawmillLog:(Lnet/minecraft/inventory/InventoryCrafting;Lnet/minecraft/item/ItemStack;Lmekanism/common/world/DummyWorld;)V
+       147: aload         4
+       149: iconst_1
+       150: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       153: new           #144                // class net/minecraftforge/fluids/FluidStack
+       156: dup
+       157: getstatic     #150                // Field net/minecraftforge/fluids/FluidRegistry.WATER:Lnet/minecraftforge/fluids/Fluid;
+       160: bipush        100
+       162: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+       165: new           #155                // class mekanism/api/gas/GasStack
+       168: dup
+       169: getstatic     #161                // Field mekanism/common/MekanismFluids.Oxygen:Lmekanism/api/gas/Gas;
+       172: bipush        100
+       174: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       177: getstatic     #168                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+       180: new           #155                // class mekanism/api/gas/GasStack
+       183: dup
+       184: getstatic     #171                // Field mekanism/common/MekanismFluids.Hydrogen:Lmekanism/api/gas/Gas;
+       187: bipush        100
+       189: invokespecial #164                // Method mekanism/api/gas/GasStack."<init>":(Lmekanism/api/gas/Gas;I)V
+       192: dconst_0
+       193: sipush        150
+       196: invokestatic  #175                // Method mekanism/common/recipe/RecipeHandler.addPRCRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/FluidStack;Lmekanism/api/gas/GasStack;Lnet/minecraft/item/ItemStack;Lmekanism/api/gas/GasStack;DI)V
+       199: goto          66
+       202: return
+      Exception table:
+         from    to  target type
+            10    18    21   Class java/lang/Exception
+
+  private static void addSawmillLog(net.minecraft.inventory.InventoryCrafting, net.minecraft.item.ItemStack, mekanism.common.world.DummyWorld);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: aload_1
+         3: invokevirtual #604                // Method net/minecraft/inventory/InventoryCrafting.func_70299_a:(ILnet/minecraft/item/ItemStack;)V
+         6: aload_0
+         7: aload_2
+         8: invokestatic  #626                // Method net/minecraft/item/crafting/CraftingManager.func_192413_b:(Lnet/minecraft/inventory/InventoryCrafting;Lnet/minecraft/world/World;)Lnet/minecraft/item/crafting/IRecipe;
+        11: astore_3
+        12: aload_3
+        13: ifnull        25
+        16: aload_3
+        17: invokeinterface #632,  1          // InterfaceMethod net/minecraft/item/crafting/IRecipe.func_77571_b:()Lnet/minecraft/item/ItemStack;
+        22: goto          28
+        25: getstatic     #168                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+        28: astore        4
+        30: aload         4
+        32: invokevirtual #635                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        35: ifne          71
+        38: aload_1
+        39: aload         4
+        41: bipush        6
+        43: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+        46: new           #85                 // class net/minecraft/item/ItemStack
+        49: dup
+        50: getstatic     #113                // Field mekanism/common/MekanismItems.Sawdust:Lnet/minecraft/item/Item;
+        53: invokespecial #116                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+        56: invokestatic  #122                // Method mekanism/common/config/MekanismConfig.current:()Lmekanism/common/config/MekanismConfig;
+        59: getfield      #126                // Field mekanism/common/config/MekanismConfig.general:Lmekanism/common/config/GeneralConfig;
+        62: getfield      #638                // Field mekanism/common/config/GeneralConfig.sawdustChanceLog:Lmekanism/common/config/options/DoubleOption;
+        65: invokevirtual #138                // Method mekanism/common/config/options/DoubleOption.val:()D
+        68: invokestatic  #142                // Method mekanism/common/recipe/RecipeHandler.addPrecisionSawmillRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;D)V
+        71: return
+
+  public static void addStandardOredictMetal(java.lang.String);
+    Code:
+         0: new           #278                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+         7: ldc_w         #341                // String dust
+        10: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        13: aload_0
+        14: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        17: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        20: iconst_0
+        21: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+        24: astore_1
+        25: new           #278                // class java/lang/StringBuilder
+        28: dup
+        29: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+        32: ldc_w         #328                // String ore
+        35: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: aload_0
+        39: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        45: iconst_0
+        46: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+        49: astore_2
+        50: aload_1
+        51: invokevirtual #644                // Method net/minecraft/util/NonNullList.size:()I
+        54: ifle          178
+        57: aload_2
+        58: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+        61: astore_3
+        62: aload_3
+        63: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        68: ifeq          106
+        71: aload_3
+        72: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        77: checkcast     #85                 // class net/minecraft/item/ItemStack
+        80: astore        4
+        82: aload         4
+        84: iconst_1
+        85: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+        88: aload_1
+        89: iconst_0
+        90: invokevirtual #581                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+        93: checkcast     #85                 // class net/minecraft/item/ItemStack
+        96: iconst_2
+        97: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       100: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       103: goto          62
+       106: new           #278                // class java/lang/StringBuilder
+       109: dup
+       110: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+       113: ldc_w         #339                // String ingot
+       116: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       119: aload_0
+       120: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       123: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       126: iconst_0
+       127: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+       130: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       133: astore_3
+       134: aload_3
+       135: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       140: ifeq          178
+       143: aload_3
+       144: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       149: checkcast     #85                 // class net/minecraft/item/ItemStack
+       152: astore        4
+       154: aload         4
+       156: iconst_1
+       157: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       160: aload_1
+       161: iconst_0
+       162: invokevirtual #581                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       165: checkcast     #85                 // class net/minecraft/item/ItemStack
+       168: iconst_1
+       169: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       172: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       175: goto          134
+       178: aload_2
+       179: invokevirtual #644                // Method net/minecraft/util/NonNullList.size:()I
+       182: ifle          245
+       185: aload_1
+       186: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       189: astore_3
+       190: aload_3
+       191: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       196: ifeq          245
+       199: aload_3
+       200: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       205: checkcast     #85                 // class net/minecraft/item/ItemStack
+       208: astore        4
+       210: aload         4
+       212: bipush        8
+       214: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       217: new           #85                 // class net/minecraft/item/ItemStack
+       220: dup
+       221: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+       224: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+       227: aload_2
+       228: iconst_0
+       229: invokevirtual #581                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       232: checkcast     #85                 // class net/minecraft/item/ItemStack
+       235: iconst_1
+       236: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       239: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       242: goto          190
+       245: return
+
+  public static void addStandardOredictGem(java.lang.String);
+    Code:
+         0: new           #278                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+         7: ldc_w         #651                // String gem
+        10: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        13: aload_0
+        14: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        17: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        20: iconst_0
+        21: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+        24: astore_1
+        25: new           #278                // class java/lang/StringBuilder
+        28: dup
+        29: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+        32: ldc_w         #341                // String dust
+        35: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: aload_0
+        39: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        45: iconst_0
+        46: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+        49: astore_2
+        50: new           #278                // class java/lang/StringBuilder
+        53: dup
+        54: invokespecial #279                // Method java/lang/StringBuilder."<init>":()V
+        57: ldc_w         #328                // String ore
+        60: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        63: aload_0
+        64: invokevirtual #285                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        67: invokevirtual #292                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        70: iconst_0
+        71: invokestatic  #67                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+        74: astore_3
+        75: aload_1
+        76: invokevirtual #644                // Method net/minecraft/util/NonNullList.size:()I
+        79: ifle          134
+        82: aload_3
+        83: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+        86: astore        4
+        88: aload         4
+        90: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        95: ifeq          134
+        98: aload         4
+       100: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       105: checkcast     #85                 // class net/minecraft/item/ItemStack
+       108: astore        5
+       110: aload         5
+       112: iconst_1
+       113: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       116: aload_1
+       117: iconst_0
+       118: invokevirtual #581                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       121: checkcast     #85                 // class net/minecraft/item/ItemStack
+       124: iconst_2
+       125: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       128: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       131: goto          88
+       134: aload_2
+       135: invokevirtual #644                // Method net/minecraft/util/NonNullList.size:()I
+       138: ifle          214
+       141: aload_1
+       142: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       145: astore        4
+       147: aload         4
+       149: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       154: ifeq          214
+       157: aload         4
+       159: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       164: checkcast     #85                 // class net/minecraft/item/ItemStack
+       167: astore        5
+       169: aload_2
+       170: iconst_0
+       171: invokevirtual #581                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       174: checkcast     #85                 // class net/minecraft/item/ItemStack
+       177: iconst_1
+       178: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       181: aload         5
+       183: iconst_1
+       184: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       187: invokestatic  #195                // Method mekanism/common/recipe/RecipeHandler.addEnrichmentChamberRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       190: aload         5
+       192: iconst_1
+       193: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       196: aload_2
+       197: iconst_0
+       198: invokevirtual #581                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       201: checkcast     #85                 // class net/minecraft/item/ItemStack
+       204: iconst_1
+       205: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       208: invokestatic  #301                // Method mekanism/common/recipe/RecipeHandler.addCrusherRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       211: goto          147
+       214: aload_3
+       215: invokevirtual #644                // Method net/minecraft/util/NonNullList.size:()I
+       218: ifle          345
+       221: aload_3
+       222: iconst_0
+       223: invokevirtual #581                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       226: checkcast     #85                 // class net/minecraft/item/ItemStack
+       229: iconst_1
+       230: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       233: astore        4
+       235: new           #85                 // class net/minecraft/item/ItemStack
+       238: dup
+       239: getstatic     #344                // Field net/minecraft/init/Blocks.field_150347_e:Lnet/minecraft/block/Block;
+       242: invokespecial #347                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/block/Block;)V
+       245: astore        5
+       247: aload_2
+       248: invokevirtual #644                // Method net/minecraft/util/NonNullList.size:()I
+       251: ifle          301
+       254: aload_2
+       255: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       258: astore        6
+       260: aload         6
+       262: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       267: ifeq          298
+       270: aload         6
+       272: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       277: checkcast     #85                 // class net/minecraft/item/ItemStack
+       280: astore        7
+       282: aload         7
+       284: iconst_3
+       285: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       288: aload         5
+       290: aload         4
+       292: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       295: goto          260
+       298: goto          345
+       301: aload_1
+       302: invokevirtual #73                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+       305: astore        6
+       307: aload         6
+       309: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       314: ifeq          345
+       317: aload         6
+       319: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       324: checkcast     #85                 // class net/minecraft/item/ItemStack
+       327: astore        7
+       329: aload         7
+       331: iconst_3
+       332: invokestatic  #91                 // Method mekanism/common/util/StackUtils.size:(Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/item/ItemStack;
+       335: aload         5
+       337: aload         4
+       339: invokestatic  #351                // Method mekanism/common/recipe/RecipeHandler.addCombinerRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+       342: goto          307
+       345: return
+
+  static {};
+    Code:
+         0: bipush        7
+         2: anewarray     #653                // class java/lang/String
+         5: dup
+         6: iconst_0
+         7: ldc_w         #658                // String Aluminum
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: ldc_w         #660                // String Draconium
+        16: aastore
+        17: dup
+        18: iconst_2
+        19: ldc_w         #662                // String Iridium
+        22: aastore
+        23: dup
+        24: iconst_3
+        25: ldc_w         #664                // String Mithril
+        28: aastore
+        29: dup
+        30: iconst_4
+        31: ldc_w         #666                // String Nickel
+        34: aastore
+        35: dup
+        36: iconst_5
+        37: ldc_w         #668                // String Platinum
+        40: aastore
+        41: dup
+        42: bipush        6
+        44: ldc_w         #670                // String Uranium
+        47: aastore
+        48: invokestatic  #676                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        51: putstatic     #353                // Field minorCompatIngot:Ljava/util/List;
+        54: bipush        9
+        56: anewarray     #653                // class java/lang/String
+        59: dup
+        60: iconst_0
+        61: ldc_w         #678                // String Amber
+        64: aastore
+        65: dup
+        66: iconst_1
+        67: ldc_w         #680                // String Diamond
+        70: aastore
+        71: dup
+        72: iconst_2
+        73: ldc_w         #682                // String Emerald
+        76: aastore
+        77: dup
+        78: iconst_3
+        79: ldc_w         #684                // String Malachite
+        82: aastore
+        83: dup
+        84: iconst_4
+        85: ldc_w         #686                // String Peridot
+        88: aastore
+        89: dup
+        90: iconst_5
+        91: ldc_w         #688                // String Ruby
+        94: aastore
+        95: dup
+        96: bipush        6
+        98: ldc_w         #690                // String Sapphire
+       101: aastore
+       102: dup
+       103: bipush        7
+       105: ldc_w         #692                // String Tanzanite
+       108: aastore
+       109: dup
+       110: bipush        8
+       112: ldc_w         #694                // String Topaz
+       115: aastore
+       116: invokestatic  #676                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+       119: putstatic     #378                // Field minorCompatGem:Ljava/util/List;
+       122: return
+}

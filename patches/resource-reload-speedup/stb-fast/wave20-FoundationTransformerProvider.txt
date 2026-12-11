@@ -1,0 +1,235 @@
+Compiled from "FoundationTransformerProvider.java"
+final class com.cleanroommc.cleanmix.service.FoundationTransformerProvider implements org.spongepowered.asm.service.ITransformerProvider {
+  private static final java.util.Set<java.lang.String> REENTRANT_EXCLUSIONS;
+
+  private final java.util.Set<java.lang.String> excludeTransformers;
+
+  private java.util.List<org.spongepowered.asm.service.ILegacyClassTransformer> delegatedTransformers;
+
+  private int previousTransformerCount;
+
+  com.cleanroommc.cleanmix.service.FoundationTransformerProvider();
+    Code:
+         0: aload_0
+         1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #22                 // class java/util/HashSet
+         8: dup
+         9: getstatic     #24                 // Field REENTRANT_EXCLUSIONS:Ljava/util/Set;
+        12: invokespecial #27                 // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+        15: putfield      #29                 // Field excludeTransformers:Ljava/util/Set;
+        18: aload_0
+        19: iconst_m1
+        20: putfield      #31                 // Field previousTransformerCount:I
+        23: return
+
+  public java.util.Collection<org.spongepowered.asm.service.ITransformer> getTransformers();
+    Code:
+         0: invokestatic  #41                 // Method top/outlands/foundation/TransformerDelegate.getTransformers:()Ljava/util/List;
+         3: astore_1
+         4: new           #43                 // class java/util/ArrayList
+         7: dup
+         8: aload_1
+         9: invokeinterface #49,  1           // InterfaceMethod java/util/List.size:()I
+        14: invokespecial #52                 // Method java/util/ArrayList."<init>":(I)V
+        17: astore_2
+        18: aload_1
+        19: invokeinterface #56,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        24: astore_3
+        25: aload_3
+        26: invokeinterface #62,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        31: ifeq          87
+        34: aload_3
+        35: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        40: checkcast     #68                 // class net/minecraft/launchwrapper/IClassTransformer
+        43: astore        4
+        45: aload         4
+        47: instanceof    #70                 // class org/spongepowered/asm/service/ITransformer
+        50: ifeq          68
+        53: aload_2
+        54: aload         4
+        56: checkcast     #70                 // class org/spongepowered/asm/service/ITransformer
+        59: invokeinterface #74,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        64: pop
+        65: goto          84
+        68: aload_2
+        69: new           #76                 // class org/spongepowered/asm/service/mojang/LegacyTransformerHandle
+        72: dup
+        73: aload         4
+        75: invokespecial #79                 // Method org/spongepowered/asm/service/mojang/LegacyTransformerHandle."<init>":(Lnet/minecraft/launchwrapper/IClassTransformer;)V
+        78: invokeinterface #74,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        83: pop
+        84: goto          25
+        87: aload_2
+        88: areturn
+
+  public java.util.List<org.spongepowered.asm.service.ITransformer> getDelegatedTransformers();
+    Code:
+         0: aload_0
+         1: invokevirtual #90                 // Method getDelegatedLegacyTransformers:()Ljava/util/List;
+         4: invokestatic  #96                 // Method java/util/Collections.unmodifiableList:(Ljava/util/List;)Ljava/util/List;
+         7: areturn
+
+  public void addTransformerExclusion(java.lang.String);
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field excludeTransformers:Ljava/util/Set;
+         4: aload_1
+         5: invokeinterface #101,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        10: pop
+        11: aload_0
+        12: aconst_null
+        13: putfield      #103                // Field delegatedTransformers:Ljava/util/List;
+        16: return
+
+  void refreshDelegatedTransformers();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #103                // Field delegatedTransformers:Ljava/util/List;
+         5: return
+
+  java.util.List<org.spongepowered.asm.service.ILegacyClassTransformer> getDelegatedLegacyTransformers();
+    Code:
+         0: invokestatic  #41                 // Method top/outlands/foundation/TransformerDelegate.getTransformers:()Ljava/util/List;
+         3: invokeinterface #49,  1           // InterfaceMethod java/util/List.size:()I
+         8: istore_1
+         9: aload_0
+        10: getfield      #103                // Field delegatedTransformers:Ljava/util/List;
+        13: ifnull        24
+        16: aload_0
+        17: getfield      #31                 // Field previousTransformerCount:I
+        20: iload_1
+        21: if_icmpeq     33
+        24: aload_0
+        25: invokevirtual #110                // Method buildTransformerDelegationList:()V
+        28: aload_0
+        29: iload_1
+        30: putfield      #31                 // Field previousTransformerCount:I
+        33: aload_0
+        34: getfield      #103                // Field delegatedTransformers:Ljava/util/List;
+        37: areturn
+
+  private void buildTransformerDelegationList();
+    Code:
+         0: invokestatic  #117                // Method org/spongepowered/asm/service/MixinService.getService:()Lorg/spongepowered/asm/service/IMixinService;
+         3: ldc           #119                // String TransformerProvider
+         5: invokeinterface #125,  2          // InterfaceMethod org/spongepowered/asm/service/IMixinService.getLogger:(Ljava/lang/String;)Lorg/spongepowered/asm/logging/ILogger;
+        10: astore_1
+        11: aload_1
+        12: ldc           #127                // String Rebuilding transformer delegation list:
+        14: iconst_0
+        15: anewarray     #4                  // class java/lang/Object
+        18: invokeinterface #133,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+        23: aload_0
+        24: new           #43                 // class java/util/ArrayList
+        27: dup
+        28: invokespecial #134                // Method java/util/ArrayList."<init>":()V
+        31: putfield      #103                // Field delegatedTransformers:Ljava/util/List;
+        34: aload_0
+        35: invokevirtual #136                // Method getTransformers:()Ljava/util/Collection;
+        38: invokeinterface #139,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        43: astore_2
+        44: aload_2
+        45: invokeinterface #62,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        50: ifeq          207
+        53: aload_2
+        54: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        59: checkcast     #70                 // class org/spongepowered/asm/service/ITransformer
+        62: astore_3
+        63: aload_3
+        64: instanceof    #141                // class org/spongepowered/asm/service/ILegacyClassTransformer
+        67: ifeq          44
+        70: aload_3
+        71: checkcast     #141                // class org/spongepowered/asm/service/ILegacyClassTransformer
+        74: astore        4
+        76: aload         4
+        78: invokeinterface #145,  1          // InterfaceMethod org/spongepowered/asm/service/ILegacyClassTransformer.getName:()Ljava/lang/String;
+        83: astore        5
+        85: iconst_1
+        86: istore        6
+        88: aload_0
+        89: getfield      #29                 // Field excludeTransformers:Ljava/util/Set;
+        92: invokeinterface #146,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        97: astore        7
+        99: aload         7
+       101: invokeinterface #62,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       106: ifeq          140
+       109: aload         7
+       111: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       116: checkcast     #148                // class java/lang/String
+       119: astore        8
+       121: aload         5
+       123: aload         8
+       125: invokevirtual #152                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+       128: ifeq          137
+       131: iconst_0
+       132: istore        6
+       134: goto          140
+       137: goto          99
+       140: iload         6
+       142: ifeq          187
+       145: aload         4
+       147: invokeinterface #155,  1          // InterfaceMethod org/spongepowered/asm/service/ILegacyClassTransformer.isDelegationExcluded:()Z
+       152: ifne          187
+       155: aload_1
+       156: ldc           #157                // String   Adding:    {}
+       158: iconst_1
+       159: anewarray     #4                  // class java/lang/Object
+       162: dup
+       163: iconst_0
+       164: aload         5
+       166: aastore
+       167: invokeinterface #133,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+       172: aload_0
+       173: getfield      #103                // Field delegatedTransformers:Ljava/util/List;
+       176: aload         4
+       178: invokeinterface #74,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       183: pop
+       184: goto          204
+       187: aload_1
+       188: ldc           #159                // String   Excluding: {}
+       190: iconst_1
+       191: anewarray     #4                  // class java/lang/Object
+       194: dup
+       195: iconst_0
+       196: aload         5
+       198: aastore
+       199: invokeinterface #133,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+       204: goto          44
+       207: aload_1
+       208: ldc           #161                // String Transformer delegation list created with {} entries
+       210: iconst_1
+       211: anewarray     #4                  // class java/lang/Object
+       214: dup
+       215: iconst_0
+       216: aload_0
+       217: getfield      #103                // Field delegatedTransformers:Ljava/util/List;
+       220: invokeinterface #49,  1           // InterfaceMethod java/util/List.size:()I
+       225: invokestatic  #167                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       228: aastore
+       229: invokeinterface #133,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+       234: return
+
+  public java.util.Collection getDelegatedTransformers();
+    Code:
+         0: aload_0
+         1: invokevirtual #178                // Method getDelegatedTransformers:()Ljava/util/List;
+         4: areturn
+
+  static {};
+    Code:
+         0: iconst_2
+         1: anewarray     #148                // class java/lang/String
+         4: dup
+         5: iconst_0
+         6: ldc           #181                // String net.minecraftforge.fml.common.asm.transformers.EventSubscriptionTransformer
+         8: aastore
+         9: dup
+        10: iconst_1
+        11: ldc           #183                // String net.minecraftforge.fml.common.asm.transformers.TerminalTransformer
+        13: aastore
+        14: invokestatic  #189                // Method com/google/common/collect/Sets.newHashSet:([Ljava/lang/Object;)Ljava/util/HashSet;
+        17: putstatic     #24                 // Field REENTRANT_EXCLUSIONS:Ljava/util/Set;
+        20: return
+}

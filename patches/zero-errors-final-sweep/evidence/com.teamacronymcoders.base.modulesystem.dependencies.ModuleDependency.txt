@@ -1,0 +1,47 @@
+Compiled from "ModuleDependency.java"
+public class com.teamacronymcoders.base.modulesystem.dependencies.ModuleDependency implements com.teamacronymcoders.base.modulesystem.dependencies.IDependency {
+  private java.lang.String moduleName;
+    descriptor: Ljava/lang/String;
+
+  public com.teamacronymcoders.base.modulesystem.dependencies.ModuleDependency(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #16                 // Field moduleName:Ljava/lang/String;
+         9: return
+
+  public boolean isMet(com.teamacronymcoders.base.modulesystem.ModuleHandler);
+    descriptor: (Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)Z
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokevirtual #24                 // Method getModuleName:()Ljava/lang/String;
+         5: invokevirtual #30                 // Method com/teamacronymcoders/base/modulesystem/ModuleHandler.isModuleEnabled:(Ljava/lang/String;)Z
+         8: ireturn
+
+  public java.lang.String notMetMessage();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: new           #35                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #36                 // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #38                 // String Module with name:
+         9: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: aload_0
+        13: invokevirtual #24                 // Method getModuleName:()Ljava/lang/String;
+        16: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: ldc           #44                 // String  is not active
+        21: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        24: invokevirtual #47                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        27: areturn
+
+  public java.lang.String getModuleName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #16                 // Field moduleName:Ljava/lang/String;
+         4: areturn
+}

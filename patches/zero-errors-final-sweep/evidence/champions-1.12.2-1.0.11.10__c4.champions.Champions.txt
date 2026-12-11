@@ -1,0 +1,148 @@
+Compiled from "Champions.java"
+public class c4.champions.Champions {
+  public static final java.lang.String MODID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String NAME;
+    descriptor: Ljava/lang/String;
+
+  public static boolean isGameStagesLoaded;
+    descriptor: Z
+
+  public static boolean isScalingHealthLoaded;
+    descriptor: Z
+
+  public static org.apache.logging.log4j.Logger logger;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public static c4.champions.proxy.IProxy proxy;
+    descriptor: Lc4/champions/proxy/IProxy;
+
+  public c4.champions.Champions();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #55                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #66                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModLog:()Lorg/apache/logging/log4j/Logger;
+         4: putstatic     #68                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         7: new           #70                 // class net/minecraft/util/ResourceLocation
+        10: dup
+        11: ldc           #37                 // String champions
+        13: ldc           #72                 // String champion_loot
+        15: invokespecial #75                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        18: invokestatic  #81                 // Method net/minecraft/world/storage/loot/LootTableList.func_186375_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+        21: pop
+        22: new           #27                 // class c4/champions/common/loot/EntityIsChampion$Serializer
+        25: dup
+        26: invokespecial #82                 // Method c4/champions/common/loot/EntityIsChampion$Serializer."<init>":()V
+        29: invokestatic  #88                 // Method net/minecraft/world/storage/loot/properties/EntityPropertyManager.func_186644_a:(Lnet/minecraft/world/storage/loot/properties/EntityProperty$Serializer;)V
+        32: getstatic     #90                 // Field proxy:Lc4/champions/proxy/IProxy;
+        35: aload_1
+        36: invokeinterface #94,  2           // InterfaceMethod c4/champions/proxy/IProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        41: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: invokestatic  #103                // Method c4/champions/network/NetworkHandler.register:()V
+         3: invokestatic  #106                // Method c4/champions/common/capability/CapabilityChampionship.register:()V
+         6: invokestatic  #111                // Method c4/champions/common/affix/Affixes.registerAffixes:()V
+         9: getstatic     #117                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        12: new           #119                // class c4/champions/common/affix/AffixEvents
+        15: dup
+        16: invokespecial #120                // Method c4/champions/common/affix/AffixEvents."<init>":()V
+        19: invokevirtual #125                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        22: getstatic     #117                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        25: new           #127                // class c4/champions/common/EventHandlerCommon
+        28: dup
+        29: invokespecial #128                // Method c4/champions/common/EventHandlerCommon."<init>":()V
+        32: invokevirtual #125                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        35: getstatic     #90                 // Field proxy:Lc4/champions/proxy/IProxy;
+        38: aload_1
+        39: invokeinterface #130,  2          // InterfaceMethod c4/champions/proxy/IProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+        44: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: ldc           #135                // String gamestages
+         2: invokestatic  #141                // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+         5: ifeq          12
+         8: iconst_1
+         9: putstatic     #143                // Field isGameStagesLoaded:Z
+        12: ldc           #145                // String scalinghealth
+        14: invokestatic  #141                // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+        17: ifeq          27
+        20: iconst_1
+        21: putstatic     #147                // Field isScalingHealthLoaded:Z
+        24: invokestatic  #152                // Method c4/champions/integrations/scalinghealth/ChampionDifficulty.loadConfigs:()V
+        27: invokestatic  #157                // Method c4/champions/common/rank/RankManager.readRanksFromJson:()V
+        30: invokestatic  #162                // Method c4/champions/common/affix/filter/AffixFilterManager.readAffixFiltersFromJson:()V
+        33: invokestatic  #167                // Method c4/champions/common/util/ChampionHelper.parseConfigs:()V
+        36: getstatic     #173                // Field net/minecraft/block/BlockDispenser.field_149943_a:Lnet/minecraft/util/registry/RegistryDefaulted;
+        39: getstatic     #179                // Field c4/champions/common/init/ChampionsRegistry.championEgg:Lnet/minecraft/item/Item;
+        42: new           #20                 // class c4/champions/Champions$1
+        45: dup
+        46: aload_0
+        47: invokespecial #182                // Method c4/champions/Champions$1."<init>":(Lc4/champions/Champions;)V
+        50: invokevirtual #188                // Method net/minecraft/util/registry/RegistryDefaulted.func_82595_a:(Ljava/lang/Object;Ljava/lang/Object;)V
+        53: getstatic     #90                 // Field proxy:Lc4/champions/proxy/IProxy;
+        56: aload_1
+        57: invokeinterface #190,  2          // InterfaceMethod c4/champions/proxy/IProxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+        62: return
+
+  public void onFingerPrintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #198                // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+         3: getstatic     #204                // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+         6: new           #206                // class java/lang/StringBuilder
+         9: dup
+        10: invokespecial #207                // Method java/lang/StringBuilder."<init>":()V
+        13: ldc           #209                // String Invalid fingerprint detected! The file
+        15: invokevirtual #213                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        18: aload_1
+        19: invokevirtual #219                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        22: invokevirtual #225                // Method java/io/File.getName:()Ljava/lang/String;
+        25: invokevirtual #213                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        28: ldc           #227                // String  may have been tampered with. This version will NOT be supported by the author!
+        30: invokevirtual #213                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: invokevirtual #230                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        36: invokeinterface #235,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        41: return
+
+  public void serverLoad(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: aload_1
+         1: new           #240                // class c4/champions/command/CommandSpawnChampion
+         4: dup
+         5: invokespecial #241                // Method c4/champions/command/CommandSpawnChampion."<init>":()V
+         8: invokevirtual #247                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        11: aload_1
+        12: new           #249                // class c4/champions/command/CommandChampionEgg
+        15: dup
+        16: invokespecial #250                // Method c4/champions/command/CommandChampionEgg."<init>":()V
+        19: invokevirtual #247                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        22: aload_1
+        23: new           #252                // class c4/champions/command/CommandSpawnChampionAt
+        26: dup
+        27: invokespecial #253                // Method c4/champions/command/CommandSpawnChampionAt."<init>":()V
+        30: invokevirtual #247                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        33: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: iconst_0
+         1: putstatic     #143                // Field isGameStagesLoaded:Z
+         4: iconst_0
+         5: putstatic     #147                // Field isScalingHealthLoaded:Z
+         8: return
+}

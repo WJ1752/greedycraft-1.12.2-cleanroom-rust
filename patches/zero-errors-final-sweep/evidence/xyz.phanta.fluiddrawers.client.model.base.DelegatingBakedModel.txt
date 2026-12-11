@@ -1,0 +1,141 @@
+Compiled from "DelegatingBakedModel.java"
+public class xyz.phanta.fluiddrawers.client.model.base.DelegatingBakedModel implements net.minecraft.client.renderer.block.model.IBakedModel {
+  protected net.minecraft.client.renderer.block.model.IBakedModel delegate;
+    descriptor: Lnet/minecraft/client/renderer/block/model/IBakedModel;
+
+  public xyz.phanta.fluiddrawers.client.model.base.DelegatingBakedModel(net.minecraft.client.renderer.block.model.IBakedModel);
+    descriptor: (Lnet/minecraft/client/renderer/block/model/IBakedModel;)V
+    Code:
+         0: aload_0
+         1: invokespecial #15                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         9: return
+
+  public xyz.phanta.fluiddrawers.client.model.base.DelegatingBakedModel();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: invokespecial #21                 // Method "<init>":(Lnet/minecraft/client/renderer/block/model/IBakedModel;)V
+         5: return
+
+  public net.minecraft.client.renderer.block.model.ItemOverrideList func_188617_f();
+    descriptor: ()Lnet/minecraft/client/renderer/block/model/ItemOverrideList;
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         4: ifnull        19
+         7: aload_0
+         8: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        11: invokeinterface #25,  1           // InterfaceMethod net/minecraft/client/renderer/block/model/IBakedModel.func_188617_f:()Lnet/minecraft/client/renderer/block/model/ItemOverrideList;
+        16: goto          22
+        19: getstatic     #31                 // Field io/github/phantamanta44/libnine/util/render/model/NoopOverrideList.INSTANCE:Lio/github/phantamanta44/libnine/util/render/model/NoopOverrideList;
+        22: areturn
+
+  public java.util.List<net.minecraft.client.renderer.block.model.BakedQuad> func_188616_a(net.minecraft.block.state.IBlockState, net.minecraft.util.EnumFacing, long);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/EnumFacing;J)Ljava/util/List;
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         4: ifnull        22
+         7: aload_0
+         8: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        11: aload_1
+        12: aload_2
+        13: lload_3
+        14: invokeinterface #37,  5           // InterfaceMethod net/minecraft/client/renderer/block/model/IBakedModel.func_188616_a:(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/EnumFacing;J)Ljava/util/List;
+        19: goto          25
+        22: invokestatic  #43                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+        25: areturn
+
+  public net.minecraft.client.renderer.texture.TextureAtlasSprite func_177554_e();
+    descriptor: ()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         4: ifnull        19
+         7: aload_0
+         8: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        11: invokeinterface #55,  1           // InterfaceMethod net/minecraft/client/renderer/block/model/IBakedModel.func_177554_e:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        16: goto          28
+        19: invokestatic  #61                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        22: invokevirtual #65                 // Method net/minecraft/client/Minecraft.func_147117_R:()Lnet/minecraft/client/renderer/texture/TextureMap;
+        25: invokevirtual #70                 // Method net/minecraft/client/renderer/texture/TextureMap.func_174944_f:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        28: areturn
+
+  public boolean func_188618_c();
+    descriptor: ()Z
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         4: ifnull        23
+         7: aload_0
+         8: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        11: invokeinterface #76,  1           // InterfaceMethod net/minecraft/client/renderer/block/model/IBakedModel.func_188618_c:()Z
+        16: ifeq          23
+        19: iconst_1
+        20: goto          24
+        23: iconst_0
+        24: ireturn
+
+  public boolean func_177556_c();
+    descriptor: ()Z
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         4: ifnull        23
+         7: aload_0
+         8: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        11: invokeinterface #79,  1           // InterfaceMethod net/minecraft/client/renderer/block/model/IBakedModel.func_177556_c:()Z
+        16: ifeq          23
+        19: iconst_1
+        20: goto          24
+        23: iconst_0
+        24: ireturn
+
+  public boolean isAmbientOcclusion(net.minecraft.block.state.IBlockState);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;)Z
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         4: ifnull        24
+         7: aload_0
+         8: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        11: aload_1
+        12: invokeinterface #83,  2           // InterfaceMethod net/minecraft/client/renderer/block/model/IBakedModel.isAmbientOcclusion:(Lnet/minecraft/block/state/IBlockState;)Z
+        17: ifeq          24
+        20: iconst_1
+        21: goto          25
+        24: iconst_0
+        25: ireturn
+
+  public boolean func_177555_b();
+    descriptor: ()Z
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         4: ifnull        23
+         7: aload_0
+         8: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        11: invokeinterface #86,  1           // InterfaceMethod net/minecraft/client/renderer/block/model/IBakedModel.func_177555_b:()Z
+        16: ifeq          23
+        19: iconst_1
+        20: goto          24
+        23: iconst_0
+        24: ireturn
+
+  public net.minecraft.client.renderer.block.model.ItemCameraTransforms func_177552_f();
+    descriptor: ()Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms;
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         4: ifnull        19
+         7: aload_0
+         8: getfield      #17                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        11: invokeinterface #90,  1           // InterfaceMethod net/minecraft/client/renderer/block/model/IBakedModel.func_177552_f:()Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms;
+        16: goto          22
+        19: getstatic     #96                 // Field net/minecraft/client/renderer/block/model/ItemCameraTransforms.field_178357_a:Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms;
+        22: areturn
+}

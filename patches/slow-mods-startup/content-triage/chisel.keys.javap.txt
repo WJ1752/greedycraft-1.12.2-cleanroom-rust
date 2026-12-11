@@ -1,0 +1,155 @@
+Compiled from "Carving.java"
+class team.chisel.common.carving.Carving$ItemStackWrapper {
+  private net.minecraft.item.ItemStack wrapped;
+    descriptor: Lnet/minecraft/item/ItemStack;
+
+  private team.chisel.common.carving.Carving$ItemStackWrapper(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)V
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #19                 // Field wrapped:Lnet/minecraft/item/ItemStack;
+       9: return
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: if_acmpne     7
+       5: iconst_1
+       6: ireturn
+       7: aload_1
+       8: ifnonnull     13
+      11: iconst_0
+      12: ireturn
+      13: aload_0
+      14: invokevirtual #29                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      17: aload_1
+      18: invokevirtual #29                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      21: if_acmpeq     26
+      24: iconst_0
+      25: ireturn
+      26: aload_1
+      27: checkcast     #2                  // class team/chisel/common/carving/Carving$ItemStackWrapper
+      30: astore_2
+      31: aload_0
+      32: getfield      #19                 // Field wrapped:Lnet/minecraft/item/ItemStack;
+      35: aload_2
+      36: getfield      #19                 // Field wrapped:Lnet/minecraft/item/ItemStack;
+      39: invokestatic  #35                 // Method team/chisel/api/carving/CarvingUtils.stacksEqual:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z
+      42: ireturn
+
+  team.chisel.common.carving.Carving$ItemStackWrapper(net.minecraft.item.ItemStack, team.chisel.common.carving.Carving$1);
+    descriptor: (Lnet/minecraft/item/ItemStack;Lteam/chisel/common/carving/Carving$1;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #41                 // Method "<init>":(Lnet/minecraft/item/ItemStack;)V
+       5: return
+}
+Compiled from "Carving.java"
+class team.chisel.common.carving.Carving$1 {
+}
+Compiled from "ICarvingGroup.java"
+public interface team.chisel.api.carving.ICarvingGroup extends java.lang.Iterable<team.chisel.api.carving.ICarvingVariation> {
+  public abstract java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract net.minecraft.util.SoundEvent getSound();
+    descriptor: ()Lnet/minecraft/util/SoundEvent;
+
+  public abstract void setSound(net.minecraft.util.SoundEvent);
+    descriptor: (Lnet/minecraft/util/SoundEvent;)V
+
+  public abstract java.lang.String getOreName();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract void setOreName(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public abstract java.util.List<team.chisel.api.carving.ICarvingVariation> getVariations();
+    descriptor: ()Ljava/util/List;
+
+  public default java.util.Iterator<team.chisel.api.carving.ICarvingVariation> iterator();
+    descriptor: ()Ljava/util/Iterator;
+    Code:
+       0: aload_0
+       1: invokeinterface #26,  1           // InterfaceMethod getVariations:()Ljava/util/List;
+       6: invokeinterface #30,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      11: areturn
+
+  public abstract void addVariation(team.chisel.api.carving.ICarvingVariation);
+    descriptor: (Lteam/chisel/api/carving/ICarvingVariation;)V
+
+  public abstract boolean removeVariation(team.chisel.api.carving.ICarvingVariation);
+    descriptor: (Lteam/chisel/api/carving/ICarvingVariation;)Z
+}
+Compiled from "ICarvingVariation.java"
+public interface team.chisel.api.carving.ICarvingVariation {
+  public abstract net.minecraft.block.Block getBlock();
+    descriptor: ()Lnet/minecraft/block/Block;
+
+  public abstract net.minecraft.block.state.IBlockState getBlockState();
+    descriptor: ()Lnet/minecraft/block/state/IBlockState;
+
+  public abstract net.minecraft.item.ItemStack getStack();
+    descriptor: ()Lnet/minecraft/item/ItemStack;
+
+  public abstract int getOrder();
+    descriptor: ()I
+}
+Compiled from "Carving.java"
+class team.chisel.common.carving.Carving$ItemStackWrapper {
+  private net.minecraft.item.ItemStack wrapped;
+    descriptor: Lnet/minecraft/item/ItemStack;
+
+  private team.chisel.common.carving.Carving$ItemStackWrapper(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)V
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #19                 // Field wrapped:Lnet/minecraft/item/ItemStack;
+       9: return
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: if_acmpne     7
+       5: iconst_1
+       6: ireturn
+       7: aload_1
+       8: ifnonnull     13
+      11: iconst_0
+      12: ireturn
+      13: aload_0
+      14: invokevirtual #29                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      17: aload_1
+      18: invokevirtual #29                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      21: if_acmpeq     26
+      24: iconst_0
+      25: ireturn
+      26: aload_1
+      27: checkcast     #2                  // class team/chisel/common/carving/Carving$ItemStackWrapper
+      30: astore_2
+      31: aload_0
+      32: getfield      #19                 // Field wrapped:Lnet/minecraft/item/ItemStack;
+      35: aload_2
+      36: getfield      #19                 // Field wrapped:Lnet/minecraft/item/ItemStack;
+      39: invokestatic  #35                 // Method team/chisel/api/carving/CarvingUtils.stacksEqual:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z
+      42: ireturn
+
+  team.chisel.common.carving.Carving$ItemStackWrapper(net.minecraft.item.ItemStack, team.chisel.common.carving.Carving$1);
+    descriptor: (Lnet/minecraft/item/ItemStack;Lteam/chisel/common/carving/Carving$1;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #41                 // Method "<init>":(Lnet/minecraft/item/ItemStack;)V
+       5: return
+}

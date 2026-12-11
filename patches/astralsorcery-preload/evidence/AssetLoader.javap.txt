@@ -1,0 +1,98 @@
+Compiled from "AssetLoader.java"
+public class hellfirepvp.astralsorcery.client.util.resource.AssetLoader {
+  private hellfirepvp.astralsorcery.client.util.resource.AssetLoader();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  protected static hellfirepvp.astralsorcery.client.util.resource.BindableResource load(hellfirepvp.astralsorcery.client.util.resource.AssetLoader$AssetLocation, hellfirepvp.astralsorcery.client.util.resource.AssetLoader$SubLocation, java.lang.String, java.lang.String);
+    descriptor: (Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$SubLocation;Ljava/lang/String;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+    Code:
+       0: new           #31                 // class hellfirepvp/astralsorcery/client/util/resource/BindableResource
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: aload_2
+       7: aload_3
+       8: invokestatic  #35                 // Method buildResourceString:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$SubLocation;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      11: invokespecial #38                 // Method hellfirepvp/astralsorcery/client/util/resource/BindableResource."<init>":(Ljava/lang/String;)V
+      14: areturn
+
+  private static java.lang.String buildResourceString(hellfirepvp.astralsorcery.client.util.resource.AssetLoader$AssetLocation, hellfirepvp.astralsorcery.client.util.resource.AssetLoader$SubLocation, java.lang.String, java.lang.String);
+    descriptor: (Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$SubLocation;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_2
+       1: aload_3
+       2: invokevirtual #51                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       5: ifeq          23
+       8: aload_2
+       9: iconst_0
+      10: aload_2
+      11: invokevirtual #55                 // Method java/lang/String.length:()I
+      14: aload_3
+      15: invokevirtual #55                 // Method java/lang/String.length:()I
+      18: isub
+      19: invokevirtual #59                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+      22: astore_2
+      23: new           #61                 // class java/lang/StringBuilder
+      26: dup
+      27: invokespecial #62                 // Method java/lang/StringBuilder."<init>":()V
+      30: astore        4
+      32: aload         4
+      34: ldc           #64                 // String astralsorcery
+      36: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      39: bipush        58
+      41: invokevirtual #71                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      44: aload_0
+      45: invokestatic  #75                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation.access$000:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;)Ljava/lang/String;
+      48: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      51: ldc           #77                 // String /
+      53: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      56: pop
+      57: aload_1
+      58: ifnull        78
+      61: aload         4
+      63: aload_1
+      64: invokeinterface #81,  1           // InterfaceMethod hellfirepvp/astralsorcery/client/util/resource/AssetLoader$SubLocation.getLocation:()Ljava/lang/String;
+      69: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      72: ldc           #77                 // String /
+      74: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      77: pop
+      78: aload         4
+      80: aload_2
+      81: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      84: aload_3
+      85: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      88: pop
+      89: aload         4
+      91: invokevirtual #84                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      94: areturn
+
+  protected static hellfirepvp.astralsorcery.client.util.resource.BindableResource loadTexture(hellfirepvp.astralsorcery.client.util.resource.AssetLoader$TextureLocation, java.lang.String);
+    descriptor: (Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+    Code:
+       0: getstatic     #91                 // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation.TEXTURES:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;
+       3: aload_0
+       4: aload_1
+       5: ldc           #93                 // String .png
+       7: invokestatic  #95                 // Method load:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$SubLocation;Ljava/lang/String;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      10: areturn
+
+  public static hellfirepvp.astralsorcery.client.util.obj.WavefrontObject loadObjModel(hellfirepvp.astralsorcery.client.util.resource.AssetLoader$ModelLocation, java.lang.String);
+    descriptor: (Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$ModelLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/obj/WavefrontObject;
+    Code:
+       0: new           #100                // class hellfirepvp/astralsorcery/client/util/obj/WavefrontObject
+       3: dup
+       4: new           #102                // class net/minecraft/util/ResourceLocation
+       7: dup
+       8: getstatic     #105                // Field hellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation.MODELS:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;
+      11: aload_0
+      12: aload_1
+      13: ldc           #107                // String .obj
+      15: invokestatic  #35                 // Method buildResourceString:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$AssetLocation;Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$SubLocation;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      18: invokespecial #108                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+      21: invokespecial #111                // Method hellfirepvp/astralsorcery/client/util/obj/WavefrontObject."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+      24: areturn
+}

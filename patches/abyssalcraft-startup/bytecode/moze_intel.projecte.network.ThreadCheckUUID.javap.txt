@@ -1,0 +1,200 @@
+Compiled from "ThreadCheckUUID.java"
+public class moze_intel.projecte.network.ThreadCheckUUID extends java.lang.Thread {
+  private static boolean hasRunServer;
+    descriptor: Z
+
+  private static boolean hasRunClient;
+    descriptor: Z
+
+  private static final java.lang.String uuidURL;
+    descriptor: Ljava/lang/String;
+
+  private final boolean isServerSide;
+    descriptor: Z
+
+  public moze_intel.projecte.network.ThreadCheckUUID(boolean);
+    descriptor: (Z)V
+    Code:
+         0: aload_0
+         1: invokespecial #18                 // Method java/lang/Thread."<init>":()V
+         4: aload_0
+         5: iload_1
+         6: putfield      #20                 // Field isServerSide:Z
+         9: aload_0
+        10: new           #22                 // class java/lang/StringBuilder
+        13: dup
+        14: invokespecial #23                 // Method java/lang/StringBuilder."<init>":()V
+        17: ldc           #25                 // String ProjectE UUID Checker
+        19: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        22: iload_1
+        23: ifeq          31
+        26: ldc           #31                 // String Server
+        28: goto          33
+        31: ldc           #33                 // String Client
+        33: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        36: invokevirtual #39                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        39: invokevirtual #43                 // Method setName:(Ljava/lang/String;)V
+        42: return
+
+  public void run();
+    descriptor: ()V
+    Code:
+         0: new           #53                 // class java/io/BufferedReader
+         3: dup
+         4: new           #55                 // class java/io/InputStreamReader
+         7: dup
+         8: new           #57                 // class java/net/URL
+        11: dup
+        12: ldc           #12                 // String https://raw.githubusercontent.com/sinkillerj/ProjectE/mc1.12.x/haUUID.txt
+        14: invokespecial #59                 // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        17: invokevirtual #63                 // Method java/net/URL.openStream:()Ljava/io/InputStream;
+        20: invokespecial #66                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        23: invokespecial #69                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        26: astore_1
+        27: aconst_null
+        28: astore_2
+        29: aload_1
+        30: invokevirtual #72                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        33: astore_3
+        34: aload_3
+        35: ifnonnull     58
+        38: getstatic     #78                 // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+        41: ldc           #80                 // String UUID check failed!
+        43: invokeinterface #85,  2           // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;)V
+        48: new           #51                 // class java/io/IOException
+        51: dup
+        52: ldc           #87                 // String No data from github UUID list!
+        54: invokespecial #88                 // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+        57: athrow
+        58: new           #90                 // class java/util/ArrayList
+        61: dup
+        62: invokespecial #91                 // Method java/util/ArrayList."<init>":()V
+        65: astore        4
+        67: aload_1
+        68: invokevirtual #72                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        71: dup
+        72: astore_3
+        73: ifnull        107
+        76: aload_3
+        77: ldc           #95                 // String ###UUID
+        79: invokevirtual #99                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        82: ifeq          88
+        85: goto          107
+        88: aload_3
+        89: invokevirtual #103                // Method java/lang/String.isEmpty:()Z
+        92: ifne          67
+        95: aload         4
+        97: aload_3
+        98: invokeinterface #107,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       103: pop
+       104: goto          67
+       107: getstatic     #111                // Field moze_intel/projecte/PECore.uuids:Ljava/util/List;
+       110: aload         4
+       112: invokeinterface #115,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+       117: pop
+       118: aload_1
+       119: ifnull        189
+       122: aload_2
+       123: ifnull        142
+       126: aload_1
+       127: invokevirtual #118                // Method java/io/BufferedReader.close:()V
+       130: goto          189
+       133: astore_3
+       134: aload_2
+       135: aload_3
+       136: invokevirtual #122                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       139: goto          189
+       142: aload_1
+       143: invokevirtual #118                // Method java/io/BufferedReader.close:()V
+       146: goto          189
+       149: astore_3
+       150: aload_3
+       151: astore_2
+       152: aload_3
+       153: athrow
+       154: astore        5
+       156: aload_1
+       157: ifnull        186
+       160: aload_2
+       161: ifnull        182
+       164: aload_1
+       165: invokevirtual #118                // Method java/io/BufferedReader.close:()V
+       168: goto          186
+       171: astore        6
+       173: aload_2
+       174: aload         6
+       176: invokevirtual #122                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       179: goto          186
+       182: aload_1
+       183: invokevirtual #118                // Method java/io/BufferedReader.close:()V
+       186: aload         5
+       188: athrow
+       189: aload_0
+       190: getfield      #20                 // Field isServerSide:Z
+       193: ifeq          203
+       196: iconst_1
+       197: putstatic     #124                // Field hasRunServer:Z
+       200: goto          269
+       203: iconst_1
+       204: putstatic     #126                // Field hasRunClient:Z
+       207: goto          269
+       210: astore_1
+       211: getstatic     #78                 // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+       214: ldc           #128                // String Caught exception in UUID Checker thread!
+       216: invokeinterface #85,  2           // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;)V
+       221: aload_1
+       222: invokevirtual #131                // Method java/io/IOException.printStackTrace:()V
+       225: aload_0
+       226: getfield      #20                 // Field isServerSide:Z
+       229: ifeq          239
+       232: iconst_1
+       233: putstatic     #124                // Field hasRunServer:Z
+       236: goto          269
+       239: iconst_1
+       240: putstatic     #126                // Field hasRunClient:Z
+       243: goto          269
+       246: astore        7
+       248: aload_0
+       249: getfield      #20                 // Field isServerSide:Z
+       252: ifeq          262
+       255: iconst_1
+       256: putstatic     #124                // Field hasRunServer:Z
+       259: goto          266
+       262: iconst_1
+       263: putstatic     #126                // Field hasRunClient:Z
+       266: aload         7
+       268: athrow
+       269: return
+      Exception table:
+         from    to  target type
+           126   130   133   Class java/lang/Throwable
+            29   118   149   Class java/lang/Throwable
+            29   118   154   any
+           164   168   171   Class java/lang/Throwable
+           149   156   154   any
+             0   189   210   Class java/io/IOException
+             0   189   246   any
+           210   225   246   any
+           246   248   246   any
+
+  public static boolean hasRunServer();
+    descriptor: ()Z
+    Code:
+         0: getstatic     #124                // Field hasRunServer:Z
+         3: ireturn
+
+  public static boolean hasRunClient();
+    descriptor: ()Z
+    Code:
+         0: getstatic     #126                // Field hasRunClient:Z
+         3: ireturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: iconst_0
+         1: putstatic     #124                // Field hasRunServer:Z
+         4: iconst_0
+         5: putstatic     #126                // Field hasRunClient:Z
+         8: return
+}

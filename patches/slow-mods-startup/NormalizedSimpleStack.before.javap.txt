@@ -1,0 +1,195 @@
+Compiled from "NormalizedSimpleStack.java"
+public interface moze_intel.projecte.emc.json.NormalizedSimpleStack {
+  public static java.lang.Iterable<moze_intel.projecte.emc.json.NormalizedSimpleStack> getVariants(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #25                 // Method net/minecraft/item/Item.func_111206_d:(Ljava/lang/String;)Lnet/minecraft/item/Item;
+       4: astore_1
+       5: aload_1
+       6: ifnonnull     23
+       9: getstatic     #31                 // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+      12: ldc           #33                 // String null item in getVariants
+      14: invokeinterface #39,  2           // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+      19: invokestatic  #45                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+      22: areturn
+      23: invokestatic  #51                 // Method net/minecraft/util/NonNullList.func_191196_a:()Lnet/minecraft/util/NonNullList;
+      26: astore_2
+      27: aload_1
+      28: invokevirtual #55                 // Method net/minecraft/item/Item.getCreativeTabs:()[Lnet/minecraft/creativetab/CreativeTabs;
+      31: astore_3
+      32: aload_3
+      33: arraylength
+      34: istore        4
+      36: iconst_0
+      37: istore        5
+      39: iload         5
+      41: iload         4
+      43: if_icmpge     157
+      46: aload_3
+      47: iload         5
+      49: aaload
+      50: astore        6
+      52: aload         6
+      54: ifnonnull     73
+      57: aload_2
+      58: new           #61                 // class net/minecraft/item/ItemStack
+      61: dup
+      62: aload_1
+      63: invokespecial #65                 // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+      66: invokevirtual #69                 // Method net/minecraft/util/NonNullList.add:(Ljava/lang/Object;)Z
+      69: pop
+      70: goto          151
+      73: invokestatic  #51                 // Method net/minecraft/util/NonNullList.func_191196_a:()Lnet/minecraft/util/NonNullList;
+      76: astore        7
+      78: aload_1
+      79: aload         6
+      81: aload         7
+      83: invokevirtual #75                 // Method net/minecraft/item/Item.func_150895_a:(Lnet/minecraft/creativetab/CreativeTabs;Lnet/minecraft/util/NonNullList;)V
+      86: goto          104
+      89: astore        8
+      91: getstatic     #31                 // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+      94: ldc           #79                 // String couldn\'t get variants of {}: {}
+      96: aload_1
+      97: aload         8
+      99: invokeinterface #83,  4           // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     104: aload         7
+     106: invokevirtual #87                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+     109: astore        8
+     111: aload         8
+     113: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     118: ifeq          151
+     121: aload         8
+     123: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     128: checkcast     #61                 // class net/minecraft/item/ItemStack
+     131: astore        9
+     133: aload         9
+     135: invokevirtual #100                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+     138: ifne          148
+     141: aload_2
+     142: aload         9
+     144: invokevirtual #69                 // Method net/minecraft/util/NonNullList.add:(Ljava/lang/Object;)Z
+     147: pop
+     148: goto          111
+     151: iinc          5, 1
+     154: goto          39
+     157: new           #102                // class java/util/HashSet
+     160: dup
+     161: invokespecial #105                // Method java/util/HashSet."<init>":()V
+     164: astore_3
+     165: aload_2
+     166: invokevirtual #87                 // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+     169: astore        4
+     171: aload         4
+     173: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     178: ifeq          226
+     181: aload         4
+     183: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     188: checkcast     #61                 // class net/minecraft/item/ItemStack
+     191: astore        5
+     193: aload_3
+     194: new           #109                // class moze_intel/projecte/emc/json/NSSItem
+     197: dup
+     198: aload         5
+     200: invokevirtual #113                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+     203: invokevirtual #117                // Method net/minecraft/item/Item.getRegistryName:()Lnet/minecraft/util/ResourceLocation;
+     206: invokevirtual #123                // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+     209: aload         5
+     211: invokevirtual #127                // Method net/minecraft/item/ItemStack.func_77952_i:()I
+     214: invokespecial #130                // Method moze_intel/projecte/emc/json/NSSItem."<init>":(Ljava/lang/String;I)V
+     217: invokeinterface #131,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     222: pop
+     223: goto          171
+     226: aload_3
+     227: areturn
+    Exception table:
+       from    to  target type
+          78    86    89   Class java/lang/RuntimeException
+          78    86    89   Class java/lang/LinkageError
+
+  public static <V extends java.lang.Comparable<V>> void addMappings(moze_intel.projecte.emc.collector.IMappingCollector<moze_intel.projecte.emc.json.NormalizedSimpleStack, V>);
+    Code:
+       0: getstatic     #154                // Field moze_intel/projecte/emc/json/NSSItem.seenIds:Ljava/util/Set;
+       3: invokeinterface #155,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       8: astore_1
+       9: aload_1
+      10: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      15: ifeq          92
+      18: aload_1
+      19: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      24: checkcast     #57                 // class java/lang/String
+      27: astore_2
+      28: new           #109                // class moze_intel/projecte/emc/json/NSSItem
+      31: dup
+      32: aload_2
+      33: sipush        32767
+      36: invokespecial #130                // Method moze_intel/projecte/emc/json/NSSItem."<init>":(Ljava/lang/String;I)V
+      39: astore_3
+      40: aload_2
+      41: invokestatic  #157                // InterfaceMethod getVariants:(Ljava/lang/String;)Ljava/lang/Iterable;
+      44: invokeinterface #160,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      49: astore        4
+      51: aload         4
+      53: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      58: ifeq          89
+      61: aload         4
+      63: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      68: checkcast     #2                  // class moze_intel/projecte/emc/json/NormalizedSimpleStack
+      71: astore        5
+      73: aload_0
+      74: iconst_1
+      75: aload_3
+      76: aload         5
+      78: invokestatic  #164                // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+      81: invokeinterface #170,  4          // InterfaceMethod moze_intel/projecte/emc/collector/IMappingCollector.addConversion:(ILjava/lang/Object;Ljava/lang/Iterable;)V
+      86: goto          51
+      89: goto          9
+      92: getstatic     #176                // Field moze_intel/projecte/emc/json/NSSOreDictionary.oreDictStacks:Ljava/util/Map;
+      95: invokeinterface #180,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     100: invokeinterface #155,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     105: astore_1
+     106: aload_1
+     107: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     112: ifeq          214
+     115: aload_1
+     116: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     121: checkcast     #10                 // class java/util/Map$Entry
+     124: astore_2
+     125: aload_2
+     126: invokeinterface #183,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     131: checkcast     #2                  // class moze_intel/projecte/emc/json/NormalizedSimpleStack
+     134: astore_3
+     135: aload_2
+     136: invokeinterface #186,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     141: checkcast     #57                 // class java/lang/String
+     144: invokestatic  #192                // Method moze_intel/projecte/utils/ItemHelper.getODItems:(Ljava/lang/String;)Ljava/util/List;
+     147: invokeinterface #195,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     152: astore        4
+     154: aload         4
+     156: invokeinterface #93,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     161: ifeq          211
+     164: aload         4
+     166: invokeinterface #97,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     171: checkcast     #61                 // class net/minecraft/item/ItemStack
+     174: astore        5
+     176: aload_0
+     177: iconst_1
+     178: aload_3
+     179: aload         5
+     181: invokestatic  #199                // Method moze_intel/projecte/emc/json/NSSItem.create:(Lnet/minecraft/item/ItemStack;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+     184: invokestatic  #164                // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+     187: invokeinterface #170,  4          // InterfaceMethod moze_intel/projecte/emc/collector/IMappingCollector.addConversion:(ILjava/lang/Object;Ljava/lang/Iterable;)V
+     192: aload_0
+     193: iconst_1
+     194: aload         5
+     196: invokestatic  #199                // Method moze_intel/projecte/emc/json/NSSItem.create:(Lnet/minecraft/item/ItemStack;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+     199: aload_3
+     200: invokestatic  #164                // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+     203: invokeinterface #170,  4          // InterfaceMethod moze_intel/projecte/emc/collector/IMappingCollector.addConversion:(ILjava/lang/Object;Ljava/lang/Iterable;)V
+     208: goto          154
+     211: goto          106
+     214: return
+
+  public abstract boolean equals(java.lang.Object);
+
+  public abstract java.lang.String json();
+}

@@ -1,0 +1,2728 @@
+Compiled from "SourceFile"
+public abstract class net.minecraft.server.MinecraftServer implements bn,java.lang.Runnable,tr,um {
+  private static final org.apache.logging.log4j.Logger k;
+
+  public static final java.io.File a;
+
+  private final bfg l;
+
+  private final ul m;
+
+  private final java.io.File n;
+
+  private final java.util.List<nx> o;
+
+  public final bl b;
+
+  public final rl c;
+
+  private final oz p;
+
+  private final mt q;
+
+  private final java.util.Random r;
+
+  private final ry s;
+
+  private int u;
+
+  public oo[] d;
+
+  private pl v;
+
+  private boolean w;
+
+  private boolean x;
+
+  private int y;
+
+  protected final java.net.Proxy e;
+
+  public java.lang.String f;
+
+  public int g;
+
+  private boolean z;
+
+  private boolean A;
+
+  private boolean B;
+
+  private boolean C;
+
+  private boolean D;
+
+  private boolean E;
+
+  private java.lang.String F;
+
+  private int G;
+
+  private int H;
+
+  public final long[] h;
+
+  public long[][] i;
+
+  private java.security.KeyPair I;
+
+  private java.lang.String J;
+
+  private java.lang.String K;
+
+  private java.lang.String L;
+
+  private boolean M;
+
+  private boolean N;
+
+  private java.lang.String O;
+
+  private java.lang.String P;
+
+  private boolean Q;
+
+  private long R;
+
+  private java.lang.String S;
+
+  private boolean T;
+
+  private boolean U;
+
+  private final com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService V;
+
+  private final com.mojang.authlib.minecraft.MinecraftSessionService W;
+
+  private final com.mojang.authlib.GameProfileRepository X;
+
+  private final ph Y;
+
+  private long Z;
+
+  public final java.util.Queue<java.util.concurrent.FutureTask<?>> j;
+
+  private java.lang.Thread aa;
+
+  private long ab;
+
+  private boolean ac;
+
+  public net.minecraft.server.MinecraftServer(java.io.File, java.net.Proxy, ry, com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService, com.mojang.authlib.minecraft.MinecraftSessionService, com.mojang.authlib.GameProfileRepository, ph);
+    Code:
+       0: aload_0
+       1: invokespecial #115                // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #117                // class ul
+       8: dup
+       9: ldc           #119                // String server
+      11: aload_0
+      12: invokestatic  #123                // Method aw:()J
+      15: invokespecial #126                // Method ul."<init>":(Ljava/lang/String;Lum;J)V
+      18: putfield      #128                // Field m:Lul;
+      21: aload_0
+      22: invokestatic  #134                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      25: putfield      #136                // Field o:Ljava/util/List;
+      28: aload_0
+      29: new           #138                // class rl
+      32: dup
+      33: invokespecial #139                // Method rl."<init>":()V
+      36: putfield      #141                // Field c:Lrl;
+      39: aload_0
+      40: new           #23                 // class mt
+      43: dup
+      44: invokespecial #142                // Method mt."<init>":()V
+      47: putfield      #144                // Field q:Lmt;
+      50: aload_0
+      51: new           #146                // class java/util/Random
+      54: dup
+      55: invokespecial #147                // Method java/util/Random."<init>":()V
+      58: putfield      #149                // Field r:Ljava/util/Random;
+      61: aload_0
+      62: iconst_m1
+      63: putfield      #151                // Field u:I
+      66: aload_0
+      67: iconst_1
+      68: putfield      #153                // Field w:Z
+      71: aload_0
+      72: bipush        100
+      74: newarray       long
+      76: putfield      #155                // Field h:[J
+      79: aload_0
+      80: ldc           #157                // String
+      82: putfield      #159                // Field O:Ljava/lang/String;
+      85: aload_0
+      86: ldc           #157                // String
+      88: putfield      #161                // Field P:Ljava/lang/String;
+      91: aload_0
+      92: invokestatic  #167                // Method com/google/common/collect/Queues.newArrayDeque:()Ljava/util/ArrayDeque;
+      95: putfield      #169                // Field j:Ljava/util/Queue;
+      98: aload_0
+      99: invokestatic  #123                // Method aw:()J
+     102: putfield      #171                // Field ab:J
+     105: aload_0
+     106: aload_2
+     107: putfield      #173                // Field e:Ljava/net/Proxy;
+     110: aload_0
+     111: aload         4
+     113: putfield      #175                // Field V:Lcom/mojang/authlib/yggdrasil/YggdrasilAuthenticationService;
+     116: aload_0
+     117: aload         5
+     119: putfield      #177                // Field W:Lcom/mojang/authlib/minecraft/MinecraftSessionService;
+     122: aload_0
+     123: aload         6
+     125: putfield      #179                // Field X:Lcom/mojang/authlib/GameProfileRepository;
+     128: aload_0
+     129: aload         7
+     131: putfield      #181                // Field Y:Lph;
+     134: aload_0
+     135: aload_1
+     136: putfield      #183                // Field n:Ljava/io/File;
+     139: aload_0
+     140: new           #185                // class oz
+     143: dup
+     144: aload_0
+     145: invokespecial #188                // Method oz."<init>":(Lnet/minecraft/server/MinecraftServer;)V
+     148: putfield      #190                // Field p:Loz;
+     151: aload_0
+     152: aload_0
+     153: invokevirtual #193                // Method i:()Ldh;
+     156: putfield      #195                // Field b:Lbl;
+     159: aload_0
+     160: new           #197                // class bez
+     163: dup
+     164: aload_1
+     165: aload_3
+     166: invokespecial #200                // Method bez."<init>":(Ljava/io/File;Lry;)V
+     169: putfield      #202                // Field l:Lbfg;
+     172: aload_0
+     173: aload_3
+     174: putfield      #204                // Field s:Lry;
+     177: return
+
+  public dh i();
+    Code:
+       0: new           #209                // class dh
+       3: dup
+       4: aload_0
+       5: invokespecial #210                // Method dh."<init>":(Lnet/minecraft/server/MinecraftServer;)V
+       8: areturn
+
+  public abstract boolean j() throws java.io.IOException;
+
+  public void a(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokevirtual #217                // Method W:()Lbfg;
+       4: aload_1
+       5: invokeinterface #222,  2          // InterfaceMethod bfg.b:(Ljava/lang/String;)Z
+      10: ifeq          48
+      13: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+      16: ldc           #226                // String Converting map!
+      18: invokeinterface #231,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      23: aload_0
+      24: ldc           #233                // String menu.convertingLevel
+      26: invokevirtual #235                // Method b:(Ljava/lang/String;)V
+      29: aload_0
+      30: invokevirtual #217                // Method W:()Lbfg;
+      33: aload_1
+      34: new           #19                 // class net/minecraft/server/MinecraftServer$1
+      37: dup
+      38: aload_0
+      39: invokespecial #236                // Method net/minecraft/server/MinecraftServer$1."<init>":(Lnet/minecraft/server/MinecraftServer;)V
+      42: invokeinterface #239,  3          // InterfaceMethod bfg.a:(Ljava/lang/String;Lrm;)Z
+      47: pop
+      48: return
+
+  protected synchronized void b(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #241                // Field S:Ljava/lang/String;
+       5: return
+
+  public synchronized java.lang.String k();
+    Code:
+       0: aload_0
+       1: getfield      #241                // Field S:Ljava/lang/String;
+       4: areturn
+
+  public void a(java.lang.String, java.lang.String, long, amz, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #246                // Method a:(Ljava/lang/String;)V
+       5: aload_0
+       6: ldc           #248                // String menu.loadingLevel
+       8: invokevirtual #235                // Method b:(Ljava/lang/String;)V
+      11: aload_0
+      12: iconst_3
+      13: anewarray     #250                // class oo
+      16: putfield      #252                // Field d:[Loo;
+      19: aload_0
+      20: aload_0
+      21: getfield      #252                // Field d:[Loo;
+      24: arraylength
+      25: bipush        100
+      27: multianewarray #253,  2           // class "[[J"
+      31: putfield      #255                // Field i:[[J
+      34: aload_0
+      35: getfield      #202                // Field l:Lbfg;
+      38: aload_1
+      39: iconst_1
+      40: invokeinterface #258,  3          // InterfaceMethod bfg.a:(Ljava/lang/String;Z)Lbfe;
+      45: astore        7
+      47: aload_0
+      48: aload_0
+      49: invokevirtual #260                // Method S:()Ljava/lang/String;
+      52: aload         7
+      54: invokevirtual #263                // Method a:(Ljava/lang/String;Lbfe;)V
+      57: aload         7
+      59: invokeinterface #268,  1          // InterfaceMethod bfe.d:()Lbfd;
+      64: astore        9
+      66: aload         9
+      68: ifnonnull     146
+      71: aload_0
+      72: invokevirtual #270                // Method V:()Z
+      75: ifeq          86
+      78: getstatic     #275                // Field oi.a:Lamx;
+      81: astore        8
+      83: goto          131
+      86: new           #281                // class amx
+      89: dup
+      90: lload_3
+      91: aload_0
+      92: invokevirtual #284                // Method n:()Lams;
+      95: aload_0
+      96: invokevirtual #286                // Method m:()Z
+      99: aload_0
+     100: invokevirtual #288                // Method p:()Z
+     103: aload         5
+     105: invokespecial #291                // Method amx."<init>":(JLams;ZZLamz;)V
+     108: astore        8
+     110: aload         8
+     112: aload         6
+     114: invokevirtual #294                // Method amx.a:(Ljava/lang/String;)Lamx;
+     117: pop
+     118: aload_0
+     119: getfield      #296                // Field N:Z
+     122: ifeq          131
+     125: aload         8
+     127: invokevirtual #299                // Method amx.a:()Lamx;
+     130: pop
+     131: new           #301                // class bfd
+     134: dup
+     135: aload         8
+     137: aload_2
+     138: invokespecial #304                // Method bfd."<init>":(Lamx;Ljava/lang/String;)V
+     141: astore        9
+     143: goto          163
+     146: aload         9
+     148: aload_2
+     149: invokevirtual #305                // Method bfd.a:(Ljava/lang/String;)V
+     152: new           #281                // class amx
+     155: dup
+     156: aload         9
+     158: invokespecial #308                // Method amx."<init>":(Lbfd;)V
+     161: astore        8
+     163: iconst_0
+     164: istore        10
+     166: iload         10
+     168: aload_0
+     169: getfield      #252                // Field d:[Loo;
+     172: arraylength
+     173: if_icmpge     379
+     176: iconst_0
+     177: istore        11
+     179: iload         10
+     181: iconst_1
+     182: if_icmpne     188
+     185: iconst_m1
+     186: istore        11
+     188: iload         10
+     190: iconst_2
+     191: if_icmpne     197
+     194: iconst_1
+     195: istore        11
+     197: iload         10
+     199: ifne          289
+     202: aload_0
+     203: invokevirtual #270                // Method V:()Z
+     206: ifeq          243
+     209: aload_0
+     210: getfield      #252                // Field d:[Loo;
+     213: iload         10
+     215: new           #272                // class oi
+     218: dup
+     219: aload_0
+     220: aload         7
+     222: aload         9
+     224: iload         11
+     226: aload_0
+     227: getfield      #141                // Field c:Lrl;
+     230: invokespecial #311                // Method oi."<init>":(Lnet/minecraft/server/MinecraftServer;Lbfe;Lbfd;ILrl;)V
+     233: invokevirtual #314                // Method oi.b:()Lamu;
+     236: checkcast     #250                // class oo
+     239: aastore
+     240: goto          274
+     243: aload_0
+     244: getfield      #252                // Field d:[Loo;
+     247: iload         10
+     249: new           #250                // class oo
+     252: dup
+     253: aload_0
+     254: aload         7
+     256: aload         9
+     258: iload         11
+     260: aload_0
+     261: getfield      #141                // Field c:Lrl;
+     264: invokespecial #315                // Method oo."<init>":(Lnet/minecraft/server/MinecraftServer;Lbfe;Lbfd;ILrl;)V
+     267: invokevirtual #316                // Method oo.b:()Lamu;
+     270: checkcast     #250                // class oo
+     273: aastore
+     274: aload_0
+     275: getfield      #252                // Field d:[Loo;
+     278: iload         10
+     280: aaload
+     281: aload         8
+     283: invokevirtual #319                // Method oo.a:(Lamx;)V
+     286: goto          324
+     289: aload_0
+     290: getfield      #252                // Field d:[Loo;
+     293: iload         10
+     295: new           #321                // class ok
+     298: dup
+     299: aload_0
+     300: aload         7
+     302: iload         11
+     304: aload_0
+     305: getfield      #252                // Field d:[Loo;
+     308: iconst_0
+     309: aaload
+     310: aload_0
+     311: getfield      #141                // Field c:Lrl;
+     314: invokespecial #324                // Method ok."<init>":(Lnet/minecraft/server/MinecraftServer;Lbfe;ILoo;Lrl;)V
+     317: invokevirtual #325                // Method ok.b:()Lamu;
+     320: checkcast     #250                // class oo
+     323: aastore
+     324: aload_0
+     325: getfield      #252                // Field d:[Loo;
+     328: iload         10
+     330: aaload
+     331: new           #327                // class op
+     334: dup
+     335: aload_0
+     336: aload_0
+     337: getfield      #252                // Field d:[Loo;
+     340: iload         10
+     342: aaload
+     343: invokespecial #330                // Method op."<init>":(Lnet/minecraft/server/MinecraftServer;Loo;)V
+     346: invokevirtual #333                // Method oo.a:(Lamw;)V
+     349: aload_0
+     350: invokevirtual #335                // Method R:()Z
+     353: ifne          373
+     356: aload_0
+     357: getfield      #252                // Field d:[Loo;
+     360: iload         10
+     362: aaload
+     363: invokevirtual #337                // Method oo.V:()Lbfd;
+     366: aload_0
+     367: invokevirtual #284                // Method n:()Lams;
+     370: invokevirtual #340                // Method bfd.a:(Lams;)V
+     373: iinc          10, 1
+     376: goto          166
+     379: aload_0
+     380: getfield      #342                // Field v:Lpl;
+     383: aload_0
+     384: getfield      #252                // Field d:[Loo;
+     387: invokevirtual #347                // Method pl.a:([Loo;)V
+     390: aload_0
+     391: aload_0
+     392: invokevirtual #350                // Method o:()Ltz;
+     395: invokevirtual #353                // Method a:(Ltz;)V
+     398: aload_0
+     399: invokevirtual #355                // Method l:()V
+     402: return
+
+  public void l();
+    Code:
+       0: bipush        16
+       2: istore_1
+       3: iconst_4
+       4: istore_2
+       5: sipush        192
+       8: istore_3
+       9: sipush        625
+      12: istore        4
+      14: iconst_0
+      15: istore        5
+      17: aload_0
+      18: ldc_w         #360                // String menu.generatingTerrain
+      21: invokevirtual #235                // Method b:(Ljava/lang/String;)V
+      24: iconst_0
+      25: istore        6
+      27: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+      30: ldc_w         #362                // String Preparing start region for level 0
+      33: invokeinterface #231,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      38: aload_0
+      39: getfield      #252                // Field d:[Loo;
+      42: iconst_0
+      43: aaload
+      44: astore        7
+      46: aload         7
+      48: invokevirtual #365                // Method oo.T:()Let;
+      51: astore        8
+      53: invokestatic  #123                // Method aw:()J
+      56: lstore        9
+      58: sipush        -192
+      61: istore        11
+      63: iload         11
+      65: sipush        192
+      68: if_icmpgt     179
+      71: aload_0
+      72: invokevirtual #369                // Method w:()Z
+      75: ifeq          179
+      78: sipush        -192
+      81: istore        12
+      83: iload         12
+      85: sipush        192
+      88: if_icmpgt     173
+      91: aload_0
+      92: invokevirtual #369                // Method w:()Z
+      95: ifeq          173
+      98: invokestatic  #123                // Method aw:()J
+     101: lstore        13
+     103: lload         13
+     105: lload         9
+     107: lsub
+     108: ldc2_w        #370                // long 1000l
+     111: lcmp
+     112: ifle          135
+     115: aload_0
+     116: ldc_w         #373                // String Preparing spawn area
+     119: iload         5
+     121: bipush        100
+     123: imul
+     124: sipush        625
+     127: idiv
+     128: invokevirtual #377                // Method a_:(Ljava/lang/String;I)V
+     131: lload         13
+     133: lstore        9
+     135: iinc          5, 1
+     138: aload         7
+     140: invokevirtual #380                // Method oo.r:()Lon;
+     143: aload         8
+     145: invokevirtual #383                // Method et.p:()I
+     148: iload         11
+     150: iadd
+     151: iconst_4
+     152: ishr
+     153: aload         8
+     155: invokevirtual #385                // Method et.r:()I
+     158: iload         12
+     160: iadd
+     161: iconst_4
+     162: ishr
+     163: invokevirtual #390                // Method on.c:(II)Laxw;
+     166: pop
+     167: iinc          12, 16
+     170: goto          83
+     173: iinc          11, 16
+     176: goto          63
+     179: aload_0
+     180: invokevirtual #393                // Method t:()V
+     183: return
+
+  public void a(java.lang.String, bfe);
+    Code:
+       0: new           #399                // class java/io/File
+       3: dup
+       4: aload_2
+       5: invokeinterface #402,  1          // InterfaceMethod bfe.b:()Ljava/io/File;
+      10: ldc_w         #404                // String resources.zip
+      13: invokespecial #407                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      16: astore_3
+      17: aload_3
+      18: invokevirtual #410                // Method java/io/File.isFile:()Z
+      21: ifeq          88
+      24: aload_0
+      25: new           #412                // class java/lang/StringBuilder
+      28: dup
+      29: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+      32: ldc_w         #415                // String level://
+      35: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      38: aload_1
+      39: getstatic     #425                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      42: invokevirtual #430                // Method java/nio/charset/Charset.toString:()Ljava/lang/String;
+      45: invokestatic  #436                // Method java/net/URLEncoder.encode:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      48: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      51: ldc_w         #438                // String /
+      54: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      57: ldc_w         #404                // String resources.zip
+      60: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      63: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      66: ldc           #157                // String
+      68: invokevirtual #442                // Method a_:(Ljava/lang/String;Ljava/lang/String;)V
+      71: goto          88
+      74: astore        4
+      76: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+      79: ldc_w         #444                // String Something went wrong url encoding {}
+      82: aload_1
+      83: invokeinterface #448,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+      88: return
+    Exception table:
+       from    to  target type
+          24    71    74   Class java/io/UnsupportedEncodingException
+
+  public abstract boolean m();
+
+  public abstract ams n();
+
+  public abstract tz o();
+
+  public abstract boolean p();
+
+  public abstract int q();
+
+  public abstract boolean r();
+
+  public abstract boolean s();
+
+  protected void a_(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #451                // Field f:Ljava/lang/String;
+       5: aload_0
+       6: iload_2
+       7: putfield      #453                // Field g:I
+      10: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+      13: ldc_w         #455                // String {}: {}%
+      16: aload_1
+      17: iload_2
+      18: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      21: invokeinterface #464,  4          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      26: return
+
+  protected void t();
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: putfield      #451                // Field f:Ljava/lang/String;
+       5: aload_0
+       6: iconst_0
+       7: putfield      #453                // Field g:I
+      10: return
+
+  public void a(boolean);
+    Code:
+       0: aload_0
+       1: getfield      #252                // Field d:[Loo;
+       4: astore_2
+       5: aload_2
+       6: arraylength
+       7: istore_3
+       8: iconst_0
+       9: istore        4
+      11: iload         4
+      13: iload_3
+      14: if_icmpge     93
+      17: aload_2
+      18: iload         4
+      20: aaload
+      21: astore        5
+      23: aload         5
+      25: ifnull        87
+      28: iload_1
+      29: ifne          62
+      32: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+      35: ldc_w         #470                // String Saving chunks for level \'{}\'/{}
+      38: aload         5
+      40: invokevirtual #337                // Method oo.V:()Lbfd;
+      43: invokevirtual #472                // Method bfd.j:()Ljava/lang/String;
+      46: aload         5
+      48: getfield      #475                // Field oo.s:Laym;
+      51: invokevirtual #480                // Method aym.q:()Layn;
+      54: invokevirtual #484                // Method ayn.b:()Ljava/lang/String;
+      57: invokeinterface #464,  4          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      62: aload         5
+      64: iconst_1
+      65: aconst_null
+      66: invokevirtual #487                // Method oo.a:(ZLrm;)V
+      69: goto          87
+      72: astore        6
+      74: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+      77: aload         6
+      79: invokevirtual #490                // Method amv.getMessage:()Ljava/lang/String;
+      82: invokeinterface #492,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+      87: iinc          4, 1
+      90: goto          11
+      93: return
+    Exception table:
+       from    to  target type
+          62    69    72   Class amv
+
+  public void u();
+    Code:
+       0: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+       3: ldc_w         #495                // String Stopping server
+       6: invokeinterface #231,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      11: aload_0
+      12: invokevirtual #499                // Method an:()Loz;
+      15: ifnull        25
+      18: aload_0
+      19: invokevirtual #499                // Method an:()Loz;
+      22: invokevirtual #501                // Method oz.b:()V
+      25: aload_0
+      26: getfield      #342                // Field v:Lpl;
+      29: ifnull        57
+      32: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+      35: ldc_w         #503                // String Saving players
+      38: invokeinterface #231,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      43: aload_0
+      44: getfield      #342                // Field v:Lpl;
+      47: invokevirtual #505                // Method pl.j:()V
+      50: aload_0
+      51: getfield      #342                // Field v:Lpl;
+      54: invokevirtual #507                // Method pl.u:()V
+      57: aload_0
+      58: getfield      #252                // Field d:[Loo;
+      61: ifnull        153
+      64: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+      67: ldc_w         #509                // String Saving worlds
+      70: invokeinterface #231,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      75: aload_0
+      76: getfield      #252                // Field d:[Loo;
+      79: astore_1
+      80: aload_1
+      81: arraylength
+      82: istore_2
+      83: iconst_0
+      84: istore_3
+      85: iload_3
+      86: iload_2
+      87: if_icmpge     112
+      90: aload_1
+      91: iload_3
+      92: aaload
+      93: astore        4
+      95: aload         4
+      97: ifnull        106
+     100: aload         4
+     102: iconst_0
+     103: putfield      #511                // Field oo.b:Z
+     106: iinc          3, 1
+     109: goto          85
+     112: aload_0
+     113: iconst_0
+     114: invokevirtual #513                // Method a:(Z)V
+     117: aload_0
+     118: getfield      #252                // Field d:[Loo;
+     121: astore_1
+     122: aload_1
+     123: arraylength
+     124: istore_2
+     125: iconst_0
+     126: istore_3
+     127: iload_3
+     128: iload_2
+     129: if_icmpge     153
+     132: aload_1
+     133: iload_3
+     134: aaload
+     135: astore        4
+     137: aload         4
+     139: ifnull        147
+     142: aload         4
+     144: invokevirtual #515                // Method oo.s:()V
+     147: iinc          3, 1
+     150: goto          127
+     153: aload_0
+     154: getfield      #128                // Field m:Lul;
+     157: invokevirtual #517                // Method ul.d:()Z
+     160: ifeq          170
+     163: aload_0
+     164: getfield      #128                // Field m:Lul;
+     167: invokevirtual #519                // Method ul.e:()V
+     170: return
+
+  public boolean w();
+    Code:
+       0: aload_0
+       1: getfield      #153                // Field w:Z
+       4: ireturn
+
+  public void x();
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: putfield      #153                // Field w:Z
+       5: return
+
+  public void run();
+    Code:
+       0: aload_0
+       1: invokevirtual #524                // Method j:()Z
+       4: ifeq          240
+       7: aload_0
+       8: invokestatic  #123                // Method aw:()J
+      11: putfield      #171                // Field ab:J
+      14: lconst_0
+      15: lstore_1
+      16: aload_0
+      17: getfield      #144                // Field q:Lmt;
+      20: new           #526                // class ho
+      23: dup
+      24: aload_0
+      25: getfield      #528                // Field F:Ljava/lang/String;
+      28: invokespecial #530                // Method ho."<init>":(Ljava/lang/String;)V
+      31: invokevirtual #533                // Method mt.a:(Lhh;)V
+      34: aload_0
+      35: getfield      #144                // Field q:Lmt;
+      38: new           #21                 // class mt$c
+      41: dup
+      42: ldc_w         #535                // String 1.12.2
+      45: sipush        340
+      48: invokespecial #537                // Method mt$c."<init>":(Ljava/lang/String;I)V
+      51: invokevirtual #540                // Method mt.a:(Lmt$c;)V
+      54: aload_0
+      55: aload_0
+      56: getfield      #144                // Field q:Lmt;
+      59: invokevirtual #543                // Method a:(Lmt;)V
+      62: aload_0
+      63: getfield      #153                // Field w:Z
+      66: ifeq          237
+      69: invokestatic  #123                // Method aw:()J
+      72: lstore_3
+      73: lload_3
+      74: aload_0
+      75: getfield      #171                // Field ab:J
+      78: lsub
+      79: lstore        5
+      81: lload         5
+      83: ldc2_w        #544                // long 2000l
+      86: lcmp
+      87: ifle          144
+      90: aload_0
+      91: getfield      #171                // Field ab:J
+      94: aload_0
+      95: getfield      #547                // Field R:J
+      98: lsub
+      99: ldc2_w        #548                // long 15000l
+     102: lcmp
+     103: iflt          144
+     106: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+     109: ldc_w         #551                // String Can\'t keep up! Did the system time change, or is the server overloaded? Running {}ms behind, skipping {} tick(s)
+     112: lload         5
+     114: invokestatic  #556                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     117: lload         5
+     119: ldc2_w        #557                // long 50l
+     122: ldiv
+     123: invokestatic  #556                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     126: invokeinterface #560,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     131: ldc2_w        #544                // long 2000l
+     134: lstore        5
+     136: aload_0
+     137: aload_0
+     138: getfield      #171                // Field ab:J
+     141: putfield      #547                // Field R:J
+     144: lload         5
+     146: lconst_0
+     147: lcmp
+     148: ifge          165
+     151: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+     154: ldc_w         #562                // String Time ran backwards! Did the system time change?
+     157: invokeinterface #492,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+     162: lconst_0
+     163: lstore        5
+     165: lload_1
+     166: lload         5
+     168: ladd
+     169: lstore_1
+     170: aload_0
+     171: lload_3
+     172: putfield      #171                // Field ab:J
+     175: aload_0
+     176: getfield      #252                // Field d:[Loo;
+     179: iconst_0
+     180: aaload
+     181: invokevirtual #564                // Method oo.g:()Z
+     184: ifeq          196
+     187: aload_0
+     188: invokevirtual #566                // Method C:()V
+     191: lconst_0
+     192: lstore_1
+     193: goto          217
+     196: lload_1
+     197: ldc2_w        #557                // long 50l
+     200: lcmp
+     201: ifle          217
+     204: lload_1
+     205: ldc2_w        #557                // long 50l
+     208: lsub
+     209: lstore_1
+     210: aload_0
+     211: invokevirtual #566                // Method C:()V
+     214: goto          196
+     217: lconst_1
+     218: ldc2_w        #557                // long 50l
+     221: lload_1
+     222: lsub
+     223: invokestatic  #572                // Method java/lang/Math.max:(JJ)J
+     226: invokestatic  #578                // Method java/lang/Thread.sleep:(J)V
+     229: aload_0
+     230: iconst_1
+     231: putfield      #580                // Field Q:Z
+     234: goto          62
+     237: goto          245
+     240: aload_0
+     241: aconst_null
+     242: invokevirtual #583                // Method a:(Lb;)V
+     245: aload_0
+     246: iconst_1
+     247: putfield      #585                // Field x:Z
+     250: aload_0
+     251: invokevirtual #586                // Method u:()V
+     254: aload_0
+     255: invokevirtual #588                // Method B:()V
+     258: goto          290
+     261: astore_1
+     262: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+     265: ldc_w         #590                // String Exception stopping the server
+     268: aload_1
+     269: invokeinterface #594,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     274: aload_0
+     275: invokevirtual #588                // Method B:()V
+     278: goto          290
+     281: astore        7
+     283: aload_0
+     284: invokevirtual #588                // Method B:()V
+     287: aload         7
+     289: athrow
+     290: goto          555
+     293: astore_1
+     294: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+     297: ldc_w         #596                // String Encountered an unexpected exception
+     300: aload_1
+     301: invokeinterface #594,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     306: aconst_null
+     307: astore_2
+     308: aload_1
+     309: instanceof    #597                // class f
+     312: ifeq          330
+     315: aload_0
+     316: aload_1
+     317: checkcast     #597                // class f
+     320: invokevirtual #600                // Method f.a:()Lb;
+     323: invokevirtual #603                // Method b:(Lb;)Lb;
+     326: astore_2
+     327: goto          346
+     330: aload_0
+     331: new           #604                // class b
+     334: dup
+     335: ldc_w         #606                // String Exception in server tick loop
+     338: aload_1
+     339: invokespecial #608                // Method b."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     342: invokevirtual #603                // Method b:(Lb;)Lb;
+     345: astore_2
+     346: new           #399                // class java/io/File
+     349: dup
+     350: new           #399                // class java/io/File
+     353: dup
+     354: aload_0
+     355: invokevirtual #610                // Method A:()Ljava/io/File;
+     358: ldc_w         #612                // String crash-reports
+     361: invokespecial #407                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     364: new           #412                // class java/lang/StringBuilder
+     367: dup
+     368: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     371: ldc_w         #614                // String crash-
+     374: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     377: new           #616                // class java/text/SimpleDateFormat
+     380: dup
+     381: ldc_w         #618                // String yyyy-MM-dd_HH.mm.ss
+     384: invokespecial #619                // Method java/text/SimpleDateFormat."<init>":(Ljava/lang/String;)V
+     387: new           #621                // class java/util/Date
+     390: dup
+     391: invokespecial #622                // Method java/util/Date."<init>":()V
+     394: invokevirtual #626                // Method java/text/SimpleDateFormat.format:(Ljava/util/Date;)Ljava/lang/String;
+     397: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     400: ldc_w         #628                // String -server.txt
+     403: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     406: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     409: invokespecial #407                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     412: astore_3
+     413: aload_2
+     414: aload_3
+     415: invokevirtual #631                // Method b.a:(Ljava/io/File;)Z
+     418: ifeq          439
+     421: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+     424: ldc_w         #633                // String This crash report has been saved to: {}
+     427: aload_3
+     428: invokevirtual #636                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     431: invokeinterface #638,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+     436: goto          450
+     439: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+     442: ldc_w         #640                // String We were unable to save this crash report to disk.
+     445: invokeinterface #642,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+     450: aload_0
+     451: aload_2
+     452: invokevirtual #583                // Method a:(Lb;)V
+     455: aload_0
+     456: iconst_1
+     457: putfield      #585                // Field x:Z
+     460: aload_0
+     461: invokevirtual #586                // Method u:()V
+     464: aload_0
+     465: invokevirtual #588                // Method B:()V
+     468: goto          500
+     471: astore_1
+     472: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+     475: ldc_w         #590                // String Exception stopping the server
+     478: aload_1
+     479: invokeinterface #594,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     484: aload_0
+     485: invokevirtual #588                // Method B:()V
+     488: goto          500
+     491: astore        8
+     493: aload_0
+     494: invokevirtual #588                // Method B:()V
+     497: aload         8
+     499: athrow
+     500: goto          555
+     503: astore        9
+     505: aload_0
+     506: iconst_1
+     507: putfield      #585                // Field x:Z
+     510: aload_0
+     511: invokevirtual #586                // Method u:()V
+     514: aload_0
+     515: invokevirtual #588                // Method B:()V
+     518: goto          552
+     521: astore        10
+     523: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+     526: ldc_w         #590                // String Exception stopping the server
+     529: aload         10
+     531: invokeinterface #594,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     536: aload_0
+     537: invokevirtual #588                // Method B:()V
+     540: goto          552
+     543: astore        11
+     545: aload_0
+     546: invokevirtual #588                // Method B:()V
+     549: aload         11
+     551: athrow
+     552: aload         9
+     554: athrow
+     555: return
+    Exception table:
+       from    to  target type
+         245   254   261   Class java/lang/Throwable
+         245   254   281   any
+         261   274   281   any
+         281   283   281   any
+           0   245   293   Class java/lang/Throwable
+         455   464   471   Class java/lang/Throwable
+         455   464   491   any
+         471   484   491   any
+         491   493   491   any
+           0   245   503   any
+         293   455   503   any
+         505   514   521   Class java/lang/Throwable
+         505   514   543   any
+         521   536   543   any
+         543   545   543   any
+         503   505   503   any
+
+  public void a(mt);
+    Code:
+       0: aload_0
+       1: ldc_w         #648                // String server-icon.png
+       4: invokevirtual #651                // Method d:(Ljava/lang/String;)Ljava/io/File;
+       7: astore_2
+       8: aload_2
+       9: invokevirtual #654                // Method java/io/File.exists:()Z
+      12: ifne          32
+      15: aload_0
+      16: invokevirtual #217                // Method W:()Lbfg;
+      19: aload_0
+      20: invokevirtual #260                // Method S:()Ljava/lang/String;
+      23: ldc_w         #656                // String icon.png
+      26: invokeinterface #659,  3          // InterfaceMethod bfg.b:(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+      31: astore_2
+      32: aload_2
+      33: invokevirtual #410                // Method java/io/File.isFile:()Z
+      36: ifeq          194
+      39: invokestatic  #665                // Method io/netty/buffer/Unpooled.buffer:()Lio/netty/buffer/ByteBuf;
+      42: astore_3
+      43: aload_2
+      44: invokestatic  #671                // Method javax/imageio/ImageIO.read:(Ljava/io/File;)Ljava/awt/image/BufferedImage;
+      47: astore        4
+      49: aload         4
+      51: invokevirtual #676                // Method java/awt/image/BufferedImage.getWidth:()I
+      54: bipush        64
+      56: if_icmpne     63
+      59: iconst_1
+      60: goto          64
+      63: iconst_0
+      64: ldc_w         #680                // String Must be 64 pixels wide
+      67: iconst_0
+      68: anewarray     #4                  // class java/lang/Object
+      71: invokestatic  #686                // Method org/apache/commons/lang3/Validate.validState:(ZLjava/lang/String;[Ljava/lang/Object;)V
+      74: aload         4
+      76: invokevirtual #689                // Method java/awt/image/BufferedImage.getHeight:()I
+      79: bipush        64
+      81: if_icmpne     88
+      84: iconst_1
+      85: goto          89
+      88: iconst_0
+      89: ldc_w         #691                // String Must be 64 pixels high
+      92: iconst_0
+      93: anewarray     #4                  // class java/lang/Object
+      96: invokestatic  #686                // Method org/apache/commons/lang3/Validate.validState:(ZLjava/lang/String;[Ljava/lang/Object;)V
+      99: aload         4
+     101: ldc_w         #693                // String PNG
+     104: new           #695                // class io/netty/buffer/ByteBufOutputStream
+     107: dup
+     108: aload_3
+     109: invokespecial #698                // Method io/netty/buffer/ByteBufOutputStream."<init>":(Lio/netty/buffer/ByteBuf;)V
+     112: invokestatic  #702                // Method javax/imageio/ImageIO.write:(Ljava/awt/image/RenderedImage;Ljava/lang/String;Ljava/io/OutputStream;)Z
+     115: pop
+     116: aload_3
+     117: invokestatic  #707                // Method io/netty/handler/codec/base64/Base64.encode:(Lio/netty/buffer/ByteBuf;)Lio/netty/buffer/ByteBuf;
+     120: astore        5
+     122: aload_1
+     123: new           #412                // class java/lang/StringBuilder
+     126: dup
+     127: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     130: ldc_w         #709                // String data:image/png;base64,
+     133: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     136: aload         5
+     138: getstatic     #425                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+     141: invokevirtual #712                // Method io/netty/buffer/ByteBuf.toString:(Ljava/nio/charset/Charset;)Ljava/lang/String;
+     144: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     147: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     150: invokevirtual #713                // Method mt.a:(Ljava/lang/String;)V
+     153: aload_3
+     154: invokevirtual #716                // Method io/netty/buffer/ByteBuf.release:()Z
+     157: pop
+     158: goto          194
+     161: astore        4
+     163: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+     166: ldc_w         #718                // String Couldn\'t load server icon
+     169: aload         4
+     171: invokeinterface #594,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     176: aload_3
+     177: invokevirtual #716                // Method io/netty/buffer/ByteBuf.release:()Z
+     180: pop
+     181: goto          194
+     184: astore        6
+     186: aload_3
+     187: invokevirtual #716                // Method io/netty/buffer/ByteBuf.release:()Z
+     190: pop
+     191: aload         6
+     193: athrow
+     194: return
+    Exception table:
+       from    to  target type
+          43   153   161   Class java/lang/Exception
+          43   153   184   any
+         161   176   184   any
+         184   186   184   any
+
+  public boolean y();
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #723                // Field ac:Z
+       5: ifne          18
+       8: aload_0
+       9: invokevirtual #725                // Method z:()Ljava/io/File;
+      12: invokevirtual #410                // Method java/io/File.isFile:()Z
+      15: ifeq          22
+      18: iconst_1
+      19: goto          23
+      22: iconst_0
+      23: putfield      #723                // Field ac:Z
+      26: aload_0
+      27: getfield      #723                // Field ac:Z
+      30: ireturn
+
+  public java.io.File z();
+    Code:
+       0: aload_0
+       1: invokevirtual #217                // Method W:()Lbfg;
+       4: aload_0
+       5: invokevirtual #260                // Method S:()Ljava/lang/String;
+       8: ldc_w         #656                // String icon.png
+      11: invokeinterface #659,  3          // InterfaceMethod bfg.b:(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+      16: areturn
+
+  public java.io.File A();
+    Code:
+       0: new           #399                // class java/io/File
+       3: dup
+       4: ldc_w         #727                // String .
+       7: invokespecial #728                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      10: areturn
+
+  public void a(b);
+    Code:
+       0: return
+
+  public void B();
+    Code:
+       0: return
+
+  public void C();
+    Code:
+       0: invokestatic  #733                // Method java/lang/System.nanoTime:()J
+       3: lstore_1
+       4: aload_0
+       5: dup
+       6: getfield      #735                // Field y:I
+       9: iconst_1
+      10: iadd
+      11: putfield      #735                // Field y:I
+      14: aload_0
+      15: getfield      #737                // Field T:Z
+      18: ifeq          41
+      21: aload_0
+      22: iconst_0
+      23: putfield      #737                // Field T:Z
+      26: aload_0
+      27: getfield      #141                // Field c:Lrl;
+      30: iconst_1
+      31: putfield      #739                // Field rl.a:Z
+      34: aload_0
+      35: getfield      #141                // Field c:Lrl;
+      38: invokevirtual #741                // Method rl.a:()V
+      41: aload_0
+      42: getfield      #141                // Field c:Lrl;
+      45: ldc_w         #743                // String root
+      48: invokevirtual #744                // Method rl.a:(Ljava/lang/String;)V
+      51: aload_0
+      52: invokevirtual #746                // Method D:()V
+      55: lload_1
+      56: aload_0
+      57: getfield      #748                // Field Z:J
+      60: lsub
+      61: ldc2_w        #749                // long 5000000000l
+      64: lcmp
+      65: iflt          186
+      68: aload_0
+      69: lload_1
+      70: putfield      #748                // Field Z:J
+      73: aload_0
+      74: getfield      #144                // Field q:Lmt;
+      77: new           #26                 // class mt$a
+      80: dup
+      81: aload_0
+      82: invokevirtual #752                // Method I:()I
+      85: aload_0
+      86: invokevirtual #754                // Method H:()I
+      89: invokespecial #757                // Method mt$a."<init>":(II)V
+      92: invokevirtual #760                // Method mt.a:(Lmt$a;)V
+      95: aload_0
+      96: invokevirtual #754                // Method H:()I
+      99: bipush        12
+     101: invokestatic  #764                // Method java/lang/Math.min:(II)I
+     104: anewarray     #766                // class com/mojang/authlib/GameProfile
+     107: astore_3
+     108: aload_0
+     109: getfield      #149                // Field r:Ljava/util/Random;
+     112: iconst_0
+     113: aload_0
+     114: invokevirtual #754                // Method H:()I
+     117: aload_3
+     118: arraylength
+     119: isub
+     120: invokestatic  #771                // Method rk.a:(Ljava/util/Random;II)I
+     123: istore        4
+     125: iconst_0
+     126: istore        5
+     128: iload         5
+     130: aload_3
+     131: arraylength
+     132: if_icmpge     168
+     135: aload_3
+     136: iload         5
+     138: aload_0
+     139: getfield      #342                // Field v:Lpl;
+     142: invokevirtual #776                // Method pl.v:()Ljava/util/List;
+     145: iload         4
+     147: iload         5
+     149: iadd
+     150: invokeinterface #782,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     155: checkcast     #784                // class oq
+     158: invokevirtual #788                // Method oq.da:()Lcom/mojang/authlib/GameProfile;
+     161: aastore
+     162: iinc          5, 1
+     165: goto          128
+     168: aload_3
+     169: invokestatic  #794                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+     172: invokestatic  #800                // Method java/util/Collections.shuffle:(Ljava/util/List;)V
+     175: aload_0
+     176: getfield      #144                // Field q:Lmt;
+     179: invokevirtual #803                // Method mt.b:()Lmt$a;
+     182: aload_3
+     183: invokevirtual #806                // Method mt$a.a:([Lcom/mojang/authlib/GameProfile;)V
+     186: aload_0
+     187: getfield      #735                // Field y:I
+     190: sipush        900
+     193: irem
+     194: ifne          226
+     197: aload_0
+     198: getfield      #141                // Field c:Lrl;
+     201: ldc_w         #808                // String save
+     204: invokevirtual #744                // Method rl.a:(Ljava/lang/String;)V
+     207: aload_0
+     208: getfield      #342                // Field v:Lpl;
+     211: invokevirtual #505                // Method pl.j:()V
+     214: aload_0
+     215: iconst_1
+     216: invokevirtual #513                // Method a:(Z)V
+     219: aload_0
+     220: getfield      #141                // Field c:Lrl;
+     223: invokevirtual #809                // Method rl.b:()V
+     226: aload_0
+     227: getfield      #141                // Field c:Lrl;
+     230: ldc_w         #811                // String tallying
+     233: invokevirtual #744                // Method rl.a:(Ljava/lang/String;)V
+     236: aload_0
+     237: getfield      #155                // Field h:[J
+     240: aload_0
+     241: getfield      #735                // Field y:I
+     244: bipush        100
+     246: irem
+     247: invokestatic  #733                // Method java/lang/System.nanoTime:()J
+     250: lload_1
+     251: lsub
+     252: lastore
+     253: aload_0
+     254: getfield      #141                // Field c:Lrl;
+     257: invokevirtual #809                // Method rl.b:()V
+     260: aload_0
+     261: getfield      #141                // Field c:Lrl;
+     264: ldc_w         #813                // String snooper
+     267: invokevirtual #744                // Method rl.a:(Ljava/lang/String;)V
+     270: aload_0
+     271: getfield      #128                // Field m:Lul;
+     274: invokevirtual #517                // Method ul.d:()Z
+     277: ifne          296
+     280: aload_0
+     281: getfield      #735                // Field y:I
+     284: bipush        100
+     286: if_icmple     296
+     289: aload_0
+     290: getfield      #128                // Field m:Lul;
+     293: invokevirtual #814                // Method ul.a:()V
+     296: aload_0
+     297: getfield      #735                // Field y:I
+     300: sipush        6000
+     303: irem
+     304: ifne          314
+     307: aload_0
+     308: getfield      #128                // Field m:Lul;
+     311: invokevirtual #815                // Method ul.b:()V
+     314: aload_0
+     315: getfield      #141                // Field c:Lrl;
+     318: invokevirtual #809                // Method rl.b:()V
+     321: aload_0
+     322: getfield      #141                // Field c:Lrl;
+     325: invokevirtual #809                // Method rl.b:()V
+     328: return
+
+  public void D();
+    Code:
+       0: aload_0
+       1: getfield      #141                // Field c:Lrl;
+       4: ldc_w         #817                // String jobs
+       7: invokevirtual #744                // Method rl.a:(Ljava/lang/String;)V
+      10: aload_0
+      11: getfield      #169                // Field j:Ljava/util/Queue;
+      14: dup
+      15: astore_1
+      16: monitorenter
+      17: aload_0
+      18: getfield      #169                // Field j:Ljava/util/Queue;
+      21: invokeinterface #822,  1          // InterfaceMethod java/util/Queue.isEmpty:()Z
+      26: ifne          51
+      29: aload_0
+      30: getfield      #169                // Field j:Ljava/util/Queue;
+      33: invokeinterface #826,  1          // InterfaceMethod java/util/Queue.poll:()Ljava/lang/Object;
+      38: checkcast     #828                // class java/util/concurrent/FutureTask
+      41: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+      44: invokestatic  #832                // Method h.a:(Ljava/util/concurrent/FutureTask;Lorg/apache/logging/log4j/Logger;)Ljava/lang/Object;
+      47: pop
+      48: goto          17
+      51: aload_1
+      52: monitorexit
+      53: goto          61
+      56: astore_2
+      57: aload_1
+      58: monitorexit
+      59: aload_2
+      60: athrow
+      61: aload_0
+      62: getfield      #141                // Field c:Lrl;
+      65: ldc_w         #834                // String levels
+      68: invokevirtual #836                // Method rl.c:(Ljava/lang/String;)V
+      71: iconst_0
+      72: istore_1
+      73: iload_1
+      74: aload_0
+      75: getfield      #252                // Field d:[Loo;
+      78: arraylength
+      79: if_icmpge     342
+      82: invokestatic  #733                // Method java/lang/System.nanoTime:()J
+      85: lstore_2
+      86: iload_1
+      87: ifeq          97
+      90: aload_0
+      91: invokevirtual #838                // Method E:()Z
+      94: ifeq          317
+      97: aload_0
+      98: getfield      #252                // Field d:[Loo;
+     101: iload_1
+     102: aaload
+     103: astore        4
+     105: aload_0
+     106: getfield      #141                // Field c:Lrl;
+     109: aload         4
+     111: invokedynamic #854,  0            // InvokeDynamic #0:get:(Loo;)Ljava/util/function/Supplier;
+     116: invokevirtual #857                // Method rl.a:(Ljava/util/function/Supplier;)V
+     119: aload_0
+     120: getfield      #735                // Field y:I
+     123: bipush        20
+     125: irem
+     126: ifne          192
+     129: aload_0
+     130: getfield      #141                // Field c:Lrl;
+     133: ldc_w         #859                // String timeSync
+     136: invokevirtual #744                // Method rl.a:(Ljava/lang/String;)V
+     139: aload_0
+     140: getfield      #342                // Field v:Lpl;
+     143: new           #861                // class ko
+     146: dup
+     147: aload         4
+     149: invokevirtual #863                // Method oo.R:()J
+     152: aload         4
+     154: invokevirtual #865                // Method oo.S:()J
+     157: aload         4
+     159: invokevirtual #868                // Method oo.W:()Lamr;
+     162: ldc_w         #870                // String doDaylightCycle
+     165: invokevirtual #873                // Method amr.b:(Ljava/lang/String;)Z
+     168: invokespecial #876                // Method ko."<init>":(JJZ)V
+     171: aload         4
+     173: getfield      #475                // Field oo.s:Laym;
+     176: invokevirtual #480                // Method aym.q:()Layn;
+     179: invokevirtual #878                // Method ayn.a:()I
+     182: invokevirtual #881                // Method pl.a:(Lht;I)V
+     185: aload_0
+     186: getfield      #141                // Field c:Lrl;
+     189: invokevirtual #809                // Method rl.b:()V
+     192: aload_0
+     193: getfield      #141                // Field c:Lrl;
+     196: ldc_w         #883                // String tick
+     199: invokevirtual #744                // Method rl.a:(Ljava/lang/String;)V
+     202: aload         4
+     204: invokevirtual #885                // Method oo.d:()V
+     207: goto          240
+     210: astore        5
+     212: aload         5
+     214: ldc_w         #887                // String Exception ticking world
+     217: invokestatic  #890                // Method b.a:(Ljava/lang/Throwable;Ljava/lang/String;)Lb;
+     220: astore        6
+     222: aload         4
+     224: aload         6
+     226: invokevirtual #893                // Method oo.a:(Lb;)Lc;
+     229: pop
+     230: new           #597                // class f
+     233: dup
+     234: aload         6
+     236: invokespecial #895                // Method f."<init>":(Lb;)V
+     239: athrow
+     240: aload         4
+     242: invokevirtual #897                // Method oo.k:()V
+     245: goto          278
+     248: astore        5
+     250: aload         5
+     252: ldc_w         #899                // String Exception ticking world entities
+     255: invokestatic  #890                // Method b.a:(Ljava/lang/Throwable;Ljava/lang/String;)Lb;
+     258: astore        6
+     260: aload         4
+     262: aload         6
+     264: invokevirtual #893                // Method oo.a:(Lb;)Lc;
+     267: pop
+     268: new           #597                // class f
+     271: dup
+     272: aload         6
+     274: invokespecial #895                // Method f."<init>":(Lb;)V
+     277: athrow
+     278: aload_0
+     279: getfield      #141                // Field c:Lrl;
+     282: invokevirtual #809                // Method rl.b:()V
+     285: aload_0
+     286: getfield      #141                // Field c:Lrl;
+     289: ldc_w         #901                // String tracker
+     292: invokevirtual #744                // Method rl.a:(Ljava/lang/String;)V
+     295: aload         4
+     297: invokevirtual #904                // Method oo.v:()Lol;
+     300: invokevirtual #907                // Method ol.a:()V
+     303: aload_0
+     304: getfield      #141                // Field c:Lrl;
+     307: invokevirtual #809                // Method rl.b:()V
+     310: aload_0
+     311: getfield      #141                // Field c:Lrl;
+     314: invokevirtual #809                // Method rl.b:()V
+     317: aload_0
+     318: getfield      #255                // Field i:[[J
+     321: iload_1
+     322: aaload
+     323: aload_0
+     324: getfield      #735                // Field y:I
+     327: bipush        100
+     329: irem
+     330: invokestatic  #733                // Method java/lang/System.nanoTime:()J
+     333: lload_2
+     334: lsub
+     335: lastore
+     336: iinc          1, 1
+     339: goto          73
+     342: aload_0
+     343: getfield      #141                // Field c:Lrl;
+     346: ldc_w         #909                // String connection
+     349: invokevirtual #836                // Method rl.c:(Ljava/lang/String;)V
+     352: aload_0
+     353: invokevirtual #499                // Method an:()Loz;
+     356: invokevirtual #911                // Method oz.c:()V
+     359: aload_0
+     360: getfield      #141                // Field c:Lrl;
+     363: ldc_w         #913                // String players
+     366: invokevirtual #836                // Method rl.c:(Ljava/lang/String;)V
+     369: aload_0
+     370: getfield      #342                // Field v:Lpl;
+     373: invokevirtual #914                // Method pl.e:()V
+     376: aload_0
+     377: getfield      #141                // Field c:Lrl;
+     380: ldc_w         #916                // String commandFunctions
+     383: invokevirtual #836                // Method rl.c:(Ljava/lang/String;)V
+     386: aload_0
+     387: invokevirtual #920                // Method aL:()Lnt;
+     390: invokevirtual #923                // Method nt.e:()V
+     393: aload_0
+     394: getfield      #141                // Field c:Lrl;
+     397: ldc_w         #925                // String tickables
+     400: invokevirtual #836                // Method rl.c:(Ljava/lang/String;)V
+     403: iconst_0
+     404: istore_1
+     405: iload_1
+     406: aload_0
+     407: getfield      #136                // Field o:Ljava/util/List;
+     410: invokeinterface #928,  1          // InterfaceMethod java/util/List.size:()I
+     415: if_icmpge     442
+     418: aload_0
+     419: getfield      #136                // Field o:Ljava/util/List;
+     422: iload_1
+     423: invokeinterface #782,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     428: checkcast     #930                // class nx
+     431: invokeinterface #931,  1          // InterfaceMethod nx.e:()V
+     436: iinc          1, 1
+     439: goto          405
+     442: aload_0
+     443: getfield      #141                // Field c:Lrl;
+     446: invokevirtual #809                // Method rl.b:()V
+     449: return
+    Exception table:
+       from    to  target type
+          17    53    56   any
+          56    59    56   any
+         202   207   210   Class java/lang/Throwable
+         240   245   248   Class java/lang/Throwable
+
+  public boolean E();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public void F();
+    Code:
+       0: aload_0
+       1: new           #574                // class java/lang/Thread
+       4: dup
+       5: aload_0
+       6: ldc_w         #933                // String Server thread
+       9: invokespecial #936                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;Ljava/lang/String;)V
+      12: putfield      #938                // Field aa:Ljava/lang/Thread;
+      15: aload_0
+      16: getfield      #938                // Field aa:Ljava/lang/Thread;
+      19: invokevirtual #941                // Method java/lang/Thread.start:()V
+      22: return
+
+  public java.io.File d(java.lang.String);
+    Code:
+       0: new           #399                // class java/io/File
+       3: dup
+       4: aload_0
+       5: invokevirtual #610                // Method A:()Ljava/io/File;
+       8: aload_1
+       9: invokespecial #407                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      12: areturn
+
+  public void f(java.lang.String);
+    Code:
+       0: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+       3: aload_1
+       4: invokeinterface #492,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+       9: return
+
+  public oo a(int);
+    Code:
+       0: iload_1
+       1: iconst_m1
+       2: if_icmpne     12
+       5: aload_0
+       6: getfield      #252                // Field d:[Loo;
+       9: iconst_1
+      10: aaload
+      11: areturn
+      12: iload_1
+      13: iconst_1
+      14: if_icmpne     24
+      17: aload_0
+      18: getfield      #252                // Field d:[Loo;
+      21: iconst_2
+      22: aaload
+      23: areturn
+      24: aload_0
+      25: getfield      #252                // Field d:[Loo;
+      28: iconst_0
+      29: aaload
+      30: areturn
+
+  public java.lang.String G();
+    Code:
+       0: ldc_w         #535                // String 1.12.2
+       3: areturn
+
+  public int H();
+    Code:
+       0: aload_0
+       1: getfield      #342                // Field v:Lpl;
+       4: invokevirtual #944                // Method pl.o:()I
+       7: ireturn
+
+  public int I();
+    Code:
+       0: aload_0
+       1: getfield      #342                // Field v:Lpl;
+       4: invokevirtual #945                // Method pl.p:()I
+       7: ireturn
+
+  public java.lang.String[] J();
+    Code:
+       0: aload_0
+       1: getfield      #342                // Field v:Lpl;
+       4: invokevirtual #948                // Method pl.f:()[Ljava/lang/String;
+       7: areturn
+
+  public com.mojang.authlib.GameProfile[] K();
+    Code:
+       0: aload_0
+       1: getfield      #342                // Field v:Lpl;
+       4: invokevirtual #951                // Method pl.g:()[Lcom/mojang/authlib/GameProfile;
+       7: areturn
+
+  public java.lang.String getServerModName();
+    Code:
+       0: ldc_w         #954                // String vanilla
+       3: areturn
+
+  public b b(b);
+    Code:
+       0: aload_1
+       1: invokevirtual #957                // Method b.g:()Lc;
+       4: ldc_w         #959                // String Profiler Position
+       7: new           #17                 // class net/minecraft/server/MinecraftServer$3
+      10: dup
+      11: aload_0
+      12: invokespecial #960                // Method net/minecraft/server/MinecraftServer$3."<init>":(Lnet/minecraft/server/MinecraftServer;)V
+      15: invokevirtual #964                // Method c.a:(Ljava/lang/String;Ld;)V
+      18: aload_0
+      19: getfield      #342                // Field v:Lpl;
+      22: ifnull        43
+      25: aload_1
+      26: invokevirtual #957                // Method b.g:()Lc;
+      29: ldc_w         #966                // String Player Count
+      32: new           #15                 // class net/minecraft/server/MinecraftServer$4
+      35: dup
+      36: aload_0
+      37: invokespecial #967                // Method net/minecraft/server/MinecraftServer$4."<init>":(Lnet/minecraft/server/MinecraftServer;)V
+      40: invokevirtual #964                // Method c.a:(Ljava/lang/String;Ld;)V
+      43: aload_1
+      44: areturn
+
+  public java.util.List<java.lang.String> a(bn, java.lang.String, et, boolean);
+    Code:
+       0: invokestatic  #134                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+       3: astore        5
+       5: aload_2
+       6: ldc_w         #438                // String /
+       9: invokevirtual #971                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      12: istore        6
+      14: iload         6
+      16: ifeq          25
+      19: aload_2
+      20: iconst_1
+      21: invokevirtual #975                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      24: astore_2
+      25: iload         6
+      27: ifne          35
+      30: iload         4
+      32: ifeq          165
+      35: aload_2
+      36: ldc_w         #979                // String
+      39: invokevirtual #983                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      42: ifne          49
+      45: iconst_1
+      46: goto          50
+      49: iconst_0
+      50: istore        7
+      52: aload_0
+      53: getfield      #195                // Field b:Lbl;
+      56: aload_1
+      57: aload_2
+      58: aload_3
+      59: invokeinterface #988,  4          // InterfaceMethod bl.a:(Lbn;Ljava/lang/String;Let;)Ljava/util/List;
+      64: astore        8
+      66: aload         8
+      68: invokeinterface #989,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      73: ifne          162
+      76: aload         8
+      78: invokeinterface #993,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      83: astore        9
+      85: aload         9
+      87: invokeinterface #998,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      92: ifeq          162
+      95: aload         9
+      97: invokeinterface #1001,  1         // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     102: checkcast     #277                // class java/lang/String
+     105: astore        10
+     107: iload         7
+     109: ifeq          149
+     112: iload         4
+     114: ifne          149
+     117: aload         5
+     119: new           #412                // class java/lang/StringBuilder
+     122: dup
+     123: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     126: ldc_w         #438                // String /
+     129: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     132: aload         10
+     134: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     137: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     140: invokeinterface #1005,  2         // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     145: pop
+     146: goto          159
+     149: aload         5
+     151: aload         10
+     153: invokeinterface #1005,  2         // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     158: pop
+     159: goto          85
+     162: aload         5
+     164: areturn
+     165: aload_2
+     166: ldc_w         #979                // String
+     169: iconst_m1
+     170: invokevirtual #1009               // Method java/lang/String.split:(Ljava/lang/String;I)[Ljava/lang/String;
+     173: astore        7
+     175: aload         7
+     177: aload         7
+     179: arraylength
+     180: iconst_1
+     181: isub
+     182: aaload
+     183: astore        8
+     185: aload_0
+     186: getfield      #342                // Field v:Lpl;
+     189: invokevirtual #948                // Method pl.f:()[Ljava/lang/String;
+     192: astore        9
+     194: aload         9
+     196: arraylength
+     197: istore        10
+     199: iconst_0
+     200: istore        11
+     202: iload         11
+     204: iload         10
+     206: if_icmpge     242
+     209: aload         9
+     211: iload         11
+     213: aaload
+     214: astore        12
+     216: aload         8
+     218: aload         12
+     220: invokestatic  #1016               // Method bi.a:(Ljava/lang/String;Ljava/lang/String;)Z
+     223: ifeq          236
+     226: aload         5
+     228: aload         12
+     230: invokeinterface #1005,  2         // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     235: pop
+     236: iinc          11, 1
+     239: goto          202
+     242: aload         5
+     244: areturn
+
+  public boolean M();
+    Code:
+       0: aload_0
+       1: getfield      #183                // Field n:Ljava/io/File;
+       4: ifnull        11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  public java.lang.String h_();
+    Code:
+       0: ldc_w         #1021               // String Server
+       3: areturn
+
+  public void a(hh);
+    Code:
+       0: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+       3: aload_1
+       4: invokeinterface #1025,  1         // InterfaceMethod hh.c:()Ljava/lang/String;
+       9: invokeinterface #231,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      14: return
+
+  public boolean a(int, java.lang.String);
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public bl N();
+    Code:
+       0: aload_0
+       1: getfield      #195                // Field b:Lbl;
+       4: areturn
+
+  public java.security.KeyPair O();
+    Code:
+       0: aload_0
+       1: getfield      #1031               // Field I:Ljava/security/KeyPair;
+       4: areturn
+
+  public java.lang.String Q();
+    Code:
+       0: aload_0
+       1: getfield      #1033               // Field J:Ljava/lang/String;
+       4: areturn
+
+  public void i(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1033               // Field J:Ljava/lang/String;
+       5: return
+
+  public boolean R();
+    Code:
+       0: aload_0
+       1: getfield      #1033               // Field J:Ljava/lang/String;
+       4: ifnull        11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  public java.lang.String S();
+    Code:
+       0: aload_0
+       1: getfield      #1035               // Field K:Ljava/lang/String;
+       4: areturn
+
+  public void j(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1035               // Field K:Ljava/lang/String;
+       5: return
+
+  public void k(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1037               // Field L:Ljava/lang/String;
+       5: return
+
+  public java.lang.String T();
+    Code:
+       0: aload_0
+       1: getfield      #1037               // Field L:Ljava/lang/String;
+       4: areturn
+
+  public void a(java.security.KeyPair);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1031               // Field I:Ljava/security/KeyPair;
+       5: return
+
+  public void a(tz);
+    Code:
+       0: aload_0
+       1: getfield      #252                // Field d:[Loo;
+       4: astore_2
+       5: aload_2
+       6: arraylength
+       7: istore_3
+       8: iconst_0
+       9: istore        4
+      11: iload         4
+      13: iload_3
+      14: if_icmpge     129
+      17: aload_2
+      18: iload         4
+      20: aaload
+      21: astore        5
+      23: aload         5
+      25: ifnull        123
+      28: aload         5
+      30: invokevirtual #337                // Method oo.V:()Lbfd;
+      33: invokevirtual #1040               // Method bfd.s:()Z
+      36: ifeq          60
+      39: aload         5
+      41: invokevirtual #337                // Method oo.V:()Lbfd;
+      44: getstatic     #1045               // Field tz.d:Ltz;
+      47: invokevirtual #1046               // Method bfd.a:(Ltz;)V
+      50: aload         5
+      52: iconst_1
+      53: iconst_1
+      54: invokevirtual #1049               // Method oo.a:(ZZ)V
+      57: goto          123
+      60: aload_0
+      61: invokevirtual #335                // Method R:()Z
+      64: ifeq          101
+      67: aload         5
+      69: invokevirtual #337                // Method oo.V:()Lbfd;
+      72: aload_1
+      73: invokevirtual #1046               // Method bfd.a:(Ltz;)V
+      76: aload         5
+      78: aload         5
+      80: invokevirtual #1052               // Method oo.ag:()Ltz;
+      83: getstatic     #1054               // Field tz.a:Ltz;
+      86: if_acmpeq     93
+      89: iconst_1
+      90: goto          94
+      93: iconst_0
+      94: iconst_1
+      95: invokevirtual #1049               // Method oo.a:(ZZ)V
+      98: goto          123
+     101: aload         5
+     103: invokevirtual #337                // Method oo.V:()Lbfd;
+     106: aload_1
+     107: invokevirtual #1046               // Method bfd.a:(Ltz;)V
+     110: aload         5
+     112: aload_0
+     113: invokevirtual #1056               // Method U:()Z
+     116: aload_0
+     117: getfield      #1058               // Field B:Z
+     120: invokevirtual #1049               // Method oo.a:(ZZ)V
+     123: iinc          4, 1
+     126: goto          11
+     129: return
+
+  public boolean U();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public boolean V();
+    Code:
+       0: aload_0
+       1: getfield      #1060               // Field M:Z
+       4: ireturn
+
+  public void b(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #1060               // Field M:Z
+       5: return
+
+  public void c(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #296                // Field N:Z
+       5: return
+
+  public bfg W();
+    Code:
+       0: aload_0
+       1: getfield      #202                // Field l:Lbfg;
+       4: areturn
+
+  public java.lang.String X();
+    Code:
+       0: aload_0
+       1: getfield      #159                // Field O:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String Y();
+    Code:
+       0: aload_0
+       1: getfield      #161                // Field P:Ljava/lang/String;
+       4: areturn
+
+  public void a_(java.lang.String, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #159                // Field O:Ljava/lang/String;
+       5: aload_0
+       6: aload_2
+       7: putfield      #161                // Field P:Ljava/lang/String;
+      10: return
+
+  public void a(ul);
+    Code:
+       0: aload_1
+       1: ldc_w         #1063               // String whitelist_enabled
+       4: iconst_0
+       5: invokestatic  #1068               // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       8: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+      11: aload_1
+      12: ldc_w         #1072               // String whitelist_count
+      15: iconst_0
+      16: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      19: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+      22: aload_0
+      23: getfield      #342                // Field v:Lpl;
+      26: ifnull        75
+      29: aload_1
+      30: ldc_w         #1074               // String players_current
+      33: aload_0
+      34: invokevirtual #754                // Method H:()I
+      37: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      40: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+      43: aload_1
+      44: ldc_w         #1076               // String players_max
+      47: aload_0
+      48: invokevirtual #752                // Method I:()I
+      51: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      54: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+      57: aload_1
+      58: ldc_w         #1078               // String players_seen
+      61: aload_0
+      62: getfield      #342                // Field v:Lpl;
+      65: invokevirtual #1080               // Method pl.q:()[Ljava/lang/String;
+      68: arraylength
+      69: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      72: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+      75: aload_1
+      76: ldc_w         #1082               // String uses_auth
+      79: aload_0
+      80: getfield      #1084               // Field z:Z
+      83: invokestatic  #1068               // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      86: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+      89: aload_1
+      90: ldc_w         #1086               // String gui_state
+      93: aload_0
+      94: invokevirtual #1089               // Method ap:()Z
+      97: ifeq          106
+     100: ldc_w         #1091               // String enabled
+     103: goto          109
+     106: ldc_w         #1093               // String disabled
+     109: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     112: aload_1
+     113: ldc_w         #1095               // String run_time
+     116: invokestatic  #123                // Method aw:()J
+     119: aload_1
+     120: invokevirtual #1097               // Method ul.g:()J
+     123: lsub
+     124: ldc2_w        #1098               // long 60l
+     127: ldiv
+     128: ldc2_w        #370                // long 1000l
+     131: lmul
+     132: invokestatic  #556                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     135: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     138: aload_1
+     139: ldc_w         #1101               // String avg_tick_ms
+     142: aload_0
+     143: getfield      #155                // Field h:[J
+     146: invokestatic  #1104               // Method rk.a:([J)D
+     149: ldc2_w        #1105               // double 1.0E-6d
+     152: dmul
+     153: d2i
+     154: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     157: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     160: iconst_0
+     161: istore_2
+     162: aload_0
+     163: getfield      #252                // Field d:[Loo;
+     166: ifnull        524
+     169: aload_0
+     170: getfield      #252                // Field d:[Loo;
+     173: astore_3
+     174: aload_3
+     175: arraylength
+     176: istore        4
+     178: iconst_0
+     179: istore        5
+     181: iload         5
+     183: iload         4
+     185: if_icmpge     524
+     188: aload_3
+     189: iload         5
+     191: aaload
+     192: astore        6
+     194: aload         6
+     196: ifnull        518
+     199: aload         6
+     201: invokevirtual #337                // Method oo.V:()Lbfd;
+     204: astore        7
+     206: aload_1
+     207: new           #412                // class java/lang/StringBuilder
+     210: dup
+     211: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     214: ldc_w         #1108               // String world[
+     217: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     220: iload_2
+     221: invokevirtual #1111               // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     224: ldc_w         #1113               // String ][dimension]
+     227: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     230: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     233: aload         6
+     235: getfield      #475                // Field oo.s:Laym;
+     238: invokevirtual #480                // Method aym.q:()Layn;
+     241: invokevirtual #878                // Method ayn.a:()I
+     244: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     247: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     250: aload_1
+     251: new           #412                // class java/lang/StringBuilder
+     254: dup
+     255: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     258: ldc_w         #1108               // String world[
+     261: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     264: iload_2
+     265: invokevirtual #1111               // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     268: ldc_w         #1115               // String ][mode]
+     271: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     274: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     277: aload         7
+     279: invokevirtual #1117               // Method bfd.q:()Lams;
+     282: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     285: aload_1
+     286: new           #412                // class java/lang/StringBuilder
+     289: dup
+     290: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     293: ldc_w         #1108               // String world[
+     296: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     299: iload_2
+     300: invokevirtual #1111               // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     303: ldc_w         #1119               // String ][difficulty]
+     306: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     309: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     312: aload         6
+     314: invokevirtual #1052               // Method oo.ag:()Ltz;
+     317: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     320: aload_1
+     321: new           #412                // class java/lang/StringBuilder
+     324: dup
+     325: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     328: ldc_w         #1108               // String world[
+     331: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     334: iload_2
+     335: invokevirtual #1111               // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     338: ldc_w         #1121               // String ][hardcore]
+     341: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     344: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     347: aload         7
+     349: invokevirtual #1040               // Method bfd.s:()Z
+     352: invokestatic  #1068               // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     355: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     358: aload_1
+     359: new           #412                // class java/lang/StringBuilder
+     362: dup
+     363: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     366: ldc_w         #1108               // String world[
+     369: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     372: iload_2
+     373: invokevirtual #1111               // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     376: ldc_w         #1123               // String ][generator_name]
+     379: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     382: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     385: aload         7
+     387: invokevirtual #1126               // Method bfd.t:()Lamz;
+     390: invokevirtual #1128               // Method amz.a:()Ljava/lang/String;
+     393: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     396: aload_1
+     397: new           #412                // class java/lang/StringBuilder
+     400: dup
+     401: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     404: ldc_w         #1108               // String world[
+     407: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     410: iload_2
+     411: invokevirtual #1111               // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     414: ldc_w         #1130               // String ][generator_version]
+     417: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     420: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     423: aload         7
+     425: invokevirtual #1126               // Method bfd.t:()Lamz;
+     428: invokevirtual #1132               // Method amz.d:()I
+     431: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     434: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     437: aload_1
+     438: new           #412                // class java/lang/StringBuilder
+     441: dup
+     442: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     445: ldc_w         #1108               // String world[
+     448: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     451: iload_2
+     452: invokevirtual #1111               // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     455: ldc_w         #1134               // String ][height]
+     458: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     461: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     464: aload_0
+     465: getfield      #1136               // Field G:I
+     468: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     471: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     474: aload_1
+     475: new           #412                // class java/lang/StringBuilder
+     478: dup
+     479: invokespecial #413                // Method java/lang/StringBuilder."<init>":()V
+     482: ldc_w         #1108               // String world[
+     485: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     488: iload_2
+     489: invokevirtual #1111               // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     492: ldc_w         #1138               // String ][chunks_loaded]
+     495: invokevirtual #419                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     498: invokevirtual #439                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     501: aload         6
+     503: invokevirtual #380                // Method oo.r:()Lon;
+     506: invokevirtual #1140               // Method on.g:()I
+     509: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     512: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     515: iinc          2, 1
+     518: iinc          5, 1
+     521: goto          181
+     524: aload_1
+     525: ldc_w         #1142               // String worlds
+     528: iload_2
+     529: invokestatic  #461                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     532: invokevirtual #1070               // Method ul.a:(Ljava/lang/String;Ljava/lang/Object;)V
+     535: return
+
+  public void b(ul);
+    Code:
+       0: aload_1
+       1: ldc_w         #1144               // String singleplayer
+       4: aload_0
+       5: invokevirtual #335                // Method R:()Z
+       8: invokestatic  #1068               // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      11: invokevirtual #1146               // Method ul.b:(Ljava/lang/String;Ljava/lang/Object;)V
+      14: aload_1
+      15: ldc_w         #1148               // String server_brand
+      18: aload_0
+      19: invokevirtual #1150               // Method getServerModName:()Ljava/lang/String;
+      22: invokevirtual #1146               // Method ul.b:(Ljava/lang/String;Ljava/lang/Object;)V
+      25: aload_1
+      26: ldc_w         #1152               // String gui_supported
+      29: invokestatic  #1157               // Method java/awt/GraphicsEnvironment.isHeadless:()Z
+      32: ifeq          41
+      35: ldc_w         #1159               // String headless
+      38: goto          44
+      41: ldc_w         #1161               // String supported
+      44: invokevirtual #1146               // Method ul.b:(Ljava/lang/String;Ljava/lang/Object;)V
+      47: aload_1
+      48: ldc_w         #1163               // String dedicated
+      51: aload_0
+      52: invokevirtual #1165               // Method aa:()Z
+      55: invokestatic  #1068               // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      58: invokevirtual #1146               // Method ul.b:(Ljava/lang/String;Ljava/lang/Object;)V
+      61: return
+
+  public boolean Z();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public abstract boolean aa();
+
+  public boolean ab();
+    Code:
+       0: aload_0
+       1: getfield      #1084               // Field z:Z
+       4: ireturn
+
+  public void d(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #1084               // Field z:Z
+       5: return
+
+  public boolean ac();
+    Code:
+       0: aload_0
+       1: getfield      #1167               // Field A:Z
+       4: ireturn
+
+  public boolean ad();
+    Code:
+       0: aload_0
+       1: getfield      #1058               // Field B:Z
+       4: ireturn
+
+  public void f(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #1058               // Field B:Z
+       5: return
+
+  public boolean ae();
+    Code:
+       0: aload_0
+       1: getfield      #1171               // Field C:Z
+       4: ireturn
+
+  public abstract boolean af();
+
+  public void g(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #1171               // Field C:Z
+       5: return
+
+  public boolean ag();
+    Code:
+       0: aload_0
+       1: getfield      #1174               // Field D:Z
+       4: ireturn
+
+  public void h(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #1174               // Field D:Z
+       5: return
+
+  public boolean ah();
+    Code:
+       0: aload_0
+       1: getfield      #1177               // Field E:Z
+       4: ireturn
+
+  public void i(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #1177               // Field E:Z
+       5: return
+
+  public abstract boolean ai();
+
+  public java.lang.String aj();
+    Code:
+       0: aload_0
+       1: getfield      #528                // Field F:Ljava/lang/String;
+       4: areturn
+
+  public void l(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #528                // Field F:Ljava/lang/String;
+       5: return
+
+  public int ak();
+    Code:
+       0: aload_0
+       1: getfield      #1136               // Field G:I
+       4: ireturn
+
+  public void c(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #1136               // Field G:I
+       5: return
+
+  public boolean al();
+    Code:
+       0: aload_0
+       1: getfield      #585                // Field x:Z
+       4: ireturn
+
+  public pl am();
+    Code:
+       0: aload_0
+       1: getfield      #342                // Field v:Lpl;
+       4: areturn
+
+  public void a(pl);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #342                // Field v:Lpl;
+       5: return
+
+  public void a(ams);
+    Code:
+       0: aload_0
+       1: getfield      #252                // Field d:[Loo;
+       4: astore_2
+       5: aload_2
+       6: arraylength
+       7: istore_3
+       8: iconst_0
+       9: istore        4
+      11: iload         4
+      13: iload_3
+      14: if_icmpge     38
+      17: aload_2
+      18: iload         4
+      20: aaload
+      21: astore        5
+      23: aload         5
+      25: invokevirtual #337                // Method oo.V:()Lbfd;
+      28: aload_1
+      29: invokevirtual #340                // Method bfd.a:(Lams;)V
+      32: iinc          4, 1
+      35: goto          11
+      38: return
+
+  public oz an();
+    Code:
+       0: aload_0
+       1: getfield      #190                // Field p:Loz;
+       4: areturn
+
+  public boolean ao();
+    Code:
+       0: aload_0
+       1: getfield      #580                // Field Q:Z
+       4: ireturn
+
+  public boolean ap();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public abstract java.lang.String a(ams, boolean);
+
+  public int aq();
+    Code:
+       0: aload_0
+       1: getfield      #735                // Field y:I
+       4: ireturn
+
+  public void ar();
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: putfield      #737                // Field T:Z
+       5: return
+
+  public ul as();
+    Code:
+       0: aload_0
+       1: getfield      #128                // Field m:Lul;
+       4: areturn
+
+  public amu e();
+    Code:
+       0: aload_0
+       1: getfield      #252                // Field d:[Loo;
+       4: iconst_0
+       5: aaload
+       6: areturn
+
+  public boolean a(amu, et, aed);
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean au();
+    Code:
+       0: aload_0
+       1: getfield      #1200               // Field U:Z
+       4: ireturn
+
+  public java.net.Proxy av();
+    Code:
+       0: aload_0
+       1: getfield      #173                // Field e:Ljava/net/Proxy;
+       4: areturn
+
+  public static long aw();
+    Code:
+       0: invokestatic  #1205               // Method java/lang/System.currentTimeMillis:()J
+       3: lreturn
+
+  public int ax();
+    Code:
+       0: aload_0
+       1: getfield      #1208               // Field H:I
+       4: ireturn
+
+  public void d(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #1208               // Field H:I
+       5: return
+
+  public com.mojang.authlib.minecraft.MinecraftSessionService az();
+    Code:
+       0: aload_0
+       1: getfield      #177                // Field W:Lcom/mojang/authlib/minecraft/MinecraftSessionService;
+       4: areturn
+
+  public com.mojang.authlib.GameProfileRepository aA();
+    Code:
+       0: aload_0
+       1: getfield      #179                // Field X:Lcom/mojang/authlib/GameProfileRepository;
+       4: areturn
+
+  public ph aB();
+    Code:
+       0: aload_0
+       1: getfield      #181                // Field Y:Lph;
+       4: areturn
+
+  public mt aC();
+    Code:
+       0: aload_0
+       1: getfield      #144                // Field q:Lmt;
+       4: areturn
+
+  public void aD();
+    Code:
+       0: aload_0
+       1: lconst_0
+       2: putfield      #748                // Field Z:J
+       5: return
+
+  public vg a(java.util.UUID);
+    Code:
+       0: aload_0
+       1: getfield      #252                // Field d:[Loo;
+       4: astore_2
+       5: aload_2
+       6: arraylength
+       7: istore_3
+       8: iconst_0
+       9: istore        4
+      11: iload         4
+      13: iload_3
+      14: if_icmpge     50
+      17: aload_2
+      18: iload         4
+      20: aaload
+      21: astore        5
+      23: aload         5
+      25: ifnull        44
+      28: aload         5
+      30: aload_1
+      31: invokevirtual #1222               // Method oo.a:(Ljava/util/UUID;)Lvg;
+      34: astore        6
+      36: aload         6
+      38: ifnull        44
+      41: aload         6
+      43: areturn
+      44: iinc          4, 1
+      47: goto          11
+      50: aconst_null
+      51: areturn
+
+  public boolean g();
+    Code:
+       0: aload_0
+       1: getfield      #252                // Field d:[Loo;
+       4: iconst_0
+       5: aaload
+       6: invokevirtual #868                // Method oo.W:()Lamr;
+       9: ldc_w         #1226               // String sendCommandFeedback
+      12: invokevirtual #873                // Method amr.b:(Ljava/lang/String;)Z
+      15: ireturn
+
+  public net.minecraft.server.MinecraftServer C_();
+    Code:
+       0: aload_0
+       1: areturn
+
+  public int aE();
+    Code:
+       0: ldc_w         #1230               // int 29999984
+       3: ireturn
+
+  public <V> com.google.common.util.concurrent.ListenableFuture<V> a(java.util.concurrent.Callable<V>);
+    Code:
+       0: aload_1
+       1: invokestatic  #1235               // Method org/apache/commons/lang3/Validate.notNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       4: pop
+       5: aload_0
+       6: invokevirtual #1238               // Method aF:()Z
+       9: ifne          56
+      12: aload_0
+      13: invokevirtual #1240               // Method al:()Z
+      16: ifne          56
+      19: aload_1
+      20: invokestatic  #1246               // Method com/google/common/util/concurrent/ListenableFutureTask.create:(Ljava/util/concurrent/Callable;)Lcom/google/common/util/concurrent/ListenableFutureTask;
+      23: astore_2
+      24: aload_0
+      25: getfield      #169                // Field j:Ljava/util/Queue;
+      28: dup
+      29: astore_3
+      30: monitorenter
+      31: aload_0
+      32: getfield      #169                // Field j:Ljava/util/Queue;
+      35: aload_2
+      36: invokeinterface #1247,  2         // InterfaceMethod java/util/Queue.add:(Ljava/lang/Object;)Z
+      41: pop
+      42: aload_3
+      43: monitorexit
+      44: goto          54
+      47: astore        4
+      49: aload_3
+      50: monitorexit
+      51: aload         4
+      53: athrow
+      54: aload_2
+      55: areturn
+      56: aload_1
+      57: invokeinterface #1252,  1         // InterfaceMethod java/util/concurrent/Callable.call:()Ljava/lang/Object;
+      62: invokestatic  #1258               // Method com/google/common/util/concurrent/Futures.immediateFuture:(Ljava/lang/Object;)Lcom/google/common/util/concurrent/ListenableFuture;
+      65: areturn
+      66: astore_2
+      67: aload_2
+      68: invokestatic  #1262               // Method com/google/common/util/concurrent/Futures.immediateFailedCheckedFuture:(Ljava/lang/Exception;)Lcom/google/common/util/concurrent/CheckedFuture;
+      71: areturn
+    Exception table:
+       from    to  target type
+          31    44    47   any
+          47    51    47   any
+          56    65    66   Class java/lang/Exception
+
+  public com.google.common.util.concurrent.ListenableFuture<java.lang.Object> a(java.lang.Runnable);
+    Code:
+       0: aload_1
+       1: invokestatic  #1235               // Method org/apache/commons/lang3/Validate.notNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       4: pop
+       5: aload_0
+       6: aload_1
+       7: invokestatic  #1273               // Method java/util/concurrent/Executors.callable:(Ljava/lang/Runnable;)Ljava/util/concurrent/Callable;
+      10: invokevirtual #1275               // Method a:(Ljava/util/concurrent/Callable;)Lcom/google/common/util/concurrent/ListenableFuture;
+      13: areturn
+
+  public boolean aF();
+    Code:
+       0: invokestatic  #1280               // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+       3: aload_0
+       4: getfield      #938                // Field aa:Ljava/lang/Thread;
+       7: if_acmpne     14
+      10: iconst_1
+      11: goto          15
+      14: iconst_0
+      15: ireturn
+
+  public int aG();
+    Code:
+       0: sipush        256
+       3: ireturn
+
+  public int a(oo);
+    Code:
+       0: aload_1
+       1: ifnull        15
+       4: aload_1
+       5: invokevirtual #868                // Method oo.W:()Lamr;
+       8: ldc_w         #1284               // String spawnRadius
+      11: invokevirtual #1287               // Method amr.c:(Ljava/lang/String;)I
+      14: ireturn
+      15: bipush        10
+      17: ireturn
+
+  public ns aK();
+    Code:
+       0: aload_0
+       1: getfield      #252                // Field d:[Loo;
+       4: iconst_0
+       5: aaload
+       6: invokevirtual #1291               // Method oo.z:()Lns;
+       9: areturn
+
+  public nt aL();
+    Code:
+       0: aload_0
+       1: getfield      #252                // Field d:[Loo;
+       4: iconst_0
+       5: aaload
+       6: invokevirtual #1293               // Method oo.A:()Lnt;
+       9: areturn
+
+  public void aM();
+    Code:
+       0: aload_0
+       1: invokevirtual #1238               // Method aF:()Z
+       4: ifeq          50
+       7: aload_0
+       8: invokevirtual #1296               // Method am:()Lpl;
+      11: invokevirtual #505                // Method pl.j:()V
+      14: aload_0
+      15: getfield      #252                // Field d:[Loo;
+      18: iconst_0
+      19: aaload
+      20: invokevirtual #1299               // Method oo.am:()Lbfv;
+      23: invokevirtual #1302               // Method bfv.a:()V
+      26: aload_0
+      27: invokevirtual #1304               // Method aK:()Lns;
+      30: invokevirtual #1307               // Method ns.a:()V
+      33: aload_0
+      34: invokevirtual #920                // Method aL:()Lnt;
+      37: invokevirtual #1309               // Method nt.f:()V
+      40: aload_0
+      41: invokevirtual #1296               // Method am:()Lpl;
+      44: invokevirtual #1311               // Method pl.w:()V
+      47: goto          61
+      50: aload_0
+      51: aload_0
+      52: invokedynamic #1318,  0           // InvokeDynamic #1:run:(Lnet/minecraft/server/MinecraftServer;)Ljava/lang/Runnable;
+      57: invokevirtual #1320               // Method a:(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
+      60: pop
+      61: return
+
+  private static java.lang.String b(oo);
+    Code:
+       0: aload_0
+       1: invokevirtual #337                // Method oo.V:()Lbfd;
+       4: invokevirtual #472                // Method bfd.j:()Ljava/lang/String;
+       7: areturn
+
+  static org.apache.logging.log4j.Logger aN();
+    Code:
+       0: getstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+       3: areturn
+
+  static pl a(net.minecraft.server.MinecraftServer);
+    Code:
+       0: aload_0
+       1: getfield      #342                // Field v:Lpl;
+       4: areturn
+
+  static {};
+    Code:
+       0: invokestatic  #1329               // Method org/apache/logging/log4j/LogManager.getLogger:()Lorg/apache/logging/log4j/Logger;
+       3: putstatic     #224                // Field k:Lorg/apache/logging/log4j/Logger;
+       6: new           #399                // class java/io/File
+       9: dup
+      10: ldc_w         #1331               // String usercache.json
+      13: invokespecial #728                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      16: putstatic     #1333               // Field a:Ljava/io/File;
+      19: return
+}

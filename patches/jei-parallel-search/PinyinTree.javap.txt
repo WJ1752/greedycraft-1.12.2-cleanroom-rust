@@ -1,0 +1,69 @@
+Compiled from "PinyinTree.java"
+public class me.towdium.jecharacters.match.PinyinTree {
+  me.towdium.jecharacters.match.PinyinTree$Node root;
+
+  public me.towdium.jecharacters.match.PinyinTree();
+    Code:
+         0: aload_0
+         1: invokespecial #23                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #10                 // class me/towdium/jecharacters/match/PinyinTree$NSlice
+         8: dup
+         9: invokespecial #24                 // Method me/towdium/jecharacters/match/PinyinTree$NSlice."<init>":()V
+        12: putfield      #26                 // Field root:Lme/towdium/jecharacters/match/PinyinTree$Node;
+        15: return
+
+  public void put(java.lang.String, int);
+    Code:
+         0: iconst_0
+         1: istore_3
+         2: iload_3
+         3: aload_1
+         4: invokevirtual #36                 // Method java/lang/String.length:()I
+         7: if_icmpge     32
+        10: aload_0
+        11: aload_0
+        12: getfield      #26                 // Field root:Lme/towdium/jecharacters/match/PinyinTree$Node;
+        15: aload_1
+        16: iload_2
+        17: iload_3
+        18: invokeinterface #39,  4           // InterfaceMethod me/towdium/jecharacters/match/PinyinTree$Node.put:(Ljava/lang/String;II)Lme/towdium/jecharacters/match/PinyinTree$Node;
+        23: putfield      #26                 // Field root:Lme/towdium/jecharacters/match/PinyinTree$Node;
+        26: iinc          3, 1
+        29: goto          2
+        32: return
+
+  public it.unimi.dsi.fastutil.ints.IntSet search(java.lang.String);
+    Code:
+         0: new           #48                 // class it/unimi/dsi/fastutil/ints/IntOpenHashSet
+         3: dup
+         4: invokespecial #49                 // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet."<init>":()V
+         7: astore_2
+         8: aload_0
+         9: getfield      #26                 // Field root:Lme/towdium/jecharacters/match/PinyinTree$Node;
+        12: aload_2
+        13: aload_1
+        14: iconst_0
+        15: invokeinterface #53,  4           // InterfaceMethod me/towdium/jecharacters/match/PinyinTree$Node.get:(Lit/unimi/dsi/fastutil/ints/IntSet;Ljava/lang/String;I)V
+        20: aload_2
+        21: areturn
+
+  public int countSlice();
+    Code:
+         0: aload_0
+         1: getfield      #26                 // Field root:Lme/towdium/jecharacters/match/PinyinTree$Node;
+         4: invokeinterface #59,  1           // InterfaceMethod me/towdium/jecharacters/match/PinyinTree$Node.countSlice:()I
+         9: ireturn
+
+  public int countMap();
+    Code:
+         0: aload_0
+         1: getfield      #26                 // Field root:Lme/towdium/jecharacters/match/PinyinTree$Node;
+         4: invokeinterface #62,  1           // InterfaceMethod me/towdium/jecharacters/match/PinyinTree$Node.countMap:()I
+         9: ireturn
+
+  public static void refresh();
+    Code:
+         0: invokestatic  #65                 // Method me/towdium/jecharacters/match/PinyinTree$Glue.refresh:()V
+         3: return
+}

@@ -1,0 +1,111 @@
+Compiled from "FramedTextureModel.java"
+class xyz.phanta.fluiddrawers.client.model.FramedTextureModel$FramingTextureMapper implements java.util.function.Function<net.minecraft.util.ResourceLocation, net.minecraft.client.renderer.texture.TextureAtlasSprite> {
+  public static final net.minecraft.client.renderer.texture.TextureAtlasSprite MARKER_SPRITE_FRONT;
+    descriptor: Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+
+  public static final net.minecraft.client.renderer.texture.TextureAtlasSprite MARKER_SPRITE_SIDE;
+    descriptor: Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+
+  public static final net.minecraft.client.renderer.texture.TextureAtlasSprite MARKER_SPRITE_TRIM;
+    descriptor: Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+
+  private final java.util.function.Function<net.minecraft.util.ResourceLocation, net.minecraft.client.renderer.texture.TextureAtlasSprite> downstream;
+    descriptor: Ljava/util/function/Function;
+
+  xyz.phanta.fluiddrawers.client.model.FramedTextureModel$FramingTextureMapper(java.util.function.Function<net.minecraft.util.ResourceLocation, net.minecraft.client.renderer.texture.TextureAtlasSprite>);
+    descriptor: (Ljava/util/function/Function;)V
+    Code:
+         0: aload_0
+         1: invokespecial #26                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #28                 // Field downstream:Ljava/util/function/Function;
+         9: return
+
+  public net.minecraft.client.renderer.texture.TextureAtlasSprite apply(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_1
+         1: invokevirtual #38                 // Method net/minecraft/util/ResourceLocation.func_110624_b:()Ljava/lang/String;
+         4: ldc           #40                 // String fluiddrawers
+         6: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         9: ifeq          136
+        12: aload_1
+        13: invokevirtual #49                 // Method net/minecraft/util/ResourceLocation.func_110623_a:()Ljava/lang/String;
+        16: astore_2
+        17: iconst_m1
+        18: istore_3
+        19: aload_2
+        20: invokevirtual #53                 // Method java/lang/String.hashCode:()I
+        23: lookupswitch  { // 3
+             -1543067172: 70
+             -1543028569: 84
+              -602168764: 56
+                 default: 95
+            }
+        56: aload_2
+        57: ldc           #55                 // String generated/framing/front
+        59: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        62: ifeq          95
+        65: iconst_0
+        66: istore_3
+        67: goto          95
+        70: aload_2
+        71: ldc           #57                 // String generated/framing/side
+        73: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        76: ifeq          95
+        79: iconst_1
+        80: istore_3
+        81: goto          95
+        84: aload_2
+        85: ldc           #59                 // String generated/framing/trim
+        87: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        90: ifeq          95
+        93: iconst_2
+        94: istore_3
+        95: iload_3
+        96: tableswitch   { // 0 to 2
+                       0: 124
+                       1: 128
+                       2: 132
+                 default: 136
+            }
+       124: getstatic     #61                 // Field MARKER_SPRITE_FRONT:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       127: areturn
+       128: getstatic     #63                 // Field MARKER_SPRITE_SIDE:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       131: areturn
+       132: getstatic     #65                 // Field MARKER_SPRITE_TRIM:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       135: areturn
+       136: aload_0
+       137: getfield      #28                 // Field downstream:Ljava/util/function/Function;
+       140: aload_1
+       141: invokeinterface #68,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+       146: checkcast     #70                 // class net/minecraft/client/renderer/texture/TextureAtlasSprite
+       149: areturn
+
+  public java.lang.Object apply(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #34                 // class net/minecraft/util/ResourceLocation
+         5: invokevirtual #74                 // Method apply:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         8: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #13                 // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel$FramingTextureMapper$SentinelTextureAtlasSprite
+         3: dup
+         4: invokespecial #76                 // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$FramingTextureMapper$SentinelTextureAtlasSprite."<init>":()V
+         7: putstatic     #61                 // Field MARKER_SPRITE_FRONT:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        10: new           #13                 // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel$FramingTextureMapper$SentinelTextureAtlasSprite
+        13: dup
+        14: invokespecial #76                 // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$FramingTextureMapper$SentinelTextureAtlasSprite."<init>":()V
+        17: putstatic     #63                 // Field MARKER_SPRITE_SIDE:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        20: new           #13                 // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel$FramingTextureMapper$SentinelTextureAtlasSprite
+        23: dup
+        24: invokespecial #76                 // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$FramingTextureMapper$SentinelTextureAtlasSprite."<init>":()V
+        27: putstatic     #65                 // Field MARKER_SPRITE_TRIM:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        30: return
+}

@@ -1,0 +1,469 @@
+Compiled from "ModuleHandler.java"
+public class com.teamacronymcoders.base.modulesystem.ModuleHandler {
+  private java.util.Map<java.lang.String, com.teamacronymcoders.base.modulesystem.IModule> modules;
+    descriptor: Ljava/util/Map;
+
+  private com.teamacronymcoders.base.registrysystem.IRegistryHolder registryHolder;
+    descriptor: Lcom/teamacronymcoders/base/registrysystem/IRegistryHolder;
+
+  private com.teamacronymcoders.base.IBaseMod mod;
+    descriptor: Lcom/teamacronymcoders/base/IBaseMod;
+
+  private java.lang.String handlerName;
+    descriptor: Ljava/lang/String;
+
+  public com.teamacronymcoders.base.modulesystem.ModuleHandler(com.teamacronymcoders.base.IBaseMod, net.minecraftforge.fml.common.discovery.ASMDataTable);
+    descriptor: (Lcom/teamacronymcoders/base/IBaseMod;Lnet/minecraftforge/fml/common/discovery/ASMDataTable;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #30,  1           // InterfaceMethod com/teamacronymcoders/base/IBaseMod.getID:()Ljava/lang/String;
+         7: aload_1
+         8: aload_2
+         9: invokespecial #33                 // Method "<init>":(Ljava/lang/String;Lcom/teamacronymcoders/base/IBaseMod;Lnet/minecraftforge/fml/common/discovery/ASMDataTable;)V
+        12: return
+
+  public com.teamacronymcoders.base.modulesystem.ModuleHandler(java.lang.String, com.teamacronymcoders.base.IBaseMod, net.minecraftforge.fml.common.discovery.ASMDataTable);
+    descriptor: (Ljava/lang/String;Lcom/teamacronymcoders/base/IBaseMod;Lnet/minecraftforge/fml/common/discovery/ASMDataTable;)V
+    Code:
+         0: aload_0
+         1: invokespecial #40                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_2
+         6: putfield      #42                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+         9: aload_0
+        10: aload_1
+        11: putfield      #44                 // Field handlerName:Ljava/lang/String;
+        14: aload_0
+        15: aload_2
+        16: invokeinterface #48,  1           // InterfaceMethod com/teamacronymcoders/base/IBaseMod.getRegistryHolder:()Lcom/teamacronymcoders/base/registrysystem/IRegistryHolder;
+        21: putfield      #50                 // Field registryHolder:Lcom/teamacronymcoders/base/registrysystem/IRegistryHolder;
+        24: aload_0
+        25: aload_0
+        26: aload_3
+        27: invokespecial #54                 // Method loadModules:(Lnet/minecraftforge/fml/common/discovery/ASMDataTable;)Ljava/util/Map;
+        30: invokestatic  #60                 // Method com/teamacronymcoders/base/util/collections/MapUtils.sortByValue:(Ljava/util/Map;)Ljava/util/Map;
+        33: putfield      #62                 // Field modules:Ljava/util/Map;
+        36: aload_2
+        37: invokeinterface #66,  1           // InterfaceMethod com/teamacronymcoders/base/IBaseMod.getLibProxy:()Lcom/teamacronymcoders/base/proxies/LibCommonProxy;
+        42: aload_3
+        43: aload_0
+        44: invokevirtual #72                 // Method com/teamacronymcoders/base/proxies/LibCommonProxy.loadEntityRenderers:(Lnet/minecraftforge/fml/common/discovery/ASMDataTable;Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)V
+        47: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_0
+         1: getfield      #62                 // Field modules:Ljava/util/Map;
+         4: invokeinterface #80,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+         9: invokeinterface #86,  1           // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+        14: invokedynamic #108,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+        19: invokeinterface #114,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        24: aload_1
+        25: invokedynamic #127,  0            // InvokeDynamic #1:accept:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)Ljava/util/function/Consumer;
+        30: invokeinterface #131,  2          // InterfaceMethod java/util/stream/Stream.forEachOrdered:(Ljava/util/function/Consumer;)V
+        35: aload_0
+        36: getfield      #62                 // Field modules:Ljava/util/Map;
+        39: invokeinterface #80,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        44: invokeinterface #86,  1           // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+        49: invokedynamic #108,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+        54: invokeinterface #114,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        59: aload_1
+        60: invokedynamic #136,  0            // InvokeDynamic #2:accept:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)Ljava/util/function/Consumer;
+        65: invokeinterface #131,  2          // InterfaceMethod java/util/stream/Stream.forEachOrdered:(Ljava/util/function/Consumer;)V
+        70: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: aload_0
+         1: getfield      #62                 // Field modules:Ljava/util/Map;
+         4: invokeinterface #80,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+         9: invokeinterface #86,  1           // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+        14: invokedynamic #108,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+        19: invokeinterface #114,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        24: aload_1
+        25: invokedynamic #148,  0            // InvokeDynamic #3:accept:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)Ljava/util/function/Consumer;
+        30: invokeinterface #131,  2          // InterfaceMethod java/util/stream/Stream.forEachOrdered:(Ljava/util/function/Consumer;)V
+        35: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: aload_0
+         1: getfield      #62                 // Field modules:Ljava/util/Map;
+         4: invokeinterface #80,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+         9: invokeinterface #86,  1           // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+        14: invokedynamic #108,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+        19: invokeinterface #114,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        24: aload_1
+        25: invokedynamic #159,  0            // InvokeDynamic #4:accept:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)Ljava/util/function/Consumer;
+        30: invokeinterface #131,  2          // InterfaceMethod java/util/stream/Stream.forEachOrdered:(Ljava/util/function/Consumer;)V
+        35: return
+
+  public void setupModules();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokevirtual #165                // Method getModules:()Ljava/util/Map;
+         4: invokeinterface #80,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+         9: invokeinterface #169,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        14: astore_1
+        15: aload_1
+        16: invokeinterface #174,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        21: ifeq          154
+        24: aload_1
+        25: invokeinterface #178,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        30: checkcast     #97                 // class com/teamacronymcoders/base/modulesystem/IModule
+        33: astore_2
+        34: aload_2
+        35: invokeinterface #181,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.isConfigurable:()Z
+        40: ifeq          134
+        43: aload_0
+        44: getfield      #42                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+        47: invokeinterface #184,  1          // InterfaceMethod com/teamacronymcoders/base/IBaseMod.hasConfig:()Z
+        52: ifeq          134
+        55: aload_0
+        56: getfield      #44                 // Field handlerName:Ljava/lang/String;
+        59: aload_0
+        60: getfield      #42                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+        63: invokeinterface #30,  1           // InterfaceMethod com/teamacronymcoders/base/IBaseMod.getID:()Ljava/lang/String;
+        68: invokevirtual #189                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        71: ifeq          79
+        74: ldc           #191                // String Module
+        76: goto          83
+        79: aload_0
+        80: getfield      #44                 // Field handlerName:Ljava/lang/String;
+        83: astore_3
+        84: aload_0
+        85: invokespecial #195                // Method getConfig:()Lcom/teamacronymcoders/base/registrysystem/config/ConfigRegistry;
+        88: aload_2
+        89: invokeinterface #198,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getName:()Ljava/lang/String;
+        94: new           #7                  // class com/teamacronymcoders/base/modulesystem/ModuleHandler$ModuleConfigEntry
+        97: dup
+        98: aload_3
+        99: aload_2
+       100: invokespecial #201                // Method com/teamacronymcoders/base/modulesystem/ModuleHandler$ModuleConfigEntry."<init>":(Ljava/lang/String;Lcom/teamacronymcoders/base/modulesystem/IModule;)V
+       103: invokevirtual #207                // Method com/teamacronymcoders/base/registrysystem/config/ConfigRegistry.addEntry:(Ljava/lang/String;Lcom/teamacronymcoders/base/registrysystem/config/ConfigEntry;)V
+       106: aload_2
+       107: aload_0
+       108: invokespecial #195                // Method getConfig:()Lcom/teamacronymcoders/base/registrysystem/config/ConfigRegistry;
+       111: aload_2
+       112: invokeinterface #198,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getName:()Ljava/lang/String;
+       117: aload_2
+       118: invokeinterface #210,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getActiveDefault:()Z
+       123: invokevirtual #214                // Method com/teamacronymcoders/base/registrysystem/config/ConfigRegistry.getBoolean:(Ljava/lang/String;Z)Z
+       126: invokestatic  #220                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       129: invokeinterface #224,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.setIsActive:(Ljava/lang/Boolean;)V
+       134: aload_2
+       135: aload_0
+       136: getfield      #42                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+       139: invokeinterface #228,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.setMod:(Lcom/teamacronymcoders/base/IBaseMod;)V
+       144: aload_2
+       145: aload_0
+       146: invokeinterface #232,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.setModuleHandler:(Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)V
+       151: goto          15
+       154: aload_0
+       155: getfield      #62                 // Field modules:Ljava/util/Map;
+       158: invokeinterface #80,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       163: invokeinterface #86,  1           // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+       168: invokedynamic #108,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+       173: invokeinterface #114,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       178: aload_0
+       179: invokedynamic #239,  0            // InvokeDynamic #5:accept:(Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)Ljava/util/function/Consumer;
+       184: invokeinterface #242,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+       189: aload_0
+       190: getfield      #62                 // Field modules:Ljava/util/Map;
+       193: invokeinterface #80,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       198: invokeinterface #86,  1           // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+       203: invokedynamic #108,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+       208: invokeinterface #114,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       213: aload_0
+       214: invokedynamic #247,  0            // InvokeDynamic #6:accept:(Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)Ljava/util/function/Consumer;
+       219: invokeinterface #242,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+       224: return
+
+  private void checkDependencies(com.teamacronymcoders.base.modulesystem.IModule);
+    descriptor: (Lcom/teamacronymcoders/base/modulesystem/IModule;)V
+    Code:
+         0: aload_1
+         1: new           #252                // class java/util/ArrayList
+         4: dup
+         5: invokespecial #253                // Method java/util/ArrayList."<init>":()V
+         8: invokeinterface #257,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getDependencies:(Ljava/util/List;)Ljava/util/List;
+        13: aload_0
+        14: aload_1
+        15: invokedynamic #267,  0            // InvokeDynamic #7:accept:(Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;Lcom/teamacronymcoders/base/modulesystem/IModule;)Ljava/util/function/Consumer;
+        20: invokeinterface #270,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        25: aload_1
+        26: invokeinterface #101,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getIsActive:()Z
+        31: ifeq          79
+        34: aload_0
+        35: getfield      #42                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+        38: invokeinterface #274,  1          // InterfaceMethod com/teamacronymcoders/base/IBaseMod.getLogger:()Lcom/teamacronymcoders/base/util/logging/ILogger;
+        43: new           #276                // class java/lang/StringBuilder
+        46: dup
+        47: invokespecial #277                // Method java/lang/StringBuilder."<init>":()V
+        50: ldc_w         #279                // String Module
+        53: invokevirtual #283                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        56: aload_1
+        57: invokeinterface #198,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getName:()Ljava/lang/String;
+        62: invokevirtual #283                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        65: ldc_w         #285                // String  has successfully loaded
+        68: invokevirtual #283                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        71: invokevirtual #288                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        74: invokeinterface #294,  2          // InterfaceMethod com/teamacronymcoders/base/util/logging/ILogger.info:(Ljava/lang/String;)V
+        79: return
+
+  private void printModuleDependencyOutcome(com.teamacronymcoders.base.modulesystem.IModule, com.teamacronymcoders.base.modulesystem.dependencies.IDependency);
+    descriptor: (Lcom/teamacronymcoders/base/modulesystem/IModule;Lcom/teamacronymcoders/base/modulesystem/dependencies/IDependency;)V
+    Code:
+         0: aload_2
+         1: aload_0
+         2: invokeinterface #301,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/dependencies/IDependency.isMet:(Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)Z
+         7: ifne          92
+        10: aload_2
+        11: invokeinterface #304,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/dependencies/IDependency.isSilent:()Z
+        16: ifne          28
+        19: aload_2
+        20: invokeinterface #307,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/dependencies/IDependency.notMetMessage:()Ljava/lang/String;
+        25: ifnull        82
+        28: aload_0
+        29: getfield      #42                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+        32: invokeinterface #274,  1          // InterfaceMethod com/teamacronymcoders/base/IBaseMod.getLogger:()Lcom/teamacronymcoders/base/util/logging/ILogger;
+        37: new           #276                // class java/lang/StringBuilder
+        40: dup
+        41: invokespecial #277                // Method java/lang/StringBuilder."<init>":()V
+        44: ldc_w         #279                // String Module
+        47: invokevirtual #283                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        50: aload_1
+        51: invokeinterface #198,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getName:()Ljava/lang/String;
+        56: invokevirtual #283                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        59: ldc_w         #309                // String  did not load due to issue:
+        62: invokevirtual #283                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        65: aload_2
+        66: invokeinterface #307,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/dependencies/IDependency.notMetMessage:()Ljava/lang/String;
+        71: invokevirtual #283                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        74: invokevirtual #288                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        77: invokeinterface #312,  2          // InterfaceMethod com/teamacronymcoders/base/util/logging/ILogger.error:(Ljava/lang/String;)V
+        82: aload_1
+        83: iconst_0
+        84: invokestatic  #220                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        87: invokeinterface #224,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.setIsActive:(Ljava/lang/Boolean;)V
+        92: return
+
+  private void setProxy(com.teamacronymcoders.base.modulesystem.IModule);
+    descriptor: (Lcom/teamacronymcoders/base/modulesystem/IModule;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #42                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+         5: invokeinterface #66,  1           // InterfaceMethod com/teamacronymcoders/base/IBaseMod.getLibProxy:()Lcom/teamacronymcoders/base/proxies/LibCommonProxy;
+        10: aload_1
+        11: invokevirtual #318                // Method com/teamacronymcoders/base/proxies/LibCommonProxy.getModuleProxy:(Lcom/teamacronymcoders/base/modulesystem/IModule;)Lcom/teamacronymcoders/base/modulesystem/proxies/IModuleProxy;
+        14: invokeinterface #322,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.setModuleProxy:(Lcom/teamacronymcoders/base/modulesystem/proxies/IModuleProxy;)V
+        19: return
+
+  public java.util.Map<java.lang.String, com.teamacronymcoders.base.modulesystem.IModule> getModules();
+    descriptor: ()Ljava/util/Map;
+    Code:
+         0: aload_0
+         1: getfield      #62                 // Field modules:Ljava/util/Map;
+         4: areturn
+
+  public com.teamacronymcoders.base.modulesystem.IModule getModule(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/teamacronymcoders/base/modulesystem/IModule;
+    Code:
+         0: aload_0
+         1: getfield      #62                 // Field modules:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #328,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #97                 // class com/teamacronymcoders/base/modulesystem/IModule
+        13: areturn
+
+  public boolean isModuleEnabled(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #333                // Method getModule:(Ljava/lang/String;)Lcom/teamacronymcoders/base/modulesystem/IModule;
+         5: ifnull        25
+         8: aload_0
+         9: aload_1
+        10: invokevirtual #333                // Method getModule:(Ljava/lang/String;)Lcom/teamacronymcoders/base/modulesystem/IModule;
+        13: invokeinterface #101,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getIsActive:()Z
+        18: ifeq          25
+        21: iconst_1
+        22: goto          26
+        25: iconst_0
+        26: ireturn
+
+  private com.teamacronymcoders.base.registrysystem.config.ConfigRegistry getConfig();
+    descriptor: ()Lcom/teamacronymcoders/base/registrysystem/config/ConfigRegistry;
+    Code:
+         0: aload_0
+         1: getfield      #50                 // Field registryHolder:Lcom/teamacronymcoders/base/registrysystem/IRegistryHolder;
+         4: ldc           #203                // class com/teamacronymcoders/base/registrysystem/config/ConfigRegistry
+         6: ldc_w         #335                // String CONFIG
+         9: invokeinterface #341,  3          // InterfaceMethod com/teamacronymcoders/base/registrysystem/IRegistryHolder.getRegistry:(Ljava/lang/Class;Ljava/lang/String;)Lcom/teamacronymcoders/base/registrysystem/Registry;
+        14: checkcast     #203                // class com/teamacronymcoders/base/registrysystem/config/ConfigRegistry
+        17: areturn
+
+  private java.util.Map<java.lang.String, com.teamacronymcoders.base.modulesystem.IModule> loadModules(net.minecraftforge.fml.common.discovery.ASMDataTable);
+    descriptor: (Lnet/minecraftforge/fml/common/discovery/ASMDataTable;)Ljava/util/Map;
+    Code:
+         0: new           #344                // class java/util/HashMap
+         3: dup
+         4: invokespecial #345                // Method java/util/HashMap."<init>":()V
+         7: astore_2
+         8: aload_1
+         9: ldc_w         #347                // class com/teamacronymcoders/base/modulesystem/Module
+        12: ldc           #97                 // class com/teamacronymcoders/base/modulesystem/IModule
+        14: aload_0
+        15: invokedynamic #358,  0            // InvokeDynamic #8:apply:(Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)Ljava/util/function/Function;
+        20: invokestatic  #364                // Method com/teamacronymcoders/base/util/ClassLoading.getInstances:(Lnet/minecraftforge/fml/common/discovery/ASMDataTable;Ljava/lang/Class;Ljava/lang/Class;Ljava/util/function/Function;)Ljava/util/List;
+        23: aload_2
+        24: invokedynamic #372,  0            // InvokeDynamic #9:accept:(Ljava/util/Map;)Ljava/util/function/Consumer;
+        29: invokeinterface #270,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        34: aload_2
+        35: areturn
+
+  public java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #44                 // Field handlerName:Ljava/lang/String;
+         4: areturn
+
+  private static void lambda$loadModules$6(java.util.Map, com.teamacronymcoders.base.modulesystem.IModule);
+    descriptor: (Ljava/util/Map;Lcom/teamacronymcoders/base/modulesystem/IModule;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #198,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getName:()Ljava/lang/String;
+         7: invokeinterface #376,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        12: ifne          86
+        15: aload_0
+        16: aload_1
+        17: invokeinterface #198,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.getName:()Ljava/lang/String;
+        22: aload_1
+        23: invokeinterface #380,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        28: pop
+        29: aload_1
+        30: invokevirtual #384                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        33: invokevirtual #390                // Method java/lang/Class.getMethods:()[Ljava/lang/reflect/Method;
+        36: astore_2
+        37: aload_2
+        38: astore_3
+        39: aload_3
+        40: arraylength
+        41: istore        4
+        43: iconst_0
+        44: istore        5
+        46: iload         5
+        48: iload         4
+        50: if_icmpge     83
+        53: aload_3
+        54: iload         5
+        56: aaload
+        57: astore        6
+        59: aload         6
+        61: ldc_w         #394                // class net/minecraftforge/fml/common/eventhandler/SubscribeEvent
+        64: invokevirtual #400                // Method java/lang/reflect/Method.getDeclaredAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+        67: ifnull        77
+        70: getstatic     #406                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        73: aload_1
+        74: invokevirtual #411                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        77: iinc          5, 1
+        80: goto          46
+        83: goto          97
+        86: new           #413                // class java/lang/UnsupportedOperationException
+        89: dup
+        90: ldc_w         #415                // String Module Names must be Unique
+        93: invokespecial #417                // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+        96: athrow
+        97: return
+
+  private java.lang.Boolean lambda$loadModules$5(java.lang.Class);
+    descriptor: (Ljava/lang/Class;)Ljava/lang/Boolean;
+    Code:
+         0: aload_1
+         1: ldc_w         #347                // class com/teamacronymcoders/base/modulesystem/Module
+         4: invokevirtual #423                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+         7: checkcast     #347                // class com/teamacronymcoders/base/modulesystem/Module
+        10: astore_2
+        11: iconst_0
+        12: istore_3
+        13: aload_2
+        14: ifnull        75
+        17: aload_2
+        18: invokeinterface #426,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/Module.value:()Ljava/lang/String;
+        23: invokevirtual #429                // Method java/lang/String.trim:()Ljava/lang/String;
+        26: astore        4
+        28: aload         4
+        30: invokevirtual #432                // Method java/lang/String.isEmpty:()Z
+        33: ifne          48
+        36: aload         4
+        38: aload_0
+        39: invokevirtual #433                // Method getName:()Ljava/lang/String;
+        42: invokevirtual #436                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+        45: ifeq          52
+        48: iconst_1
+        49: goto          53
+        52: iconst_0
+        53: istore_3
+        54: iload_3
+        55: aload_0
+        56: getfield      #42                 // Field mod:Lcom/teamacronymcoders/base/IBaseMod;
+        59: invokeinterface #66,  1           // InterfaceMethod com/teamacronymcoders/base/IBaseMod.getLibProxy:()Lcom/teamacronymcoders/base/proxies/LibCommonProxy;
+        64: aload_2
+        65: invokeinterface #440,  1          // InterfaceMethod com/teamacronymcoders/base/modulesystem/Module.side:()Lcom/teamacronymcoders/base/registrysystem/pieces/RegistrySide;
+        70: invokevirtual #444                // Method com/teamacronymcoders/base/proxies/LibCommonProxy.isRightSide:(Lcom/teamacronymcoders/base/registrysystem/pieces/RegistrySide;)Z
+        73: iand
+        74: istore_3
+        75: iload_3
+        76: invokestatic  #220                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        79: areturn
+
+  private void lambda$checkDependencies$4(com.teamacronymcoders.base.modulesystem.IModule, com.teamacronymcoders.base.modulesystem.dependencies.IDependency);
+    descriptor: (Lcom/teamacronymcoders/base/modulesystem/IModule;Lcom/teamacronymcoders/base/modulesystem/dependencies/IDependency;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #453                // Method printModuleDependencyOutcome:(Lcom/teamacronymcoders/base/modulesystem/IModule;Lcom/teamacronymcoders/base/modulesystem/dependencies/IDependency;)V
+         6: return
+
+  private static void lambda$postInit$3(net.minecraftforge.fml.common.event.FMLPostInitializationEvent, com.teamacronymcoders.base.modulesystem.IModule);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;Lcom/teamacronymcoders/base/modulesystem/IModule;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #455,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         7: return
+
+  private static void lambda$init$2(net.minecraftforge.fml.common.event.FMLInitializationEvent, com.teamacronymcoders.base.modulesystem.IModule);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;Lcom/teamacronymcoders/base/modulesystem/IModule;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #457,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         7: return
+
+  private static void lambda$preInit$1(net.minecraftforge.fml.common.event.FMLPreInitializationEvent, com.teamacronymcoders.base.modulesystem.IModule);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;Lcom/teamacronymcoders/base/modulesystem/IModule;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #460,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.afterModulesPreInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+         7: return
+
+  private static void lambda$preInit$0(net.minecraftforge.fml.common.event.FMLPreInitializationEvent, com.teamacronymcoders.base.modulesystem.IModule);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;Lcom/teamacronymcoders/base/modulesystem/IModule;)V
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #462,  2          // InterfaceMethod com/teamacronymcoders/base/modulesystem/IModule.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+         7: return
+}

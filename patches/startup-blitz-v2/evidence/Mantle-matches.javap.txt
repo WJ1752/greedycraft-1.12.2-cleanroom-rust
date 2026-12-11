@@ -1,0 +1,284 @@
+Compiled from "RecipeMatch.java"
+public class slimeknights.mantle.util.RecipeMatch$Oredict extends slimeknights.mantle.util.RecipeMatch {
+  private final java.util.List<net.minecraft.item.ItemStack> oredictEntry;
+
+  public slimeknights.mantle.util.RecipeMatch$Oredict(java.util.List<net.minecraft.item.ItemStack>, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iconst_1
+         4: invokespecial #27                 // Method "<init>":(Ljava/util/List;II)V
+         7: return
+
+  public slimeknights.mantle.util.RecipeMatch$Oredict(java.util.List<net.minecraft.item.ItemStack>, int, int);
+    Code:
+         0: aload_0
+         1: iload_3
+         2: iload_2
+         3: invokespecial #34                 // Method slimeknights/mantle/util/RecipeMatch."<init>":(II)V
+         6: aload_0
+         7: aload_1
+         8: putfield      #36                 // Field oredictEntry:Ljava/util/List;
+        11: return
+
+  public slimeknights.mantle.util.RecipeMatch$Oredict(java.lang.String, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iconst_1
+         4: invokespecial #41                 // Method "<init>":(Ljava/lang/String;II)V
+         7: return
+
+  public slimeknights.mantle.util.RecipeMatch$Oredict(java.lang.String, int, int);
+    Code:
+         0: aload_0
+         1: iload_3
+         2: iload_2
+         3: invokespecial #34                 // Method slimeknights/mantle/util/RecipeMatch."<init>":(II)V
+         6: aload_0
+         7: aload_1
+         8: invokestatic  #48                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;)Lnet/minecraft/util/NonNullList;
+        11: putfield      #36                 // Field oredictEntry:Ljava/util/List;
+        14: return
+
+  public java.util.List<net.minecraft.item.ItemStack> getInputs();
+    Code:
+         0: invokestatic  #54                 // Method com/google/common/collect/ImmutableList.builder:()Lcom/google/common/collect/ImmutableList$Builder;
+         3: astore_1
+         4: aload_0
+         5: getfield      #36                 // Field oredictEntry:Ljava/util/List;
+         8: aload_0
+         9: aload_1
+        10: invokedynamic #74,  0             // InvokeDynamic #0:accept:(Lslimeknights/mantle/util/RecipeMatch$Oredict;Lcom/google/common/collect/ImmutableList$Builder;)Ljava/util/function/Consumer;
+        15: invokeinterface #80,  2           // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        20: aload_1
+        21: invokevirtual #84                 // Method com/google/common/collect/ImmutableList$Builder.build:()Lcom/google/common/collect/ImmutableList;
+        24: areturn
+
+  public java.util.Optional<slimeknights.mantle.util.RecipeMatch$Match> matches(net.minecraft.util.NonNullList<net.minecraft.item.ItemStack>);
+    Code:
+         0: invokestatic  #94                 // Method com/google/common/collect/Lists.newLinkedList:()Ljava/util/LinkedList;
+         3: astore_2
+         4: aload_0
+         5: getfield      #96                 // Field amountNeeded:I
+         8: istore_3
+         9: aload_0
+        10: getfield      #36                 // Field oredictEntry:Ljava/util/List;
+        13: invokeinterface #100,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        18: astore        4
+        20: aload         4
+        22: invokeinterface #106,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        27: ifeq          145
+        30: aload         4
+        32: invokeinterface #110,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        37: checkcast     #112                // class net/minecraft/item/ItemStack
+        40: astore        5
+        42: aload_1
+        43: invokevirtual #115                // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+        46: astore        6
+        48: aload         6
+        50: invokeinterface #106,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        55: ifeq          142
+        58: aload         6
+        60: invokeinterface #110,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        65: checkcast     #112                // class net/minecraft/item/ItemStack
+        68: astore        7
+        70: aload         5
+        72: aload         7
+        74: iconst_0
+        75: invokestatic  #119                // Method net/minecraftforge/oredict/OreDictionary.itemMatches:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Z)Z
+        78: ifeq          139
+        81: aload         7
+        83: invokevirtual #123                // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+        86: astore        8
+        88: aload         8
+        90: aload         8
+        92: invokevirtual #127                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+        95: iload_3
+        96: invokestatic  #133                // Method java/lang/Math.min:(II)I
+        99: invokevirtual #137                // Method net/minecraft/item/ItemStack.func_190920_e:(I)V
+       102: aload_2
+       103: aload         8
+       105: invokeinterface #141,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       110: pop
+       111: iload_3
+       112: aload         8
+       114: invokevirtual #127                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+       117: isub
+       118: istore_3
+       119: iload_3
+       120: ifgt          139
+       123: new           #13                 // class slimeknights/mantle/util/RecipeMatch$Match
+       126: dup
+       127: aload_2
+       128: aload_0
+       129: getfield      #143                // Field amountMatched:I
+       132: invokespecial #145                // Method slimeknights/mantle/util/RecipeMatch$Match."<init>":(Ljava/util/List;I)V
+       135: invokestatic  #151                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       138: areturn
+       139: goto          48
+       142: goto          20
+       145: invokestatic  #155                // Method java/util/Optional.empty:()Ljava/util/Optional;
+       148: areturn
+
+  private void lambda$getInputs$1(com.google.common.collect.ImmutableList$Builder, net.minecraft.item.ItemStack);
+    Code:
+         0: iconst_0
+         1: aload_0
+         2: getfield      #96                 // Field amountNeeded:I
+         5: invokestatic  #170                // InterfaceMethod java/util/stream/IntStream.range:(II)Ljava/util/stream/IntStream;
+         8: aload_1
+         9: aload_2
+        10: invokedynamic #179,  0            // InvokeDynamic #1:accept:(Lcom/google/common/collect/ImmutableList$Builder;Lnet/minecraft/item/ItemStack;)Ljava/util/function/IntConsumer;
+        15: invokeinterface #182,  2          // InterfaceMethod java/util/stream/IntStream.forEach:(Ljava/util/function/IntConsumer;)V
+        20: return
+
+  private static void lambda$null$0(com.google.common.collect.ImmutableList$Builder, net.minecraft.item.ItemStack, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #185                // Method com/google/common/collect/ImmutableList$Builder.add:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+         5: pop
+         6: return
+}
+Compiled from "RecipeMatch.java"
+public class slimeknights.mantle.util.RecipeMatch$ItemCombination extends slimeknights.mantle.util.RecipeMatch {
+  protected final net.minecraft.util.NonNullList<net.minecraft.item.ItemStack> itemStacks;
+
+  public slimeknights.mantle.util.RecipeMatch$ItemCombination(int, net.minecraft.item.ItemStack...);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: iconst_0
+         3: invokespecial #17                 // Method slimeknights/mantle/util/RecipeMatch."<init>":(II)V
+         6: aload_2
+         7: arraylength
+         8: getstatic     #23                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+        11: invokestatic  #29                 // Method net/minecraft/util/NonNullList.func_191197_a:(ILjava/lang/Object;)Lnet/minecraft/util/NonNullList;
+        14: astore_3
+        15: iconst_0
+        16: istore        4
+        18: iload         4
+        20: aload_2
+        21: arraylength
+        22: if_icmpge     55
+        25: aload_2
+        26: iload         4
+        28: aaload
+        29: invokevirtual #35                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        32: ifne          49
+        35: aload_3
+        36: iload         4
+        38: aload_2
+        39: iload         4
+        41: aaload
+        42: invokevirtual #39                 // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+        45: invokevirtual #43                 // Method net/minecraft/util/NonNullList.set:(ILjava/lang/Object;)Ljava/lang/Object;
+        48: pop
+        49: iinc          4, 1
+        52: goto          18
+        55: aload_0
+        56: aload_3
+        57: putfield      #45                 // Field itemStacks:Lnet/minecraft/util/NonNullList;
+        60: return
+
+  public java.util.List<net.minecraft.item.ItemStack> getInputs();
+    Code:
+         0: aload_0
+         1: getfield      #45                 // Field itemStacks:Lnet/minecraft/util/NonNullList;
+         4: invokestatic  #60                 // Method com/google/common/collect/ImmutableList.copyOf:(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;
+         7: areturn
+
+  public java.util.Optional<slimeknights.mantle.util.RecipeMatch$Match> matches(net.minecraft.util.NonNullList<net.minecraft.item.ItemStack>);
+    Code:
+         0: invokestatic  #68                 // Method com/google/common/collect/Lists.newLinkedList:()Ljava/util/LinkedList;
+         3: astore_2
+         4: invokestatic  #74                 // Method com/google/common/collect/Sets.newHashSet:()Ljava/util/HashSet;
+         7: astore_3
+         8: iconst_0
+         9: istore        4
+        11: iload         4
+        13: aload_0
+        14: getfield      #45                 // Field itemStacks:Lnet/minecraft/util/NonNullList;
+        17: invokevirtual #82                 // Method net/minecraft/util/NonNullList.size:()I
+        20: if_icmpge     59
+        23: aload_0
+        24: getfield      #45                 // Field itemStacks:Lnet/minecraft/util/NonNullList;
+        27: iload         4
+        29: invokevirtual #86                 // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+        32: checkcast     #19                 // class net/minecraft/item/ItemStack
+        35: invokevirtual #35                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        38: ifne          53
+        41: aload_3
+        42: iload         4
+        44: invokestatic  #92                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        47: invokeinterface #96,  2           // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        52: pop
+        53: iinc          4, 1
+        56: goto          11
+        59: aload_1
+        60: invokevirtual #100                // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+        63: astore        4
+        65: aload         4
+        67: invokeinterface #105,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        72: ifeq          192
+        75: aload         4
+        77: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        82: checkcast     #19                 // class net/minecraft/item/ItemStack
+        85: astore        5
+        87: aload_3
+        88: invokeinterface #110,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        93: astore        6
+        95: aload         6
+        97: invokeinterface #105,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       102: ifeq          189
+       105: aload         6
+       107: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       112: checkcast     #88                 // class java/lang/Integer
+       115: invokevirtual #113                // Method java/lang/Integer.intValue:()I
+       118: istore        7
+       120: aload_0
+       121: getfield      #45                 // Field itemStacks:Lnet/minecraft/util/NonNullList;
+       124: iload         7
+       126: invokevirtual #86                 // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       129: checkcast     #19                 // class net/minecraft/item/ItemStack
+       132: astore        8
+       134: aload         8
+       136: aload         5
+       138: invokestatic  #117                // Method net/minecraft/item/ItemStack.func_179545_c:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z
+       141: ifeq          186
+       144: aload         8
+       146: aload         5
+       148: invokestatic  #120                // Method net/minecraft/item/ItemStack.func_77970_a:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z
+       151: ifeq          186
+       154: aload         5
+       156: invokevirtual #39                 // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+       159: astore        9
+       161: aload         9
+       163: iconst_1
+       164: invokevirtual #124                // Method net/minecraft/item/ItemStack.func_190920_e:(I)V
+       167: aload_2
+       168: aload         9
+       170: invokeinterface #125,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       175: pop
+       176: aload         6
+       178: invokeinterface #129,  1          // InterfaceMethod java/util/Iterator.remove:()V
+       183: goto          189
+       186: goto          95
+       189: goto          65
+       192: aload_3
+       193: invokeinterface #132,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+       198: ifeq          217
+       201: new           #8                  // class slimeknights/mantle/util/RecipeMatch$Match
+       204: dup
+       205: aload_2
+       206: aload_0
+       207: getfield      #134                // Field amountMatched:I
+       210: invokespecial #137                // Method slimeknights/mantle/util/RecipeMatch$Match."<init>":(Ljava/util/List;I)V
+       213: invokestatic  #143                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       216: areturn
+       217: invokestatic  #147                // Method java/util/Optional.empty:()Ljava/util/Optional;
+       220: areturn
+}

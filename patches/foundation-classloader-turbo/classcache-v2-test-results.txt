@@ -1,0 +1,21 @@
+PASS ASM BasicVerifier + JVM -Xverify:all classes=6 methods=127
+PASS disabled by default: no I/O, worker, or recording state
+PASS record/flush/fresh-loader playback: behavior, CodeSource, manifest title/version
+PASS non-pure modifying transformer excluded and executed on reload
+PASS recursive superclass qualification and failed inner definition recovery
+PASS record overload guards, explicit qualification, and legacy API
+PASS fingerprint mismatch removes stale files and re-records (including same filename prefix)
+BENCH class-cache cold-ZIP+10-transformers=29.114ms playback=18.963ms speedup=1.535x classes=200 (fresh loaders; OS file cache uncontrolled)
+PASS real X.509 signers, timestamps, multiple signers, mixed unsigned URL, fingerprint bytes and playback memory
+PASS version 1 rejected, rebuilt as version 2, and replayed
+PASS ALL ClassCacheTests checks=92; JVM -Xverify:all enabled
+PASS ASM BasicVerifier candidate-foundation.jar classes=9
+PASS ASM BasicVerifier BetterFps-1.4.8.jar classes=3
+PASS PrefixMatcher randomized differential + null/Unicode/snapshot parity
+PASS BetterFps Mappings.is differential enums=40 + mutable name refresh; MathTransformer resolved
+PASS archive 1.12.2.jar classes=3310 authenticated=3310 metadata/bytes/closed handles
+PASS archive BetterFps-1.4.8.jar classes=83 authenticated=0 metadata/bytes/closed handles
+PASS encoded path/entry names and post-retirement fallback
+PASS ActualClassLoader constructors/getClassBytes/code source/post-init release/close integration
+PASS ALL checks=21601; JVM -Xverify:all enabled; no game startup benchmark claimed
+PASS StellarCore major=52 ASM BasicVerifier methods=17; JVM -Xverify:all; runtime reflection SubscribeEvent(priority=LOWEST); injected member linkage

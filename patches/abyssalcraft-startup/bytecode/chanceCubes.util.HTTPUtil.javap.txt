@@ -1,0 +1,166 @@
+Compiled from "HTTPUtil.java"
+public class chanceCubes.util.HTTPUtil {
+  public static com.google.gson.JsonElement getWebFile(java.lang.String, java.lang.String, chanceCubes.util.CustomEntry<java.lang.String, java.lang.String>...) throws java.lang.Exception;
+    descriptor: (Ljava/lang/String;Ljava/lang/String;[LchanceCubes/util/CustomEntry;)Lcom/google/gson/JsonElement;
+    Code:
+         0: new           #20                 // class java/net/URL
+         3: dup
+         4: aload_1
+         5: invokespecial #23                 // Method java/net/URL."<init>":(Ljava/lang/String;)V
+         8: invokevirtual #27                 // Method java/net/URL.openConnection:()Ljava/net/URLConnection;
+        11: checkcast     #29                 // class java/net/HttpURLConnection
+        14: astore_3
+        15: aload_3
+        16: iconst_1
+        17: invokevirtual #33                 // Method java/net/HttpURLConnection.setDoInput:(Z)V
+        20: aload_3
+        21: sipush        5000
+        24: invokevirtual #37                 // Method java/net/HttpURLConnection.setReadTimeout:(I)V
+        27: aload_3
+        28: ldc           #39                 // String Connection
+        30: ldc           #41                 // String keep-alive
+        32: invokevirtual #45                 // Method java/net/HttpURLConnection.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V
+        35: aload_3
+        36: ldc           #47                 // String User-Agent
+        38: ldc           #49                 // String Mozilla/5.0 (Windows NT 6.1; WOW64; rv:16.0) Gecko/20100101 Firefox/16.0
+        40: invokevirtual #45                 // Method java/net/HttpURLConnection.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V
+        43: aload_3
+        44: aload_0
+        45: invokevirtual #52                 // Method java/net/HttpURLConnection.setRequestMethod:(Ljava/lang/String;)V
+        48: aload_0
+        49: ldc           #54                 // String GET
+        51: invokevirtual #60                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        54: ifne          200
+        57: aload_3
+        58: iconst_1
+        59: invokevirtual #63                 // Method java/net/HttpURLConnection.setDoOutput:(Z)V
+        62: new           #65                 // class java/lang/StringBuilder
+        65: dup
+        66: invokespecial #66                 // Method java/lang/StringBuilder."<init>":()V
+        69: astore        4
+        71: aload_2
+        72: astore        5
+        74: aload         5
+        76: arraylength
+        77: istore        6
+        79: iconst_0
+        80: istore        7
+        82: iload         7
+        84: iload         6
+        86: if_icmpge     146
+        89: aload         5
+        91: iload         7
+        93: aaload
+        94: astore        8
+        96: aload         4
+        98: aload         8
+       100: invokevirtual #74                 // Method chanceCubes/util/CustomEntry.getKey:()Ljava/lang/Object;
+       103: checkcast     #56                 // class java/lang/String
+       106: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       109: pop
+       110: aload         4
+       112: ldc           #80                 // String =
+       114: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       117: pop
+       118: aload         4
+       120: aload         8
+       122: invokevirtual #83                 // Method chanceCubes/util/CustomEntry.getValue:()Ljava/lang/Object;
+       125: checkcast     #56                 // class java/lang/String
+       128: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       131: pop
+       132: aload         4
+       134: ldc           #85                 // String &
+       136: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       139: pop
+       140: iinc          7, 1
+       143: goto          82
+       146: aload         4
+       148: invokevirtual #89                 // Method java/lang/StringBuilder.length:()I
+       151: ifle          167
+       154: aload         4
+       156: aload         4
+       158: invokevirtual #89                 // Method java/lang/StringBuilder.length:()I
+       161: iconst_1
+       162: isub
+       163: invokevirtual #93                 // Method java/lang/StringBuilder.deleteCharAt:(I)Ljava/lang/StringBuilder;
+       166: pop
+       167: new           #95                 // class java/io/DataOutputStream
+       170: dup
+       171: aload_3
+       172: invokevirtual #99                 // Method java/net/HttpURLConnection.getOutputStream:()Ljava/io/OutputStream;
+       175: invokespecial #102                // Method java/io/DataOutputStream."<init>":(Ljava/io/OutputStream;)V
+       178: astore        5
+       180: aload         5
+       182: aload         4
+       184: invokevirtual #106                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       187: invokevirtual #109                // Method java/io/DataOutputStream.writeBytes:(Ljava/lang/String;)V
+       190: aload         5
+       192: invokevirtual #112                // Method java/io/DataOutputStream.flush:()V
+       195: aload         5
+       197: invokevirtual #115                // Method java/io/DataOutputStream.close:()V
+       200: new           #117                // class java/io/BufferedReader
+       203: dup
+       204: new           #119                // class java/io/InputStreamReader
+       207: dup
+       208: aload_3
+       209: invokevirtual #123                // Method java/net/HttpURLConnection.getInputStream:()Ljava/io/InputStream;
+       212: invokespecial #126                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+       215: invokespecial #129                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+       218: astore        4
+       220: aload_3
+       221: invokevirtual #132                // Method java/net/HttpURLConnection.getResponseCode:()I
+       224: istore        5
+       226: iload         5
+       228: sipush        200
+       231: if_icmpeq     288
+       234: iload         5
+       236: sipush        301
+       239: if_icmpeq     288
+       242: getstatic     #138                // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       245: getstatic     #144                // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+       248: new           #65                 // class java/lang/StringBuilder
+       251: dup
+       252: invokespecial #66                 // Method java/lang/StringBuilder."<init>":()V
+       255: ldc           #146                // String Update request returned response code:
+       257: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       260: iload         5
+       262: invokevirtual #148                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       265: ldc           #150                // String
+       267: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       270: aload_3
+       271: invokevirtual #153                // Method java/net/HttpURLConnection.getResponseMessage:()Ljava/lang/String;
+       274: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       277: invokevirtual #106                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       280: invokeinterface #159,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       285: goto          304
+       288: iload         5
+       290: sipush        301
+       293: if_icmpne     304
+       296: new           #17                 // class java/lang/Exception
+       299: dup
+       300: invokespecial #160                // Method java/lang/Exception."<init>":()V
+       303: athrow
+       304: new           #65                 // class java/lang/StringBuilder
+       307: dup
+       308: invokespecial #66                 // Method java/lang/StringBuilder."<init>":()V
+       311: astore        6
+       313: aload         4
+       315: invokevirtual #163                // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+       318: dup
+       319: astore        7
+       321: ifnull        335
+       324: aload         6
+       326: aload         7
+       328: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       331: pop
+       332: goto          313
+       335: aload_3
+       336: invokevirtual #166                // Method java/net/HttpURLConnection.disconnect:()V
+       339: aload         6
+       341: invokevirtual #106                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       344: astore        8
+       346: getstatic     #168                // Field json:Lcom/google/gson/JsonParser;
+       349: aload         8
+       351: invokevirtual #174                // Method com/google/gson/JsonParser.parse:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       354: areturn
+

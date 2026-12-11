@@ -1,0 +1,34 @@
+{
+  "oldSha256": "727d2483ecfd35dee062c7f4897907860d936861f76f335a933de55935a80729",
+  "newSha256": "f91dfb5c00dd9ed6be2d004f740cfaaa3754c34a96473b3077e54a66fd4a7d97",
+  "installed": true,
+  "rawZipEntriesByteIdentical": 53,
+  "actualClassLoaderByteIdentical": true,
+  "modifiedComponents": [
+    "TransformedClassCache"
+  ],
+  "directZipAndDelegateByteIdentical": true,
+  "cacheVersion": 4,
+  "helperClassMajor": 66,
+  "runtime": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+  "classCacheChecks": 302,
+  "turboChecks": 21615,
+  "verification": "ASM BasicVerifier + JDK 25 java -Xverify:all; --release 22; no preview/native-access flags",
+  "testJvmArguments": [
+    "-Xverify:all",
+    "-Xms128m",
+    "-Xmx1g",
+    "-Dorg.jline.terminal.ffm=false",
+    "-Dorg.jline.terminal.jni=false",
+    "-Dorg.jline.terminal.exec=false",
+    "-Dorg.jline.terminal.dumb=true"
+  ],
+  "dependencyWarnings": [],
+  "benchmarks": [
+    "BENCH class-cache cold-ZIP+10-transformers=25.845ms playback=15.862ms speedup=1.629x classes=200 (fresh loaders; OS file cache uncontrolled)",
+    "BENCH mmap reads=40000 bytesPerRead=4096 MemorySegment=4.585ms FileChannel.read=67.447ms speedup=14.710x (warm synthetic fixture)",
+    "BENCH PrefixMatcher-128 baseline=39.8 ns/op patched=39.9 ns/op speedup=0.997x operations=80000 median=5 warmed-cache",
+    "BENCH Mappings.is baseline=12.9 ns/op patched=38.5 ns/op speedup=0.335x operations=40000 median=5 warmed-cache",
+    "BENCH unsigned-JAR-read baseline=21281.5 ns/op patched=18983.8 ns/op speedup=1.121x operations=3000 median=5 warmed-cache"
+  ]
+}

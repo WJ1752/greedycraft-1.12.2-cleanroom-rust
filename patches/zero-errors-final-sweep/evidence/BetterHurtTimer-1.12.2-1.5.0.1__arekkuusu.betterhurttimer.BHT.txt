@@ -1,0 +1,261 @@
+Compiled from "BHT.java"
+public class arekkuusu.betterhurttimer.BHT {
+  public static final java.lang.String MOD_ID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MOD_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MOD_VERSION;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String SERVER_PROXY;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String CLIENT_PROXY;
+    descriptor: Ljava/lang/String;
+
+  private static arekkuusu.betterhurttimer.common.proxy.IProxy proxy;
+    descriptor: Larekkuusu/betterhurttimer/common/proxy/IProxy;
+
+  private static final arekkuusu.betterhurttimer.BHT INSTANCE;
+    descriptor: Larekkuusu/betterhurttimer/BHT;
+
+  public static final org.apache.logging.log4j.Logger LOG;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public arekkuusu.betterhurttimer.BHT();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #61                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static arekkuusu.betterhurttimer.common.proxy.IProxy getProxy();
+    descriptor: ()Larekkuusu/betterhurttimer/common/proxy/IProxy;
+    Code:
+         0: getstatic     #66                 // Field proxy:Larekkuusu/betterhurttimer/common/proxy/IProxy;
+         3: areturn
+
+  public static arekkuusu.betterhurttimer.BHT getInstance();
+    descriptor: ()Larekkuusu/betterhurttimer/BHT;
+    Code:
+         0: getstatic     #71                 // Field INSTANCE:Larekkuusu/betterhurttimer/BHT;
+         3: areturn
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: invokestatic  #79                 // Method arekkuusu/betterhurttimer/api/capability/HurtCapability.init:()V
+         3: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: aload_0
+         1: invokevirtual #86                 // Method initAttackFrames:()V
+         4: aload_0
+         5: invokevirtual #89                 // Method initDamageFrames:()V
+         8: return
+
+  public void initAttackFrames();
+    descriptor: ()V
+    Code:
+         0: ldc           #92                 // String ^(.*:.*):((\\d*\\.)?\\d+)$
+         2: astore_1
+         3: aload_1
+         4: invokestatic  #98                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+         7: astore_2
+         8: getstatic     #102                // Field arekkuusu/betterhurttimer/BHTConfig.CONFIG:Larekkuusu/betterhurttimer/BHTConfig$Values;
+        11: getfield      #106                // Field arekkuusu/betterhurttimer/BHTConfig$Values.attackFrames:Larekkuusu/betterhurttimer/BHTConfig$Values$AttackFrames;
+        14: getfield      #110                // Field arekkuusu/betterhurttimer/BHTConfig$Values$AttackFrames.attackThreshold:[Ljava/lang/String;
+        17: astore_3
+        18: aload_3
+        19: arraylength
+        20: istore        4
+        22: iconst_0
+        23: istore        5
+        25: iload         5
+        27: iload         4
+        29: if_icmpge     121
+        32: aload_3
+        33: iload         5
+        35: aaload
+        36: astore        6
+        38: aload_2
+        39: aload         6
+        41: invokevirtual #117                // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+        44: astore        7
+        46: aload         7
+        48: invokevirtual #123                // Method java/util/regex/Matcher.matches:()Z
+        51: ifeq          82
+        54: new           #125                // class net/minecraft/util/ResourceLocation
+        57: dup
+        58: aload         7
+        60: iconst_1
+        61: invokevirtual #129                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        64: invokespecial #132                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        67: aload         7
+        69: iconst_2
+        70: invokevirtual #129                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        73: invokestatic  #138                // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+        76: invokestatic  #144                // Method arekkuusu/betterhurttimer/api/BHTAPI.addAttacker:(Lnet/minecraft/util/ResourceLocation;D)V
+        79: goto          115
+        82: getstatic     #146                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        85: new           #148                // class java/lang/StringBuilder
+        88: dup
+        89: invokespecial #149                // Method java/lang/StringBuilder."<init>":()V
+        92: ldc           #151                // String [Attack Frames Config] - String
+        94: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        97: aload         6
+        99: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       102: ldc           #157                // String  is not a valid format
+       104: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       107: invokevirtual #161                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       110: invokeinterface #166,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+       115: iinc          5, 1
+       118: goto          25
+       121: getstatic     #102                // Field arekkuusu/betterhurttimer/BHTConfig.CONFIG:Larekkuusu/betterhurttimer/BHTConfig$Values;
+       124: getfield      #106                // Field arekkuusu/betterhurttimer/BHTConfig$Values.attackFrames:Larekkuusu/betterhurttimer/BHTConfig$Values$AttackFrames;
+       127: getfield      #169                // Field arekkuusu/betterhurttimer/BHTConfig$Values$AttackFrames.itemSource:[Ljava/lang/String;
+       130: astore_3
+       131: aload_3
+       132: arraylength
+       133: istore        4
+       135: iconst_0
+       136: istore        5
+       138: iload         5
+       140: iload         4
+       142: if_icmpge     234
+       145: aload_3
+       146: iload         5
+       148: aaload
+       149: astore        6
+       151: aload_2
+       152: aload         6
+       154: invokevirtual #117                // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+       157: astore        7
+       159: aload         7
+       161: invokevirtual #123                // Method java/util/regex/Matcher.matches:()Z
+       164: ifeq          195
+       167: new           #125                // class net/minecraft/util/ResourceLocation
+       170: dup
+       171: aload         7
+       173: iconst_1
+       174: invokevirtual #129                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+       177: invokespecial #132                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       180: aload         7
+       182: iconst_2
+       183: invokevirtual #129                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+       186: invokestatic  #138                // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+       189: invokestatic  #172                // Method arekkuusu/betterhurttimer/api/BHTAPI.addItem:(Lnet/minecraft/util/ResourceLocation;D)V
+       192: goto          228
+       195: getstatic     #146                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       198: new           #148                // class java/lang/StringBuilder
+       201: dup
+       202: invokespecial #149                // Method java/lang/StringBuilder."<init>":()V
+       205: ldc           #151                // String [Attack Frames Config] - String
+       207: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       210: aload         6
+       212: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       215: ldc           #157                // String  is not a valid format
+       217: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       220: invokevirtual #161                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       223: invokeinterface #166,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+       228: iinc          5, 1
+       231: goto          138
+       234: return
+
+  public void initDamageFrames();
+    descriptor: ()V
+    Code:
+         0: ldc           #180                // String ^(.*):(true|false):?(\\d*)
+         2: astore_1
+         3: aload_1
+         4: invokestatic  #98                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+         7: astore_2
+         8: getstatic     #102                // Field arekkuusu/betterhurttimer/BHTConfig.CONFIG:Larekkuusu/betterhurttimer/BHTConfig$Values;
+        11: getfield      #184                // Field arekkuusu/betterhurttimer/BHTConfig$Values.damageFrames:Larekkuusu/betterhurttimer/BHTConfig$Values$DamageFrames;
+        14: getfield      #187                // Field arekkuusu/betterhurttimer/BHTConfig$Values$DamageFrames.damageSource:[Ljava/lang/String;
+        17: astore_3
+        18: aload_3
+        19: arraylength
+        20: istore        4
+        22: iconst_0
+        23: istore        5
+        25: iload         5
+        27: iload         4
+        29: if_icmpge     130
+        32: aload_3
+        33: iload         5
+        35: aaload
+        36: astore        6
+        38: aload_2
+        39: aload         6
+        41: invokevirtual #117                // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+        44: astore        7
+        46: aload         7
+        48: invokevirtual #123                // Method java/util/regex/Matcher.matches:()Z
+        51: ifeq          91
+        54: new           #189                // class arekkuusu/betterhurttimer/api/capability/data/HurtSourceInfo
+        57: dup
+        58: aload         7
+        60: iconst_1
+        61: invokevirtual #129                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        64: aload         7
+        66: iconst_2
+        67: invokevirtual #129                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        70: invokestatic  #195                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+        73: aload         7
+        75: iconst_3
+        76: invokevirtual #129                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        79: invokestatic  #201                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        82: invokespecial #204                // Method arekkuusu/betterhurttimer/api/capability/data/HurtSourceInfo."<init>":(Ljava/lang/CharSequence;ZI)V
+        85: invokestatic  #208                // Method arekkuusu/betterhurttimer/api/BHTAPI.addSource:(Larekkuusu/betterhurttimer/api/capability/data/HurtSourceInfo;)V
+        88: goto          124
+        91: getstatic     #146                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        94: new           #148                // class java/lang/StringBuilder
+        97: dup
+        98: invokespecial #149                // Method java/lang/StringBuilder."<init>":()V
+       101: ldc           #210                // String [Damage Frames Config] - String
+       103: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       106: aload         6
+       108: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       111: ldc           #157                // String  is not a valid format
+       113: invokevirtual #155                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       116: invokevirtual #161                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       119: invokeinterface #166,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+       124: iinc          5, 1
+       127: goto          25
+       130: return
+
+  public void onServerLoad(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: aload_1
+         1: new           #214                // class arekkuusu/betterhurttimer/common/command/CommandExport
+         4: dup
+         5: invokespecial #215                // Method arekkuusu/betterhurttimer/common/command/CommandExport."<init>":()V
+         8: invokevirtual #221                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        11: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #146                // Field LOG:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #226                // String Invalid fingerprint detected!
+         5: invokeinterface #166,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        10: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class arekkuusu/betterhurttimer/BHT
+         3: dup
+         4: invokespecial #229                // Method "<init>":()V
+         7: putstatic     #71                 // Field INSTANCE:Larekkuusu/betterhurttimer/BHT;
+        10: ldc           #40                 // String Better Hurt Timer
+        12: invokestatic  #235                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+        15: putstatic     #146                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        18: return
+}

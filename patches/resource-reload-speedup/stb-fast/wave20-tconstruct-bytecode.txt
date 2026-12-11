@@ -1,0 +1,493 @@
+Compiled from "ModifierModelLoader.java"
+public class slimeknights.tconstruct.library.client.model.ModifierModelLoader implements net.minecraftforge.client.model.ICustomModelLoader {
+  public static final java.lang.String EXTENSION;
+
+  private static final java.lang.String defaultName;
+
+  private static final org.apache.logging.log4j.Logger log;
+
+  protected java.util.Map<java.lang.String, java.util.List<net.minecraft.util.ResourceLocation>> locations;
+
+  protected java.util.Map<java.lang.String, java.util.Map<java.lang.String, java.lang.String>> cache;
+
+  public slimeknights.tconstruct.library.client.model.ModifierModelLoader();
+    Code:
+         0: aload_0
+         1: invokespecial #30                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #36                 // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+         8: putfield      #38                 // Field locations:Ljava/util/Map;
+        11: return
+
+  public static net.minecraft.util.ResourceLocation getLocationForToolModifiers(java.lang.String);
+    Code:
+         0: new           #45                 // class net/minecraft/util/ResourceLocation
+         3: dup
+         4: getstatic     #50                 // Field slimeknights/tconstruct/library/Util.RESOURCE:Ljava/lang/String;
+         7: new           #52                 // class java/lang/StringBuilder
+        10: dup
+        11: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+        14: ldc           #55                 // String modifiers/
+        16: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: aload_0
+        20: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        23: ldc           #16                 // String .mod
+        25: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        28: invokevirtual #63                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        31: invokespecial #66                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        34: areturn
+
+  public static net.minecraft.util.ResourceLocation getLocationForToolModifiers(java.lang.String, java.lang.String);
+    Code:
+         0: new           #45                 // class net/minecraft/util/ResourceLocation
+         3: dup
+         4: aload_0
+         5: new           #52                 // class java/lang/StringBuilder
+         8: dup
+         9: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+        12: ldc           #55                 // String modifiers/
+        14: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        17: aload_1
+        18: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        21: ldc           #16                 // String .mod
+        23: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: invokevirtual #63                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        29: invokespecial #66                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        32: areturn
+
+  public void registerModifierFile(java.lang.String, net.minecraft.util.ResourceLocation);
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field locations:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #75,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #77                 // class java/util/List
+        13: astore_3
+        14: aload_3
+        15: ifnonnull     34
+        18: invokestatic  #83                 // Method com/google/common/collect/Lists.newLinkedList:()Ljava/util/LinkedList;
+        21: astore_3
+        22: aload_0
+        23: getfield      #38                 // Field locations:Ljava/util/Map;
+        26: aload_1
+        27: aload_3
+        28: invokeinterface #87,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        33: pop
+        34: aload_3
+        35: aload_2
+        36: invokeinterface #91,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        41: pop
+        42: return
+
+  public boolean accepts(net.minecraft.util.ResourceLocation);
+    Code:
+         0: aload_1
+         1: invokevirtual #102                // Method net/minecraft/util/ResourceLocation.func_110623_a:()Ljava/lang/String;
+         4: ldc           #16                 // String .mod
+         6: invokevirtual #108                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+         9: ireturn
+
+  public net.minecraftforge.client.model.IModel loadModel(net.minecraft.util.ResourceLocation);
+    Code:
+         0: aload_1
+         1: invokevirtual #102                // Method net/minecraft/util/ResourceLocation.func_110623_a:()Ljava/lang/String;
+         4: invokestatic  #121                // Method org/apache/commons/io/FilenameUtils.getBaseName:(Ljava/lang/String;)Ljava/lang/String;
+         7: astore_2
+         8: aload_2
+         9: getstatic     #127                // Field java/util/Locale.US:Ljava/util/Locale;
+        12: invokevirtual #131                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+        15: astore_2
+        16: aload_0
+        17: getfield      #133                // Field cache:Ljava/util/Map;
+        20: ifnonnull     38
+        23: aload_0
+        24: new           #135                // class gnu/trove/map/hash/THashMap
+        27: dup
+        28: invokespecial #136                // Method gnu/trove/map/hash/THashMap."<init>":()V
+        31: putfield      #133                // Field cache:Ljava/util/Map;
+        34: aload_0
+        35: invokespecial #139                // Method loadFilesIntoCache:()V
+        38: aload_1
+        39: invokevirtual #102                // Method net/minecraft/util/ResourceLocation.func_110623_a:()Ljava/lang/String;
+        42: bipush        17
+        44: invokevirtual #143                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        47: astore_3
+        48: new           #45                 // class net/minecraft/util/ResourceLocation
+        51: dup
+        52: aload_1
+        53: invokevirtual #146                // Method net/minecraft/util/ResourceLocation.func_110624_b:()Ljava/lang/String;
+        56: new           #52                 // class java/lang/StringBuilder
+        59: dup
+        60: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+        63: ldc           #148                // String models/item/
+        65: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        68: aload_3
+        69: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        72: invokevirtual #63                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        75: invokespecial #66                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        78: astore        4
+        80: aload         4
+        82: invokestatic  #154                // Method slimeknights/tconstruct/library/client/model/ModelHelper.loadTexturesFromJson:(Lnet/minecraft/util/ResourceLocation;)Ljava/util/Map;
+        85: astore        5
+        87: aload_0
+        88: getfield      #133                // Field cache:Ljava/util/Map;
+        91: aload_2
+        92: invokeinterface #157,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        97: ifne          118
+       100: aload_0
+       101: getfield      #133                // Field cache:Ljava/util/Map;
+       104: aload_2
+       105: new           #135                // class gnu/trove/map/hash/THashMap
+       108: dup
+       109: invokespecial #136                // Method gnu/trove/map/hash/THashMap."<init>":()V
+       112: invokeinterface #87,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       117: pop
+       118: aload_0
+       119: getfield      #133                // Field cache:Ljava/util/Map;
+       122: aload_2
+       123: invokeinterface #75,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       128: checkcast     #11                 // class java/util/Map
+       131: astore        6
+       133: aload         5
+       135: invokeinterface #161,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       140: invokeinterface #167,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       145: astore        7
+       147: aload         7
+       149: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       154: ifeq          214
+       157: aload         7
+       159: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       164: checkcast     #9                  // class java/util/Map$Entry
+       167: astore        8
+       169: aload         8
+       171: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       176: checkcast     #104                // class java/lang/String
+       179: getstatic     #127                // Field java/util/Locale.US:Ljava/util/Locale;
+       182: invokevirtual #131                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+       185: astore        9
+       187: aload         8
+       189: invokeinterface #183,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       194: checkcast     #104                // class java/lang/String
+       197: astore        10
+       199: aload         6
+       201: aload         9
+       203: aload         10
+       205: invokeinterface #87,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       210: pop
+       211: goto          147
+       214: goto          290
+       217: astore        5
+       219: getstatic     #185                // Field log:Lorg/apache/logging/log4j/Logger;
+       222: new           #52                 // class java/lang/StringBuilder
+       225: dup
+       226: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+       229: ldc           #187                // String No tool modifier model found at
+       231: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       234: aload         4
+       236: invokevirtual #190                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       239: ldc           #192                // String , skipping
+       241: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       244: invokevirtual #63                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       247: invokeinterface #198,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+       252: goto          290
+       255: astore        5
+       257: getstatic     #185                // Field log:Lorg/apache/logging/log4j/Logger;
+       260: new           #52                 // class java/lang/StringBuilder
+       263: dup
+       264: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+       267: ldc           #200                // String Cannot load tool modifier-model for
+       269: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       272: aload         4
+       274: invokevirtual #190                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       277: invokevirtual #63                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       280: aload         5
+       282: invokeinterface #204,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       287: aload         5
+       289: athrow
+       290: new           #206                // class slimeknights/tconstruct/library/client/model/ModifierModel
+       293: dup
+       294: invokespecial #207                // Method slimeknights/tconstruct/library/client/model/ModifierModel."<init>":()V
+       297: astore        5
+       299: aload_0
+       300: getfield      #133                // Field cache:Ljava/util/Map;
+       303: aload_2
+       304: invokeinterface #157,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       309: ifeq          440
+       312: aload_0
+       313: getfield      #133                // Field cache:Ljava/util/Map;
+       316: aload_2
+       317: invokeinterface #75,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       322: checkcast     #11                 // class java/util/Map
+       325: invokeinterface #161,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       330: invokeinterface #167,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       335: astore        6
+       337: aload         6
+       339: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       344: ifeq          437
+       347: aload         6
+       349: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       354: checkcast     #9                  // class java/util/Map$Entry
+       357: astore        7
+       359: aload         7
+       361: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       366: checkcast     #104                // class java/lang/String
+       369: invokestatic  #213                // Method slimeknights/tconstruct/library/TinkerRegistry.getModifier:(Ljava/lang/String;)Lslimeknights/tconstruct/library/modifiers/IModifier;
+       372: astore        8
+       374: aload         5
+       376: aload         7
+       378: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       383: checkcast     #104                // class java/lang/String
+       386: aload         7
+       388: invokeinterface #183,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       393: checkcast     #104                // class java/lang/String
+       396: invokevirtual #216                // Method slimeknights/tconstruct/library/client/model/ModifierModel.addModelForModifier:(Ljava/lang/String;Ljava/lang/String;)V
+       399: aload         8
+       401: ifnull        434
+       404: aload         8
+       406: invokeinterface #221,  1          // InterfaceMethod slimeknights/tconstruct/library/modifiers/IModifier.hasTexturePerMaterial:()Z
+       411: ifeq          434
+       414: new           #45                 // class net/minecraft/util/ResourceLocation
+       417: dup
+       418: aload         7
+       420: invokeinterface #183,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       425: checkcast     #104                // class java/lang/String
+       428: invokespecial #223                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       431: invokestatic  #229                // Method slimeknights/tconstruct/library/client/CustomTextureCreator.registerTexture:(Lnet/minecraft/util/ResourceLocation;)V
+       434: goto          337
+       437: goto          472
+       440: getstatic     #185                // Field log:Lorg/apache/logging/log4j/Logger;
+       443: new           #52                 // class java/lang/StringBuilder
+       446: dup
+       447: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+       450: ldc           #231                // String Tried to load modifier models for
+       452: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       455: aload_2
+       456: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       459: ldc           #233                // String but none were found
+       461: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       464: invokevirtual #63                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       467: invokeinterface #198,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+       472: aload         5
+       474: areturn
+      Exception table:
+         from    to  target type
+            80   214   217   Class java/io/IOException
+            80   214   255   Class com/google/gson/JsonParseException
+
+  public void func_110549_a(net.minecraft.client.resources.IResourceManager);
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #133                // Field cache:Ljava/util/Map;
+         5: return
+
+  private void loadFilesIntoCache();
+    Code:
+         0: aload_0
+         1: getfield      #133                // Field cache:Ljava/util/Map;
+         4: ldc           #19                 // String default
+         6: new           #135                // class gnu/trove/map/hash/THashMap
+         9: dup
+        10: invokespecial #136                // Method gnu/trove/map/hash/THashMap."<init>":()V
+        13: invokeinterface #87,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        18: pop
+        19: aload_0
+        20: getfield      #38                 // Field locations:Ljava/util/Map;
+        23: invokeinterface #161,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        28: invokeinterface #167,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        33: astore_1
+        34: aload_1
+        35: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        40: ifeq          386
+        43: aload_1
+        44: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        49: checkcast     #9                  // class java/util/Map$Entry
+        52: astore_2
+        53: aload_2
+        54: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        59: checkcast     #104                // class java/lang/String
+        62: astore_3
+        63: aload_2
+        64: invokeinterface #183,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        69: checkcast     #77                 // class java/util/List
+        72: astore        4
+        74: aload         4
+        76: invokeinterface #256,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        81: astore        5
+        83: aload         5
+        85: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        90: ifeq          338
+        93: aload         5
+        95: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       100: checkcast     #45                 // class net/minecraft/util/ResourceLocation
+       103: astore        6
+       105: aload         6
+       107: invokestatic  #154                // Method slimeknights/tconstruct/library/client/model/ModelHelper.loadTexturesFromJson:(Lnet/minecraft/util/ResourceLocation;)Ljava/util/Map;
+       110: astore        7
+       112: aload         7
+       114: invokeinterface #161,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       119: invokeinterface #167,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       124: astore        8
+       126: aload         8
+       128: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       133: ifeq          260
+       136: aload         8
+       138: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       143: checkcast     #9                  // class java/util/Map$Entry
+       146: astore        9
+       148: aload         9
+       150: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       155: checkcast     #104                // class java/lang/String
+       158: getstatic     #127                // Field java/util/Locale.US:Ljava/util/Locale;
+       161: invokevirtual #131                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+       164: astore        10
+       166: aload         9
+       168: invokeinterface #183,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       173: checkcast     #104                // class java/lang/String
+       176: astore        11
+       178: aload_0
+       179: getfield      #133                // Field cache:Ljava/util/Map;
+       182: aload         10
+       184: invokeinterface #157,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       189: ifne          211
+       192: aload_0
+       193: getfield      #133                // Field cache:Ljava/util/Map;
+       196: aload         10
+       198: new           #135                // class gnu/trove/map/hash/THashMap
+       201: dup
+       202: invokespecial #136                // Method gnu/trove/map/hash/THashMap."<init>":()V
+       205: invokeinterface #87,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       210: pop
+       211: aload_0
+       212: getfield      #133                // Field cache:Ljava/util/Map;
+       215: aload         10
+       217: invokeinterface #75,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       222: checkcast     #11                 // class java/util/Map
+       225: aload_3
+       226: invokeinterface #157,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       231: ifne          257
+       234: aload_0
+       235: getfield      #133                // Field cache:Ljava/util/Map;
+       238: aload         10
+       240: invokeinterface #75,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       245: checkcast     #11                 // class java/util/Map
+       248: aload_3
+       249: aload         11
+       251: invokeinterface #87,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       256: pop
+       257: goto          126
+       260: goto          335
+       263: astore        7
+       265: getstatic     #185                // Field log:Lorg/apache/logging/log4j/Logger;
+       268: new           #52                 // class java/lang/StringBuilder
+       271: dup
+       272: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+       275: ldc_w         #258                // String Cannot load modifier-model
+       278: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       281: aload         6
+       283: invokevirtual #190                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       286: invokevirtual #63                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       289: aload         7
+       291: invokeinterface #204,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       296: goto          335
+       299: astore        7
+       301: getstatic     #185                // Field log:Lorg/apache/logging/log4j/Logger;
+       304: new           #52                 // class java/lang/StringBuilder
+       307: dup
+       308: invokespecial #53                 // Method java/lang/StringBuilder."<init>":()V
+       311: ldc_w         #258                // String Cannot load modifier-model
+       314: invokevirtual #59                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       317: aload         6
+       319: invokevirtual #190                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       322: invokevirtual #63                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       325: aload         7
+       327: invokeinterface #204,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       332: aload         7
+       334: athrow
+       335: goto          83
+       338: aload_0
+       339: getfield      #133                // Field cache:Ljava/util/Map;
+       342: ldc           #19                 // String default
+       344: invokeinterface #75,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       349: checkcast     #11                 // class java/util/Map
+       352: aload_3
+       353: invokeinterface #157,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       358: ifne          383
+       361: getstatic     #185                // Field log:Lorg/apache/logging/log4j/Logger;
+       364: ldc_w         #260                // String %s Modifiers model does not contain a default-entry
+       367: iconst_1
+       368: anewarray     #4                  // class java/lang/Object
+       371: dup
+       372: iconst_0
+       373: aload_3
+       374: aastore
+       375: invokestatic  #264                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       378: invokeinterface #198,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+       383: goto          34
+       386: aload_0
+       387: getfield      #133                // Field cache:Ljava/util/Map;
+       390: ldc           #19                 // String default
+       392: invokeinterface #75,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       397: checkcast     #11                 // class java/util/Map
+       400: astore_1
+       401: aload_0
+       402: getfield      #133                // Field cache:Ljava/util/Map;
+       405: invokeinterface #161,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       410: invokeinterface #167,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       415: astore_2
+       416: aload_2
+       417: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       422: ifeq          550
+       425: aload_2
+       426: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       431: checkcast     #9                  // class java/util/Map$Entry
+       434: astore_3
+       435: aload_3
+       436: invokeinterface #183,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       441: checkcast     #11                 // class java/util/Map
+       444: astore        4
+       446: aload_1
+       447: invokeinterface #161,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       452: invokeinterface #167,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       457: astore        5
+       459: aload         5
+       461: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       466: ifeq          547
+       469: aload         5
+       471: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       476: checkcast     #9                  // class java/util/Map$Entry
+       479: astore        6
+       481: aload         4
+       483: aload         6
+       485: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       490: invokeinterface #157,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       495: ifne          544
+       498: getstatic     #185                // Field log:Lorg/apache/logging/log4j/Logger;
+       501: ldc_w         #266                // String Filling in default for modifier {} on tool {}
+       504: aload         6
+       506: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       511: aload_3
+       512: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       517: invokeinterface #269,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       522: aload         4
+       524: aload         6
+       526: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       531: aload         6
+       533: invokeinterface #183,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       538: invokeinterface #87,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       543: pop
+       544: goto          459
+       547: goto          416
+       550: return
+      Exception table:
+         from    to  target type
+           105   260   263   Class java/io/IOException
+           105   260   299   Class com/google/gson/JsonParseException
+
+  static {};
+    Code:
+         0: ldc_w         #282                // String modifier
+         3: invokestatic  #286                // Method slimeknights/tconstruct/library/Util.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         6: putstatic     #185                // Field log:Lorg/apache/logging/log4j/Logger;
+         9: return
+}

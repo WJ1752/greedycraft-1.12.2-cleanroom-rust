@@ -1,0 +1,388 @@
+Compiled from "ClientProxy.java"
+public class com.tmtravlr.additions.ClientProxy extends com.tmtravlr.additions.CommonProxy {
+  private static final net.minecraft.client.Minecraft MC;
+
+  private java.util.List<net.minecraft.client.resources.IResourcePack> defaultResourcePacks;
+
+  public com.tmtravlr.additions.ClientProxy();
+    Code:
+         0: aload_0
+         1: invokespecial #28                 // Method com/tmtravlr/additions/CommonProxy."<init>":()V
+         4: aload_0
+         5: aconst_null
+         6: putfield      #30                 // Field defaultResourcePacks:Ljava/util/List;
+         9: return
+
+  public void registerGuiFactories();
+    Code:
+         0: invokestatic  #37                 // Method com/tmtravlr/additions/gui/registration/GuiFactoryRegistration.registerGuiFactories:()V
+         3: return
+
+  public void registerEntityRenderers();
+    Code:
+         0: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #46                 // Method net/minecraft/client/Minecraft.func_175598_ae:()Lnet/minecraft/client/renderer/entity/RenderManager;
+         6: getfield      #52                 // Field net/minecraft/client/renderer/entity/RenderManager.field_78729_o:Ljava/util/Map;
+         9: ldc           #54                 // class com/tmtravlr/additions/addon/entities/EntityAddedProjectile
+        11: new           #56                 // class com/tmtravlr/additions/addon/entities/renderers/RenderAddedProjectile
+        14: dup
+        15: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        18: invokevirtual #46                 // Method net/minecraft/client/Minecraft.func_175598_ae:()Lnet/minecraft/client/renderer/entity/RenderManager;
+        21: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        24: invokevirtual #60                 // Method net/minecraft/client/Minecraft.func_175599_af:()Lnet/minecraft/client/renderer/RenderItem;
+        27: invokespecial #63                 // Method com/tmtravlr/additions/addon/entities/renderers/RenderAddedProjectile."<init>":(Lnet/minecraft/client/renderer/entity/RenderManager;Lnet/minecraft/client/renderer/RenderItem;)V
+        30: invokeinterface #69,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        35: pop
+        36: return
+
+  public void registerBlockRenderWithDamage(net.minecraft.block.Block, int, java.lang.String);
+    Code:
+         0: aload_1
+         1: invokestatic  #77                 // Method net/minecraft/item/Item.func_150898_a:(Lnet/minecraft/block/Block;)Lnet/minecraft/item/Item;
+         4: astore        4
+         6: aload         4
+         8: ifnull        19
+        11: aload_0
+        12: aload         4
+        14: iload_2
+        15: aload_3
+        16: invokevirtual #81                 // Method registerItemRenderWithDamage:(Lnet/minecraft/item/Item;ILjava/lang/String;)V
+        19: return
+
+  public void registerItemRenderWithDamage(net.minecraft.item.Item, int, java.lang.String);
+    Code:
+         0: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #60                 // Method net/minecraft/client/Minecraft.func_175599_af:()Lnet/minecraft/client/renderer/RenderItem;
+         6: invokevirtual #95                 // Method net/minecraft/client/renderer/RenderItem.func_175037_a:()Lnet/minecraft/client/renderer/ItemModelMesher;
+         9: aload_1
+        10: iload_2
+        11: new           #97                 // class net/minecraft/client/renderer/block/model/ModelResourceLocation
+        14: dup
+        15: new           #99                 // class net/minecraft/util/ResourceLocation
+        18: dup
+        19: ldc           #101                // String additions
+        21: aload_3
+        22: invokespecial #104                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        25: ldc           #106                // String inventory
+        27: invokespecial #109                // Method net/minecraft/client/renderer/block/model/ModelResourceLocation."<init>":(Lnet/minecraft/util/ResourceLocation;Ljava/lang/String;)V
+        30: invokevirtual #115                // Method net/minecraft/client/renderer/ItemModelMesher.func_178086_a:(Lnet/minecraft/item/Item;ILnet/minecraft/client/renderer/block/model/ModelResourceLocation;)V
+        33: return
+
+  public void registerBlockRender(net.minecraft.block.Block);
+    Code:
+         0: aload_1
+         1: invokestatic  #77                 // Method net/minecraft/item/Item.func_150898_a:(Lnet/minecraft/block/Block;)Lnet/minecraft/item/Item;
+         4: astore_2
+         5: aload_2
+         6: ifnull        17
+         9: aload_0
+        10: aload_1
+        11: invokestatic  #77                 // Method net/minecraft/item/Item.func_150898_a:(Lnet/minecraft/block/Block;)Lnet/minecraft/item/Item;
+        14: invokevirtual #121                // Method registerItemRender:(Lnet/minecraft/item/Item;)V
+        17: return
+
+  public void registerItemRender(net.minecraft.item.Item);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #125                // Method net/minecraft/item/Item.func_77658_a:()Ljava/lang/String;
+         5: invokespecial #129                // Method getItemName:(Ljava/lang/String;)Ljava/lang/String;
+         8: astore_2
+         9: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        12: invokevirtual #60                 // Method net/minecraft/client/Minecraft.func_175599_af:()Lnet/minecraft/client/renderer/RenderItem;
+        15: invokevirtual #95                 // Method net/minecraft/client/renderer/RenderItem.func_175037_a:()Lnet/minecraft/client/renderer/ItemModelMesher;
+        18: aload_1
+        19: iconst_0
+        20: new           #97                 // class net/minecraft/client/renderer/block/model/ModelResourceLocation
+        23: dup
+        24: new           #99                 // class net/minecraft/util/ResourceLocation
+        27: dup
+        28: ldc           #101                // String additions
+        30: aload_2
+        31: invokespecial #104                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        34: ldc           #106                // String inventory
+        36: invokespecial #109                // Method net/minecraft/client/renderer/block/model/ModelResourceLocation."<init>":(Lnet/minecraft/util/ResourceLocation;Ljava/lang/String;)V
+        39: invokevirtual #115                // Method net/minecraft/client/renderer/ItemModelMesher.func_178086_a:(Lnet/minecraft/item/Item;ILnet/minecraft/client/renderer/block/model/ModelResourceLocation;)V
+        42: return
+
+  public void registerItemRenderDefinition(net.minecraft.item.Item);
+    Code:
+         0: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #60                 // Method net/minecraft/client/Minecraft.func_175599_af:()Lnet/minecraft/client/renderer/RenderItem;
+         6: invokevirtual #95                 // Method net/minecraft/client/renderer/RenderItem.func_175037_a:()Lnet/minecraft/client/renderer/ItemModelMesher;
+         9: aload_1
+        10: new           #9                  // class com/tmtravlr/additions/ClientProxy$1
+        13: dup
+        14: aload_0
+        15: invokespecial #134                // Method com/tmtravlr/additions/ClientProxy$1."<init>":(Lcom/tmtravlr/additions/ClientProxy;)V
+        18: invokevirtual #138                // Method net/minecraft/client/renderer/ItemModelMesher.func_178080_a:(Lnet/minecraft/item/Item;Lnet/minecraft/client/renderer/ItemMeshDefinition;)V
+        21: return
+
+  public void registerVariants(net.minecraft.item.Item, net.minecraft.util.ResourceLocation...);
+    Code:
+         0: aload_1
+         1: aload_2
+         2: invokestatic  #145                // Method net/minecraft/client/renderer/block/model/ModelBakery.registerItemVariants:(Lnet/minecraft/item/Item;[Lnet/minecraft/util/ResourceLocation;)V
+         5: return
+
+  public void registerItemColors(net.minecraft.item.Item[]);
+    Code:
+         0: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #153                // Method net/minecraft/client/Minecraft.getItemColors:()Lnet/minecraft/client/renderer/color/ItemColors;
+         6: new           #7                  // class com/tmtravlr/additions/ClientProxy$2
+         9: dup
+        10: aload_0
+        11: invokespecial #154                // Method com/tmtravlr/additions/ClientProxy$2."<init>":(Lcom/tmtravlr/additions/ClientProxy;)V
+        14: aload_1
+        15: invokevirtual #160                // Method net/minecraft/client/renderer/color/ItemColors.func_186730_a:(Lnet/minecraft/client/renderer/color/IItemColor;[Lnet/minecraft/item/Item;)V
+        18: return
+
+  public void ignoreLiquidLevel(com.tmtravlr.additions.addon.blocks.IBlockAdded);
+    Code:
+         0: aload_1
+         1: invokeinterface #170,  1          // InterfaceMethod com/tmtravlr/additions/addon/blocks/IBlockAdded.getAsBlock:()Lnet/minecraft/block/Block;
+         6: new           #11                 // class net/minecraft/client/renderer/block/statemap/StateMap$Builder
+         9: dup
+        10: invokespecial #171                // Method net/minecraft/client/renderer/block/statemap/StateMap$Builder."<init>":()V
+        13: iconst_1
+        14: anewarray     #173                // class net/minecraft/block/properties/IProperty
+        17: dup
+        18: iconst_0
+        19: getstatic     #179                // Field net/minecraft/block/BlockLiquid.field_176367_b:Lnet/minecraft/block/properties/PropertyInteger;
+        22: aastore
+        23: invokevirtual #183                // Method net/minecraft/client/renderer/block/statemap/StateMap$Builder.func_178442_a:([Lnet/minecraft/block/properties/IProperty;)Lnet/minecraft/client/renderer/block/statemap/StateMap$Builder;
+        26: invokevirtual #187                // Method net/minecraft/client/renderer/block/statemap/StateMap$Builder.func_178441_a:()Lnet/minecraft/client/renderer/block/statemap/StateMap;
+        29: invokestatic  #193                // Method net/minecraftforge/client/model/ModelLoader.setCustomStateMapper:(Lnet/minecraft/block/Block;Lnet/minecraft/client/renderer/block/statemap/IStateMapper;)V
+        32: return
+
+  public void registerAsResourcePack(java.io.File);
+    Code:
+         0: aload_0
+         1: getfield      #30                 // Field defaultResourcePacks:Ljava/util/List;
+         4: ifnonnull     11
+         7: aload_0
+         8: invokespecial #199                // Method getDefaultResourcePacks:()V
+        11: aload_0
+        12: getfield      #30                 // Field defaultResourcePacks:Ljava/util/List;
+        15: aload_1
+        16: invokevirtual #205                // Method java/io/File.isDirectory:()Z
+        19: ifeq          33
+        22: new           #207                // class net/minecraft/client/resources/FolderResourcePack
+        25: dup
+        26: aload_1
+        27: invokespecial #209                // Method net/minecraft/client/resources/FolderResourcePack."<init>":(Ljava/io/File;)V
+        30: goto          41
+        33: new           #213                // class net/minecraft/client/resources/FileResourcePack
+        36: dup
+        37: aload_1
+        38: invokespecial #214                // Method net/minecraft/client/resources/FileResourcePack."<init>":(Ljava/io/File;)V
+        41: invokeinterface #220,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        46: pop
+        47: return
+
+  public void unRegisterResourcePack(java.io.File);
+    Code:
+         0: aload_0
+         1: getfield      #30                 // Field defaultResourcePacks:Ljava/util/List;
+         4: ifnull        97
+         7: aload_0
+         8: getfield      #30                 // Field defaultResourcePacks:Ljava/util/List;
+        11: invokeinterface #227,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        16: astore_2
+        17: aload_2
+        18: invokeinterface #232,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        23: ifeq          97
+        26: aload_2
+        27: invokeinterface #236,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        32: checkcast     #216                // class net/minecraft/client/resources/IResourcePack
+        35: astore_3
+        36: aload_3
+        37: instanceof    #238                // class net/minecraft/client/resources/AbstractResourcePack
+        40: ifeq          94
+        43: ldc           #238                // class net/minecraft/client/resources/AbstractResourcePack
+        45: aload_3
+        46: checkcast     #238                // class net/minecraft/client/resources/AbstractResourcePack
+        49: iconst_2
+        50: anewarray     #240                // class java/lang/String
+        53: dup
+        54: iconst_0
+        55: ldc           #242                // String field_110597_b
+        57: aastore
+        58: dup
+        59: iconst_1
+        60: ldc           #244                // String resourcePackFile
+        62: aastore
+        63: invokestatic  #250                // Method net/minecraftforge/fml/common/ObfuscationReflectionHelper.getPrivateValue:(Ljava/lang/Class;Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/Object;
+        66: checkcast     #201                // class java/io/File
+        69: astore        4
+        71: aload         4
+        73: ifnull        94
+        76: aload         4
+        78: aload_1
+        79: invokevirtual #253                // Method java/io/File.equals:(Ljava/lang/Object;)Z
+        82: ifeq          94
+        85: aload_2
+        86: invokeinterface #256,  1          // InterfaceMethod java/util/Iterator.remove:()V
+        91: goto          97
+        94: goto          17
+        97: return
+
+  public void refreshResources();
+    Code:
+         0: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #266                // Method net/minecraft/client/Minecraft.func_110436_a:()V
+         6: return
+
+  private void getDefaultResourcePacks();
+    Code:
+         0: aload_0
+         1: ldc_w         #270                // class net/minecraftforge/fml/client/FMLClientHandler
+         4: invokestatic  #274                // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+         7: iconst_1
+         8: anewarray     #240                // class java/lang/String
+        11: dup
+        12: iconst_0
+        13: ldc_w         #276                // String resourcePackList
+        16: aastore
+        17: invokestatic  #250                // Method net/minecraftforge/fml/common/ObfuscationReflectionHelper.getPrivateValue:(Ljava/lang/Class;Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/Object;
+        20: checkcast     #211                // class java/util/List
+        23: putfield      #30                 // Field defaultResourcePacks:Ljava/util/List;
+        26: goto          52
+        29: astore_1
+        30: getstatic     #282                // Field com/tmtravlr/additions/AdditionsMod.logger:Lorg/apache/logging/log4j/Logger;
+        33: ldc_w         #284                // String Caught exception while trying to load resource pack list. =( The addon resource packs aren\'t going to load!
+        36: invokeinterface #290,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        41: aload_0
+        42: new           #292                // class java/util/ArrayList
+        45: dup
+        46: invokespecial #293                // Method java/util/ArrayList."<init>":()V
+        49: putfield      #30                 // Field defaultResourcePacks:Ljava/util/List;
+        52: return
+      Exception table:
+         from    to  target type
+             0    26    29   Class java/lang/Exception
+
+  private java.lang.String getItemName(java.lang.String);
+    Code:
+         0: aload_1
+         1: aload_1
+         2: ldc_w         #297                // String .
+         5: invokevirtual #301                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+         8: iconst_1
+         9: iadd
+        10: invokevirtual #305                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        13: areturn
+
+  public void checkForShieldBash();
+    Code:
+         0: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+         3: getfield      #311                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+         6: getfield      #317                // Field net/minecraft/client/settings/GameSettings.field_74312_F:Lnet/minecraft/client/settings/KeyBinding;
+         9: invokevirtual #322                // Method net/minecraft/client/settings/KeyBinding.func_151470_d:()Z
+        12: ifeq          207
+        15: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        18: getfield      #326                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+        21: ifnull        207
+        24: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        27: getfield      #326                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+        30: invokevirtual #331                // Method net/minecraft/client/entity/EntityPlayerSP.func_175149_v:()Z
+        33: ifne          207
+        36: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        39: getfield      #326                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+        42: invokestatic  #337                // Method com/tmtravlr/additions/addon/items/ItemAddedShield.canEntityBashAttack:(Lnet/minecraft/entity/EntityLivingBase;)Z
+        45: ifeq          207
+        48: aconst_null
+        49: astore_1
+        50: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        53: getfield      #341                // Field net/minecraft/client/Minecraft.field_71476_x:Lnet/minecraft/util/math/RayTraceResult;
+        56: ifnull        84
+        59: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        62: getfield      #341                // Field net/minecraft/client/Minecraft.field_71476_x:Lnet/minecraft/util/math/RayTraceResult;
+        65: getfield      #345                // Field net/minecraft/util/math/RayTraceResult.field_72313_a:Lnet/minecraft/util/math/RayTraceResult$Type;
+        68: getstatic     #348                // Field net/minecraft/util/math/RayTraceResult$Type.ENTITY:Lnet/minecraft/util/math/RayTraceResult$Type;
+        71: if_acmpne     84
+        74: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        77: getfield      #341                // Field net/minecraft/client/Minecraft.field_71476_x:Lnet/minecraft/util/math/RayTraceResult;
+        80: getfield      #352                // Field net/minecraft/util/math/RayTraceResult.field_72308_g:Lnet/minecraft/entity/Entity;
+        83: astore_1
+        84: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        87: getfield      #326                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+        90: aload_1
+        91: invokestatic  #358                // Method com/tmtravlr/additions/addon/items/ItemAddedShield.doBashAttack:(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/entity/Entity;)V
+        94: getstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+        97: getfield      #326                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+       100: invokevirtual #362                // Method net/minecraft/client/entity/EntityPlayerSP.func_110124_au:()Ljava/util/UUID;
+       103: astore_2
+       104: aload_1
+       105: ifnull        115
+       108: aload_1
+       109: invokevirtual #363                // Method net/minecraft/entity/Entity.func_110124_au:()Ljava/util/UUID;
+       112: goto          116
+       115: aconst_null
+       116: astore_3
+       117: new           #367                // class net/minecraft/network/PacketBuffer
+       120: dup
+       121: invokestatic  #373                // Method io/netty/buffer/Unpooled.buffer:()Lio/netty/buffer/ByteBuf;
+       124: invokespecial #376                // Method net/minecraft/network/PacketBuffer."<init>":(Lio/netty/buffer/ByteBuf;)V
+       127: astore        4
+       129: aload         4
+       131: iconst_0
+       132: invokevirtual #380                // Method net/minecraft/network/PacketBuffer.writeInt:(I)Lio/netty/buffer/ByteBuf;
+       135: pop
+       136: aload         4
+       138: aload_2
+       139: invokevirtual #384                // Method java/util/UUID.getMostSignificantBits:()J
+       142: invokevirtual #388                // Method net/minecraft/network/PacketBuffer.writeLong:(J)Lio/netty/buffer/ByteBuf;
+       145: pop
+       146: aload         4
+       148: aload_2
+       149: invokevirtual #391                // Method java/util/UUID.getLeastSignificantBits:()J
+       152: invokevirtual #388                // Method net/minecraft/network/PacketBuffer.writeLong:(J)Lio/netty/buffer/ByteBuf;
+       155: pop
+       156: aload         4
+       158: aload_3
+       159: ifnonnull     166
+       162: lconst_0
+       163: goto          170
+       166: aload_3
+       167: invokevirtual #384                // Method java/util/UUID.getMostSignificantBits:()J
+       170: invokevirtual #388                // Method net/minecraft/network/PacketBuffer.writeLong:(J)Lio/netty/buffer/ByteBuf;
+       173: pop
+       174: aload         4
+       176: aload_3
+       177: ifnonnull     184
+       180: lconst_0
+       181: goto          188
+       184: aload_3
+       185: invokevirtual #391                // Method java/util/UUID.getLeastSignificantBits:()J
+       188: invokevirtual #388                // Method net/minecraft/network/PacketBuffer.writeLong:(J)Lio/netty/buffer/ByteBuf;
+       191: pop
+       192: getstatic     #395                // Field com/tmtravlr/additions/AdditionsMod.networkWrapper:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+       195: new           #397                // class com/tmtravlr/additions/network/CToSMessage
+       198: dup
+       199: aload         4
+       201: invokespecial #398                // Method com/tmtravlr/additions/network/CToSMessage."<init>":(Lio/netty/buffer/ByteBuf;)V
+       204: invokevirtual #404                // Method net/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper.sendToServer:(Lnet/minecraftforge/fml/common/network/simpleimpl/IMessage;)V
+       207: return
+
+  public java.lang.RuntimeException createLoadingException(java.lang.String);
+    Code:
+         0: new           #414                // class com/tmtravlr/additions/util/client/AddonLoadingException
+         3: dup
+         4: aload_1
+         5: invokespecial #416                // Method com/tmtravlr/additions/util/client/AddonLoadingException."<init>":(Ljava/lang/String;)V
+         8: areturn
+
+  static java.lang.String access$000(com.tmtravlr.additions.ClientProxy, java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #129                // Method getItemName:(Ljava/lang/String;)Ljava/lang/String;
+         5: areturn
+
+  static {};
+    Code:
+         0: invokestatic  #426                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: putstatic     #40                 // Field MC:Lnet/minecraft/client/Minecraft;
+         6: return
+}

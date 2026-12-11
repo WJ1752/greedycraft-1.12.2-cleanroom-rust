@@ -1,0 +1,26 @@
+Compiled from "ClientProxy.java"
+public class xyz.phanta.fluiddrawers.client.ClientProxy extends xyz.phanta.fluiddrawers.CommonProxy {
+  public xyz.phanta.fluiddrawers.client.ClientProxy();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #14                 // Method xyz/phanta/fluiddrawers/CommonProxy."<init>":()V
+         4: new           #7                  // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel$Loader
+         7: dup
+         8: invokespecial #15                 // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$Loader."<init>":()V
+        11: invokestatic  #21                 // Method net/minecraftforge/client/model/ModelLoaderRegistry.registerLoader:(Lnet/minecraftforge/client/model/ICustomModelLoader;)V
+        14: return
+
+  public void onPreInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #27                 // Method xyz/phanta/fluiddrawers/CommonProxy.onPreInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+         5: getstatic     #33                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         8: new           #35                 // class xyz/phanta/fluiddrawers/client/handler/ConfigGuiHandler
+        11: dup
+        12: invokespecial #36                 // Method xyz/phanta/fluiddrawers/client/handler/ConfigGuiHandler."<init>":()V
+        15: invokevirtual #42                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        18: return
+}

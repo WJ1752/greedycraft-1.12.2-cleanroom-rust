@@ -1,0 +1,72 @@
+Compiled from "NSSFluid.java"
+public class moze_intel.projecte.emc.json.NSSFluid implements moze_intel.projecte.emc.json.NormalizedSimpleStack {
+  public final java.lang.String name;
+
+  private moze_intel.projecte.emc.json.NSSFluid(net.minecraftforge.fluids.Fluid);
+    Code:
+       0: aload_0
+       1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: invokevirtual #20                 // Method net/minecraftforge/fluids/Fluid.getName:()Ljava/lang/String;
+       9: putfield      #22                 // Field name:Ljava/lang/String;
+      12: return
+
+  public static moze_intel.projecte.emc.json.NormalizedSimpleStack create(net.minecraftforge.fluids.Fluid);
+    Code:
+       0: new           #2                  // class moze_intel/projecte/emc/json/NSSFluid
+       3: dup
+       4: aload_0
+       5: invokespecial #31                 // Method "<init>":(Lnet/minecraftforge/fluids/Fluid;)V
+       8: areturn
+
+  public boolean equals(java.lang.Object);
+    Code:
+       0: aload_1
+       1: instanceof    #2                  // class moze_intel/projecte/emc/json/NSSFluid
+       4: ifeq          28
+       7: aload_0
+       8: getfield      #22                 // Field name:Ljava/lang/String;
+      11: aload_1
+      12: checkcast     #2                  // class moze_intel/projecte/emc/json/NSSFluid
+      15: getfield      #22                 // Field name:Ljava/lang/String;
+      18: invokevirtual #38                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      21: ifeq          28
+      24: iconst_1
+      25: goto          29
+      28: iconst_0
+      29: ireturn
+
+  public java.lang.String json();
+    Code:
+       0: new           #43                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+       7: ldc           #46                 // String FLUID|
+       9: invokevirtual #50                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      12: aload_0
+      13: getfield      #22                 // Field name:Ljava/lang/String;
+      16: invokevirtual #50                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      19: invokevirtual #53                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      22: areturn
+
+  public int hashCode();
+    Code:
+       0: aload_0
+       1: getfield      #22                 // Field name:Ljava/lang/String;
+       4: invokevirtual #57                 // Method java/lang/String.hashCode:()I
+       7: ireturn
+
+  public java.lang.String toString();
+    Code:
+       0: new           #43                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+       7: ldc           #59                 // String Fluid:
+       9: invokevirtual #50                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      12: aload_0
+      13: getfield      #22                 // Field name:Ljava/lang/String;
+      16: invokevirtual #50                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      19: invokevirtual #53                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      22: areturn
+}

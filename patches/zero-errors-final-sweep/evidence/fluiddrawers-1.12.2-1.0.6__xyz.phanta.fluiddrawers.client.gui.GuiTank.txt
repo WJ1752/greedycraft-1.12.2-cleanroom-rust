@@ -1,0 +1,112 @@
+Compiled from "GuiTank.java"
+public class xyz.phanta.fluiddrawers.client.gui.GuiTank extends io.github.phantamanta44.libnine.client.gui.L9GuiContainer {
+  private static final net.minecraft.util.ResourceLocation BG;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  public xyz.phanta.fluiddrawers.client.gui.GuiTank(xyz.phanta.fluiddrawers.inventory.ContainerTank);
+    descriptor: (Lxyz/phanta/fluiddrawers/inventory/ContainerTank;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #11                 // Field BG:Lnet/minecraft/util/ResourceLocation;
+         5: sipush        176
+         8: sipush        199
+        11: invokespecial #14                 // Method io/github/phantamanta44/libnine/client/gui/L9GuiContainer."<init>":(Lio/github/phantamanta44/libnine/gui/L9Container;Lnet/minecraft/util/ResourceLocation;II)V
+        14: aload_0
+        15: new           #16                 // class io/github/phantamanta44/libnine/client/gui/component/impl/GuiComponentFluidTank
+        18: dup
+        19: bipush        80
+        21: bipush        36
+        23: bipush        16
+        25: bipush        16
+        27: new           #18                 // class xyz/phanta/fluiddrawers/util/DrawerTankWrapper
+        30: dup
+        31: aload_1
+        32: invokevirtual #24                 // Method xyz/phanta/fluiddrawers/inventory/ContainerTank.getFluidDrawer:()Lxyz/phanta/fluiddrawers/drawers/FluidDrawer;
+        35: invokespecial #27                 // Method xyz/phanta/fluiddrawers/util/DrawerTankWrapper."<init>":(Lxyz/phanta/fluiddrawers/drawers/FluidDrawer;)V
+        38: invokespecial #30                 // Method io/github/phantamanta44/libnine/client/gui/component/impl/GuiComponentFluidTank."<init>":(IIIILnet/minecraftforge/fluids/IFluidTank;)V
+        41: invokevirtual #34                 // Method addComponent:(Lio/github/phantamanta44/libnine/client/gui/component/GuiComponent;)V
+        44: return
+
+  public void drawBackground(float, int, int);
+    descriptor: (FII)V
+    Code:
+         0: aload_0
+         1: fload_1
+         2: iload_2
+         3: iload_3
+         4: invokespecial #42                 // Method io/github/phantamanta44/libnine/client/gui/L9GuiContainer.drawBackground:(FII)V
+         7: iconst_0
+         8: istore        4
+        10: iload         4
+        12: bipush        7
+        14: if_icmpge     84
+        17: aload_0
+        18: getfield      #46                 // Field field_147002_h:Lnet/minecraft/inventory/Container;
+        21: bipush        36
+        23: iload         4
+        25: iadd
+        26: invokevirtual #52                 // Method net/minecraft/inventory/Container.func_75139_a:(I)Lnet/minecraft/inventory/Slot;
+        29: astore        5
+        31: aload         5
+        33: aload_0
+        34: getfield      #56                 // Field field_146297_k:Lnet/minecraft/client/Minecraft;
+        37: getfield      #62                 // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+        40: invokevirtual #68                 // Method net/minecraft/inventory/Slot.func_82869_a:(Lnet/minecraft/entity/player/EntityPlayer;)Z
+        43: ifne          78
+        46: aload_0
+        47: aload_0
+        48: getfield      #72                 // Field field_147003_i:I
+        51: aload         5
+        53: getfield      #75                 // Field net/minecraft/inventory/Slot.field_75223_e:I
+        56: iadd
+        57: aload_0
+        58: getfield      #78                 // Field field_147009_r:I
+        61: aload         5
+        63: getfield      #81                 // Field net/minecraft/inventory/Slot.field_75221_f:I
+        66: iadd
+        67: sipush        176
+        70: iconst_0
+        71: bipush        16
+        73: bipush        16
+        75: invokevirtual #85                 // Method func_73729_b:(IIIIII)V
+        78: iinc          4, 1
+        81: goto          10
+        84: return
+
+  public void drawForeground(float, int, int);
+    descriptor: (FII)V
+    Code:
+         0: aload_0
+         1: fload_1
+         2: iload_2
+         3: iload_3
+         4: invokespecial #95                 // Method io/github/phantamanta44/libnine/client/gui/L9GuiContainer.drawForeground:(FII)V
+         7: aload_0
+         8: ldc           #97                 // String fluiddrawers.container.tank
+        10: iconst_0
+        11: anewarray     #99                 // class java/lang/Object
+        14: invokestatic  #105                // Method net/minecraft/client/resources/I18n.func_135052_a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        17: invokevirtual #109                // Method drawContainerName:(Ljava/lang/String;)V
+        20: aload_0
+        21: getfield      #113                // Field field_146289_q:Lnet/minecraft/client/gui/FontRenderer;
+        24: ldc           #115                // String storagedrawers.container.upgrades
+        26: iconst_0
+        27: anewarray     #99                 // class java/lang/Object
+        30: invokestatic  #105                // Method net/minecraft/client/resources/I18n.func_135052_a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        33: bipush        8
+        35: bipush        75
+        37: ldc           #116                // int 4210752
+        39: invokevirtual #122                // Method net/minecraft/client/gui/FontRenderer.func_78276_b:(Ljava/lang/String;III)I
+        42: pop
+        43: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: getstatic     #130                // Field xyz/phanta/fluiddrawers/FluidDrawersMod.INSTANCE:Lxyz/phanta/fluiddrawers/FluidDrawersMod;
+         3: ldc           #132                // String textures/gui/tank.png
+         5: invokevirtual #136                // Method xyz/phanta/fluiddrawers/FluidDrawersMod.newResourceLocation:(Ljava/lang/String;)Lnet/minecraft/util/ResourceLocation;
+         8: putstatic     #11                 // Field BG:Lnet/minecraft/util/ResourceLocation;
+        11: return
+}

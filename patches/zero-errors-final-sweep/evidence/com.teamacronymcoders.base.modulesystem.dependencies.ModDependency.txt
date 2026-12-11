@@ -1,0 +1,68 @@
+Compiled from "ModDependency.java"
+public class com.teamacronymcoders.base.modulesystem.dependencies.ModDependency implements com.teamacronymcoders.base.modulesystem.dependencies.IDependency {
+  private java.lang.String modid;
+    descriptor: Ljava/lang/String;
+
+  private boolean silent;
+    descriptor: Z
+
+  public com.teamacronymcoders.base.modulesystem.dependencies.ModDependency(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iconst_0
+         3: invokespecial #16                 // Method "<init>":(Ljava/lang/String;Z)V
+         6: return
+
+  public com.teamacronymcoders.base.modulesystem.dependencies.ModDependency(java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Z)V
+    Code:
+         0: aload_0
+         1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #23                 // Field modid:Ljava/lang/String;
+         9: aload_0
+        10: iload_2
+        11: putfield      #25                 // Field silent:Z
+        14: return
+
+  public boolean isSilent();
+    descriptor: ()Z
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field silent:Z
+         4: ireturn
+
+  public boolean isMet(com.teamacronymcoders.base.modulesystem.ModuleHandler);
+    descriptor: (Lcom/teamacronymcoders/base/modulesystem/ModuleHandler;)Z
+    Code:
+         0: aload_0
+         1: invokevirtual #33                 // Method getModid:()Ljava/lang/String;
+         4: invokestatic  #39                 // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+         7: ireturn
+
+  public java.lang.String notMetMessage();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: new           #44                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #45                 // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #47                 // String Mod with modid:
+         9: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: aload_0
+        13: invokevirtual #33                 // Method getModid:()Ljava/lang/String;
+        16: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: ldc           #53                 // String  was not found
+        21: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        24: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        27: areturn
+
+  public java.lang.String getModid();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #23                 // Field modid:Ljava/lang/String;
+         4: areturn
+}

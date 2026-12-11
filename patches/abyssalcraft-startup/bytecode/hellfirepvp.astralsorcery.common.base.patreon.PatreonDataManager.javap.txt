@@ -1,0 +1,209 @@
+Compiled from "PatreonDataManager.java"
+public class hellfirepvp.astralsorcery.common.base.patreon.PatreonDataManager {
+  private static final java.lang.String PATREON_EFFECT_URL;
+    descriptor: Ljava/lang/String;
+
+  private static final com.google.gson.Gson GSON;
+    descriptor: Lcom/google/gson/Gson;
+
+  public hellfirepvp.astralsorcery.common.base.patreon.PatreonDataManager();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #30                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void loadPatreonEffects();
+    descriptor: ()V
+    Code:
+         0: new           #35                 // class java/lang/Thread
+         3: dup
+         4: invokedynamic #51,  0             // InvokeDynamic #0:run:()Ljava/lang/Runnable;
+         9: invokespecial #54                 // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+        12: astore_0
+        13: aload_0
+        14: ldc           #56                 // String AstralSorcery Patreon Effect Loader
+        16: invokevirtual #60                 // Method java/lang/Thread.setName:(Ljava/lang/String;)V
+        19: aload_0
+        20: invokevirtual #63                 // Method java/lang/Thread.start:()V
+        23: return
+
+  private static void lambda$loadPatreonEffects$1();
+    descriptor: ()V
+    Code:
+         0: new           #73                 // class java/net/URL
+         3: dup
+         4: ldc           #24                 // String http://hellfiredev.net/patreon.json
+         6: invokespecial #75                 // Method java/net/URL."<init>":(Ljava/lang/String;)V
+         9: invokevirtual #79                 // Method java/net/URL.openConnection:()Ljava/net/URLConnection;
+        12: astore_0
+        13: goto          36
+        16: astore_1
+        17: getstatic     #85                 // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+        20: ldc           #87                 // String Failed to connect to patreon fileserver! Not loading patreon files...
+        22: invokeinterface #92,  2           // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+        27: aload_1
+        28: invokevirtual #95                 // Method java/io/IOException.printStackTrace:()V
+        31: iconst_1
+        32: putstatic     #99                 // Field hellfirepvp/astralsorcery/common/base/patreon/PatreonEffectHelper.loadingFinished:Z
+        35: return
+        36: new           #103                // class java/io/BufferedReader
+        39: dup
+        40: new           #105                // class java/io/InputStreamReader
+        43: dup
+        44: aload_0
+        45: invokevirtual #109                // Method java/net/URLConnection.getInputStream:()Ljava/io/InputStream;
+        48: invokespecial #112                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        51: invokespecial #115                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        54: astore_2
+        55: aconst_null
+        56: astore_3
+        57: getstatic     #117                // Field GSON:Lcom/google/gson/Gson;
+        60: aload_2
+        61: ldc           #14                 // class hellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectData
+        63: invokevirtual #123                // Method com/google/gson/Gson.fromJson:(Ljava/io/Reader;Ljava/lang/Class;)Ljava/lang/Object;
+        66: checkcast     #14                 // class hellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectData
+        69: astore_1
+        70: aload_2
+        71: ifnull        146
+        74: aload_3
+        75: ifnull        96
+        78: aload_2
+        79: invokevirtual #126                // Method java/io/BufferedReader.close:()V
+        82: goto          146
+        85: astore        4
+        87: aload_3
+        88: aload         4
+        90: invokevirtual #130                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+        93: goto          146
+        96: aload_2
+        97: invokevirtual #126                // Method java/io/BufferedReader.close:()V
+       100: goto          146
+       103: astore        4
+       105: aload         4
+       107: astore_3
+       108: aload         4
+       110: athrow
+       111: astore        5
+       113: aload_2
+       114: ifnull        143
+       117: aload_3
+       118: ifnull        139
+       121: aload_2
+       122: invokevirtual #126                // Method java/io/BufferedReader.close:()V
+       125: goto          143
+       128: astore        6
+       130: aload_3
+       131: aload         6
+       133: invokevirtual #130                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       136: goto          143
+       139: aload_2
+       140: invokevirtual #126                // Method java/io/BufferedReader.close:()V
+       143: aload         5
+       145: athrow
+       146: goto          169
+       149: astore_2
+       150: getstatic     #85                 // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+       153: ldc           #87                 // String Failed to connect to patreon fileserver! Not loading patreon files...
+       155: invokeinterface #92,  2           // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+       160: aload_2
+       161: invokevirtual #95                 // Method java/io/IOException.printStackTrace:()V
+       164: iconst_1
+       165: putstatic     #99                 // Field hellfirepvp/astralsorcery/common/base/patreon/PatreonEffectHelper.loadingFinished:Z
+       168: return
+       169: iconst_0
+       170: istore_2
+       171: aload_1
+       172: invokevirtual #134                // Method hellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectData.getEffectList:()Ljava/util/List;
+       175: invokeinterface #140,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       180: astore_3
+       181: aload_3
+       182: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       187: ifeq          293
+       190: aload_3
+       191: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       196: checkcast     #12                 // class hellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectData$EffectEntry
+       199: astore        4
+       201: aload         4
+       203: invokevirtual #154                // Method hellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectData$EffectEntry.getUuid:()Ljava/lang/String;
+       206: invokestatic  #160                // Method java/util/UUID.fromString:(Ljava/lang/String;)Ljava/util/UUID;
+       209: astore        5
+       211: aload         4
+       213: invokevirtual #163                // Method hellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectData$EffectEntry.getEffectClass:()Ljava/lang/String;
+       216: invokestatic  #169                // Method hellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectType.valueOf:(Ljava/lang/String;)Lhellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectType;
+       219: astore        6
+       221: goto          232
+       224: astore        7
+       226: iinc          2, 1
+       229: goto          181
+       232: aload         6
+       234: invokevirtual #173                // Method hellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectType.getProvider:()Lhellfirepvp/astralsorcery/common/base/patreon/data/EffectProvider;
+       237: aload         5
+       239: aload         4
+       241: invokevirtual #176                // Method hellfirepvp/astralsorcery/common/base/patreon/data/PatreonEffectData$EffectEntry.getParameters:()Ljava/util/List;
+       244: invokeinterface #182,  3          // InterfaceMethod hellfirepvp/astralsorcery/common/base/patreon/data/EffectProvider.buildEffect:(Ljava/util/UUID;Ljava/util/List;)Lhellfirepvp/astralsorcery/common/base/patreon/PatreonEffectHelper$PatreonEffect;
+       249: astore        7
+       251: aload         7
+       253: invokevirtual #185                // Method hellfirepvp/astralsorcery/common/base/patreon/PatreonEffectHelper$PatreonEffect.initialize:()V
+       256: getstatic     #189                // Field hellfirepvp/astralsorcery/common/base/patreon/PatreonEffectHelper.effectMap:Ljava/util/Map;
+       259: aload         5
+       261: invokedynamic #201,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+       266: invokeinterface #207,  3          // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+       271: checkcast     #136                // class java/util/List
+       274: aload         7
+       276: invokeinterface #211,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       281: pop
+       282: goto          290
+       285: astore        7
+       287: iinc          2, 1
+       290: goto          181
+       293: iload_2
+       294: ifle          329
+       297: getstatic     #85                 // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+       300: new           #213                // class java/lang/StringBuilder
+       303: dup
+       304: invokespecial #214                // Method java/lang/StringBuilder."<init>":()V
+       307: ldc           #216                // String Skipped
+       309: invokevirtual #220                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       312: iload_2
+       313: invokevirtual #223                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       316: ldc           #225                // String  patreon effects during loading due to malformed data!
+       318: invokevirtual #220                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       321: invokevirtual #228                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       324: invokeinterface #231,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+       329: getstatic     #85                 // Field hellfirepvp/astralsorcery/AstralSorcery.log:Lorg/apache/logging/log4j/Logger;
+       332: ldc           #233                // String Patreon effect loading finished.
+       334: invokeinterface #236,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       339: iconst_1
+       340: putstatic     #99                 // Field hellfirepvp/astralsorcery/common/base/patreon/PatreonEffectHelper.loadingFinished:Z
+       343: return
+      Exception table:
+         from    to  target type
+             0    13    16   Class java/io/IOException
+            78    82    85   Class java/lang/Throwable
+            57    70   103   Class java/lang/Throwable
+            57    70   111   any
+           121   125   128   Class java/lang/Throwable
+           103   113   111   any
+            36   146   149   Class java/io/IOException
+           201   221   224   Class java/lang/Exception
+           232   282   285   Class java/lang/Exception
+
+  private static java.util.List lambda$null$0(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Ljava/util/List;
+    Code:
+         0: new           #258                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #259                // Method java/util/ArrayList."<init>":()V
+         7: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #263                // class com/google/gson/GsonBuilder
+         3: dup
+         4: invokespecial #264                // Method com/google/gson/GsonBuilder."<init>":()V
+         7: invokevirtual #268                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+        10: putstatic     #117                // Field GSON:Lcom/google/gson/Gson;
+        13: return
+}

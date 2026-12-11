@@ -1,0 +1,462 @@
+Compiled from "JEIPlugin.java"
+public class appeng.integration.modules.jei.JEIPlugin implements mezz.jei.api.IModPlugin {
+  public appeng.integration.modules.jei.JEIPlugin();
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public void registerItemSubtypes(mezz.jei.api.ISubtypeRegistry);
+    Code:
+       0: invokestatic  #27                 // Method appeng/api/AEApi.instance:()Lappeng/api/IAppEngApi;
+       3: invokeinterface #33,  1           // InterfaceMethod appeng/api/IAppEngApi.definitions:()Lappeng/api/definitions/IDefinitions;
+       8: invokeinterface #39,  1           // InterfaceMethod appeng/api/definitions/IDefinitions.items:()Lappeng/api/definitions/IItems;
+      13: invokeinterface #45,  1           // InterfaceMethod appeng/api/definitions/IItems.facade:()Lappeng/api/definitions/IItemDefinition;
+      18: invokeinterface #51,  1           // InterfaceMethod appeng/api/definitions/IItemDefinition.maybeItem:()Ljava/util/Optional;
+      23: astore_2
+      24: aload_2
+      25: aload_1
+      26: dup
+      27: invokevirtual #55                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      30: pop
+      31: invokedynamic #75,  0             // InvokeDynamic #0:accept:(Lmezz/jei/api/ISubtypeRegistry;)Ljava/util/function/Consumer;
+      36: invokevirtual #81                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      39: return
+
+  public void registerCategories(mezz.jei.api.recipe.IRecipeCategoryRegistration);
+    Code:
+       0: aload_1
+       1: iconst_1
+       2: anewarray     #90                 // class mezz/jei/api/recipe/IRecipeCategory
+       5: dup
+       6: iconst_0
+       7: new           #92                 // class appeng/integration/modules/jei/GrinderRecipeCategory
+      10: dup
+      11: aload_1
+      12: invokeinterface #98,  1           // InterfaceMethod mezz/jei/api/recipe/IRecipeCategoryRegistration.getJeiHelpers:()Lmezz/jei/api/IJeiHelpers;
+      17: invokeinterface #104,  1          // InterfaceMethod mezz/jei/api/IJeiHelpers.getGuiHelper:()Lmezz/jei/api/IGuiHelper;
+      22: invokespecial #107                // Method appeng/integration/modules/jei/GrinderRecipeCategory."<init>":(Lmezz/jei/api/IGuiHelper;)V
+      25: aastore
+      26: invokeinterface #111,  2          // InterfaceMethod mezz/jei/api/recipe/IRecipeCategoryRegistration.addRecipeCategories:([Lmezz/jei/api/recipe/IRecipeCategory;)V
+      31: aload_1
+      32: iconst_1
+      33: anewarray     #90                 // class mezz/jei/api/recipe/IRecipeCategory
+      36: dup
+      37: iconst_0
+      38: new           #113                // class appeng/integration/modules/jei/CondenserCategory
+      41: dup
+      42: aload_1
+      43: invokeinterface #98,  1           // InterfaceMethod mezz/jei/api/recipe/IRecipeCategoryRegistration.getJeiHelpers:()Lmezz/jei/api/IJeiHelpers;
+      48: invokeinterface #104,  1          // InterfaceMethod mezz/jei/api/IJeiHelpers.getGuiHelper:()Lmezz/jei/api/IGuiHelper;
+      53: invokespecial #114                // Method appeng/integration/modules/jei/CondenserCategory."<init>":(Lmezz/jei/api/IGuiHelper;)V
+      56: aastore
+      57: invokeinterface #111,  2          // InterfaceMethod mezz/jei/api/recipe/IRecipeCategoryRegistration.addRecipeCategories:([Lmezz/jei/api/recipe/IRecipeCategory;)V
+      62: aload_1
+      63: iconst_1
+      64: anewarray     #90                 // class mezz/jei/api/recipe/IRecipeCategory
+      67: dup
+      68: iconst_0
+      69: new           #116                // class appeng/integration/modules/jei/InscriberRecipeCategory
+      72: dup
+      73: aload_1
+      74: invokeinterface #98,  1           // InterfaceMethod mezz/jei/api/recipe/IRecipeCategoryRegistration.getJeiHelpers:()Lmezz/jei/api/IJeiHelpers;
+      79: invokeinterface #104,  1          // InterfaceMethod mezz/jei/api/IJeiHelpers.getGuiHelper:()Lmezz/jei/api/IGuiHelper;
+      84: invokespecial #117                // Method appeng/integration/modules/jei/InscriberRecipeCategory."<init>":(Lmezz/jei/api/IGuiHelper;)V
+      87: aastore
+      88: invokeinterface #111,  2          // InterfaceMethod mezz/jei/api/recipe/IRecipeCategoryRegistration.addRecipeCategories:([Lmezz/jei/api/recipe/IRecipeCategory;)V
+      93: return
+
+  public void register(mezz.jei.api.IModRegistry);
+    Code:
+       0: invokestatic  #27                 // Method appeng/api/AEApi.instance:()Lappeng/api/IAppEngApi;
+       3: invokeinterface #33,  1           // InterfaceMethod appeng/api/IAppEngApi.definitions:()Lappeng/api/definitions/IDefinitions;
+       8: astore_2
+       9: aload_0
+      10: aload_2
+      11: aload_1
+      12: invokespecial #125                // Method registerFacadeRecipe:(Lappeng/api/definitions/IDefinitions;Lmezz/jei/api/IModRegistry;)V
+      15: aload_0
+      16: aload_2
+      17: aload_1
+      18: invokespecial #128                // Method registerInscriberRecipes:(Lappeng/api/definitions/IDefinitions;Lmezz/jei/api/IModRegistry;)V
+      21: aload_0
+      22: aload_2
+      23: aload_1
+      24: invokespecial #131                // Method registerCondenserRecipes:(Lappeng/api/definitions/IDefinitions;Lmezz/jei/api/IModRegistry;)V
+      27: aload_0
+      28: aload_2
+      29: aload_1
+      30: invokespecial #134                // Method registerGrinderRecipes:(Lappeng/api/definitions/IDefinitions;Lmezz/jei/api/IModRegistry;)V
+      33: aload_0
+      34: aload_2
+      35: aload_1
+      36: invokespecial #137                // Method registerDescriptions:(Lappeng/api/definitions/IDefinitions;Lmezz/jei/api/IModRegistry;)V
+      39: aload_1
+      40: invokeinterface #143,  1          // InterfaceMethod mezz/jei/api/IModRegistry.getRecipeTransferRegistry:()Lmezz/jei/api/recipe/transfer/IRecipeTransferRegistry;
+      45: new           #145                // class appeng/integration/modules/jei/RecipeTransferHandler
+      48: dup
+      49: ldc           #147                // class appeng/container/implementations/ContainerCraftingTerm
+      51: invokespecial #150                // Method appeng/integration/modules/jei/RecipeTransferHandler."<init>":(Ljava/lang/Class;)V
+      54: ldc           #152                // String minecraft.crafting
+      56: invokeinterface #158,  3          // InterfaceMethod mezz/jei/api/recipe/transfer/IRecipeTransferRegistry.addRecipeTransferHandler:(Lmezz/jei/api/recipe/transfer/IRecipeTransferHandler;Ljava/lang/String;)V
+      61: aload_1
+      62: invokeinterface #143,  1          // InterfaceMethod mezz/jei/api/IModRegistry.getRecipeTransferRegistry:()Lmezz/jei/api/recipe/transfer/IRecipeTransferRegistry;
+      67: new           #145                // class appeng/integration/modules/jei/RecipeTransferHandler
+      70: dup
+      71: ldc           #160                // class appeng/container/implementations/ContainerPatternTerm
+      73: invokespecial #150                // Method appeng/integration/modules/jei/RecipeTransferHandler."<init>":(Ljava/lang/Class;)V
+      76: ldc           #152                // String minecraft.crafting
+      78: invokeinterface #158,  3          // InterfaceMethod mezz/jei/api/recipe/transfer/IRecipeTransferRegistry.addRecipeTransferHandler:(Lmezz/jei/api/recipe/transfer/IRecipeTransferHandler;Ljava/lang/String;)V
+      83: return
+
+  private void registerDescriptions(appeng.api.definitions.IDefinitions, mezz.jei.api.IModRegistry);
+    Code:
+       0: aload_1
+       1: invokeinterface #166,  1          // InterfaceMethod appeng/api/definitions/IDefinitions.materials:()Lappeng/api/definitions/IMaterials;
+       6: astore_3
+       7: invokestatic  #171                // Method appeng/core/AEConfig.instance:()Lappeng/core/AEConfig;
+      10: getstatic     #177                // Field appeng/core/features/AEFeature.CERTUS_QUARTZ_WORLD_GEN:Lappeng/core/features/AEFeature;
+      13: invokevirtual #181                // Method appeng/core/AEConfig.isFeatureEnabled:(Lappeng/core/features/AEFeature;)Z
+      16: ifeq          57
+      19: new           #183                // class java/lang/StringBuilder
+      22: dup
+      23: invokespecial #184                // Method java/lang/StringBuilder."<init>":()V
+      26: getstatic     #190                // Field appeng/core/localization/GuiText.ChargedQuartz:Lappeng/core/localization/GuiText;
+      29: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+      32: invokevirtual #198                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      35: ldc           #200                // String \n\n
+      37: invokevirtual #198                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      40: getstatic     #203                // Field appeng/core/localization/GuiText.ChargedQuartzFind:Lappeng/core/localization/GuiText;
+      43: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+      46: invokevirtual #198                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      49: invokevirtual #206                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      52: astore        4
+      54: goto          65
+      57: getstatic     #203                // Field appeng/core/localization/GuiText.ChargedQuartzFind:Lappeng/core/localization/GuiText;
+      60: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+      63: astore        4
+      65: aload_0
+      66: aload_2
+      67: aload_3
+      68: invokeinterface #213,  1          // InterfaceMethod appeng/api/definitions/IMaterials.certusQuartzCrystalCharged:()Lappeng/api/definitions/IItemDefinition;
+      73: aload         4
+      75: invokespecial #217                // Method addDescription:(Lmezz/jei/api/IModRegistry;Lappeng/api/definitions/IItemDefinition;Ljava/lang/String;)V
+      78: invokestatic  #171                // Method appeng/core/AEConfig.instance:()Lappeng/core/AEConfig;
+      81: getstatic     #220                // Field appeng/core/features/AEFeature.METEORITE_WORLD_GEN:Lappeng/core/features/AEFeature;
+      84: invokevirtual #181                // Method appeng/core/AEConfig.isFeatureEnabled:(Lappeng/core/features/AEFeature;)Z
+      87: ifeq          141
+      90: aload_0
+      91: aload_2
+      92: aload_3
+      93: invokeinterface #223,  1          // InterfaceMethod appeng/api/definitions/IMaterials.logicProcessorPress:()Lappeng/api/definitions/IItemDefinition;
+      98: getstatic     #226                // Field appeng/core/localization/GuiText.inWorldCraftingPresses:Lappeng/core/localization/GuiText;
+     101: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+     104: invokespecial #217                // Method addDescription:(Lmezz/jei/api/IModRegistry;Lappeng/api/definitions/IItemDefinition;Ljava/lang/String;)V
+     107: aload_0
+     108: aload_2
+     109: aload_3
+     110: invokeinterface #229,  1          // InterfaceMethod appeng/api/definitions/IMaterials.calcProcessorPress:()Lappeng/api/definitions/IItemDefinition;
+     115: getstatic     #226                // Field appeng/core/localization/GuiText.inWorldCraftingPresses:Lappeng/core/localization/GuiText;
+     118: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+     121: invokespecial #217                // Method addDescription:(Lmezz/jei/api/IModRegistry;Lappeng/api/definitions/IItemDefinition;Ljava/lang/String;)V
+     124: aload_0
+     125: aload_2
+     126: aload_3
+     127: invokeinterface #232,  1          // InterfaceMethod appeng/api/definitions/IMaterials.engProcessorPress:()Lappeng/api/definitions/IItemDefinition;
+     132: getstatic     #226                // Field appeng/core/localization/GuiText.inWorldCraftingPresses:Lappeng/core/localization/GuiText;
+     135: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+     138: invokespecial #217                // Method addDescription:(Lmezz/jei/api/IModRegistry;Lappeng/api/definitions/IItemDefinition;Ljava/lang/String;)V
+     141: invokestatic  #171                // Method appeng/core/AEConfig.instance:()Lappeng/core/AEConfig;
+     144: getstatic     #235                // Field appeng/core/features/AEFeature.IN_WORLD_FLUIX:Lappeng/core/features/AEFeature;
+     147: invokevirtual #181                // Method appeng/core/AEConfig.isFeatureEnabled:(Lappeng/core/features/AEFeature;)Z
+     150: ifeq          170
+     153: aload_0
+     154: aload_2
+     155: aload_3
+     156: invokeinterface #238,  1          // InterfaceMethod appeng/api/definitions/IMaterials.fluixCrystal:()Lappeng/api/definitions/IItemDefinition;
+     161: getstatic     #241                // Field appeng/core/localization/GuiText.inWorldFluix:Lappeng/core/localization/GuiText;
+     164: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+     167: invokespecial #217                // Method addDescription:(Lmezz/jei/api/IModRegistry;Lappeng/api/definitions/IItemDefinition;Ljava/lang/String;)V
+     170: invokestatic  #171                // Method appeng/core/AEConfig.instance:()Lappeng/core/AEConfig;
+     173: getstatic     #244                // Field appeng/core/features/AEFeature.IN_WORLD_SINGULARITY:Lappeng/core/features/AEFeature;
+     176: invokevirtual #181                // Method appeng/core/AEConfig.isFeatureEnabled:(Lappeng/core/features/AEFeature;)Z
+     179: ifeq          199
+     182: aload_0
+     183: aload_2
+     184: aload_3
+     185: invokeinterface #247,  1          // InterfaceMethod appeng/api/definitions/IMaterials.qESingularity:()Lappeng/api/definitions/IItemDefinition;
+     190: getstatic     #250                // Field appeng/core/localization/GuiText.inWorldSingularity:Lappeng/core/localization/GuiText;
+     193: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+     196: invokespecial #217                // Method addDescription:(Lmezz/jei/api/IModRegistry;Lappeng/api/definitions/IItemDefinition;Ljava/lang/String;)V
+     199: invokestatic  #171                // Method appeng/core/AEConfig.instance:()Lappeng/core/AEConfig;
+     202: getstatic     #253                // Field appeng/core/features/AEFeature.IN_WORLD_PURIFICATION:Lappeng/core/features/AEFeature;
+     205: invokevirtual #181                // Method appeng/core/AEConfig.isFeatureEnabled:(Lappeng/core/features/AEFeature;)Z
+     208: ifeq          262
+     211: aload_0
+     212: aload_2
+     213: aload_3
+     214: invokeinterface #256,  1          // InterfaceMethod appeng/api/definitions/IMaterials.purifiedCertusQuartzCrystal:()Lappeng/api/definitions/IItemDefinition;
+     219: getstatic     #259                // Field appeng/core/localization/GuiText.inWorldPurificationCertus:Lappeng/core/localization/GuiText;
+     222: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+     225: invokespecial #217                // Method addDescription:(Lmezz/jei/api/IModRegistry;Lappeng/api/definitions/IItemDefinition;Ljava/lang/String;)V
+     228: aload_0
+     229: aload_2
+     230: aload_3
+     231: invokeinterface #262,  1          // InterfaceMethod appeng/api/definitions/IMaterials.purifiedNetherQuartzCrystal:()Lappeng/api/definitions/IItemDefinition;
+     236: getstatic     #265                // Field appeng/core/localization/GuiText.inWorldPurificationNether:Lappeng/core/localization/GuiText;
+     239: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+     242: invokespecial #217                // Method addDescription:(Lmezz/jei/api/IModRegistry;Lappeng/api/definitions/IItemDefinition;Ljava/lang/String;)V
+     245: aload_0
+     246: aload_2
+     247: aload_3
+     248: invokeinterface #268,  1          // InterfaceMethod appeng/api/definitions/IMaterials.purifiedFluixCrystal:()Lappeng/api/definitions/IItemDefinition;
+     253: getstatic     #271                // Field appeng/core/localization/GuiText.inWorldPurificationFluix:Lappeng/core/localization/GuiText;
+     256: invokevirtual #194                // Method appeng/core/localization/GuiText.getLocal:()Ljava/lang/String;
+     259: invokespecial #217                // Method addDescription:(Lmezz/jei/api/IModRegistry;Lappeng/api/definitions/IItemDefinition;Ljava/lang/String;)V
+     262: return
+
+  private void addDescription(mezz.jei.api.IModRegistry, appeng.api.definitions.IItemDefinition, java.lang.String);
+    Code:
+       0: aload_2
+       1: iconst_1
+       2: invokeinterface #278,  2          // InterfaceMethod appeng/api/definitions/IItemDefinition.maybeStack:(I)Ljava/util/Optional;
+       7: aload_1
+       8: aload_3
+       9: invokedynamic #288,  0            // InvokeDynamic #1:accept:(Lmezz/jei/api/IModRegistry;Ljava/lang/String;)Ljava/util/function/Consumer;
+      14: invokevirtual #81                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      17: return
+
+  private void registerGrinderRecipes(appeng.api.definitions.IDefinitions, mezz.jei.api.IModRegistry);
+    Code:
+       0: aload_1
+       1: invokeinterface #294,  1          // InterfaceMethod appeng/api/definitions/IDefinitions.blocks:()Lappeng/api/definitions/IBlocks;
+       6: invokeinterface #300,  1          // InterfaceMethod appeng/api/definitions/IBlocks.grindstone:()Lappeng/api/definitions/ITileDefinition;
+      11: iconst_1
+      12: invokeinterface #303,  2          // InterfaceMethod appeng/api/definitions/ITileDefinition.maybeStack:(I)Ljava/util/Optional;
+      17: getstatic     #309                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+      20: invokevirtual #313                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      23: checkcast     #305                // class net/minecraft/item/ItemStack
+      26: astore_3
+      27: aload_3
+      28: invokevirtual #317                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+      31: ifeq          35
+      34: return
+      35: aload_2
+      36: ldc_w         #319                // class appeng/api/features/IGrinderRecipe
+      39: new           #321                // class appeng/integration/modules/jei/GrinderRecipeHandler
+      42: dup
+      43: invokespecial #322                // Method appeng/integration/modules/jei/GrinderRecipeHandler."<init>":()V
+      46: ldc_w         #324                // String appliedenergistics2.grinder
+      49: invokeinterface #328,  4          // InterfaceMethod mezz/jei/api/IModRegistry.handleRecipes:(Ljava/lang/Class;Lmezz/jei/api/recipe/IRecipeWrapperFactory;Ljava/lang/String;)V
+      54: aload_2
+      55: invokestatic  #27                 // Method appeng/api/AEApi.instance:()Lappeng/api/IAppEngApi;
+      58: invokeinterface #332,  1          // InterfaceMethod appeng/api/IAppEngApi.registries:()Lappeng/api/features/IRegistryContainer;
+      63: invokeinterface #338,  1          // InterfaceMethod appeng/api/features/IRegistryContainer.grinder:()Lappeng/api/features/IGrinderRegistry;
+      68: invokeinterface #344,  1          // InterfaceMethod appeng/api/features/IGrinderRegistry.getRecipes:()Ljava/util/Collection;
+      73: invokestatic  #350                // Method com/google/common/collect/Lists.newArrayList:(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+      76: ldc_w         #324                // String appliedenergistics2.grinder
+      79: invokeinterface #354,  3          // InterfaceMethod mezz/jei/api/IModRegistry.addRecipes:(Ljava/util/Collection;Ljava/lang/String;)V
+      84: aload_2
+      85: aload_3
+      86: iconst_1
+      87: anewarray     #210                // class java/lang/String
+      90: dup
+      91: iconst_0
+      92: ldc_w         #324                // String appliedenergistics2.grinder
+      95: aastore
+      96: invokeinterface #358,  3          // InterfaceMethod mezz/jei/api/IModRegistry.addRecipeCatalyst:(Ljava/lang/Object;[Ljava/lang/String;)V
+     101: return
+
+  private void registerCondenserRecipes(appeng.api.definitions.IDefinitions, mezz.jei.api.IModRegistry);
+    Code:
+       0: aload_1
+       1: invokeinterface #294,  1          // InterfaceMethod appeng/api/definitions/IDefinitions.blocks:()Lappeng/api/definitions/IBlocks;
+       6: invokeinterface #361,  1          // InterfaceMethod appeng/api/definitions/IBlocks.condenser:()Lappeng/api/definitions/ITileDefinition;
+      11: iconst_1
+      12: invokeinterface #303,  2          // InterfaceMethod appeng/api/definitions/ITileDefinition.maybeStack:(I)Ljava/util/Optional;
+      17: getstatic     #309                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+      20: invokevirtual #313                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      23: checkcast     #305                // class net/minecraft/item/ItemStack
+      26: astore_3
+      27: aload_3
+      28: invokevirtual #317                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+      31: ifeq          35
+      34: return
+      35: aload_1
+      36: invokeinterface #166,  1          // InterfaceMethod appeng/api/definitions/IDefinitions.materials:()Lappeng/api/definitions/IMaterials;
+      41: invokeinterface #364,  1          // InterfaceMethod appeng/api/definitions/IMaterials.matterBall:()Lappeng/api/definitions/IItemDefinition;
+      46: iconst_1
+      47: invokeinterface #278,  2          // InterfaceMethod appeng/api/definitions/IItemDefinition.maybeStack:(I)Ljava/util/Optional;
+      52: getstatic     #309                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+      55: invokevirtual #313                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      58: checkcast     #305                // class net/minecraft/item/ItemStack
+      61: astore        4
+      63: aload         4
+      65: invokevirtual #317                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+      68: ifne          86
+      71: aload_2
+      72: getstatic     #370                // Field appeng/api/config/CondenserOutput.MATTER_BALLS:Lappeng/api/config/CondenserOutput;
+      75: invokestatic  #376                // Method com/google/common/collect/ImmutableList.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList;
+      78: ldc_w         #378                // String appliedenergistics2.condenser
+      81: invokeinterface #354,  3          // InterfaceMethod mezz/jei/api/IModRegistry.addRecipes:(Ljava/util/Collection;Ljava/lang/String;)V
+      86: aload_1
+      87: invokeinterface #166,  1          // InterfaceMethod appeng/api/definitions/IDefinitions.materials:()Lappeng/api/definitions/IMaterials;
+      92: invokeinterface #381,  1          // InterfaceMethod appeng/api/definitions/IMaterials.singularity:()Lappeng/api/definitions/IItemDefinition;
+      97: iconst_1
+      98: invokeinterface #278,  2          // InterfaceMethod appeng/api/definitions/IItemDefinition.maybeStack:(I)Ljava/util/Optional;
+     103: getstatic     #309                // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+     106: invokevirtual #313                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     109: checkcast     #305                // class net/minecraft/item/ItemStack
+     112: astore        5
+     114: aload         5
+     116: invokevirtual #317                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+     119: ifne          137
+     122: aload_2
+     123: getstatic     #384                // Field appeng/api/config/CondenserOutput.SINGULARITY:Lappeng/api/config/CondenserOutput;
+     126: invokestatic  #376                // Method com/google/common/collect/ImmutableList.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList;
+     129: ldc_w         #378                // String appliedenergistics2.condenser
+     132: invokeinterface #354,  3          // InterfaceMethod mezz/jei/api/IModRegistry.addRecipes:(Ljava/util/Collection;Ljava/lang/String;)V
+     137: aload         4
+     139: invokevirtual #317                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+     142: ifeq          153
+     145: aload         5
+     147: invokevirtual #317                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+     150: ifne          204
+     153: aload_2
+     154: aload_3
+     155: iconst_1
+     156: anewarray     #210                // class java/lang/String
+     159: dup
+     160: iconst_0
+     161: ldc_w         #378                // String appliedenergistics2.condenser
+     164: aastore
+     165: invokeinterface #358,  3          // InterfaceMethod mezz/jei/api/IModRegistry.addRecipeCatalyst:(Ljava/lang/Object;[Ljava/lang/String;)V
+     170: aload_2
+     171: ldc_w         #366                // class appeng/api/config/CondenserOutput
+     174: new           #386                // class appeng/integration/modules/jei/CondenserOutputHandler
+     177: dup
+     178: aload_2
+     179: invokeinterface #387,  1          // InterfaceMethod mezz/jei/api/IModRegistry.getJeiHelpers:()Lmezz/jei/api/IJeiHelpers;
+     184: invokeinterface #104,  1          // InterfaceMethod mezz/jei/api/IJeiHelpers.getGuiHelper:()Lmezz/jei/api/IGuiHelper;
+     189: aload         4
+     191: aload         5
+     193: invokespecial #390                // Method appeng/integration/modules/jei/CondenserOutputHandler."<init>":(Lmezz/jei/api/IGuiHelper;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+     196: ldc_w         #378                // String appliedenergistics2.condenser
+     199: invokeinterface #328,  4          // InterfaceMethod mezz/jei/api/IModRegistry.handleRecipes:(Ljava/lang/Class;Lmezz/jei/api/recipe/IRecipeWrapperFactory;Ljava/lang/String;)V
+     204: return
+
+  private void registerInscriberRecipes(appeng.api.definitions.IDefinitions, mezz.jei.api.IModRegistry);
+    Code:
+       0: aload_2
+       1: ldc_w         #392                // class appeng/api/features/IInscriberRecipe
+       4: new           #394                // class appeng/integration/modules/jei/InscriberRecipeHandler
+       7: dup
+       8: invokespecial #395                // Method appeng/integration/modules/jei/InscriberRecipeHandler."<init>":()V
+      11: ldc_w         #397                // String appliedenergistics2.inscriber
+      14: invokeinterface #328,  4          // InterfaceMethod mezz/jei/api/IModRegistry.handleRecipes:(Ljava/lang/Class;Lmezz/jei/api/recipe/IRecipeWrapperFactory;Ljava/lang/String;)V
+      19: aload_1
+      20: invokeinterface #294,  1          // InterfaceMethod appeng/api/definitions/IDefinitions.blocks:()Lappeng/api/definitions/IBlocks;
+      25: invokeinterface #400,  1          // InterfaceMethod appeng/api/definitions/IBlocks.inscriber:()Lappeng/api/definitions/ITileDefinition;
+      30: iconst_1
+      31: invokeinterface #303,  2          // InterfaceMethod appeng/api/definitions/ITileDefinition.maybeStack:(I)Ljava/util/Optional;
+      36: aload_2
+      37: invokedynamic #408,  0            // InvokeDynamic #2:accept:(Lmezz/jei/api/IModRegistry;)Ljava/util/function/Consumer;
+      42: invokevirtual #81                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      45: new           #410                // class java/util/ArrayList
+      48: dup
+      49: invokestatic  #27                 // Method appeng/api/AEApi.instance:()Lappeng/api/IAppEngApi;
+      52: invokeinterface #332,  1          // InterfaceMethod appeng/api/IAppEngApi.registries:()Lappeng/api/features/IRegistryContainer;
+      57: invokeinterface #413,  1          // InterfaceMethod appeng/api/features/IRegistryContainer.inscriber:()Lappeng/api/features/IInscriberRegistry;
+      62: invokeinterface #416,  1          // InterfaceMethod appeng/api/features/IInscriberRegistry.getRecipes:()Ljava/util/Collection;
+      67: invokespecial #419                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      70: astore_3
+      71: aload_2
+      72: aload_3
+      73: ldc_w         #397                // String appliedenergistics2.inscriber
+      76: invokeinterface #354,  3          // InterfaceMethod mezz/jei/api/IModRegistry.addRecipes:(Ljava/util/Collection;Ljava/lang/String;)V
+      81: return
+
+  private void registerFacadeRecipe(appeng.api.definitions.IDefinitions, mezz.jei.api.IModRegistry);
+    Code:
+       0: aload_1
+       1: invokeinterface #39,  1           // InterfaceMethod appeng/api/definitions/IDefinitions.items:()Lappeng/api/definitions/IItems;
+       6: invokeinterface #45,  1           // InterfaceMethod appeng/api/definitions/IItems.facade:()Lappeng/api/definitions/IItemDefinition;
+      11: invokeinterface #51,  1           // InterfaceMethod appeng/api/definitions/IItemDefinition.maybeItem:()Ljava/util/Optional;
+      16: astore_3
+      17: aload_1
+      18: invokeinterface #426,  1          // InterfaceMethod appeng/api/definitions/IDefinitions.parts:()Lappeng/api/definitions/IParts;
+      23: invokeinterface #431,  1          // InterfaceMethod appeng/api/definitions/IParts.cableAnchor:()Lappeng/api/definitions/IItemDefinition;
+      28: iconst_1
+      29: invokeinterface #278,  2          // InterfaceMethod appeng/api/definitions/IItemDefinition.maybeStack:(I)Ljava/util/Optional;
+      34: astore        4
+      36: aload_3
+      37: invokevirtual #434                // Method java/util/Optional.isPresent:()Z
+      40: ifeq          79
+      43: aload         4
+      45: invokevirtual #434                // Method java/util/Optional.isPresent:()Z
+      48: ifeq          79
+      51: aload_2
+      52: new           #436                // class appeng/integration/modules/jei/FacadeRegistryPlugin
+      55: dup
+      56: aload_3
+      57: invokevirtual #440                // Method java/util/Optional.get:()Ljava/lang/Object;
+      60: checkcast     #442                // class appeng/items/parts/ItemFacade
+      63: aload         4
+      65: invokevirtual #440                // Method java/util/Optional.get:()Ljava/lang/Object;
+      68: checkcast     #305                // class net/minecraft/item/ItemStack
+      71: invokespecial #445                // Method appeng/integration/modules/jei/FacadeRegistryPlugin."<init>":(Lappeng/items/parts/ItemFacade;Lnet/minecraft/item/ItemStack;)V
+      74: invokeinterface #449,  2          // InterfaceMethod mezz/jei/api/IModRegistry.addRecipeRegistryPlugin:(Lmezz/jei/api/recipe/IRecipeRegistryPlugin;)V
+      79: return
+
+  public void onRuntimeAvailable(mezz.jei.api.IJeiRuntime);
+    Code:
+       0: invokestatic  #459                // Method appeng/integration/Integrations.jei:()Lappeng/integration/abstraction/IJEI;
+       3: checkcast     #461                // class appeng/integration/modules/jei/JEIModule
+       6: astore_2
+       7: aload_2
+       8: new           #463                // class appeng/integration/modules/jei/JeiRuntimeAdapter
+      11: dup
+      12: aload_1
+      13: invokespecial #465                // Method appeng/integration/modules/jei/JeiRuntimeAdapter."<init>":(Lmezz/jei/api/IJeiRuntime;)V
+      16: invokevirtual #469                // Method appeng/integration/modules/jei/JEIModule.setJei:(Lappeng/integration/abstraction/IJEI;)V
+      19: return
+
+  private static void lambda$registerInscriberRecipes$2(mezz.jei.api.IModRegistry, net.minecraft.item.ItemStack);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_1
+       3: anewarray     #210                // class java/lang/String
+       6: dup
+       7: iconst_0
+       8: ldc_w         #397                // String appliedenergistics2.inscriber
+      11: aastore
+      12: invokeinterface #358,  3          // InterfaceMethod mezz/jei/api/IModRegistry.addRecipeCatalyst:(Ljava/lang/Object;[Ljava/lang/String;)V
+      17: return
+
+  private static void lambda$addDescription$1(mezz.jei.api.IModRegistry, java.lang.String, net.minecraft.item.ItemStack);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: ldc_w         #305                // class net/minecraft/item/ItemStack
+       5: iconst_1
+       6: anewarray     #210                // class java/lang/String
+       9: dup
+      10: iconst_0
+      11: aload_1
+      12: aastore
+      13: invokeinterface #477,  4          // InterfaceMethod mezz/jei/api/IModRegistry.addIngredientInfo:(Ljava/lang/Object;Ljava/lang/Class;[Ljava/lang/String;)V
+      18: return
+
+  private static void lambda$registerItemSubtypes$0(mezz.jei.api.ISubtypeRegistry, net.minecraft.item.Item);
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: anewarray     #480                // class net/minecraft/item/Item
+       5: dup
+       6: iconst_0
+       7: aload_1
+       8: aastore
+       9: invokeinterface #486,  2          // InterfaceMethod mezz/jei/api/ISubtypeRegistry.useNbtForSubtypes:([Lnet/minecraft/item/Item;)V
+      14: return
+}

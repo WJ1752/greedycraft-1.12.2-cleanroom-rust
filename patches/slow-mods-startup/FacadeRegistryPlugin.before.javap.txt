@@ -1,0 +1,146 @@
+Compiled from "FacadeRegistryPlugin.java"
+class appeng.integration.modules.jei.FacadeRegistryPlugin implements mezz.jei.api.recipe.IRecipeRegistryPlugin {
+  private final appeng.items.parts.ItemFacade itemFacade;
+
+  private final net.minecraft.item.ItemStack cableAnchor;
+
+  appeng.integration.modules.jei.FacadeRegistryPlugin(appeng.items.parts.ItemFacade, net.minecraft.item.ItemStack);
+    Code:
+       0: aload_0
+       1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #23                 // Field itemFacade:Lappeng/items/parts/ItemFacade;
+       9: aload_0
+      10: aload_2
+      11: putfield      #25                 // Field cableAnchor:Lnet/minecraft/item/ItemStack;
+      14: return
+
+  public <V> java.util.List<java.lang.String> getRecipeCategoryUids(mezz.jei.api.recipe.IFocus<V>);
+    Code:
+       0: aload_1
+       1: invokeinterface #33,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getMode:()Lmezz/jei/api/recipe/IFocus$Mode;
+       6: getstatic     #37                 // Field mezz/jei/api/recipe/IFocus$Mode.OUTPUT:Lmezz/jei/api/recipe/IFocus$Mode;
+       9: if_acmpne     53
+      12: aload_1
+      13: invokeinterface #41,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getValue:()Ljava/lang/Object;
+      18: instanceof    #43                 // class net/minecraft/item/ItemStack
+      21: ifeq          53
+      24: aload_1
+      25: invokeinterface #41,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getValue:()Ljava/lang/Object;
+      30: checkcast     #43                 // class net/minecraft/item/ItemStack
+      33: astore_2
+      34: aload_2
+      35: invokevirtual #47                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      38: instanceof    #49                 // class appeng/items/parts/ItemFacade
+      41: ifeq          50
+      44: ldc           #51                 // String minecraft.crafting
+      46: invokestatic  #57                 // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+      49: areturn
+      50: goto          108
+      53: aload_1
+      54: invokeinterface #33,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getMode:()Lmezz/jei/api/recipe/IFocus$Mode;
+      59: getstatic     #60                 // Field mezz/jei/api/recipe/IFocus$Mode.INPUT:Lmezz/jei/api/recipe/IFocus$Mode;
+      62: if_acmpne     108
+      65: aload_1
+      66: invokeinterface #41,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getValue:()Ljava/lang/Object;
+      71: instanceof    #43                 // class net/minecraft/item/ItemStack
+      74: ifeq          108
+      77: aload_1
+      78: invokeinterface #41,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getValue:()Ljava/lang/Object;
+      83: checkcast     #43                 // class net/minecraft/item/ItemStack
+      86: astore_2
+      87: aload_0
+      88: getfield      #23                 // Field itemFacade:Lappeng/items/parts/ItemFacade;
+      91: aload_2
+      92: iconst_1
+      93: invokevirtual #64                 // Method appeng/items/parts/ItemFacade.createFacadeForItem:(Lnet/minecraft/item/ItemStack;Z)Lnet/minecraft/item/ItemStack;
+      96: invokevirtual #68                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+      99: ifne          108
+     102: ldc           #51                 // String minecraft.crafting
+     104: invokestatic  #57                 // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+     107: areturn
+     108: invokestatic  #72                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+     111: areturn
+
+  public <T extends mezz.jei.api.recipe.IRecipeWrapper, V> java.util.List<T> getRecipeWrappers(mezz.jei.api.recipe.IRecipeCategory<T>, mezz.jei.api.recipe.IFocus<V>);
+    Code:
+       0: ldc           #51                 // String minecraft.crafting
+       2: aload_1
+       3: invokeinterface #84,  1           // InterfaceMethod mezz/jei/api/recipe/IRecipeCategory.getUid:()Ljava/lang/String;
+       8: invokevirtual #90                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      11: ifne          18
+      14: invokestatic  #72                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+      17: areturn
+      18: aload_2
+      19: invokeinterface #33,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getMode:()Lmezz/jei/api/recipe/IFocus$Mode;
+      24: getstatic     #37                 // Field mezz/jei/api/recipe/IFocus$Mode.OUTPUT:Lmezz/jei/api/recipe/IFocus$Mode;
+      27: if_acmpne     100
+      30: aload_2
+      31: invokeinterface #41,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getValue:()Ljava/lang/Object;
+      36: instanceof    #43                 // class net/minecraft/item/ItemStack
+      39: ifeq          100
+      42: aload_2
+      43: invokeinterface #41,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getValue:()Ljava/lang/Object;
+      48: checkcast     #43                 // class net/minecraft/item/ItemStack
+      51: astore_3
+      52: aload_3
+      53: invokevirtual #47                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      56: instanceof    #49                 // class appeng/items/parts/ItemFacade
+      59: ifeq          97
+      62: aload_3
+      63: invokevirtual #47                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      66: checkcast     #49                 // class appeng/items/parts/ItemFacade
+      69: astore        4
+      71: aload         4
+      73: aload_3
+      74: invokevirtual #94                 // Method appeng/items/parts/ItemFacade.getTextureItem:(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/item/ItemStack;
+      77: astore        5
+      79: new           #96                 // class appeng/integration/modules/jei/FacadeRecipeWrapper
+      82: dup
+      83: aload         5
+      85: aload_0
+      86: getfield      #25                 // Field cableAnchor:Lnet/minecraft/item/ItemStack;
+      89: aload_3
+      90: invokespecial #99                 // Method appeng/integration/modules/jei/FacadeRecipeWrapper."<init>":(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+      93: invokestatic  #57                 // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+      96: areturn
+      97: goto          171
+     100: aload_2
+     101: invokeinterface #33,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getMode:()Lmezz/jei/api/recipe/IFocus$Mode;
+     106: getstatic     #60                 // Field mezz/jei/api/recipe/IFocus$Mode.INPUT:Lmezz/jei/api/recipe/IFocus$Mode;
+     109: if_acmpne     171
+     112: aload_2
+     113: invokeinterface #41,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getValue:()Ljava/lang/Object;
+     118: instanceof    #43                 // class net/minecraft/item/ItemStack
+     121: ifeq          171
+     124: aload_2
+     125: invokeinterface #41,  1           // InterfaceMethod mezz/jei/api/recipe/IFocus.getValue:()Ljava/lang/Object;
+     130: checkcast     #43                 // class net/minecraft/item/ItemStack
+     133: astore_3
+     134: aload_0
+     135: getfield      #23                 // Field itemFacade:Lappeng/items/parts/ItemFacade;
+     138: aload_3
+     139: iconst_0
+     140: invokevirtual #64                 // Method appeng/items/parts/ItemFacade.createFacadeForItem:(Lnet/minecraft/item/ItemStack;Z)Lnet/minecraft/item/ItemStack;
+     143: astore        4
+     145: aload         4
+     147: invokevirtual #68                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+     150: ifne          171
+     153: new           #96                 // class appeng/integration/modules/jei/FacadeRecipeWrapper
+     156: dup
+     157: aload_3
+     158: aload_0
+     159: getfield      #25                 // Field cableAnchor:Lnet/minecraft/item/ItemStack;
+     162: aload         4
+     164: invokespecial #99                 // Method appeng/integration/modules/jei/FacadeRecipeWrapper."<init>":(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)V
+     167: invokestatic  #57                 // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+     170: areturn
+     171: invokestatic  #72                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+     174: areturn
+
+  public <T extends mezz.jei.api.recipe.IRecipeWrapper> java.util.List<T> getRecipeWrappers(mezz.jei.api.recipe.IRecipeCategory<T>);
+    Code:
+       0: invokestatic  #72                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+       3: areturn
+}

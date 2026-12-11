@@ -1,0 +1,319 @@
+Compiled from "LoaderState.java"
+public final class net.minecraftforge.fml.common.LoaderState extends java.lang.Enum<net.minecraftforge.fml.common.LoaderState> {
+  public static final net.minecraftforge.fml.common.LoaderState NOINIT;
+
+  public static final net.minecraftforge.fml.common.LoaderState LOADING;
+
+  public static final net.minecraftforge.fml.common.LoaderState CONSTRUCTING;
+
+  public static final net.minecraftforge.fml.common.LoaderState PREINITIALIZATION;
+
+  public static final net.minecraftforge.fml.common.LoaderState INITIALIZATION;
+
+  public static final net.minecraftforge.fml.common.LoaderState POSTINITIALIZATION;
+
+  public static final net.minecraftforge.fml.common.LoaderState AVAILABLE;
+
+  public static final net.minecraftforge.fml.common.LoaderState SERVER_ABOUT_TO_START;
+
+  public static final net.minecraftforge.fml.common.LoaderState SERVER_STARTING;
+
+  public static final net.minecraftforge.fml.common.LoaderState SERVER_STARTED;
+
+  public static final net.minecraftforge.fml.common.LoaderState SERVER_STOPPING;
+
+  public static final net.minecraftforge.fml.common.LoaderState SERVER_STOPPED;
+
+  public static final net.minecraftforge.fml.common.LoaderState ERRORED;
+
+  private java.lang.Class<? extends net.minecraftforge.fml.common.event.FMLStateEvent> eventClass;
+
+  private java.lang.String name;
+
+  private static final net.minecraftforge.fml.common.LoaderState[] $VALUES;
+
+  public static net.minecraftforge.fml.common.LoaderState[] values();
+    Code:
+         0: getstatic     #34                 // Field $VALUES:[Lnet/minecraftforge/fml/common/LoaderState;
+         3: invokevirtual #39                 // Method "[Lnet/minecraftforge/fml/common/LoaderState;".clone:()Ljava/lang/Object;
+         6: checkcast     #35                 // class "[Lnet/minecraftforge/fml/common/LoaderState;"
+         9: areturn
+
+  public static net.minecraftforge.fml.common.LoaderState valueOf(java.lang.String);
+    Code:
+         0: ldc           #2                  // class net/minecraftforge/fml/common/LoaderState
+         2: aload_0
+         3: invokestatic  #44                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+         6: checkcast     #2                  // class net/minecraftforge/fml/common/LoaderState
+         9: areturn
+
+  private net.minecraftforge.fml.common.LoaderState(java.lang.String, java.lang.Class<? extends net.minecraftforge.fml.common.event.FMLStateEvent>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokespecial #50                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+         6: aload_0
+         7: aload_3
+         8: putfield      #52                 // Field name:Ljava/lang/String;
+        11: aload_0
+        12: aload         4
+        14: putfield      #54                 // Field eventClass:Ljava/lang/Class;
+        17: return
+
+  public net.minecraftforge.fml.common.LoaderState transition(boolean);
+    Code:
+         0: iload_1
+         1: ifeq          8
+         4: getstatic     #60                 // Field ERRORED:Lnet/minecraftforge/fml/common/LoaderState;
+         7: areturn
+         8: aload_0
+         9: getstatic     #62                 // Field SERVER_STOPPED:Lnet/minecraftforge/fml/common/LoaderState;
+        12: if_acmpne     19
+        15: getstatic     #64                 // Field AVAILABLE:Lnet/minecraftforge/fml/common/LoaderState;
+        18: areturn
+        19: invokestatic  #66                 // Method values:()[Lnet/minecraftforge/fml/common/LoaderState;
+        22: aload_0
+        23: invokevirtual #70                 // Method ordinal:()I
+        26: invokestatic  #66                 // Method values:()[Lnet/minecraftforge/fml/common/LoaderState;
+        29: arraylength
+        30: if_icmpge     42
+        33: aload_0
+        34: invokevirtual #70                 // Method ordinal:()I
+        37: iconst_1
+        38: iadd
+        39: goto          46
+        42: aload_0
+        43: invokevirtual #70                 // Method ordinal:()I
+        46: aaload
+        47: areturn
+
+  public boolean hasEvent();
+    Code:
+         0: aload_0
+         1: getfield      #54                 // Field eventClass:Ljava/lang/Class;
+         4: ifnull        11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  public net.minecraftforge.fml.common.event.FMLStateEvent getEvent(java.lang.Object...);
+    Code:
+         0: aload_0
+         1: getfield      #54                 // Field eventClass:Ljava/lang/Class;
+         4: iconst_1
+         5: anewarray     #80                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: ldc           #82                 // class "[Ljava/lang/Object;"
+        12: aastore
+        13: invokevirtual #86                 // Method java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+        16: iconst_1
+        17: anewarray     #88                 // class java/lang/Object
+        20: dup
+        21: iconst_0
+        22: aload_1
+        23: aastore
+        24: invokevirtual #94                 // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+        27: checkcast     #96                 // class net/minecraftforge/fml/common/event/FMLStateEvent
+        30: areturn
+        31: astore_2
+        32: new           #98                 // class java/lang/RuntimeException
+        35: dup
+        36: aload_2
+        37: invokespecial #101                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        40: athrow
+      Exception table:
+         from    to  target type
+             0    30    31   Class java/lang/ReflectiveOperationException
+
+  public net.minecraftforge.fml.common.LoaderState requiredState();
+    Code:
+         0: aload_0
+         1: getstatic     #108                // Field NOINIT:Lnet/minecraftforge/fml/common/LoaderState;
+         4: if_acmpne     11
+         7: getstatic     #108                // Field NOINIT:Lnet/minecraftforge/fml/common/LoaderState;
+        10: areturn
+        11: invokestatic  #66                 // Method values:()[Lnet/minecraftforge/fml/common/LoaderState;
+        14: aload_0
+        15: invokevirtual #70                 // Method ordinal:()I
+        18: iconst_1
+        19: isub
+        20: aaload
+        21: areturn
+
+  public java.lang.String getPrettyName();
+    Code:
+         0: aload_0
+         1: getfield      #52                 // Field name:Ljava/lang/String;
+         4: areturn
+
+  private static net.minecraftforge.fml.common.LoaderState[] $values();
+    Code:
+         0: bipush        13
+         2: anewarray     #2                  // class net/minecraftforge/fml/common/LoaderState
+         5: dup
+         6: iconst_0
+         7: getstatic     #108                // Field NOINIT:Lnet/minecraftforge/fml/common/LoaderState;
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: getstatic     #113                // Field LOADING:Lnet/minecraftforge/fml/common/LoaderState;
+        16: aastore
+        17: dup
+        18: iconst_2
+        19: getstatic     #115                // Field CONSTRUCTING:Lnet/minecraftforge/fml/common/LoaderState;
+        22: aastore
+        23: dup
+        24: iconst_3
+        25: getstatic     #117                // Field PREINITIALIZATION:Lnet/minecraftforge/fml/common/LoaderState;
+        28: aastore
+        29: dup
+        30: iconst_4
+        31: getstatic     #119                // Field INITIALIZATION:Lnet/minecraftforge/fml/common/LoaderState;
+        34: aastore
+        35: dup
+        36: iconst_5
+        37: getstatic     #121                // Field POSTINITIALIZATION:Lnet/minecraftforge/fml/common/LoaderState;
+        40: aastore
+        41: dup
+        42: bipush        6
+        44: getstatic     #64                 // Field AVAILABLE:Lnet/minecraftforge/fml/common/LoaderState;
+        47: aastore
+        48: dup
+        49: bipush        7
+        51: getstatic     #123                // Field SERVER_ABOUT_TO_START:Lnet/minecraftforge/fml/common/LoaderState;
+        54: aastore
+        55: dup
+        56: bipush        8
+        58: getstatic     #125                // Field SERVER_STARTING:Lnet/minecraftforge/fml/common/LoaderState;
+        61: aastore
+        62: dup
+        63: bipush        9
+        65: getstatic     #127                // Field SERVER_STARTED:Lnet/minecraftforge/fml/common/LoaderState;
+        68: aastore
+        69: dup
+        70: bipush        10
+        72: getstatic     #129                // Field SERVER_STOPPING:Lnet/minecraftforge/fml/common/LoaderState;
+        75: aastore
+        76: dup
+        77: bipush        11
+        79: getstatic     #62                 // Field SERVER_STOPPED:Lnet/minecraftforge/fml/common/LoaderState;
+        82: aastore
+        83: dup
+        84: bipush        12
+        86: getstatic     #60                 // Field ERRORED:Lnet/minecraftforge/fml/common/LoaderState;
+        89: aastore
+        90: areturn
+
+  static {};
+    Code:
+         0: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+         3: dup
+         4: ldc           #132                // String NOINIT
+         6: iconst_0
+         7: ldc           #134                // String Uninitialized
+         9: aconst_null
+        10: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+        13: putstatic     #108                // Field NOINIT:Lnet/minecraftforge/fml/common/LoaderState;
+        16: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+        19: dup
+        20: ldc           #137                // String LOADING
+        22: iconst_1
+        23: ldc           #139                // String Loading
+        25: aconst_null
+        26: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+        29: putstatic     #113                // Field LOADING:Lnet/minecraftforge/fml/common/LoaderState;
+        32: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+        35: dup
+        36: ldc           #140                // String CONSTRUCTING
+        38: iconst_2
+        39: ldc           #142                // String Constructing mods
+        41: ldc           #144                // class net/minecraftforge/fml/common/event/FMLConstructionEvent
+        43: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+        46: putstatic     #115                // Field CONSTRUCTING:Lnet/minecraftforge/fml/common/LoaderState;
+        49: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+        52: dup
+        53: ldc           #145                // String PREINITIALIZATION
+        55: iconst_3
+        56: ldc           #147                // String Pre-initializing mods
+        58: ldc           #149                // class net/minecraftforge/fml/common/event/FMLPreInitializationEvent
+        60: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+        63: putstatic     #117                // Field PREINITIALIZATION:Lnet/minecraftforge/fml/common/LoaderState;
+        66: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+        69: dup
+        70: ldc           #150                // String INITIALIZATION
+        72: iconst_4
+        73: ldc           #152                // String Initializing mods
+        75: ldc           #154                // class net/minecraftforge/fml/common/event/FMLInitializationEvent
+        77: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+        80: putstatic     #119                // Field INITIALIZATION:Lnet/minecraftforge/fml/common/LoaderState;
+        83: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+        86: dup
+        87: ldc           #155                // String POSTINITIALIZATION
+        89: iconst_5
+        90: ldc           #157                // String Post-initializing mods
+        92: ldc           #159                // class net/minecraftforge/fml/common/event/FMLPostInitializationEvent
+        94: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+        97: putstatic     #121                // Field POSTINITIALIZATION:Lnet/minecraftforge/fml/common/LoaderState;
+       100: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+       103: dup
+       104: ldc           #160                // String AVAILABLE
+       106: bipush        6
+       108: ldc           #162                // String Mod loading complete
+       110: ldc           #164                // class net/minecraftforge/fml/common/event/FMLLoadCompleteEvent
+       112: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+       115: putstatic     #64                 // Field AVAILABLE:Lnet/minecraftforge/fml/common/LoaderState;
+       118: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+       121: dup
+       122: ldc           #165                // String SERVER_ABOUT_TO_START
+       124: bipush        7
+       126: ldc           #167                // String Server about to start
+       128: ldc           #169                // class net/minecraftforge/fml/common/event/FMLServerAboutToStartEvent
+       130: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+       133: putstatic     #123                // Field SERVER_ABOUT_TO_START:Lnet/minecraftforge/fml/common/LoaderState;
+       136: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+       139: dup
+       140: ldc           #170                // String SERVER_STARTING
+       142: bipush        8
+       144: ldc           #172                // String Server starting
+       146: ldc           #174                // class net/minecraftforge/fml/common/event/FMLServerStartingEvent
+       148: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+       151: putstatic     #125                // Field SERVER_STARTING:Lnet/minecraftforge/fml/common/LoaderState;
+       154: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+       157: dup
+       158: ldc           #175                // String SERVER_STARTED
+       160: bipush        9
+       162: ldc           #177                // String Server started
+       164: ldc           #179                // class net/minecraftforge/fml/common/event/FMLServerStartedEvent
+       166: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+       169: putstatic     #127                // Field SERVER_STARTED:Lnet/minecraftforge/fml/common/LoaderState;
+       172: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+       175: dup
+       176: ldc           #180                // String SERVER_STOPPING
+       178: bipush        10
+       180: ldc           #182                // String Server stopping
+       182: ldc           #184                // class net/minecraftforge/fml/common/event/FMLServerStoppingEvent
+       184: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+       187: putstatic     #129                // Field SERVER_STOPPING:Lnet/minecraftforge/fml/common/LoaderState;
+       190: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+       193: dup
+       194: ldc           #185                // String SERVER_STOPPED
+       196: bipush        11
+       198: ldc           #187                // String Server stopped
+       200: ldc           #189                // class net/minecraftforge/fml/common/event/FMLServerStoppedEvent
+       202: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+       205: putstatic     #62                 // Field SERVER_STOPPED:Lnet/minecraftforge/fml/common/LoaderState;
+       208: new           #2                  // class net/minecraftforge/fml/common/LoaderState
+       211: dup
+       212: ldc           #190                // String ERRORED
+       214: bipush        12
+       216: ldc           #192                // String Mod Loading errored
+       218: aconst_null
+       219: invokespecial #136                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/Class;)V
+       222: putstatic     #60                 // Field ERRORED:Lnet/minecraftforge/fml/common/LoaderState;
+       225: invokestatic  #194                // Method $values:()[Lnet/minecraftforge/fml/common/LoaderState;
+       228: putstatic     #34                 // Field $VALUES:[Lnet/minecraftforge/fml/common/LoaderState;
+       231: return
+}

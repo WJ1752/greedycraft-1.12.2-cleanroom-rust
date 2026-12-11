@@ -1,0 +1,83 @@
+Compiled from "CompatFluxNetworks.java"
+public class lykrast.jetif.compat.CompatFluxNetworks extends lykrast.jetif.JETIFCompat {
+  public lykrast.jetif.compat.CompatFluxNetworks();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: ldc           #9                  // String fluxnetworks
+         3: invokespecial #12                 // Method lykrast/jetif/JETIFCompat."<init>":(Ljava/lang/String;)V
+         6: return
+
+  public void addRecipes(java.util.List<lykrast.jetif.JETIFWrapper>);
+    descriptor: (Ljava/util/List;)V
+    Code:
+         0: aload_0
+         1: invokespecial #20                 // Method shouldRegister:()Z
+         4: ifeq          58
+         7: aload_1
+         8: new           #22                 // class lykrast/jetif/JETIFWrapper
+        11: dup
+        12: new           #24                 // class net/minecraftforge/fluids/FluidStack
+        15: dup
+        16: getstatic     #30                 // Field net/minecraftforge/fluids/FluidRegistry.LAVA:Lnet/minecraftforge/fluids/Fluid;
+        19: sipush        1000
+        22: invokespecial #33                 // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+        25: ldc           #35                 // String jetif.fluxnetworks.fire
+        27: ldc           #37                 // String fluxnetworks:flux
+        29: invokestatic  #41                 // Method getModdedItem:(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;
+        32: iconst_1
+        33: anewarray     #43                 // class net/minecraft/item/ItemStack
+        36: dup
+        37: iconst_0
+        38: new           #43                 // class net/minecraft/item/ItemStack
+        41: dup
+        42: getstatic     #49                 // Field net/minecraft/init/Items.field_151137_ax:Lnet/minecraft/item/Item;
+        45: invokespecial #52                 // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+        48: aastore
+        49: invokespecial #55                 // Method lykrast/jetif/JETIFWrapper."<init>":(Lnet/minecraftforge/fluids/FluidStack;Ljava/lang/String;Lnet/minecraft/item/ItemStack;[Lnet/minecraft/item/ItemStack;)V
+        52: invokeinterface #61,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        57: pop
+        58: return
+
+  private boolean shouldRegister();
+    descriptor: ()Z
+    Code:
+         0: ldc           #68                 // String fluxnetworks.FluxConfig
+         2: invokestatic  #74                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+         5: astore_1
+         6: aload_1
+         7: ldc           #76                 // String enableFluxRecipe
+         9: invokestatic  #82                 // Method net/minecraftforge/fml/common/ObfuscationReflectionHelper.findField:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+        12: astore_2
+        13: aload_1
+        14: ldc           #84                 // String enableOldRecipe
+        16: invokestatic  #82                 // Method net/minecraftforge/fml/common/ObfuscationReflectionHelper.findField:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+        19: astore_3
+        20: aload_2
+        21: aconst_null
+        22: invokevirtual #90                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        25: checkcast     #92                 // class java/lang/Boolean
+        28: invokevirtual #95                 // Method java/lang/Boolean.booleanValue:()Z
+        31: ifeq          52
+        34: aload_3
+        35: aconst_null
+        36: invokevirtual #90                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        39: checkcast     #92                 // class java/lang/Boolean
+        42: invokevirtual #95                 // Method java/lang/Boolean.booleanValue:()Z
+        45: ifeq          52
+        48: iconst_1
+        49: goto          53
+        52: iconst_0
+        53: ireturn
+        54: astore_1
+        55: getstatic     #101                // Field lykrast/jetif/JETIF.logger:Lorg/apache/logging/log4j/Logger;
+        58: ldc           #103                // String Couldn\'t load config field for Flux Networks, report this issue on JETIF\'s GitHub
+        60: invokeinterface #108,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        65: aload_1
+        66: invokevirtual #111                // Method java/lang/Exception.printStackTrace:()V
+        69: iconst_1
+        70: ireturn
+      Exception table:
+         from    to  target type
+             0    53    54   Class java/lang/Exception
+}

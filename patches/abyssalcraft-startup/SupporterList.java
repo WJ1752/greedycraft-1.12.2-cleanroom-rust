@@ -18,6 +18,9 @@ public final class SupporterList {
     private SupporterList() {}
 
     public static InputStream open(URL url) throws IOException {
+        if (Boolean.getBoolean("cleanroom.cache.offline")) {
+            throw new SocketTimeoutException("Skipped supporter list in offline mode");
+        }
         // DNS, proxies and a slow stream can exceed either individual socket timeout.
         // Only byte I/O runs on this daemon. AbyssalCraft still creates its GUI on the client thread.
         FutureTask<byte[]> download = new FutureTask<>(() -> read(url));

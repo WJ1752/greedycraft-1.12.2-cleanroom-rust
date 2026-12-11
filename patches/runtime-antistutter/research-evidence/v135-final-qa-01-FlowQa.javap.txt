@@ -1,0 +1,1443 @@
+Compiled from "FlowQa.java"
+public final class qa.flow.FlowQa {
+  private static final java.lang.String SAVE = "gc112-mixed-factory";
+
+  private static final boolean ENABLED;
+
+  private static final java.lang.String SUITE;
+
+  private static final java.lang.String VISIBLE_GATE;
+
+  private static final java.lang.String WORLD_GATE;
+
+  private static qa.flow.MachineSuite machines;
+
+  private static final java.util.Map<java.lang.String, java.util.ArrayList<java.lang.Long>> frames;
+
+  private static final java.util.Map<java.lang.String, java.util.ArrayList<java.lang.Long>> ticks;
+
+  private static volatile boolean ready;
+
+  private static volatile boolean finished;
+
+  private static volatile java.lang.String stage;
+
+  private static volatile float yaw;
+
+  private static boolean opened;
+
+  private static boolean reported;
+
+  private static boolean menuSeen;
+
+  private static long openedAt;
+
+  private static long lastFrame;
+
+  private static long tickStart;
+
+  private static java.lang.String frameStage;
+
+  private static java.lang.String clientStage;
+
+  private static int age;
+
+  private static int work;
+
+  private static int checks;
+
+  private static int missing;
+
+  private static int inspect;
+
+  public qa.flow.FlowQa();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static synchronized void log(java.lang.String);
+    Code:
+       0: new           #7                  // class java/io/FileWriter
+       3: dup
+       4: ldc           #9                  // String mixed-factory-results.txt
+       6: iconst_1
+       7: invokespecial #11                 // Method java/io/FileWriter."<init>":(Ljava/lang/String;Z)V
+      10: astore_1
+      11: aload_1
+      12: new           #14                 // class java/lang/StringBuilder
+      15: dup
+      16: invokespecial #16                 // Method java/lang/StringBuilder."<init>":()V
+      19: aload_0
+      20: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      23: ldc           #21                 // String \n
+      25: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      28: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      31: invokevirtual #27                 // Method java/io/FileWriter.write:(Ljava/lang/String;)V
+      34: aload_1
+      35: invokevirtual #31                 // Method java/io/FileWriter.close:()V
+      38: goto          57
+      41: astore_2
+      42: aload_1
+      43: invokevirtual #31                 // Method java/io/FileWriter.close:()V
+      46: goto          55
+      49: astore_3
+      50: aload_2
+      51: aload_3
+      52: invokevirtual #36                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      55: aload_2
+      56: athrow
+      57: goto          70
+      60: astore_1
+      61: new           #42                 // class java/lang/IllegalStateException
+      64: dup
+      65: aload_1
+      66: invokespecial #44                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/Throwable;)V
+      69: athrow
+      70: return
+    Exception table:
+       from    to  target type
+          11    34    41   Class java/lang/Throwable
+          42    46    49   Class java/lang/Throwable
+           0    57    60   Class java/io/IOException
+
+  private static void report(java.lang.String, java.util.Map<java.lang.String, java.util.ArrayList<java.lang.Long>>);
+    Code:
+       0: aload_1
+       1: invokeinterface #46,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       6: invokeinterface #52,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      11: astore_2
+      12: aload_2
+      13: invokeinterface #58,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      18: ifeq          349
+      21: aload_2
+      22: invokeinterface #64,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      27: checkcast     #68                 // class java/util/Map$Entry
+      30: astore_3
+      31: aload_3
+      32: invokeinterface #70,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      37: checkcast     #73                 // class java/util/ArrayList
+      40: astore        4
+      42: aload         4
+      44: invokestatic  #75                 // Method java/util/Collections.sort:(Ljava/util/List;)V
+      47: aload         4
+      49: invokevirtual #81                 // Method java/util/ArrayList.size:()I
+      52: istore        5
+      54: iconst_0
+      55: istore        6
+      57: dconst_0
+      58: dstore        7
+      60: aload         4
+      62: invokevirtual #85                 // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+      65: astore        9
+      67: aload         9
+      69: invokeinterface #58,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      74: ifeq          119
+      77: aload         9
+      79: invokeinterface #64,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      84: checkcast     #86                 // class java/lang/Long
+      87: invokevirtual #88                 // Method java/lang/Long.longValue:()J
+      90: lstore        10
+      92: dload         7
+      94: lload         10
+      96: l2d
+      97: ldc2_w        #92                 // double 1000000.0d
+     100: ddiv
+     101: dadd
+     102: dstore        7
+     104: lload         10
+     106: ldc2_w        #94                 // long 50000000l
+     109: lcmp
+     110: ifle          116
+     113: iinc          6, 1
+     116: goto          67
+     119: getstatic     #96                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+     122: ldc           #102                // String %s %s n=%d mean=%.2f p95=%.2f p99=%.2f max=%.2f over50=%d
+     124: bipush        8
+     126: anewarray     #2                  // class java/lang/Object
+     129: dup
+     130: iconst_0
+     131: aload_0
+     132: aastore
+     133: dup
+     134: iconst_1
+     135: aload_3
+     136: invokeinterface #104,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     141: aastore
+     142: dup
+     143: iconst_2
+     144: iload         5
+     146: invokestatic  #107                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     149: aastore
+     150: dup
+     151: iconst_3
+     152: dload         7
+     154: iload         5
+     156: i2d
+     157: ddiv
+     158: invokestatic  #113                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     161: aastore
+     162: dup
+     163: iconst_4
+     164: aload         4
+     166: ldc2_w        #118                // double 0.95d
+     169: iload         5
+     171: i2d
+     172: dmul
+     173: invokestatic  #120                // Method java/lang/Math.ceil:(D)D
+     176: d2i
+     177: iconst_1
+     178: isub
+     179: invokevirtual #126                // Method java/util/ArrayList.get:(I)Ljava/lang/Object;
+     182: checkcast     #86                 // class java/lang/Long
+     185: invokevirtual #88                 // Method java/lang/Long.longValue:()J
+     188: l2d
+     189: ldc2_w        #92                 // double 1000000.0d
+     192: ddiv
+     193: invokestatic  #113                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     196: aastore
+     197: dup
+     198: iconst_5
+     199: aload         4
+     201: ldc2_w        #130                // double 0.99d
+     204: iload         5
+     206: i2d
+     207: dmul
+     208: invokestatic  #120                // Method java/lang/Math.ceil:(D)D
+     211: d2i
+     212: iconst_1
+     213: isub
+     214: invokevirtual #126                // Method java/util/ArrayList.get:(I)Ljava/lang/Object;
+     217: checkcast     #86                 // class java/lang/Long
+     220: invokevirtual #88                 // Method java/lang/Long.longValue:()J
+     223: l2d
+     224: ldc2_w        #92                 // double 1000000.0d
+     227: ddiv
+     228: invokestatic  #113                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     231: aastore
+     232: dup
+     233: bipush        6
+     235: aload         4
+     237: iload         5
+     239: iconst_1
+     240: isub
+     241: invokevirtual #126                // Method java/util/ArrayList.get:(I)Ljava/lang/Object;
+     244: checkcast     #86                 // class java/lang/Long
+     247: invokevirtual #88                 // Method java/lang/Long.longValue:()J
+     250: l2d
+     251: ldc2_w        #92                 // double 1000000.0d
+     254: ddiv
+     255: invokestatic  #113                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     258: aastore
+     259: dup
+     260: bipush        7
+     262: iload         6
+     264: invokestatic  #107                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     267: aastore
+     268: invokestatic  #132                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     271: astore        9
+     273: aload_0
+     274: ldc           #138                // String FRAME
+     276: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     279: ifeq          341
+     282: new           #14                 // class java/lang/StringBuilder
+     285: dup
+     286: invokespecial #16                 // Method java/lang/StringBuilder."<init>":()V
+     289: aload         9
+     291: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     294: getstatic     #96                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+     297: ldc           #144                // String  sampledSeconds=%.2f perMin=%.2f
+     299: iconst_2
+     300: anewarray     #2                  // class java/lang/Object
+     303: dup
+     304: iconst_0
+     305: dload         7
+     307: ldc2_w        #146                // double 1000.0d
+     310: ddiv
+     311: invokestatic  #113                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     314: aastore
+     315: dup
+     316: iconst_1
+     317: ldc           #148                // int 60000
+     319: iload         6
+     321: imul
+     322: i2d
+     323: dload         7
+     325: ddiv
+     326: invokestatic  #113                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     329: aastore
+     330: invokestatic  #132                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     333: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     336: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     339: astore        9
+     341: aload         9
+     343: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+     346: goto          12
+     349: return
+
+  private static synchronized void sample(java.util.Map<java.lang.String, java.util.ArrayList<java.lang.Long>>, java.lang.String, long);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #154,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       7: invokeinterface #158,  3          // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      12: checkcast     #73                 // class java/util/ArrayList
+      15: lload_2
+      16: invokestatic  #162                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      19: invokevirtual #165                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: return
+
+  public static void frame(net.minecraftforge.fml.common.gameevent.TickEvent$RenderTickEvent);
+    Code:
+       0: getstatic     #168                // Field ENABLED:Z
+       3: ifeq          28
+       6: getstatic     #172                // Field ready:Z
+       9: ifeq          28
+      12: getstatic     #175                // Field finished:Z
+      15: ifne          28
+      18: aload_0
+      19: getfield      #178                // Field net/minecraftforge/fml/common/gameevent/TickEvent$RenderTickEvent.phase:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      22: getstatic     #184                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      25: if_acmpeq     29
+      28: return
+      29: invokestatic  #189                // Method java/lang/System.nanoTime:()J
+      32: lstore_1
+      33: getstatic     #194                // Field stage:Ljava/lang/String;
+      36: astore_3
+      37: aload_3
+      38: getstatic     #198                // Field frameStage:Ljava/lang/String;
+      41: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      44: ifeq          67
+      47: getstatic     #201                // Field lastFrame:J
+      50: lconst_0
+      51: lcmp
+      52: ifeq          67
+      55: getstatic     #205                // Field frames:Ljava/util/Map;
+      58: aload_3
+      59: lload_1
+      60: getstatic     #201                // Field lastFrame:J
+      63: lsub
+      64: invokestatic  #209                // Method sample:(Ljava/util/Map;Ljava/lang/String;J)V
+      67: aload_3
+      68: putstatic     #198                // Field frameStage:Ljava/lang/String;
+      71: lload_1
+      72: putstatic     #201                // Field lastFrame:J
+      75: return
+
+  private static void checkJei();
+    Code:
+       0: invokestatic  #213                // Method mezz/jei/Internal.getIngredientFilter:()Lmezz/jei/ingredients/IngredientFilter;
+       3: astore_0
+       4: aload_0
+       5: invokevirtual #219                // Method mezz/jei/ingredients/IngredientFilter.getFilterText:()Ljava/lang/String;
+       8: astore_1
+       9: aload_0
+      10: ldc           #224                // String &diamond
+      12: invokevirtual #226                // Method mezz/jei/ingredients/IngredientFilter.setFilterText:(Ljava/lang/String;)V
+      15: aload_0
+      16: invokevirtual #229                // Method mezz/jei/ingredients/IngredientFilter.getFilteredIngredients:()Lcom/google/common/collect/ImmutableList;
+      19: invokevirtual #233                // Method com/google/common/collect/ImmutableList.iterator:()Lcom/google/common/collect/UnmodifiableIterator;
+      22: astore_2
+      23: aload_2
+      24: invokeinterface #58,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      29: ifeq          73
+      32: aload_2
+      33: invokeinterface #64,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      38: astore_3
+      39: aload_3
+      40: instanceof    #238                // class net/minecraft/item/ItemStack
+      43: ifeq          70
+      46: aload_3
+      47: checkcast     #238                // class net/minecraft/item/ItemStack
+      50: invokevirtual #240                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      53: getstatic     #244                // Field net/minecraft/init/Items.field_151045_i:Lnet/minecraft/item/Item;
+      56: if_acmpne     70
+      59: ldc           #250                // String JEI_SEARCH minecraft:diamond PASS
+      61: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+      64: aload_0
+      65: aload_1
+      66: invokevirtual #226                // Method mezz/jei/ingredients/IngredientFilter.setFilterText:(Ljava/lang/String;)V
+      69: return
+      70: goto          23
+      73: new           #42                 // class java/lang/IllegalStateException
+      76: dup
+      77: ldc           #252                // String Expected JEI resource-id search to include minecraft:diamond
+      79: invokespecial #254                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      82: athrow
+      83: astore        4
+      85: aload_0
+      86: aload_1
+      87: invokevirtual #226                // Method mezz/jei/ingredients/IngredientFilter.setFilterText:(Ljava/lang/String;)V
+      90: aload         4
+      92: athrow
+    Exception table:
+       from    to  target type
+           9    64    83   any
+          70    85    83   any
+
+  private static void fail(java.lang.Throwable);
+    Code:
+       0: new           #14                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #16                 // Method java/lang/StringBuilder."<init>":()V
+       7: ldc_w         #256                // String FAIL
+      10: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      13: aload_0
+      14: invokevirtual #258                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      17: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      20: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+      23: aload_0
+      24: invokevirtual #261                // Method java/lang/Throwable.printStackTrace:()V
+      27: iconst_1
+      28: putstatic     #175                // Field finished:Z
+      31: return
+
+  private static void reportCoverage(net.minecraft.client.Minecraft);
+    Code:
+       0: getstatic     #264                // Field checks:I
+       3: ifle          71
+       6: new           #14                 // class java/lang/StringBuilder
+       9: dup
+      10: invokespecial #16                 // Method java/lang/StringBuilder."<init>":()V
+      13: ldc_w         #268                // String COVERAGE
+      16: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      19: getstatic     #270                // Field clientStage:Ljava/lang/String;
+      22: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      25: ldc_w         #273                // String  chunks_missing=
+      28: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      31: getstatic     #275                // Field missing:I
+      34: invokevirtual #278                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      37: ldc_w         #281                // String /
+      40: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      43: getstatic     #264                // Field checks:I
+      46: invokevirtual #278                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      49: ldc_w         #283                // String  mesh=
+      52: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      55: aload_0
+      56: getfield      #285                // Field net/minecraft/client/Minecraft.field_71438_f:Lnet/minecraft/client/renderer/RenderGlobal;
+      59: invokevirtual #291                // Method net/minecraft/client/renderer/RenderGlobal.func_72735_c:()Ljava/lang/String;
+      62: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      65: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      68: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+      71: iconst_0
+      72: putstatic     #264                // Field checks:I
+      75: iconst_0
+      76: putstatic     #275                // Field missing:I
+      79: return
+
+  public static void client(net.minecraftforge.fml.common.gameevent.TickEvent$ClientTickEvent);
+    Code:
+       0: getstatic     #168                // Field ENABLED:Z
+       3: ifeq          16
+       6: aload_0
+       7: getfield      #296                // Field net/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent.phase:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      10: getstatic     #184                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.END:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      13: if_acmpeq     17
+      16: return
+      17: invokestatic  #299                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+      20: astore_1
+      21: getstatic     #175                // Field finished:Z
+      24: ifeq          84
+      27: getstatic     #303                // Field reported:Z
+      30: ifne          79
+      33: ldc           #150                // class qa/flow/FlowQa
+      35: dup
+      36: astore_2
+      37: monitorenter
+      38: aload_1
+      39: invokestatic  #306                // Method reportCoverage:(Lnet/minecraft/client/Minecraft;)V
+      42: ldc           #138                // String FRAME
+      44: getstatic     #205                // Field frames:Ljava/util/Map;
+      47: invokestatic  #310                // Method report:(Ljava/lang/String;Ljava/util/Map;)V
+      50: ldc_w         #314                // String TICK
+      53: getstatic     #316                // Field ticks:Ljava/util/Map;
+      56: invokestatic  #310                // Method report:(Ljava/lang/String;Ljava/util/Map;)V
+      59: ldc_w         #319                // String END
+      62: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+      65: iconst_1
+      66: putstatic     #303                // Field reported:Z
+      69: aload_2
+      70: monitorexit
+      71: goto          79
+      74: astore_3
+      75: aload_2
+      76: monitorexit
+      77: aload_3
+      78: athrow
+      79: aload_1
+      80: invokevirtual #320                // Method net/minecraft/client/Minecraft.func_71400_g:()V
+      83: return
+      84: getstatic     #323                // Field opened:Z
+      87: ifne          376
+      90: aload_1
+      91: getfield      #326                // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+      94: ifnonnull     376
+      97: aload_1
+      98: getfield      #330                // Field net/minecraft/client/Minecraft.field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+     101: ifnull        376
+     104: aload_1
+     105: getfield      #330                // Field net/minecraft/client/Minecraft.field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+     108: invokevirtual #334                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     111: invokevirtual #338                // Method java/lang/Class.getName:()Ljava/lang/String;
+     114: getstatic     #96                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+     117: invokevirtual #343                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+     120: ldc_w         #347                // String mainmenu
+     123: invokevirtual #349                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     126: ifeq          376
+     129: getstatic     #353                // Field menuSeen:Z
+     132: ifne          240
+     135: aload_1
+     136: getfield      #356                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     139: iconst_0
+     140: putfield      #360                // Field net/minecraft/client/settings/GameSettings.field_82881_y:Z
+     143: aload_1
+     144: getfield      #365                // Field net/minecraft/client/Minecraft.field_71443_c:I
+     147: sipush        1920
+     150: if_icmpne     163
+     153: aload_1
+     154: getfield      #368                // Field net/minecraft/client/Minecraft.field_71440_d:I
+     157: sipush        1080
+     160: if_icmpeq     207
+     163: new           #42                 // class java/lang/IllegalStateException
+     166: dup
+     167: new           #14                 // class java/lang/StringBuilder
+     170: dup
+     171: invokespecial #16                 // Method java/lang/StringBuilder."<init>":()V
+     174: ldc_w         #371                // String Expected 1920x1080 framebuffer, got
+     177: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     180: aload_1
+     181: getfield      #365                // Field net/minecraft/client/Minecraft.field_71443_c:I
+     184: invokevirtual #278                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     187: ldc_w         #373                // String x
+     190: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     193: aload_1
+     194: getfield      #368                // Field net/minecraft/client/Minecraft.field_71440_d:I
+     197: invokevirtual #278                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     200: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     203: invokespecial #254                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     206: athrow
+     207: new           #14                 // class java/lang/StringBuilder
+     210: dup
+     211: invokespecial #16                 // Method java/lang/StringBuilder."<init>":()V
+     214: ldc_w         #375                // String menu framebuffer=1920x1080 cap=
+     217: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     220: aload_1
+     221: getfield      #356                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     224: getfield      #377                // Field net/minecraft/client/settings/GameSettings.field_74350_i:I
+     227: invokevirtual #278                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     230: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     233: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+     236: iconst_1
+     237: putstatic     #353                // Field menuSeen:Z
+     240: getstatic     #380                // Field VISIBLE_GATE:Ljava/lang/String;
+     243: ifnull        275
+     246: getstatic     #380                // Field VISIBLE_GATE:Ljava/lang/String;
+     249: invokevirtual #383                // Method java/lang/String.trim:()Ljava/lang/String;
+     252: invokevirtual #386                // Method java/lang/String.isEmpty:()Z
+     255: ifne          275
+     258: new           #389                // class java/io/File
+     261: dup
+     262: getstatic     #380                // Field VISIBLE_GATE:Ljava/lang/String;
+     265: invokespecial #391                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     268: invokevirtual #392                // Method java/io/File.isFile:()Z
+     271: ifne          275
+     274: return
+     275: iconst_1
+     276: putstatic     #323                // Field opened:Z
+     279: invokestatic  #189                // Method java/lang/System.nanoTime:()J
+     282: putstatic     #395                // Field openedAt:J
+     285: ldc_w         #398                // String 1
+     288: ldc_w         #400                // String GC112_QA_MENU_ONLY
+     291: invokestatic  #402                // Method java/lang/System.getenv:(Ljava/lang/String;)Ljava/lang/String;
+     294: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     297: ifeq          305
+     300: aload_1
+     301: invokevirtual #320                // Method net/minecraft/client/Minecraft.func_71400_g:()V
+     304: return
+     305: aconst_null
+     306: astore_2
+     307: new           #389                // class java/io/File
+     310: dup
+     311: ldc_w         #406                // String saves/gc112-mixed-factory/level.dat
+     314: invokespecial #391                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     317: invokevirtual #392                // Method java/io/File.isFile:()Z
+     320: ifne          365
+     323: ldc_w         #408                // String BIOMESOP
+     326: invokestatic  #410                // Method net/minecraft/world/WorldType.func_77130_a:(Ljava/lang/String;)Lnet/minecraft/world/WorldType;
+     329: astore_3
+     330: aload_3
+     331: ifnonnull     345
+     334: new           #42                 // class java/lang/IllegalStateException
+     337: dup
+     338: ldc_w         #416                // String Missing Biomes O\' Plenty world type
+     341: invokespecial #254                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     344: athrow
+     345: new           #418                // class net/minecraft/world/WorldSettings
+     348: dup
+     349: ldc2_w        #420                // long 286612l
+     352: getstatic     #422                // Field net/minecraft/world/GameType.CREATIVE:Lnet/minecraft/world/GameType;
+     355: iconst_1
+     356: iconst_0
+     357: aload_3
+     358: invokespecial #428                // Method net/minecraft/world/WorldSettings."<init>":(JLnet/minecraft/world/GameType;ZZLnet/minecraft/world/WorldType;)V
+     361: invokevirtual #431                // Method net/minecraft/world/WorldSettings.func_77166_b:()Lnet/minecraft/world/WorldSettings;
+     364: astore_2
+     365: aload_1
+     366: ldc_w         #435                // String gc112-mixed-factory
+     369: ldc_w         #435                // String gc112-mixed-factory
+     372: aload_2
+     373: invokevirtual #437                // Method net/minecraft/client/Minecraft.func_71371_a:(Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/world/WorldSettings;)V
+     376: getstatic     #323                // Field opened:Z
+     379: ifeq          396
+     382: aload_1
+     383: getfield      #326                // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+     386: ifnull        396
+     389: aload_1
+     390: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     393: ifnonnull     397
+     396: return
+     397: aload_1
+     398: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     401: invokestatic  #445                // Method qa/flow/TransportStructures.clientTick:(Lnet/minecraft/client/entity/EntityPlayerSP;)V
+     404: aload_1
+     405: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     408: invokestatic  #451                // Method qa/flow/PortalStructures.clientTick:(Lnet/minecraft/client/entity/EntityPlayerSP;)V
+     411: aload_1
+     412: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     415: invokestatic  #454                // Method qa/flow/VanillaEndCoverage.clientTick:(Lnet/minecraft/client/entity/EntityPlayerSP;)V
+     418: getstatic     #172                // Field ready:Z
+     421: ifne          495
+     424: aload_1
+     425: aconst_null
+     426: invokevirtual #457                // Method net/minecraft/client/Minecraft.func_147108_a:(Lnet/minecraft/client/gui/GuiScreen;)V
+     429: new           #14                 // class java/lang/StringBuilder
+     432: dup
+     433: invokespecial #16                 // Method java/lang/StringBuilder."<init>":()V
+     436: ldc_w         #461                // String menu_to_player_ms=
+     439: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     442: invokestatic  #189                // Method java/lang/System.nanoTime:()J
+     445: getstatic     #395                // Field openedAt:J
+     448: lsub
+     449: ldc2_w        #463                // long 1000000l
+     452: ldiv
+     453: invokevirtual #465                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+     456: ldc_w         #468                // String  framebuffer=
+     459: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     462: aload_1
+     463: getfield      #365                // Field net/minecraft/client/Minecraft.field_71443_c:I
+     466: invokevirtual #278                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     469: ldc_w         #373                // String x
+     472: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     475: aload_1
+     476: getfield      #368                // Field net/minecraft/client/Minecraft.field_71440_d:I
+     479: invokevirtual #278                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     482: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     485: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+     488: invokestatic  #470                // Method checkJei:()V
+     491: iconst_1
+     492: putstatic     #172                // Field ready:Z
+     495: getstatic     #194                // Field stage:Ljava/lang/String;
+     498: astore_2
+     499: aload_2
+     500: getstatic     #270                // Field clientStage:Ljava/lang/String;
+     503: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     506: ifne          556
+     509: aload_1
+     510: invokestatic  #306                // Method reportCoverage:(Lnet/minecraft/client/Minecraft;)V
+     513: aload_2
+     514: putstatic     #270                // Field clientStage:Ljava/lang/String;
+     517: new           #14                 // class java/lang/StringBuilder
+     520: dup
+     521: invokespecial #16                 // Method java/lang/StringBuilder."<init>":()V
+     524: ldc_w         #473                // String client phase
+     527: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     530: aload_2
+     531: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     534: ldc_w         #475                // String  cap=
+     537: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     540: aload_1
+     541: getfield      #356                // Field net/minecraft/client/Minecraft.field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+     544: getfield      #377                // Field net/minecraft/client/settings/GameSettings.field_74350_i:I
+     547: invokevirtual #278                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     550: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     553: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+     556: aload_2
+     557: ldc_w         #477                // String plant
+     560: invokevirtual #479                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     563: ifeq          602
+     566: aload_1
+     567: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     570: aload_1
+     571: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     574: getstatic     #483                // Field yaw:F
+     577: dup_x1
+     578: putfield      #487                // Field net/minecraft/client/entity/EntityPlayerSP.field_70126_B:F
+     581: putfield      #492                // Field net/minecraft/client/entity/EntityPlayerSP.field_70177_z:F
+     584: aload_1
+     585: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     588: aload_1
+     589: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     592: ldc_w         #495                // float 17.0f
+     595: dup_x1
+     596: putfield      #496                // Field net/minecraft/client/entity/EntityPlayerSP.field_70127_C:F
+     599: putfield      #499                // Field net/minecraft/client/entity/EntityPlayerSP.field_70125_A:F
+     602: getstatic     #502                // Field inspect:I
+     605: iconst_1
+     606: iadd
+     607: dup
+     608: putstatic     #502                // Field inspect:I
+     611: iconst_4
+     612: irem
+     613: ifne          703
+     616: aload_1
+     617: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     620: getfield      #505                // Field net/minecraft/client/entity/EntityPlayerSP.field_70176_ah:I
+     623: istore_3
+     624: aload_1
+     625: getfield      #441                // Field net/minecraft/client/Minecraft.field_71439_g:Lnet/minecraft/client/entity/EntityPlayerSP;
+     628: getfield      #508                // Field net/minecraft/client/entity/EntityPlayerSP.field_70164_aj:I
+     631: istore        4
+     633: bipush        -2
+     635: istore        5
+     637: iload         5
+     639: iconst_2
+     640: if_icmpgt     703
+     643: bipush        -2
+     645: istore        6
+     647: iload         6
+     649: iconst_2
+     650: if_icmpgt     697
+     653: getstatic     #264                // Field checks:I
+     656: iconst_1
+     657: iadd
+     658: putstatic     #264                // Field checks:I
+     661: aload_1
+     662: getfield      #326                // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+     665: invokevirtual #511                // Method net/minecraft/client/multiplayer/WorldClient.func_72863_F:()Lnet/minecraft/client/multiplayer/ChunkProviderClient;
+     668: iload_3
+     669: iload         5
+     671: iadd
+     672: iload         4
+     674: iload         6
+     676: iadd
+     677: invokevirtual #517                // Method net/minecraft/client/multiplayer/ChunkProviderClient.func_186026_b:(II)Lnet/minecraft/world/chunk/Chunk;
+     680: ifnonnull     691
+     683: getstatic     #275                // Field missing:I
+     686: iconst_1
+     687: iadd
+     688: putstatic     #275                // Field missing:I
+     691: iinc          6, 1
+     694: goto          647
+     697: iinc          5, 1
+     700: goto          637
+     703: goto          711
+     706: astore_2
+     707: aload_2
+     708: invokestatic  #523                // Method fail:(Ljava/lang/Throwable;)V
+     711: return
+    Exception table:
+       from    to  target type
+          38    71    74   any
+          74    77    74   any
+          84   274   706   Class java/lang/Throwable
+         275   304   706   Class java/lang/Throwable
+         305   396   706   Class java/lang/Throwable
+         397   703   706   Class java/lang/Throwable
+
+  private static void camera(net.minecraft.entity.player.EntityPlayerMP, double, double, double, float);
+    Code:
+       0: fload         7
+       2: putstatic     #483                // Field yaw:F
+       5: aload_0
+       6: getfield      #526                // Field net/minecraft/entity/player/EntityPlayerMP.field_71075_bZ:Lnet/minecraft/entity/player/PlayerCapabilities;
+       9: iconst_1
+      10: putfield      #532                // Field net/minecraft/entity/player/PlayerCapabilities.field_75100_b:Z
+      13: aload_0
+      14: invokevirtual #537                // Method net/minecraft/entity/player/EntityPlayerMP.func_71016_p:()V
+      17: aload_0
+      18: getfield      #540                // Field net/minecraft/entity/player/EntityPlayerMP.field_71135_a:Lnet/minecraft/network/NetHandlerPlayServer;
+      21: dload_1
+      22: dload_3
+      23: dload         5
+      25: fload         7
+      27: ldc_w         #495                // float 17.0f
+      30: invokevirtual #544                // Method net/minecraft/network/NetHandlerPlayServer.func_147364_a:(DDDFF)V
+      33: return
+
+  private static void phase(java.lang.String);
+    Code:
+       0: aload_0
+       1: putstatic     #194                // Field stage:Ljava/lang/String;
+       4: iconst_0
+       5: putstatic     #550                // Field age:I
+       8: new           #14                 // class java/lang/StringBuilder
+      11: dup
+      12: invokespecial #16                 // Method java/lang/StringBuilder."<init>":()V
+      15: ldc_w         #553                // String server phase
+      18: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      21: getstatic     #194                // Field stage:Ljava/lang/String;
+      24: invokevirtual #17                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      27: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      30: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+      33: return
+
+  private static void build(net.minecraft.world.WorldServer, net.minecraft.entity.player.EntityPlayerMP);
+    Code:
+       0: sipush        -166
+       3: istore_2
+       4: iload_2
+       5: bipush        -72
+       7: if_icmpgt     111
+      10: sipush        307
+      13: istore_3
+      14: iload_3
+      15: sipush        396
+      18: if_icmpgt     105
+      21: sipush        165
+      24: istore        4
+      26: iload         4
+      28: sipush        188
+      31: if_icmpgt     99
+      34: new           #555                // class net/minecraft/util/math/BlockPos
+      37: dup
+      38: iload_2
+      39: iload         4
+      41: iload_3
+      42: invokespecial #557                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+      45: astore        5
+      47: aload_0
+      48: aload         5
+      50: invokevirtual #560                // Method net/minecraft/world/WorldServer.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+      53: invokeinterface #566,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+      58: getstatic     #572                // Field net/minecraft/init/Blocks.field_150350_a:Lnet/minecraft/block/Block;
+      61: if_acmpeq     93
+      64: aload_0
+      65: aload         5
+      67: invokevirtual #578                // Method net/minecraft/world/WorldServer.func_175625_s:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+      70: ifnull        79
+      73: aload_0
+      74: aload         5
+      76: invokevirtual #582                // Method net/minecraft/world/WorldServer.func_175713_t:(Lnet/minecraft/util/math/BlockPos;)V
+      79: aload_0
+      80: aload         5
+      82: getstatic     #572                // Field net/minecraft/init/Blocks.field_150350_a:Lnet/minecraft/block/Block;
+      85: invokevirtual #586                // Method net/minecraft/block/Block.func_176223_P:()Lnet/minecraft/block/state/IBlockState;
+      88: iconst_2
+      89: invokevirtual #592                // Method net/minecraft/world/WorldServer.func_180501_a:(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z
+      92: pop
+      93: iinc          4, 1
+      96: goto          26
+      99: iinc          3, 1
+     102: goto          14
+     105: iinc          2, 1
+     108: goto          4
+     111: aload_0
+     112: ldc_w         #596                // class net/minecraft/entity/item/EntityItem
+     115: new           #598                // class net/minecraft/util/math/AxisAlignedBB
+     118: dup
+     119: ldc2_w        #600                // double -168.0d
+     122: ldc2_w        #602                // double 120.0d
+     125: ldc2_w        #604                // double 305.0d
+     128: ldc2_w        #606                // double -68.0d
+     131: ldc2_w        #608                // double 195.0d
+     134: ldc2_w        #610                // double 399.0d
+     137: invokespecial #612                // Method net/minecraft/util/math/AxisAlignedBB."<init>":(DDDDDD)V
+     140: invokevirtual #615                // Method net/minecraft/world/WorldServer.func_72872_a:(Ljava/lang/Class;Lnet/minecraft/util/math/AxisAlignedBB;)Ljava/util/List;
+     143: invokeinterface #619,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     148: astore_2
+     149: aload_2
+     150: invokeinterface #58,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     155: ifeq          175
+     158: aload_2
+     159: invokeinterface #64,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     164: checkcast     #596                // class net/minecraft/entity/item/EntityItem
+     167: astore_3
+     168: aload_3
+     169: invokevirtual #622                // Method net/minecraft/entity/item/EntityItem.func_70106_y:()V
+     172: goto          149
+     175: aload_0
+     176: aload_1
+     177: invokestatic  #625                // Method qa/flow/FactoryScenario.setup:(Lnet/minecraft/world/WorldServer;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+     180: return
+
+  public static void server(net.minecraftforge.fml.common.gameevent.TickEvent$ServerTickEvent);
+    Code:
+       0: getstatic     #168                // Field ENABLED:Z
+       3: ifeq          18
+       6: getstatic     #172                // Field ready:Z
+       9: ifeq          18
+      12: getstatic     #175                // Field finished:Z
+      15: ifeq          19
+      18: return
+      19: aload_0
+      20: getfield      #631                // Field net/minecraftforge/fml/common/gameevent/TickEvent$ServerTickEvent.phase:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      23: getstatic     #634                // Field net/minecraftforge/fml/common/gameevent/TickEvent$Phase.START:Lnet/minecraftforge/fml/common/gameevent/TickEvent$Phase;
+      26: if_acmpne     36
+      29: invokestatic  #189                // Method java/lang/System.nanoTime:()J
+      32: putstatic     #637                // Field tickStart:J
+      35: return
+      36: invokestatic  #640                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+      39: invokevirtual #646                // Method net/minecraftforge/fml/common/FMLCommonHandler.getMinecraftServerInstance:()Lnet/minecraft/server/MinecraftServer;
+      42: astore_1
+      43: aload_1
+      44: iconst_0
+      45: invokevirtual #650                // Method net/minecraft/server/MinecraftServer.func_71218_a:(I)Lnet/minecraft/world/WorldServer;
+      48: astore_2
+      49: aload_1
+      50: invokevirtual #656                // Method net/minecraft/server/MinecraftServer.func_184103_al:()Lnet/minecraft/server/management/PlayerList;
+      53: invokevirtual #660                // Method net/minecraft/server/management/PlayerList.func_181057_v:()Ljava/util/List;
+      56: invokeinterface #666,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      61: ifeq          65
+      64: return
+      65: aload_1
+      66: invokevirtual #656                // Method net/minecraft/server/MinecraftServer.func_184103_al:()Lnet/minecraft/server/management/PlayerList;
+      69: invokevirtual #660                // Method net/minecraft/server/management/PlayerList.func_181057_v:()Ljava/util/List;
+      72: iconst_0
+      73: invokeinterface #667,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      78: checkcast     #527                // class net/minecraft/entity/player/EntityPlayerMP
+      81: astore_3
+      82: getstatic     #668                // Field WORLD_GATE:Ljava/lang/String;
+      85: ifnull        117
+      88: getstatic     #668                // Field WORLD_GATE:Ljava/lang/String;
+      91: invokevirtual #383                // Method java/lang/String.trim:()Ljava/lang/String;
+      94: invokevirtual #386                // Method java/lang/String.isEmpty:()Z
+      97: ifne          117
+     100: new           #389                // class java/io/File
+     103: dup
+     104: getstatic     #668                // Field WORLD_GATE:Ljava/lang/String;
+     107: invokespecial #391                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     110: invokevirtual #392                // Method java/io/File.isFile:()Z
+     113: ifne          117
+     116: return
+     117: getstatic     #671                // Field SUITE:Ljava/lang/String;
+     120: ifnull        937
+     123: ldc_w         #674                // String mixed
+     126: getstatic     #671                // Field SUITE:Ljava/lang/String;
+     129: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     132: ifne          937
+     135: getstatic     #676                // Field machines:Lqa/flow/MachineSuite;
+     138: ifnonnull     915
+     141: ldc_w         #680                // String GC112_QA_REGISTRY_CASES
+     144: invokestatic  #402                // Method java/lang/System.getenv:(Ljava/lang/String;)Ljava/lang/String;
+     147: astore        4
+     149: aload         4
+     151: ifnull        187
+     154: aload         4
+     156: invokevirtual #383                // Method java/lang/String.trim:()Ljava/lang/String;
+     159: invokevirtual #386                // Method java/lang/String.isEmpty:()Z
+     162: ifne          187
+     165: new           #389                // class java/io/File
+     168: dup
+     169: aload         4
+     171: invokespecial #391                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     174: new           #389                // class java/io/File
+     177: dup
+     178: ldc_w         #682                // String runtime-registry-audit.xml
+     181: invokespecial #391                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     184: invokestatic  #684                // Method qa/flow/RuntimeRegistryAudit.write:(Ljava/io/File;Ljava/io/File;)V
+     187: new           #689                // class java/util/LinkedHashMap
+     190: dup
+     191: invokespecial #691                // Method java/util/LinkedHashMap."<init>":()V
+     194: astore        5
+     196: aload         5
+     198: ldc_w         #692                // String modular
+     201: invokedynamic #694,  0            // InvokeDynamic #1:run:()Lqa/flow/MachineSuite$Scenario;
+     206: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     211: pop
+     212: aload         5
+     214: ldc_w         #702                // String technology
+     217: invokedynamic #704,  0            // InvokeDynamic #2:run:()Lqa/flow/MachineSuite$Scenario;
+     222: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     227: pop
+     228: aload         5
+     230: ldc_w         #705                // String magic
+     233: invokedynamic #707,  0            // InvokeDynamic #3:run:()Lqa/flow/MachineSuite$Scenario;
+     238: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     243: pop
+     244: aload         5
+     246: ldc_w         #708                // String altars
+     249: invokedynamic #710,  0            // InvokeDynamic #4:run:()Lqa/flow/MachineSuite$Scenario;
+     254: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     259: pop
+     260: aload         5
+     262: ldc_w         #713                // String summoning-altars
+     265: invokedynamic #715,  0            // InvokeDynamic #5:run:()Lqa/flow/MachineSuite$Scenario;
+     270: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     275: pop
+     276: aload         5
+     278: ldc_w         #718                // String ritual-variants
+     281: invokedynamic #720,  0            // InvokeDynamic #6:run:()Lqa/flow/MachineSuite$Scenario;
+     286: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     291: pop
+     292: aload         5
+     294: ldc_w         #723                // String abyssal-life
+     297: invokedynamic #725,  0            // InvokeDynamic #7:run:()Lqa/flow/MachineSuite$Scenario;
+     302: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     307: pop
+     308: aload         5
+     310: ldc_w         #726                // String networks
+     313: invokedynamic #728,  0            // InvokeDynamic #8:run:()Lqa/flow/MachineSuite$Scenario;
+     318: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     323: pop
+     324: aload         5
+     326: ldc_w         #731                // String network-structures
+     329: invokedynamic #733,  0            // InvokeDynamic #9:run:()Lqa/flow/MachineSuite$Scenario;
+     334: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     339: pop
+     340: aload         5
+     342: ldc_w         #734                // String storage
+     345: invokedynamic #736,  0            // InvokeDynamic #10:run:()Lqa/flow/MachineSuite$Scenario;
+     350: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     355: pop
+     356: aload         5
+     358: ldc_w         #737                // String forestry-foundry
+     361: invokedynamic #739,  0            // InvokeDynamic #11:run:()Lqa/flow/MachineSuite$Scenario;
+     366: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     371: pop
+     372: aload         5
+     374: ldc_w         #740                // String forestry-extra
+     377: invokedynamic #742,  0            // InvokeDynamic #12:run:()Lqa/flow/MachineSuite$Scenario;
+     382: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     387: pop
+     388: aload         5
+     390: ldc_w         #745                // String forestry-modes
+     393: invokedynamic #747,  0            // InvokeDynamic #13:run:()Lqa/flow/MachineSuite$Scenario;
+     398: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     403: pop
+     404: aload         5
+     406: ldc_w         #750                // String forestry-remaining
+     409: invokedynamic #752,  0            // InvokeDynamic #14:run:()Lqa/flow/MachineSuite$Scenario;
+     414: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     419: pop
+     420: aload         5
+     422: ldc_w         #755                // String forestry-lifecycle
+     425: invokedynamic #757,  0            // InvokeDynamic #15:run:()Lqa/flow/MachineSuite$Scenario;
+     430: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     435: pop
+     436: aload         5
+     438: ldc_w         #758                // String forestry-natural-swarm
+     441: invokedynamic #760,  0            // InvokeDynamic #16:run:()Lqa/flow/MachineSuite$Scenario;
+     446: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     451: pop
+     452: aload         5
+     454: ldc_w         #761                // String transport
+     457: invokedynamic #763,  0            // InvokeDynamic #17:run:()Lqa/flow/MachineSuite$Scenario;
+     462: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     467: pop
+     468: aload         5
+     470: ldc_w         #764                // String portal-structures
+     473: invokedynamic #766,  0            // InvokeDynamic #18:run:()Lqa/flow/MachineSuite$Scenario;
+     478: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     483: pop
+     484: aload         5
+     486: ldc_w         #767                // String vanilla-structures
+     489: invokedynamic #769,  0            // InvokeDynamic #19:run:()Lqa/flow/MachineSuite$Scenario;
+     494: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     499: pop
+     500: aload         5
+     502: ldc_w         #770                // String draconic-structures
+     505: invokedynamic #772,  0            // InvokeDynamic #20:run:()Lqa/flow/MachineSuite$Scenario;
+     510: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     515: pop
+     516: aload         5
+     518: ldc_w         #775                // String linked-storage
+     521: invokedynamic #777,  0            // InvokeDynamic #21:run:()Lqa/flow/MachineSuite$Scenario;
+     526: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     531: pop
+     532: aload         5
+     534: ldc_w         #780                // String automation-links
+     537: invokedynamic #782,  0            // InvokeDynamic #22:run:()Lqa/flow/MachineSuite$Scenario;
+     542: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     547: pop
+     548: aload         5
+     550: ldc_w         #785                // String technical-functional
+     553: invokedynamic #787,  0            // InvokeDynamic #23:run:()Lqa/flow/MachineSuite$Scenario;
+     558: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     563: pop
+     564: aload         5
+     566: ldc_w         #790                // String technical-coverage
+     569: invokedynamic #792,  0            // InvokeDynamic #24:run:()Lqa/flow/MachineSuite$Scenario;
+     574: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     579: pop
+     580: aload         5
+     582: ldc_w         #795                // String extra-utilities
+     585: invokedynamic #797,  0            // InvokeDynamic #25:run:()Lqa/flow/MachineSuite$Scenario;
+     590: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     595: pop
+     596: aload         5
+     598: ldc_w         #800                // String magic-functional
+     601: invokedynamic #802,  0            // InvokeDynamic #26:run:()Lqa/flow/MachineSuite$Scenario;
+     606: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     611: pop
+     612: aload         5
+     614: ldc_w         #805                // String magic-coverage
+     617: invokedynamic #807,  0            // InvokeDynamic #27:run:()Lqa/flow/MachineSuite$Scenario;
+     622: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     627: pop
+     628: aload         5
+     630: ldc_w         #810                // String astral-coverage
+     633: invokedynamic #812,  0            // InvokeDynamic #28:run:()Lqa/flow/MachineSuite$Scenario;
+     638: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     643: pop
+     644: aload         5
+     646: ldc_w         #815                // String mirror-coverage
+     649: invokedynamic #817,  0            // InvokeDynamic #29:run:()Lqa/flow/MachineSuite$Scenario;
+     654: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     659: pop
+     660: aload         5
+     662: ldc_w         #820                // String botanic-coverage
+     665: invokedynamic #822,  0            // InvokeDynamic #30:run:()Lqa/flow/MachineSuite$Scenario;
+     670: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     675: pop
+     676: aload         5
+     678: ldc_w         #825                // String botanic-altars
+     681: invokedynamic #827,  0            // InvokeDynamic #31:run:()Lqa/flow/MachineSuite$Scenario;
+     686: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     691: pop
+     692: aload         5
+     694: ldc_w         #830                // String flux-coverage
+     697: invokedynamic #832,  0            // InvokeDynamic #32:run:()Lqa/flow/MachineSuite$Scenario;
+     702: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     707: pop
+     708: aload         5
+     710: ldc_w         #835                // String extra-utilities-rainbow
+     713: invokedynamic #837,  0            // InvokeDynamic #33:run:()Lqa/flow/MachineSuite$Scenario;
+     718: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     723: pop
+     724: aload         5
+     726: ldc_w         #840                // String mekanism-transport-coverage
+     729: invokedynamic #842,  0            // InvokeDynamic #34:run:()Lqa/flow/MachineSuite$Scenario;
+     734: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     739: pop
+     740: aload         5
+     742: ldc_w         #843                // String vanilla-end-coverage
+     745: invokedynamic #845,  0            // InvokeDynamic #35:run:()Lqa/flow/MachineSuite$Scenario;
+     750: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     755: pop
+     756: aload         5
+     758: ldc_w         #848                // String xnet-coverage
+     761: invokedynamic #850,  0            // InvokeDynamic #36:run:()Lqa/flow/MachineSuite$Scenario;
+     766: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     771: pop
+     772: aload         5
+     774: ldc_w         #853                // String astral-infrastructure
+     777: invokedynamic #855,  0            // InvokeDynamic #37:run:()Lqa/flow/MachineSuite$Scenario;
+     782: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     787: pop
+     788: aload         5
+     790: ldc_w         #858                // String rftools-infrastructure
+     793: invokedynamic #860,  0            // InvokeDynamic #38:run:()Lqa/flow/MachineSuite$Scenario;
+     798: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     803: pop
+     804: aload         5
+     806: ldc_w         #863                // String blood-infrastructure
+     809: invokedynamic #865,  0            // InvokeDynamic #39:run:()Lqa/flow/MachineSuite$Scenario;
+     814: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     819: pop
+     820: aload         5
+     822: ldc_w         #868                // String ae2-infrastructure
+     825: invokedynamic #870,  0            // InvokeDynamic #40:run:()Lqa/flow/MachineSuite$Scenario;
+     830: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     835: pop
+     836: aload         5
+     838: ldc_w         #873                // String thaumic-infrastructure
+     841: invokedynamic #875,  0            // InvokeDynamic #41:run:()Lqa/flow/MachineSuite$Scenario;
+     846: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     851: pop
+     852: aload         5
+     854: ldc_w         #878                // String emc-infrastructure
+     857: invokedynamic #880,  0            // InvokeDynamic #42:run:()Lqa/flow/MachineSuite$Scenario;
+     862: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     867: pop
+     868: aload         5
+     870: ldc_w         #883                // String thaumic-void
+     873: invokedynamic #885,  0            // InvokeDynamic #43:run:()Lqa/flow/MachineSuite$Scenario;
+     878: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     883: pop
+     884: aload         5
+     886: ldc_w         #888                // String logistics-coverage
+     889: invokedynamic #890,  0            // InvokeDynamic #44:run:()Lqa/flow/MachineSuite$Scenario;
+     894: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     899: pop
+     900: new           #891                // class qa/flow/MachineSuite
+     903: dup
+     904: getstatic     #671                // Field SUITE:Ljava/lang/String;
+     907: aload         5
+     909: invokespecial #893                // Method qa/flow/MachineSuite."<init>":(Ljava/lang/String;Ljava/util/Map;)V
+     912: putstatic     #676                // Field machines:Lqa/flow/MachineSuite;
+     915: getstatic     #676                // Field machines:Lqa/flow/MachineSuite;
+     918: aload_2
+     919: aload_3
+     920: invokevirtual #895                // Method qa/flow/MachineSuite.update:(Lnet/minecraft/world/WorldServer;Lnet/minecraft/entity/player/EntityPlayerMP;)Z
+     923: ifeq          936
+     926: ldc_w         #899                // String SUITES_FINISHED
+     929: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+     932: iconst_1
+     933: putstatic     #175                // Field finished:Z
+     936: return
+     937: getstatic     #637                // Field tickStart:J
+     940: lconst_0
+     941: lcmp
+     942: ifeq          961
+     945: getstatic     #316                // Field ticks:Ljava/util/Map;
+     948: getstatic     #194                // Field stage:Ljava/lang/String;
+     951: invokestatic  #189                // Method java/lang/System.nanoTime:()J
+     954: getstatic     #637                // Field tickStart:J
+     957: lsub
+     958: invokestatic  #209                // Method sample:(Ljava/util/Map;Ljava/lang/String;J)V
+     961: getstatic     #550                // Field age:I
+     964: iconst_1
+     965: iadd
+     966: putstatic     #550                // Field age:I
+     969: getstatic     #194                // Field stage:Ljava/lang/String;
+     972: astore        4
+     974: iconst_m1
+     975: istore        5
+     977: aload         4
+     979: invokevirtual #901                // Method java/lang/String.hashCode:()I
+     982: lookupswitch  { // 4
+           -1015084077: 1041
+            -734206983: 1024
+            -375957882: 1058
+            2120638687: 1075
+               default: 1089
+          }
+    1024: aload         4
+    1026: ldc_w         #904                // String arrival
+    1029: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1032: ifeq          1089
+    1035: iconst_0
+    1036: istore        5
+    1038: goto          1089
+    1041: aload         4
+    1043: ldc_w         #906                // String awaitFixture
+    1046: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1049: ifeq          1089
+    1052: iconst_1
+    1053: istore        5
+    1055: goto          1089
+    1058: aload         4
+    1060: ldc_w         #908                // String plantFormation
+    1063: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1066: ifeq          1089
+    1069: iconst_2
+    1070: istore        5
+    1072: goto          1089
+    1075: aload         4
+    1077: ldc_w         #910                // String plantIdle
+    1080: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1083: ifeq          1089
+    1086: iconst_3
+    1087: istore        5
+    1089: iload         5
+    1091: tableswitch   { // 0 to 3
+                     0: 1120
+                     1: 1199
+                     2: 1219
+                     3: 1235
+               default: 1251
+          }
+    1120: getstatic     #550                // Field age:I
+    1123: sipush        220
+    1126: if_icmpne     1198
+    1129: aload_2
+    1130: invokevirtual #912                // Method net/minecraft/world/WorldServer.func_82736_K:()Lnet/minecraft/world/GameRules;
+    1133: ldc_w         #916                // String doDaylightCycle
+    1136: ldc_w         #918                // String false
+    1139: invokevirtual #920                // Method net/minecraft/world/GameRules.func_82764_b:(Ljava/lang/String;Ljava/lang/String;)V
+    1142: aload_2
+    1143: invokevirtual #912                // Method net/minecraft/world/WorldServer.func_82736_K:()Lnet/minecraft/world/GameRules;
+    1146: ldc_w         #926                // String doWeatherCycle
+    1149: ldc_w         #918                // String false
+    1152: invokevirtual #920                // Method net/minecraft/world/GameRules.func_82764_b:(Ljava/lang/String;Ljava/lang/String;)V
+    1155: aload_2
+    1156: ldc2_w        #928                // long 6000l
+    1159: invokevirtual #930                // Method net/minecraft/world/WorldServer.func_72877_b:(J)V
+    1162: aload_2
+    1163: invokevirtual #934                // Method net/minecraft/world/WorldServer.func_72912_H:()Lnet/minecraft/world/storage/WorldInfo;
+    1166: iconst_0
+    1167: invokevirtual #938                // Method net/minecraft/world/storage/WorldInfo.func_76084_b:(Z)V
+    1170: aload_2
+    1171: invokevirtual #934                // Method net/minecraft/world/WorldServer.func_72912_H:()Lnet/minecraft/world/storage/WorldInfo;
+    1174: iconst_0
+    1175: invokevirtual #944                // Method net/minecraft/world/storage/WorldInfo.func_76069_a:(Z)V
+    1178: aload_3
+    1179: ldc2_w        #947                // double -122.5d
+    1182: ldc2_w        #949                // double 184.0d
+    1185: ldc2_w        #951                // double 309.5d
+    1188: fconst_0
+    1189: invokestatic  #953                // Method camera:(Lnet/minecraft/entity/player/EntityPlayerMP;DDDF)V
+    1192: ldc_w         #906                // String awaitFixture
+    1195: invokestatic  #957                // Method phase:(Ljava/lang/String;)V
+    1198: return
+    1199: getstatic     #550                // Field age:I
+    1202: bipush        60
+    1204: if_icmpne     1218
+    1207: aload_2
+    1208: aload_3
+    1209: invokestatic  #959                // Method build:(Lnet/minecraft/world/WorldServer;Lnet/minecraft/entity/player/EntityPlayerMP;)V
+    1212: ldc_w         #908                // String plantFormation
+    1215: invokestatic  #957                // Method phase:(Ljava/lang/String;)V
+    1218: return
+    1219: getstatic     #550                // Field age:I
+    1222: sipush        400
+    1225: if_icmpne     1234
+    1228: ldc_w         #910                // String plantIdle
+    1231: invokestatic  #957                // Method phase:(Ljava/lang/String;)V
+    1234: return
+    1235: getstatic     #550                // Field age:I
+    1238: sipush        300
+    1241: if_icmpne     1250
+    1244: ldc_w         #962                // String plantStationary
+    1247: invokestatic  #957                // Method phase:(Ljava/lang/String;)V
+    1250: return
+    1251: getstatic     #964                // Field work:I
+    1254: iconst_1
+    1255: iadd
+    1256: putstatic     #964                // Field work:I
+    1259: getstatic     #964                // Field work:I
+    1262: sipush        600
+    1265: if_icmple     1363
+    1268: getstatic     #964                // Field work:I
+    1271: sipush        1200
+    1274: if_icmpgt     1363
+    1277: getstatic     #964                // Field work:I
+    1280: iconst_4
+    1281: irem
+    1282: ifne          1363
+    1285: getstatic     #964                // Field work:I
+    1288: sipush        600
+    1291: isub
+    1292: i2d
+    1293: ldc2_w        #967                // double 3.141592653589793d
+    1296: dmul
+    1297: ldc2_w        #969                // double 300.0d
+    1300: ddiv
+    1301: dstore        6
+    1303: ldc2_w        #971                // double -121.0d
+    1306: ldc2_w        #973                // double 29.0d
+    1309: dload         6
+    1311: invokestatic  #975                // Method java/lang/Math.sin:(D)D
+    1314: dmul
+    1315: dadd
+    1316: dstore        8
+    1318: ldc2_w        #978                // double 348.0d
+    1321: ldc2_w        #980                // double 23.0d
+    1324: dload         6
+    1326: invokestatic  #982                // Method java/lang/Math.cos:(D)D
+    1329: dmul
+    1330: dsub
+    1331: dstore        10
+    1333: aload_3
+    1334: dload         8
+    1336: ldc2_w        #985                // double 179.0d
+    1339: dload         10
+    1341: dload         8
+    1343: ldc2_w        #987                // double 121.0d
+    1346: dadd
+    1347: ldc2_w        #978                // double 348.0d
+    1350: dload         10
+    1352: dsub
+    1353: invokestatic  #989                // Method java/lang/Math.atan2:(DD)D
+    1356: invokestatic  #993                // Method java/lang/Math.toDegrees:(D)D
+    1359: d2f
+    1360: invokestatic  #953                // Method camera:(Lnet/minecraft/entity/player/EntityPlayerMP;DDDF)V
+    1363: aload_2
+    1364: getstatic     #964                // Field work:I
+    1367: invokestatic  #996                // Method qa/flow/FactoryScenario.tick:(Lnet/minecraft/world/WorldServer;I)V
+    1370: getstatic     #964                // Field work:I
+    1373: sipush        600
+    1376: if_icmpne     1385
+    1379: ldc_w         #1000               // String plantWalk
+    1382: invokestatic  #957                // Method phase:(Ljava/lang/String;)V
+    1385: getstatic     #964                // Field work:I
+    1388: sipush        1200
+    1391: if_icmpne     1414
+    1394: aload_3
+    1395: ldc2_w        #947                // double -122.5d
+    1398: ldc2_w        #949                // double 184.0d
+    1401: ldc2_w        #951                // double 309.5d
+    1404: fconst_0
+    1405: invokestatic  #953                // Method camera:(Lnet/minecraft/entity/player/EntityPlayerMP;DDDF)V
+    1408: ldc_w         #1002               // String plantBlocked
+    1411: invokestatic  #957                // Method phase:(Ljava/lang/String;)V
+    1414: getstatic     #964                // Field work:I
+    1417: sipush        1440
+    1420: if_icmpne     1429
+    1423: ldc_w         #1004               // String plantRecovery
+    1426: invokestatic  #957                // Method phase:(Ljava/lang/String;)V
+    1429: getstatic     #964                // Field work:I
+    1432: sipush        1800
+    1435: if_icmpne     1452
+    1438: aload_2
+    1439: invokestatic  #1006               // Method qa/flow/FactoryScenario.finish:(Lnet/minecraft/world/WorldServer;)V
+    1442: ldc_w         #1010               // String PASS
+    1445: invokestatic  #149                // Method log:(Ljava/lang/String;)V
+    1448: iconst_1
+    1449: putstatic     #175                // Field finished:Z
+    1452: goto          1460
+    1455: astore_1
+    1456: aload_1
+    1457: invokestatic  #523                // Method fail:(Ljava/lang/Throwable;)V
+    1460: return
+    Exception table:
+       from    to  target type
+          36    64  1455   Class java/lang/Throwable
+          65   116  1455   Class java/lang/Throwable
+         117   936  1455   Class java/lang/Throwable
+         937  1198  1455   Class java/lang/Throwable
+        1199  1218  1455   Class java/lang/Throwable
+        1219  1234  1455   Class java/lang/Throwable
+        1235  1250  1455   Class java/lang/Throwable
+        1251  1452  1455   Class java/lang/Throwable
+
+  private static java.util.ArrayList lambda$sample$0(java.lang.String);
+    Code:
+       0: new           #73                 // class java/util/ArrayList
+       3: dup
+       4: invokespecial #1012               // Method java/util/ArrayList."<init>":()V
+       7: areturn
+
+  static {};
+    Code:
+       0: ldc_w         #398                // String 1
+       3: ldc_w         #1013               // String GC112_FACTORY_BENCHMARK
+       6: invokestatic  #402                // Method java/lang/System.getenv:(Ljava/lang/String;)Ljava/lang/String;
+       9: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      12: ifeq          35
+      15: new           #389                // class java/io/File
+      18: dup
+      19: ldc_w         #1015               // String .gc112-benchmark-instance
+      22: invokespecial #391                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      25: invokevirtual #392                // Method java/io/File.isFile:()Z
+      28: ifeq          35
+      31: iconst_1
+      32: goto          36
+      35: iconst_0
+      36: putstatic     #168                // Field ENABLED:Z
+      39: ldc_w         #1017               // String GC112_MACHINE_SUITE
+      42: invokestatic  #402                // Method java/lang/System.getenv:(Ljava/lang/String;)Ljava/lang/String;
+      45: putstatic     #671                // Field SUITE:Ljava/lang/String;
+      48: ldc_w         #1019               // String GC112_QA_VISIBLE_GATE
+      51: invokestatic  #402                // Method java/lang/System.getenv:(Ljava/lang/String;)Ljava/lang/String;
+      54: putstatic     #380                // Field VISIBLE_GATE:Ljava/lang/String;
+      57: ldc_w         #1021               // String GC112_QA_WORLD_GATE
+      60: invokestatic  #402                // Method java/lang/System.getenv:(Ljava/lang/String;)Ljava/lang/String;
+      63: putstatic     #668                // Field WORLD_GATE:Ljava/lang/String;
+      66: new           #689                // class java/util/LinkedHashMap
+      69: dup
+      70: invokespecial #691                // Method java/util/LinkedHashMap."<init>":()V
+      73: putstatic     #205                // Field frames:Ljava/util/Map;
+      76: new           #689                // class java/util/LinkedHashMap
+      79: dup
+      80: invokespecial #691                // Method java/util/LinkedHashMap."<init>":()V
+      83: putstatic     #316                // Field ticks:Ljava/util/Map;
+      86: ldc_w         #904                // String arrival
+      89: putstatic     #194                // Field stage:Ljava/lang/String;
+      92: ldc_w         #1023               // String
+      95: putstatic     #198                // Field frameStage:Ljava/lang/String;
+      98: ldc_w         #1023               // String
+     101: putstatic     #270                // Field clientStage:Ljava/lang/String;
+     104: return
+}

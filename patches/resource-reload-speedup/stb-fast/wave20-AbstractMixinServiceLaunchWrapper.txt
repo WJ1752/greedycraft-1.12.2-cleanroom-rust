@@ -1,0 +1,346 @@
+Compiled from "AbstractMixinServiceLaunchWrapper.java"
+public abstract class org.spongepowered.asm.service.mojang.AbstractMixinServiceLaunchWrapper extends org.spongepowered.asm.service.MixinServiceAbstract implements org.spongepowered.asm.service.clean.ICleanMixinService {
+  private static final java.lang.String DEFAULT_RESOURCE_PATH_PROPERTY;
+
+  private static final java.lang.String PROXY;
+
+  private static final java.lang.String STATE_TWEAKER;
+
+  protected java.util.function.Consumer<org.spongepowered.asm.mixin.MixinEnvironment$Phase> phaseTransitioner;
+
+  private org.spongepowered.asm.service.mojang.MixinAuditFile auditLog;
+
+  private boolean auditLogResolved;
+
+  private org.spongepowered.asm.service.IMixinAuditTrail auditTrail;
+
+  public org.spongepowered.asm.service.mojang.AbstractMixinServiceLaunchWrapper();
+    Code:
+         0: aload_0
+         1: invokespecial #3                  // Method org/spongepowered/asm/service/MixinServiceAbstract."<init>":()V
+         4: return
+
+  protected abstract java.lang.String resolveSourceId(java.net.URI);
+
+  protected void onRefresh();
+    Code:
+         0: return
+
+  protected boolean isDevelopment();
+    Code:
+         0: ldc           #9                  // String net.minecraftforge.gradle.GradleStart.srg.srg-mcp
+         2: invokestatic  #11                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+         5: ifnull        12
+         8: iconst_1
+         9: goto          13
+        12: iconst_0
+        13: ireturn
+
+  protected org.spongepowered.asm.service.mojang.MixinAuditFile createAuditLog();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public boolean isValid();
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public void prepare();
+    Code:
+         0: getstatic     #17                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+         3: ldc           #23                 // String org.spongepowered.asm.launch.
+         5: invokevirtual #25                 // Method net/minecraft/launchwrapper/LaunchClassLoader.addClassLoaderExclusion:(Ljava/lang/String;)V
+         8: return
+
+  public org.spongepowered.asm.mixin.MixinEnvironment$Phase getInitialPhase();
+    Code:
+         0: aload_0
+         1: invokevirtual #31                 // Method isDevelopment:()Z
+         4: ifeq          15
+         7: ldc           #35                 // String mixin.env.remapRefMap
+         9: ldc           #37                 // String true
+        11: invokestatic  #39                 // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        14: pop
+        15: getstatic     #43                 // Field org/spongepowered/asm/mixin/MixinEnvironment$Phase.PREINIT:Lorg/spongepowered/asm/mixin/MixinEnvironment$Phase;
+        18: areturn
+
+  public org.spongepowered.asm.mixin.MixinEnvironment$CompatibilityLevel getMaxCompatibilityLevel();
+    Code:
+         0: getstatic     #49                 // Field org/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel.JAVA_8:Lorg/spongepowered/asm/mixin/MixinEnvironment$CompatibilityLevel;
+         3: areturn
+
+  public void offer(org.spongepowered.asm.service.IMixinInternal);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #55                 // Method org/spongepowered/asm/service/MixinServiceAbstract.offer:(Lorg/spongepowered/asm/service/IMixinInternal;)V
+         5: ldc           #59                 // String Refresh
+         7: aload_1
+         8: invokeinterface #61,  1           // InterfaceMethod org/spongepowered/asm/service/IMixinInternal.toString:()Ljava/lang/String;
+        13: invokevirtual #67                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        16: ifeq          23
+        19: aload_0
+        20: invokevirtual #73                 // Method onRefresh:()V
+        23: return
+
+  public void beginPhase();
+    Code:
+         0: getstatic     #17                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+         3: ldc           #76                 // String org.spongepowered.asm.mixin.transformer.Proxy
+         5: invokevirtual #78                 // Method net/minecraft/launchwrapper/LaunchClassLoader.registerTransformer:(Ljava/lang/String;)V
+         8: aload_0
+         9: invokevirtual #81                 // Method getTransformerProvider:()Lorg/spongepowered/asm/service/ITransformerProvider;
+        12: ldc           #76                 // String org.spongepowered.asm.mixin.transformer.Proxy
+        14: invokeinterface #85,  2           // InterfaceMethod org/spongepowered/asm/service/ITransformerProvider.addTransformerExclusion:(Ljava/lang/String;)V
+        19: return
+
+  public void init();
+    Code:
+         0: getstatic     #90                 // Field org/spongepowered/asm/service/mojang/Blackboard.TWEAK_CLASSES_KEY:Lorg/spongepowered/asm/launch/GlobalProperties$Keys;
+         3: invokestatic  #96                 // Method org/spongepowered/asm/launch/GlobalProperties.get:(Lorg/spongepowered/asm/launch/GlobalProperties$Keys;)Ljava/lang/Object;
+         6: checkcast     #102                // class java/util/List
+         9: ldc           #104                // String org.spongepowered.asm.mixin.EnvironmentStateTweaker
+        11: invokeinterface #106,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        16: pop
+        17: aload_0
+        18: invokevirtual #31                 // Method isDevelopment:()Z
+        21: ifeq          44
+        24: invokestatic  #109                // Method org/spongepowered/asm/mixin/MixinEnvironment.getDefaultEnvironment:()Lorg/spongepowered/asm/mixin/MixinEnvironment;
+        27: astore_1
+        28: aload_1
+        29: invokevirtual #115                // Method org/spongepowered/asm/mixin/MixinEnvironment.getRemappers:()Lorg/spongepowered/asm/obfuscation/RemapperChain;
+        32: new           #119                // class org/spongepowered/asm/obfuscation/mapping/mcp/Srg2McpRemapper
+        35: dup
+        36: aload_1
+        37: invokespecial #121                // Method org/spongepowered/asm/obfuscation/mapping/mcp/Srg2McpRemapper."<init>":(Lorg/spongepowered/asm/mixin/MixinEnvironment;)V
+        40: invokevirtual #124                // Method org/spongepowered/asm/obfuscation/RemapperChain.add:(Lorg/spongepowered/asm/mixin/extensibility/IRemapper;)Lorg/spongepowered/asm/obfuscation/RemapperChain;
+        43: pop
+        44: return
+
+  public org.spongepowered.asm.service.IMixinAuditTrail getAuditTrail();
+    Code:
+         0: aload_0
+         1: getfield      #129                // Field auditTrail:Lorg/spongepowered/asm/service/IMixinAuditTrail;
+         4: ifnonnull     56
+         7: aload_0
+         8: invokespecial #133                // Method auditLog:()Lorg/spongepowered/asm/service/mojang/MixinAuditFile;
+        11: astore_1
+        12: aload_0
+        13: aload_1
+        14: ifnull        50
+        17: new           #137                // class org/spongepowered/asm/service/mojang/MixinAuditTrailRecorder
+        20: dup
+        21: aload_1
+        22: new           #139                // class java/lang/StringBuilder
+        25: dup
+        26: invokespecial #141                // Method java/lang/StringBuilder."<init>":()V
+        29: aload_0
+        30: invokevirtual #142                // Method getName:()Ljava/lang/String;
+        33: invokevirtual #145                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        36: ldc           #149                // String /Audit
+        38: invokevirtual #145                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        41: invokevirtual #151                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        44: invokespecial #152                // Method org/spongepowered/asm/service/mojang/MixinAuditTrailRecorder."<init>":(Lorg/spongepowered/asm/service/mojang/MixinAuditFile;Ljava/lang/String;)V
+        47: goto          53
+        50: getstatic     #155                // Field org/spongepowered/asm/service/clean/NoOpMixinAuditTrail.INSTANCE:Lorg/spongepowered/asm/service/IMixinAuditTrail;
+        53: putfield      #129                // Field auditTrail:Lorg/spongepowered/asm/service/IMixinAuditTrail;
+        56: aload_0
+        57: getfield      #129                // Field auditTrail:Lorg/spongepowered/asm/service/IMixinAuditTrail;
+        60: areturn
+
+  public org.spongepowered.asm.service.IFeatureValidator getFeatureValidator();
+    Code:
+         0: getstatic     #160                // Field org/spongepowered/asm/service/IFeatureValidator.ALLOW_ALL:Lorg/spongepowered/asm/service/IFeatureValidator;
+         3: areturn
+
+  public org.spongepowered.asm.service.IAdviceProvider getAdviceProvider();
+    Code:
+         0: getstatic     #166                // Field org/spongepowered/asm/service/IAdviceProvider.GENERIC:Lorg/spongepowered/asm/service/IAdviceProvider;
+         3: areturn
+
+  public java.util.Collection<java.lang.String> getPlatformAgents();
+    Code:
+         0: invokestatic  #172                // Method java/util/Collections.emptyList:()Ljava/util/List;
+         3: areturn
+
+  public org.spongepowered.asm.launch.platform.container.IContainerHandle getPrimaryContainer();
+    Code:
+         0: aload_0
+         1: invokevirtual #178                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+         4: invokevirtual #184                // Method java/lang/Class.getProtectionDomain:()Ljava/security/ProtectionDomain;
+         7: invokevirtual #190                // Method java/security/ProtectionDomain.getCodeSource:()Ljava/security/CodeSource;
+        10: invokevirtual #196                // Method java/security/CodeSource.getLocation:()Ljava/net/URL;
+        13: invokevirtual #202                // Method java/net/URL.toURI:()Ljava/net/URI;
+        16: astore_1
+        17: new           #208                // class org/spongepowered/asm/launch/platform/container/ContainerHandleURI
+        20: dup
+        21: aload_1
+        22: invokespecial #210                // Method org/spongepowered/asm/launch/platform/container/ContainerHandleURI."<init>":(Ljava/net/URI;)V
+        25: areturn
+        26: astore_1
+        27: new           #215                // class java/lang/RuntimeException
+        30: dup
+        31: aload_1
+        32: invokespecial #217                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        35: athrow
+      Exception table:
+         from    to  target type
+             0    25    26   Class java/net/URISyntaxException
+
+  public java.io.InputStream getResourceAsStream(java.lang.String);
+    Code:
+         0: getstatic     #17                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+         3: aload_1
+         4: invokevirtual #220                // Method net/minecraft/launchwrapper/LaunchClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+         7: areturn
+
+  public java.net.URL getResource(java.lang.String);
+    Code:
+         0: getstatic     #17                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+         3: aload_1
+         4: invokevirtual #224                // Method net/minecraft/launchwrapper/LaunchClassLoader.findResource:(Ljava/lang/String;)Ljava/net/URL;
+         7: areturn
+
+  public void acceptPhaseTransitioner(java.util.function.Consumer<org.spongepowered.asm.mixin.MixinEnvironment$Phase>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #228                // Field phaseTransitioner:Ljava/util/function/Consumer;
+         5: return
+
+  protected org.spongepowered.asm.logging.ILogger createLogger(java.lang.String);
+    Code:
+         0: aload_0
+         1: invokespecial #133                // Method auditLog:()Lorg/spongepowered/asm/service/mojang/MixinAuditFile;
+         4: ifnonnull     18
+         7: new           #232                // class org/spongepowered/asm/service/mojang/LoggerAdapterLog4j2
+        10: dup
+        11: aload_1
+        12: invokespecial #234                // Method org/spongepowered/asm/service/mojang/LoggerAdapterLog4j2."<init>":(Ljava/lang/String;)V
+        15: goto          30
+        18: new           #236                // class org/spongepowered/asm/service/mojang/Log4j2AuditingAdapter
+        21: dup
+        22: aload_1
+        23: aload_0
+        24: invokespecial #133                // Method auditLog:()Lorg/spongepowered/asm/service/mojang/MixinAuditFile;
+        27: invokespecial #238                // Method org/spongepowered/asm/service/mojang/Log4j2AuditingAdapter."<init>":(Ljava/lang/String;Lorg/spongepowered/asm/service/mojang/MixinAuditFile;)V
+        30: areturn
+
+  public java.lang.String getSourceId(java.net.URI);
+    Code:
+         0: aload_1
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: aload_1
+         8: invokevirtual #241                // Method resolveSourceId:(Ljava/net/URI;)Ljava/lang/String;
+        11: astore_2
+        12: aload_2
+        13: ifnull        18
+        16: aload_2
+        17: areturn
+        18: aload_1
+        19: invokevirtual #245                // Method java/net/URI.getPath:()Ljava/lang/String;
+        22: astore_3
+        23: aload_3
+        24: ifnonnull     29
+        27: aconst_null
+        28: areturn
+        29: aload_3
+        30: bipush        47
+        32: invokevirtual #250                // Method java/lang/String.lastIndexOf:(I)I
+        35: istore        4
+        37: iload         4
+        39: iflt          53
+        42: aload_3
+        43: iload         4
+        45: iconst_1
+        46: iadd
+        47: invokevirtual #254                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        50: goto          54
+        53: aload_3
+        54: invokestatic  #258                // Method jarBaseName:(Ljava/lang/String;)Ljava/lang/String;
+        57: areturn
+
+  private static java.lang.String jarBaseName(java.lang.String);
+    Code:
+         0: aload_0
+         1: ldc_w         #261                // String .jar
+         4: invokevirtual #263                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+         7: ifeq          27
+        10: aload_0
+        11: iconst_0
+        12: aload_0
+        13: invokevirtual #267                // Method java/lang/String.length:()I
+        16: ldc_w         #261                // String .jar
+        19: invokevirtual #267                // Method java/lang/String.length:()I
+        22: isub
+        23: invokevirtual #271                // Method java/lang/String.substring:(II)Ljava/lang/String;
+        26: astore_0
+        27: aload_0
+        28: invokevirtual #267                // Method java/lang/String.length:()I
+        31: istore_1
+        32: iload_1
+        33: ifle          67
+        36: aload_0
+        37: iload_1
+        38: iconst_1
+        39: isub
+        40: invokevirtual #274                // Method java/lang/String.charAt:(I)C
+        43: invokestatic  #278                // Method java/lang/Character.isDigit:(C)Z
+        46: ifne          61
+        49: aload_0
+        50: iload_1
+        51: iconst_1
+        52: isub
+        53: invokevirtual #274                // Method java/lang/String.charAt:(I)C
+        56: bipush        46
+        58: if_icmpne     67
+        61: iinc          1, -1
+        64: goto          32
+        67: iload_1
+        68: ifeq          79
+        71: iload_1
+        72: aload_0
+        73: invokevirtual #267                // Method java/lang/String.length:()I
+        76: if_icmpne     81
+        79: aload_0
+        80: areturn
+        81: aload_0
+        82: iload_1
+        83: iconst_1
+        84: isub
+        85: invokevirtual #274                // Method java/lang/String.charAt:(I)C
+        88: bipush        45
+        90: if_icmpne     96
+        93: iinc          1, -1
+        96: aload_0
+        97: iconst_0
+        98: iload_1
+        99: invokevirtual #271                // Method java/lang/String.substring:(II)Ljava/lang/String;
+       102: areturn
+
+  protected final org.spongepowered.asm.service.mojang.MixinAuditFile getAuditLog();
+    Code:
+         0: aload_0
+         1: invokespecial #133                // Method auditLog:()Lorg/spongepowered/asm/service/mojang/MixinAuditFile;
+         4: areturn
+
+  private org.spongepowered.asm.service.mojang.MixinAuditFile auditLog();
+    Code:
+         0: aload_0
+         1: getfield      #284                // Field auditLogResolved:Z
+         4: ifne          20
+         7: aload_0
+         8: aload_0
+         9: invokevirtual #288                // Method createAuditLog:()Lorg/spongepowered/asm/service/mojang/MixinAuditFile;
+        12: putfield      #291                // Field auditLog:Lorg/spongepowered/asm/service/mojang/MixinAuditFile;
+        15: aload_0
+        16: iconst_1
+        17: putfield      #284                // Field auditLogResolved:Z
+        20: aload_0
+        21: getfield      #291                // Field auditLog:Lorg/spongepowered/asm/service/mojang/MixinAuditFile;
+        24: areturn
+}

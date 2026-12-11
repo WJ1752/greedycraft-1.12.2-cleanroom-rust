@@ -1,0 +1,130 @@
+Compiled from "ProxyCommon.java"
+public class pl.asie.foamfix.ProxyCommon {
+  public pl.asie.foamfix.ProxyCommon();
+    Code:
+         0: aload_0
+         1: invokespecial #11                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit();
+    Code:
+         0: getstatic     #22                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+         3: getfield      #28                 // Field pl/asie/foamfix/shared/FoamFixConfig.geFasterHopper:Z
+         6: ifeq          36
+         9: ldc           #30                 // String hopper
+        11: ldc           #32                 // class pl/asie/foamfix/common/TileEntityFasterHopper
+        13: invokestatic  #38                 // Method net/minecraft/tileentity/TileEntity.func_190560_a:(Ljava/lang/String;Ljava/lang/Class;)V
+        16: getstatic     #44                 // Field pl/asie/foamfix/FoamFix.TILE_OVERRIDES:Ljava/util/Map;
+        19: ldc           #46                 // class net/minecraft/tileentity/TileEntityHopper
+        21: new           #48                 // class net/minecraft/util/ResourceLocation
+        24: dup
+        25: ldc           #30                 // String hopper
+        27: invokespecial #51                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        30: invokeinterface #57,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        35: pop
+        36: aload_0
+        37: invokevirtual #61                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        40: invokevirtual #67                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        43: instanceof    #69                 // class net/minecraft/launchwrapper/LaunchClassLoader
+        46: ifeq          115
+        49: getstatic     #22                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        52: getfield      #72                 // Field pl/asie/foamfix/shared/FoamFixConfig.lwRemovePackageManifestMap:Z
+        55: ifeq          115
+        58: invokestatic  #76                 // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+        61: ldc           #78                 // String Removing LaunchWrapper package manifest map...
+        63: invokeinterface #83,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        68: aload_0
+        69: invokevirtual #61                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        72: invokevirtual #67                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        75: checkcast     #69                 // class net/minecraft/launchwrapper/LaunchClassLoader
+        78: astore_1
+        79: ldc           #69                 // class net/minecraft/launchwrapper/LaunchClassLoader
+        81: iconst_1
+        82: anewarray     #85                 // class java/lang/String
+        85: dup
+        86: iconst_0
+        87: ldc           #87                 // String packageManifests
+        89: aastore
+        90: invokestatic  #93                 // Method net/minecraftforge/fml/relauncher/ReflectionHelper.findField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+        93: astore_2
+        94: aload_2
+        95: aload_1
+        96: new           #7                  // class pl/asie/foamfix/ProxyCommon$1
+        99: dup
+       100: aload_0
+       101: invokespecial #96                 // Method pl/asie/foamfix/ProxyCommon$1."<init>":(Lpl/asie/foamfix/ProxyCommon;)V
+       104: invokevirtual #102                // Method java/lang/reflect/Field.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+       107: goto          115
+       110: astore_1
+       111: aload_1
+       112: invokevirtual #105                // Method java/lang/Exception.printStackTrace:()V
+       115: return
+      Exception table:
+         from    to  target type
+            68   107   110   Class java/lang/Exception
+
+  public void init();
+    Code:
+         0: aload_0
+         1: invokevirtual #61                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+         4: invokevirtual #67                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+         7: instanceof    #69                 // class net/minecraft/launchwrapper/LaunchClassLoader
+        10: ifeq          106
+        13: getstatic     #22                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        16: getfield      #115                // Field pl/asie/foamfix/shared/FoamFixConfig.lwWeakenResourceCache:Z
+        19: ifeq          106
+        22: invokestatic  #76                 // Method pl/asie/foamfix/FoamFix.getLogger:()Lorg/apache/logging/log4j/Logger;
+        25: ldc           #117                // String Weakening LaunchWrapper resource cache...
+        27: invokeinterface #83,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        32: aload_0
+        33: invokevirtual #61                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        36: invokevirtual #67                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        39: checkcast     #69                 // class net/minecraft/launchwrapper/LaunchClassLoader
+        42: astore_1
+        43: ldc           #69                 // class net/minecraft/launchwrapper/LaunchClassLoader
+        45: iconst_1
+        46: anewarray     #85                 // class java/lang/String
+        49: dup
+        50: iconst_0
+        51: ldc           #119                // String resourceCache
+        53: aastore
+        54: invokestatic  #93                 // Method net/minecraftforge/fml/relauncher/ReflectionHelper.findField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+        57: astore_2
+        58: aload_2
+        59: aload_1
+        60: invokevirtual #123                // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        63: checkcast     #53                 // class java/util/Map
+        66: astore_3
+        67: invokestatic  #129                // Method com/google/common/cache/CacheBuilder.newBuilder:()Lcom/google/common/cache/CacheBuilder;
+        70: invokevirtual #132                // Method com/google/common/cache/CacheBuilder.weakValues:()Lcom/google/common/cache/CacheBuilder;
+        73: invokevirtual #136                // Method com/google/common/cache/CacheBuilder.build:()Lcom/google/common/cache/Cache;
+        76: invokeinterface #142,  1          // InterfaceMethod com/google/common/cache/Cache.asMap:()Ljava/util/concurrent/ConcurrentMap;
+        81: astore        4
+        83: aload         4
+        85: aload_3
+        86: invokeinterface #146,  2          // InterfaceMethod java/util/Map.putAll:(Ljava/util/Map;)V
+        91: aload_2
+        92: aload_1
+        93: aload         4
+        95: invokevirtual #102                // Method java/lang/reflect/Field.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+        98: goto          106
+       101: astore_1
+       102: aload_1
+       103: invokevirtual #105                // Method java/lang/Exception.printStackTrace:()V
+       106: return
+      Exception table:
+         from    to  target type
+            32    98   101   Class java/lang/Exception
+
+  public void postInit();
+    Code:
+         0: return
+
+  public void refreshResources();
+    Code:
+         0: return
+
+  public void updateFasterAnimationFlag();
+    Code:
+         0: return
+}

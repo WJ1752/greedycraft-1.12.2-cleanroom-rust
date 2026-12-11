@@ -1,0 +1,106 @@
+Compiled from "XUPotion.java"
+public class com.rwtema.extrautils2.potion.XUPotion extends net.minecraft.potion.Potion {
+  public final java.lang.String xuName;
+
+  public final java.lang.String texture;
+
+  public com.rwtema.extrautils2.potion.XUPotion(java.lang.String, boolean, int);
+    Code:
+         0: aload_0
+         1: iload_2
+         2: iload_3
+         3: invokespecial #13                 // Method net/minecraft/potion/Potion."<init>":(ZI)V
+         6: aload_0
+         7: aload_1
+         8: putfield      #15                 // Field xuName:Ljava/lang/String;
+        11: aload_1
+        12: invokestatic  #21                 // Method com/rwtema/extrautils2/utils/Lang.stripText:(Ljava/lang/String;)Ljava/lang/String;
+        15: astore        4
+        17: aload_0
+        18: new           #23                 // class java/lang/StringBuilder
+        21: dup
+        22: invokespecial #26                 // Method java/lang/StringBuilder."<init>":()V
+        25: ldc           #28                 // String effect.xu2.
+        27: invokevirtual #32                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        30: aload         4
+        32: invokevirtual #32                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        35: invokevirtual #36                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        38: invokevirtual #40                 // Method func_76390_b:(Ljava/lang/String;)Lnet/minecraft/potion/Potion;
+        41: pop
+        42: aload_0
+        43: new           #23                 // class java/lang/StringBuilder
+        46: dup
+        47: invokespecial #26                 // Method java/lang/StringBuilder."<init>":()V
+        50: ldc           #42                 // String potions/
+        52: invokevirtual #32                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        55: aload         4
+        57: invokevirtual #32                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        60: invokevirtual #36                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        63: putfield      #44                 // Field texture:Ljava/lang/String;
+        66: getstatic     #50                 // Field com/rwtema/extrautils2/ExtraUtils2.proxy:Lcom/rwtema/extrautils2/XUProxy;
+        69: iconst_1
+        70: anewarray     #52                 // class java/lang/String
+        73: dup
+        74: iconst_0
+        75: aload_0
+        76: getfield      #44                 // Field texture:Ljava/lang/String;
+        79: aastore
+        80: invokevirtual #58                 // Method com/rwtema/extrautils2/XUProxy.registerTexture:([Ljava/lang/String;)V
+        83: return
+
+  public void renderInventoryEffect(int, int, net.minecraft.potion.PotionEffect, net.minecraft.client.Minecraft);
+    Code:
+         0: aload_0
+         1: getfield      #44                 // Field texture:Ljava/lang/String;
+         4: invokestatic  #77                 // Method com/rwtema/extrautils2/backend/model/Textures.getSprite:(Ljava/lang/String;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         7: astore        5
+         9: invokestatic  #83                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        12: getfield      #87                 // Field net/minecraft/client/Minecraft.field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+        15: astore        6
+        17: aload         6
+        19: ifnull        52
+        22: aload         4
+        24: invokevirtual #91                 // Method net/minecraft/client/Minecraft.func_110434_K:()Lnet/minecraft/client/renderer/texture/TextureManager;
+        27: getstatic     #97                 // Field net/minecraft/client/renderer/texture/TextureMap.field_110575_b:Lnet/minecraft/util/ResourceLocation;
+        30: invokevirtual #103                // Method net/minecraft/client/renderer/texture/TextureManager.func_110577_a:(Lnet/minecraft/util/ResourceLocation;)V
+        33: aload         6
+        35: iload_1
+        36: bipush        7
+        38: iadd
+        39: iload_2
+        40: bipush        7
+        42: iadd
+        43: aload         5
+        45: bipush        16
+        47: bipush        16
+        49: invokevirtual #109                // Method net/minecraft/client/gui/GuiScreen.func_175175_a:(IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;II)V
+        52: return
+
+  public void renderHUDEffect(int, int, net.minecraft.potion.PotionEffect, net.minecraft.client.Minecraft, float);
+    Code:
+         0: aload_0
+         1: getfield      #44                 // Field texture:Ljava/lang/String;
+         4: invokestatic  #77                 // Method com/rwtema/extrautils2/backend/model/Textures.getSprite:(Ljava/lang/String;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         7: astore        6
+         9: invokestatic  #83                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        12: getfield      #126                // Field net/minecraft/client/Minecraft.field_71456_v:Lnet/minecraft/client/gui/GuiIngame;
+        15: astore        7
+        17: aload         7
+        19: ifnull        50
+        22: aload         4
+        24: invokevirtual #91                 // Method net/minecraft/client/Minecraft.func_110434_K:()Lnet/minecraft/client/renderer/texture/TextureManager;
+        27: getstatic     #97                 // Field net/minecraft/client/renderer/texture/TextureMap.field_110575_b:Lnet/minecraft/util/ResourceLocation;
+        30: invokevirtual #103                // Method net/minecraft/client/renderer/texture/TextureManager.func_110577_a:(Lnet/minecraft/util/ResourceLocation;)V
+        33: aload         7
+        35: iload_1
+        36: iconst_4
+        37: iadd
+        38: iload_2
+        39: iconst_4
+        40: iadd
+        41: aload         6
+        43: bipush        16
+        45: bipush        16
+        47: invokevirtual #129                // Method net/minecraft/client/gui/Gui.func_175175_a:(IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;II)V
+        50: return
+}

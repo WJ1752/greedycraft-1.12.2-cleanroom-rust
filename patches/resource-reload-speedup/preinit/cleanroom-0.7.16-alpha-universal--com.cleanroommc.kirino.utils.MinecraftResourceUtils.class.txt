@@ -1,0 +1,617 @@
+Compiled from "MinecraftResourceUtils.java"
+public final class com.cleanroommc.kirino.utils.MinecraftResourceUtils {
+  private static java.lang.Boolean devEnv;
+
+  private static boolean beforeResourceManagerInitialization;
+
+  private com.cleanroommc.kirino.utils.MinecraftResourceUtils();
+    Code:
+         0: aload_0
+         1: invokespecial #23                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private static java.io.InputStream getInputStreamFromResourceManager(nf) throws java.io.IOException;
+    Code:
+         0: getstatic     #34                 // Field beforeResourceManagerInitialization:Z
+         3: ifne          10
+         6: iconst_1
+         7: goto          11
+        10: iconst_0
+        11: ldc           #36                 // String Minecraft resource manager isn\'t ready.
+        13: invokestatic  #42                 // Method com/google/common/base/Preconditions.checkState:(ZLjava/lang/Object;)V
+        16: aload_0
+        17: invokestatic  #46                 // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        20: pop
+        21: invokestatic  #52                 // Method bib.z:()Lbib;
+        24: invokevirtual #56                 // Method bib.O:()Lcep;
+        27: astore_1
+        28: aload_1
+        29: invokestatic  #46                 // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        32: pop
+        33: aload_1
+        34: aload_0
+        35: invokeinterface #62,  2           // InterfaceMethod cep.a:(Lnf;)Lceo;
+        40: astore_2
+        41: aload_2
+        42: invokeinterface #68,  1           // InterfaceMethod ceo.b:()Ljava/io/InputStream;
+        47: astore_3
+        48: goto          74
+        51: astore        4
+        53: aload_2
+        54: invokeinterface #73,  1           // InterfaceMethod ceo.close:()V
+        59: goto          71
+        62: astore        5
+        64: aload         4
+        66: aload         5
+        68: invokevirtual #77                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+        71: aload         4
+        73: athrow
+        74: new           #9                  // class com/cleanroommc/kirino/utils/MinecraftResourceUtils$1
+        77: dup
+        78: aload_3
+        79: aload_2
+        80: invokespecial #82                 // Method com/cleanroommc/kirino/utils/MinecraftResourceUtils$1."<init>":(Ljava/io/InputStream;Lceo;)V
+        83: areturn
+      Exception table:
+         from    to  target type
+            41    48    51   Class java/lang/Throwable
+            53    59    62   Class java/lang/Throwable
+
+  private static java.io.InputStream getInputStreamFromPath(java.lang.String) throws java.io.IOException;
+    Code:
+         0: aload_0
+         1: invokestatic  #46                 // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         4: pop
+         5: new           #97                 // class java/io/File
+         8: dup
+         9: aload_0
+        10: invokespecial #100                // Method java/io/File."<init>":(Ljava/lang/String;)V
+        13: astore_1
+        14: aload_1
+        15: invokevirtual #104                // Method java/io/File.exists:()Z
+        18: ifeq          32
+        21: aload_1
+        22: invokevirtual #107                // Method java/io/File.isFile:()Z
+        25: ifeq          32
+        28: iconst_1
+        29: goto          33
+        32: iconst_0
+        33: ldc           #109                // String File does not exist: %s
+        35: aload_0
+        36: invokestatic  #112                // Method com/google/common/base/Preconditions.checkState:(ZLjava/lang/String;Ljava/lang/Object;)V
+        39: new           #114                // class java/io/BufferedInputStream
+        42: dup
+        43: new           #116                // class java/io/FileInputStream
+        46: dup
+        47: aload_1
+        48: invokespecial #119                // Method java/io/FileInputStream."<init>":(Ljava/io/File;)V
+        51: invokespecial #122                // Method java/io/BufferedInputStream."<init>":(Ljava/io/InputStream;)V
+        54: areturn
+
+  private static java.lang.String findResourceDevEnv(nf);
+    Code:
+         0: aload_0
+         1: invokestatic  #46                 // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         4: pop
+         5: aload_0
+         6: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+         9: ldc           #134                // String forge
+        11: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        14: ifne          41
+        17: aload_0
+        18: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+        21: ldc           #142                // String kirino
+        23: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        26: ifne          41
+        29: aload_0
+        30: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+        33: ldc           #144                // String cleanroom
+        35: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        38: ifeq          45
+        41: iconst_1
+        42: goto          46
+        45: iconst_0
+        46: ldc           #146                // String Provided ResourceLocation \"%s\" must be \"forge\", \"kirino\" or \"cleanroom\" namespace.
+        48: aload_0
+        49: invokevirtual #149                // Method nf.toString:()Ljava/lang/String;
+        52: invokestatic  #112                // Method com/google/common/base/Preconditions.checkState:(ZLjava/lang/String;Ljava/lang/Object;)V
+        55: invokestatic  #153                // Method findCleanroomRoot:()Ljava/io/File;
+        58: astore_1
+        59: aload_1
+        60: invokestatic  #46                 // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        63: pop
+        64: new           #97                 // class java/io/File
+        67: dup
+        68: aload_1
+        69: ldc           #155                // String module/forge/src/main/resources/assets/forge
+        71: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        74: astore_2
+        75: new           #97                 // class java/io/File
+        78: dup
+        79: aload_1
+        80: ldc           #160                // String module/kirino/src/main/resources/assets/kirino
+        82: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        85: astore_3
+        86: new           #97                 // class java/io/File
+        89: dup
+        90: aload_1
+        91: ldc           #162                // String module/forge/src/test/resources/assets/forge
+        93: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        96: astore        4
+        98: new           #97                 // class java/io/File
+       101: dup
+       102: aload_1
+       103: ldc           #164                // String module/kirino/src/test/resources/assets/kirino
+       105: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       108: astore        5
+       110: new           #97                 // class java/io/File
+       113: dup
+       114: aload_1
+       115: ldc           #166                // String module/cleanroom/src/main/resources/assets/cleanroom
+       117: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       120: astore        6
+       122: new           #97                 // class java/io/File
+       125: dup
+       126: aload_1
+       127: ldc           #168                // String module/cleanroom/src/test/resources/assets/cleanroom
+       129: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       132: astore        7
+       134: aload_2
+       135: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+       138: ifeq          160
+       141: aload_3
+       142: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+       145: ifeq          160
+       148: aload         6
+       150: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+       153: ifeq          160
+       156: iconst_1
+       157: goto          161
+       160: iconst_0
+       161: ldc           #173                // String This is not the dev env.
+       163: invokestatic  #42                 // Method com/google/common/base/Preconditions.checkState:(ZLjava/lang/Object;)V
+       166: aload_0
+       167: invokevirtual #175                // Method nf.a:()Ljava/lang/String;
+       170: astore        8
+       172: aload         8
+       174: ldc           #177                // String /
+       176: invokevirtual #181                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       179: ifeq          190
+       182: aload         8
+       184: iconst_1
+       185: invokevirtual #185                // Method java/lang/String.substring:(I)Ljava/lang/String;
+       188: astore        8
+       190: aload_0
+       191: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+       194: ldc           #134                // String forge
+       196: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       199: ifeq          228
+       202: new           #97                 // class java/io/File
+       205: dup
+       206: aload_2
+       207: aload         8
+       209: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       212: astore        9
+       214: aload         9
+       216: invokevirtual #107                // Method java/io/File.isFile:()Z
+       219: ifeq          228
+       222: aload         9
+       224: invokevirtual #188                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       227: areturn
+       228: aload_0
+       229: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+       232: ldc           #142                // String kirino
+       234: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       237: ifeq          266
+       240: new           #97                 // class java/io/File
+       243: dup
+       244: aload_3
+       245: aload         8
+       247: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       250: astore        9
+       252: aload         9
+       254: invokevirtual #107                // Method java/io/File.isFile:()Z
+       257: ifeq          266
+       260: aload         9
+       262: invokevirtual #188                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       265: areturn
+       266: aload_0
+       267: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+       270: ldc           #144                // String cleanroom
+       272: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       275: ifeq          305
+       278: new           #97                 // class java/io/File
+       281: dup
+       282: aload         6
+       284: aload         8
+       286: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       289: astore        9
+       291: aload         9
+       293: invokevirtual #107                // Method java/io/File.isFile:()Z
+       296: ifeq          305
+       299: aload         9
+       301: invokevirtual #188                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       304: areturn
+       305: aload_0
+       306: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+       309: ldc           #134                // String forge
+       311: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       314: ifeq          344
+       317: new           #97                 // class java/io/File
+       320: dup
+       321: aload         4
+       323: aload         8
+       325: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       328: astore        9
+       330: aload         9
+       332: invokevirtual #107                // Method java/io/File.isFile:()Z
+       335: ifeq          344
+       338: aload         9
+       340: invokevirtual #188                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       343: areturn
+       344: aload_0
+       345: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+       348: ldc           #142                // String kirino
+       350: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       353: ifeq          383
+       356: new           #97                 // class java/io/File
+       359: dup
+       360: aload         5
+       362: aload         8
+       364: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       367: astore        9
+       369: aload         9
+       371: invokevirtual #107                // Method java/io/File.isFile:()Z
+       374: ifeq          383
+       377: aload         9
+       379: invokevirtual #188                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       382: areturn
+       383: aload_0
+       384: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+       387: ldc           #144                // String cleanroom
+       389: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       392: ifeq          422
+       395: new           #97                 // class java/io/File
+       398: dup
+       399: aload         7
+       401: aload         8
+       403: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       406: astore        9
+       408: aload         9
+       410: invokevirtual #107                // Method java/io/File.isFile:()Z
+       413: ifeq          422
+       416: aload         9
+       418: invokevirtual #188                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       421: areturn
+       422: aconst_null
+       423: areturn
+
+  private static java.io.File findCleanroomRoot();
+    Code:
+         0: new           #97                 // class java/io/File
+         3: dup
+         4: ldc           #204                // String user.dir
+         6: invokestatic  #210                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+         9: invokespecial #100                // Method java/io/File."<init>":(Ljava/lang/String;)V
+        12: invokevirtual #213                // Method java/io/File.getAbsoluteFile:()Ljava/io/File;
+        15: astore_0
+        16: aload_0
+        17: ifnull        62
+        20: new           #97                 // class java/io/File
+        23: dup
+        24: aload_0
+        25: ldc           #215                // String module/forge/src/main/resources
+        27: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        30: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+        33: ifeq          54
+        36: new           #97                 // class java/io/File
+        39: dup
+        40: aload_0
+        41: ldc           #217                // String module/kirino/src/main/resources
+        43: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        46: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+        49: ifeq          54
+        52: aload_0
+        53: areturn
+        54: aload_0
+        55: invokevirtual #220                // Method java/io/File.getParentFile:()Ljava/io/File;
+        58: astore_0
+        59: goto          16
+        62: aconst_null
+        63: areturn
+
+  private static boolean isDevEnv();
+    Code:
+         0: getstatic     #226                // Field devEnv:Ljava/lang/Boolean;
+         3: ifnull        13
+         6: getstatic     #226                // Field devEnv:Ljava/lang/Boolean;
+         9: invokevirtual #231                // Method java/lang/Boolean.booleanValue:()Z
+        12: ireturn
+        13: invokestatic  #153                // Method findCleanroomRoot:()Ljava/io/File;
+        16: astore_0
+        17: aload_0
+        18: ifnonnull     30
+        21: iconst_0
+        22: invokestatic  #235                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        25: putstatic     #226                // Field devEnv:Ljava/lang/Boolean;
+        28: iconst_0
+        29: ireturn
+        30: new           #97                 // class java/io/File
+        33: dup
+        34: aload_0
+        35: ldc           #215                // String module/forge/src/main/resources
+        37: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        40: astore_1
+        41: new           #97                 // class java/io/File
+        44: dup
+        45: aload_0
+        46: ldc           #217                // String module/kirino/src/main/resources
+        48: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        51: astore_2
+        52: new           #97                 // class java/io/File
+        55: dup
+        56: aload_0
+        57: ldc           #237                // String module/forge/src/test/resources
+        59: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        62: astore_3
+        63: new           #97                 // class java/io/File
+        66: dup
+        67: aload_0
+        68: ldc           #239                // String module/kirino/src/test/resources
+        70: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        73: astore        4
+        75: new           #97                 // class java/io/File
+        78: dup
+        79: aload_0
+        80: ldc           #241                // String module/cleanroom/src/main/resources
+        82: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        85: astore        5
+        87: new           #97                 // class java/io/File
+        90: dup
+        91: aload_0
+        92: ldc           #243                // String module/cleanroom/src/test/resources
+        94: invokespecial #158                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        97: astore        6
+        99: aload_1
+       100: invokevirtual #104                // Method java/io/File.exists:()Z
+       103: ifeq          193
+       106: aload_1
+       107: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+       110: ifeq          193
+       113: aload_2
+       114: invokevirtual #104                // Method java/io/File.exists:()Z
+       117: ifeq          193
+       120: aload_2
+       121: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+       124: ifeq          193
+       127: aload_3
+       128: invokevirtual #104                // Method java/io/File.exists:()Z
+       131: ifeq          193
+       134: aload_3
+       135: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+       138: ifeq          193
+       141: aload         4
+       143: invokevirtual #104                // Method java/io/File.exists:()Z
+       146: ifeq          193
+       149: aload         4
+       151: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+       154: ifeq          193
+       157: aload         5
+       159: invokevirtual #104                // Method java/io/File.exists:()Z
+       162: ifeq          193
+       165: aload         5
+       167: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+       170: ifeq          193
+       173: aload         6
+       175: invokevirtual #104                // Method java/io/File.exists:()Z
+       178: ifeq          193
+       181: aload         6
+       183: invokevirtual #171                // Method java/io/File.isDirectory:()Z
+       186: ifeq          193
+       189: iconst_1
+       190: goto          194
+       193: iconst_0
+       194: invokestatic  #235                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       197: putstatic     #226                // Field devEnv:Ljava/lang/Boolean;
+       200: getstatic     #226                // Field devEnv:Ljava/lang/Boolean;
+       203: invokevirtual #231                // Method java/lang/Boolean.booleanValue:()Z
+       206: ireturn
+       207: astore_0
+       208: iconst_0
+       209: invokestatic  #235                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       212: putstatic     #226                // Field devEnv:Ljava/lang/Boolean;
+       215: iconst_0
+       216: ireturn
+      Exception table:
+         from    to  target type
+            13    29   207   Class java/lang/Exception
+            30   206   207   Class java/lang/Exception
+
+  public static void resourceManagerInitializationFinished();
+    Code:
+         0: iconst_0
+         1: putstatic     #34                 // Field beforeResourceManagerInitialization:Z
+         4: return
+
+  public static java.io.InputStream getInputStream(nf);
+    Code:
+         0: aload_0
+         1: invokestatic  #46                 // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         4: pop
+         5: invokestatic  #249                // Method isDevEnv:()Z
+         8: ifeq          84
+        11: aload_0
+        12: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+        15: ldc           #134                // String forge
+        17: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        20: ifne          47
+        23: aload_0
+        24: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+        27: ldc           #142                // String kirino
+        29: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        32: ifne          47
+        35: aload_0
+        36: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+        39: ldc           #144                // String cleanroom
+        41: invokevirtual #140                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        44: ifeq          84
+        47: aload_0
+        48: invokestatic  #251                // Method findResourceDevEnv:(Lnf;)Ljava/lang/String;
+        51: astore_2
+        52: aload_2
+        53: ldc           #253                // String Provided ResourceLocation \"%s\" doesn\'t correspond to an actual file.
+        55: aload_0
+        56: invokevirtual #149                // Method nf.toString:()Ljava/lang/String;
+        59: invokestatic  #256                // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+        62: pop
+        63: aload_2
+        64: invokestatic  #258                // Method getInputStreamFromPath:(Ljava/lang/String;)Ljava/io/InputStream;
+        67: astore_1
+        68: goto          81
+        71: astore_3
+        72: new           #260                // class java/lang/RuntimeException
+        75: dup
+        76: aload_3
+        77: invokespecial #262                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        80: athrow
+        81: goto          162
+        84: getstatic     #34                 // Field beforeResourceManagerInitialization:Z
+        87: ifeq          144
+        90: aload_0
+        91: invokevirtual #175                // Method nf.a:()Ljava/lang/String;
+        94: astore_2
+        95: aload_2
+        96: ldc           #177                // String /
+        98: invokevirtual #181                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       101: ifeq          110
+       104: aload_2
+       105: iconst_1
+       106: invokevirtual #185                // Method java/lang/String.substring:(I)Ljava/lang/String;
+       109: astore_2
+       110: aload_0
+       111: invokevirtual #132                // Method nf.b:()Ljava/lang/String;
+       114: aload_2
+       115: invokedynamic #274,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       120: astore_3
+       121: ldc           #48                 // class bib
+       123: aload_3
+       124: invokevirtual #279                // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+       127: astore_1
+       128: aload_1
+       129: ldc_w         #281                // String Provided ResourceLocation \"%s\" doesn\'t correspond to an actual classpath resource \"%s\".
+       132: aload_0
+       133: invokevirtual #149                // Method nf.toString:()Ljava/lang/String;
+       136: aload_3
+       137: invokestatic  #284                // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       140: pop
+       141: goto          162
+       144: aload_0
+       145: invokestatic  #286                // Method getInputStreamFromResourceManager:(Lnf;)Ljava/io/InputStream;
+       148: astore_1
+       149: goto          162
+       152: astore_2
+       153: new           #260                // class java/lang/RuntimeException
+       156: dup
+       157: aload_2
+       158: invokespecial #262                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+       161: athrow
+       162: aload_1
+       163: areturn
+      Exception table:
+         from    to  target type
+            63    68    71   Class java/io/IOException
+           144   149   152   Class java/io/IOException
+
+  public static java.lang.String readText(nf, com.cleanroommc.kirino.utils.MinecraftResourceUtils$NewLineType);
+    Code:
+         0: aload_0
+         1: invokestatic  #46                 // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         4: pop
+         5: aload_1
+         6: invokestatic  #46                 // Method com/google/common/base/Preconditions.checkNotNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: pop
+        10: aload_0
+        11: invokestatic  #293                // Method getInputStream:(Lnf;)Ljava/io/InputStream;
+        14: astore_2
+        15: new           #295                // class java/io/BufferedReader
+        18: dup
+        19: new           #297                // class java/io/InputStreamReader
+        22: dup
+        23: aload_2
+        24: invokespecial #298                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        27: invokespecial #301                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        30: astore_3
+        31: new           #303                // class java/lang/StringBuilder
+        34: dup
+        35: invokespecial #304                // Method java/lang/StringBuilder."<init>":()V
+        38: astore        4
+        40: aload_3
+        41: invokevirtual #307                // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        44: dup
+        45: astore        5
+        47: ifnull        111
+        50: aload         4
+        52: aload         5
+        54: invokevirtual #311                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        57: pop
+        58: aload_1
+        59: invokevirtual #315                // Method com/cleanroommc/kirino/utils/MinecraftResourceUtils$NewLineType.ordinal:()I
+        62: lookupswitch  { // 2
+                       0: 88
+                       1: 99
+                 default: 108
+            }
+        88: aload         4
+        90: bipush        10
+        92: invokevirtual #318                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+        95: pop
+        96: goto          108
+        99: aload         4
+       101: invokestatic  #321                // Method java/lang/System.lineSeparator:()Ljava/lang/String;
+       104: invokevirtual #311                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       107: pop
+       108: goto          40
+       111: aload_3
+       112: invokevirtual #322                // Method java/io/BufferedReader.close:()V
+       115: aload         4
+       117: invokevirtual #323                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       120: astore        6
+       122: aload_2
+       123: ifnull        130
+       126: aload_2
+       127: invokevirtual #324                // Method java/io/InputStream.close:()V
+       130: aload         6
+       132: areturn
+       133: astore_3
+       134: aload_2
+       135: ifnull        153
+       138: aload_2
+       139: invokevirtual #324                // Method java/io/InputStream.close:()V
+       142: goto          153
+       145: astore        4
+       147: aload_3
+       148: aload         4
+       150: invokevirtual #77                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       153: aload_3
+       154: athrow
+       155: astore_2
+       156: new           #260                // class java/lang/RuntimeException
+       159: dup
+       160: aload_2
+       161: invokespecial #262                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+       164: athrow
+      Exception table:
+         from    to  target type
+            15   122   133   Class java/lang/Throwable
+           138   142   145   Class java/lang/Throwable
+            10   130   155   Class java/lang/Exception
+           133   155   155   Class java/lang/Exception
+
+  static {};
+    Code:
+         0: aconst_null
+         1: putstatic     #226                // Field devEnv:Ljava/lang/Boolean;
+         4: iconst_1
+         5: putstatic     #34                 // Field beforeResourceManagerInitialization:Z
+         8: return
+}

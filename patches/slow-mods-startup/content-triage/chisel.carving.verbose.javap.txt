@@ -1,0 +1,1720 @@
+Classfile jar:file:///F:/反重力项目/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/instance/game/mods/Chisel-MC1.12.2-1.0.2.45.jar!/team/chisel/common/carving/Carving.class
+  Last modified 2020年3月28日; size 13997 bytes
+  SHA-256 checksum c097669821c23f618548e300d6d04912337561263db9232dd4b933f0afa03db5
+  Compiled from "Carving.java"
+public class team.chisel.common.carving.Carving implements team.chisel.api.carving.ICarvingRegistry
+  minor version: 0
+  major version: 52
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #2                          // team/chisel/common/carving/Carving
+  super_class: #4                         // java/lang/Object
+  interfaces: 1, fields: 4, methods: 32, attributes: 4
+Constant pool:
+    #1 = Utf8               team/chisel/common/carving/Carving
+    #2 = Class              #1            // team/chisel/common/carving/Carving
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               team/chisel/api/carving/ICarvingRegistry
+    #6 = Class              #5            // team/chisel/api/carving/ICarvingRegistry
+    #7 = Utf8               Carving.java
+    #8 = Utf8               Ljavax/annotation/ParametersAreNonnullByDefault;
+    #9 = Utf8               team/chisel/common/carving/Carving$1
+   #10 = Class              #9            // team/chisel/common/carving/Carving$1
+   #11 = Utf8               team/chisel/common/carving/Carving$ItemStackWrapper
+   #12 = Class              #11           // team/chisel/common/carving/Carving$ItemStackWrapper
+   #13 = Utf8               ItemStackWrapper
+   #14 = Utf8               java/lang/invoke/MethodHandles$Lookup
+   #15 = Class              #14           // java/lang/invoke/MethodHandles$Lookup
+   #16 = Utf8               java/lang/invoke/MethodHandles
+   #17 = Class              #16           // java/lang/invoke/MethodHandles
+   #18 = Utf8               Lookup
+   #19 = Utf8               groups
+   #20 = Utf8               Lteam/chisel/common/carving/GroupList;
+   #21 = Utf8               oreLookup
+   #22 = Utf8               Lcom/google/common/collect/Multimap;
+   #23 = Utf8               Lcom/google/common/collect/Multimap<Ljava/lang/String;Lteam/chisel/api/carving/ICarvingGroup;>;
+   #24 = Utf8               chisel
+   #25 = Utf8               Lteam/chisel/api/carving/ICarvingRegistry;
+   #26 = Utf8               needle
+   #27 = Utf8               Lteam/chisel/common/carving/Carving;
+   #28 = Utf8               construct
+   #29 = Utf8               ()V
+   #30 = Utf8               <init>
+   #31 = NameAndType        #30:#29       // "<init>":()V
+   #32 = Methodref          #4.#31        // java/lang/Object."<init>":()V
+   #33 = Utf8               team/chisel/common/carving/GroupList
+   #34 = Class              #33           // team/chisel/common/carving/GroupList
+   #35 = Methodref          #34.#31       // team/chisel/common/carving/GroupList."<init>":()V
+   #36 = NameAndType        #19:#20       // groups:Lteam/chisel/common/carving/GroupList;
+   #37 = Fieldref           #2.#36        // team/chisel/common/carving/Carving.groups:Lteam/chisel/common/carving/GroupList;
+   #38 = Utf8               com/google/common/collect/HashMultimap
+   #39 = Class              #38           // com/google/common/collect/HashMultimap
+   #40 = Utf8               create
+   #41 = Utf8               ()Lcom/google/common/collect/HashMultimap;
+   #42 = NameAndType        #40:#41       // create:()Lcom/google/common/collect/HashMultimap;
+   #43 = Methodref          #39.#42       // com/google/common/collect/HashMultimap.create:()Lcom/google/common/collect/HashMultimap;
+   #44 = NameAndType        #21:#22       // oreLookup:Lcom/google/common/collect/Multimap;
+   #45 = Fieldref           #2.#44        // team/chisel/common/carving/Carving.oreLookup:Lcom/google/common/collect/Multimap;
+   #46 = Utf8               this
+   #47 = Utf8               getVariation
+   #48 = Utf8               (Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingVariation;
+   #49 = Utf8               Ljavax/annotation/Nullable;
+   #50 = Utf8               getGroup
+   #51 = Utf8               (Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+   #52 = NameAndType        #50:#51       // getGroup:(Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+   #53 = Methodref          #2.#52        // team/chisel/common/carving/Carving.getGroup:(Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+   #54 = Utf8               (Lnet/minecraft/block/state/IBlockState;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+   #55 = NameAndType        #47:#54       // getVariation:(Lnet/minecraft/block/state/IBlockState;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+   #56 = Methodref          #2.#55        // team/chisel/common/carving/Carving.getVariation:(Lnet/minecraft/block/state/IBlockState;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+   #57 = Utf8               state
+   #58 = Utf8               Lnet/minecraft/block/state/IBlockState;
+   #59 = Utf8               (Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingVariation;
+   #60 = Utf8               (Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+   #61 = NameAndType        #50:#60       // getGroup:(Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+   #62 = Methodref          #2.#61        // team/chisel/common/carving/Carving.getGroup:(Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+   #63 = Utf8               (Lnet/minecraft/item/ItemStack;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+   #64 = NameAndType        #47:#63       // getVariation:(Lnet/minecraft/item/ItemStack;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+   #65 = Methodref          #2.#64        // team/chisel/common/carving/Carving.getVariation:(Lnet/minecraft/item/ItemStack;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+   #66 = Utf8               stack
+   #67 = Utf8               Lnet/minecraft/item/ItemStack;
+   #68 = Utf8               team/chisel/api/carving/ICarvingGroup
+   #69 = Class              #68           // team/chisel/api/carving/ICarvingGroup
+   #70 = Utf8               getVariations
+   #71 = Utf8               ()Ljava/util/List;
+   #72 = NameAndType        #70:#71       // getVariations:()Ljava/util/List;
+   #73 = InterfaceMethodref #69.#72       // team/chisel/api/carving/ICarvingGroup.getVariations:()Ljava/util/List;
+   #74 = Utf8               java/util/List
+   #75 = Class              #74           // java/util/List
+   #76 = Utf8               iterator
+   #77 = Utf8               ()Ljava/util/Iterator;
+   #78 = NameAndType        #76:#77       // iterator:()Ljava/util/Iterator;
+   #79 = InterfaceMethodref #75.#78       // java/util/List.iterator:()Ljava/util/Iterator;
+   #80 = Utf8               java/util/Iterator
+   #81 = Class              #80           // java/util/Iterator
+   #82 = Utf8               hasNext
+   #83 = Utf8               ()Z
+   #84 = NameAndType        #82:#83       // hasNext:()Z
+   #85 = InterfaceMethodref #81.#84       // java/util/Iterator.hasNext:()Z
+   #86 = Utf8               next
+   #87 = Utf8               ()Ljava/lang/Object;
+   #88 = NameAndType        #86:#87       // next:()Ljava/lang/Object;
+   #89 = InterfaceMethodref #81.#88       // java/util/Iterator.next:()Ljava/lang/Object;
+   #90 = Utf8               team/chisel/api/carving/ICarvingVariation
+   #91 = Class              #90           // team/chisel/api/carving/ICarvingVariation
+   #92 = Utf8               getBlockState
+   #93 = Utf8               ()Lnet/minecraft/block/state/IBlockState;
+   #94 = NameAndType        #92:#93       // getBlockState:()Lnet/minecraft/block/state/IBlockState;
+   #95 = InterfaceMethodref #91.#94       // team/chisel/api/carving/ICarvingVariation.getBlockState:()Lnet/minecraft/block/state/IBlockState;
+   #96 = Utf8               equals
+   #97 = Utf8               (Ljava/lang/Object;)Z
+   #98 = NameAndType        #96:#97       // equals:(Ljava/lang/Object;)Z
+   #99 = Methodref          #4.#98        // java/lang/Object.equals:(Ljava/lang/Object;)Z
+  #100 = Utf8               v
+  #101 = Utf8               Lteam/chisel/api/carving/ICarvingVariation;
+  #102 = Utf8               group
+  #103 = Utf8               Lteam/chisel/api/carving/ICarvingGroup;
+  #104 = Utf8               getStack
+  #105 = Utf8               ()Lnet/minecraft/item/ItemStack;
+  #106 = NameAndType        #104:#105     // getStack:()Lnet/minecraft/item/ItemStack;
+  #107 = InterfaceMethodref #91.#106      // team/chisel/api/carving/ICarvingVariation.getStack:()Lnet/minecraft/item/ItemStack;
+  #108 = Utf8               net/minecraft/item/ItemStack
+  #109 = Class              #108          // net/minecraft/item/ItemStack
+  #110 = Utf8               func_77969_a
+  #111 = Utf8               (Lnet/minecraft/item/ItemStack;)Z
+  #112 = NameAndType        #110:#111     // func_77969_a:(Lnet/minecraft/item/ItemStack;)Z
+  #113 = Methodref          #109.#112     // net/minecraft/item/ItemStack.func_77969_a:(Lnet/minecraft/item/ItemStack;)Z
+  #114 = Utf8               func_77978_p
+  #115 = Utf8               ()Lnet/minecraft/nbt/NBTTagCompound;
+  #116 = NameAndType        #114:#115     // func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+  #117 = Methodref          #109.#116     // net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+  #118 = Utf8               func_77970_a
+  #119 = Utf8               (Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z
+  #120 = NameAndType        #118:#119     // func_77970_a:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z
+  #121 = Methodref          #109.#120     // net/minecraft/item/ItemStack.func_77970_a:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z
+  #122 = Utf8               getGroupVariations
+  #123 = Utf8               (Lnet/minecraft/block/state/IBlockState;)Ljava/util/List;
+  #124 = Utf8               java/util/Collections
+  #125 = Class              #124          // java/util/Collections
+  #126 = Utf8               emptyList
+  #127 = NameAndType        #126:#71      // emptyList:()Ljava/util/List;
+  #128 = Methodref          #125.#127     // java/util/Collections.emptyList:()Ljava/util/List;
+  #129 = Utf8               getOreName
+  #130 = Utf8               (Lnet/minecraft/block/state/IBlockState;)Ljava/lang/String;
+  #131 = Utf8               Ljava/lang/Deprecated;
+  #132 = Utf8               getItemsForChiseling
+  #133 = Utf8               (Lnet/minecraft/item/ItemStack;)Ljava/util/List;
+  #134 = Utf8               (Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/List;
+  #135 = NameAndType        #132:#134     // getItemsForChiseling:(Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/List;
+  #136 = Methodref          #2.#135       // team/chisel/common/carving/Carving.getItemsForChiseling:(Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/List;
+  #137 = Utf8               chiseledItem
+  #138 = Utf8               java/util/ArrayList
+  #139 = Class              #138          // java/util/ArrayList
+  #140 = Methodref          #139.#31      // java/util/ArrayList."<init>":()V
+  #141 = Utf8               com/google/common/collect/Lists
+  #142 = Class              #141          // com/google/common/collect/Lists
+  #143 = Utf8               newArrayList
+  #144 = Utf8               ()Ljava/util/ArrayList;
+  #145 = NameAndType        #143:#144     // newArrayList:()Ljava/util/ArrayList;
+  #146 = Methodref          #142.#145     // com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+  #147 = Utf8               isEmpty
+  #148 = NameAndType        #147:#83      // isEmpty:()Z
+  #149 = InterfaceMethodref #75.#148      // java/util/List.isEmpty:()Z
+  #150 = Utf8               addNewStackToList
+  #151 = Utf8               (Lnet/minecraft/item/ItemStack;Ljava/util/List;Ljava/util/List;)V
+  #152 = NameAndType        #150:#151     // addNewStackToList:(Lnet/minecraft/item/ItemStack;Ljava/util/List;Ljava/util/List;)V
+  #153 = Methodref          #2.#152       // team/chisel/common/carving/Carving.addNewStackToList:(Lnet/minecraft/item/ItemStack;Ljava/util/List;Ljava/util/List;)V
+  #154 = Utf8               items
+  #155 = Utf8               Ljava/util/ArrayList<Lnet/minecraft/item/ItemStack;>;
+  #156 = Utf8               Ljava/util/ArrayList;
+  #157 = Utf8               variations
+  #158 = Utf8               Ljava/util/List<Lteam/chisel/api/carving/ICarvingVariation;>;
+  #159 = Utf8               Ljava/util/List;
+  #160 = Utf8               found
+  #161 = Utf8               Ljava/util/List<Lteam/chisel/common/carving/Carving$ItemStackWrapper;>;
+  #162 = Utf8               (Lnet/minecraft/item/ItemStack;Lteam/chisel/common/carving/Carving$1;)V
+  #163 = NameAndType        #30:#162      // "<init>":(Lnet/minecraft/item/ItemStack;Lteam/chisel/common/carving/Carving$1;)V
+  #164 = Methodref          #12.#163      // team/chisel/common/carving/Carving$ItemStackWrapper."<init>":(Lnet/minecraft/item/ItemStack;Lteam/chisel/common/carving/Carving$1;)V
+  #165 = Utf8               contains
+  #166 = NameAndType        #165:#97      // contains:(Ljava/lang/Object;)Z
+  #167 = InterfaceMethodref #75.#166      // java/util/List.contains:(Ljava/lang/Object;)Z
+  #168 = Utf8               func_77946_l
+  #169 = NameAndType        #168:#105     // func_77946_l:()Lnet/minecraft/item/ItemStack;
+  #170 = Methodref          #109.#169     // net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+  #171 = Utf8               add
+  #172 = NameAndType        #171:#97      // add:(Ljava/lang/Object;)Z
+  #173 = InterfaceMethodref #75.#172      // java/util/List.add:(Ljava/lang/Object;)Z
+  #174 = Utf8               list
+  #175 = Utf8               Ljava/util/List<Lnet/minecraft/item/ItemStack;>;
+  #176 = Utf8               wrapper
+  #177 = Utf8               Lteam/chisel/common/carving/Carving$ItemStackWrapper;
+  #178 = Methodref          #34.#52       // team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+  #179 = Methodref          #34.#61       // team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+  #180 = Utf8               net/minecraftforge/oredict/OreDictionary
+  #181 = Class              #180          // net/minecraftforge/oredict/OreDictionary
+  #182 = Utf8               getOreIDs
+  #183 = Utf8               (Lnet/minecraft/item/ItemStack;)[I
+  #184 = NameAndType        #182:#183     // getOreIDs:(Lnet/minecraft/item/ItemStack;)[I
+  #185 = Methodref          #181.#184     // net/minecraftforge/oredict/OreDictionary.getOreIDs:(Lnet/minecraft/item/ItemStack;)[I
+  #186 = Utf8               java/util/Arrays
+  #187 = Class              #186          // java/util/Arrays
+  #188 = Utf8               stream
+  #189 = Utf8               ([I)Ljava/util/stream/IntStream;
+  #190 = NameAndType        #188:#189     // stream:([I)Ljava/util/stream/IntStream;
+  #191 = Methodref          #187.#190     // java/util/Arrays.stream:([I)Ljava/util/stream/IntStream;
+  #192 = Utf8               java/lang/invoke/LambdaMetafactory
+  #193 = Class              #192          // java/lang/invoke/LambdaMetafactory
+  #194 = Utf8               metafactory
+  #195 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #196 = NameAndType        #194:#195     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #197 = Methodref          #193.#196     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #198 = MethodHandle       6:#197        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #199 = Utf8               (I)Ljava/lang/Object;
+  #200 = MethodType         #199          //  (I)Ljava/lang/Object;
+  #201 = Utf8               (I)Ljava/lang/String;
+  #202 = NameAndType        #129:#201     // getOreName:(I)Ljava/lang/String;
+  #203 = Methodref          #181.#202     // net/minecraftforge/oredict/OreDictionary.getOreName:(I)Ljava/lang/String;
+  #204 = MethodHandle       6:#203        // REF_invokeStatic net/minecraftforge/oredict/OreDictionary.getOreName:(I)Ljava/lang/String;
+  #205 = MethodType         #201          //  (I)Ljava/lang/String;
+  #206 = Utf8               apply
+  #207 = Utf8               ()Ljava/util/function/IntFunction;
+  #208 = NameAndType        #206:#207     // apply:()Ljava/util/function/IntFunction;
+  #209 = InvokeDynamic      #0:#208       // #0:apply:()Ljava/util/function/IntFunction;
+  #210 = Utf8               java/util/stream/IntStream
+  #211 = Class              #210          // java/util/stream/IntStream
+  #212 = Utf8               mapToObj
+  #213 = Utf8               (Ljava/util/function/IntFunction;)Ljava/util/stream/Stream;
+  #214 = NameAndType        #212:#213     // mapToObj:(Ljava/util/function/IntFunction;)Ljava/util/stream/Stream;
+  #215 = InterfaceMethodref #211.#214     // java/util/stream/IntStream.mapToObj:(Ljava/util/function/IntFunction;)Ljava/util/stream/Stream;
+  #216 = Utf8               getClass
+  #217 = Utf8               ()Ljava/lang/Class;
+  #218 = NameAndType        #216:#217     // getClass:()Ljava/lang/Class;
+  #219 = Methodref          #4.#218       // java/lang/Object.getClass:()Ljava/lang/Class;
+  #220 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #221 = MethodType         #220          //  (Ljava/lang/Object;)Ljava/lang/Object;
+  #222 = Utf8               com/google/common/collect/Multimap
+  #223 = Class              #222          // com/google/common/collect/Multimap
+  #224 = Utf8               get
+  #225 = Utf8               (Ljava/lang/Object;)Ljava/util/Collection;
+  #226 = NameAndType        #224:#225     // get:(Ljava/lang/Object;)Ljava/util/Collection;
+  #227 = InterfaceMethodref #223.#226     // com/google/common/collect/Multimap.get:(Ljava/lang/Object;)Ljava/util/Collection;
+  #228 = MethodHandle       9:#227        // REF_invokeInterface com/google/common/collect/Multimap.get:(Ljava/lang/Object;)Ljava/util/Collection;
+  #229 = Utf8               (Ljava/lang/String;)Ljava/util/Collection;
+  #230 = MethodType         #229          //  (Ljava/lang/String;)Ljava/util/Collection;
+  #231 = Utf8               (Lcom/google/common/collect/Multimap;)Ljava/util/function/Function;
+  #232 = NameAndType        #206:#231     // apply:(Lcom/google/common/collect/Multimap;)Ljava/util/function/Function;
+  #233 = InvokeDynamic      #1:#232       // #1:apply:(Lcom/google/common/collect/Multimap;)Ljava/util/function/Function;
+  #234 = Utf8               java/util/stream/Stream
+  #235 = Class              #234          // java/util/stream/Stream
+  #236 = Utf8               map
+  #237 = Utf8               (Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #238 = NameAndType        #236:#237     // map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #239 = InterfaceMethodref #235.#238     // java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #240 = Utf8               java/util/Collection
+  #241 = Class              #240          // java/util/Collection
+  #242 = Utf8               ()Ljava/util/stream/Stream;
+  #243 = NameAndType        #188:#242     // stream:()Ljava/util/stream/Stream;
+  #244 = InterfaceMethodref #241.#243     // java/util/Collection.stream:()Ljava/util/stream/Stream;
+  #245 = MethodHandle       9:#244        // REF_invokeInterface java/util/Collection.stream:()Ljava/util/stream/Stream;
+  #246 = Utf8               (Ljava/util/Collection;)Ljava/util/stream/Stream;
+  #247 = MethodType         #246          //  (Ljava/util/Collection;)Ljava/util/stream/Stream;
+  #248 = Utf8               ()Ljava/util/function/Function;
+  #249 = NameAndType        #206:#248     // apply:()Ljava/util/function/Function;
+  #250 = InvokeDynamic      #2:#249       // #2:apply:()Ljava/util/function/Function;
+  #251 = Utf8               flatMap
+  #252 = NameAndType        #251:#237     // flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #253 = InterfaceMethodref #235.#252     // java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #254 = MethodType         #97           //  (Ljava/lang/Object;)Z
+  #255 = Utf8               java/util/Objects
+  #256 = Class              #255          // java/util/Objects
+  #257 = Utf8               nonNull
+  #258 = NameAndType        #257:#97      // nonNull:(Ljava/lang/Object;)Z
+  #259 = Methodref          #256.#258     // java/util/Objects.nonNull:(Ljava/lang/Object;)Z
+  #260 = MethodHandle       6:#259        // REF_invokeStatic java/util/Objects.nonNull:(Ljava/lang/Object;)Z
+  #261 = Utf8               (Lteam/chisel/api/carving/ICarvingGroup;)Z
+  #262 = MethodType         #261          //  (Lteam/chisel/api/carving/ICarvingGroup;)Z
+  #263 = Utf8               test
+  #264 = Utf8               ()Ljava/util/function/Predicate;
+  #265 = NameAndType        #263:#264     // test:()Ljava/util/function/Predicate;
+  #266 = InvokeDynamic      #3:#265       // #3:test:()Ljava/util/function/Predicate;
+  #267 = Utf8               filter
+  #268 = Utf8               (Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+  #269 = NameAndType        #267:#268     // filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+  #270 = InterfaceMethodref #235.#269     // java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+  #271 = Utf8               java/util/stream/Collectors
+  #272 = Class              #271          // java/util/stream/Collectors
+  #273 = Utf8               toList
+  #274 = Utf8               ()Ljava/util/stream/Collector;
+  #275 = NameAndType        #273:#274     // toList:()Ljava/util/stream/Collector;
+  #276 = Methodref          #272.#275     // java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+  #277 = Utf8               collect
+  #278 = Utf8               (Ljava/util/stream/Collector;)Ljava/lang/Object;
+  #279 = NameAndType        #277:#278     // collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+  #280 = InterfaceMethodref #235.#279     // java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+  #281 = NameAndType        #224:#199     // get:(I)Ljava/lang/Object;
+  #282 = InterfaceMethodref #75.#281      // java/util/List.get:(I)Ljava/lang/Object;
+  #283 = Utf8               getName
+  #284 = Utf8               ()Ljava/lang/String;
+  #285 = NameAndType        #283:#284     // getName:()Ljava/lang/String;
+  #286 = InterfaceMethodref #69.#285      // team/chisel/api/carving/ICarvingGroup.getName:()Ljava/lang/String;
+  #287 = Utf8               java/lang/String
+  #288 = Class              #287          // java/lang/String
+  #289 = Methodref          #288.#98      // java/lang/String.equals:(Ljava/lang/Object;)Z
+  #290 = Utf8               size
+  #291 = Utf8               ()I
+  #292 = NameAndType        #290:#291     // size:()I
+  #293 = InterfaceMethodref #75.#292      // java/util/List.size:()I
+  #294 = Utf8               (ILjava/lang/Object;)V
+  #295 = NameAndType        #171:#294     // add:(ILjava/lang/Object;)V
+  #296 = InterfaceMethodref #75.#295      // java/util/List.add:(ILjava/lang/Object;)V
+  #297 = Utf8               +
+  #298 = String             #297          // +
+  #299 = Utf8               com/google/common/base/Joiner
+  #300 = Class              #299          // com/google/common/base/Joiner
+  #301 = Utf8               on
+  #302 = Utf8               (Ljava/lang/String;)Lcom/google/common/base/Joiner;
+  #303 = NameAndType        #301:#302     // on:(Ljava/lang/String;)Lcom/google/common/base/Joiner;
+  #304 = Methodref          #300.#303     // com/google/common/base/Joiner.on:(Ljava/lang/String;)Lcom/google/common/base/Joiner;
+  #305 = InterfaceMethodref #75.#243      // java/util/List.stream:()Ljava/util/stream/Stream;
+  #306 = MethodHandle       9:#286        // REF_invokeInterface team/chisel/api/carving/ICarvingGroup.getName:()Ljava/lang/String;
+  #307 = Utf8               (Lteam/chisel/api/carving/ICarvingGroup;)Ljava/lang/String;
+  #308 = MethodType         #307          //  (Lteam/chisel/api/carving/ICarvingGroup;)Ljava/lang/String;
+  #309 = InvokeDynamic      #4:#249       // #4:apply:()Ljava/util/function/Function;
+  #310 = InterfaceMethodref #235.#78      // java/util/stream/Stream.iterator:()Ljava/util/Iterator;
+  #311 = Utf8               join
+  #312 = Utf8               (Ljava/util/Iterator;)Ljava/lang/String;
+  #313 = NameAndType        #311:#312     // join:(Ljava/util/Iterator;)Ljava/lang/String;
+  #314 = Methodref          #300.#313     // com/google/common/base/Joiner.join:(Ljava/util/Iterator;)Ljava/lang/String;
+  #315 = Utf8               team/chisel/api/carving/CarvingUtils
+  #316 = Class              #315          // team/chisel/api/carving/CarvingUtils
+  #317 = Utf8               getDefaultGroupFor
+  #318 = Utf8               (Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+  #319 = NameAndType        #317:#318     // getDefaultGroupFor:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+  #320 = Methodref          #316.#319     // team/chisel/api/carving/CarvingUtils.getDefaultGroupFor:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+  #321 = Utf8               (Ljava/lang/Object;)V
+  #322 = MethodType         #321          //  (Ljava/lang/Object;)V
+  #323 = Utf8               addVariation
+  #324 = Utf8               (Lteam/chisel/api/carving/ICarvingVariation;)V
+  #325 = NameAndType        #323:#324     // addVariation:(Lteam/chisel/api/carving/ICarvingVariation;)V
+  #326 = InterfaceMethodref #69.#325      // team/chisel/api/carving/ICarvingGroup.addVariation:(Lteam/chisel/api/carving/ICarvingVariation;)V
+  #327 = MethodHandle       9:#326        // REF_invokeInterface team/chisel/api/carving/ICarvingGroup.addVariation:(Lteam/chisel/api/carving/ICarvingVariation;)V
+  #328 = MethodType         #324          //  (Lteam/chisel/api/carving/ICarvingVariation;)V
+  #329 = Utf8               accept
+  #330 = Utf8               (Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/function/Consumer;
+  #331 = NameAndType        #329:#330     // accept:(Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/function/Consumer;
+  #332 = InvokeDynamic      #5:#331       // #5:accept:(Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/function/Consumer;
+  #333 = Utf8               forEach
+  #334 = Utf8               (Ljava/util/function/Consumer;)V
+  #335 = NameAndType        #333:#334     // forEach:(Ljava/util/function/Consumer;)V
+  #336 = InterfaceMethodref #75.#335      // java/util/List.forEach:(Ljava/util/function/Consumer;)V
+  #337 = Utf8               name
+  #338 = Utf8               Ljava/lang/String;
+  #339 = Utf8               ret
+  #340 = Utf8               oreGroups
+  #341 = Utf8               Ljava/util/List<Lteam/chisel/api/carving/ICarvingGroup;>;
+  #342 = Utf8               getGroupByName
+  #343 = NameAndType        #342:#318     // getGroupByName:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+  #344 = Methodref          #34.#343      // team/chisel/common/carving/GroupList.getGroupByName:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+  #345 = Utf8               removeGroup
+  #346 = Utf8               values
+  #347 = Utf8               ()Ljava/util/Collection;
+  #348 = NameAndType        #346:#347     // values:()Ljava/util/Collection;
+  #349 = InterfaceMethodref #223.#348     // com/google/common/collect/Multimap.values:()Ljava/util/Collection;
+  #350 = Utf8               lambda$removeGroup$0
+  #351 = Utf8               (Ljava/lang/String;Lteam/chisel/api/carving/ICarvingGroup;)Z
+  #352 = NameAndType        #350:#351     // lambda$removeGroup$0:(Ljava/lang/String;Lteam/chisel/api/carving/ICarvingGroup;)Z
+  #353 = Methodref          #2.#352       // team/chisel/common/carving/Carving.lambda$removeGroup$0:(Ljava/lang/String;Lteam/chisel/api/carving/ICarvingGroup;)Z
+  #354 = MethodHandle       6:#353        // REF_invokeStatic team/chisel/common/carving/Carving.lambda$removeGroup$0:(Ljava/lang/String;Lteam/chisel/api/carving/ICarvingGroup;)Z
+  #355 = Utf8               (Ljava/lang/String;)Ljava/util/function/Predicate;
+  #356 = NameAndType        #263:#355     // test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+  #357 = InvokeDynamic      #6:#356       // #6:test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+  #358 = Utf8               removeIf
+  #359 = Utf8               (Ljava/util/function/Predicate;)Z
+  #360 = NameAndType        #358:#359     // removeIf:(Ljava/util/function/Predicate;)Z
+  #361 = InterfaceMethodref #241.#360     // java/util/Collection.removeIf:(Ljava/util/function/Predicate;)Z
+  #362 = Utf8               remove
+  #363 = NameAndType        #362:#97      // remove:(Ljava/lang/Object;)Z
+  #364 = Methodref          #34.#363      // team/chisel/common/carving/GroupList.remove:(Ljava/lang/Object;)Z
+  #365 = Utf8               groupName
+  #366 = Utf8               removeVariation
+  #367 = Utf8               (Lnet/minecraft/block/state/IBlockState;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+  #368 = NameAndType        #366:#367     // removeVariation:(Lnet/minecraft/block/state/IBlockState;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+  #369 = Methodref          #2.#368       // team/chisel/common/carving/Carving.removeVariation:(Lnet/minecraft/block/state/IBlockState;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+  #370 = Methodref          #34.#368      // team/chisel/common/carving/GroupList.removeVariation:(Lnet/minecraft/block/state/IBlockState;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+  #371 = Utf8               (Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+  #372 = NameAndType        #366:#371     // removeVariation:(Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+  #373 = Methodref          #2.#372       // team/chisel/common/carving/Carving.removeVariation:(Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+  #374 = Methodref          #34.#372      // team/chisel/common/carving/GroupList.removeVariation:(Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+  #375 = Utf8               (Ljava/lang/String;Lnet/minecraft/block/state/IBlockState;I)V
+  #376 = Utf8               variationFor
+  #377 = Utf8               (Lnet/minecraft/block/state/IBlockState;I)Lteam/chisel/api/carving/ICarvingVariation;
+  #378 = NameAndType        #376:#377     // variationFor:(Lnet/minecraft/block/state/IBlockState;I)Lteam/chisel/api/carving/ICarvingVariation;
+  #379 = Methodref          #316.#378     // team/chisel/api/carving/CarvingUtils.variationFor:(Lnet/minecraft/block/state/IBlockState;I)Lteam/chisel/api/carving/ICarvingVariation;
+  #380 = Utf8               (Ljava/lang/String;Lteam/chisel/api/carving/ICarvingVariation;)V
+  #381 = NameAndType        #323:#380     // addVariation:(Ljava/lang/String;Lteam/chisel/api/carving/ICarvingVariation;)V
+  #382 = Methodref          #2.#381       // team/chisel/common/carving/Carving.addVariation:(Ljava/lang/String;Lteam/chisel/api/carving/ICarvingVariation;)V
+  #383 = Utf8               order
+  #384 = Utf8               I
+  #385 = Utf8               variation
+  #386 = Utf8               addGroup
+  #387 = Utf8               (Lteam/chisel/api/carving/ICarvingGroup;)V
+  #388 = NameAndType        #386:#387     // addGroup:(Lteam/chisel/api/carving/ICarvingGroup;)V
+  #389 = Methodref          #2.#388       // team/chisel/common/carving/Carving.addGroup:(Lteam/chisel/api/carving/ICarvingGroup;)V
+  #390 = Methodref          #34.#381      // team/chisel/common/carving/GroupList.addVariation:(Ljava/lang/String;Lteam/chisel/api/carving/ICarvingVariation;)V
+  #391 = NameAndType        #171:#261     // add:(Lteam/chisel/api/carving/ICarvingGroup;)Z
+  #392 = Methodref          #34.#391      // team/chisel/common/carving/GroupList.add:(Lteam/chisel/api/carving/ICarvingGroup;)Z
+  #393 = Utf8               registerOre
+  #394 = Utf8               (Ljava/lang/String;Ljava/lang/String;)V
+  #395 = Utf8               oreName
+  #396 = Utf8               setVariationSound
+  #397 = Utf8               (Ljava/lang/String;Lnet/minecraft/util/SoundEvent;)V
+  #398 = Utf8               setSound
+  #399 = Utf8               (Lnet/minecraft/util/SoundEvent;)V
+  #400 = NameAndType        #398:#399     // setSound:(Lnet/minecraft/util/SoundEvent;)V
+  #401 = InterfaceMethodref #69.#400      // team/chisel/api/carving/ICarvingGroup.setSound:(Lnet/minecraft/util/SoundEvent;)V
+  #402 = Utf8               java/lang/NullPointerException
+  #403 = Class              #402          // java/lang/NullPointerException
+  #404 = Utf8               java/lang/StringBuilder
+  #405 = Class              #404          // java/lang/StringBuilder
+  #406 = Methodref          #405.#31      // java/lang/StringBuilder."<init>":()V
+  #407 = Utf8               Cannot set sound for group
+  #408 = String             #407          // Cannot set sound for group
+  #409 = Utf8               append
+  #410 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #411 = NameAndType        #409:#410     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #412 = Methodref          #405.#411     // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #413 = Utf8               , as it does not exist.
+  #414 = String             #413          // , as it does not exist.
+  #415 = Utf8               toString
+  #416 = NameAndType        #415:#284     // toString:()Ljava/lang/String;
+  #417 = Methodref          #405.#416     // java/lang/StringBuilder.toString:()Ljava/lang/String;
+  #418 = Utf8               (Ljava/lang/String;)V
+  #419 = NameAndType        #30:#418      // "<init>":(Ljava/lang/String;)V
+  #420 = Methodref          #403.#419     // java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+  #421 = Utf8               sound
+  #422 = Utf8               Lnet/minecraft/util/SoundEvent;
+  #423 = Utf8               getVariationSound
+  #424 = Utf8               (Lnet/minecraft/block/state/IBlockState;)Lnet/minecraft/util/SoundEvent;
+  #425 = Utf8               getSound
+  #426 = Utf8               (Lteam/chisel/api/carving/ICarvingGroup;)Lnet/minecraft/util/SoundEvent;
+  #427 = NameAndType        #425:#426     // getSound:(Lteam/chisel/api/carving/ICarvingGroup;)Lnet/minecraft/util/SoundEvent;
+  #428 = Methodref          #2.#427       // team/chisel/common/carving/Carving.getSound:(Lteam/chisel/api/carving/ICarvingGroup;)Lnet/minecraft/util/SoundEvent;
+  #429 = Utf8               (Lnet/minecraft/item/ItemStack;)Lnet/minecraft/util/SoundEvent;
+  #430 = Utf8               (Lteam/chisel/api/carving/ICarvingVariation;)Lnet/minecraft/util/SoundEvent;
+  #431 = Utf8               (Lteam/chisel/api/carving/ICarvingVariation;)Lteam/chisel/api/carving/ICarvingGroup;
+  #432 = NameAndType        #50:#431      // getGroup:(Lteam/chisel/api/carving/ICarvingVariation;)Lteam/chisel/api/carving/ICarvingGroup;
+  #433 = Methodref          #34.#432      // team/chisel/common/carving/GroupList.getGroup:(Lteam/chisel/api/carving/ICarvingVariation;)Lteam/chisel/api/carving/ICarvingGroup;
+  #434 = Utf8               ()Lnet/minecraft/util/SoundEvent;
+  #435 = NameAndType        #425:#434     // getSound:()Lnet/minecraft/util/SoundEvent;
+  #436 = InterfaceMethodref #69.#435      // team/chisel/api/carving/ICarvingGroup.getSound:()Lnet/minecraft/util/SoundEvent;
+  #437 = Utf8               net/minecraft/util/SoundEvent
+  #438 = Class              #437          // net/minecraft/util/SoundEvent
+  #439 = Utf8               team/chisel/common/init/ChiselSounds
+  #440 = Class              #439          // team/chisel/common/init/ChiselSounds
+  #441 = Utf8               fallback
+  #442 = NameAndType        #441:#422     // fallback:Lnet/minecraft/util/SoundEvent;
+  #443 = Fieldref           #440.#442     // team/chisel/common/init/ChiselSounds.fallback:Lnet/minecraft/util/SoundEvent;
+  #444 = Utf8               getSortedGroupNames
+  #445 = Utf8               getNames
+  #446 = NameAndType        #445:#347     // getNames:()Ljava/util/Collection;
+  #447 = Methodref          #34.#446      // team/chisel/common/carving/GroupList.getNames:()Ljava/util/Collection;
+  #448 = Utf8               addAll
+  #449 = Utf8               (Ljava/util/Collection;)Z
+  #450 = NameAndType        #448:#449     // addAll:(Ljava/util/Collection;)Z
+  #451 = InterfaceMethodref #75.#450      // java/util/List.addAll:(Ljava/util/Collection;)Z
+  #452 = Utf8               sort
+  #453 = Utf8               (Ljava/util/List;)V
+  #454 = NameAndType        #452:#453     // sort:(Ljava/util/List;)V
+  #455 = Methodref          #125.#454     // java/util/Collections.sort:(Ljava/util/List;)V
+  #456 = Utf8               names
+  #457 = Utf8               Ljava/util/List<Ljava/lang/String;>;
+  #458 = Utf8               setOreName
+  #459 = Utf8               (Lteam/chisel/api/carving/ICarvingGroup;Ljava/lang/String;)V
+  #460 = Utf8               put
+  #461 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Z
+  #462 = NameAndType        #460:#461     // put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+  #463 = InterfaceMethodref #223.#462     // com/google/common/collect/Multimap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+  #464 = Utf8               ore
+  #465 = Utf8               g
+  #466 = Utf8               <clinit>
+  #467 = Methodref          #2.#31        // team/chisel/common/carving/Carving."<init>":()V
+  #468 = NameAndType        #24:#25       // chisel:Lteam/chisel/api/carving/ICarvingRegistry;
+  #469 = Fieldref           #2.#468       // team/chisel/common/carving/Carving.chisel:Lteam/chisel/api/carving/ICarvingRegistry;
+  #470 = NameAndType        #26:#27       // needle:Lteam/chisel/common/carving/Carving;
+  #471 = Fieldref           #2.#470       // team/chisel/common/carving/Carving.needle:Lteam/chisel/common/carving/Carving;
+  #472 = Fieldref           #316.#468     // team/chisel/api/carving/CarvingUtils.chisel:Lteam/chisel/api/carving/ICarvingRegistry;
+  #473 = Utf8               Signature
+  #474 = Utf8               Code
+  #475 = Utf8               LineNumberTable
+  #476 = Utf8               LocalVariableTable
+  #477 = Utf8               RuntimeVisibleAnnotations
+  #478 = Utf8               StackMapTable
+  #479 = Utf8               RuntimeVisibleParameterAnnotations
+  #480 = Utf8               (Lnet/minecraft/block/state/IBlockState;)Ljava/util/List<Lteam/chisel/api/carving/ICarvingVariation;>;
+  #481 = Utf8               Deprecated
+  #482 = Utf8               (Lnet/minecraft/item/ItemStack;)Ljava/util/List<Lnet/minecraft/item/ItemStack;>;
+  #483 = Utf8               LocalVariableTypeTable
+  #484 = Utf8               (Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/List<Lnet/minecraft/item/ItemStack;>;
+  #485 = Utf8               (Lnet/minecraft/item/ItemStack;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;Ljava/util/List<Lteam/chisel/common/carving/Carving$ItemStackWrapper;>;)V
+  #486 = Utf8               ()Ljava/util/List<Ljava/lang/String;>;
+  #487 = Utf8               BootstrapMethods
+  #488 = Utf8               SourceFile
+  #489 = Utf8               InnerClasses
+{
+  team.chisel.common.carving.GroupList groups;
+    descriptor: Lteam/chisel/common/carving/GroupList;
+    flags: (0x0000)
+
+  private final com.google.common.collect.Multimap<java.lang.String, team.chisel.api.carving.ICarvingGroup> oreLookup;
+    descriptor: Lcom/google/common/collect/Multimap;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+    Signature: #23                          // Lcom/google/common/collect/Multimap<Ljava/lang/String;Lteam/chisel/api/carving/ICarvingGroup;>;
+
+  public static final team.chisel.api.carving.ICarvingRegistry chisel;
+    descriptor: Lteam/chisel/api/carving/ICarvingRegistry;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final team.chisel.common.carving.Carving needle;
+    descriptor: Lteam/chisel/common/carving/Carving;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static void construct();
+    descriptor: ()V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=0, locals=0, args_size=0
+         0: return
+      LineNumberTable:
+        line 68: 0
+
+  private team.chisel.common.carving.Carving();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #32                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #34                 // class team/chisel/common/carving/GroupList
+         8: dup
+         9: invokespecial #35                 // Method team/chisel/common/carving/GroupList."<init>":()V
+        12: putfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+        15: aload_0
+        16: invokestatic  #43                 // Method com/google/common/collect/HashMultimap.create:()Lcom/google/common/collect/HashMultimap;
+        19: putfield      #45                 // Field oreLookup:Lcom/google/common/collect/Multimap;
+        22: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      23     0  this   Lteam/chisel/common/carving/Carving;
+      LineNumberTable:
+        line 70: 0
+        line 56: 4
+        line 58: 15
+        line 71: 22
+
+  public team.chisel.api.carving.ICarvingVariation getVariation(net.minecraft.block.state.IBlockState);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingVariation;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: aload_0
+         3: aload_1
+         4: invokevirtual #53                 // Method getGroup:(Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+         7: invokespecial #56                 // Method getVariation:(Lnet/minecraft/block/state/IBlockState;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+        10: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lteam/chisel/common/carving/Carving;
+            0      11     1 state   Lnet/minecraft/block/state/IBlockState;
+      LineNumberTable:
+        line 75: 0
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  public team.chisel.api.carving.ICarvingVariation getVariation(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingVariation;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: aload_0
+         3: aload_1
+         4: invokevirtual #62                 // Method getGroup:(Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+         7: invokespecial #65                 // Method getVariation:(Lnet/minecraft/item/ItemStack;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+        10: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lteam/chisel/common/carving/Carving;
+            0      11     1 stack   Lnet/minecraft/item/ItemStack;
+      LineNumberTable:
+        line 80: 0
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  private team.chisel.api.carving.ICarvingVariation getVariation(net.minecraft.block.state.IBlockState, team.chisel.api.carving.ICarvingGroup);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=5, args_size=3
+         0: aload_2
+         1: ifnull        66
+         4: aload_2
+         5: invokeinterface #73,  1           // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getVariations:()Ljava/util/List;
+        10: invokeinterface #79,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        15: astore_3
+        16: aload_3
+        17: invokeinterface #85,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        22: ifeq          66
+        25: aload_3
+        26: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        31: checkcast     #91                 // class team/chisel/api/carving/ICarvingVariation
+        34: astore        4
+        36: aload         4
+        38: invokeinterface #95,  1           // InterfaceMethod team/chisel/api/carving/ICarvingVariation.getBlockState:()Lnet/minecraft/block/state/IBlockState;
+        43: ifnull        63
+        46: aload         4
+        48: invokeinterface #95,  1           // InterfaceMethod team/chisel/api/carving/ICarvingVariation.getBlockState:()Lnet/minecraft/block/state/IBlockState;
+        53: aload_1
+        54: invokevirtual #99                 // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+        57: ifeq          63
+        60: aload         4
+        62: areturn
+        63: goto          16
+        66: aconst_null
+        67: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           36      27     4     v   Lteam/chisel/api/carving/ICarvingVariation;
+            0      68     0  this   Lteam/chisel/common/carving/Carving;
+            0      68     1 state   Lnet/minecraft/block/state/IBlockState;
+            0      68     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 84: 0
+        line 85: 4
+        line 86: 36
+        line 87: 60
+        line 89: 63
+        line 91: 66
+      StackMapTable: number_of_entries = 3
+        frame_type = 252 /* append */
+          offset_delta = 16
+          locals = [ class java/util/Iterator ]
+        frame_type = 46 /* same */
+        frame_type = 250 /* chop */
+          offset_delta = 2
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+    RuntimeVisibleParameterAnnotations:
+      parameter 0:
+      parameter 1:
+        0: #49()
+          javax.annotation.Nullable
+
+  private team.chisel.api.carving.ICarvingVariation getVariation(net.minecraft.item.ItemStack, team.chisel.api.carving.ICarvingGroup);
+    descriptor: (Lnet/minecraft/item/ItemStack;Lteam/chisel/api/carving/ICarvingGroup;)Lteam/chisel/api/carving/ICarvingVariation;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=5, args_size=3
+         0: aload_2
+         1: ifnull        83
+         4: aload_2
+         5: invokeinterface #73,  1           // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getVariations:()Ljava/util/List;
+        10: invokeinterface #79,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        15: astore_3
+        16: aload_3
+        17: invokeinterface #85,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        22: ifeq          83
+        25: aload_3
+        26: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        31: checkcast     #91                 // class team/chisel/api/carving/ICarvingVariation
+        34: astore        4
+        36: aload_1
+        37: aload         4
+        39: invokeinterface #107,  1          // InterfaceMethod team/chisel/api/carving/ICarvingVariation.getStack:()Lnet/minecraft/item/ItemStack;
+        44: invokevirtual #113                // Method net/minecraft/item/ItemStack.func_77969_a:(Lnet/minecraft/item/ItemStack;)Z
+        47: ifeq          80
+        50: aload         4
+        52: invokeinterface #107,  1          // InterfaceMethod team/chisel/api/carving/ICarvingVariation.getStack:()Lnet/minecraft/item/ItemStack;
+        57: invokevirtual #117                // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+        60: ifnull        77
+        63: aload_1
+        64: aload         4
+        66: invokeinterface #107,  1          // InterfaceMethod team/chisel/api/carving/ICarvingVariation.getStack:()Lnet/minecraft/item/ItemStack;
+        71: invokestatic  #121                // Method net/minecraft/item/ItemStack.func_77970_a:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z
+        74: ifeq          80
+        77: aload         4
+        79: areturn
+        80: goto          16
+        83: aconst_null
+        84: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           36      44     4     v   Lteam/chisel/api/carving/ICarvingVariation;
+            0      85     0  this   Lteam/chisel/common/carving/Carving;
+            0      85     1 stack   Lnet/minecraft/item/ItemStack;
+            0      85     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 95: 0
+        line 96: 4
+        line 97: 36
+        line 98: 77
+        line 100: 80
+        line 102: 83
+      StackMapTable: number_of_entries = 4
+        frame_type = 252 /* append */
+          offset_delta = 16
+          locals = [ class java/util/Iterator ]
+        frame_type = 252 /* append */
+          offset_delta = 60
+          locals = [ class team/chisel/api/carving/ICarvingVariation ]
+        frame_type = 250 /* chop */
+          offset_delta = 2
+        frame_type = 250 /* chop */
+          offset_delta = 2
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+    RuntimeVisibleParameterAnnotations:
+      parameter 0:
+      parameter 1:
+        0: #49()
+          javax.annotation.Nullable
+
+  public java.util.List<team.chisel.api.carving.ICarvingVariation> getGroupVariations(net.minecraft.block.state.IBlockState);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;)Ljava/util/List;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #53                 // Method getGroup:(Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+         5: astore_2
+         6: aload_2
+         7: ifnonnull     14
+        10: invokestatic  #128                // Method java/util/Collections.emptyList:()Ljava/util/List;
+        13: areturn
+        14: aload_2
+        15: invokeinterface #73,  1           // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getVariations:()Ljava/util/List;
+        20: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      21     0  this   Lteam/chisel/common/carving/Carving;
+            0      21     1 state   Lnet/minecraft/block/state/IBlockState;
+            6      15     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 108: 0
+        line 109: 6
+        line 110: 10
+        line 112: 14
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 14
+          locals = [ class team/chisel/api/carving/ICarvingGroup ]
+    Signature: #480                         // (Lnet/minecraft/block/state/IBlockState;)Ljava/util/List<Lteam/chisel/api/carving/ICarvingVariation;>;
+
+  public java.lang.String getOreName(net.minecraft.block.state.IBlockState);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;)Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aconst_null
+         1: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       2     0  this   Lteam/chisel/common/carving/Carving;
+            0       2     1 state   Lnet/minecraft/block/state/IBlockState;
+      LineNumberTable:
+        line 118: 0
+    Deprecated: true
+    RuntimeVisibleAnnotations:
+      0: #131()
+        java.lang.Deprecated
+      1: #49()
+        javax.annotation.Nullable
+
+  public java.util.List<net.minecraft.item.ItemStack> getItemsForChiseling(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)Ljava/util/List;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aconst_null
+         1: astore_2
+         2: aload_0
+         3: aload_1
+         4: invokevirtual #62                 // Method getGroup:(Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+         7: astore_2
+         8: aload_2
+         9: ifnonnull     16
+        12: invokestatic  #128                // Method java/util/Collections.emptyList:()Ljava/util/List;
+        15: areturn
+        16: aload_0
+        17: aload_2
+        18: invokevirtual #136                // Method getItemsForChiseling:(Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/List;
+        21: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      22     0  this   Lteam/chisel/common/carving/Carving;
+            0      22     1 chiseledItem   Lnet/minecraft/item/ItemStack;
+            2      20     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 124: 0
+        line 126: 2
+        line 127: 8
+        line 128: 12
+        line 131: 16
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 16
+          locals = [ class team/chisel/api/carving/ICarvingGroup ]
+    Signature: #482                         // (Lnet/minecraft/item/ItemStack;)Ljava/util/List<Lnet/minecraft/item/ItemStack;>;
+
+  public java.util.List<net.minecraft.item.ItemStack> getItemsForChiseling(team.chisel.api.carving.ICarvingGroup);
+    descriptor: (Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/List;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=7, args_size=2
+         0: new           #139                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #140                // Method java/util/ArrayList."<init>":()V
+         7: astore_2
+         8: aload_1
+         9: invokeinterface #73,  1           // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getVariations:()Ljava/util/List;
+        14: astore_3
+        15: invokestatic  #146                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+        18: astore        4
+        20: aload_1
+        21: invokeinterface #73,  1           // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getVariations:()Ljava/util/List;
+        26: invokeinterface #149,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        31: ifne          81
+        34: aload_3
+        35: invokeinterface #79,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        40: astore        5
+        42: aload         5
+        44: invokeinterface #85,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        49: ifeq          81
+        52: aload         5
+        54: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        59: checkcast     #91                 // class team/chisel/api/carving/ICarvingVariation
+        62: astore        6
+        64: aload_0
+        65: aload         6
+        67: invokeinterface #107,  1          // InterfaceMethod team/chisel/api/carving/ICarvingVariation.getStack:()Lnet/minecraft/item/ItemStack;
+        72: aload_2
+        73: aload         4
+        75: invokespecial #153                // Method addNewStackToList:(Lnet/minecraft/item/ItemStack;Ljava/util/List;Ljava/util/List;)V
+        78: goto          42
+        81: aload_2
+        82: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           64      14     6     v   Lteam/chisel/api/carving/ICarvingVariation;
+            0      83     0  this   Lteam/chisel/common/carving/Carving;
+            0      83     1 group   Lteam/chisel/api/carving/ICarvingGroup;
+            8      75     2 items   Ljava/util/ArrayList;
+           15      68     3 variations   Ljava/util/List;
+           20      63     4 found   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            8      75     2 items   Ljava/util/ArrayList<Lnet/minecraft/item/ItemStack;>;
+           15      68     3 variations   Ljava/util/List<Lteam/chisel/api/carving/ICarvingVariation;>;
+           20      63     4 found   Ljava/util/List<Lteam/chisel/common/carving/Carving$ItemStackWrapper;>;
+      LineNumberTable:
+        line 135: 0
+        line 137: 8
+        line 138: 15
+        line 140: 20
+        line 141: 34
+        line 142: 64
+        line 143: 78
+        line 146: 81
+      StackMapTable: number_of_entries = 2
+        frame_type = 255 /* full_frame */
+          offset_delta = 42
+          locals = [ class team/chisel/common/carving/Carving, class team/chisel/api/carving/ICarvingGroup, class java/util/ArrayList, class java/util/List, class java/util/List, class java/util/Iterator ]
+          stack = []
+        frame_type = 250 /* chop */
+          offset_delta = 38
+    Signature: #484                         // (Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/List<Lnet/minecraft/item/ItemStack;>;
+
+  private void addNewStackToList(net.minecraft.item.ItemStack, java.util.List<net.minecraft.item.ItemStack>, java.util.List<team.chisel.common.carving.Carving$ItemStackWrapper>);
+    descriptor: (Lnet/minecraft/item/ItemStack;Ljava/util/List;Ljava/util/List;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=5, args_size=4
+         0: new           #12                 // class team/chisel/common/carving/Carving$ItemStackWrapper
+         3: dup
+         4: aload_1
+         5: aconst_null
+         6: invokespecial #164                // Method team/chisel/common/carving/Carving$ItemStackWrapper."<init>":(Lnet/minecraft/item/ItemStack;Lteam/chisel/common/carving/Carving$1;)V
+         9: astore        4
+        11: aload_3
+        12: aload         4
+        14: invokeinterface #167,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+        19: ifne          42
+        22: aload_2
+        23: aload_1
+        24: invokevirtual #170                // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+        27: invokeinterface #173,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        32: pop
+        33: aload_3
+        34: aload         4
+        36: invokeinterface #173,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        41: pop
+        42: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      43     0  this   Lteam/chisel/common/carving/Carving;
+            0      43     1 stack   Lnet/minecraft/item/ItemStack;
+            0      43     2  list   Ljava/util/List;
+            0      43     3 found   Ljava/util/List;
+           11      32     4 wrapper   Lteam/chisel/common/carving/Carving$ItemStackWrapper;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      43     2  list   Ljava/util/List<Lnet/minecraft/item/ItemStack;>;
+            0      43     3 found   Ljava/util/List<Lteam/chisel/common/carving/Carving$ItemStackWrapper;>;
+      LineNumberTable:
+        line 150: 0
+        line 151: 11
+        line 152: 22
+        line 153: 33
+        line 155: 42
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 42
+          locals = [ class team/chisel/common/carving/Carving$ItemStackWrapper ]
+    Signature: #485                         // (Lnet/minecraft/item/ItemStack;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;Ljava/util/List<Lteam/chisel/common/carving/Carving$ItemStackWrapper;>;)V
+
+  public team.chisel.api.carving.ICarvingGroup getGroup(net.minecraft.block.state.IBlockState);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #178                // Method team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lteam/chisel/common/carving/Carving;
+            0       9     1 state   Lnet/minecraft/block/state/IBlockState;
+      LineNumberTable:
+        line 159: 0
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  public team.chisel.api.carving.ICarvingGroup getGroup(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=8, args_size=2
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #179                // Method team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: astore_2
+         9: aload_1
+        10: invokestatic  #185                // Method net/minecraftforge/oredict/OreDictionary.getOreIDs:(Lnet/minecraft/item/ItemStack;)[I
+        13: invokestatic  #191                // Method java/util/Arrays.stream:([I)Ljava/util/stream/IntStream;
+        16: invokedynamic #209,  0            // InvokeDynamic #0:apply:()Ljava/util/function/IntFunction;
+        21: invokeinterface #215,  2          // InterfaceMethod java/util/stream/IntStream.mapToObj:(Ljava/util/function/IntFunction;)Ljava/util/stream/Stream;
+        26: aload_0
+        27: getfield      #45                 // Field oreLookup:Lcom/google/common/collect/Multimap;
+        30: dup
+        31: invokevirtual #219                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        34: pop
+        35: invokedynamic #233,  0            // InvokeDynamic #1:apply:(Lcom/google/common/collect/Multimap;)Ljava/util/function/Function;
+        40: invokeinterface #239,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        45: invokedynamic #250,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+        50: invokeinterface #253,  2          // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        55: invokedynamic #266,  0            // InvokeDynamic #3:test:()Ljava/util/function/Predicate;
+        60: invokeinterface #270,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        65: invokestatic  #276                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+        68: invokeinterface #280,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+        73: checkcast     #75                 // class java/util/List
+        76: astore_3
+        77: aload_3
+        78: invokeinterface #149,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        83: ifne          117
+        86: aload_2
+        87: ifnull        119
+        90: aload_3
+        91: iconst_0
+        92: invokeinterface #282,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        97: checkcast     #69                 // class team/chisel/api/carving/ICarvingGroup
+       100: invokeinterface #286,  1          // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getName:()Ljava/lang/String;
+       105: aload_2
+       106: invokeinterface #286,  1          // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getName:()Ljava/lang/String;
+       111: invokevirtual #289                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       114: ifeq          119
+       117: aload_2
+       118: areturn
+       119: aload_2
+       120: ifnonnull     144
+       123: aload_3
+       124: invokeinterface #293,  1          // InterfaceMethod java/util/List.size:()I
+       129: iconst_1
+       130: if_icmpne     144
+       133: aload_3
+       134: iconst_0
+       135: invokeinterface #282,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       140: checkcast     #69                 // class team/chisel/api/carving/ICarvingGroup
+       143: areturn
+       144: aload_2
+       145: ifnull        156
+       148: aload_3
+       149: iconst_0
+       150: aload_2
+       151: invokeinterface #296,  3          // InterfaceMethod java/util/List.add:(ILjava/lang/Object;)V
+       156: ldc_w         #298                // String +
+       159: invokestatic  #304                // Method com/google/common/base/Joiner.on:(Ljava/lang/String;)Lcom/google/common/base/Joiner;
+       162: aload_3
+       163: invokeinterface #305,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       168: invokedynamic #309,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+       173: invokeinterface #239,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       178: invokeinterface #310,  1          // InterfaceMethod java/util/stream/Stream.iterator:()Ljava/util/Iterator;
+       183: invokevirtual #314                // Method com/google/common/base/Joiner.join:(Ljava/util/Iterator;)Ljava/lang/String;
+       186: astore        4
+       188: aload         4
+       190: invokestatic  #320                // Method team/chisel/api/carving/CarvingUtils.getDefaultGroupFor:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+       193: astore        5
+       195: aload_3
+       196: invokeinterface #79,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       201: astore        6
+       203: aload         6
+       205: invokeinterface #85,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       210: ifeq          252
+       213: aload         6
+       215: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       220: checkcast     #69                 // class team/chisel/api/carving/ICarvingGroup
+       223: astore        7
+       225: aload         7
+       227: invokeinterface #73,  1           // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getVariations:()Ljava/util/List;
+       232: aload         5
+       234: dup
+       235: invokevirtual #219                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       238: pop
+       239: invokedynamic #332,  0            // InvokeDynamic #5:accept:(Lteam/chisel/api/carving/ICarvingGroup;)Ljava/util/function/Consumer;
+       244: invokeinterface #336,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+       249: goto          203
+       252: aload         5
+       254: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          225      24     7     v   Lteam/chisel/api/carving/ICarvingGroup;
+          188      67     4  name   Ljava/lang/String;
+          195      60     5   ret   Lteam/chisel/api/carving/ICarvingGroup;
+            0     255     0  this   Lteam/chisel/common/carving/Carving;
+            0     255     1 stack   Lnet/minecraft/item/ItemStack;
+            9     246     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+           77     178     3 oreGroups   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           77     178     3 oreGroups   Ljava/util/List<Lteam/chisel/api/carving/ICarvingGroup;>;
+      LineNumberTable:
+        line 165: 0
+        line 166: 9
+        line 167: 21
+        line 168: 40
+        line 169: 50
+        line 170: 60
+        line 171: 65
+        line 173: 77
+        line 174: 117
+        line 175: 119
+        line 176: 133
+        line 178: 144
+        line 179: 148
+        line 181: 156
+        line 182: 188
+        line 183: 195
+        line 184: 225
+        line 185: 249
+        line 186: 252
+      StackMapTable: number_of_entries = 6
+        frame_type = 253 /* append */
+          offset_delta = 117
+          locals = [ class team/chisel/api/carving/ICarvingGroup, class java/util/List ]
+        frame_type = 1 /* same */
+        frame_type = 24 /* same */
+        frame_type = 11 /* same */
+        frame_type = 254 /* append */
+          offset_delta = 46
+          locals = [ class java/lang/String, class team/chisel/api/carving/ICarvingGroup, class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 48
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  public team.chisel.api.carving.ICarvingGroup getGroup(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #344                // Method team/chisel/common/carving/GroupList.getGroupByName:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lteam/chisel/common/carving/Carving;
+            0       9     1  name   Ljava/lang/String;
+      LineNumberTable:
+        line 192: 0
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  public team.chisel.api.carving.ICarvingGroup removeGroup(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #344                // Method team/chisel/common/carving/GroupList.getGroupByName:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: astore_2
+         9: aload_0
+        10: getfield      #45                 // Field oreLookup:Lcom/google/common/collect/Multimap;
+        13: invokeinterface #349,  1          // InterfaceMethod com/google/common/collect/Multimap.values:()Ljava/util/Collection;
+        18: aload_1
+        19: invokedynamic #357,  0            // InvokeDynamic #6:test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+        24: invokeinterface #361,  2          // InterfaceMethod java/util/Collection.removeIf:(Ljava/util/function/Predicate;)Z
+        29: pop
+        30: aload_0
+        31: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+        34: aload_2
+        35: invokevirtual #364                // Method team/chisel/common/carving/GroupList.remove:(Ljava/lang/Object;)Z
+        38: ifeq          45
+        41: aload_2
+        42: goto          46
+        45: aconst_null
+        46: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      47     0  this   Lteam/chisel/common/carving/Carving;
+            0      47     1 groupName   Ljava/lang/String;
+            9      38     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 197: 0
+        line 198: 9
+        line 199: 30
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 45
+          locals = [ class team/chisel/api/carving/ICarvingGroup ]
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ class team/chisel/api/carving/ICarvingGroup ]
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  public team.chisel.api.carving.ICarvingVariation removeVariation(net.minecraft.block.state.IBlockState);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingVariation;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=4, args_size=2
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #178                // Method team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: astore_2
+         9: aconst_null
+        10: astore_3
+        11: aload_2
+        12: ifnull        39
+        15: aload_0
+        16: aload_1
+        17: aload_2
+        18: invokeinterface #286,  1          // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getName:()Ljava/lang/String;
+        23: invokevirtual #369                // Method removeVariation:(Lnet/minecraft/block/state/IBlockState;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+        26: astore_3
+        27: aload_0
+        28: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+        31: aload_1
+        32: invokevirtual #178                // Method team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+        35: astore_2
+        36: goto          11
+        39: aload_3
+        40: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      41     0  this   Lteam/chisel/common/carving/Carving;
+            0      41     1 state   Lnet/minecraft/block/state/IBlockState;
+            9      32     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+           11      30     3   ret   Lteam/chisel/api/carving/ICarvingVariation;
+      LineNumberTable:
+        line 204: 0
+        line 205: 9
+        line 206: 11
+        line 207: 15
+        line 208: 27
+        line 210: 39
+      StackMapTable: number_of_entries = 2
+        frame_type = 253 /* append */
+          offset_delta = 11
+          locals = [ class team/chisel/api/carving/ICarvingGroup, class team/chisel/api/carving/ICarvingVariation ]
+        frame_type = 27 /* same */
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  public team.chisel.api.carving.ICarvingVariation removeVariation(net.minecraft.block.state.IBlockState, java.lang.String);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #370                // Method team/chisel/common/carving/GroupList.removeVariation:(Lnet/minecraft/block/state/IBlockState;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+         9: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lteam/chisel/common/carving/Carving;
+            0      10     1 state   Lnet/minecraft/block/state/IBlockState;
+            0      10     2 group   Ljava/lang/String;
+      LineNumberTable:
+        line 215: 0
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  public team.chisel.api.carving.ICarvingVariation removeVariation(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingVariation;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=4, args_size=2
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #179                // Method team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: astore_2
+         9: aconst_null
+        10: astore_3
+        11: aload_2
+        12: ifnull        39
+        15: aload_0
+        16: aload_1
+        17: aload_2
+        18: invokeinterface #286,  1          // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getName:()Ljava/lang/String;
+        23: invokevirtual #373                // Method removeVariation:(Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+        26: astore_3
+        27: aload_0
+        28: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+        31: aload_1
+        32: invokevirtual #179                // Method team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+        35: astore_2
+        36: goto          11
+        39: aload_3
+        40: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      41     0  this   Lteam/chisel/common/carving/Carving;
+            0      41     1 stack   Lnet/minecraft/item/ItemStack;
+            9      32     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+           11      30     3   ret   Lteam/chisel/api/carving/ICarvingVariation;
+      LineNumberTable:
+        line 220: 0
+        line 221: 9
+        line 222: 11
+        line 223: 15
+        line 224: 27
+        line 226: 39
+      StackMapTable: number_of_entries = 2
+        frame_type = 253 /* append */
+          offset_delta = 11
+          locals = [ class team/chisel/api/carving/ICarvingGroup, class team/chisel/api/carving/ICarvingVariation ]
+        frame_type = 27 /* same */
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  public team.chisel.api.carving.ICarvingVariation removeVariation(net.minecraft.item.ItemStack, java.lang.String);
+    descriptor: (Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #374                // Method team/chisel/common/carving/GroupList.removeVariation:(Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingVariation;
+         9: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lteam/chisel/common/carving/Carving;
+            0      10     1 stack   Lnet/minecraft/item/ItemStack;
+            0      10     2 group   Ljava/lang/String;
+      LineNumberTable:
+        line 232: 0
+    RuntimeVisibleAnnotations:
+      0: #49()
+        javax.annotation.Nullable
+
+  public void addVariation(java.lang.String, net.minecraft.block.state.IBlockState, int);
+    descriptor: (Ljava/lang/String;Lnet/minecraft/block/state/IBlockState;I)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=5, args_size=4
+         0: aload_2
+         1: iload_3
+         2: invokestatic  #379                // Method team/chisel/api/carving/CarvingUtils.variationFor:(Lnet/minecraft/block/state/IBlockState;I)Lteam/chisel/api/carving/ICarvingVariation;
+         5: astore        4
+         7: aload_0
+         8: aload_1
+         9: aload         4
+        11: invokevirtual #382                // Method addVariation:(Ljava/lang/String;Lteam/chisel/api/carving/ICarvingVariation;)V
+        14: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0  this   Lteam/chisel/common/carving/Carving;
+            0      15     1 groupName   Ljava/lang/String;
+            0      15     2 state   Lnet/minecraft/block/state/IBlockState;
+            0      15     3 order   I
+            7       8     4 variation   Lteam/chisel/api/carving/ICarvingVariation;
+      LineNumberTable:
+        line 238: 0
+        line 239: 7
+        line 240: 14
+    Deprecated: true
+    RuntimeVisibleAnnotations:
+      0: #131()
+        java.lang.Deprecated
+
+  public void addVariation(java.lang.String, team.chisel.api.carving.ICarvingVariation);
+    descriptor: (Ljava/lang/String;Lteam/chisel/api/carving/ICarvingVariation;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=4, args_size=3
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #344                // Method team/chisel/common/carving/GroupList.getGroupByName:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: astore_3
+         9: aload_3
+        10: ifnonnull     23
+        13: aload_1
+        14: invokestatic  #320                // Method team/chisel/api/carving/CarvingUtils.getDefaultGroupFor:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+        17: astore_3
+        18: aload_0
+        19: aload_3
+        20: invokevirtual #389                // Method addGroup:(Lteam/chisel/api/carving/ICarvingGroup;)V
+        23: aload_0
+        24: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+        27: aload_1
+        28: aload_2
+        29: invokevirtual #390                // Method team/chisel/common/carving/GroupList.addVariation:(Ljava/lang/String;Lteam/chisel/api/carving/ICarvingVariation;)V
+        32: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      33     0  this   Lteam/chisel/common/carving/Carving;
+            0      33     1 groupName   Ljava/lang/String;
+            0      33     2 variation   Lteam/chisel/api/carving/ICarvingVariation;
+            9      24     3 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 244: 0
+        line 246: 9
+        line 247: 13
+        line 248: 18
+        line 251: 23
+        line 252: 32
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 23
+          locals = [ class team/chisel/api/carving/ICarvingGroup ]
+
+  public void addGroup(team.chisel.api.carving.ICarvingGroup);
+    descriptor: (Lteam/chisel/api/carving/ICarvingGroup;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #392                // Method team/chisel/common/carving/GroupList.add:(Lteam/chisel/api/carving/ICarvingGroup;)Z
+         8: pop
+         9: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lteam/chisel/common/carving/Carving;
+            0      10     1 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 256: 0
+        line 257: 9
+
+  public void registerOre(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=0, locals=3, args_size=3
+         0: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       1     0  this   Lteam/chisel/common/carving/Carving;
+            0       1     1  name   Ljava/lang/String;
+            0       1     2 oreName   Ljava/lang/String;
+      LineNumberTable:
+        line 261: 0
+    Deprecated: true
+    RuntimeVisibleAnnotations:
+      0: #131()
+        java.lang.Deprecated
+
+  public void setVariationSound(java.lang.String, net.minecraft.util.SoundEvent);
+    descriptor: (Ljava/lang/String;Lnet/minecraft/util/SoundEvent;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=4, args_size=3
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #344                // Method team/chisel/common/carving/GroupList.getGroupByName:(Ljava/lang/String;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: astore_3
+         9: aload_3
+        10: ifnull        23
+        13: aload_3
+        14: aload_2
+        15: invokeinterface #401,  2          // InterfaceMethod team/chisel/api/carving/ICarvingGroup.setSound:(Lnet/minecraft/util/SoundEvent;)V
+        20: goto          57
+        23: new           #403                // class java/lang/NullPointerException
+        26: dup
+        27: new           #405                // class java/lang/StringBuilder
+        30: dup
+        31: invokespecial #406                // Method java/lang/StringBuilder."<init>":()V
+        34: ldc_w         #408                // String Cannot set sound for group
+        37: invokevirtual #412                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        40: aload_1
+        41: invokevirtual #412                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        44: ldc_w         #414                // String , as it does not exist.
+        47: invokevirtual #412                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        50: invokevirtual #417                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        53: invokespecial #420                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        56: athrow
+        57: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      58     0  this   Lteam/chisel/common/carving/Carving;
+            0      58     1  name   Ljava/lang/String;
+            0      58     2 sound   Lnet/minecraft/util/SoundEvent;
+            9      49     3 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 265: 0
+        line 266: 9
+        line 267: 13
+        line 269: 23
+        line 271: 57
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 23
+          locals = [ class team/chisel/api/carving/ICarvingGroup ]
+        frame_type = 33 /* same */
+
+  public net.minecraft.util.SoundEvent getVariationSound(net.minecraft.block.state.IBlockState);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;)Lnet/minecraft/util/SoundEvent;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #178                // Method team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/block/state/IBlockState;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: astore_2
+         9: aload_0
+        10: aload_2
+        11: invokespecial #428                // Method getSound:(Lteam/chisel/api/carving/ICarvingGroup;)Lnet/minecraft/util/SoundEvent;
+        14: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0  this   Lteam/chisel/common/carving/Carving;
+            0      15     1 state   Lnet/minecraft/block/state/IBlockState;
+            9       6     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 275: 0
+        line 276: 9
+
+  public net.minecraft.util.SoundEvent getVariationSound(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)Lnet/minecraft/util/SoundEvent;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+         4: aload_1
+         5: invokevirtual #179                // Method team/chisel/common/carving/GroupList.getGroup:(Lnet/minecraft/item/ItemStack;)Lteam/chisel/api/carving/ICarvingGroup;
+         8: astore_2
+         9: aload_0
+        10: aload_2
+        11: invokespecial #428                // Method getSound:(Lteam/chisel/api/carving/ICarvingGroup;)Lnet/minecraft/util/SoundEvent;
+        14: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0  this   Lteam/chisel/common/carving/Carving;
+            0      15     1 stack   Lnet/minecraft/item/ItemStack;
+            9       6     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 281: 0
+        line 282: 9
+
+  public net.minecraft.util.SoundEvent getVariationSound(team.chisel.api.carving.ICarvingVariation);
+    descriptor: (Lteam/chisel/api/carving/ICarvingVariation;)Lnet/minecraft/util/SoundEvent;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_1
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          16
+         8: aload_0
+         9: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+        12: aload_1
+        13: invokevirtual #433                // Method team/chisel/common/carving/GroupList.getGroup:(Lteam/chisel/api/carving/ICarvingVariation;)Lteam/chisel/api/carving/ICarvingGroup;
+        16: astore_2
+        17: aload_0
+        18: aload_2
+        19: invokespecial #428                // Method getSound:(Lteam/chisel/api/carving/ICarvingGroup;)Lnet/minecraft/util/SoundEvent;
+        22: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      23     0  this   Lteam/chisel/common/carving/Carving;
+            0      23     1 variation   Lteam/chisel/api/carving/ICarvingVariation;
+           17       6     2 group   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 287: 0
+        line 288: 17
+      StackMapTable: number_of_entries = 2
+        frame_type = 8 /* same */
+        frame_type = 71 /* same_locals_1_stack_item */
+          stack = [ class team/chisel/api/carving/ICarvingGroup ]
+    RuntimeVisibleParameterAnnotations:
+      parameter 0:
+        0: #49()
+          javax.annotation.Nullable
+
+  private net.minecraft.util.SoundEvent getSound(team.chisel.api.carving.ICarvingGroup);
+    descriptor: (Lteam/chisel/api/carving/ICarvingGroup;)Lnet/minecraft/util/SoundEvent;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=3, args_size=2
+         0: aload_1
+         1: ifnonnull     8
+         4: aconst_null
+         5: goto          14
+         8: aload_1
+         9: invokeinterface #436,  1          // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getSound:()Lnet/minecraft/util/SoundEvent;
+        14: astore_2
+        15: aload_2
+        16: ifnonnull     25
+        19: getstatic     #443                // Field team/chisel/common/init/ChiselSounds.fallback:Lnet/minecraft/util/SoundEvent;
+        22: goto          26
+        25: aload_2
+        26: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      27     0  this   Lteam/chisel/common/carving/Carving;
+            0      27     1 group   Lteam/chisel/api/carving/ICarvingGroup;
+           15      12     2 sound   Lnet/minecraft/util/SoundEvent;
+      LineNumberTable:
+        line 292: 0
+        line 293: 15
+      StackMapTable: number_of_entries = 4
+        frame_type = 8 /* same */
+        frame_type = 69 /* same_locals_1_stack_item */
+          stack = [ class net/minecraft/util/SoundEvent ]
+        frame_type = 252 /* append */
+          offset_delta = 10
+          locals = [ class net/minecraft/util/SoundEvent ]
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ class net/minecraft/util/SoundEvent ]
+    RuntimeVisibleParameterAnnotations:
+      parameter 0:
+        0: #49()
+          javax.annotation.Nullable
+
+  public java.util.List<java.lang.String> getSortedGroupNames();
+    descriptor: ()Ljava/util/List;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=1
+         0: new           #139                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #140                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_1
+         9: aload_0
+        10: getfield      #37                 // Field groups:Lteam/chisel/common/carving/GroupList;
+        13: invokevirtual #447                // Method team/chisel/common/carving/GroupList.getNames:()Ljava/util/Collection;
+        16: invokeinterface #451,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+        21: pop
+        22: aload_1
+        23: invokestatic  #455                // Method java/util/Collections.sort:(Ljava/util/List;)V
+        26: aload_1
+        27: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      28     0  this   Lteam/chisel/common/carving/Carving;
+            8      20     1 names   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            8      20     1 names   Ljava/util/List<Ljava/lang/String;>;
+      LineNumberTable:
+        line 298: 0
+        line 299: 8
+        line 300: 22
+        line 301: 26
+    Signature: #486                         // ()Ljava/util/List<Ljava/lang/String;>;
+
+  public void setOreName(team.chisel.api.carving.ICarvingGroup, java.lang.String);
+    descriptor: (Lteam/chisel/api/carving/ICarvingGroup;Ljava/lang/String;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: getfield      #45                 // Field oreLookup:Lcom/google/common/collect/Multimap;
+         4: aload_2
+         5: aload_1
+         6: invokeinterface #463,  3          // InterfaceMethod com/google/common/collect/Multimap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        11: pop
+        12: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0  this   Lteam/chisel/common/carving/Carving;
+            0      13     1 group   Lteam/chisel/api/carving/ICarvingGroup;
+            0      13     2   ore   Ljava/lang/String;
+      LineNumberTable:
+        line 306: 0
+        line 307: 12
+
+  private static boolean lambda$removeGroup$0(java.lang.String, team.chisel.api.carving.ICarvingGroup);
+    descriptor: (Ljava/lang/String;Lteam/chisel/api/carving/ICarvingGroup;)Z
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: invokeinterface #286,  1          // InterfaceMethod team/chisel/api/carving/ICarvingGroup.getName:()Ljava/lang/String;
+         6: aload_0
+         7: invokevirtual #289                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        10: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0 groupName   Ljava/lang/String;
+            0      11     1     g   Lteam/chisel/api/carving/ICarvingGroup;
+      LineNumberTable:
+        line 198: 0
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: new           #2                  // class team/chisel/common/carving/Carving
+         3: dup
+         4: invokespecial #467                // Method "<init>":()V
+         7: putstatic     #469                // Field chisel:Lteam/chisel/api/carving/ICarvingRegistry;
+        10: new           #2                  // class team/chisel/common/carving/Carving
+        13: dup
+        14: invokespecial #467                // Method "<init>":()V
+        17: putstatic     #471                // Field needle:Lteam/chisel/common/carving/Carving;
+        20: getstatic     #469                // Field chisel:Lteam/chisel/api/carving/ICarvingRegistry;
+        23: putstatic     #472                // Field team/chisel/api/carving/CarvingUtils.chisel:Lteam/chisel/api/carving/ICarvingRegistry;
+        26: return
+      LineNumberTable:
+        line 60: 0
+        line 61: 10
+        line 64: 20
+        line 65: 26
+}
+BootstrapMethods:
+  0: #198 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #200 (I)Ljava/lang/Object;
+      #204 REF_invokeStatic net/minecraftforge/oredict/OreDictionary.getOreName:(I)Ljava/lang/String;
+      #205 (I)Ljava/lang/String;
+  1: #198 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #221 (Ljava/lang/Object;)Ljava/lang/Object;
+      #228 REF_invokeInterface com/google/common/collect/Multimap.get:(Ljava/lang/Object;)Ljava/util/Collection;
+      #230 (Ljava/lang/String;)Ljava/util/Collection;
+  2: #198 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #221 (Ljava/lang/Object;)Ljava/lang/Object;
+      #245 REF_invokeInterface java/util/Collection.stream:()Ljava/util/stream/Stream;
+      #247 (Ljava/util/Collection;)Ljava/util/stream/Stream;
+  3: #198 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #254 (Ljava/lang/Object;)Z
+      #260 REF_invokeStatic java/util/Objects.nonNull:(Ljava/lang/Object;)Z
+      #262 (Lteam/chisel/api/carving/ICarvingGroup;)Z
+  4: #198 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #221 (Ljava/lang/Object;)Ljava/lang/Object;
+      #306 REF_invokeInterface team/chisel/api/carving/ICarvingGroup.getName:()Ljava/lang/String;
+      #308 (Lteam/chisel/api/carving/ICarvingGroup;)Ljava/lang/String;
+  5: #198 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #322 (Ljava/lang/Object;)V
+      #327 REF_invokeInterface team/chisel/api/carving/ICarvingGroup.addVariation:(Lteam/chisel/api/carving/ICarvingVariation;)V
+      #328 (Lteam/chisel/api/carving/ICarvingVariation;)V
+  6: #198 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #254 (Ljava/lang/Object;)Z
+      #354 REF_invokeStatic team/chisel/common/carving/Carving.lambda$removeGroup$0:(Ljava/lang/String;Lteam/chisel/api/carving/ICarvingGroup;)Z
+      #262 (Lteam/chisel/api/carving/ICarvingGroup;)Z
+SourceFile: "Carving.java"
+InnerClasses:
+  static #10;                             // class team/chisel/common/carving/Carving$1
+  private static #13= #12 of #2;          // ItemStackWrapper=class team/chisel/common/carving/Carving$ItemStackWrapper of class team/chisel/common/carving/Carving
+  public static final #18= #15 of #17;    // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+RuntimeVisibleAnnotations:
+  0: #8()
+    javax.annotation.ParametersAreNonnullByDefault

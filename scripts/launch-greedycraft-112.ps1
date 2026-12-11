@@ -1,4 +1,4 @@
-param(
+﻿param(
     [ValidatePattern('^[A-Za-z0-9_]{1,16}$')]
     [string]$PlayerName = 'Steve',
     [ValidatePattern('^$|^[1-9][0-9]*[mMgG]$')]
@@ -16,12 +16,17 @@ param(
     [ValidateSet('auto', 'g1', 'zgc')]
     [string]$GC = 'auto',
     [switch]$LowEndGraphics,
+    [switch]$NoAOT,
+    [switch]$RecordAOT,
     [string[]]$ExtraJvmArgs = @()
 )
 
 $ErrorActionPreference = 'Stop'
 if (-not $PSBoundParameters.ContainsKey('PlayerName') -and $env:GC112_PLAYER_NAME) {
     $PlayerName = $env:GC112_PLAYER_NAME
+}
+if ($PlayerName -notmatch '^[A-Za-z0-9_]{1,16}$') {
+    throw 'PlayerName / GC112_PLAYER_NAME must contain 1-16 ASCII letters, digits or underscores.'
 }
 $root = Split-Path $PSScriptRoot -Parent
 $instance = Join-Path $root 'instance'
@@ -47,10 +52,44 @@ function Get-JavaCandidates {
 }
 
 function Get-JavaVersion([string]$exe) {
-    $ErrorActionPreference = 'Continue'
-    $versionOutput = & $exe -version 2>&1
-    if ($LASTEXITCODE -eq 0 -and ($versionOutput -join "`n") -match '(?m)^(?:openjdk|java) version "(\d+)([^"]*)"') {
-        return [version]::new([int]$Matches[1], 0)
+    $process = [Diagnostics.Process]::new()
+    $process.StartInfo.FileName = $exe
+    $process.StartInfo.Arguments = '-version'
+    $process.StartInfo.UseShellExecute = $false
+    $process.StartInfo.CreateNoWindow = $true
+    $process.StartInfo.RedirectStandardOutput = $true
+    $process.StartInfo.RedirectStandardError = $true
+    $started = $false
+    try {
+        [void]$process.Start()
+        $started = $true
+        # Drain both streams concurrently; neither Java nor a broken candidate may block startup.
+        $stdout = $process.StandardOutput.ReadToEndAsync()
+        $stderr = $process.StandardError.ReadToEndAsync()
+        if (-not $process.WaitForExit(10000)) {
+            if (-not $process.HasExited) { $process.Kill() }
+            [void]$process.WaitForExit(1000)
+            return
+        }
+        if (-not [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($stdout, $stderr), 1000)) { return }
+        $versionOutput = $stdout.Result + "`n" + $stderr.Result
+        if ($process.ExitCode -eq 0 -and $versionOutput -match '(?m)^(?:openjdk|java) version "(\d+)([^"]*)"') {
+            return [version]::new([int]$Matches[1], 0)
+        }
+    } catch {
+        $failure = $_.Exception
+        while ($failure.InnerException) { $failure = $failure.InnerException }
+        if (-not $started -and ($failure -is [UnauthorizedAccessException] -or
+                ($failure -is [ComponentModel.Win32Exception] -and $failure.NativeErrorCode -eq 5))) {
+            # Managed Windows sandboxes can deny .NET's redirected pipes. Read the same image's
+            # version resource in that case, without creating files or running another shell.
+            $versionInfo = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
+            if ($versionInfo.ProductMajorPart -gt 0 -and $versionInfo.ProductMajorPart -eq $versionInfo.FileMajorPart) {
+                return [version]::new($versionInfo.ProductMajorPart, 0)
+            }
+        }
+    } finally {
+        $process.Dispose()
     }
 }
 
@@ -70,6 +109,11 @@ foreach ($candidate in (Get-JavaCandidates)) {
 if (-not $java) {
     throw '未找到可用的 Java 21+。请使用自带 runtime\java-25 的发行包，或安装 Microsoft OpenJDK / Temurin Java 25 LTS 后传入 -JavaExe 或设置 GC112_JAVA。 No usable Java 21+ found. Install Microsoft OpenJDK or Temurin Java 25 LTS and pass -JavaExe or set GC112_JAVA.'
 }
+$aotOverride = @($ExtraJvmArgs | Where-Object { $_ -match '^-XX:[+-]?AOT|^-Xshare:' }).Count -gt 0
+if ($RecordAOT -and ($NoAOT -or $aotOverride)) {
+    throw '-RecordAOT cannot be combined with -NoAOT, explicit AOT flags, or -Xshare overrides.'
+}
+if ($RecordAOT -and $javaMajor -lt 25) { throw '-RecordAOT requires Java 25 or newer.' }
 $classpathFile = Join-Path $instance 'classpath.txt'
 $natives = Join-Path $instance 'natives'
 foreach ($path in @($classpathFile, "$instance\assets\indexes\1.12.json")) {
@@ -321,10 +365,10 @@ if ($effectiveProfile -eq 'auto') {
 }
 $defaultMin, $defaultMax = if ($effectiveProfile -eq 'high' -and $ramGiB -gt 10.5) {
     '4G', '10G'
-} elseif ($effectiveProfile -eq 'balanced' -and $ramBytes -gt 0) {
-    $halfRamGiB = [Math]::Round($ramGiB / 2, [MidpointRounding]::AwayFromZero)
-    $heapGiB = [Math]::Min(10, [Math]::Max(5, $halfRamGiB))
-    '1536M', "${heapGiB}G"
+} elseif ($effectiveProfile -eq 'balanced') {
+    # Allow generous headroom for shaders and higher render distance (8G on >=20 GiB hosts, 6G on 12-20 GiB)
+    # while tight G1 uncommit + live-heap compaction keeps standard 6-chunk no-shader WS around <= 6.0 GiB.
+    if ($ramGiB -ge 20) { '2048M', '8192M' } else { '2048M', '6144M' }
 } else {
     '1536M', '5G'
 }
@@ -353,7 +397,7 @@ $classpath = foreach ($entry in (Get-Content -LiteralPath $classpathFile -Encodi
 if (-not $classpath) { throw "Empty classpath: $classpathFile" }
 
 $preflight = $null
-if ($DryRun -or -not $NoPreflight) {
+if (-not $NoPreflight) {
     foreach ($relative in @('bin\gc112-preflight.exe', 'crates\gc112-native\target\release\gc112-preflight.exe',
             'native\crates\gc112-native\target\release\gc112-preflight.exe', 'native\target\release\gc112-preflight.exe')) {
         $path = Join-Path $root $relative
@@ -364,7 +408,9 @@ if ($DryRun -or -not $NoPreflight) {
     }
     if (-not $preflight) { throw 'Missing gc112-preflight.exe in bin or the native crate release directories.' }
     if (-not $DryRun) {
-        & $preflight --game-dir $game
+        $preflightCacheDir = Join-Path $instance 'cleanroom-cache\preflight-cache'
+        [void][IO.Directory]::CreateDirectory($preflightCacheDir)
+        & $preflight --game-dir $game --cache-dir $preflightCacheDir
         if ($LASTEXITCODE -ne 0) { throw "Preflight exited with code $LASTEXITCODE" }
     }
 }
@@ -383,7 +429,9 @@ $tempDir = Join-Path $instance 'tmp'
 $cleanroomCache = Join-Path $instance 'cleanroom-cache'
 $jvmArgs = @(
     "-Xms$MinMem", "-Xmx$MaxMem"
-    if ($effectiveProfile -ne 'high') { '-XX:MaxDirectMemorySize=1024M' }
+    # Heap and direct-buffer limits do not cap total JVM, native or graphics memory.
+    if ($effectiveProfile -eq 'balanced') { '-XX:MaxDirectMemorySize=1024M' }
+    elseif ($effectiveProfile -ne 'high') { '-XX:MaxDirectMemorySize=512M' }
     if ($effectiveGC -eq 'g1' -or $javaMajor -eq 24) { '-XX:+UnlockExperimentalVMOptions' }
     if ($effectiveGC -eq 'g1') {
         $cpuCount = [Math]::Max(2, [Environment]::ProcessorCount)
@@ -392,27 +440,49 @@ $jvmArgs = @(
             $parGc = [Math]::Min(6, $cpuCount)
             $refineGc = [Math]::Min(4, $parGc)
             '-XX:ReservedCodeCacheSize=160M'
+        } elseif ($effectiveProfile -eq 'balanced') {
+            $ciThreads = [Math]::Min(8, $cpuCount)
+            $parGc = [Math]::Min(8, $cpuCount)
+            $refineGc = [Math]::Min(6, $parGc)
+            '-XX:ReservedCodeCacheSize=128M'
         } else {
-            $ciThreads = [Math]::Min(6, $cpuCount)
+            $ciThreads = [Math]::Min(8, $cpuCount)
             $parGc = [Math]::Min(8, $cpuCount)
             $refineGc = [Math]::Min(6, $parGc)
             '-XX:ReservedCodeCacheSize=192M'
         }
         $concGc = [Math]::Max(1, [Math]::Min(2, [int][Math]::Floor($parGc / 2)))
-        $regionSize = if ($maxMemMiB -le 6144) { '8M' } else { '16M' }
+        $regionSize = if ($effectiveProfile -eq 'balanced' -or $maxMemMiB -le 6144) { '8M' } else { '16M' }
         "-XX:CICompilerCount=$ciThreads", "-XX:ParallelGCThreads=$parGc", "-XX:ConcGCThreads=$concGc", "-XX:G1ConcRefinementThreads=$refineGc"
         '-XX:+UseG1GC', '-XX:+UseCompressedOops', '-XX:+ParallelRefProcEnabled', '-XX:+ExplicitGCInvokesConcurrent'
         if ($effectiveProfile -eq 'high') {
-            '-XX:MinHeapFreeRatio=10', '-XX:MaxHeapFreeRatio=20', '-XX:G1PeriodicGCInterval=30000'
+            '-XX:MinHeapFreeRatio=10', '-XX:MaxHeapFreeRatio=25', '-XX:G1PeriodicGCInterval=30000'
+        } elseif ($effectiveProfile -eq 'balanced') {
+            '-XX:MinHeapFreeRatio=5', '-XX:MaxHeapFreeRatio=10',
+            '-XX:SoftRefLRUPolicyMSPerMB=25', '-XX:G1ExpandByPercentOfAvailable=5',
+            '-XX:-ShrinkHeapInSteps', '-XX:GCTimeRatio=6'
+            if ($javaMajor -ge 25) {
+                '-XX:G1TimeBasedEvaluationIntervalMillis=45000', '-XX:G1UncommitDelayMillis=20000'
+            }
         } else {
-            '-XX:MinHeapFreeRatio=5', '-XX:MaxHeapFreeRatio=15', '-XX:G1PeriodicGCInterval=20000'
+            '-XX:MinHeapFreeRatio=5', '-XX:MaxHeapFreeRatio=15', '-XX:G1PeriodicGCInterval=20000',
+            '-XX:+G1PeriodicGCInvokesConcurrent', '-XX:G1PeriodicGCSystemLoadThreshold=0'
         }
-        '-XX:MaxGCPauseMillis=45', "-XX:G1HeapRegionSize=$regionSize",
-        '-XX:G1MaxNewSizePercent=40', '-XX:G1ReservePercent=15',
-        '-XX:InitiatingHeapOccupancyPercent=30', '-XX:MinMetaspaceFreeRatio=15', '-XX:MaxMetaspaceFreeRatio=30'
+        if ($effectiveProfile -eq 'balanced') { '-XX:MaxGCPauseMillis=50' } else { '-XX:MaxGCPauseMillis=45' }, "-XX:G1HeapRegionSize=$regionSize"
+        if ($effectiveProfile -eq 'balanced') { '-XX:G1MaxNewSizePercent=16', '-XX:G1HeapWastePercent=5', '-XX:G1ReservePercent=6', '-XX:InitiatingHeapOccupancyPercent=45' }
+        else { '-XX:G1MaxNewSizePercent=40', '-XX:G1ReservePercent=15', '-XX:InitiatingHeapOccupancyPercent=45' }
+        if ($effectiveProfile -eq 'balanced') { '-XX:MinMetaspaceFreeRatio=8', '-XX:MaxMetaspaceFreeRatio=20' }
+        else { '-XX:MinMetaspaceFreeRatio=15', '-XX:MaxMetaspaceFreeRatio=30' }
     } else {
-        '-XX:+UseZGC', '-XX:+ZUncommit', '-XX:ZUncommitDelay=30'
-        if ($maxMemMiB -ge 5120) {
+        '-XX:+UseZGC', '-XX:+ZUncommit'
+        if ($effectiveProfile -eq 'balanced') {
+            '-XX:ZUncommitDelay=15', '-XX:ReservedCodeCacheSize=160M'
+            $softMaxMiB = [Math]::Max($minMemMiB, [Math]::Min(3584, $maxMemMiB))
+            "-XX:SoftMaxHeapSize=$($softMaxMiB)M"
+        } else {
+            '-XX:ZUncommitDelay=30'
+        }
+        if ($effectiveProfile -ne 'balanced' -and $maxMemMiB -ge 5120) {
             $headroom = if ($maxMemMiB -ge 9216) { 2048 } else { 1024 }
             $softMaxMiB = [Math]::Max($minMemMiB, $maxMemMiB - $headroom)
             "-XX:SoftMaxHeapSize=$($softMaxMiB)M"
@@ -421,8 +491,8 @@ $jvmArgs = @(
     if ($javaMajor -ge 24) { '-XX:+UseCompactObjectHeaders' }
     '-XX:+UseStringDeduplication',
     '--enable-native-access=ALL-UNNAMED',
-    "-Djava.io.tmpdir=$tempDir", "-Djava.library.path=$natives",
-    "-Dcleanroom.cache.root.global=$cleanroomCache", '-Dcleanroom.cache.offline=true'
+    '-Djava.io.tmpdir=../tmp', '-Djava.library.path=../natives',
+    '-Dcleanroom.cache.root.global=../cleanroom-cache', '-Dcleanroom.cache.offline=true'
     # Bound legacy URLConnection calls that do not set their own socket timeouts.
     '-Dsun.net.client.defaultConnectTimeout=2000', '-Dsun.net.client.defaultReadTimeout=2000'
     # Cleanroom defaults to writing per-class DEBUG and per-event TRACE messages to disk.
@@ -435,6 +505,98 @@ $jvmArgs = @(
     }
     '-cp', ($classpath -join ';'), 'top.outlands.foundation.boot.Foundation'
 )
+
+function Get-AotFingerprint {
+    $parts = [Collections.Generic.List[string]]::new()
+    $parts.Add('gc112-aot-v2')
+    foreach ($name in @('JAVA_TOOL_OPTIONS', 'JDK_JAVA_OPTIONS', '_JAVA_OPTIONS')) {
+        $parts.Add($name + '=' + [Environment]::GetEnvironmentVariable($name))
+    }
+    # Record order, paths, sizes and UTC timestamps. This avoids re-hashing several GiB
+    # of mods on every launch; HotSpot also validates its archived class sources.
+    $jdkRoot = Split-Path (Split-Path $java -Parent) -Parent
+    $dependencies = @($java, (Join-Path $jdkRoot 'release'), (Join-Path $jdkRoot 'lib/modules'),
+        (Join-Path $jdkRoot 'bin/server/jvm.dll'), $PSCommandPath, $classpathFile)
+    $dependencies += @($classpath | ForEach-Object { [IO.Path]::GetFullPath((Join-Path $game $_)) })
+    foreach ($directory in @('mods', 'coremods')) {
+        $folder = Join-Path $game $directory
+        if (Test-Path -LiteralPath $folder -PathType Container) {
+            $dependencies += @(Get-ChildItem -LiteralPath $folder -File -Recurse | Where-Object {
+                $_.Extension -in @('.jar', '.zip')
+            } | Sort-Object FullName | ForEach-Object { $_.FullName })
+        }
+    }
+    foreach ($path in $dependencies) {
+        $file = Get-Item -LiteralPath $path -ErrorAction SilentlyContinue
+        if ($file -and -not $file.PSIsContainer) {
+            $parts.Add(('{0}|{1}|{2}' -f $file.FullName, $file.Length, $file.LastWriteTimeUtc.Ticks))
+        } else { $parts.Add('missing|' + $path) }
+    }
+    foreach ($arg in $jvmArgs) {
+        # JFR output names, diagnostics, and class-cache property args do not change archived class compatibility.
+        if ($arg -notmatch '^-XX:(StartFlightRecording|FlightRecorderOptions)=|^-Xlog:|^-Dforge\.logging[.]|^-Dgc112\.classCache\.') {
+            $parts.Add($arg)
+        }
+    }
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($parts -join [char]0)))).Replace('-', '').ToLowerInvariant()
+    } finally { $sha.Dispose() }
+}
+
+if (-not $DryRun) { Set-GraphicsPreset ($effectiveProfile -eq 'low' -or $LowEndGraphics) $lowCap }
+$aotRecordPath = $null
+$aotFingerprint = $null
+$cachedAotFingerprint = if (-not $DryRun) { Get-AotFingerprint } else { $null }
+if ($cachedAotFingerprint) {
+    $ccParts = [Collections.Generic.List[string]]::new()
+    $ccParts.Add($cachedAotFingerprint)
+    foreach ($cfgRel in @('config\foamfix.cfg', 'config\stellar_core.cfg', 'config\betterfps.json')) {
+        $cfgPath = Join-Path $game $cfgRel
+        if ([IO.File]::Exists($cfgPath)) {
+            $cfgSha = [Security.Cryptography.SHA256]::Create()
+            try {
+                $cfgDigest = [BitConverter]::ToString($cfgSha.ComputeHash([IO.File]::ReadAllBytes($cfgPath))).Replace('-', '').ToLowerInvariant()
+            } finally { $cfgSha.Dispose() }
+            $ccParts.Add(('{0}|{1}' -f $cfgRel, $cfgDigest))
+        }
+    }
+    $ccSha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $classCacheFp = [BitConverter]::ToString($ccSha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($ccParts -join [char]0)))).Replace('-', '').ToLowerInvariant()
+    } finally { $ccSha.Dispose() }
+    $jvmArgs = @('-Dgc112.classCache.dir=../cleanroom-cache', "-Dgc112.classCache.fingerprint=$classCacheFp", '-Dgc112.classCache.disableMmap=true') + $jvmArgs
+}
+if ($javaMajor -ge 25 -and -not $NoAOT -and -not $aotOverride) {
+    $aotName = "aot-$effectiveProfile-$effectiveGC-$($maxMemMiB)m.aot"
+    $aotFull = Join-Path $cleanroomCache $aotName
+    $aotManifest = "$aotFull.json"
+    if ($RecordAOT) {
+        # One-step Java 25 recording assembles the cache when the application exits.
+        # A failed/interrupted training run leaves the previous published cache intact.
+        $aotRecordName = "aot-$effectiveProfile-$effectiveGC-$($maxMemMiB)m-recording-$PID.aot"
+        $aotRecordPath = Join-Path $cleanroomCache $aotRecordName
+        $aotFingerprint = if ($cachedAotFingerprint) { $cachedAotFingerprint } else { Get-AotFingerprint }
+        $jvmArgs = @("-XX:AOTCacheOutput=../cleanroom-cache/$aotRecordName", "-Xlog:aot=error") + $jvmArgs
+        $Wait = $true
+        Write-Host "AOT recording: $aotFull | exit Minecraft normally to finish cache creation"
+    } elseif ([IO.File]::Exists($aotFull) -and [IO.File]::Exists($aotManifest)) {
+        $fresh = $false
+        try {
+            $saved = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($aotManifest))
+            $cacheFile = Get-Item -LiteralPath $aotFull
+            $currentFp = if ($cachedAotFingerprint) { $cachedAotFingerprint } else { Get-AotFingerprint }
+            $fresh = $saved.version -eq 2 -and $cacheFile.Length -gt 0 -and
+                $cacheFile.Length -eq $saved.cacheLength -and
+                $cacheFile.LastWriteTimeUtc.Ticks -eq $saved.cacheWriteTimeUtcTicks -and
+                $saved.fingerprint -eq $currentFp
+        } catch { $fresh = $false }
+        if ($fresh) {
+            $jvmArgs = @('-XX:AOTMode=auto', "-XX:AOTCache=../cleanroom-cache/$aotName") + $jvmArgs
+            Write-Host "AOT cache: $aotName"
+        } else { Write-Host "AOT cache is stale: $aotName | use -RecordAOT to refresh" }
+    }
+}
 $gameArgs = @(
     '--username', $PlayerName, '--version', 'Cleanroom-0.7.16-alpha',
     '--gameDir', $game, '--assetsDir', "$instance\assets", '--assetIndex', '1.12',
@@ -442,11 +604,18 @@ $gameArgs = @(
     '--tweakClass', 'net.minecraftforge.fml.common.launcher.FMLTweaker',
     '--versionType', 'Cleanroom'
 )
+function ConvertTo-NativeArgument([string]$value) {
+    if ($value -and $value -notmatch '[\s"]') { return $value }
+    # Start-Process joins ArgumentList into a Windows command line in both PS 5.1 and PS 7.
+    # Escape quotes and double any backslashes immediately before a quote or the closing quote.
+    $escaped = [regex]::Replace($value, '(\\*)"', '$1$1\"')
+    '"' + [regex]::Replace($escaped, '(\\+)$', '$1$1') + '"'
+}
 $launch = @{
     FilePath = $java
     WorkingDirectory = $game
     ArgumentList = ($jvmArgs + $gameArgs) | ForEach-Object {
-        if ($_ -match '\s') { '"' + $_ + '"' } else { $_ }
+        ConvertTo-NativeArgument $_
     }
     PassThru = $true
 }
@@ -465,11 +634,35 @@ if ($DryRun) {
     Write-Output ('"{0}" {1}' -f $java, ($launch.ArgumentList -join ' '))
     exit 0
 }
-Set-GraphicsPreset ($effectiveProfile -eq 'low' -or $LowEndGraphics) $lowCap
 [void][IO.Directory]::CreateDirectory($tempDir)
+[void][IO.Directory]::CreateDirectory($cleanroomCache)
 if ($Wait) {
     # Windows PowerShell 5.1 retains the child exit code when Start-Process waits.
     $process = Start-Process @launch -Wait
-    exit $process.ExitCode
+    $exitCode = $process.ExitCode
+    $process.Dispose()
+    if ($null -eq $exitCode) { throw 'Java exited without an available process exit code.' }
+    if ($RecordAOT) {
+        $recorded = Get-Item -LiteralPath $aotRecordPath -ErrorAction SilentlyContinue
+        # The fingerprint is based on the training JVM options, before inserting AOTCacheOutput.
+        $jvmArgs = @($jvmArgs | Where-Object { $_ -notmatch '^-XX:AOTCacheOutput=|^-Xlog:aot=error$' })
+        if ($exitCode -eq 0 -and $recorded -and $recorded.Length -gt 0 -and
+                (Get-AotFingerprint) -eq $aotFingerprint) {
+            Move-Item -LiteralPath $aotRecordPath -Destination $aotFull -Force
+            $cacheFile = Get-Item -LiteralPath $aotFull
+            $metadata = [ordered]@{
+                version = 2; fingerprint = $aotFingerprint; cacheLength = $cacheFile.Length
+                cacheWriteTimeUtcTicks = $cacheFile.LastWriteTimeUtc.Ticks
+            } | ConvertTo-Json -Compress
+            $stagedManifest = "$aotManifest.$PID.tmp"
+            [IO.File]::WriteAllText($stagedManifest, $metadata, [Text.UTF8Encoding]::new($false))
+            Move-Item -LiteralPath $stagedManifest -Destination $aotManifest -Force
+            Write-Host "AOT cache published: $aotFull"
+        } else {
+            if ($recorded) { Remove-Item -LiteralPath $aotRecordPath -Force }
+            Write-Warning 'AOT recording was not published: Java failed, no archive was produced, or training dependencies changed.'
+        }
+    }
+    exit $exitCode
 }
 Start-Process @launch

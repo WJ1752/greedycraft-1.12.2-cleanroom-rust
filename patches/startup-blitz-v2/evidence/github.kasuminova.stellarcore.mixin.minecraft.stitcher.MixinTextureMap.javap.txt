@@ -1,0 +1,102 @@
+Compiled from "MixinTextureMap.java"
+public class github.kasuminova.stellarcore.mixin.minecraft.stitcher.MixinTextureMap {
+  private java.util.Map<java.lang.String, net.minecraft.client.renderer.texture.TextureAtlasSprite> field_110574_e;
+
+  public github.kasuminova.stellarcore.mixin.minecraft.stitcher.MixinTextureMap();
+    Code:
+         0: aload_0
+         1: invokespecial #27                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private void injectLoadSpritesResetTracker(net.minecraft.client.resources.IResourceManager, net.minecraft.client.renderer.texture.ITextureMapPopulator, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: aload_0
+         1: checkcast     #39                 // class net/minecraft/client/renderer/texture/TextureMap
+         4: astore        4
+         6: aload         4
+         8: invokestatic  #45                 // Method github/kasuminova/stellarcore/client/texture/StitcherCache.hasCacheFor:(Lnet/minecraft/client/renderer/texture/TextureMap;)Z
+        11: ifeq          19
+        14: aload         4
+        16: invokestatic  #49                 // Method github/kasuminova/stellarcore/client/texture/StitcherCache.setActiveMap:(Lnet/minecraft/client/renderer/texture/TextureMap;)V
+        19: return
+
+  private void injectLoadSpritesAfterRegisterSpritesFillFromCache(net.minecraft.client.resources.IResourceManager, net.minecraft.client.renderer.texture.ITextureMapPopulator, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: getstatic     #71                 // Field github/kasuminova/stellarcore/common/config/StellarCoreConfig.PERFORMANCE:Lgithub/kasuminova/stellarcore/common/config/category/Performance;
+         3: getfield      #75                 // Field github/kasuminova/stellarcore/common/config/category/Performance.vanilla:Lgithub/kasuminova/stellarcore/common/config/category/Performance$Vanilla;
+         6: getfield      #79                 // Field github/kasuminova/stellarcore/common/config/category/Performance$Vanilla.parallelModelLoader:Z
+         9: ifne          25
+        12: getstatic     #71                 // Field github/kasuminova/stellarcore/common/config/StellarCoreConfig.PERFORMANCE:Lgithub/kasuminova/stellarcore/common/config/category/Performance;
+        15: getfield      #75                 // Field github/kasuminova/stellarcore/common/config/category/Performance.vanilla:Lgithub/kasuminova/stellarcore/common/config/category/Performance$Vanilla;
+        18: getfield      #82                 // Field github/kasuminova/stellarcore/common/config/category/Performance$Vanilla.parallelTextureLoad:Z
+        21: ifne          25
+        24: return
+        25: aload_0
+        26: checkcast     #39                 // class net/minecraft/client/renderer/texture/TextureMap
+        29: astore        4
+        31: aload         4
+        33: invokestatic  #86                 // Method github/kasuminova/stellarcore/client/texture/StitcherCache.getCacheFor:(Lnet/minecraft/client/renderer/texture/TextureMap;)Lgithub/kasuminova/stellarcore/client/texture/StitcherCache;
+        36: astore        5
+        38: aload         5
+        40: ifnonnull     44
+        43: return
+        44: aload         5
+        46: invokevirtual #90                 // Method github/kasuminova/stellarcore/client/texture/StitcherCache.getCachedSpriteNamesFromFile:()Ljava/util/Set;
+        49: astore        6
+        51: aload         6
+        53: invokeinterface #96,  1           // InterfaceMethod java/util/Set.isEmpty:()Z
+        58: ifeq          62
+        61: return
+        62: iconst_0
+        63: istore        7
+        65: aload         6
+        67: invokeinterface #100,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        72: astore        8
+        74: aload         8
+        76: invokeinterface #105,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        81: ifeq          165
+        84: aload         8
+        86: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        91: checkcast     #111                // class java/lang/String
+        94: astore        9
+        96: aload         9
+        98: ifnull        74
+       101: aload         9
+       103: invokevirtual #112                // Method java/lang/String.isEmpty:()Z
+       106: ifne          74
+       109: aload         9
+       111: bipush        58
+       113: invokevirtual #116                // Method java/lang/String.indexOf:(I)I
+       116: ifge          122
+       119: goto          74
+       122: aload_0
+       123: getfield      #118                // Field field_110574_e:Ljava/util/Map;
+       126: aload         9
+       128: invokeinterface #124,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       133: ifeq          139
+       136: goto          74
+       139: aload         4
+       141: new           #126                // class net/minecraft/util/ResourceLocation
+       144: dup
+       145: aload         9
+       147: invokespecial #129                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       150: invokevirtual #133                // Method net/minecraft/client/renderer/texture/TextureMap.func_174942_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       153: pop
+       154: iinc          7, 1
+       157: goto          162
+       160: astore        10
+       162: goto          74
+       165: iload         7
+       167: ifle          190
+       170: getstatic     #139                // Field github/kasuminova/stellarcore/common/util/StellarLog.LOG:Lorg/apache/logging/log4j/Logger;
+       173: ldc           #141                // String [StellarCore-MixinTextureMap] Pre-registered {} sprites from stitcher cache for atlas `{}`.
+       175: iload         7
+       177: invokestatic  #147                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       180: aload         4
+       182: invokevirtual #151                // Method net/minecraft/client/renderer/texture/TextureMap.getBasePath:()Ljava/lang/String;
+       185: invokeinterface #157,  4          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       190: return
+      Exception table:
+         from    to  target type
+           139   157   160   Class java/lang/Throwable
+}

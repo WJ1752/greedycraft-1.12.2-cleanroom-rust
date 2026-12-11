@@ -1,0 +1,229 @@
+Compiled from "DEImageHandler.java"
+public class com.brandon3055.draconicevolution.lib.DEImageHandler {
+  public static com.brandon3055.draconicevolution.lib.DEImageHandler instance;
+
+  public static java.util.Map<java.lang.String, com.brandon3055.draconicevolution.lib.ManualImageLocation> downloadedImages;
+
+  public static codechicken.lib.reflect.ObfMapping defaultResourcePacksMapping;
+
+  private static java.lang.String savePath;
+
+  private static java.io.File saveFolder;
+
+  private static java.io.File imagesFolder;
+
+  private static com.brandon3055.draconicevolution.lib.DEImageHandler$DownloadThread downloadThread;
+
+  public static int downloadStatus;
+
+  public com.brandon3055.draconicevolution.lib.DEImageHandler();
+    Code:
+         0: aload_0
+         1: invokespecial #34                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void tick(net.minecraftforge.fml.common.gameevent.TickEvent$ClientTickEvent);
+    Code:
+         0: getstatic     #40                 // Field downloadThread:Lcom/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread;
+         3: ifnull        69
+         6: getstatic     #40                 // Field downloadThread:Lcom/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread;
+         9: invokestatic  #44                 // Method com/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread.access$000:(Lcom/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread;)Z
+        12: ifeq          69
+        15: getstatic     #40                 // Field downloadThread:Lcom/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread;
+        18: invokevirtual #48                 // Method com/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread.isReloadRequired:()Z
+        21: ifeq          29
+        24: ldc           #50                 // String Image Download Finished
+        26: invokestatic  #56                 // Method com/brandon3055/brandonscore/utils/LogHelperBC.info:(Ljava/lang/Object;)V
+        29: getstatic     #40                 // Field downloadThread:Lcom/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread;
+        32: invokestatic  #59                 // Method com/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread.access$100:(Lcom/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread;)Z
+        35: ifeq          42
+        38: iconst_1
+        39: goto          43
+        42: iconst_2
+        43: putstatic     #61                 // Field downloadStatus:I
+        46: getstatic     #67                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        49: aload_0
+        50: invokevirtual #72                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.unregister:(Ljava/lang/Object;)V
+        53: aload_1
+        54: ifnull        61
+        57: iconst_1
+        58: goto          62
+        61: iconst_0
+        62: invokestatic  #76                 // Method addRSPack:(Z)V
+        65: aconst_null
+        66: putstatic     #40                 // Field downloadThread:Lcom/brandon3055/draconicevolution/lib/DEImageHandler$DownloadThread;
+        69: return
+
+  public static void init(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    Code:
+         0: getstatic     #67                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         3: getstatic     #82                 // Field instance:Lcom/brandon3055/draconicevolution/lib/DEImageHandler;
+         6: invokevirtual #85                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+         9: aload_0
+        10: ifnull        44
+        13: new           #87                 // class java/lang/StringBuilder
+        16: dup
+        17: invokespecial #88                 // Method java/lang/StringBuilder."<init>":()V
+        20: aload_0
+        21: invokevirtual #94                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModConfigurationDirectory:()Ljava/io/File;
+        24: invokevirtual #99                 // Method java/io/File.getParentFile:()Ljava/io/File;
+        27: invokevirtual #103                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+        30: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: ldc           #109                // String /config/draconicevolution
+        35: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: invokevirtual #112                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        41: putstatic     #114                // Field savePath:Ljava/lang/String;
+        44: return
+
+  private static void addRSPack(boolean);
+    Code:
+         0: new           #96                 // class java/io/File
+         3: dup
+         4: invokestatic  #122                // Method getConfigFolder:()Ljava/io/File;
+         7: ldc           #124                // String /resources
+         9: invokespecial #127                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        12: astore_1
+        13: aload_1
+        14: invokevirtual #130                // Method java/io/File.exists:()Z
+        17: ifne          21
+        20: return
+        21: aload_1
+        22: invokevirtual #134                // Method java/io/File.list:()[Ljava/lang/String;
+        25: invokestatic  #140                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        28: ldc           #142                // String pack.mcmeta
+        30: invokeinterface #148,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+        35: ifne          130
+        38: new           #150                // class com/google/gson/stream/JsonWriter
+        41: dup
+        42: new           #152                // class java/io/FileWriter
+        45: dup
+        46: new           #96                 // class java/io/File
+        49: dup
+        50: aload_1
+        51: ldc           #142                // String pack.mcmeta
+        53: invokespecial #127                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        56: invokespecial #155                // Method java/io/FileWriter."<init>":(Ljava/io/File;)V
+        59: invokespecial #158                // Method com/google/gson/stream/JsonWriter."<init>":(Ljava/io/Writer;)V
+        62: astore_2
+        63: aload_2
+        64: invokevirtual #162                // Method com/google/gson/stream/JsonWriter.beginObject:()Lcom/google/gson/stream/JsonWriter;
+        67: pop
+        68: aload_2
+        69: ldc           #164                // String pack
+        71: invokevirtual #168                // Method com/google/gson/stream/JsonWriter.name:(Ljava/lang/String;)Lcom/google/gson/stream/JsonWriter;
+        74: pop
+        75: aload_2
+        76: invokevirtual #162                // Method com/google/gson/stream/JsonWriter.beginObject:()Lcom/google/gson/stream/JsonWriter;
+        79: pop
+        80: aload_2
+        81: ldc           #170                // String pack_format
+        83: invokevirtual #168                // Method com/google/gson/stream/JsonWriter.name:(Ljava/lang/String;)Lcom/google/gson/stream/JsonWriter;
+        86: lconst_1
+        87: invokevirtual #174                // Method com/google/gson/stream/JsonWriter.value:(J)Lcom/google/gson/stream/JsonWriter;
+        90: pop
+        91: aload_2
+        92: ldc           #176                // String description
+        94: invokevirtual #168                // Method com/google/gson/stream/JsonWriter.name:(Ljava/lang/String;)Lcom/google/gson/stream/JsonWriter;
+        97: ldc           #178                // String Draconic Evolution GUI Images
+        99: invokevirtual #180                // Method com/google/gson/stream/JsonWriter.value:(Ljava/lang/String;)Lcom/google/gson/stream/JsonWriter;
+       102: pop
+       103: aload_2
+       104: invokevirtual #183                // Method com/google/gson/stream/JsonWriter.endObject:()Lcom/google/gson/stream/JsonWriter;
+       107: pop
+       108: aload_2
+       109: invokevirtual #183                // Method com/google/gson/stream/JsonWriter.endObject:()Lcom/google/gson/stream/JsonWriter;
+       112: pop
+       113: aload_2
+       114: invokevirtual #186                // Method com/google/gson/stream/JsonWriter.close:()V
+       117: goto          130
+       120: astore_2
+       121: ldc           #188                // String Error creating pack.mcmeta
+       123: invokestatic  #191                // Method com/brandon3055/brandonscore/utils/LogHelperBC.error:(Ljava/lang/Object;)V
+       126: aload_2
+       127: invokevirtual #194                // Method java/io/IOException.printStackTrace:()V
+       130: getstatic     #196                // Field defaultResourcePacksMapping:Lcodechicken/lib/reflect/ObfMapping;
+       133: invokestatic  #202                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       136: ldc           #144                // class java/util/List
+       138: invokestatic  #208                // Method codechicken/lib/reflect/ReflectionManager.getField:(Lcodechicken/lib/reflect/ObfMapping;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+       141: checkcast     #144                // class java/util/List
+       144: astore_2
+       145: aload_2
+       146: new           #210                // class net/minecraft/client/resources/FolderResourcePack
+       149: dup
+       150: aload_1
+       151: invokespecial #211                // Method net/minecraft/client/resources/FolderResourcePack."<init>":(Ljava/io/File;)V
+       154: invokeinterface #214,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       159: pop
+       160: ldc           #216                // String RS Added
+       162: invokestatic  #56                 // Method com/brandon3055/brandonscore/utils/LogHelperBC.info:(Ljava/lang/Object;)V
+       165: iload_0
+       166: ifeq          175
+       169: invokestatic  #202                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       172: invokevirtual #219                // Method net/minecraft/client/Minecraft.func_110436_a:()V
+       175: goto          183
+       178: astore_2
+       179: aload_2
+       180: invokevirtual #220                // Method java/lang/Throwable.printStackTrace:()V
+       183: return
+      Exception table:
+         from    to  target type
+            38   117   120   Class java/io/IOException
+           130   175   178   Class java/lang/Throwable
+
+  public static java.io.File getConfigFolder();
+    Code:
+         0: getstatic     #233                // Field saveFolder:Ljava/io/File;
+         3: ifnonnull     19
+         6: new           #96                 // class java/io/File
+         9: dup
+        10: getstatic     #114                // Field savePath:Ljava/lang/String;
+        13: invokespecial #236                // Method java/io/File."<init>":(Ljava/lang/String;)V
+        16: putstatic     #233                // Field saveFolder:Ljava/io/File;
+        19: getstatic     #233                // Field saveFolder:Ljava/io/File;
+        22: invokevirtual #130                // Method java/io/File.exists:()Z
+        25: ifne          35
+        28: getstatic     #233                // Field saveFolder:Ljava/io/File;
+        31: invokevirtual #239                // Method java/io/File.mkdir:()Z
+        34: pop
+        35: getstatic     #233                // Field saveFolder:Ljava/io/File;
+        38: areturn
+
+  public static java.io.File getImagesFolder();
+    Code:
+         0: getstatic     #242                // Field imagesFolder:Ljava/io/File;
+         3: ifnonnull     21
+         6: new           #96                 // class java/io/File
+         9: dup
+        10: invokestatic  #122                // Method getConfigFolder:()Ljava/io/File;
+        13: ldc           #244                // String /resources/assets/draconicevolution/textures/gui/manualimages
+        15: invokespecial #127                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        18: putstatic     #242                // Field imagesFolder:Ljava/io/File;
+        21: getstatic     #242                // Field imagesFolder:Ljava/io/File;
+        24: invokevirtual #130                // Method java/io/File.exists:()Z
+        27: ifne          37
+        30: getstatic     #242                // Field imagesFolder:Ljava/io/File;
+        33: invokevirtual #247                // Method java/io/File.mkdirs:()Z
+        36: pop
+        37: getstatic     #242                // Field imagesFolder:Ljava/io/File;
+        40: areturn
+
+  static {};
+    Code:
+         0: new           #2                  // class com/brandon3055/draconicevolution/lib/DEImageHandler
+         3: dup
+         4: invokespecial #249                // Method "<init>":()V
+         7: putstatic     #82                 // Field instance:Lcom/brandon3055/draconicevolution/lib/DEImageHandler;
+        10: new           #251                // class java/util/HashMap
+        13: dup
+        14: invokespecial #252                // Method java/util/HashMap."<init>":()V
+        17: putstatic     #254                // Field downloadedImages:Ljava/util/Map;
+        20: new           #256                // class codechicken/lib/reflect/ObfMapping
+        23: dup
+        24: ldc_w         #257                // String net/minecraft/client/Minecraft
+        27: ldc_w         #259                // String field_110449_ao
+        30: invokespecial #262                // Method codechicken/lib/reflect/ObfMapping."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        33: putstatic     #196                // Field defaultResourcePacksMapping:Lcodechicken/lib/reflect/ObfMapping;
+        36: iconst_0
+        37: putstatic     #61                 // Field downloadStatus:I
+        40: return
+}

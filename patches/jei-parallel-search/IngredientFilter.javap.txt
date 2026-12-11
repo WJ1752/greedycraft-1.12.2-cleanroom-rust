@@ -1,0 +1,970 @@
+Compiled from "IngredientFilter.java"
+public class mezz.jei.ingredients.IngredientFilter implements mezz.jei.api.IIngredientFilter,mezz.jei.gui.overlay.IIngredientGridSource {
+  private static final java.util.regex.Pattern QUOTE_PATTERN;
+
+  private static final java.util.regex.Pattern FILTER_SPLIT_PATTERN;
+
+  private final mezz.jei.ingredients.IngredientBlacklistInternal blacklist;
+
+  private final net.minecraft.util.NonNullList<mezz.jei.gui.ingredients.IIngredientListElement> elementList;
+
+  private final mezz.jei.suffixtree.GeneralizedSuffixTree searchTree;
+
+  private final it.unimi.dsi.fastutil.chars.Char2ObjectMap<mezz.jei.ingredients.PrefixedSearchTree> prefixedSearchTrees;
+
+  private final mezz.jei.ingredients.IngredientFilterBackgroundBuilder backgroundBuilder;
+
+  private mezz.jei.suffixtree.CombinedSearchTrees combinedSearchTrees;
+
+  private java.lang.String filterCached;
+
+  private java.util.List<mezz.jei.gui.ingredients.IIngredientListElement> ingredientListCached;
+
+  private final java.util.List<mezz.jei.gui.overlay.IIngredientGridSource$Listener> listeners;
+
+  public mezz.jei.ingredients.IngredientFilter(mezz.jei.ingredients.IngredientBlacklistInternal);
+    Code:
+         0: aload_0
+         1: invokespecial #70                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #72                 // class it/unimi/dsi/fastutil/chars/Char2ObjectOpenHashMap
+         8: dup
+         9: invokespecial #73                 // Method it/unimi/dsi/fastutil/chars/Char2ObjectOpenHashMap."<init>":()V
+        12: putfield      #75                 // Field prefixedSearchTrees:Lit/unimi/dsi/fastutil/chars/Char2ObjectMap;
+        15: aload_0
+        16: invokestatic  #81                 // Method java/util/Collections.emptyList:()Ljava/util/List;
+        19: putfield      #83                 // Field ingredientListCached:Ljava/util/List;
+        22: aload_0
+        23: new           #85                 // class java/util/ArrayList
+        26: dup
+        27: invokespecial #86                 // Method java/util/ArrayList."<init>":()V
+        30: putfield      #88                 // Field listeners:Ljava/util/List;
+        33: aload_0
+        34: aload_1
+        35: putfield      #90                 // Field blacklist:Lmezz/jei/ingredients/IngredientBlacklistInternal;
+        38: aload_0
+        39: invokestatic  #96                 // Method net/minecraft/util/NonNullList.func_191196_a:()Lnet/minecraft/util/NonNullList;
+        42: putfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+        45: aload_0
+        46: new           #100                // class mezz/jei/suffixtree/GeneralizedSuffixTree
+        49: dup
+        50: invokespecial #101                // Method mezz/jei/suffixtree/GeneralizedSuffixTree."<init>":()V
+        53: putfield      #103                // Field searchTree:Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+        56: aload_0
+        57: bipush        64
+        59: invokedynamic #120,  0            // InvokeDynamic #0:getMode:()Lmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;
+        64: invokedynamic #133,  0            // InvokeDynamic #1:getStrings:()Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;
+        69: invokespecial #137                // Method createPrefixedSearchTree:(CLmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;)V
+        72: aload_0
+        73: bipush        35
+        75: invokedynamic #142,  0            // InvokeDynamic #2:getMode:()Lmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;
+        80: invokedynamic #147,  0            // InvokeDynamic #3:getStrings:()Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;
+        85: invokespecial #137                // Method createPrefixedSearchTree:(CLmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;)V
+        88: aload_0
+        89: bipush        36
+        91: invokedynamic #152,  0            // InvokeDynamic #4:getMode:()Lmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;
+        96: invokedynamic #158,  0            // InvokeDynamic #5:getStrings:()Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;
+       101: invokespecial #137                // Method createPrefixedSearchTree:(CLmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;)V
+       104: aload_0
+       105: bipush        37
+       107: invokedynamic #163,  0            // InvokeDynamic #6:getMode:()Lmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;
+       112: invokedynamic #168,  0            // InvokeDynamic #7:getStrings:()Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;
+       117: invokespecial #137                // Method createPrefixedSearchTree:(CLmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;)V
+       120: aload_0
+       121: bipush        94
+       123: invokedynamic #173,  0            // InvokeDynamic #8:getMode:()Lmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;
+       128: invokedynamic #178,  0            // InvokeDynamic #9:getStrings:()Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;
+       133: invokespecial #137                // Method createPrefixedSearchTree:(CLmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;)V
+       136: aload_0
+       137: bipush        38
+       139: invokedynamic #183,  0            // InvokeDynamic #10:getMode:()Lmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;
+       144: invokedynamic #188,  0            // InvokeDynamic #11:getStrings:()Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;
+       149: invokespecial #137                // Method createPrefixedSearchTree:(CLmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;)V
+       152: aload_0
+       153: aload_0
+       154: getfield      #103                // Field searchTree:Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+       157: aload_0
+       158: getfield      #75                 // Field prefixedSearchTrees:Lit/unimi/dsi/fastutil/chars/Char2ObjectMap;
+       161: invokeinterface #194,  1          // InterfaceMethod it/unimi/dsi/fastutil/chars/Char2ObjectMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+       166: invokestatic  #198                // Method buildCombinedSearchTrees:(Lmezz/jei/suffixtree/ISearchTree;Ljava/util/Collection;)Lmezz/jei/suffixtree/CombinedSearchTrees;
+       169: putfield      #200                // Field combinedSearchTrees:Lmezz/jei/suffixtree/CombinedSearchTrees;
+       172: aload_0
+       173: new           #202                // class mezz/jei/ingredients/IngredientFilterBackgroundBuilder
+       176: dup
+       177: aload_0
+       178: getfield      #75                 // Field prefixedSearchTrees:Lit/unimi/dsi/fastutil/chars/Char2ObjectMap;
+       181: aload_0
+       182: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+       185: invokespecial #205                // Method mezz/jei/ingredients/IngredientFilterBackgroundBuilder."<init>":(Lit/unimi/dsi/fastutil/chars/Char2ObjectMap;Lnet/minecraft/util/NonNullList;)V
+       188: putfield      #207                // Field backgroundBuilder:Lmezz/jei/ingredients/IngredientFilterBackgroundBuilder;
+       191: return
+
+  private static mezz.jei.suffixtree.CombinedSearchTrees buildCombinedSearchTrees(mezz.jei.suffixtree.ISearchTree, java.util.Collection<mezz.jei.ingredients.PrefixedSearchTree>);
+    Code:
+         0: new           #212                // class mezz/jei/suffixtree/CombinedSearchTrees
+         3: dup
+         4: invokespecial #213                // Method mezz/jei/suffixtree/CombinedSearchTrees."<init>":()V
+         7: astore_2
+         8: aload_2
+         9: aload_0
+        10: invokevirtual #217                // Method mezz/jei/suffixtree/CombinedSearchTrees.addSearchTree:(Lmezz/jei/suffixtree/ISearchTree;)V
+        13: aload_1
+        14: invokeinterface #223,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        19: astore_3
+        20: aload_3
+        21: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        26: ifeq          63
+        29: aload_3
+        30: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        35: checkcast     #16                 // class mezz/jei/ingredients/PrefixedSearchTree
+        38: astore        4
+        40: aload         4
+        42: invokevirtual #235                // Method mezz/jei/ingredients/PrefixedSearchTree.getMode:()Lmezz/jei/config/Config$SearchMode;
+        45: getstatic     #239                // Field mezz/jei/config/Config$SearchMode.ENABLED:Lmezz/jei/config/Config$SearchMode;
+        48: if_acmpne     60
+        51: aload_2
+        52: aload         4
+        54: invokevirtual #243                // Method mezz/jei/ingredients/PrefixedSearchTree.getTree:()Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+        57: invokevirtual #217                // Method mezz/jei/suffixtree/CombinedSearchTrees.addSearchTree:(Lmezz/jei/suffixtree/ISearchTree;)V
+        60: goto          20
+        63: aload_2
+        64: areturn
+
+  private void createPrefixedSearchTree(char, mezz.jei.ingredients.PrefixedSearchTree$IModeGetter, mezz.jei.ingredients.PrefixedSearchTree$IStringsGetter);
+    Code:
+         0: new           #100                // class mezz/jei/suffixtree/GeneralizedSuffixTree
+         3: dup
+         4: invokespecial #101                // Method mezz/jei/suffixtree/GeneralizedSuffixTree."<init>":()V
+         7: astore        4
+         9: new           #16                 // class mezz/jei/ingredients/PrefixedSearchTree
+        12: dup
+        13: aload         4
+        15: aload_3
+        16: aload_2
+        17: invokespecial #251                // Method mezz/jei/ingredients/PrefixedSearchTree."<init>":(Lmezz/jei/suffixtree/GeneralizedSuffixTree;Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;Lmezz/jei/ingredients/PrefixedSearchTree$IModeGetter;)V
+        20: astore        5
+        22: aload_0
+        23: getfield      #75                 // Field prefixedSearchTrees:Lit/unimi/dsi/fastutil/chars/Char2ObjectMap;
+        26: iload_1
+        27: aload         5
+        29: invokeinterface #255,  3          // InterfaceMethod it/unimi/dsi/fastutil/chars/Char2ObjectMap.put:(CLjava/lang/Object;)Ljava/lang/Object;
+        34: pop
+        35: return
+
+  public void trimToSize();
+    Code:
+         0: aload_0
+         1: getfield      #103                // Field searchTree:Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+         4: invokevirtual #265                // Method mezz/jei/suffixtree/GeneralizedSuffixTree.trimToSize:()V
+         7: aload_0
+         8: getfield      #75                 // Field prefixedSearchTrees:Lit/unimi/dsi/fastutil/chars/Char2ObjectMap;
+        11: invokeinterface #194,  1          // InterfaceMethod it/unimi/dsi/fastutil/chars/Char2ObjectMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        16: invokeinterface #270,  1          // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        21: astore_1
+        22: aload_1
+        23: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        28: ifeq          51
+        31: aload_1
+        32: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        37: checkcast     #16                 // class mezz/jei/ingredients/PrefixedSearchTree
+        40: astore_2
+        41: aload_2
+        42: invokevirtual #243                // Method mezz/jei/ingredients/PrefixedSearchTree.getTree:()Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+        45: invokevirtual #265                // Method mezz/jei/suffixtree/GeneralizedSuffixTree.trimToSize:()V
+        48: goto          22
+        51: return
+
+  public void addIngredients(net.minecraft.util.NonNullList<mezz.jei.gui.ingredients.IIngredientListElement>);
+    Code:
+         0: aload_1
+         1: getstatic     #279                // Field mezz/jei/ingredients/IngredientListElementComparator.INSTANCE:Lmezz/jei/ingredients/IngredientListElementComparator;
+         4: invokevirtual #283                // Method net/minecraft/util/NonNullList.sort:(Ljava/util/Comparator;)V
+         7: aload_1
+         8: invokevirtual #287                // Method net/minecraft/util/NonNullList.stream:()Ljava/util/stream/Stream;
+        11: invokedynamic #300,  0            // InvokeDynamic #12:apply:()Ljava/util/function/Function;
+        16: invokeinterface #306,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        21: invokeinterface #309,  1          // InterfaceMethod java/util/stream/Stream.distinct:()Ljava/util/stream/Stream;
+        26: invokeinterface #313,  1          // InterfaceMethod java/util/stream/Stream.count:()J
+        31: lstore_2
+        32: ldc_w         #315                // String Indexing ingredients
+        35: lload_2
+        36: l2i
+        37: invokestatic  #319                // Method net/minecraftforge/fml/common/ProgressManager.push:(Ljava/lang/String;I)Lnet/minecraftforge/fml/common/ProgressManager$ProgressBar;
+        40: astore        4
+        42: aconst_null
+        43: astore        5
+        45: aload_1
+        46: invokevirtual #320                // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+        49: astore        6
+        51: aload         6
+        53: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        58: ifeq          118
+        61: aload         6
+        63: invokestatic  #328                // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+        66: invokevirtual #331                // Method net/minecraftforge/fml/client/FMLClientHandler.processWindowMessages:()V
+        69: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        74: checkcast     #124                // class mezz/jei/gui/ingredients/IIngredientListElement
+        77: astore        7
+        79: aload         7
+        81: invokeinterface #293,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getModNameForSorting:()Ljava/lang/String;
+        86: astore        8
+        88: aload         5
+        90: aload         8
+        92: invokestatic  #337                // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        95: ifne          109
+        98: aload         8
+       100: astore        5
+       102: aload         4
+       104: aload         8
+       106: invokevirtual #341                // Method net/minecraftforge/fml/common/ProgressManager$ProgressBar.step:(Ljava/lang/String;)V
+       109: aload_0
+       110: aload         7
+       112: invokevirtual #345                // Method addIngredient:(Lmezz/jei/gui/ingredients/IIngredientListElement;)V
+       115: goto          51
+       118: aload         4
+       120: invokestatic  #349                // Method net/minecraftforge/fml/common/ProgressManager.pop:(Lnet/minecraftforge/fml/common/ProgressManager$ProgressBar;)V
+       123: return
+
+  public <V> void addIngredient(mezz.jei.gui.ingredients.IIngredientListElement<V>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #363                // Method updateHiddenState:(Lmezz/jei/gui/ingredients/IIngredientListElement;)V
+         5: aload_0
+         6: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+         9: invokevirtual #367                // Method net/minecraft/util/NonNullList.size:()I
+        12: istore_2
+        13: aload_0
+        14: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+        17: aload_1
+        18: invokevirtual #371                // Method net/minecraft/util/NonNullList.add:(Ljava/lang/Object;)Z
+        21: pop
+        22: aload_0
+        23: getfield      #103                // Field searchTree:Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+        26: aload_1
+        27: invokeinterface #374,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getDisplayName:()Ljava/lang/String;
+        32: invokestatic  #380                // Method mezz/jei/util/Translator.toLowercaseWithLocale:(Ljava/lang/String;)Ljava/lang/String;
+        35: iload_2
+        36: invokevirtual #383                // Method mezz/jei/suffixtree/GeneralizedSuffixTree.put:(Ljava/lang/String;I)V
+        39: aload_0
+        40: getfield      #75                 // Field prefixedSearchTrees:Lit/unimi/dsi/fastutil/chars/Char2ObjectMap;
+        43: invokeinterface #194,  1          // InterfaceMethod it/unimi/dsi/fastutil/chars/Char2ObjectMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        48: invokeinterface #270,  1          // InterfaceMethod it/unimi/dsi/fastutil/objects/ObjectCollection.iterator:()Lit/unimi/dsi/fastutil/objects/ObjectIterator;
+        53: astore_3
+        54: aload_3
+        55: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        60: ifeq          150
+        63: aload_3
+        64: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        69: checkcast     #16                 // class mezz/jei/ingredients/PrefixedSearchTree
+        72: astore        4
+        74: aload         4
+        76: invokevirtual #235                // Method mezz/jei/ingredients/PrefixedSearchTree.getMode:()Lmezz/jei/config/Config$SearchMode;
+        79: astore        5
+        81: aload         5
+        83: getstatic     #386                // Field mezz/jei/config/Config$SearchMode.DISABLED:Lmezz/jei/config/Config$SearchMode;
+        86: if_acmpeq     147
+        89: aload         4
+        91: invokevirtual #389                // Method mezz/jei/ingredients/PrefixedSearchTree.getStringsGetter:()Lmezz/jei/ingredients/PrefixedSearchTree$IStringsGetter;
+        94: aload_1
+        95: invokeinterface #391,  2          // InterfaceMethod mezz/jei/ingredients/PrefixedSearchTree$IStringsGetter.getStrings:(Lmezz/jei/gui/ingredients/IIngredientListElement;)Ljava/util/Collection;
+       100: astore        6
+       102: aload         6
+       104: invokeinterface #223,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+       109: astore        7
+       111: aload         7
+       113: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       118: ifeq          147
+       121: aload         7
+       123: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       128: checkcast     #322                // class java/lang/String
+       131: astore        8
+       133: aload         4
+       135: invokevirtual #243                // Method mezz/jei/ingredients/PrefixedSearchTree.getTree:()Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+       138: aload         8
+       140: iload_2
+       141: invokevirtual #383                // Method mezz/jei/suffixtree/GeneralizedSuffixTree.put:(Ljava/lang/String;I)V
+       144: goto          111
+       147: goto          54
+       150: aload_0
+       151: aconst_null
+       152: putfield      #393                // Field filterCached:Ljava/lang/String;
+       155: return
+
+  public void invalidateCache();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #393                // Field filterCached:Ljava/lang/String;
+         5: return
+
+  public <V> java.util.List<mezz.jei.gui.ingredients.IIngredientListElement<V>> findMatchingElements(mezz.jei.gui.ingredients.IIngredientListElement<V>);
+    Code:
+         0: aload_1
+         1: invokeinterface #409,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getIngredientHelper:()Lmezz/jei/api/ingredients/IIngredientHelper;
+         6: astore_2
+         7: aload_1
+         8: invokeinterface #412,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getIngredient:()Ljava/lang/Object;
+        13: astore_3
+        14: aload_2
+        15: aload_3
+        16: invokeinterface #418,  2          // InterfaceMethod mezz/jei/api/ingredients/IIngredientHelper.getUniqueId:(Ljava/lang/Object;)Ljava/lang/String;
+        21: astore        4
+        23: aload_3
+        24: invokevirtual #422                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        27: astore        5
+        29: new           #85                 // class java/util/ArrayList
+        32: dup
+        33: invokespecial #86                 // Method java/util/ArrayList."<init>":()V
+        36: astore        6
+        38: aload_0
+        39: getfield      #103                // Field searchTree:Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+        42: aload_1
+        43: invokeinterface #374,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getDisplayName:()Ljava/lang/String;
+        48: invokestatic  #380                // Method mezz/jei/util/Translator.toLowercaseWithLocale:(Ljava/lang/String;)Ljava/lang/String;
+        51: invokevirtual #426                // Method mezz/jei/suffixtree/GeneralizedSuffixTree.search:(Ljava/lang/String;)Lit/unimi/dsi/fastutil/ints/IntSet;
+        54: astore        7
+        56: aload         7
+        58: invokeinterface #431,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.iterator:()Lit/unimi/dsi/fastutil/ints/IntIterator;
+        63: astore        8
+        65: aload         8
+        67: invokeinterface #438,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntIterator.hasNext:()Z
+        72: ifeq          163
+        75: aload         8
+        77: invokeinterface #441,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntIterator.nextInt:()I
+        82: istore        9
+        84: aload_0
+        85: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+        88: iload         9
+        90: invokevirtual #445                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+        93: checkcast     #124                // class mezz/jei/gui/ingredients/IIngredientListElement
+        96: astore        10
+        98: aload         10
+       100: invokeinterface #412,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getIngredient:()Ljava/lang/Object;
+       105: astore        11
+       107: aload         5
+       109: aload         11
+       111: invokevirtual #448                // Method java/lang/Class.isInstance:(Ljava/lang/Object;)Z
+       114: ifeq          160
+       117: aload         5
+       119: aload         11
+       121: invokevirtual #451                // Method java/lang/Class.cast:(Ljava/lang/Object;)Ljava/lang/Object;
+       124: astore        12
+       126: aload_2
+       127: aload         12
+       129: invokeinterface #418,  2          // InterfaceMethod mezz/jei/api/ingredients/IIngredientHelper.getUniqueId:(Ljava/lang/Object;)Ljava/lang/String;
+       134: astore        13
+       136: aload         4
+       138: aload         13
+       140: invokevirtual #453                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       143: ifeq          160
+       146: aload         10
+       148: astore        14
+       150: aload         6
+       152: aload         14
+       154: invokeinterface #454,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       159: pop
+       160: goto          65
+       163: aload         6
+       165: areturn
+
+  public void modesChanged();
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #103                // Field searchTree:Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+         5: aload_0
+         6: getfield      #75                 // Field prefixedSearchTrees:Lit/unimi/dsi/fastutil/chars/Char2ObjectMap;
+         9: invokeinterface #194,  1          // InterfaceMethod it/unimi/dsi/fastutil/chars/Char2ObjectMap.values:()Lit/unimi/dsi/fastutil/objects/ObjectCollection;
+        14: invokestatic  #198                // Method buildCombinedSearchTrees:(Lmezz/jei/suffixtree/ISearchTree;Ljava/util/Collection;)Lmezz/jei/suffixtree/CombinedSearchTrees;
+        17: putfield      #200                // Field combinedSearchTrees:Lmezz/jei/suffixtree/CombinedSearchTrees;
+        20: aload_0
+        21: getfield      #207                // Field backgroundBuilder:Lmezz/jei/ingredients/IngredientFilterBackgroundBuilder;
+        24: invokevirtual #478                // Method mezz/jei/ingredients/IngredientFilterBackgroundBuilder.start:()V
+        27: aload_0
+        28: aconst_null
+        29: putfield      #393                // Field filterCached:Ljava/lang/String;
+        32: return
+
+  public void onEditModeToggleEvent(mezz.jei.config.EditModeToggleEvent);
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #393                // Field filterCached:Ljava/lang/String;
+         5: aload_0
+         6: invokevirtual #484                // Method updateHidden:()V
+         9: return
+
+  public void onPlayerJoinedWorldEvent(mezz.jei.startup.PlayerJoinedWorldEvent);
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #393                // Field filterCached:Ljava/lang/String;
+         5: aload_0
+         6: invokevirtual #484                // Method updateHidden:()V
+         9: return
+
+  public void updateHidden();
+    Code:
+         0: aload_0
+         1: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+         4: invokevirtual #320                // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+         7: astore_1
+         8: aload_1
+         9: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        14: ifeq          35
+        17: aload_1
+        18: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        23: checkcast     #124                // class mezz/jei/gui/ingredients/IIngredientListElement
+        26: astore_2
+        27: aload_0
+        28: aload_2
+        29: invokevirtual #363                // Method updateHiddenState:(Lmezz/jei/gui/ingredients/IIngredientListElement;)V
+        32: goto          8
+        35: return
+
+  public <V> void updateHiddenState(mezz.jei.gui.ingredients.IIngredientListElement<V>);
+    Code:
+         0: aload_1
+         1: invokeinterface #412,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getIngredient:()Ljava/lang/Object;
+         6: astore_2
+         7: aload_1
+         8: invokeinterface #409,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getIngredientHelper:()Lmezz/jei/api/ingredients/IIngredientHelper;
+        13: astore_3
+        14: aload_0
+        15: getfield      #90                 // Field blacklist:Lmezz/jei/ingredients/IngredientBlacklistInternal;
+        18: aload_2
+        19: aload_3
+        20: invokevirtual #495                // Method mezz/jei/ingredients/IngredientBlacklistInternal.isIngredientBlacklistedByApi:(Ljava/lang/Object;Lmezz/jei/api/ingredients/IIngredientHelper;)Z
+        23: ifne          54
+        26: aload_3
+        27: aload_2
+        28: invokeinterface #498,  2          // InterfaceMethod mezz/jei/api/ingredients/IIngredientHelper.isIngredientOnServer:(Ljava/lang/Object;)Z
+        33: ifeq          54
+        36: invokestatic  #501                // Method mezz/jei/config/Config.isEditModeEnabled:()Z
+        39: ifne          50
+        42: aload_2
+        43: aload_3
+        44: invokestatic  #504                // Method mezz/jei/config/Config.isIngredientOnConfigBlacklist:(Ljava/lang/Object;Lmezz/jei/api/ingredients/IIngredientHelper;)Z
+        47: ifne          54
+        50: iconst_1
+        51: goto          55
+        54: iconst_0
+        55: istore        4
+        57: aload_1
+        58: invokeinterface #507,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.isVisible:()Z
+        63: iload         4
+        65: if_icmpeq     81
+        68: aload_1
+        69: iload         4
+        71: invokeinterface #511,  2          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.setVisible:(Z)V
+        76: aload_0
+        77: aconst_null
+        78: putfield      #393                // Field filterCached:Ljava/lang/String;
+        81: return
+
+  public java.util.List<mezz.jei.gui.ingredients.IIngredientListElement> getIngredientList();
+    Code:
+         0: invokestatic  #518                // Method mezz/jei/config/Config.getFilterText:()Ljava/lang/String;
+         3: invokestatic  #380                // Method mezz/jei/util/Translator.toLowercaseWithLocale:(Ljava/lang/String;)Ljava/lang/String;
+         6: astore_1
+         7: aload_1
+         8: aload_0
+         9: getfield      #393                // Field filterCached:Ljava/lang/String;
+        12: invokevirtual #453                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        15: ifne          46
+        18: aload_0
+        19: aload_1
+        20: invokespecial #522                // Method getIngredientListUncached:(Ljava/lang/String;)Ljava/util/List;
+        23: astore_2
+        24: aload_2
+        25: getstatic     #279                // Field mezz/jei/ingredients/IngredientListElementComparator.INSTANCE:Lmezz/jei/ingredients/IngredientListElementComparator;
+        28: invokeinterface #523,  2          // InterfaceMethod java/util/List.sort:(Ljava/util/Comparator;)V
+        33: aload_0
+        34: aload_2
+        35: invokestatic  #527                // Method java/util/Collections.unmodifiableList:(Ljava/util/List;)Ljava/util/List;
+        38: putfield      #83                 // Field ingredientListCached:Ljava/util/List;
+        41: aload_0
+        42: aload_1
+        43: putfield      #393                // Field filterCached:Ljava/lang/String;
+        46: aload_0
+        47: getfield      #83                 // Field ingredientListCached:Ljava/util/List;
+        50: areturn
+
+  public com.google.common.collect.ImmutableList<java.lang.Object> getFilteredIngredients();
+    Code:
+         0: aload_0
+         1: invokevirtual #534                // Method getIngredientList:()Ljava/util/List;
+         4: astore_1
+         5: invokestatic  #538                // Method com/google/common/collect/ImmutableList.builder:()Lcom/google/common/collect/ImmutableList$Builder;
+         8: astore_2
+         9: aload_1
+        10: invokeinterface #539,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        15: astore_3
+        16: aload_3
+        17: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        22: ifeq          55
+        25: aload_3
+        26: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        31: checkcast     #124                // class mezz/jei/gui/ingredients/IIngredientListElement
+        34: astore        4
+        36: aload         4
+        38: invokeinterface #412,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getIngredient:()Ljava/lang/Object;
+        43: astore        5
+        45: aload_2
+        46: aload         5
+        48: invokevirtual #542                // Method com/google/common/collect/ImmutableList$Builder.add:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+        51: pop
+        52: goto          16
+        55: aload_2
+        56: invokevirtual #545                // Method com/google/common/collect/ImmutableList$Builder.build:()Lcom/google/common/collect/ImmutableList;
+        59: areturn
+
+  public java.lang.String getFilterText();
+    Code:
+         0: invokestatic  #518                // Method mezz/jei/config/Config.getFilterText:()Ljava/lang/String;
+         3: areturn
+
+  public void setFilterText(java.lang.String);
+    Code:
+         0: aload_1
+         1: ldc_w         #550                // String filterText
+         4: invokestatic  #556                // Method mezz/jei/util/ErrorUtil.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+         7: pop
+         8: aload_1
+         9: invokestatic  #559                // Method mezz/jei/config/Config.setFilterText:(Ljava/lang/String;)Z
+        12: ifeq          19
+        15: aload_0
+        16: invokespecial #562                // Method notifyListenersOfChange:()V
+        19: return
+
+  private java.util.List<mezz.jei.gui.ingredients.IIngredientListElement> getIngredientListUncached(java.lang.String);
+    Code:
+         0: aload_1
+         1: ldc_w         #565                // String \\|
+         4: invokevirtual #569                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+         7: astore_2
+         8: aconst_null
+         9: astore_3
+        10: aload_2
+        11: astore        4
+        13: aload         4
+        15: arraylength
+        16: istore        5
+        18: iconst_0
+        19: istore        6
+        21: iload         6
+        23: iload         5
+        25: if_icmpge     73
+        28: aload         4
+        30: iload         6
+        32: aaload
+        33: astore        7
+        35: aload_0
+        36: aload         7
+        38: invokespecial #574                // Method getElements:(Ljava/lang/String;)Lit/unimi/dsi/fastutil/ints/IntSet;
+        41: astore        8
+        43: aload         8
+        45: ifnull        67
+        48: aload_3
+        49: ifnonnull     58
+        52: aload         8
+        54: astore_3
+        55: goto          67
+        58: aload_3
+        59: aload         8
+        61: invokeinterface #578,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.addAll:(Lit/unimi/dsi/fastutil/ints/IntCollection;)Z
+        66: pop
+        67: iinc          6, 1
+        70: goto          21
+        73: new           #85                 // class java/util/ArrayList
+        76: dup
+        77: invokespecial #86                 // Method java/util/ArrayList."<init>":()V
+        80: astore        4
+        82: aload_3
+        83: ifnonnull     143
+        86: aload_0
+        87: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+        90: invokevirtual #320                // Method net/minecraft/util/NonNullList.iterator:()Ljava/util/Iterator;
+        93: astore        5
+        95: aload         5
+        97: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       102: ifeq          140
+       105: aload         5
+       107: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       112: checkcast     #124                // class mezz/jei/gui/ingredients/IIngredientListElement
+       115: astore        6
+       117: aload         6
+       119: invokeinterface #507,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.isVisible:()Z
+       124: ifeq          137
+       127: aload         4
+       129: aload         6
+       131: invokeinterface #454,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       136: pop
+       137: goto          95
+       140: goto          222
+       143: aload_3
+       144: invokeinterface #582,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.toIntArray:()[I
+       149: astore        5
+       151: aload         5
+       153: invokestatic  #587                // Method java/util/Arrays.sort:([I)V
+       156: aload         5
+       158: astore        6
+       160: aload         6
+       162: arraylength
+       163: istore        7
+       165: iconst_0
+       166: istore        8
+       168: iload         8
+       170: iload         7
+       172: if_icmpge     222
+       175: aload         6
+       177: iload         8
+       179: iaload
+       180: istore        9
+       182: aload_0
+       183: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+       186: iload         9
+       188: invokevirtual #445                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       191: checkcast     #124                // class mezz/jei/gui/ingredients/IIngredientListElement
+       194: astore        10
+       196: aload         10
+       198: invokeinterface #507,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.isVisible:()Z
+       203: ifeq          216
+       206: aload         4
+       208: aload         10
+       210: invokeinterface #454,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       215: pop
+       216: iinc          8, 1
+       219: goto          168
+       222: aload         4
+       224: areturn
+
+  public <T> java.util.List<mezz.jei.gui.ingredients.IIngredientListElement<T>> getMatches(mezz.jei.gui.ingredients.IIngredientListElement<T>, java.util.function.Function<mezz.jei.gui.ingredients.IIngredientListElement<?>, java.lang.String>);
+    Code:
+         0: aload_2
+         1: aload_1
+         2: invokeinterface #602,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #322                // class java/lang/String
+        10: astore_3
+        11: aload_0
+        12: aload_1
+        13: invokevirtual #604                // Method findMatchingElements:(Lmezz/jei/gui/ingredients/IIngredientListElement;)Ljava/util/List;
+        16: astore        4
+        18: new           #606                // class it/unimi/dsi/fastutil/ints/IntOpenHashSet
+        21: dup
+        22: bipush        50
+        24: invokespecial #609                // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet."<init>":(I)V
+        27: astore        5
+        29: new           #606                // class it/unimi/dsi/fastutil/ints/IntOpenHashSet
+        32: dup
+        33: aload         4
+        35: invokeinterface #610,  1          // InterfaceMethod java/util/List.size:()I
+        40: invokespecial #609                // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet."<init>":(I)V
+        43: astore        6
+        45: aload         4
+        47: invokeinterface #539,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        52: astore        7
+        54: aload         7
+        56: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        61: ifeq          110
+        64: aload         7
+        66: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        71: checkcast     #124                // class mezz/jei/gui/ingredients/IIngredientListElement
+        74: astore        8
+        76: aload_0
+        77: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+        80: aload         8
+        82: invokevirtual #614                // Method net/minecraft/util/NonNullList.indexOf:(Ljava/lang/Object;)I
+        85: istore        9
+        87: aload         6
+        89: iload         9
+        91: invokeinterface #617,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.add:(I)Z
+        96: pop
+        97: aload         5
+        99: iload         9
+       101: invokeinterface #617,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.add:(I)Z
+       106: pop
+       107: goto          54
+       110: aload         6
+       112: invokeinterface #431,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.iterator:()Lit/unimi/dsi/fastutil/ints/IntIterator;
+       117: astore        7
+       119: aload         7
+       121: invokeinterface #438,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntIterator.hasNext:()Z
+       126: ifeq          326
+       129: aload         7
+       131: invokeinterface #441,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntIterator.nextInt:()I
+       136: istore        8
+       138: iload         8
+       140: iconst_1
+       141: isub
+       142: istore        9
+       144: iload         9
+       146: iflt          227
+       149: aload         5
+       151: iload         9
+       153: invokeinterface #620,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.contains:(I)Z
+       158: ifne          227
+       161: aload_0
+       162: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+       165: iload         9
+       167: invokevirtual #445                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       170: checkcast     #124                // class mezz/jei/gui/ingredients/IIngredientListElement
+       173: astore        10
+       175: aload_2
+       176: aload         10
+       178: invokeinterface #602,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+       183: checkcast     #322                // class java/lang/String
+       186: astore        11
+       188: aload_3
+       189: aload         11
+       191: invokevirtual #453                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       194: ifeq          227
+       197: aload         5
+       199: iload         9
+       201: invokeinterface #617,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.add:(I)Z
+       206: pop
+       207: aload         10
+       209: astore        12
+       211: aload         4
+       213: aload         12
+       215: invokeinterface #454,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       220: pop
+       221: iinc          9, -1
+       224: goto          144
+       227: iload         8
+       229: iconst_1
+       230: iadd
+       231: istore        9
+       233: iload         9
+       235: aload_0
+       236: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+       239: invokevirtual #367                // Method net/minecraft/util/NonNullList.size:()I
+       242: if_icmpge     323
+       245: aload         5
+       247: iload         9
+       249: invokeinterface #620,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.contains:(I)Z
+       254: ifne          323
+       257: aload_0
+       258: getfield      #98                 // Field elementList:Lnet/minecraft/util/NonNullList;
+       261: iload         9
+       263: invokevirtual #445                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+       266: checkcast     #124                // class mezz/jei/gui/ingredients/IIngredientListElement
+       269: astore        10
+       271: aload_2
+       272: aload         10
+       274: invokeinterface #602,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+       279: checkcast     #322                // class java/lang/String
+       282: astore        11
+       284: aload_3
+       285: aload         11
+       287: invokevirtual #453                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       290: ifeq          323
+       293: aload         5
+       295: iload         9
+       297: invokeinterface #617,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.add:(I)Z
+       302: pop
+       303: aload         10
+       305: astore        12
+       307: aload         4
+       309: aload         12
+       311: invokeinterface #454,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       316: pop
+       317: iinc          9, 1
+       320: goto          233
+       323: goto          119
+       326: aload         4
+       328: areturn
+
+  private it.unimi.dsi.fastutil.ints.IntSet getElements(java.lang.String);
+    Code:
+         0: getstatic     #634                // Field FILTER_SPLIT_PATTERN:Ljava/util/regex/Pattern;
+         3: aload_1
+         4: invokevirtual #640                // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+         7: astore_2
+         8: aconst_null
+         9: astore_3
+        10: aconst_null
+        11: astore        4
+        13: aload_2
+        14: invokevirtual #645                // Method java/util/regex/Matcher.find:()Z
+        17: ifeq          141
+        20: aload_2
+        21: iconst_1
+        22: invokevirtual #649                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        25: astore        5
+        27: aload         5
+        29: ldc_w         #651                // String -
+        32: invokevirtual #654                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        35: istore        6
+        37: iload         6
+        39: ifeq          50
+        42: aload         5
+        44: iconst_1
+        45: invokevirtual #657                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        48: astore        5
+        50: getstatic     #659                // Field QUOTE_PATTERN:Ljava/util/regex/Pattern;
+        53: aload         5
+        55: invokevirtual #640                // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+        58: ldc_w         #661                // String
+        61: invokevirtual #664                // Method java/util/regex/Matcher.replaceAll:(Ljava/lang/String;)Ljava/lang/String;
+        64: astore        5
+        66: aload_0
+        67: aload         5
+        69: invokespecial #667                // Method getSearchResults:(Ljava/lang/String;)Lit/unimi/dsi/fastutil/ints/IntSet;
+        72: astore        7
+        74: aload         7
+        76: ifnull        138
+        79: iload         6
+        81: ifeq          109
+        84: aload         4
+        86: ifnonnull     96
+        89: aload         7
+        91: astore        4
+        93: goto          138
+        96: aload         4
+        98: aload         7
+       100: invokeinterface #578,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.addAll:(Lit/unimi/dsi/fastutil/ints/IntCollection;)Z
+       105: pop
+       106: goto          138
+       109: aload_3
+       110: ifnonnull     119
+       113: aload         7
+       115: astore_3
+       116: goto          126
+       119: aload_3
+       120: aload         7
+       122: invokestatic  #671                // Method intersection:(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntSet;)Lit/unimi/dsi/fastutil/ints/IntSet;
+       125: astore_3
+       126: aload_3
+       127: invokeinterface #674,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.isEmpty:()Z
+       132: ifeq          138
+       135: goto          141
+       138: goto          13
+       141: aload_3
+       142: ifnull        159
+       145: aload         4
+       147: ifnull        159
+       150: aload_3
+       151: aload         4
+       153: invokeinterface #677,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.removeAll:(Lit/unimi/dsi/fastutil/ints/IntCollection;)Z
+       158: pop
+       159: aload_3
+       160: areturn
+
+  private it.unimi.dsi.fastutil.ints.IntSet getSearchResults(java.lang.String);
+    Code:
+         0: aload_1
+         1: invokevirtual #684                // Method java/lang/String.isEmpty:()Z
+         4: ifeq          9
+         7: aconst_null
+         8: areturn
+         9: aload_1
+        10: iconst_0
+        11: invokevirtual #688                // Method java/lang/String.charAt:(I)C
+        14: istore_2
+        15: aload_0
+        16: getfield      #75                 // Field prefixedSearchTrees:Lit/unimi/dsi/fastutil/chars/Char2ObjectMap;
+        19: iload_2
+        20: invokeinterface #691,  2          // InterfaceMethod it/unimi/dsi/fastutil/chars/Char2ObjectMap.get:(C)Ljava/lang/Object;
+        25: checkcast     #16                 // class mezz/jei/ingredients/PrefixedSearchTree
+        28: astore_3
+        29: aload_3
+        30: ifnull        71
+        33: aload_3
+        34: invokevirtual #235                // Method mezz/jei/ingredients/PrefixedSearchTree.getMode:()Lmezz/jei/config/Config$SearchMode;
+        37: getstatic     #386                // Field mezz/jei/config/Config$SearchMode.DISABLED:Lmezz/jei/config/Config$SearchMode;
+        40: if_acmpeq     71
+        43: aload_1
+        44: iconst_1
+        45: invokevirtual #657                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        48: astore_1
+        49: aload_1
+        50: invokevirtual #684                // Method java/lang/String.isEmpty:()Z
+        53: ifeq          58
+        56: aconst_null
+        57: areturn
+        58: aload_3
+        59: invokevirtual #243                // Method mezz/jei/ingredients/PrefixedSearchTree.getTree:()Lmezz/jei/suffixtree/GeneralizedSuffixTree;
+        62: astore        4
+        64: aload         4
+        66: aload_1
+        67: invokevirtual #426                // Method mezz/jei/suffixtree/GeneralizedSuffixTree.search:(Ljava/lang/String;)Lit/unimi/dsi/fastutil/ints/IntSet;
+        70: areturn
+        71: aload_0
+        72: getfield      #200                // Field combinedSearchTrees:Lmezz/jei/suffixtree/CombinedSearchTrees;
+        75: aload_1
+        76: invokevirtual #692                // Method mezz/jei/suffixtree/CombinedSearchTrees.search:(Ljava/lang/String;)Lit/unimi/dsi/fastutil/ints/IntSet;
+        79: areturn
+
+  private static it.unimi.dsi.fastutil.ints.IntSet intersection(it.unimi.dsi.fastutil.ints.IntSet, it.unimi.dsi.fastutil.ints.IntSet);
+    Code:
+         0: aload_0
+         1: invokeinterface #694,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.size:()I
+         6: aload_1
+         7: invokeinterface #694,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.size:()I
+        12: if_icmple     25
+        15: aload_1
+        16: aload_0
+        17: invokeinterface #697,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.retainAll:(Lit/unimi/dsi/fastutil/ints/IntCollection;)Z
+        22: pop
+        23: aload_1
+        24: areturn
+        25: aload_0
+        26: aload_1
+        27: invokeinterface #697,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.retainAll:(Lit/unimi/dsi/fastutil/ints/IntCollection;)Z
+        32: pop
+        33: aload_0
+        34: areturn
+
+  public int size();
+    Code:
+         0: aload_0
+         1: invokevirtual #534                // Method getIngredientList:()Ljava/util/List;
+         4: invokeinterface #610,  1          // InterfaceMethod java/util/List.size:()I
+         9: ireturn
+
+  public void addListener(mezz.jei.gui.overlay.IIngredientGridSource$Listener);
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field listeners:Ljava/util/List;
+         4: aload_1
+         5: invokeinterface #454,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        10: pop
+        11: return
+
+  private void notifyListenersOfChange();
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field listeners:Ljava/util/List;
+         4: invokeinterface #539,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_1
+        10: aload_1
+        11: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        16: ifeq          38
+        19: aload_1
+        20: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        25: checkcast     #11                 // class mezz/jei/gui/overlay/IIngredientGridSource$Listener
+        28: astore_2
+        29: aload_2
+        30: invokeinterface #706,  1          // InterfaceMethod mezz/jei/gui/overlay/IIngredientGridSource$Listener.onChange:()V
+        35: goto          10
+        38: return
+
+  private static java.util.Collection lambda$new$0(mezz.jei.gui.ingredients.IIngredientListElement);
+    Code:
+         0: aload_0
+         1: invokeinterface #709,  1          // InterfaceMethod mezz/jei/gui/ingredients/IIngredientListElement.getResourceId:()Ljava/lang/String;
+         6: invokestatic  #713                // Method java/util/Collections.singleton:(Ljava/lang/Object;)Ljava/util/Set;
+         9: areturn
+
+  static {};
+    Code:
+         0: ldc_w         #716                // String \"
+         3: invokestatic  #720                // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+         6: putstatic     #659                // Field QUOTE_PATTERN:Ljava/util/regex/Pattern;
+         9: ldc_w         #722                // String (-?\".*?(?:\"|$)|\\S+)
+        12: invokestatic  #720                // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+        15: putstatic     #634                // Field FILTER_SPLIT_PATTERN:Ljava/util/regex/Pattern;
+        18: return
+}

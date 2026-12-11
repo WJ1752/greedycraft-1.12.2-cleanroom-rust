@@ -1,0 +1,106 @@
+Compiled from "LibBase.java"
+public class org.orecruncher.LibBase {
+  private static final org.orecruncher.lib.logging.ModLog logger;
+    descriptor: Lorg/orecruncher/lib/logging/ModLog;
+
+  private static final org.orecruncher.LibBase instance;
+    descriptor: Lorg/orecruncher/LibBase;
+
+  protected static org.orecruncher.proxy.Proxy proxy;
+    descriptor: Lorg/orecruncher/proxy/Proxy;
+
+  public static org.orecruncher.LibBase instance();
+    descriptor: ()Lorg/orecruncher/LibBase;
+    Code:
+         0: getstatic     #56                 // Field instance:Lorg/orecruncher/LibBase;
+         3: areturn
+
+  public static org.orecruncher.proxy.Proxy proxy();
+    descriptor: ()Lorg/orecruncher/proxy/Proxy;
+    Code:
+         0: getstatic     #59                 // Field proxy:Lorg/orecruncher/proxy/Proxy;
+         3: areturn
+
+  public static org.orecruncher.lib.logging.ModLog log();
+    descriptor: ()Lorg/orecruncher/lib/logging/ModLog;
+    Code:
+         0: getstatic     #63                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+         3: areturn
+
+  public org.orecruncher.LibBase();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #67                 // Method java/lang/Object."<init>":()V
+         4: getstatic     #73                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         7: aload_0
+         8: invokevirtual #79                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        11: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: getstatic     #59                 // Field proxy:Lorg/orecruncher/proxy/Proxy;
+         3: aload_1
+         4: invokevirtual #87                 // Method org/orecruncher/proxy/Proxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+         7: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #59                 // Field proxy:Lorg/orecruncher/proxy/Proxy;
+         3: aload_1
+         4: invokevirtual #93                 // Method org/orecruncher/proxy/Proxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         7: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #59                 // Field proxy:Lorg/orecruncher/proxy/Proxy;
+         3: aload_1
+         4: invokevirtual #98                 // Method org/orecruncher/proxy/Proxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         7: return
+
+  public void loadCompleted(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+    Code:
+         0: getstatic     #59                 // Field proxy:Lorg/orecruncher/proxy/Proxy;
+         3: aload_1
+         4: invokevirtual #103                // Method org/orecruncher/proxy/Proxy.loadCompleted:(Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+         7: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: invokestatic  #108                // Method log:()Lorg/orecruncher/lib/logging/ModLog;
+         3: ldc           #110                // String Invalid fingerprint detected!
+         5: iconst_0
+         6: anewarray     #4                  // class java/lang/Object
+         9: invokevirtual #116                // Method org/orecruncher/lib/logging/ModLog.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+        12: return
+
+  public void playerLogin(net.minecraftforge.fml.common.gameevent.PlayerEvent$PlayerLoggedInEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent;)V
+    Code:
+         0: getstatic     #124                // Field org/orecruncher/LibOptions.logging:Lorg/orecruncher/LibOptions$Logging;
+         3: getfield      #128                // Field org/orecruncher/LibOptions$Logging.enableVersionCheck:Z
+         6: ifeq          15
+         9: aload_1
+        10: ldc           #129                // String orelib
+        12: invokestatic  #135                // Method org/orecruncher/lib/VersionChecker.doCheck:(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent;Ljava/lang/String;)V
+        15: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc           #129                // String orelib
+         2: ldc           #129                // String orelib
+         4: invokestatic  #143                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         7: invokestatic  #147                // Method org/orecruncher/lib/logging/ModLog.setLogger:(Ljava/lang/String;Lorg/apache/logging/log4j/Logger;)Lorg/orecruncher/lib/logging/ModLog;
+        10: putstatic     #63                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+        13: new           #2                  // class org/orecruncher/LibBase
+        16: dup
+        17: invokespecial #148                // Method "<init>":()V
+        20: putstatic     #56                 // Field instance:Lorg/orecruncher/LibBase;
+        23: return
+}

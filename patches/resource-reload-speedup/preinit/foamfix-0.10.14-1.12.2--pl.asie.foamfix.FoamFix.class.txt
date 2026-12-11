@@ -1,0 +1,181 @@
+Compiled from "FoamFix.java"
+public class pl.asie.foamfix.FoamFix {
+  private static net.minecraft.item.Item AIR;
+
+  public static java.util.Map<java.lang.Class<? extends net.minecraft.tileentity.TileEntity>, net.minecraft.util.ResourceLocation> TILE_OVERRIDES;
+
+  public static pl.asie.foamfix.ProxyCommon proxy;
+
+  private static org.apache.logging.log4j.Logger logger;
+
+  public static int stage;
+
+  public static boolean shouldFasterAnimation;
+
+  public pl.asie.foamfix.FoamFix();
+    Code:
+         0: aload_0
+         1: invokespecial #53                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static net.minecraft.item.Item getItemAir();
+    Code:
+         0: getstatic     #59                 // Field AIR:Lnet/minecraft/item/Item;
+         3: ifnonnull     19
+         6: getstatic     #65                 // Field net/minecraft/init/Blocks.field_150350_a:Lnet/minecraft/block/Block;
+         9: invokestatic  #71                 // Method net/minecraft/item/Item.func_150898_a:(Lnet/minecraft/block/Block;)Lnet/minecraft/item/Item;
+        12: dup
+        13: putstatic     #59                 // Field AIR:Lnet/minecraft/item/Item;
+        16: goto          22
+        19: getstatic     #59                 // Field AIR:Lnet/minecraft/item/Item;
+        22: areturn
+
+  public static org.apache.logging.log4j.Logger getLogger();
+    Code:
+         0: getstatic     #75                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         3: ifnonnull     14
+         6: ldc           #76                 // String foamfix
+         8: invokestatic  #81                 // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+        11: putstatic     #75                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        14: getstatic     #75                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        17: areturn
+
+  public void serverStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    Code:
+         0: getstatic     #65                 // Field net/minecraft/init/Blocks.field_150350_a:Lnet/minecraft/block/Block;
+         3: invokestatic  #71                 // Method net/minecraft/item/Item.func_150898_a:(Lnet/minecraft/block/Block;)Lnet/minecraft/item/Item;
+         6: putstatic     #59                 // Field AIR:Lnet/minecraft/item/Item;
+         9: getstatic     #90                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        12: getfield      #95                 // Field pl/asie/foamfix/shared/FoamFixConfig.gbEnableWrapper:Z
+        15: ifeq          29
+        18: aload_1
+        19: new           #97                 // class pl/asie/foamfix/ghostbuster/CommandGhostBuster
+        22: dup
+        23: invokespecial #98                 // Method pl/asie/foamfix/ghostbuster/CommandGhostBuster."<init>":()V
+        26: invokevirtual #104                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        29: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    Code:
+         0: new           #110                // class pl/asie/foamfix/common/FoamFixHelper
+         3: dup
+         4: invokespecial #111                // Method pl/asie/foamfix/common/FoamFixHelper."<init>":()V
+         7: putstatic     #117                // Field pl/asie/foamfix/api/FoamFixAPI.HELPER:Lpl/asie/foamfix/api/IFoamFixHelper;
+        10: iconst_0
+        11: putstatic     #119                // Field stage:I
+        14: getstatic     #90                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        17: aload_1
+        18: invokevirtual #125                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSuggestedConfigurationFile:()Ljava/io/File;
+        21: iconst_0
+        22: invokevirtual #129                // Method pl/asie/foamfix/shared/FoamFixConfig.init:(Ljava/io/File;Z)V
+        25: getstatic     #135                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        28: getstatic     #137                // Field proxy:Lpl/asie/foamfix/ProxyCommon;
+        31: invokevirtual #143                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        34: getstatic     #137                // Field proxy:Lpl/asie/foamfix/ProxyCommon;
+        37: invokevirtual #147                // Method pl/asie/foamfix/ProxyCommon.preInit:()V
+        40: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    Code:
+         0: iconst_1
+         1: putstatic     #119                // Field stage:I
+         4: getstatic     #90                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+         7: getfield      #152                // Field pl/asie/foamfix/shared/FoamFixConfig.geDeduplicate:Z
+        10: ifeq          60
+        13: new           #154                // class pl/asie/foamfix/common/PropertyValueDeduplicator
+        16: dup
+        17: invokespecial #155                // Method pl/asie/foamfix/common/PropertyValueDeduplicator."<init>":()V
+        20: astore_2
+        21: aload_2
+        22: invokevirtual #158                // Method pl/asie/foamfix/common/PropertyValueDeduplicator.deduplicate:()V
+        25: invokestatic  #160                // Method getLogger:()Lorg/apache/logging/log4j/Logger;
+        28: new           #162                // class java/lang/StringBuilder
+        31: dup
+        32: invokespecial #163                // Method java/lang/StringBuilder."<init>":()V
+        35: ldc           #165                // String Deduplicated
+        37: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        40: aload_2
+        41: getfield      #172                // Field pl/asie/foamfix/common/PropertyValueDeduplicator.successfuls:I
+        44: invokevirtual #175                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+        47: ldc           #177                // String  property sets.
+        49: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        52: invokevirtual #181                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        55: invokeinterface #187,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        60: getstatic     #90                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        63: getfield      #95                 // Field pl/asie/foamfix/shared/FoamFixConfig.gbEnableWrapper:Z
+        66: ifeq          82
+        69: getstatic     #135                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        72: new           #189                // class pl/asie/foamfix/ghostbuster/GhostBusterEventHandler
+        75: dup
+        76: invokespecial #190                // Method pl/asie/foamfix/ghostbuster/GhostBusterEventHandler."<init>":()V
+        79: invokevirtual #143                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        82: getstatic     #90                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        85: getfield      #193                // Field pl/asie/foamfix/shared/FoamFixConfig.gbNotifyNonUnloadedWorlds:Z
+        88: ifeq          94
+        91: invokestatic  #197                // Method pl/asie/foamfix/common/WorldNuller.init:()V
+        94: getstatic     #135                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        97: getstatic     #137                // Field proxy:Lpl/asie/foamfix/ProxyCommon;
+       100: invokevirtual #143                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       103: getstatic     #137                // Field proxy:Lpl/asie/foamfix/ProxyCommon;
+       106: invokevirtual #198                // Method pl/asie/foamfix/ProxyCommon.init:()V
+       109: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    Code:
+         0: iconst_2
+         1: putstatic     #119                // Field stage:I
+         4: getstatic     #137                // Field proxy:Lpl/asie/foamfix/ProxyCommon;
+         7: invokevirtual #205                // Method pl/asie/foamfix/ProxyCommon.postInit:()V
+        10: getstatic     #90                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        13: getfield      #208                // Field pl/asie/foamfix/shared/FoamFixConfig.twDisableRedstoneLight:Z
+        16: ifeq          43
+        19: getstatic     #211                // Field net/minecraft/init/Blocks.field_150429_aA:Lnet/minecraft/block/Block;
+        22: fconst_0
+        23: invokevirtual #217                // Method net/minecraft/block/Block.func_149715_a:(F)Lnet/minecraft/block/Block;
+        26: pop
+        27: getstatic     #221                // Field net/minecraft/init/Blocks.field_150416_aS:Lnet/minecraft/block/BlockRedstoneRepeater;
+        30: fconst_0
+        31: invokevirtual #224                // Method net/minecraft/block/BlockRedstoneRepeater.func_149715_a:(F)Lnet/minecraft/block/Block;
+        34: pop
+        35: getstatic     #228                // Field net/minecraft/init/Blocks.field_150455_bV:Lnet/minecraft/block/BlockRedstoneComparator;
+        38: fconst_0
+        39: invokevirtual #231                // Method net/minecraft/block/BlockRedstoneComparator.func_149715_a:(F)Lnet/minecraft/block/Block;
+        42: pop
+        43: getstatic     #135                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        46: aload_0
+        47: invokevirtual #143                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        50: return
+
+  public void serverStopping(net.minecraftforge.fml.common.event.FMLServerStoppingEvent);
+    Code:
+         0: return
+
+  public void configChanged(net.minecraftforge.fml.client.event.ConfigChangedEvent$OnConfigChangedEvent);
+    Code:
+         0: ldc           #76                 // String foamfix
+         2: aload_1
+         3: invokevirtual #241                // Method net/minecraftforge/fml/client/event/ConfigChangedEvent$OnConfigChangedEvent.getModID:()Ljava/lang/String;
+         6: invokevirtual #247                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         9: ifeq          40
+        12: getstatic     #90                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        15: invokevirtual #250                // Method pl/asie/foamfix/shared/FoamFixConfig.reload:()V
+        18: getstatic     #90                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        21: getfield      #253                // Field pl/asie/foamfix/shared/FoamFixConfig.resourceDirty:Z
+        24: ifeq          40
+        27: getstatic     #137                // Field proxy:Lpl/asie/foamfix/ProxyCommon;
+        30: invokevirtual #256                // Method pl/asie/foamfix/ProxyCommon.refreshResources:()V
+        33: getstatic     #90                 // Field pl/asie/foamfix/shared/FoamFixShared.config:Lpl/asie/foamfix/shared/FoamFixConfig;
+        36: iconst_0
+        37: putfield      #253                // Field pl/asie/foamfix/shared/FoamFixConfig.resourceDirty:Z
+        40: return
+
+  static {};
+    Code:
+         0: new           #260                // class java/util/HashMap
+         3: dup
+         4: invokespecial #261                // Method java/util/HashMap."<init>":()V
+         7: putstatic     #263                // Field TILE_OVERRIDES:Ljava/util/Map;
+        10: iconst_0
+        11: putstatic     #265                // Field shouldFasterAnimation:Z
+        14: return
+}

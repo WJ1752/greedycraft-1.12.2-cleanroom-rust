@@ -1,0 +1,26 @@
+Compiled from "MixinTextureMap.java"
+public class github.kasuminova.stellarcore.mixin.minecraft.texturemap.MixinTextureMap {
+  private java.util.Map<java.lang.String, net.minecraft.client.renderer.texture.TextureAtlasSprite> field_110574_e;
+
+  private java.util.Map<java.lang.String, net.minecraft.client.renderer.texture.TextureAtlasSprite> field_94252_e;
+
+  public github.kasuminova.stellarcore.mixin.minecraft.texturemap.MixinTextureMap();
+    Code:
+         0: aload_0
+         1: invokespecial #19                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private void injectInit(java.lang.String, net.minecraft.client.renderer.texture.ITextureMapPopulator, boolean, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: aload_0
+         1: new           #33                 // class it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap
+         4: dup
+         5: invokespecial #34                 // Method it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap."<init>":()V
+         8: putfield      #36                 // Field field_94252_e:Ljava/util/Map;
+        11: aload_0
+        12: new           #38                 // class github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap
+        15: dup
+        16: invokespecial #39                 // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashMap."<init>":()V
+        19: putfield      #41                 // Field field_110574_e:Ljava/util/Map;
+        22: return
+}

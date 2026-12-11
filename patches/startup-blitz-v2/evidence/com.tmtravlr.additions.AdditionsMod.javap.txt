@@ -1,0 +1,208 @@
+Compiled from "AdditionsMod.java"
+public class com.tmtravlr.additions.AdditionsMod {
+  public static final java.lang.String MOD_ID;
+
+  public static final java.lang.String MOD_NAME;
+
+  public static final java.lang.String VERSION;
+
+  public static com.tmtravlr.additions.AdditionsMod instance;
+
+  public static com.tmtravlr.additions.CommonProxy proxy;
+
+  public static org.apache.logging.log4j.Logger logger;
+
+  public static net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper networkWrapper;
+
+  public com.tmtravlr.additions.AdditionsMod();
+    Code:
+         0: aload_0
+         1: invokespecial #62                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    Code:
+         0: aload_1
+         1: invokevirtual #72                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModLog:()Lorg/apache/logging/log4j/Logger;
+         4: putstatic     #74                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         7: getstatic     #80                 // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+        10: ldc           #39                 // String additions
+        12: invokevirtual #84                 // Method net/minecraftforge/fml/common/network/NetworkRegistry.newSimpleChannel:(Ljava/lang/String;)Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        15: putstatic     #86                 // Field networkWrapper:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        18: getstatic     #86                 // Field networkWrapper:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        21: ldc           #88                 // class com/tmtravlr/additions/network/PacketHandlerServer
+        23: ldc           #90                 // class com/tmtravlr/additions/network/CToSMessage
+        25: iconst_0
+        26: getstatic     #96                 // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+        29: invokevirtual #102                // Method net/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper.registerMessage:(Ljava/lang/Class;Ljava/lang/Class;ILnet/minecraftforge/fml/relauncher/Side;)V
+        32: getstatic     #86                 // Field networkWrapper:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        35: ldc           #104                // class com/tmtravlr/additions/network/PacketHandlerClient
+        37: ldc           #106                // class com/tmtravlr/additions/network/SToCMessage
+        39: iconst_1
+        40: getstatic     #109                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        43: invokevirtual #102                // Method net/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper.registerMessage:(Ljava/lang/Class;Ljava/lang/Class;ILnet/minecraftforge/fml/relauncher/Side;)V
+        46: aload_1
+        47: invokestatic  #114                // Method com/tmtravlr/additions/util/ProblemNotifier.initializeProblemFolder:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        50: aload_1
+        51: invokestatic  #119                // Method com/tmtravlr/additions/ConfigLoader.loadConfigFile:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        54: aload_1
+        55: invokevirtual #123                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+        58: getstatic     #109                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        61: if_acmpne     68
+        64: aload_1
+        65: invokestatic  #128                // Method com/tmtravlr/additions/ClientConfigLoader.loadInternalConfigFile:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        68: invokestatic  #133                // Method com/tmtravlr/additions/addon/blocks/materials/BlockMaterialManager.registerDefaultBlockMaterials:()V
+        71: invokestatic  #138                // Method com/tmtravlr/additions/addon/blocks/mapcolors/BlockMapColorManager.registerDefaultBlockMapColors:()V
+        74: invokestatic  #143                // Method com/tmtravlr/additions/addon/blocks/BlockAddedManager.registerDefaultBlocks:()V
+        77: invokestatic  #148                // Method com/tmtravlr/additions/addon/items/ItemAddedManager.registerDefaultItems:()V
+        80: invokestatic  #153                // Method com/tmtravlr/additions/addon/recipes/RecipeAddedManager.registerDefaultRecipes:()V
+        83: invokestatic  #158                // Method com/tmtravlr/additions/addon/loottables/LootTablePresetManager.registerDefaultLootTablePresets:()V
+        86: invokestatic  #163                // Method com/tmtravlr/additions/addon/effects/EffectManager.registerDefaultEffects:()V
+        89: invokestatic  #168                // Method com/tmtravlr/additions/addon/effects/cause/EffectCauseManager.registerDefaultEffectCauses:()V
+        92: invokestatic  #173                // Method com/tmtravlr/additions/type/AdditionTypeManager.registerDefaultAdditionTypes:()V
+        95: invokestatic  #178                // Method com/tmtravlr/additions/type/attribute/AttributeTypeManager.initVanillaAttributes:()V
+        98: invokestatic  #183                // Method com/tmtravlr/additions/SoundEventLoader.registerSoundEvents:()V
+       101: getstatic     #185                // Field proxy:Lcom/tmtravlr/additions/CommonProxy;
+       104: invokevirtual #190                // Method com/tmtravlr/additions/CommonProxy.registerGuiFactories:()V
+       107: invokestatic  #195                // Method com/tmtravlr/additions/addon/AddonLoader.loadAddons:()V
+       110: getstatic     #185                // Field proxy:Lcom/tmtravlr/additions/CommonProxy;
+       113: invokevirtual #198                // Method com/tmtravlr/additions/CommonProxy.refreshResources:()V
+       116: aload_1
+       117: invokestatic  #201                // Method com/tmtravlr/additions/addon/AddonLoader.loadAdditionsPreInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+       120: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    Code:
+         0: new           #207                // class net/minecraft/util/ResourceLocation
+         3: dup
+         4: ldc           #39                 // String additions
+         6: ldc           #209                // String projectile
+         8: invokespecial #212                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        11: ldc           #214                // class com/tmtravlr/additions/addon/entities/EntityAddedProjectile
+        13: ldc           #216                // String additions_projectile
+        15: iconst_0
+        16: aload_0
+        17: bipush        80
+        19: iconst_5
+        20: iconst_1
+        21: invokestatic  #222                // Method net/minecraftforge/fml/common/registry/EntityRegistry.registerModEntity:(Lnet/minecraft/util/ResourceLocation;Ljava/lang/Class;Ljava/lang/String;ILjava/lang/Object;IIZ)V
+        24: getstatic     #185                // Field proxy:Lcom/tmtravlr/additions/CommonProxy;
+        27: invokevirtual #225                // Method com/tmtravlr/additions/CommonProxy.registerEntityRenderers:()V
+        30: getstatic     #229                // Field com/tmtravlr/additions/addon/recipes/IngredientOreNBT.TYPE:Lnet/minecraft/util/ResourceLocation;
+        33: invokedynamic #246,  0            // InvokeDynamic #0:parse:()Lnet/minecraftforge/common/crafting/IIngredientFactory;
+        38: invokestatic  #252                // Method net/minecraftforge/common/crafting/CraftingHelper.register:(Lnet/minecraft/util/ResourceLocation;Lnet/minecraftforge/common/crafting/IIngredientFactory;)V
+        41: aload_1
+        42: invokestatic  #255                // Method com/tmtravlr/additions/addon/AddonLoader.loadAdditionsInit:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+        45: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    Code:
+         0: aload_1
+         1: invokestatic  #261                // Method com/tmtravlr/additions/addon/AddonLoader.loadAdditionsPostInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         4: return
+
+  public void serverStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    Code:
+         0: aload_1
+         1: invokestatic  #267                // Method com/tmtravlr/additions/addon/AddonLoader.loadAdditionsServerStarting:(Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+         4: aload_1
+         5: new           #269                // class com/tmtravlr/additions/commands/CommandAdditionsDamage
+         8: dup
+         9: invokespecial #270                // Method com/tmtravlr/additions/commands/CommandAdditionsDamage."<init>":()V
+        12: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        15: aload_1
+        16: new           #278                // class com/tmtravlr/additions/commands/CommandAdditionsDamageItem
+        19: dup
+        20: invokespecial #279                // Method com/tmtravlr/additions/commands/CommandAdditionsDamageItem."<init>":()V
+        23: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        26: aload_1
+        27: new           #281                // class com/tmtravlr/additions/commands/CommandAdditionsThrow
+        30: dup
+        31: invokespecial #282                // Method com/tmtravlr/additions/commands/CommandAdditionsThrow."<init>":()V
+        34: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        37: aload_1
+        38: new           #284                // class com/tmtravlr/additions/commands/CommandAdditionsMove
+        41: dup
+        42: invokespecial #285                // Method com/tmtravlr/additions/commands/CommandAdditionsMove."<init>":()V
+        45: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        48: aload_1
+        49: new           #287                // class com/tmtravlr/additions/commands/CommandAdditionsExplode
+        52: dup
+        53: invokespecial #288                // Method com/tmtravlr/additions/commands/CommandAdditionsExplode."<init>":()V
+        56: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        59: aload_1
+        60: new           #290                // class com/tmtravlr/additions/commands/CommandAdditionsMount
+        63: dup
+        64: invokespecial #291                // Method com/tmtravlr/additions/commands/CommandAdditionsMount."<init>":()V
+        67: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        70: aload_1
+        71: new           #293                // class com/tmtravlr/additions/commands/CommandAdditionsDismount
+        74: dup
+        75: invokespecial #294                // Method com/tmtravlr/additions/commands/CommandAdditionsDismount."<init>":()V
+        78: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        81: aload_1
+        82: new           #296                // class com/tmtravlr/additions/commands/CommandAdditionsEjectPassengers
+        85: dup
+        86: invokespecial #297                // Method com/tmtravlr/additions/commands/CommandAdditionsEjectPassengers."<init>":()V
+        89: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        92: aload_1
+        93: new           #299                // class com/tmtravlr/additions/commands/CommandAdditionsLoot
+        96: dup
+        97: invokespecial #300                // Method com/tmtravlr/additions/commands/CommandAdditionsLoot."<init>":()V
+       100: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+       103: aload_1
+       104: new           #302                // class com/tmtravlr/additions/commands/CommandAdditionsStructure
+       107: dup
+       108: invokespecial #303                // Method com/tmtravlr/additions/commands/CommandAdditionsStructure."<init>":()V
+       111: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+       114: aload_1
+       115: new           #305                // class com/tmtravlr/additions/commands/CommandAdditionsEntityData
+       118: dup
+       119: invokespecial #306                // Method com/tmtravlr/additions/commands/CommandAdditionsEntityData."<init>":()V
+       122: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+       125: aload_1
+       126: new           #308                // class com/tmtravlr/additions/commands/CommandAdditionsCondition
+       129: dup
+       130: invokespecial #309                // Method com/tmtravlr/additions/commands/CommandAdditionsCondition."<init>":()V
+       133: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+       136: aload_1
+       137: new           #311                // class com/tmtravlr/additions/commands/CommandAdditionsGrow
+       140: dup
+       141: invokespecial #312                // Method com/tmtravlr/additions/commands/CommandAdditionsGrow."<init>":()V
+       144: invokevirtual #276                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+       147: getstatic     #316                // Field com/tmtravlr/additions/ConfigLoader.replaceManagers:Lnet/minecraftforge/common/config/Property;
+       150: iconst_1
+       151: invokevirtual #322                // Method net/minecraftforge/common/config/Property.getBoolean:(Z)Z
+       154: ifeq          185
+       157: aload_1
+       158: invokevirtual #326                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+       161: invokestatic  #332                // Method com/tmtravlr/additions/addon/functions/AddonFunctionManager.replaceFunctionManager:(Lnet/minecraft/server/MinecraftServer;)V
+       164: aload_1
+       165: invokevirtual #326                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+       168: invokestatic  #337                // Method com/tmtravlr/additions/addon/advancements/AddonAdvancementManager.replaceAdvancementManager:(Lnet/minecraft/server/MinecraftServer;)V
+       171: aload_1
+       172: invokevirtual #326                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+       175: invokestatic  #342                // Method com/tmtravlr/additions/addon/structures/AddonStructureManager.replaceStructureManager:(Lnet/minecraft/server/MinecraftServer;)V
+       178: aload_1
+       179: invokevirtual #326                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+       182: invokestatic  #347                // Method com/tmtravlr/additions/addon/loottables/AddonLootTableManager.replaceLootTableManager:(Lnet/minecraft/server/MinecraftServer;)V
+       185: return
+
+  public void serverStopped(net.minecraftforge.fml.common.event.FMLServerStoppedEvent);
+    Code:
+         0: getstatic     #316                // Field com/tmtravlr/additions/ConfigLoader.replaceManagers:Lnet/minecraftforge/common/config/Property;
+         3: iconst_1
+         4: invokevirtual #322                // Method net/minecraftforge/common/config/Property.getBoolean:(Z)Z
+         7: ifeq          22
+        10: invokestatic  #353                // Method com/tmtravlr/additions/addon/functions/AddonFunctionManager.deleteFunctionManager:()V
+        13: invokestatic  #356                // Method com/tmtravlr/additions/addon/advancements/AddonAdvancementManager.deleteAdvancementManager:()V
+        16: invokestatic  #359                // Method com/tmtravlr/additions/addon/structures/AddonStructureManager.deleteStructureManager:()V
+        19: invokestatic  #362                // Method com/tmtravlr/additions/addon/loottables/AddonLootTableManager.deleteLootTableManger:()V
+        22: return
+
+  private static net.minecraft.item.crafting.Ingredient lambda$init$0(net.minecraftforge.common.crafting.JsonContext, com.google.gson.JsonObject);
+    Code:
+         0: aload_1
+         1: invokestatic  #367                // Method com/tmtravlr/additions/addon/recipes/IngredientOreNBT$Serializer.deserialize:(Lcom/google/gson/JsonObject;)Lcom/tmtravlr/additions/addon/recipes/IngredientOreNBT;
+         4: areturn
+}

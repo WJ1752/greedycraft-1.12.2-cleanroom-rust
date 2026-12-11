@@ -1,0 +1,197 @@
+Compiled from "NSSItem.java"
+public class moze_intel.projecte.emc.json.NSSItem implements moze_intel.projecte.emc.json.NormalizedSimpleStack {
+  static final java.util.Set<java.lang.String> seenIds;
+
+  public final java.lang.String itemName;
+
+  public final int damage;
+
+  moze_intel.projecte.emc.json.NSSItem(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: invokespecial #19                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #21                 // Field itemName:Ljava/lang/String;
+       9: aload_0
+      10: iload_2
+      11: putfield      #23                 // Field damage:I
+      14: return
+
+  public static moze_intel.projecte.emc.json.NormalizedSimpleStack create(net.minecraft.block.Block);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: invokestatic  #30                 // Method create:(Lnet/minecraft/block/Block;I)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+       5: areturn
+
+  public static moze_intel.projecte.emc.json.NormalizedSimpleStack create(net.minecraft.block.Block, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #38                 // Method net/minecraft/block/Block.getRegistryName:()Lnet/minecraft/util/ResourceLocation;
+       4: iload_1
+       5: invokestatic  #41                 // Method create:(Lnet/minecraft/util/ResourceLocation;I)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+       8: areturn
+
+  public static moze_intel.projecte.emc.json.NormalizedSimpleStack create(net.minecraft.item.ItemStack);
+    Code:
+       0: aload_0
+       1: invokevirtual #49                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+       4: ifeq          9
+       7: aconst_null
+       8: areturn
+       9: aload_0
+      10: invokevirtual #53                 // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+      13: aload_0
+      14: invokevirtual #57                 // Method net/minecraft/item/ItemStack.func_77952_i:()I
+      17: invokestatic  #60                 // Method create:(Lnet/minecraft/item/Item;I)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+      20: areturn
+
+  public static moze_intel.projecte.emc.json.NormalizedSimpleStack create(net.minecraft.item.Item);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: invokestatic  #60                 // Method create:(Lnet/minecraft/item/Item;I)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+       5: areturn
+
+  private static moze_intel.projecte.emc.json.NormalizedSimpleStack create(net.minecraft.item.Item, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #68                 // Method net/minecraft/item/Item.getRegistryName:()Lnet/minecraft/util/ResourceLocation;
+       4: iload_1
+       5: invokestatic  #41                 // Method create:(Lnet/minecraft/util/ResourceLocation;I)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+       8: areturn
+
+  private static moze_intel.projecte.emc.json.NormalizedSimpleStack create(net.minecraft.util.ResourceLocation, int);
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: aload_0
+       7: invokevirtual #74                 // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+      10: iload_1
+      11: invokestatic  #77                 // Method create:(Ljava/lang/String;I)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+      14: areturn
+
+  public static moze_intel.projecte.emc.json.NormalizedSimpleStack create(java.lang.String, int);
+    Code:
+       0: new           #2                  // class moze_intel/projecte/emc/json/NSSItem
+       3: dup
+       4: aload_0
+       5: iload_1
+       6: invokespecial #83                 // Method "<init>":(Ljava/lang/String;I)V
+       9: astore_2
+      10: goto          30
+      13: astore_3
+      14: getstatic     #89                 // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+      17: ldc           #91                 // String Could not create NSSItem: {}
+      19: aload_3
+      20: invokevirtual #94                 // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+      23: invokeinterface #100,  3          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;Ljava/lang/Object;)V
+      28: aconst_null
+      29: areturn
+      30: getstatic     #102                // Field seenIds:Ljava/util/Set;
+      33: aload_0
+      34: invokeinterface #108,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      39: pop
+      40: aload_2
+      41: areturn
+    Exception table:
+       from    to  target type
+           0    10    13   Class java/lang/Exception
+
+  public int hashCode();
+    Code:
+       0: aload_0
+       1: getfield      #21                 // Field itemName:Ljava/lang/String;
+       4: invokevirtual #116                // Method java/lang/String.hashCode:()I
+       7: aload_0
+       8: getfield      #23                 // Field damage:I
+      11: ixor
+      12: ireturn
+
+  public boolean equals(java.lang.Object);
+    Code:
+       0: aload_1
+       1: instanceof    #2                  // class moze_intel/projecte/emc/json/NSSItem
+       4: ifeq          43
+       7: aload_1
+       8: checkcast     #2                  // class moze_intel/projecte/emc/json/NSSItem
+      11: astore_2
+      12: aload_0
+      13: getfield      #21                 // Field itemName:Ljava/lang/String;
+      16: aload_2
+      17: getfield      #21                 // Field itemName:Ljava/lang/String;
+      20: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      23: ifeq          41
+      26: aload_0
+      27: getfield      #23                 // Field damage:I
+      30: aload_2
+      31: getfield      #23                 // Field damage:I
+      34: if_icmpne     41
+      37: iconst_1
+      38: goto          42
+      41: iconst_0
+      42: ireturn
+      43: iconst_0
+      44: ireturn
+
+  public java.lang.String json();
+    Code:
+       0: ldc           #125                // String %s|%s
+       2: iconst_2
+       3: anewarray     #4                  // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: getfield      #21                 // Field itemName:Ljava/lang/String;
+      12: aastore
+      13: dup
+      14: iconst_1
+      15: aload_0
+      16: getfield      #23                 // Field damage:I
+      19: sipush        32767
+      22: if_icmpne     30
+      25: ldc           #127                // String *
+      27: goto          37
+      30: aload_0
+      31: getfield      #23                 // Field damage:I
+      34: invokestatic  #135                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      37: aastore
+      38: invokestatic  #139                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      41: areturn
+
+  public java.lang.String toString();
+    Code:
+       0: ldc           #141                // String %s:%s
+       2: iconst_2
+       3: anewarray     #4                  // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: getfield      #21                 // Field itemName:Ljava/lang/String;
+      12: aastore
+      13: dup
+      14: iconst_1
+      15: aload_0
+      16: getfield      #23                 // Field damage:I
+      19: sipush        32767
+      22: if_icmpne     30
+      25: ldc           #127                // String *
+      27: goto          37
+      30: aload_0
+      31: getfield      #23                 // Field damage:I
+      34: invokestatic  #135                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      37: aastore
+      38: invokestatic  #139                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      41: areturn
+
+  static {};
+    Code:
+       0: new           #144                // class java/util/HashSet
+       3: dup
+       4: invokespecial #145                // Method java/util/HashSet."<init>":()V
+       7: putstatic     #102                // Field seenIds:Ljava/util/Set;
+      10: return
+}

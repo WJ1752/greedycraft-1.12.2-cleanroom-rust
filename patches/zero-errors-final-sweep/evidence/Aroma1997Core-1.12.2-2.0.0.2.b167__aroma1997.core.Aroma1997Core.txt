@@ -1,0 +1,133 @@
+Compiled from "Aroma1997Core.java"
+public class aroma1997.core.Aroma1997Core {
+  public static aroma1997.core.Aroma1997Core instance;
+    descriptor: Laroma1997/core/Aroma1997Core;
+
+  public static aroma1997.core.CommonProxy proxy;
+    descriptor: Laroma1997/core/CommonProxy;
+
+  public aroma1997.core.Aroma1997Core();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #36                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: new           #42                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #45                 // String Loading Aroma1997Core version
+         9: invokevirtual #49                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: getstatic     #55                 // Field aroma1997/core/Reference.VERSION:Ljava/lang/String;
+        15: invokevirtual #49                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        18: ldc           #57                 // String  for MC
+        20: invokevirtual #49                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        23: getstatic     #60                 // Field aroma1997/core/Reference.MCVERSION:Ljava/lang/String;
+        26: invokevirtual #49                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        29: invokevirtual #64                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        32: invokestatic  #70                 // Method aroma1997/core/log/LogHelperPre.debugLog:(Ljava/lang/String;)V
+        35: invokestatic  #75                 // Method aroma1997/core/config/Config.init:()V
+        38: invokestatic  #81                 // Method aroma1997/core/network/NetworkHelper.getCorePacketHandler:()Laroma1997/core/network/PacketHandler;
+        41: pop
+        42: ldc           #83                 // class aroma1997/core/util/AromaRegistry
+        44: invokestatic  #89                 // Method aroma1997/core/util/Util.forceLoadClass:(Ljava/lang/Class;)V
+        47: getstatic     #91                 // Field proxy:Laroma1997/core/CommonProxy;
+        50: invokevirtual #96                 // Method aroma1997/core/CommonProxy.registerRenderers:()V
+        53: getstatic     #102                // Field org/apache/logging/log4j/Level.INFO:Lorg/apache/logging/log4j/Level;
+        56: ldc           #104                // String Finished Pre-initialization.
+        58: invokestatic  #108                // Method aroma1997/core/log/LogHelperPre.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        61: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #91                 // Field proxy:Laroma1997/core/CommonProxy;
+         3: invokevirtual #112                // Method aroma1997/core/CommonProxy.init:()V
+         6: getstatic     #118                // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+         9: aload_0
+        10: getstatic     #91                 // Field proxy:Laroma1997/core/CommonProxy;
+        13: invokevirtual #122                // Method net/minecraftforge/fml/common/network/NetworkRegistry.registerGuiHandler:(Ljava/lang/Object;Lnet/minecraftforge/fml/common/network/IGuiHandler;)V
+        16: invokestatic  #81                 // Method aroma1997/core/network/NetworkHelper.getCorePacketHandler:()Laroma1997/core/network/PacketHandler;
+        19: ldc           #124                // class aroma1997/core/network/packets/CapePacket
+        21: ldc           #124                // class aroma1997/core/network/packets/CapePacket
+        23: iconst_0
+        24: getstatic     #130                // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        27: invokevirtual #136                // Method aroma1997/core/network/PacketHandler.registerMessage:(Ljava/lang/Class;Ljava/lang/Class;ILnet/minecraftforge/fml/relauncher/Side;)V
+        30: invokestatic  #81                 // Method aroma1997/core/network/NetworkHelper.getCorePacketHandler:()Laroma1997/core/network/PacketHandler;
+        33: ldc           #138                // class aroma1997/core/network/packets/PacketTeUpdate
+        35: ldc           #138                // class aroma1997/core/network/packets/PacketTeUpdate
+        37: iconst_1
+        38: aconst_null
+        39: invokevirtual #136                // Method aroma1997/core/network/PacketHandler.registerMessage:(Ljava/lang/Class;Ljava/lang/Class;ILnet/minecraftforge/fml/relauncher/Side;)V
+        42: invokestatic  #81                 // Method aroma1997/core/network/NetworkHelper.getCorePacketHandler:()Laroma1997/core/network/PacketHandler;
+        45: ldc           #140                // class aroma1997/core/network/packets/PacketContainerUpdate
+        47: ldc           #140                // class aroma1997/core/network/packets/PacketContainerUpdate
+        49: iconst_2
+        50: aconst_null
+        51: invokevirtual #136                // Method aroma1997/core/network/PacketHandler.registerMessage:(Ljava/lang/Class;Ljava/lang/Class;ILnet/minecraftforge/fml/relauncher/Side;)V
+        54: invokestatic  #145                // Method aroma1997/core/recipes/RecipeUtil.registerRecipeFactories:()V
+        57: getstatic     #150                // Field aroma1997/core/util/registry/AromaAutoRegistry.INSTANCE:Laroma1997/core/util/registry/AromaAutoRegistry;
+        60: invokevirtual #151                // Method aroma1997/core/util/registry/AromaAutoRegistry.init:()V
+        63: getstatic     #102                // Field org/apache/logging/log4j/Level.INFO:Lorg/apache/logging/log4j/Level;
+        66: ldc           #153                // String Finished Initialization.
+        68: invokestatic  #108                // Method aroma1997/core/log/LogHelperPre.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        71: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: ldc           #158                // class aroma1997/core/coremod/MCPNames
+         2: invokestatic  #89                 // Method aroma1997/core/util/Util.forceLoadClass:(Ljava/lang/Class;)V
+         5: ldc           #160                // class aroma1997/core/util/registry/TickRegistry
+         7: invokestatic  #89                 // Method aroma1997/core/util/Util.forceLoadClass:(Ljava/lang/Class;)V
+        10: return
+
+  public void serverStartup(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: new           #165                // class java/io/File
+         3: dup
+         4: invokestatic  #169                // Method aroma1997/core/util/Util.getWorldFolder:()Ljava/io/File;
+         7: ldc           #171                // String aroma1997
+         9: invokespecial #174                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        12: astore_2
+        13: aload_2
+        14: invokevirtual #178                // Method java/io/File.exists:()Z
+        17: ifne          25
+        20: aload_2
+        21: invokevirtual #181                // Method java/io/File.mkdir:()Z
+        24: pop
+        25: aload_1
+        26: new           #183                // class aroma1997/core/command/SleepingCommand
+        29: dup
+        30: aload_1
+        31: invokevirtual #189                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+        34: invokespecial #192                // Method aroma1997/core/command/SleepingCommand."<init>":(Lnet/minecraft/server/MinecraftServer;)V
+        37: invokevirtual #196                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        40: aload_1
+        41: new           #198                // class aroma1997/core/command/AromaCommand
+        44: dup
+        45: invokespecial #199                // Method aroma1997/core/command/AromaCommand."<init>":()V
+        48: invokevirtual #196                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        51: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #207                // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+         3: ldc           #209                // String Invalid fingerprint detected! The version of the mod is most likely modified and an inofficial release.
+         5: invokestatic  #212                // Method aroma1997/core/log/LogHelper.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+         8: getstatic     #207                // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+        11: ldc           #214                // String Use with caution.
+        13: invokestatic  #212                // Method aroma1997/core/log/LogHelper.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        16: return
+
+  public boolean checkModLists(java.util.Map<java.lang.String, java.lang.String>, net.minecraftforge.fml.relauncher.Side);
+    descriptor: (Ljava/util/Map;Lnet/minecraftforge/fml/relauncher/Side;)Z
+    Code:
+         0: iconst_1
+         1: ireturn
+}

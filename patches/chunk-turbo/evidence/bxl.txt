@@ -1,0 +1,255 @@
+Compiled from "SourceFile"
+public class bxl implements java.lang.Comparable<bxl> {
+  private final bxr a;
+    descriptor: Lbxr;
+
+  private final java.util.concurrent.locks.ReentrantLock b;
+    descriptor: Ljava/util/concurrent/locks/ReentrantLock;
+
+  private final java.util.List<java.lang.Runnable> c;
+    descriptor: Ljava/util/List;
+
+  private final bxl$b d;
+    descriptor: Lbxl$b;
+
+  private final double e;
+    descriptor: D
+
+  private bum f;
+    descriptor: Lbum;
+
+  private bxo g;
+    descriptor: Lbxo;
+
+  private bxl$a h;
+    descriptor: Lbxl$a;
+
+  private boolean i;
+    descriptor: Z
+
+  public bxl(bxr, bxl$b, double);
+    descriptor: (Lbxr;Lbxl$b;D)V
+    Code:
+         0: aload_0
+         1: invokespecial #36                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #38                 // class java/util/concurrent/locks/ReentrantLock
+         8: dup
+         9: invokespecial #39                 // Method java/util/concurrent/locks/ReentrantLock."<init>":()V
+        12: putfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+        15: aload_0
+        16: invokestatic  #47                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+        19: putfield      #49                 // Field c:Ljava/util/List;
+        22: aload_0
+        23: getstatic     #51                 // Field bxl$a.a:Lbxl$a;
+        26: putfield      #53                 // Field h:Lbxl$a;
+        29: aload_0
+        30: aload_1
+        31: putfield      #55                 // Field a:Lbxr;
+        34: aload_0
+        35: aload_2
+        36: putfield      #57                 // Field d:Lbxl$b;
+        39: aload_0
+        40: dload_3
+        41: putfield      #59                 // Field e:D
+        44: return
+
+  public bxl$a a();
+    descriptor: ()Lbxl$a;
+    Code:
+         0: aload_0
+         1: getfield      #53                 // Field h:Lbxl$a;
+         4: areturn
+
+  public bxr b();
+    descriptor: ()Lbxr;
+    Code:
+         0: aload_0
+         1: getfield      #55                 // Field a:Lbxr;
+         4: areturn
+
+  public bxo c();
+    descriptor: ()Lbxo;
+    Code:
+         0: aload_0
+         1: getfield      #67                 // Field g:Lbxo;
+         4: areturn
+
+  public void a(bxo);
+    descriptor: (Lbxo;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #67                 // Field g:Lbxo;
+         5: return
+
+  public bum d();
+    descriptor: ()Lbum;
+    Code:
+         0: aload_0
+         1: getfield      #71                 // Field f:Lbum;
+         4: areturn
+
+  public void a(bum);
+    descriptor: (Lbum;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #71                 // Field f:Lbum;
+         5: return
+
+  public void a(bxl$a);
+    descriptor: (Lbxl$a;)V
+    Code:
+         0: aload_0
+         1: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+         4: invokevirtual #76                 // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+         7: aload_0
+         8: aload_1
+         9: putfield      #53                 // Field h:Lbxl$a;
+        12: aload_0
+        13: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+        16: invokevirtual #79                 // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+        19: goto          32
+        22: astore_2
+        23: aload_0
+        24: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+        27: invokevirtual #79                 // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+        30: aload_2
+        31: athrow
+        32: return
+      Exception table:
+         from    to  target type
+             7    12    22   any
+
+  public void e();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+         4: invokevirtual #76                 // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+         7: aload_0
+         8: getfield      #57                 // Field d:Lbxl$b;
+        11: getstatic     #83                 // Field bxl$b.a:Lbxl$b;
+        14: if_acmpne     35
+        17: aload_0
+        18: getfield      #53                 // Field h:Lbxl$a;
+        21: getstatic     #85                 // Field bxl$a.d:Lbxl$a;
+        24: if_acmpeq     35
+        27: aload_0
+        28: getfield      #55                 // Field a:Lbxr;
+        31: iconst_0
+        32: invokevirtual #90                 // Method bxr.a:(Z)V
+        35: aload_0
+        36: iconst_1
+        37: putfield      #92                 // Field i:Z
+        40: aload_0
+        41: getstatic     #85                 // Field bxl$a.d:Lbxl$a;
+        44: putfield      #53                 // Field h:Lbxl$a;
+        47: aload_0
+        48: getfield      #49                 // Field c:Ljava/util/List;
+        51: invokeinterface #98,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        56: astore_1
+        57: aload_1
+        58: invokeinterface #104,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        63: ifeq          85
+        66: aload_1
+        67: invokeinterface #108,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        72: checkcast     #110                // class java/lang/Runnable
+        75: astore_2
+        76: aload_2
+        77: invokeinterface #113,  1          // InterfaceMethod java/lang/Runnable.run:()V
+        82: goto          57
+        85: aload_0
+        86: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+        89: invokevirtual #79                 // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+        92: goto          105
+        95: astore_3
+        96: aload_0
+        97: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+       100: invokevirtual #79                 // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+       103: aload_3
+       104: athrow
+       105: return
+      Exception table:
+         from    to  target type
+             7    85    95   any
+
+  public void a(java.lang.Runnable);
+    descriptor: (Ljava/lang/Runnable;)V
+    Code:
+         0: aload_0
+         1: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+         4: invokevirtual #76                 // Method java/util/concurrent/locks/ReentrantLock.lock:()V
+         7: aload_0
+         8: getfield      #49                 // Field c:Ljava/util/List;
+        11: aload_1
+        12: invokeinterface #119,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        17: pop
+        18: aload_0
+        19: getfield      #92                 // Field i:Z
+        22: ifeq          31
+        25: aload_1
+        26: invokeinterface #113,  1          // InterfaceMethod java/lang/Runnable.run:()V
+        31: aload_0
+        32: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+        35: invokevirtual #79                 // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+        38: goto          51
+        41: astore_2
+        42: aload_0
+        43: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+        46: invokevirtual #79                 // Method java/util/concurrent/locks/ReentrantLock.unlock:()V
+        49: aload_2
+        50: athrow
+        51: return
+      Exception table:
+         from    to  target type
+             7    31    41   any
+
+  public java.util.concurrent.locks.ReentrantLock f();
+    descriptor: ()Ljava/util/concurrent/locks/ReentrantLock;
+    Code:
+         0: aload_0
+         1: getfield      #41                 // Field b:Ljava/util/concurrent/locks/ReentrantLock;
+         4: areturn
+
+  public bxl$b g();
+    descriptor: ()Lbxl$b;
+    Code:
+         0: aload_0
+         1: getfield      #57                 // Field d:Lbxl$b;
+         4: areturn
+
+  public boolean h();
+    descriptor: ()Z
+    Code:
+         0: aload_0
+         1: getfield      #92                 // Field i:Z
+         4: ireturn
+
+  public int a(bxl);
+    descriptor: (Lbxl;)I
+    Code:
+         0: aload_0
+         1: getfield      #59                 // Field e:D
+         4: aload_1
+         5: getfield      #59                 // Field e:D
+         8: invokestatic  #128                // Method com/google/common/primitives/Doubles.compare:(DD)I
+        11: ireturn
+
+  public double i();
+    descriptor: ()D
+    Code:
+         0: aload_0
+         1: getfield      #59                 // Field e:D
+         4: dreturn
+
+  public int compareTo(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)I
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #2                  // class bxl
+         5: invokevirtual #133                // Method a:(Lbxl;)I
+         8: ireturn
+}

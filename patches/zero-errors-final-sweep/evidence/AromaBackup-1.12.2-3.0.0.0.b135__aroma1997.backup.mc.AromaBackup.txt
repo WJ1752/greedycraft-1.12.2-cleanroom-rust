@@ -1,0 +1,405 @@
+Compiled from "AromaBackup.java"
+public class aroma1997.backup.mc.AromaBackup implements net.minecraft.command.ICommandSender {
+  public org.apache.logging.log4j.Logger logger;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  private java.util.Timer timer;
+    descriptor: Ljava/util/Timer;
+
+  private net.minecraftforge.fml.common.ModMetadata metadata;
+    descriptor: Lnet/minecraftforge/fml/common/ModMetadata;
+
+  public static aroma1997.backup.mc.AromaBackup instance;
+    descriptor: Laroma1997/backup/mc/AromaBackup;
+
+  private static final java.util.Collection<java.lang.String> overridenCommands;
+    descriptor: Ljava/util/Collection;
+
+  public aroma1997.backup.mc.AromaBackup();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #62                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: ldc           #63                 // String AromaBackup
+         7: invokestatic  #69                 // Method aroma1997/core/log/LogHelper.genNewLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+        10: putfield      #71                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        13: return
+
+  public void construct(net.minecraftforge.fml.common.event.FMLConstructionEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLConstructionEvent;)V
+    Code:
+         0: invokedynamic #96,  0             // InvokeDynamic #0:apply:()Ljava/util/function/BiFunction;
+         5: putstatic     #102                // Field aroma1997/backup/common/plugin/PluginLoader.getClassLoader:Ljava/util/function/BiFunction;
+         8: new           #104                // class aroma1997/backup/mc/MinecraftEnv
+        11: dup
+        12: invokespecial #105                // Method aroma1997/backup/mc/MinecraftEnv."<init>":()V
+        15: pop
+        16: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #115                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModMetadata:()Lnet/minecraftforge/fml/common/ModMetadata;
+         5: putfield      #117                // Field metadata:Lnet/minecraftforge/fml/common/ModMetadata;
+         8: invokestatic  #122                // Method aroma1997/backup/common/BackupStateHelper.setup:()V
+        11: invokestatic  #125                // Method aroma1997/backup/common/BackupStateHelper.loadPlugins:()V
+        14: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: invokestatic  #131                // Method aroma1997/backup/common/BackupStateHelper.postLoadPlugins:()V
+         3: getstatic     #137                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         6: ldc           #139                // class aroma1997/backup/mc/EventListener
+         8: invokevirtual #145                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        11: getstatic     #150                // Field aroma1997/backup/mc/Config.instance:Laroma1997/backup/mc/Config;
+        14: invokevirtual #153                // Method aroma1997/backup/mc/Config.reload:()V
+        17: return
+
+  public void loadComplete(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+    Code:
+         0: new           #158                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+         7: aload_0
+         8: getfield      #117                // Field metadata:Lnet/minecraftforge/fml/common/ModMetadata;
+        11: dup_x1
+        12: getfield      #165                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+        15: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        18: ldc           #171                // String \n
+        20: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        23: invokestatic  #175                // Method aroma1997/backup/common/plugin/PluginLoader.getPlugins:()Ljava/util/Collection;
+        26: invokeinterface #181,  1          // InterfaceMethod java/util/Collection.size:()I
+        31: invokevirtual #184                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+        34: ldc           #186                // String  loaded Plugins:\n
+        36: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        39: invokevirtual #190                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        42: putfield      #165                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+        45: iconst_0
+        46: istore_2
+        47: invokestatic  #175                // Method aroma1997/backup/common/plugin/PluginLoader.getPlugins:()Ljava/util/Collection;
+        50: invokeinterface #194,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        55: astore_3
+        56: aload_3
+        57: invokeinterface #200,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        62: ifeq          146
+        65: aload_3
+        66: invokeinterface #204,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        71: checkcast     #206                // class aroma1997/backup/common/plugin/BackupPlugin
+        74: astore        4
+        76: iload_2
+        77: ifeq          109
+        80: new           #158                // class java/lang/StringBuilder
+        83: dup
+        84: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+        87: aload_0
+        88: getfield      #117                // Field metadata:Lnet/minecraftforge/fml/common/ModMetadata;
+        91: dup_x1
+        92: getfield      #165                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+        95: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        98: ldc           #208                // String ,
+       100: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       103: invokevirtual #190                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       106: putfield      #165                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+       109: new           #158                // class java/lang/StringBuilder
+       112: dup
+       113: invokespecial #159                // Method java/lang/StringBuilder."<init>":()V
+       116: aload_0
+       117: getfield      #117                // Field metadata:Lnet/minecraftforge/fml/common/ModMetadata;
+       120: dup_x1
+       121: getfield      #165                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+       124: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       127: aload         4
+       129: invokevirtual #211                // Method aroma1997/backup/common/plugin/BackupPlugin.getName:()Ljava/lang/String;
+       132: invokevirtual #169                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       135: invokevirtual #190                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       138: putfield      #165                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+       141: iconst_1
+       142: istore_2
+       143: goto          56
+       146: return
+
+  public void serverStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #224                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+         4: invokevirtual #230                // Method net/minecraft/server/MinecraftServer.func_71187_D:()Lnet/minecraft/command/ICommandManager;
+         7: checkcast     #232                // class net/minecraft/command/CommandHandler
+        10: astore_2
+        11: new           #234                // class aroma1997/backup/mc/CommandBackup
+        14: dup
+        15: invokespecial #235                // Method aroma1997/backup/mc/CommandBackup."<init>":()V
+        18: astore_3
+        19: aload_2
+        20: aload_3
+        21: invokevirtual #239                // Method net/minecraft/command/CommandHandler.func_71560_a:(Lnet/minecraft/command/ICommand;)Lnet/minecraft/command/ICommand;
+        24: pop
+        25: getstatic     #243                // Field aroma1997/core/util/registry/TickRegistry.SERVER:Laroma1997/core/util/registry/TickRegistry$TickRegistrySingle;
+        28: aload_2
+        29: aload_3
+        30: invokedynamic #253,  0            // InvokeDynamic #1:run:(Lnet/minecraft/command/CommandHandler;Lnet/minecraft/command/ICommand;)Ljava/lang/Runnable;
+        35: invokevirtual #257                // Method aroma1997/core/util/registry/TickRegistry$TickRegistrySingle.addSingleCallback:(Ljava/lang/Runnable;)V
+        38: return
+
+  public void serverStarted(net.minecraftforge.fml.common.event.FMLServerStartedEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartedEvent;)V
+    Code:
+         0: aload_0
+         1: getstatic     #150                // Field aroma1997/backup/mc/Config.instance:Laroma1997/backup/mc/Config;
+         4: getfield      #268                // Field aroma1997/backup/mc/Config.delay:J
+         7: invokevirtual #272                // Method setupTimerDelay:(J)V
+        10: getstatic     #150                // Field aroma1997/backup/mc/Config.instance:Laroma1997/backup/mc/Config;
+        13: getfield      #275                // Field aroma1997/backup/mc/Config.onStartup:Z
+        16: ifeq          26
+        19: getstatic     #279                // Field aroma1997/backup/mc/ThreadBackup$BackupType.DEFAULT:Laroma1997/backup/mc/ThreadBackup$BackupType;
+        22: invokestatic  #283                // Method aroma1997/backup/mc/ThreadBackup.startBackup:(Laroma1997/backup/mc/ThreadBackup$BackupType;)Z
+        25: pop
+        26: return
+
+  public void serverStopping(net.minecraftforge.fml.common.event.FMLServerStoppingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStoppingEvent;)V
+    Code:
+         0: aload_0
+         1: getfield      #290                // Field timer:Ljava/util/Timer;
+         4: invokevirtual #295                // Method java/util/Timer.cancel:()V
+         7: invokestatic  #298                // Method aroma1997/backup/mc/ThreadBackup.isBackupRunning:()Z
+        10: ifeq          44
+        13: aload_0
+        14: getfield      #71                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        17: ldc_w         #300                // String Delaying server stop to finish Backup.
+        20: invokeinterface #306,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        25: getstatic     #243                // Field aroma1997/core/util/registry/TickRegistry.SERVER:Laroma1997/core/util/registry/TickRegistry$TickRegistrySingle;
+        28: invokevirtual #309                // Method aroma1997/core/util/registry/TickRegistry$TickRegistrySingle.tick:()V
+        31: ldc2_w        #310                // long 1000l
+        34: invokestatic  #316                // Method java/lang/Thread.sleep:(J)V
+        37: goto          7
+        40: astore_2
+        41: goto          7
+        44: aload_0
+        45: getfield      #71                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        48: ldc_w         #318                // String No backup in progress. No server delay needed.
+        51: invokeinterface #306,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        56: return
+      Exception table:
+         from    to  target type
+            25    37    40   Class java/lang/InterruptedException
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #327                // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+         3: ldc_w         #329                // String Invalid fingerprint detected! The version of the mod is most likely modified and an inofficial release.
+         6: invokestatic  #333                // Method aroma1997/core/log/LogHelper.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+         9: getstatic     #327                // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+        12: ldc_w         #335                // String Use with caution.
+        15: invokestatic  #333                // Method aroma1997/core/log/LogHelper.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        18: return
+
+  public java.lang.String func_70005_c_();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #63                 // String AromaBackup
+         2: areturn
+
+  public boolean func_70003_b(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)Z
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public net.minecraft.world.World func_130014_f_();
+    descriptor: ()Lnet/minecraft/world/World;
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public void func_145747_a(net.minecraft.util.text.ITextComponent);
+    descriptor: (Lnet/minecraft/util/text/ITextComponent;)V
+    Code:
+         0: aload_0
+         1: getfield      #71                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         4: getstatic     #349                // Field org/apache/logging/log4j/Level.TRACE:Lorg/apache/logging/log4j/Level;
+         7: aload_1
+         8: invokeinterface #354,  1          // InterfaceMethod net/minecraft/util/text/ITextComponent.func_150260_c:()Ljava/lang/String;
+        13: invokeinterface #355,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        18: return
+
+  public boolean checkModLists(java.util.Map<java.lang.String, java.lang.String>, net.minecraftforge.fml.relauncher.Side);
+    descriptor: (Ljava/util/Map;Lnet/minecraftforge/fml/relauncher/Side;)Z
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public net.minecraft.util.text.ITextComponent func_145748_c_();
+    descriptor: ()Lnet/minecraft/util/text/ITextComponent;
+    Code:
+         0: iconst_1
+         1: aload_0
+         2: getfield      #71                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         5: aload_0
+         6: invokevirtual #369                // Method func_70005_c_:()Ljava/lang/String;
+         9: invokestatic  #373                // Method aroma1997/core/log/LogHelper.getLoggerPrefix:(ZLorg/apache/logging/log4j/Logger;Ljava/lang/String;)Ljava/lang/String;
+        12: invokestatic  #379                // Method aroma1997/core/util/ServerUtil.getChatForString:(Ljava/lang/String;)Lnet/minecraft/util/text/ITextComponent;
+        15: areturn
+
+  public boolean func_174792_t_();
+    descriptor: ()Z
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public net.minecraft.server.MinecraftServer func_184102_h();
+    descriptor: ()Lnet/minecraft/server/MinecraftServer;
+    Code:
+         0: invokestatic  #386                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+         3: invokevirtual #389                // Method net/minecraftforge/fml/common/FMLCommonHandler.getMinecraftServerInstance:()Lnet/minecraft/server/MinecraftServer;
+         6: areturn
+
+  public static java.lang.String getSideString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: invokestatic  #386                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+         3: invokevirtual #394                // Method net/minecraftforge/fml/common/FMLCommonHandler.getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+         6: invokevirtual #397                // Method net/minecraftforge/fml/relauncher/Side.toString:()Ljava/lang/String;
+         9: invokevirtual #402                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+        12: areturn
+
+  void setupTimer(long);
+    descriptor: (J)V
+    Code:
+         0: aload_0
+         1: getfield      #290                // Field timer:Ljava/util/Timer;
+         4: ifnull        14
+         7: aload_0
+         8: getfield      #290                // Field timer:Ljava/util/Timer;
+        11: invokevirtual #295                // Method java/util/Timer.cancel:()V
+        14: aload_0
+        15: new           #292                // class java/util/Timer
+        18: dup
+        19: invokespecial #404                // Method java/util/Timer."<init>":()V
+        22: putfield      #290                // Field timer:Ljava/util/Timer;
+        25: getstatic     #150                // Field aroma1997/backup/mc/Config.instance:Laroma1997/backup/mc/Config;
+        28: getfield      #268                // Field aroma1997/backup/mc/Config.delay:J
+        31: lstore_3
+        32: lload_3
+        33: lconst_0
+        34: lcmp
+        35: ifle          65
+        38: aload_0
+        39: getfield      #290                // Field timer:Ljava/util/Timer;
+        42: new           #22                 // class aroma1997/backup/mc/AromaBackup$1
+        45: dup
+        46: aload_0
+        47: invokespecial #407                // Method aroma1997/backup/mc/AromaBackup$1."<init>":(Laroma1997/backup/mc/AromaBackup;)V
+        50: new           #409                // class java/util/Date
+        53: dup
+        54: lload_1
+        55: invokespecial #411                // Method java/util/Date."<init>":(J)V
+        58: lload_3
+        59: invokevirtual #415                // Method java/util/Timer.scheduleAtFixedRate:(Ljava/util/TimerTask;Ljava/util/Date;J)V
+        62: goto          88
+        65: aload_0
+        66: getfield      #290                // Field timer:Ljava/util/Timer;
+        69: new           #20                 // class aroma1997/backup/mc/AromaBackup$2
+        72: dup
+        73: aload_0
+        74: invokespecial #416                // Method aroma1997/backup/mc/AromaBackup$2."<init>":(Laroma1997/backup/mc/AromaBackup;)V
+        77: new           #409                // class java/util/Date
+        80: dup
+        81: lload_1
+        82: invokespecial #411                // Method java/util/Date."<init>":(J)V
+        85: invokevirtual #420                // Method java/util/Timer.schedule:(Ljava/util/TimerTask;Ljava/util/Date;)V
+        88: return
+
+  void setupTimerDelay(long);
+    descriptor: (J)V
+    Code:
+         0: aload_0
+         1: invokestatic  #427                // Method java/lang/System.currentTimeMillis:()J
+         4: lload_1
+         5: ladd
+         6: invokevirtual #429                // Method setupTimer:(J)V
+         9: return
+
+  private static void lambda$serverStarting$0(net.minecraft.command.CommandHandler, net.minecraft.command.ICommand);
+    descriptor: (Lnet/minecraft/command/CommandHandler;Lnet/minecraft/command/ICommand;)V
+    Code:
+         0: new           #431                // class java/util/ArrayList
+         3: dup
+         4: getstatic     #433                // Field overridenCommands:Ljava/util/Collection;
+         7: invokeinterface #181,  1          // InterfaceMethod java/util/Collection.size:()I
+        12: invokespecial #436                // Method java/util/ArrayList."<init>":(I)V
+        15: astore_2
+        16: getstatic     #433                // Field overridenCommands:Ljava/util/Collection;
+        19: invokeinterface #194,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        24: astore_3
+        25: aload_3
+        26: invokeinterface #200,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        31: ifeq          85
+        34: aload_3
+        35: invokeinterface #204,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        40: checkcast     #399                // class java/lang/String
+        43: astore        4
+        45: aload_0
+        46: invokevirtual #442                // Method net/minecraft/command/CommandHandler.func_71555_a:()Ljava/util/Map;
+        49: aload         4
+        51: invokeinterface #448,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        56: checkcast     #450                // class net/minecraft/command/ICommand
+        59: astore        5
+        61: aload         5
+        63: ifnull        82
+        66: aload_2
+        67: new           #452                // class aroma1997/backup/mc/CommandWrapper
+        70: dup
+        71: aload         5
+        73: invokespecial #455                // Method aroma1997/backup/mc/CommandWrapper."<init>":(Lnet/minecraft/command/ICommand;)V
+        76: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        81: pop
+        82: goto          25
+        85: aload_0
+        86: aload_1
+        87: invokevirtual #239                // Method net/minecraft/command/CommandHandler.func_71560_a:(Lnet/minecraft/command/ICommand;)Lnet/minecraft/command/ICommand;
+        90: pop
+        91: aload_2
+        92: invokeinterface #460,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        97: astore_3
+        98: aload_3
+        99: invokeinterface #200,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       104: ifeq          128
+       107: aload_3
+       108: invokeinterface #204,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       113: checkcast     #450                // class net/minecraft/command/ICommand
+       116: astore        4
+       118: aload_0
+       119: aload         4
+       121: invokevirtual #239                // Method net/minecraft/command/CommandHandler.func_71560_a:(Lnet/minecraft/command/ICommand;)Lnet/minecraft/command/ICommand;
+       124: pop
+       125: goto          98
+       128: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: iconst_3
+         1: anewarray     #399                // class java/lang/String
+         4: dup
+         5: iconst_0
+         6: ldc_w         #469                // String save-all
+         9: aastore
+        10: dup
+        11: iconst_1
+        12: ldc_w         #471                // String save-on
+        15: aastore
+        16: dup
+        17: iconst_2
+        18: ldc_w         #473                // String save-off
+        21: aastore
+        22: invokestatic  #479                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        25: putstatic     #433                // Field overridenCommands:Ljava/util/Collection;
+        28: return
+}

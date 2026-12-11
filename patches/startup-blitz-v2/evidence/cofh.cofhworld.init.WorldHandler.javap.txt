@@ -1,0 +1,1198 @@
+Compiled from "WorldHandler.java"
+public class cofh.cofhworld.init.WorldHandler implements net.minecraftforge.fml.common.IWorldGenerator {
+  public static final cofh.cofhworld.init.WorldHandler INSTANCE;
+
+  private static java.util.List<cofh.cofhworld.world.IFeatureGenerator> features;
+
+  private static java.util.Set<java.lang.String> featureNames;
+
+  private static java.util.Set<net.minecraftforge.event.terraingen.OreGenEvent$GenerateMinable$EventType> standardGenEvents;
+
+  private static cofh.cofhworld.util.LinkedHashList<cofh.cofhworld.init.WorldHandler$ChunkReference> populatingChunks;
+
+  private static java.util.List<java.lang.Runnable> reloadCallbacks;
+
+  private static long genHash;
+
+  private static java.util.Map<java.lang.String, net.minecraftforge.fml.common.ModContainer> apis;
+
+  public static java.util.Map<java.lang.String, net.minecraftforge.fml.common.ModContainer> getLoadedAPIs();
+    Code:
+         0: getstatic     #78                 // Field apis:Ljava/util/Map;
+         3: ifnonnull     66
+         6: new           #80                 // class java/util/HashMap
+         9: dup
+        10: invokespecial #84                 // Method java/util/HashMap."<init>":()V
+        13: putstatic     #78                 // Field apis:Ljava/util/Map;
+        16: getstatic     #89                 // Field net/minecraftforge/fml/common/ModAPIManager.INSTANCE:Lnet/minecraftforge/fml/common/ModAPIManager;
+        19: invokevirtual #93                 // Method net/minecraftforge/fml/common/ModAPIManager.getAPIList:()Ljava/lang/Iterable;
+        22: invokeinterface #99,  1           // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+        27: astore_0
+        28: aload_0
+        29: invokeinterface #105,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        34: ifeq          66
+        37: aload_0
+        38: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        43: checkcast     #111                // class net/minecraftforge/fml/common/ModContainer
+        46: astore_1
+        47: getstatic     #78                 // Field apis:Ljava/util/Map;
+        50: aload_1
+        51: invokeinterface #115,  1          // InterfaceMethod net/minecraftforge/fml/common/ModContainer.getModId:()Ljava/lang/String;
+        56: aload_1
+        57: invokeinterface #121,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        62: pop
+        63: goto          28
+        66: getstatic     #78                 // Field apis:Ljava/util/Map;
+        69: areturn
+
+  public static void register();
+    Code:
+         0: getstatic     #126                // Field INSTANCE:Lcofh/cofhworld/init/WorldHandler;
+         3: iconst_0
+         4: invokestatic  #132                // Method net/minecraftforge/fml/common/registry/GameRegistry.registerWorldGenerator:(Lnet/minecraftforge/fml/common/IWorldGenerator;I)V
+         7: invokedynamic #149,  0            // InvokeDynamic #0:generate:()Lnet/minecraftforge/fml/common/IWorldGenerator;
+        12: ldc           #150                // int 2147483647
+        14: invokestatic  #132                // Method net/minecraftforge/fml/common/registry/GameRegistry.registerWorldGenerator:(Lnet/minecraftforge/fml/common/IWorldGenerator;I)V
+        17: getstatic     #156                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        20: getstatic     #126                // Field INSTANCE:Lcofh/cofhworld/init/WorldHandler;
+        23: invokevirtual #161                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        26: getstatic     #164                // Field net/minecraftforge/common/MinecraftForge.ORE_GEN_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        29: getstatic     #126                // Field INSTANCE:Lcofh/cofhworld/init/WorldHandler;
+        32: invokevirtual #161                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        35: return
+
+  public static void initialize();
+    Code:
+         0: getstatic     #171                // Field cofh/cofhworld/init/WorldProps.enableFlatBedrock:Z
+         3: getstatic     #174                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveFlatBedrock:Z
+         6: iand
+         7: getstatic     #177                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveGeneration:Z
+        10: ior
+        11: ifeq          23
+        14: getstatic     #156                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        17: getstatic     #180                // Field cofh/cofhworld/init/WorldTickHandler.INSTANCE:Lcofh/cofhworld/init/WorldTickHandler;
+        20: invokevirtual #161                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        23: return
+
+  private cofh.cofhworld.init.WorldHandler();
+    Code:
+         0: aload_0
+         1: invokespecial #181                // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void registerReloadCallback(java.lang.Runnable);
+    Code:
+         0: getstatic     #186                // Field reloadCallbacks:Ljava/util/List;
+         3: aload_0
+         4: invokeinterface #192,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+         9: pop
+        10: return
+
+  public static boolean reloadConfig();
+    Code:
+         0: iconst_1
+         1: invokestatic  #198                // Method reloadConfig:(Z)Z
+         4: ireturn
+
+  public static boolean reloadConfig(boolean);
+    Code:
+         0: getstatic     #203                // Field cofh/cofhworld/init/WorldProps.disableFeatureGeneration:Z
+         3: ifeq          18
+         6: getstatic     #209                // Field cofh/cofhworld/CoFHWorld.log:Lorg/apache/logging/log4j/Logger;
+         9: ldc           #211                // String  Feature Generation has been disabled via the Config file. This option should only be set if you have explicitly configured another mod to handle ore generation.
+        11: invokeinterface #217,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        16: iconst_0
+        17: ireturn
+        18: iload_0
+        19: ifeq          38
+        22: getstatic     #219                // Field features:Ljava/util/List;
+        25: invokeinterface #222,  1          // InterfaceMethod java/util/List.clear:()V
+        30: getstatic     #224                // Field featureNames:Ljava/util/Set;
+        33: invokeinterface #227,  1          // InterfaceMethod java/util/Set.clear:()V
+        38: invokestatic  #232                // Method cofh/cofhworld/init/FeatureParser.processGenerationFiles:()V
+        41: getstatic     #186                // Field reloadCallbacks:Ljava/util/List;
+        44: invokedynamic #244,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+        49: invokeinterface #248,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        54: iconst_1
+        55: ireturn
+        56: astore_1
+        57: getstatic     #209                // Field cofh/cofhworld/CoFHWorld.log:Lorg/apache/logging/log4j/Logger;
+        60: aload_1
+        61: invokeinterface #252,  2          // InterfaceMethod org/apache/logging/log4j/Logger.catching:(Ljava/lang/Throwable;)V
+        66: iconst_0
+        67: ireturn
+      Exception table:
+         from    to  target type
+            38    55    56   Class java/lang/Throwable
+
+  public static boolean registerFeature(cofh.cofhworld.world.IFeatureGenerator);
+    Code:
+         0: aload_0
+         1: invokeinterface #261,  1          // InterfaceMethod cofh/cofhworld/world/IFeatureGenerator.getFeatureName:()Ljava/lang/String;
+         6: astore_1
+         7: aload_1
+         8: ifnonnull     24
+        11: getstatic     #209                // Field cofh/cofhworld/CoFHWorld.log:Lorg/apache/logging/log4j/Logger;
+        14: ldc_w         #263                // String A feature attempted to register without providing a valid name... ignoring.
+        17: invokeinterface #266,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+        22: iconst_0
+        23: ireturn
+        24: getstatic     #224                // Field featureNames:Ljava/util/Set;
+        27: aload_1
+        28: invokeinterface #271,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        33: ifeq          72
+        36: getstatic     #209                // Field cofh/cofhworld/CoFHWorld.log:Lorg/apache/logging/log4j/Logger;
+        39: new           #273                // class java/lang/StringBuilder
+        42: dup
+        43: invokespecial #274                // Method java/lang/StringBuilder."<init>":()V
+        46: ldc_w         #276                // String Feature
+        49: invokevirtual #280                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        52: aload_1
+        53: invokevirtual #280                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        56: ldc_w         #282                // String  was attempting to register a second time... ignoring.
+        59: invokevirtual #280                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        62: invokevirtual #285                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        65: invokeinterface #288,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+        70: iconst_0
+        71: ireturn
+        72: getstatic     #224                // Field featureNames:Ljava/util/Set;
+        75: aload_1
+        76: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        81: pop
+        82: getstatic     #219                // Field features:Ljava/util/List;
+        85: aload_0
+        86: invokeinterface #192,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        91: pop
+        92: getstatic     #291                // Field genHash:J
+        95: aload_1
+        96: invokevirtual #295                // Method java/lang/String.hashCode:()I
+        99: i2l
+       100: ladd
+       101: putstatic     #291                // Field genHash:J
+       104: iconst_1
+       105: ireturn
+
+  public static boolean removeFeature(cofh.cofhworld.world.IFeatureGenerator);
+    Code:
+         0: aload_0
+         1: invokeinterface #261,  1          // InterfaceMethod cofh/cofhworld/world/IFeatureGenerator.getFeatureName:()Ljava/lang/String;
+         6: astore_1
+         7: aload_1
+         8: ifnonnull     13
+        11: iconst_0
+        12: ireturn
+        13: getstatic     #224                // Field featureNames:Ljava/util/Set;
+        16: aload_1
+        17: invokeinterface #271,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        22: ifeq          57
+        25: getstatic     #224                // Field featureNames:Ljava/util/Set;
+        28: aload_1
+        29: invokeinterface #303,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+        34: pop
+        35: getstatic     #219                // Field features:Ljava/util/List;
+        38: aload_0
+        39: invokeinterface #304,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+        44: pop
+        45: getstatic     #291                // Field genHash:J
+        48: aload_1
+        49: invokevirtual #295                // Method java/lang/String.hashCode:()I
+        52: i2l
+        53: lsub
+        54: putstatic     #291                // Field genHash:J
+        57: iconst_1
+        58: ireturn
+
+  public static cofh.cofhworld.world.IFeatureGenerator findFeature(java.lang.String);
+    Code:
+         0: getstatic     #219                // Field features:Ljava/util/List;
+         3: invokeinterface #307,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         8: astore_1
+         9: aload_1
+        10: invokeinterface #105,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          46
+        18: aload_1
+        19: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #258                // class cofh/cofhworld/world/IFeatureGenerator
+        27: astore_2
+        28: aload_2
+        29: invokeinterface #261,  1          // InterfaceMethod cofh/cofhworld/world/IFeatureGenerator.getFeatureName:()Ljava/lang/String;
+        34: aload_0
+        35: invokevirtual #310                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        38: ifeq          43
+        41: aload_2
+        42: areturn
+        43: goto          9
+        46: aconst_null
+        47: areturn
+
+  public static java.util.List<cofh.cofhworld.world.IFeatureGenerator> getFeatures();
+    Code:
+         0: getstatic     #219                // Field features:Ljava/util/List;
+         3: areturn
+
+  public void handlePopulateChunkEvent(net.minecraftforge.event.terraingen.PopulateChunkEvent$Pre);
+    Code:
+         0: getstatic     #318                // Field populatingChunks:Lcofh/cofhworld/util/LinkedHashList;
+         3: new           #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+         6: dup
+         7: aload_1
+         8: invokevirtual #322                // Method net/minecraftforge/event/terraingen/PopulateChunkEvent$Pre.getWorld:()Lnet/minecraft/world/World;
+        11: getfield      #328                // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+        14: invokevirtual #333                // Method net/minecraft/world/WorldProvider.getDimension:()I
+        17: aload_1
+        18: invokevirtual #336                // Method net/minecraftforge/event/terraingen/PopulateChunkEvent$Pre.getChunkX:()I
+        21: aload_1
+        22: invokevirtual #339                // Method net/minecraftforge/event/terraingen/PopulateChunkEvent$Pre.getChunkZ:()I
+        25: invokespecial #342                // Method cofh/cofhworld/init/WorldHandler$ChunkReference."<init>":(III)V
+        28: invokevirtual #345                // Method cofh/cofhworld/util/LinkedHashList.add:(Ljava/lang/Object;)Z
+        31: pop
+        32: return
+
+  public void populateChunkEvent(net.minecraftforge.event.terraingen.PopulateChunkEvent$Post);
+    Code:
+         0: getstatic     #318                // Field populatingChunks:Lcofh/cofhworld/util/LinkedHashList;
+         3: new           #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+         6: dup
+         7: aload_1
+         8: invokevirtual #350                // Method net/minecraftforge/event/terraingen/PopulateChunkEvent$Post.getWorld:()Lnet/minecraft/world/World;
+        11: getfield      #328                // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+        14: invokevirtual #333                // Method net/minecraft/world/WorldProvider.getDimension:()I
+        17: aload_1
+        18: invokevirtual #351                // Method net/minecraftforge/event/terraingen/PopulateChunkEvent$Post.getChunkX:()I
+        21: aload_1
+        22: invokevirtual #352                // Method net/minecraftforge/event/terraingen/PopulateChunkEvent$Post.getChunkZ:()I
+        25: invokespecial #342                // Method cofh/cofhworld/init/WorldHandler$ChunkReference."<init>":(III)V
+        28: invokevirtual #356                // Method cofh/cofhworld/util/LinkedHashList.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        31: checkcast     #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+        34: astore_2
+        35: aload_2
+        36: ifnull        47
+        39: aload_2
+        40: aload_1
+        41: invokevirtual #359                // Method net/minecraftforge/event/terraingen/PopulateChunkEvent$Post.isHasVillageGenerated:()Z
+        44: putfield      #362                // Field cofh/cofhworld/init/WorldHandler$ChunkReference.hasVillage:Z
+        47: return
+
+  public void handleChunkLoadEvent(net.minecraftforge.event.world.ChunkDataEvent$Load);
+    Code:
+         0: aload_1
+         1: invokevirtual #368                // Method net/minecraftforge/event/world/ChunkDataEvent$Load.getWorld:()Lnet/minecraft/world/World;
+         4: getfield      #328                // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+         7: invokevirtual #333                // Method net/minecraft/world/WorldProvider.getDimension:()I
+        10: istore_2
+        11: iconst_0
+        12: istore_3
+        13: aload_1
+        14: invokevirtual #372                // Method net/minecraftforge/event/world/ChunkDataEvent$Load.getData:()Lnet/minecraft/nbt/NBTTagCompound;
+        17: ldc_w         #374                // String cofhworld
+        20: invokevirtual #380                // Method net/minecraft/nbt/NBTTagCompound.func_74781_a:(Ljava/lang/String;)Lnet/minecraft/nbt/NBTBase;
+        23: checkcast     #376                // class net/minecraft/nbt/NBTTagCompound
+        26: astore        4
+        28: aload         4
+        30: ifnull        91
+        33: aload         4
+        35: ldc_w         #382                // String Populating
+        38: invokevirtual #386                // Method net/minecraft/nbt/NBTTagCompound.func_74767_n:(Ljava/lang/String;)Z
+        41: ifeq          91
+        44: new           #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+        47: dup
+        48: iload_2
+        49: aload_1
+        50: invokevirtual #390                // Method net/minecraftforge/event/world/ChunkDataEvent$Load.getChunk:()Lnet/minecraft/world/chunk/Chunk;
+        53: getfield      #396                // Field net/minecraft/world/chunk/Chunk.field_76635_g:I
+        56: aload_1
+        57: invokevirtual #390                // Method net/minecraftforge/event/world/ChunkDataEvent$Load.getChunk:()Lnet/minecraft/world/chunk/Chunk;
+        60: getfield      #399                // Field net/minecraft/world/chunk/Chunk.field_76647_h:I
+        63: invokespecial #342                // Method cofh/cofhworld/init/WorldHandler$ChunkReference."<init>":(III)V
+        66: astore        5
+        68: aload         5
+        70: aload         4
+        72: ldc_w         #401                // String HasVillage
+        75: invokevirtual #386                // Method net/minecraft/nbt/NBTTagCompound.func_74767_n:(Ljava/lang/String;)Z
+        78: putfield      #362                // Field cofh/cofhworld/init/WorldHandler$ChunkReference.hasVillage:Z
+        81: getstatic     #318                // Field populatingChunks:Lcofh/cofhworld/util/LinkedHashList;
+        84: aload         5
+        86: invokevirtual #345                // Method cofh/cofhworld/util/LinkedHashList.add:(Ljava/lang/Object;)Z
+        89: pop
+        90: return
+        91: aconst_null
+        92: astore        5
+        94: new           #403                // class cofh/cofhworld/util/ChunkCoord
+        97: dup
+        98: aload_1
+        99: invokevirtual #390                // Method net/minecraftforge/event/world/ChunkDataEvent$Load.getChunk:()Lnet/minecraft/world/chunk/Chunk;
+       102: invokespecial #406                // Method cofh/cofhworld/util/ChunkCoord."<init>":(Lnet/minecraft/world/chunk/Chunk;)V
+       105: astore        6
+       107: aload         4
+       109: ifnull        313
+       112: iconst_0
+       113: istore        7
+       115: getstatic     #174                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveFlatBedrock:Z
+       118: getstatic     #171                // Field cofh/cofhworld/init/WorldProps.enableFlatBedrock:Z
+       121: iand
+       122: ifeq          140
+       125: aload         4
+       127: ldc_w         #408                // String Bedrock
+       130: invokevirtual #411                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+       133: ifne          140
+       136: iconst_1
+       137: goto          141
+       140: iconst_0
+       141: istore        8
+       143: getstatic     #177                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveGeneration:Z
+       146: ifeq          220
+       149: aload         4
+       151: ldc_w         #415                // String Hash
+       154: invokevirtual #419                // Method net/minecraft/nbt/NBTTagCompound.func_74763_f:(Ljava/lang/String;)J
+       157: getstatic     #291                // Field genHash:J
+       160: lcmp
+       161: ifeq          168
+       164: iconst_1
+       165: goto          169
+       168: iconst_0
+       169: istore        7
+       171: aload         4
+       173: ldc_w         #421                // String List
+       176: invokevirtual #411                // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+       179: ifeq          220
+       182: aload         4
+       184: ldc_w         #421                // String List
+       187: bipush        8
+       189: invokevirtual #425                // Method net/minecraft/nbt/NBTTagCompound.func_150295_c:(Ljava/lang/String;I)Lnet/minecraft/nbt/NBTTagList;
+       192: astore        5
+       194: iload         7
+       196: aload         5
+       198: invokevirtual #428                // Method net/minecraft/nbt/NBTTagList.func_74745_c:()I
+       201: getstatic     #219                // Field features:Ljava/util/List;
+       204: invokeinterface #431,  1          // InterfaceMethod java/util/List.size:()I
+       209: if_icmpeq     216
+       212: iconst_1
+       213: goto          217
+       216: iconst_0
+       217: ior
+       218: istore        7
+       220: iload         8
+       222: ifeq          265
+       225: getstatic     #209                // Field cofh/cofhworld/CoFHWorld.log:Lorg/apache/logging/log4j/Logger;
+       228: new           #273                // class java/lang/StringBuilder
+       231: dup
+       232: invokespecial #274                // Method java/lang/StringBuilder."<init>":()V
+       235: ldc_w         #433                // String Queuing RetroGen for flattening bedrock for the chunk at
+       238: invokevirtual #280                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       241: aload         6
+       243: invokevirtual #434                // Method cofh/cofhworld/util/ChunkCoord.toString:()Ljava/lang/String;
+       246: invokevirtual #280                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       249: ldc_w         #436                // String .
+       252: invokevirtual #280                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       255: invokevirtual #285                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       258: invokeinterface #288,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+       263: iconst_1
+       264: istore_3
+       265: iload         7
+       267: ifeq          310
+       270: getstatic     #209                // Field cofh/cofhworld/CoFHWorld.log:Lorg/apache/logging/log4j/Logger;
+       273: new           #273                // class java/lang/StringBuilder
+       276: dup
+       277: invokespecial #274                // Method java/lang/StringBuilder."<init>":()V
+       280: ldc_w         #438                // String Queuing RetroGen for features for the chunk at
+       283: invokevirtual #280                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       286: aload         6
+       288: invokevirtual #434                // Method cofh/cofhworld/util/ChunkCoord.toString:()Ljava/lang/String;
+       291: invokevirtual #280                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       294: ldc_w         #436                // String .
+       297: invokevirtual #280                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       300: invokevirtual #285                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       303: invokeinterface #288,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+       308: iconst_1
+       309: istore_3
+       310: goto          325
+       313: getstatic     #174                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveFlatBedrock:Z
+       316: getstatic     #171                // Field cofh/cofhworld/init/WorldProps.enableFlatBedrock:Z
+       319: iand
+       320: getstatic     #177                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveGeneration:Z
+       323: ior
+       324: istore_3
+       325: iload_3
+       326: ifeq          407
+       329: getstatic     #442                // Field cofh/cofhworld/init/WorldTickHandler.chunksToGen:Lgnu/trove/map/hash/TIntObjectHashMap;
+       332: iload_2
+       333: invokevirtual #447                // Method gnu/trove/map/hash/TIntObjectHashMap.get:(I)Ljava/lang/Object;
+       336: checkcast     #449                // class java/util/ArrayDeque
+       339: astore        7
+       341: aload         7
+       343: ifnonnull     376
+       346: getstatic     #442                // Field cofh/cofhworld/init/WorldTickHandler.chunksToGen:Lgnu/trove/map/hash/TIntObjectHashMap;
+       349: iload_2
+       350: new           #449                // class java/util/ArrayDeque
+       353: dup
+       354: sipush        128
+       357: invokespecial #452                // Method java/util/ArrayDeque."<init>":(I)V
+       360: invokevirtual #455                // Method gnu/trove/map/hash/TIntObjectHashMap.put:(ILjava/lang/Object;)Ljava/lang/Object;
+       363: pop
+       364: getstatic     #442                // Field cofh/cofhworld/init/WorldTickHandler.chunksToGen:Lgnu/trove/map/hash/TIntObjectHashMap;
+       367: iload_2
+       368: invokevirtual #447                // Method gnu/trove/map/hash/TIntObjectHashMap.get:(I)Ljava/lang/Object;
+       371: checkcast     #449                // class java/util/ArrayDeque
+       374: astore        7
+       376: aload         7
+       378: ifnull        407
+       381: aload         7
+       383: new           #33                 // class cofh/cofhworld/init/WorldTickHandler$RetroChunkCoord
+       386: dup
+       387: aload         6
+       389: aload         5
+       391: invokespecial #458                // Method cofh/cofhworld/init/WorldTickHandler$RetroChunkCoord."<init>":(Lcofh/cofhworld/util/ChunkCoord;Lnet/minecraft/nbt/NBTTagList;)V
+       394: invokevirtual #461                // Method java/util/ArrayDeque.addLast:(Ljava/lang/Object;)V
+       397: getstatic     #442                // Field cofh/cofhworld/init/WorldTickHandler.chunksToGen:Lgnu/trove/map/hash/TIntObjectHashMap;
+       400: iload_2
+       401: aload         7
+       403: invokevirtual #455                // Method gnu/trove/map/hash/TIntObjectHashMap.put:(ILjava/lang/Object;)Ljava/lang/Object;
+       406: pop
+       407: return
+
+  public void handleChunkSaveEvent(net.minecraftforge.event.world.ChunkDataEvent$Save);
+    Code:
+         0: aload_1
+         1: invokevirtual #479                // Method net/minecraftforge/event/world/ChunkDataEvent$Save.getData:()Lnet/minecraft/nbt/NBTTagCompound;
+         4: ldc_w         #374                // String cofhworld
+         7: invokevirtual #483                // Method net/minecraft/nbt/NBTTagCompound.func_74775_l:(Ljava/lang/String;)Lnet/minecraft/nbt/NBTTagCompound;
+        10: astore_2
+        11: getstatic     #318                // Field populatingChunks:Lcofh/cofhworld/util/LinkedHashList;
+        14: aload_1
+        15: invokevirtual #484                // Method net/minecraftforge/event/world/ChunkDataEvent$Save.getChunk:()Lnet/minecraft/world/chunk/Chunk;
+        18: invokevirtual #356                // Method cofh/cofhworld/util/LinkedHashList.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        21: checkcast     #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+        24: astore_3
+        25: aload_3
+        26: ifnull        49
+        29: aload_2
+        30: ldc_w         #382                // String Populating
+        33: iconst_1
+        34: invokevirtual #488                // Method net/minecraft/nbt/NBTTagCompound.func_74757_a:(Ljava/lang/String;Z)V
+        37: aload_2
+        38: ldc_w         #401                // String HasVillage
+        41: aload_3
+        42: getfield      #362                // Field cofh/cofhworld/init/WorldHandler$ChunkReference.hasVillage:Z
+        45: invokevirtual #488                // Method net/minecraft/nbt/NBTTagCompound.func_74757_a:(Ljava/lang/String;Z)V
+        48: return
+        49: getstatic     #171                // Field cofh/cofhworld/init/WorldProps.enableFlatBedrock:Z
+        52: ifeq          63
+        55: aload_2
+        56: ldc_w         #408                // String Bedrock
+        59: iconst_1
+        60: invokevirtual #488                // Method net/minecraft/nbt/NBTTagCompound.func_74757_a:(Ljava/lang/String;Z)V
+        63: new           #413                // class net/minecraft/nbt/NBTTagList
+        66: dup
+        67: invokespecial #489                // Method net/minecraft/nbt/NBTTagList."<init>":()V
+        70: astore        4
+        72: iconst_0
+        73: istore        5
+        75: iload         5
+        77: getstatic     #219                // Field features:Ljava/util/List;
+        80: invokeinterface #431,  1          // InterfaceMethod java/util/List.size:()I
+        85: if_icmpge     124
+        88: aload         4
+        90: new           #491                // class net/minecraft/nbt/NBTTagString
+        93: dup
+        94: getstatic     #219                // Field features:Ljava/util/List;
+        97: iload         5
+        99: invokeinterface #492,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       104: checkcast     #258                // class cofh/cofhworld/world/IFeatureGenerator
+       107: invokeinterface #261,  1          // InterfaceMethod cofh/cofhworld/world/IFeatureGenerator.getFeatureName:()Ljava/lang/String;
+       112: invokespecial #494                // Method net/minecraft/nbt/NBTTagString."<init>":(Ljava/lang/String;)V
+       115: invokevirtual #498                // Method net/minecraft/nbt/NBTTagList.func_74742_a:(Lnet/minecraft/nbt/NBTBase;)V
+       118: iinc          5, 1
+       121: goto          75
+       124: aload_2
+       125: ldc_w         #421                // String List
+       128: aload         4
+       130: invokevirtual #502                // Method net/minecraft/nbt/NBTTagCompound.func_74782_a:(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V
+       133: aload_2
+       134: ldc_w         #415                // String Hash
+       137: getstatic     #291                // Field genHash:J
+       140: invokevirtual #506                // Method net/minecraft/nbt/NBTTagCompound.func_74772_a:(Ljava/lang/String;J)V
+       143: aload_1
+       144: invokevirtual #479                // Method net/minecraftforge/event/world/ChunkDataEvent$Save.getData:()Lnet/minecraft/nbt/NBTTagCompound;
+       147: ldc_w         #374                // String cofhworld
+       150: aload_2
+       151: invokevirtual #502                // Method net/minecraft/nbt/NBTTagCompound.func_74782_a:(Ljava/lang/String;Lnet/minecraft/nbt/NBTBase;)V
+       154: return
+
+  public void handleOreGenEvent(net.minecraftforge.event.terraingen.OreGenEvent$GenerateMinable);
+    Code:
+         0: getstatic     #520                // Field cofh/cofhworld/init/WorldProps.replaceStandardGeneration:Z
+         3: ifne          7
+         6: return
+         7: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+        10: aload_1
+        11: invokevirtual #526                // Method net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable.getType:()Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+        14: invokeinterface #271,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        19: ifeq          29
+        22: aload_1
+        23: getstatic     #530                // Field net/minecraftforge/fml/common/eventhandler/Event$Result.DENY:Lnet/minecraftforge/fml/common/eventhandler/Event$Result;
+        26: invokevirtual #534                // Method net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable.setResult:(Lnet/minecraftforge/fml/common/eventhandler/Event$Result;)V
+        29: return
+
+  public void handleSaplingGrowTreeEvent(net.minecraftforge.event.terraingen.SaplingGrowTreeEvent);
+    Code:
+         0: getstatic     #540                // Field cofh/cofhworld/init/WorldProps.chanceTreeGrowth:I
+         3: bipush        100
+         5: if_icmplt     9
+         8: return
+         9: aload_1
+        10: invokevirtual #543                // Method net/minecraftforge/event/terraingen/SaplingGrowTreeEvent.getWorld:()Lnet/minecraft/world/World;
+        13: getfield      #547                // Field net/minecraft/world/World.field_73012_v:Ljava/util/Random;
+        16: bipush        100
+        18: invokevirtual #553                // Method java/util/Random.nextInt:(I)I
+        21: getstatic     #540                // Field cofh/cofhworld/init/WorldProps.chanceTreeGrowth:I
+        24: if_icmplt     34
+        27: aload_1
+        28: getstatic     #530                // Field net/minecraftforge/fml/common/eventhandler/Event$Result.DENY:Lnet/minecraftforge/fml/common/eventhandler/Event$Result;
+        31: invokevirtual #554                // Method net/minecraftforge/event/terraingen/SaplingGrowTreeEvent.setResult:(Lnet/minecraftforge/fml/common/eventhandler/Event$Result;)V
+        34: return
+
+  public void generate(java.util.Random, int, int, net.minecraft.world.World, net.minecraft.world.gen.IChunkGenerator, net.minecraft.world.chunk.IChunkProvider);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: aload         4
+         6: iconst_1
+         7: invokevirtual #559                // Method generateWorld:(Ljava/util/Random;IILnet/minecraft/world/World;Z)V
+        10: return
+
+  public void generateWorld(java.util.Random, int, int, net.minecraft.world.World, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: aload         4
+         6: iload         5
+         8: getstatic     #571                // Field cofh/cofhworld/init/WorldProps.forceFullRegeneration:Z
+        11: ior
+        12: invokevirtual #574                // Method replaceBedrock:(Ljava/util/Random;IILnet/minecraft/world/World;Z)V
+        15: iload         5
+        17: ifne          24
+        20: iconst_1
+        21: goto          25
+        24: iconst_0
+        25: getstatic     #177                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveGeneration:Z
+        28: ifne          35
+        31: iconst_1
+        32: goto          36
+        35: iconst_0
+        36: iand
+        37: ifeq          41
+        40: return
+        41: new           #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+        44: dup
+        45: aload         4
+        47: getfield      #328                // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+        50: invokevirtual #333                // Method net/minecraft/world/WorldProvider.getDimension:()I
+        53: iload_2
+        54: iload_3
+        55: invokespecial #342                // Method cofh/cofhworld/init/WorldHandler$ChunkReference."<init>":(III)V
+        58: astore        6
+        60: getstatic     #318                // Field populatingChunks:Lcofh/cofhworld/util/LinkedHashList;
+        63: aload         6
+        65: invokevirtual #356                // Method cofh/cofhworld/util/LinkedHashList.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        68: checkcast     #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+        71: astore        6
+        73: aload         6
+        75: ifnonnull     82
+        78: iconst_0
+        79: goto          87
+        82: aload         6
+        84: getfield      #362                // Field cofh/cofhworld/init/WorldHandler$ChunkReference.hasVillage:Z
+        87: istore        7
+        89: getstatic     #219                // Field features:Ljava/util/List;
+        92: invokeinterface #307,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        97: astore        8
+        99: aload         8
+       101: invokeinterface #105,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       106: ifeq          149
+       109: aload         8
+       111: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       116: checkcast     #258                // class cofh/cofhworld/world/IFeatureGenerator
+       119: astore        9
+       121: iconst_1
+       122: putstatic     #579                // Field net/minecraft/block/BlockFalling.field_149832_M:Z
+       125: aload         9
+       127: aload_1
+       128: iload_2
+       129: iload_3
+       130: aload         4
+       132: iload         7
+       134: iload         5
+       136: getstatic     #571                // Field cofh/cofhworld/init/WorldProps.forceFullRegeneration:Z
+       139: ior
+       140: invokeinterface #583,  7          // InterfaceMethod cofh/cofhworld/world/IFeatureGenerator.generateFeature:(Ljava/util/Random;IILnet/minecraft/world/World;ZZ)Z
+       145: pop
+       146: goto          99
+       149: iconst_0
+       150: putstatic     #579                // Field net/minecraft/block/BlockFalling.field_149832_M:Z
+       153: iload         5
+       155: ifne          168
+       158: aload         4
+       160: iload_2
+       161: iload_3
+       162: invokevirtual #587                // Method net/minecraft/world/World.func_72964_e:(II)Lnet/minecraft/world/chunk/Chunk;
+       165: invokevirtual #590                // Method net/minecraft/world/chunk/Chunk.func_76630_e:()V
+       168: return
+
+  public void generateWorld(java.util.Random, cofh.cofhworld.init.WorldTickHandler$RetroChunkCoord, net.minecraft.world.World, boolean);
+    Code:
+         0: aload_2
+         1: getfield      #595                // Field cofh/cofhworld/init/WorldTickHandler$RetroChunkCoord.coord:Lcofh/cofhworld/util/ChunkCoord;
+         4: getfield      #597                // Field cofh/cofhworld/util/ChunkCoord.chunkX:I
+         7: istore        5
+         9: aload_2
+        10: getfield      #595                // Field cofh/cofhworld/init/WorldTickHandler$RetroChunkCoord.coord:Lcofh/cofhworld/util/ChunkCoord;
+        13: getfield      #599                // Field cofh/cofhworld/util/ChunkCoord.chunkZ:I
+        16: istore        6
+        18: iload         4
+        20: getstatic     #177                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveGeneration:Z
+        23: ior
+        24: getstatic     #571                // Field cofh/cofhworld/init/WorldProps.forceFullRegeneration:Z
+        27: iand
+        28: ifeq          44
+        31: aload_0
+        32: aload_1
+        33: iload         5
+        35: iload         6
+        37: aload_3
+        38: iload         4
+        40: invokevirtual #559                // Method generateWorld:(Ljava/util/Random;IILnet/minecraft/world/World;Z)V
+        43: return
+        44: aload_0
+        45: aload_1
+        46: iload         5
+        48: iload         6
+        50: aload_3
+        51: iload         4
+        53: getstatic     #571                // Field cofh/cofhworld/init/WorldProps.forceFullRegeneration:Z
+        56: ior
+        57: invokevirtual #574                // Method replaceBedrock:(Ljava/util/Random;IILnet/minecraft/world/World;Z)V
+        60: iload         4
+        62: ifne          69
+        65: iconst_1
+        66: goto          70
+        69: iconst_0
+        70: getstatic     #177                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveGeneration:Z
+        73: ifne          80
+        76: iconst_1
+        77: goto          81
+        80: iconst_0
+        81: iand
+        82: ifeq          86
+        85: return
+        86: aload_2
+        87: getfield      #603                // Field cofh/cofhworld/init/WorldTickHandler$RetroChunkCoord.generatedFeatures:Lgnu/trove/set/hash/THashSet;
+        90: astore        7
+        92: new           #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+        95: dup
+        96: aload_3
+        97: getfield      #328                // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+       100: invokevirtual #333                // Method net/minecraft/world/WorldProvider.getDimension:()I
+       103: iload         5
+       105: iload         6
+       107: invokespecial #342                // Method cofh/cofhworld/init/WorldHandler$ChunkReference."<init>":(III)V
+       110: astore        8
+       112: getstatic     #318                // Field populatingChunks:Lcofh/cofhworld/util/LinkedHashList;
+       115: aload         8
+       117: invokevirtual #356                // Method cofh/cofhworld/util/LinkedHashList.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       120: checkcast     #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+       123: astore        8
+       125: aload         8
+       127: ifnonnull     134
+       130: iconst_0
+       131: goto          139
+       134: aload         8
+       136: getfield      #362                // Field cofh/cofhworld/init/WorldHandler$ChunkReference.hasVillage:Z
+       139: istore        9
+       141: getstatic     #219                // Field features:Ljava/util/List;
+       144: invokeinterface #307,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       149: astore        10
+       151: aload         10
+       153: invokeinterface #105,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       158: ifeq          220
+       161: aload         10
+       163: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       168: checkcast     #258                // class cofh/cofhworld/world/IFeatureGenerator
+       171: astore        11
+       173: aload         7
+       175: aload         11
+       177: invokeinterface #261,  1          // InterfaceMethod cofh/cofhworld/world/IFeatureGenerator.getFeatureName:()Ljava/lang/String;
+       182: invokevirtual #606                // Method gnu/trove/set/hash/THashSet.contains:(Ljava/lang/Object;)Z
+       185: ifeq          191
+       188: goto          151
+       191: iconst_1
+       192: putstatic     #579                // Field net/minecraft/block/BlockFalling.field_149832_M:Z
+       195: aload         11
+       197: aload_1
+       198: iload         5
+       200: iload         6
+       202: aload_3
+       203: iload         9
+       205: iload         4
+       207: getstatic     #571                // Field cofh/cofhworld/init/WorldProps.forceFullRegeneration:Z
+       210: ior
+       211: invokeinterface #583,  7          // InterfaceMethod cofh/cofhworld/world/IFeatureGenerator.generateFeature:(Ljava/util/Random;IILnet/minecraft/world/World;ZZ)Z
+       216: pop
+       217: goto          151
+       220: iconst_0
+       221: putstatic     #579                // Field net/minecraft/block/BlockFalling.field_149832_M:Z
+       224: iload         4
+       226: ifne          240
+       229: aload_3
+       230: iload         5
+       232: iload         6
+       234: invokevirtual #587                // Method net/minecraft/world/World.func_72964_e:(II)Lnet/minecraft/world/chunk/Chunk;
+       237: invokevirtual #590                // Method net/minecraft/world/chunk/Chunk.func_76630_e:()V
+       240: return
+
+  public void replaceBedrock(java.util.Random, int, int, net.minecraft.world.World, boolean);
+    Code:
+         0: getstatic     #171                // Field cofh/cofhworld/init/WorldProps.enableFlatBedrock:Z
+         3: ifne          10
+         6: iconst_1
+         7: goto          11
+        10: iconst_0
+        11: iload         5
+        13: ifne          20
+        16: iconst_1
+        17: goto          21
+        20: iconst_0
+        21: getstatic     #174                // Field cofh/cofhworld/init/WorldProps.enableRetroactiveFlatBedrock:Z
+        24: ifne          31
+        27: iconst_1
+        28: goto          32
+        31: iconst_0
+        32: iand
+        33: ior
+        34: ifeq          38
+        37: return
+        38: iload_2
+        39: bipush        16
+        41: imul
+        42: bipush        8
+        44: iadd
+        45: istore        6
+        47: iload_3
+        48: bipush        16
+        50: imul
+        51: bipush        8
+        53: iadd
+        54: istore        7
+        56: aload         4
+        58: new           #611                // class net/minecraft/util/math/BlockPos
+        61: dup
+        62: iload         6
+        64: iconst_0
+        65: iload         7
+        67: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+        70: invokevirtual #616                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+        73: invokeinterface #622,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+        78: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+        81: invokevirtual #634                // Method net/minecraft/block/Block.func_149667_c:(Lnet/minecraft/block/Block;)Z
+        84: ifne          91
+        87: iconst_1
+        88: goto          92
+        91: iconst_0
+        92: istore        8
+        94: iload         8
+        96: aload         4
+        98: new           #611                // class net/minecraft/util/math/BlockPos
+       101: dup
+       102: iload         6
+       104: iconst_4
+       105: iadd
+       106: iconst_0
+       107: iload         7
+       109: iconst_4
+       110: iadd
+       111: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+       114: invokevirtual #616                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+       117: invokeinterface #622,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+       122: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       125: invokevirtual #634                // Method net/minecraft/block/Block.func_149667_c:(Lnet/minecraft/block/Block;)Z
+       128: ifne          135
+       131: iconst_1
+       132: goto          136
+       135: iconst_0
+       136: ior
+       137: istore        8
+       139: iload         8
+       141: aload         4
+       143: new           #611                // class net/minecraft/util/math/BlockPos
+       146: dup
+       147: iload         6
+       149: bipush        8
+       151: iadd
+       152: iconst_0
+       153: iload         7
+       155: bipush        8
+       157: iadd
+       158: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+       161: invokevirtual #616                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+       164: invokeinterface #622,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+       169: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       172: invokevirtual #634                // Method net/minecraft/block/Block.func_149667_c:(Lnet/minecraft/block/Block;)Z
+       175: ifne          182
+       178: iconst_1
+       179: goto          183
+       182: iconst_0
+       183: ior
+       184: istore        8
+       186: iload         8
+       188: aload         4
+       190: new           #611                // class net/minecraft/util/math/BlockPos
+       193: dup
+       194: iload         6
+       196: bipush        12
+       198: iadd
+       199: iconst_0
+       200: iload         7
+       202: bipush        12
+       204: iadd
+       205: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+       208: invokevirtual #616                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+       211: invokeinterface #622,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+       216: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       219: invokevirtual #634                // Method net/minecraft/block/Block.func_149667_c:(Lnet/minecraft/block/Block;)Z
+       222: ifne          229
+       225: iconst_1
+       226: goto          230
+       229: iconst_0
+       230: ior
+       231: istore        8
+       233: iload         8
+       235: ifeq          239
+       238: return
+       239: aload         4
+       241: new           #611                // class net/minecraft/util/math/BlockPos
+       244: dup
+       245: iload         6
+       247: iconst_0
+       248: iload         7
+       250: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+       253: invokevirtual #638                // Method net/minecraft/world/World.func_180494_b:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/world/biome/Biome;
+       256: getfield      #644                // Field net/minecraft/world/biome/Biome.field_76753_B:Lnet/minecraft/block/state/IBlockState;
+       259: astore        9
+       261: iconst_0
+       262: istore        10
+       264: aload         4
+       266: getfield      #328                // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+       269: invokevirtual #333                // Method net/minecraft/world/WorldProvider.getDimension:()I
+       272: tableswitch   { // -1 to 1
+                      -1: 300
+                       0: 311
+                       1: 322
+                 default: 330
+            }
+       300: getstatic     #647                // Field net/minecraft/init/Blocks.field_150424_aL:Lnet/minecraft/block/Block;
+       303: invokevirtual #651                // Method net/minecraft/block/Block.func_176223_P:()Lnet/minecraft/block/state/IBlockState;
+       306: astore        9
+       308: goto          330
+       311: getstatic     #654                // Field net/minecraft/init/Blocks.field_150348_b:Lnet/minecraft/block/Block;
+       314: invokevirtual #651                // Method net/minecraft/block/Block.func_176223_P:()Lnet/minecraft/block/state/IBlockState;
+       317: astore        9
+       319: goto          330
+       322: getstatic     #657                // Field net/minecraft/init/Blocks.field_150377_bs:Lnet/minecraft/block/Block;
+       325: invokevirtual #651                // Method net/minecraft/block/Block.func_176223_P:()Lnet/minecraft/block/state/IBlockState;
+       328: astore        9
+       330: iconst_0
+       331: istore        11
+       333: iload         11
+       335: bipush        16
+       337: if_icmpge     517
+       340: iconst_0
+       341: istore        12
+       343: iload         12
+       345: bipush        16
+       347: if_icmpge     511
+       350: iconst_5
+       351: istore        13
+       353: iload         13
+       355: getstatic     #660                // Field cofh/cofhworld/init/WorldProps.numBedrockLayers:I
+       358: iconst_1
+       359: isub
+       360: if_icmple     426
+       363: new           #611                // class net/minecraft/util/math/BlockPos
+       366: dup
+       367: iload         6
+       369: iload         11
+       371: iadd
+       372: iload         13
+       374: iload         7
+       376: iload         12
+       378: iadd
+       379: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+       382: astore        14
+       384: aload         4
+       386: aload         14
+       388: invokevirtual #616                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+       391: astore        15
+       393: aload         15
+       395: invokeinterface #622,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+       400: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       403: invokevirtual #634                // Method net/minecraft/block/Block.func_149667_c:(Lnet/minecraft/block/Block;)Z
+       406: ifeq          420
+       409: aload         4
+       411: aload         14
+       413: aload         9
+       415: iconst_2
+       416: invokevirtual #664                // Method net/minecraft/world/World.func_180501_a:(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z
+       419: pop
+       420: iinc          13, -1
+       423: goto          353
+       426: getstatic     #660                // Field cofh/cofhworld/init/WorldProps.numBedrockLayers:I
+       429: iconst_1
+       430: isub
+       431: istore        13
+       433: iload         13
+       435: ifle          505
+       438: new           #611                // class net/minecraft/util/math/BlockPos
+       441: dup
+       442: iload         6
+       444: iload         11
+       446: iadd
+       447: iload         13
+       449: iload         7
+       451: iload         12
+       453: iadd
+       454: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+       457: astore        14
+       459: aload         4
+       461: aload         14
+       463: invokevirtual #616                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+       466: astore        15
+       468: aload         15
+       470: invokeinterface #622,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+       475: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       478: invokevirtual #634                // Method net/minecraft/block/Block.func_149667_c:(Lnet/minecraft/block/Block;)Z
+       481: ifne          499
+       484: aload         4
+       486: aload         14
+       488: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       491: invokevirtual #651                // Method net/minecraft/block/Block.func_176223_P:()Lnet/minecraft/block/state/IBlockState;
+       494: iconst_2
+       495: invokevirtual #664                // Method net/minecraft/world/World.func_180501_a:(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z
+       498: pop
+       499: iinc          13, -1
+       502: goto          433
+       505: iinc          12, 1
+       508: goto          343
+       511: iinc          11, 1
+       514: goto          333
+       517: aload         4
+       519: invokevirtual #667                // Method net/minecraft/world/World.func_72940_L:()I
+       522: istore        11
+       524: aload         4
+       526: new           #611                // class net/minecraft/util/math/BlockPos
+       529: dup
+       530: iload         6
+       532: iload         11
+       534: iconst_1
+       535: isub
+       536: iload         7
+       538: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+       541: invokevirtual #616                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+       544: invokeinterface #622,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+       549: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       552: invokevirtual #634                // Method net/minecraft/block/Block.func_149667_c:(Lnet/minecraft/block/Block;)Z
+       555: ifeq          753
+       558: iconst_0
+       559: istore        12
+       561: iload         12
+       563: bipush        16
+       565: if_icmpge     753
+       568: iconst_0
+       569: istore        13
+       571: iload         13
+       573: bipush        16
+       575: if_icmpge     747
+       578: iload         11
+       580: iconst_2
+       581: isub
+       582: istore        14
+       584: iload         14
+       586: iload         11
+       588: bipush        6
+       590: isub
+       591: if_icmple     657
+       594: new           #611                // class net/minecraft/util/math/BlockPos
+       597: dup
+       598: iload         6
+       600: iload         12
+       602: iadd
+       603: iload         14
+       605: iload         7
+       607: iload         13
+       609: iadd
+       610: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+       613: astore        15
+       615: aload         4
+       617: aload         15
+       619: invokevirtual #616                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+       622: astore        16
+       624: aload         16
+       626: invokeinterface #622,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+       631: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       634: invokevirtual #634                // Method net/minecraft/block/Block.func_149667_c:(Lnet/minecraft/block/Block;)Z
+       637: ifeq          651
+       640: aload         4
+       642: aload         15
+       644: aload         9
+       646: iconst_2
+       647: invokevirtual #664                // Method net/minecraft/world/World.func_180501_a:(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z
+       650: pop
+       651: iinc          14, -1
+       654: goto          584
+       657: iload         11
+       659: getstatic     #660                // Field cofh/cofhworld/init/WorldProps.numBedrockLayers:I
+       662: isub
+       663: istore        14
+       665: iload         14
+       667: iload         11
+       669: iconst_1
+       670: isub
+       671: if_icmpge     741
+       674: new           #611                // class net/minecraft/util/math/BlockPos
+       677: dup
+       678: iload         6
+       680: iload         12
+       682: iadd
+       683: iload         14
+       685: iload         7
+       687: iload         13
+       689: iadd
+       690: invokespecial #612                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+       693: astore        15
+       695: aload         4
+       697: aload         15
+       699: invokevirtual #616                // Method net/minecraft/world/World.func_180495_p:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+       702: astore        16
+       704: aload         16
+       706: invokeinterface #622,  1          // InterfaceMethod net/minecraft/block/state/IBlockState.func_177230_c:()Lnet/minecraft/block/Block;
+       711: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       714: invokevirtual #634                // Method net/minecraft/block/Block.func_149667_c:(Lnet/minecraft/block/Block;)Z
+       717: ifne          735
+       720: aload         4
+       722: aload         15
+       724: getstatic     #628                // Field net/minecraft/init/Blocks.field_150357_h:Lnet/minecraft/block/Block;
+       727: invokevirtual #651                // Method net/minecraft/block/Block.func_176223_P:()Lnet/minecraft/block/state/IBlockState;
+       730: iconst_2
+       731: invokevirtual #664                // Method net/minecraft/world/World.func_180501_a:(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z
+       734: pop
+       735: iinc          14, 1
+       738: goto          665
+       741: iinc          13, 1
+       744: goto          571
+       747: iinc          12, 1
+       750: goto          561
+       753: return
+
+  private static void lambda$register$0(java.util.Random, int, int, net.minecraft.world.World, net.minecraft.world.gen.IChunkGenerator, net.minecraft.world.chunk.IChunkProvider);
+    Code:
+         0: getstatic     #318                // Field populatingChunks:Lcofh/cofhworld/util/LinkedHashList;
+         3: new           #9                  // class cofh/cofhworld/init/WorldHandler$ChunkReference
+         6: dup
+         7: aload_3
+         8: getfield      #328                // Field net/minecraft/world/World.field_73011_w:Lnet/minecraft/world/WorldProvider;
+        11: invokevirtual #333                // Method net/minecraft/world/WorldProvider.getDimension:()I
+        14: iload_1
+        15: iload_2
+        16: invokespecial #342                // Method cofh/cofhworld/init/WorldHandler$ChunkReference."<init>":(III)V
+        19: invokevirtual #679                // Method cofh/cofhworld/util/LinkedHashList.remove:(Ljava/lang/Object;)Z
+        22: pop
+        23: return
+
+  static {};
+    Code:
+         0: new           #2                  // class cofh/cofhworld/init/WorldHandler
+         3: dup
+         4: invokespecial #681                // Method "<init>":()V
+         7: putstatic     #126                // Field INSTANCE:Lcofh/cofhworld/init/WorldHandler;
+        10: new           #683                // class java/util/ArrayList
+        13: dup
+        14: invokespecial #684                // Method java/util/ArrayList."<init>":()V
+        17: putstatic     #219                // Field features:Ljava/util/List;
+        20: new           #605                // class gnu/trove/set/hash/THashSet
+        23: dup
+        24: invokespecial #685                // Method gnu/trove/set/hash/THashSet."<init>":()V
+        27: putstatic     #224                // Field featureNames:Ljava/util/Set;
+        30: new           #605                // class gnu/trove/set/hash/THashSet
+        33: dup
+        34: invokespecial #685                // Method gnu/trove/set/hash/THashSet."<init>":()V
+        37: putstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+        40: new           #344                // class cofh/cofhworld/util/LinkedHashList
+        43: dup
+        44: invokespecial #686                // Method cofh/cofhworld/util/LinkedHashList."<init>":()V
+        47: putstatic     #318                // Field populatingChunks:Lcofh/cofhworld/util/LinkedHashList;
+        50: new           #688                // class java/util/LinkedList
+        53: dup
+        54: invokespecial #689                // Method java/util/LinkedList."<init>":()V
+        57: putstatic     #186                // Field reloadCallbacks:Ljava/util/List;
+        60: lconst_0
+        61: putstatic     #291                // Field genHash:J
+        64: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+        67: getstatic     #693                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.ANDESITE:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+        70: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        75: pop
+        76: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+        79: getstatic     #696                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.COAL:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+        82: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        87: pop
+        88: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+        91: getstatic     #699                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.DIAMOND:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+        94: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        99: pop
+       100: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       103: getstatic     #702                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.DIORITE:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       106: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       111: pop
+       112: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       115: getstatic     #705                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.DIRT:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       118: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       123: pop
+       124: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       127: getstatic     #708                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.EMERALD:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       130: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       135: pop
+       136: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       139: getstatic     #711                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.GOLD:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       142: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       147: pop
+       148: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       151: getstatic     #714                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.GRANITE:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       154: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       159: pop
+       160: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       163: getstatic     #717                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.GRAVEL:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       166: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       171: pop
+       172: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       175: getstatic     #720                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.IRON:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       178: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       183: pop
+       184: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       187: getstatic     #723                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.LAPIS:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       190: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       195: pop
+       196: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       199: getstatic     #726                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.REDSTONE:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       202: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       207: pop
+       208: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       211: getstatic     #729                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.QUARTZ:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       214: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       219: pop
+       220: getstatic     #522                // Field standardGenEvents:Ljava/util/Set;
+       223: getstatic     #732                // Field net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType.SILVERFISH:Lnet/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$EventType;
+       226: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       231: pop
+       232: return
+}

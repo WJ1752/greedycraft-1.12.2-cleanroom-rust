@@ -1,0 +1,42 @@
+Compiled from "TextureQuery.java"
+public class hellfirepvp.astralsorcery.client.util.resource.TextureQuery {
+  private final hellfirepvp.astralsorcery.client.util.resource.AssetLoader$TextureLocation location;
+    descriptor: Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+
+  private final java.lang.String name;
+    descriptor: Ljava/lang/String;
+
+  private java.lang.Object resolvedResource;
+    descriptor: Ljava/lang/Object;
+
+  public hellfirepvp.astralsorcery.client.util.resource.TextureQuery(hellfirepvp.astralsorcery.client.util.resource.AssetLoader$TextureLocation, java.lang.String);
+    descriptor: (Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #23                 // Field location:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+       9: aload_0
+      10: aload_2
+      11: putfield      #25                 // Field name:Ljava/lang/String;
+      14: return
+
+  public hellfirepvp.astralsorcery.client.util.resource.AbstractRenderableTexture resolve();
+    descriptor: ()Lhellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture;
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field resolvedResource:Ljava/lang/Object;
+       4: ifnonnull     22
+       7: aload_0
+       8: aload_0
+       9: getfield      #23                 // Field location:Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;
+      12: aload_0
+      13: getfield      #25                 // Field name:Ljava/lang/String;
+      16: invokestatic  #41                 // Method hellfirepvp/astralsorcery/client/util/resource/AssetLibrary.loadTexture:(Lhellfirepvp/astralsorcery/client/util/resource/AssetLoader$TextureLocation;Ljava/lang/String;)Lhellfirepvp/astralsorcery/client/util/resource/BindableResource;
+      19: putfield      #35                 // Field resolvedResource:Ljava/lang/Object;
+      22: aload_0
+      23: getfield      #35                 // Field resolvedResource:Ljava/lang/Object;
+      26: checkcast     #43                 // class hellfirepvp/astralsorcery/client/util/resource/AbstractRenderableTexture
+      29: areturn
+}

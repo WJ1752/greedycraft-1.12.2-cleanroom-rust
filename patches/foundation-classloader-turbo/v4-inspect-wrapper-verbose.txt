@@ -1,0 +1,638 @@
+Classfile jar:file:///F:/反重力项目/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/instance/libraries/com/cleanroommc/cleanroom/0.7.16-alpha/cleanroom-0.7.16-alpha-universal.jar!/net/minecraftforge/fml/common/asm/ASMTransformerWrapper.class
+  Last modified 1980年2月1日; size 5701 bytes
+  SHA-256 checksum cba956d9f73041a20caa393d69d0fa8ac31584b6c59b5a43ce83df859317cef8
+  Compiled from "ASMTransformerWrapper.java"
+public class net.minecraftforge.fml.common.asm.ASMTransformerWrapper
+  minor version: 0
+  major version: 69
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #2                          // net/minecraftforge/fml/common/asm/ASMTransformerWrapper
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 5, methods: 5, attributes: 4
+Constant pool:
+    #1 = Utf8               net/minecraftforge/fml/common/asm/ASMTransformerWrapper
+    #2 = Class              #1            // net/minecraftforge/fml/common/asm/ASMTransformerWrapper
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               ASMTransformerWrapper.java
+    #6 = Utf8               net/minecraftforge/fml/common/asm/ASMTransformerWrapper$TransformerException
+    #7 = Class              #6            // net/minecraftforge/fml/common/asm/ASMTransformerWrapper$TransformerException
+    #8 = Utf8               net/minecraftforge/fml/common/asm/ASMTransformerWrapper$TransformerWrapper
+    #9 = Class              #8            // net/minecraftforge/fml/common/asm/ASMTransformerWrapper$TransformerWrapper
+   #10 = Utf8               net/minecraftforge/fml/common/asm/ASMTransformerWrapper$WrapperVisitor
+   #11 = Class              #10           // net/minecraftforge/fml/common/asm/ASMTransformerWrapper$WrapperVisitor
+   #12 = Utf8               net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenConnection
+   #13 = Class              #12           // net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenConnection
+   #14 = Utf8               net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler
+   #15 = Class              #14           // net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler
+   #16 = Utf8               net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler$1
+   #17 = Class              #16           // net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler$1
+   #18 = Utf8               net/minecraftforge/fml/common/asm/ASMTransformerWrapper$1
+   #19 = Class              #18           // net/minecraftforge/fml/common/asm/ASMTransformerWrapper$1
+   #20 = Utf8               TransformerWrapper
+   #21 = Utf8               ASMGenHandler
+   #22 = Utf8               TransformerException
+   #23 = Utf8               WrapperVisitor
+   #24 = Utf8               ASMGenConnection
+   #25 = Utf8               java/lang/invoke/MethodHandles$Lookup
+   #26 = Class              #25           // java/lang/invoke/MethodHandles$Lookup
+   #27 = Utf8               java/lang/invoke/MethodHandles
+   #28 = Class              #27           // java/lang/invoke/MethodHandles
+   #29 = Utf8               Lookup
+   #30 = Utf8               wrapperModMap
+   #31 = Utf8               Ljava/util/Map;
+   #32 = Utf8               Ljava/util/Map<Ljava/lang/String;Ljava/lang/String;>;
+   #33 = Utf8               wrapperParentMap
+   #34 = Utf8               wrapperCache
+   #35 = Utf8               Lcom/google/common/cache/LoadingCache;
+   #36 = Utf8               Lcom/google/common/cache/LoadingCache<Ljava/lang/String;[B>;
+   #37 = Utf8               asmGenRoot
+   #38 = Utf8               Ljava/net/URL;
+   #39 = Utf8               injected
+   #40 = Utf8               Z
+   #41 = Utf8               <init>
+   #42 = Utf8               ()V
+   #43 = NameAndType        #41:#42       // "<init>":()V
+   #44 = Methodref          #4.#43        // java/lang/Object."<init>":()V
+   #45 = Utf8               this
+   #46 = Utf8               Lnet/minecraftforge/fml/common/asm/ASMTransformerWrapper;
+   #47 = Utf8               getTransformerWrapper
+   #48 = Utf8               (Lnet/minecraft/launchwrapper/LaunchClassLoader;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #49 = NameAndType        #39:#40       // injected:Z
+   #50 = Fieldref           #2.#49        // net/minecraftforge/fml/common/asm/ASMTransformerWrapper.injected:Z
+   #51 = NameAndType        #37:#38       // asmGenRoot:Ljava/net/URL;
+   #52 = Fieldref           #2.#51        // net/minecraftforge/fml/common/asm/ASMTransformerWrapper.asmGenRoot:Ljava/net/URL;
+   #53 = Utf8               net/minecraft/launchwrapper/LaunchClassLoader
+   #54 = Class              #53           // net/minecraft/launchwrapper/LaunchClassLoader
+   #55 = Utf8               addURL
+   #56 = Utf8               (Ljava/net/URL;)V
+   #57 = NameAndType        #55:#56       // addURL:(Ljava/net/URL;)V
+   #58 = Methodref          #54.#57       // net/minecraft/launchwrapper/LaunchClassLoader.addURL:(Ljava/net/URL;)V
+   #59 = Utf8               getWrapperName
+   #60 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+   #61 = NameAndType        #59:#60       // getWrapperName:(Ljava/lang/String;)Ljava/lang/String;
+   #62 = Methodref          #2.#61        // net/minecraftforge/fml/common/asm/ASMTransformerWrapper.getWrapperName:(Ljava/lang/String;)Ljava/lang/String;
+   #63 = Utf8               java/lang/String
+   #64 = Class              #63           // java/lang/String
+   #65 = Utf8               replace
+   #66 = Utf8               (CC)Ljava/lang/String;
+   #67 = NameAndType        #65:#66       // replace:(CC)Ljava/lang/String;
+   #68 = Methodref          #64.#67       // java/lang/String.replace:(CC)Ljava/lang/String;
+   #69 = Utf8               \u0001.class
+   #70 = String             #69           // \u0001.class
+   #71 = Utf8               java/lang/invoke/StringConcatFactory
+   #72 = Class              #71           // java/lang/invoke/StringConcatFactory
+   #73 = Utf8               makeConcatWithConstants
+   #74 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+   #75 = NameAndType        #73:#74       // makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+   #76 = Methodref          #72.#75       // java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+   #77 = MethodHandle       6:#76         // REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+   #78 = NameAndType        #73:#60       // makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #79 = InvokeDynamic      #0:#78        // #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #80 = NameAndType        #30:#31       // wrapperModMap:Ljava/util/Map;
+   #81 = Fieldref           #2.#80        // net/minecraftforge/fml/common/asm/ASMTransformerWrapper.wrapperModMap:Ljava/util/Map;
+   #82 = Utf8               java/util/Map
+   #83 = Class              #82           // java/util/Map
+   #84 = Utf8               put
+   #85 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #86 = NameAndType        #84:#85       // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #87 = InterfaceMethodref #83.#86       // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #88 = NameAndType        #33:#31       // wrapperParentMap:Ljava/util/Map;
+   #89 = Fieldref           #2.#88        // net/minecraftforge/fml/common/asm/ASMTransformerWrapper.wrapperParentMap:Ljava/util/Map;
+   #90 = Utf8               launchLoader
+   #91 = Utf8               Lnet/minecraft/launchwrapper/LaunchClassLoader;
+   #92 = Utf8               parentClass
+   #93 = Utf8               Ljava/lang/String;
+   #94 = Utf8               coreMod
+   #95 = Utf8               name
+   #96 = Utf8               fileName
+   #97 = Utf8               makeWrapper
+   #98 = Utf8               (Ljava/lang/String;)[B
+   #99 = Utf8               java/lang/Exception
+  #100 = Class              #99           // java/lang/Exception
+  #101 = Utf8               containsKey
+  #102 = Utf8               (Ljava/lang/Object;)Z
+  #103 = NameAndType        #101:#102     // containsKey:(Ljava/lang/Object;)Z
+  #104 = InterfaceMethodref #83.#103      // java/util/Map.containsKey:(Ljava/lang/Object;)Z
+  #105 = Utf8               .class
+  #106 = String             #105          // .class
+  #107 = Utf8               endsWith
+  #108 = Utf8               (Ljava/lang/String;)Z
+  #109 = NameAndType        #107:#108     // endsWith:(Ljava/lang/String;)Z
+  #110 = Methodref          #64.#109      // java/lang/String.endsWith:(Ljava/lang/String;)Z
+  #111 = Utf8               java/lang/IllegalArgumentException
+  #112 = Class              #111          // java/lang/IllegalArgumentException
+  #113 = Utf8               makeWrapper called with strange argument: \u0001
+  #114 = String             #113          // makeWrapper called with strange argument: \u0001
+  #115 = InvokeDynamic      #1:#78        // #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+  #116 = Utf8               (Ljava/lang/String;)V
+  #117 = NameAndType        #41:#116      // "<init>":(Ljava/lang/String;)V
+  #118 = Methodref          #112.#117     // java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+  #119 = Utf8               length
+  #120 = Utf8               ()I
+  #121 = NameAndType        #119:#120     // length:()I
+  #122 = Methodref          #64.#121      // java/lang/String.length:()I
+  #123 = Utf8               substring
+  #124 = Utf8               (II)Ljava/lang/String;
+  #125 = NameAndType        #123:#124     // substring:(II)Ljava/lang/String;
+  #126 = Methodref          #64.#125      // java/lang/String.substring:(II)Ljava/lang/String;
+  #127 = Utf8               org/objectweb/asm/Type
+  #128 = Class              #127          // org/objectweb/asm/Type
+  #129 = Utf8               getType
+  #130 = Utf8               (Ljava/lang/Class;)Lorg/objectweb/asm/Type;
+  #131 = NameAndType        #129:#130     // getType:(Ljava/lang/Class;)Lorg/objectweb/asm/Type;
+  #132 = Methodref          #128.#131     // org/objectweb/asm/Type.getType:(Ljava/lang/Class;)Lorg/objectweb/asm/Type;
+  #133 = Utf8               org/objectweb/asm/ClassWriter
+  #134 = Class              #133          // org/objectweb/asm/ClassWriter
+  #135 = Utf8               (I)V
+  #136 = NameAndType        #41:#135      // "<init>":(I)V
+  #137 = Methodref          #134.#136     // org/objectweb/asm/ClassWriter."<init>":(I)V
+  #138 = Utf8               getInternalName
+  #139 = Utf8               ()Ljava/lang/String;
+  #140 = NameAndType        #138:#139     // getInternalName:()Ljava/lang/String;
+  #141 = Methodref          #128.#140     // org/objectweb/asm/Type.getInternalName:()Ljava/lang/String;
+  #142 = Utf8               visit
+  #143 = Utf8               (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+  #144 = NameAndType        #142:#143     // visit:(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+  #145 = Methodref          #134.#144     // org/objectweb/asm/ClassWriter.visit:(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+  #146 = Utf8               void <init> ()
+  #147 = String             #146          // void <init> ()
+  #148 = Utf8               org/objectweb/asm/commons/Method
+  #149 = Class              #148          // org/objectweb/asm/commons/Method
+  #150 = Utf8               getMethod
+  #151 = Utf8               (Ljava/lang/String;)Lorg/objectweb/asm/commons/Method;
+  #152 = NameAndType        #150:#151     // getMethod:(Ljava/lang/String;)Lorg/objectweb/asm/commons/Method;
+  #153 = Methodref          #149.#152     // org/objectweb/asm/commons/Method.getMethod:(Ljava/lang/String;)Lorg/objectweb/asm/commons/Method;
+  #154 = Utf8               org/objectweb/asm/commons/GeneratorAdapter
+  #155 = Class              #154          // org/objectweb/asm/commons/GeneratorAdapter
+  #156 = Utf8               (ILorg/objectweb/asm/commons/Method;Ljava/lang/String;[Lorg/objectweb/asm/Type;Lorg/objectweb/asm/ClassVisitor;)V
+  #157 = NameAndType        #41:#156      // "<init>":(ILorg/objectweb/asm/commons/Method;Ljava/lang/String;[Lorg/objectweb/asm/Type;Lorg/objectweb/asm/ClassVisitor;)V
+  #158 = Methodref          #155.#157     // org/objectweb/asm/commons/GeneratorAdapter."<init>":(ILorg/objectweb/asm/commons/Method;Ljava/lang/String;[Lorg/objectweb/asm/Type;Lorg/objectweb/asm/ClassVisitor;)V
+  #159 = Utf8               loadThis
+  #160 = NameAndType        #159:#42      // loadThis:()V
+  #161 = Methodref          #155.#160     // org/objectweb/asm/commons/GeneratorAdapter.loadThis:()V
+  #162 = Utf8               invokeConstructor
+  #163 = Utf8               (Lorg/objectweb/asm/Type;Lorg/objectweb/asm/commons/Method;)V
+  #164 = NameAndType        #162:#163     // invokeConstructor:(Lorg/objectweb/asm/Type;Lorg/objectweb/asm/commons/Method;)V
+  #165 = Methodref          #155.#164     // org/objectweb/asm/commons/GeneratorAdapter.invokeConstructor:(Lorg/objectweb/asm/Type;Lorg/objectweb/asm/commons/Method;)V
+  #166 = Utf8               returnValue
+  #167 = NameAndType        #166:#42      // returnValue:()V
+  #168 = Methodref          #155.#167     // org/objectweb/asm/commons/GeneratorAdapter.returnValue:()V
+  #169 = Utf8               endMethod
+  #170 = NameAndType        #169:#42      // endMethod:()V
+  #171 = Methodref          #155.#170     // org/objectweb/asm/commons/GeneratorAdapter.endMethod:()V
+  #172 = Utf8               java.lang.String getParentClass ()
+  #173 = String             #172          // java.lang.String getParentClass ()
+  #174 = Utf8               get
+  #175 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #176 = NameAndType        #174:#175     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #177 = InterfaceMethodref #83.#176      // java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #178 = Utf8               push
+  #179 = NameAndType        #178:#116     // push:(Ljava/lang/String;)V
+  #180 = Methodref          #155.#179     // org/objectweb/asm/commons/GeneratorAdapter.push:(Ljava/lang/String;)V
+  #181 = Utf8               java.lang.String getCoreMod ()
+  #182 = String             #181          // java.lang.String getCoreMod ()
+  #183 = Utf8               visitEnd
+  #184 = NameAndType        #183:#42      // visitEnd:()V
+  #185 = Methodref          #134.#184     // org/objectweb/asm/ClassWriter.visitEnd:()V
+  #186 = Utf8               toByteArray
+  #187 = Utf8               ()[B
+  #188 = NameAndType        #186:#187     // toByteArray:()[B
+  #189 = Methodref          #134.#188     // org/objectweb/asm/ClassWriter.toByteArray:()[B
+  #190 = Utf8               java/lang/RuntimeException
+  #191 = Class              #190          // java/lang/RuntimeException
+  #192 = Utf8               (Ljava/lang/Throwable;)V
+  #193 = NameAndType        #41:#192      // "<init>":(Ljava/lang/Throwable;)V
+  #194 = Methodref          #191.#193     // java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+  #195 = Utf8               wrapper
+  #196 = Utf8               Lorg/objectweb/asm/Type;
+  #197 = Utf8               writer
+  #198 = Utf8               Lorg/objectweb/asm/ClassWriter;
+  #199 = Utf8               m
+  #200 = Utf8               Lorg/objectweb/asm/commons/Method;
+  #201 = Utf8               mg
+  #202 = Utf8               Lorg/objectweb/asm/commons/GeneratorAdapter;
+  #203 = Utf8               e
+  #204 = Utf8               Ljava/lang/Exception;
+  #205 = Utf8               $wrapper.\u0001
+  #206 = String             #205          // $wrapper.\u0001
+  #207 = InvokeDynamic      #2:#78        // #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+  #208 = Utf8               <clinit>
+  #209 = Utf8               java/net/MalformedURLException
+  #210 = Class              #209          // java/net/MalformedURLException
+  #211 = Utf8               com/google/common/collect/Maps
+  #212 = Class              #211          // com/google/common/collect/Maps
+  #213 = Utf8               newHashMap
+  #214 = Utf8               ()Ljava/util/HashMap;
+  #215 = NameAndType        #213:#214     // newHashMap:()Ljava/util/HashMap;
+  #216 = Methodref          #212.#215     // com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+  #217 = Utf8               com/google/common/cache/CacheBuilder
+  #218 = Class              #217          // com/google/common/cache/CacheBuilder
+  #219 = Utf8               newBuilder
+  #220 = Utf8               ()Lcom/google/common/cache/CacheBuilder;
+  #221 = NameAndType        #219:#220     // newBuilder:()Lcom/google/common/cache/CacheBuilder;
+  #222 = Methodref          #218.#221     // com/google/common/cache/CacheBuilder.newBuilder:()Lcom/google/common/cache/CacheBuilder;
+  #223 = Long               30l
+  #225 = Utf8               maximumSize
+  #226 = Utf8               (J)Lcom/google/common/cache/CacheBuilder;
+  #227 = NameAndType        #225:#226     // maximumSize:(J)Lcom/google/common/cache/CacheBuilder;
+  #228 = Methodref          #218.#227     // com/google/common/cache/CacheBuilder.maximumSize:(J)Lcom/google/common/cache/CacheBuilder;
+  #229 = Utf8               weakValues
+  #230 = NameAndType        #229:#220     // weakValues:()Lcom/google/common/cache/CacheBuilder;
+  #231 = Methodref          #218.#230     // com/google/common/cache/CacheBuilder.weakValues:()Lcom/google/common/cache/CacheBuilder;
+  #232 = Methodref          #19.#43       // net/minecraftforge/fml/common/asm/ASMTransformerWrapper$1."<init>":()V
+  #233 = Utf8               build
+  #234 = Utf8               (Lcom/google/common/cache/CacheLoader;)Lcom/google/common/cache/LoadingCache;
+  #235 = NameAndType        #233:#234     // build:(Lcom/google/common/cache/CacheLoader;)Lcom/google/common/cache/LoadingCache;
+  #236 = Methodref          #218.#235     // com/google/common/cache/CacheBuilder.build:(Lcom/google/common/cache/CacheLoader;)Lcom/google/common/cache/LoadingCache;
+  #237 = NameAndType        #34:#35       // wrapperCache:Lcom/google/common/cache/LoadingCache;
+  #238 = Fieldref           #2.#237       // net/minecraftforge/fml/common/asm/ASMTransformerWrapper.wrapperCache:Lcom/google/common/cache/LoadingCache;
+  #239 = Utf8               java/net/URL
+  #240 = Class              #239          // java/net/URL
+  #241 = Utf8               asmgen
+  #242 = String             #241          // asmgen
+  #243 = Utf8               /
+  #244 = String             #243          // /
+  #245 = Methodref          #15.#43       // net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler."<init>":()V
+  #246 = Utf8               (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/net/URLStreamHandler;)V
+  #247 = NameAndType        #41:#246      // "<init>":(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/net/URLStreamHandler;)V
+  #248 = Methodref          #240.#247     // java/net/URL."<init>":(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/net/URLStreamHandler;)V
+  #249 = Utf8               Ljava/net/MalformedURLException;
+  #250 = Utf8               Signature
+  #251 = Utf8               Code
+  #252 = Utf8               LineNumberTable
+  #253 = Utf8               LocalVariableTable
+  #254 = Utf8               StackMapTable
+  #255 = Utf8               InnerClasses
+  #256 = Utf8               SourceFile
+  #257 = Utf8               BootstrapMethods
+  #258 = Utf8               NestMembers
+{
+  private static final java.util.Map<java.lang.String, java.lang.String> wrapperModMap;
+    descriptor: Ljava/util/Map;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Signature: #32                          // Ljava/util/Map<Ljava/lang/String;Ljava/lang/String;>;
+
+  private static final java.util.Map<java.lang.String, java.lang.String> wrapperParentMap;
+    descriptor: Ljava/util/Map;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Signature: #32                          // Ljava/util/Map<Ljava/lang/String;Ljava/lang/String;>;
+
+  private static final com.google.common.cache.LoadingCache<java.lang.String, byte[]> wrapperCache;
+    descriptor: Lcom/google/common/cache/LoadingCache;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Signature: #36                          // Lcom/google/common/cache/LoadingCache<Ljava/lang/String;[B>;
+
+  private static final java.net.URL asmGenRoot;
+    descriptor: Ljava/net/URL;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static boolean injected;
+    descriptor: Z
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  public net.minecraftforge.fml.common.asm.ASMTransformerWrapper();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #44                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 50: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraftforge/fml/common/asm/ASMTransformerWrapper;
+
+  public static java.lang.String getTransformerWrapper(net.minecraft.launchwrapper.LaunchClassLoader, java.lang.String, java.lang.String);
+    descriptor: (Lnet/minecraft/launchwrapper/LaunchClassLoader;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=5, args_size=3
+         0: getstatic     #50                 // Field injected:Z
+         3: ifne          17
+         6: iconst_1
+         7: putstatic     #50                 // Field injected:Z
+        10: aload_0
+        11: getstatic     #52                 // Field asmGenRoot:Ljava/net/URL;
+        14: invokevirtual #58                 // Method net/minecraft/launchwrapper/LaunchClassLoader.addURL:(Ljava/net/URL;)V
+        17: aload_1
+        18: invokestatic  #62                 // Method getWrapperName:(Ljava/lang/String;)Ljava/lang/String;
+        21: astore_3
+        22: aload_3
+        23: bipush        46
+        25: bipush        47
+        27: invokevirtual #68                 // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        30: invokedynamic #79,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        35: astore        4
+        37: getstatic     #81                 // Field wrapperModMap:Ljava/util/Map;
+        40: aload         4
+        42: aload_2
+        43: invokeinterface #87,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        48: pop
+        49: getstatic     #89                 // Field wrapperParentMap:Ljava/util/Map;
+        52: aload         4
+        54: aload_1
+        55: invokeinterface #87,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        60: pop
+        61: aload_3
+        62: areturn
+      StackMapTable: number_of_entries = 1
+        frame_type = 17 /* same */
+      LineNumberTable:
+        line 135: 0
+        line 137: 6
+        line 138: 10
+        line 141: 17
+        line 142: 22
+        line 143: 37
+        line 144: 49
+        line 145: 61
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      63     0 launchLoader   Lnet/minecraft/launchwrapper/LaunchClassLoader;
+            0      63     1 parentClass   Ljava/lang/String;
+            0      63     2 coreMod   Ljava/lang/String;
+           22      41     3  name   Ljava/lang/String;
+           37      26     4 fileName   Ljava/lang/String;
+
+  private static byte[] makeWrapper(java.lang.String);
+    descriptor: (Ljava/lang/String;)[B
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=7, locals=6, args_size=1
+         0: getstatic     #81                 // Field wrapperModMap:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #104,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+         9: ifeq          33
+        12: getstatic     #89                 // Field wrapperParentMap:Ljava/util/Map;
+        15: aload_0
+        16: invokeinterface #104,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        21: ifeq          33
+        24: aload_0
+        25: ldc           #106                // String .class
+        27: invokevirtual #110                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        30: ifne          47
+        33: new           #112                // class java/lang/IllegalArgumentException
+        36: dup
+        37: aload_0
+        38: invokedynamic #115,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        43: invokespecial #118                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        46: athrow
+        47: aload_0
+        48: iconst_0
+        49: aload_0
+        50: invokevirtual #122                // Method java/lang/String.length:()I
+        53: ldc           #106                // String .class
+        55: invokevirtual #122                // Method java/lang/String.length:()I
+        58: isub
+        59: invokevirtual #126                // Method java/lang/String.substring:(II)Ljava/lang/String;
+        62: astore_1
+        63: ldc           #9                  // class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$TransformerWrapper
+        65: invokestatic  #132                // Method org/objectweb/asm/Type.getType:(Ljava/lang/Class;)Lorg/objectweb/asm/Type;
+        68: astore_2
+        69: new           #134                // class org/objectweb/asm/ClassWriter
+        72: dup
+        73: iconst_2
+        74: invokespecial #137                // Method org/objectweb/asm/ClassWriter."<init>":(I)V
+        77: astore_3
+        78: aload_3
+        79: bipush        65
+        81: iconst_1
+        82: aload_1
+        83: aconst_null
+        84: aload_2
+        85: invokevirtual #141                // Method org/objectweb/asm/Type.getInternalName:()Ljava/lang/String;
+        88: aconst_null
+        89: invokevirtual #145                // Method org/objectweb/asm/ClassWriter.visit:(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+        92: ldc           #147                // String void <init> ()
+        94: invokestatic  #153                // Method org/objectweb/asm/commons/Method.getMethod:(Ljava/lang/String;)Lorg/objectweb/asm/commons/Method;
+        97: astore        4
+        99: new           #155                // class org/objectweb/asm/commons/GeneratorAdapter
+       102: dup
+       103: iconst_1
+       104: aload         4
+       106: aconst_null
+       107: aconst_null
+       108: aload_3
+       109: invokespecial #158                // Method org/objectweb/asm/commons/GeneratorAdapter."<init>":(ILorg/objectweb/asm/commons/Method;Ljava/lang/String;[Lorg/objectweb/asm/Type;Lorg/objectweb/asm/ClassVisitor;)V
+       112: astore        5
+       114: aload         5
+       116: invokevirtual #161                // Method org/objectweb/asm/commons/GeneratorAdapter.loadThis:()V
+       119: aload         5
+       121: aload_2
+       122: aload         4
+       124: invokevirtual #165                // Method org/objectweb/asm/commons/GeneratorAdapter.invokeConstructor:(Lorg/objectweb/asm/Type;Lorg/objectweb/asm/commons/Method;)V
+       127: aload         5
+       129: invokevirtual #168                // Method org/objectweb/asm/commons/GeneratorAdapter.returnValue:()V
+       132: aload         5
+       134: invokevirtual #171                // Method org/objectweb/asm/commons/GeneratorAdapter.endMethod:()V
+       137: ldc           #173                // String java.lang.String getParentClass ()
+       139: invokestatic  #153                // Method org/objectweb/asm/commons/Method.getMethod:(Ljava/lang/String;)Lorg/objectweb/asm/commons/Method;
+       142: astore        4
+       144: new           #155                // class org/objectweb/asm/commons/GeneratorAdapter
+       147: dup
+       148: iconst_4
+       149: aload         4
+       151: aconst_null
+       152: aconst_null
+       153: aload_3
+       154: invokespecial #158                // Method org/objectweb/asm/commons/GeneratorAdapter."<init>":(ILorg/objectweb/asm/commons/Method;Ljava/lang/String;[Lorg/objectweb/asm/Type;Lorg/objectweb/asm/ClassVisitor;)V
+       157: astore        5
+       159: aload         5
+       161: getstatic     #89                 // Field wrapperParentMap:Ljava/util/Map;
+       164: aload_0
+       165: invokeinterface #177,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       170: checkcast     #64                 // class java/lang/String
+       173: invokevirtual #180                // Method org/objectweb/asm/commons/GeneratorAdapter.push:(Ljava/lang/String;)V
+       176: aload         5
+       178: invokevirtual #168                // Method org/objectweb/asm/commons/GeneratorAdapter.returnValue:()V
+       181: aload         5
+       183: invokevirtual #171                // Method org/objectweb/asm/commons/GeneratorAdapter.endMethod:()V
+       186: ldc           #182                // String java.lang.String getCoreMod ()
+       188: invokestatic  #153                // Method org/objectweb/asm/commons/Method.getMethod:(Ljava/lang/String;)Lorg/objectweb/asm/commons/Method;
+       191: astore        4
+       193: new           #155                // class org/objectweb/asm/commons/GeneratorAdapter
+       196: dup
+       197: iconst_4
+       198: aload         4
+       200: aconst_null
+       201: aconst_null
+       202: aload_3
+       203: invokespecial #158                // Method org/objectweb/asm/commons/GeneratorAdapter."<init>":(ILorg/objectweb/asm/commons/Method;Ljava/lang/String;[Lorg/objectweb/asm/Type;Lorg/objectweb/asm/ClassVisitor;)V
+       206: astore        5
+       208: aload         5
+       210: getstatic     #81                 // Field wrapperModMap:Ljava/util/Map;
+       213: aload_0
+       214: invokeinterface #177,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       219: checkcast     #64                 // class java/lang/String
+       222: invokevirtual #180                // Method org/objectweb/asm/commons/GeneratorAdapter.push:(Ljava/lang/String;)V
+       225: aload         5
+       227: invokevirtual #168                // Method org/objectweb/asm/commons/GeneratorAdapter.returnValue:()V
+       230: aload         5
+       232: invokevirtual #171                // Method org/objectweb/asm/commons/GeneratorAdapter.endMethod:()V
+       235: aload_3
+       236: invokevirtual #185                // Method org/objectweb/asm/ClassWriter.visitEnd:()V
+       239: aload_3
+       240: invokevirtual #189                // Method org/objectweb/asm/ClassWriter.toByteArray:()[B
+       243: areturn
+       244: astore_2
+       245: new           #191                // class java/lang/RuntimeException
+       248: dup
+       249: aload_2
+       250: invokespecial #194                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+       253: athrow
+      Exception table:
+         from    to  target type
+            63   243   244   Class java/lang/Exception
+      StackMapTable: number_of_entries = 3
+        frame_type = 33 /* same */
+        frame_type = 13 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 196
+          locals = [ class java/lang/String, class java/lang/String ]
+          stack = [ class java/lang/Exception ]
+      LineNumberTable:
+        line 150: 0
+        line 152: 33
+        line 154: 47
+        line 158: 63
+        line 160: 69
+        line 162: 78
+        line 164: 92
+        line 165: 99
+        line 166: 114
+        line 167: 119
+        line 168: 127
+        line 169: 132
+        line 171: 137
+        line 172: 144
+        line 173: 159
+        line 174: 176
+        line 175: 181
+        line 177: 186
+        line 178: 193
+        line 179: 208
+        line 180: 225
+        line 181: 230
+        line 183: 235
+        line 185: 239
+        line 187: 244
+        line 189: 245
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           69     175     2 wrapper   Lorg/objectweb/asm/Type;
+           78     166     3 writer   Lorg/objectweb/asm/ClassWriter;
+           99     145     4     m   Lorg/objectweb/asm/commons/Method;
+          114     130     5    mg   Lorg/objectweb/asm/commons/GeneratorAdapter;
+          245       9     2     e   Ljava/lang/Exception;
+            0     254     0 fileName   Ljava/lang/String;
+           63     191     1  name   Ljava/lang/String;
+
+  private static java.lang.String getWrapperName(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #207,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+      LineNumberTable:
+        line 195: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0 parentClass   Ljava/lang/String;
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=8, locals=1, args_size=0
+         0: invokestatic  #216                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+         3: putstatic     #81                 // Field wrapperModMap:Ljava/util/Map;
+         6: invokestatic  #216                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+         9: putstatic     #89                 // Field wrapperParentMap:Ljava/util/Map;
+        12: invokestatic  #222                // Method com/google/common/cache/CacheBuilder.newBuilder:()Lcom/google/common/cache/CacheBuilder;
+        15: ldc2_w        #223                // long 30l
+        18: invokevirtual #228                // Method com/google/common/cache/CacheBuilder.maximumSize:(J)Lcom/google/common/cache/CacheBuilder;
+        21: invokevirtual #231                // Method com/google/common/cache/CacheBuilder.weakValues:()Lcom/google/common/cache/CacheBuilder;
+        24: new           #19                 // class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$1
+        27: dup
+        28: invokespecial #232                // Method net/minecraftforge/fml/common/asm/ASMTransformerWrapper$1."<init>":()V
+        31: invokevirtual #236                // Method com/google/common/cache/CacheBuilder.build:(Lcom/google/common/cache/CacheLoader;)Lcom/google/common/cache/LoadingCache;
+        34: putstatic     #238                // Field wrapperCache:Lcom/google/common/cache/LoadingCache;
+        37: iconst_0
+        38: putstatic     #50                 // Field injected:Z
+        41: new           #240                // class java/net/URL
+        44: dup
+        45: ldc           #242                // String asmgen
+        47: aconst_null
+        48: iconst_m1
+        49: ldc           #244                // String /
+        51: new           #15                 // class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler
+        54: dup
+        55: invokespecial #245                // Method net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler."<init>":()V
+        58: invokespecial #248                // Method java/net/URL."<init>":(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/net/URLStreamHandler;)V
+        61: putstatic     #52                 // Field asmGenRoot:Ljava/net/URL;
+        64: goto          77
+        67: astore_0
+        68: new           #191                // class java/lang/RuntimeException
+        71: dup
+        72: aload_0
+        73: invokespecial #194                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        76: athrow
+        77: return
+      Exception table:
+         from    to  target type
+            41    64    67   Class java/net/MalformedURLException
+      StackMapTable: number_of_entries = 2
+        frame_type = 247 /* same_locals_1_stack_item_frame_extended */
+          offset_delta = 67
+          stack = [ class java/net/MalformedURLException ]
+        frame_type = 9 /* same */
+      LineNumberTable:
+        line 52: 0
+        line 53: 6
+        line 55: 12
+        line 56: 18
+        line 57: 21
+        line 58: 31
+        line 68: 37
+        line 74: 41
+        line 79: 64
+        line 76: 67
+        line 78: 68
+        line 80: 77
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           68       9     0     e   Ljava/net/MalformedURLException;
+}
+InnerClasses:
+  public static abstract #20= #9 of #2;   // TransformerWrapper=class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$TransformerWrapper of class net/minecraftforge/fml/common/asm/ASMTransformerWrapper
+  #19;                                    // class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$1
+  private static #21= #15 of #2;          // ASMGenHandler=class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler of class net/minecraftforge/fml/common/asm/ASMTransformerWrapper
+  static #22= #7 of #2;                   // TransformerException=class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$TransformerException of class net/minecraftforge/fml/common/asm/ASMTransformerWrapper
+  private static #23= #11 of #2;          // WrapperVisitor=class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$WrapperVisitor of class net/minecraftforge/fml/common/asm/ASMTransformerWrapper
+  private static #24= #13 of #2;          // ASMGenConnection=class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenConnection of class net/minecraftforge/fml/common/asm/ASMTransformerWrapper
+  #17;                                    // class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler$1
+  public static final #29= #26 of #28;    // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+SourceFile: "ASMTransformerWrapper.java"
+BootstrapMethods:
+  0: #77 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #70 \u0001.class
+  1: #77 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #114 makeWrapper called with strange argument: \u0001
+  2: #77 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #206 $wrapper.\u0001
+NestMembers:
+  net/minecraftforge/fml/common/asm/ASMTransformerWrapper$TransformerException
+  net/minecraftforge/fml/common/asm/ASMTransformerWrapper$TransformerWrapper
+  net/minecraftforge/fml/common/asm/ASMTransformerWrapper$WrapperVisitor
+  net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenConnection
+  net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler
+  net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler$1
+  net/minecraftforge/fml/common/asm/ASMTransformerWrapper$1

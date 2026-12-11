@@ -1,0 +1,130 @@
+Compiled from "ModBase.java"
+public class org.orecruncher.dshuds.ModBase {
+  protected static org.orecruncher.dshuds.ModBase instance;
+    descriptor: Lorg/orecruncher/dshuds/ModBase;
+
+  protected static org.orecruncher.dshuds.proxy.Proxy proxy;
+    descriptor: Lorg/orecruncher/dshuds/proxy/Proxy;
+
+  protected static org.orecruncher.lib.logging.ModLog logger;
+    descriptor: Lorg/orecruncher/lib/logging/ModLog;
+
+  public static org.orecruncher.dshuds.ModBase instance();
+    descriptor: ()Lorg/orecruncher/dshuds/ModBase;
+    Code:
+         0: getstatic     #62                 // Field instance:Lorg/orecruncher/dshuds/ModBase;
+         3: areturn
+
+  public static org.orecruncher.dshuds.proxy.Proxy proxy();
+    descriptor: ()Lorg/orecruncher/dshuds/proxy/Proxy;
+    Code:
+         0: getstatic     #65                 // Field proxy:Lorg/orecruncher/dshuds/proxy/Proxy;
+         3: areturn
+
+  public static org.orecruncher.lib.logging.ModLog log();
+    descriptor: ()Lorg/orecruncher/lib/logging/ModLog;
+    Code:
+         0: getstatic     #69                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+         3: areturn
+
+  public org.orecruncher.dshuds.ModBase();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #73                 // Method java/lang/Object."<init>":()V
+         4: ldc           #74                 // String dshuds
+         6: ldc           #74                 // String dshuds
+         8: invokestatic  #80                 // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+        11: invokestatic  #86                 // Method org/orecruncher/lib/logging/ModLog.setLogger:(Ljava/lang/String;Lorg/apache/logging/log4j/Logger;)Lorg/orecruncher/lib/logging/ModLog;
+        14: putstatic     #69                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+        17: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: ldc           #74                 // String dshuds
+         2: aload_1
+         3: invokevirtual #96                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModLog:()Lorg/apache/logging/log4j/Logger;
+         6: invokestatic  #86                 // Method org/orecruncher/lib/logging/ModLog.setLogger:(Ljava/lang/String;Lorg/apache/logging/log4j/Logger;)Lorg/orecruncher/lib/logging/ModLog;
+         9: putstatic     #69                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+        12: getstatic     #69                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+        15: getstatic     #100                // Field org/orecruncher/dshuds/ModOptions.logging:Lorg/orecruncher/dshuds/ModOptions$Logging;
+        18: getfield      #104                // Field org/orecruncher/dshuds/ModOptions$Logging.enableLogging:Z
+        21: invokevirtual #108                // Method org/orecruncher/lib/logging/ModLog.setDebug:(Z)Lorg/orecruncher/lib/logging/ModLog;
+        24: pop
+        25: getstatic     #114                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        28: aload_0
+        29: invokevirtual #120                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        32: invokestatic  #122                // Method proxy:()Lorg/orecruncher/dshuds/proxy/Proxy;
+        35: aload_1
+        36: invokevirtual #126                // Method org/orecruncher/dshuds/proxy/Proxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        39: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #65                 // Field proxy:Lorg/orecruncher/dshuds/proxy/Proxy;
+         3: aload_1
+         4: invokevirtual #132                // Method org/orecruncher/dshuds/proxy/Proxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         7: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #65                 // Field proxy:Lorg/orecruncher/dshuds/proxy/Proxy;
+         3: aload_1
+         4: invokevirtual #137                // Method org/orecruncher/dshuds/proxy/Proxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         7: return
+
+  public void loadCompleted(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+    Code:
+         0: getstatic     #65                 // Field proxy:Lorg/orecruncher/dshuds/proxy/Proxy;
+         3: aload_1
+         4: invokevirtual #142                // Method org/orecruncher/dshuds/proxy/Proxy.loadCompleted:(Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+         7: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: invokestatic  #147                // Method log:()Lorg/orecruncher/lib/logging/ModLog;
+         3: ldc           #149                // String Invalid fingerprint detected!
+         5: iconst_0
+         6: anewarray     #4                  // class java/lang/Object
+         9: invokevirtual #153                // Method org/orecruncher/lib/logging/ModLog.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+        12: return
+
+  public void clientConnect(net.minecraftforge.fml.common.network.FMLNetworkEvent$ClientConnectedToServerEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/network/FMLNetworkEvent$ClientConnectedToServerEvent;)V
+    Code:
+         0: getstatic     #65                 // Field proxy:Lorg/orecruncher/dshuds/proxy/Proxy;
+         3: aload_1
+         4: invokevirtual #162                // Method org/orecruncher/dshuds/proxy/Proxy.clientConnect:(Lnet/minecraftforge/fml/common/network/FMLNetworkEvent$ClientConnectedToServerEvent;)V
+         7: return
+
+  public void clientDisconnect(net.minecraftforge.fml.common.network.FMLNetworkEvent$ClientDisconnectionFromServerEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/network/FMLNetworkEvent$ClientDisconnectionFromServerEvent;)V
+    Code:
+         0: getstatic     #65                 // Field proxy:Lorg/orecruncher/dshuds/proxy/Proxy;
+         3: aload_1
+         4: invokevirtual #167                // Method org/orecruncher/dshuds/proxy/Proxy.clientDisconnect:(Lnet/minecraftforge/fml/common/network/FMLNetworkEvent$ClientDisconnectionFromServerEvent;)V
+         7: return
+
+  public void playerLogin(net.minecraftforge.fml.common.gameevent.PlayerEvent$PlayerLoggedInEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent;)V
+    Code:
+         0: getstatic     #100                // Field org/orecruncher/dshuds/ModOptions.logging:Lorg/orecruncher/dshuds/ModOptions$Logging;
+         3: getfield      #173                // Field org/orecruncher/dshuds/ModOptions$Logging.enableVersionCheck:Z
+         6: ifeq          15
+         9: aload_1
+        10: ldc           #74                 // String dshuds
+        12: invokestatic  #179                // Method org/orecruncher/lib/VersionChecker.doCheck:(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent;Ljava/lang/String;)V
+        15: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: getstatic     #184                // Field org/orecruncher/lib/logging/ModLog.NULL_LOGGER:Lorg/orecruncher/lib/logging/ModLog;
+         3: putstatic     #69                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+         6: return
+}

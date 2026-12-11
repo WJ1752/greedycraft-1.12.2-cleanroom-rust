@@ -1,0 +1,17 @@
+Compiled from "OptiFineForgeTweaker.java"
+public class optifine.OptiFineForgeTweaker implements net.minecraft.launchwrapper.ITweaker {
+  public void injectIntoClassLoader(net.minecraft.launchwrapper.LaunchClassLoader);
+    descriptor: (Lnet/minecraft/launchwrapper/LaunchClassLoader;)V
+    Code:
+         0: invokestatic  #37                 // Method optifine/LaunchUtils.isForgeServer:()Z
+         3: ifeq          12
+         6: ldc           #43                 // String OptiFineForgeTweaker: Forge server detected, skipping class transformer
+         8: invokestatic  #22                 // Method dbg:(Ljava/lang/String;)V
+        11: return
+        12: ldc           #45                 // String OptiFineForgeTweaker: injectIntoClassLoader
+        14: invokestatic  #22                 // Method dbg:(Ljava/lang/String;)V
+        17: aload_1
+        18: ldc           #47                 // String optifine.OptiFineClassTransformer
+        20: invokevirtual #49                 // Method net/minecraft/launchwrapper/LaunchClassLoader.registerTransformer:(Ljava/lang/String;)V
+        23: return
+

@@ -1,0 +1,54 @@
+Compiled from "CoreModManager.java"
+public final class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper implements net.minecraft.launchwrapper.ITweaker {
+  public void injectIntoClassLoader(net.minecraft.launchwrapper.LaunchClassLoader);
+    descriptor: (Lnet/minecraft/launchwrapper/LaunchClassLoader;)V
+    Code:
+         0: getstatic     #83                 // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #85                 // String Injecting coremod {} \\{{}\\} class transformers
+         5: aload_0
+         6: getfield      #33                 // Field name:Ljava/lang/String;
+         9: aload_0
+        10: getfield      #35                 // Field coreModInstance:Lnet/minecraftforge/fml/relauncher/IFMLLoadingPlugin;
+        13: invokeinterface #91,  1           // InterfaceMethod net/minecraftforge/fml/relauncher/IFMLLoadingPlugin.getClass:()Ljava/lang/Class;
+        18: invokevirtual #96                 // Method java/lang/Class.getName:()Ljava/lang/String;
+        21: invokeinterface #102,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        26: invokestatic  #105                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+        29: astore_2
+        30: aload_0
+        31: getfield      #35                 // Field coreModInstance:Lnet/minecraftforge/fml/relauncher/IFMLLoadingPlugin;
+        34: invokeinterface #109,  1          // InterfaceMethod net/minecraftforge/fml/relauncher/IFMLLoadingPlugin.getASMTransformerClass:()[Ljava/lang/String;
+        39: astore_3
+        40: aload_3
+        41: ifnull        110
+        44: aload_3
+        45: astore        4
+        47: aload         4
+        49: arraylength
+        50: istore        5
+        52: iconst_0
+        53: istore        6
+        55: iload         6
+        57: iload         5
+        59: if_icmpge     110
+        62: aload         4
+        64: iload         6
+        66: aaload
+        67: astore        7
+        69: getstatic     #83                 // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+        72: ldc           #114                // String Registering transformer {}
+        74: aload         7
+        76: invokeinterface #118,  3          // InterfaceMethod org/apache/logging/log4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;)V
+        81: aload_1
+        82: aload_1
+        83: aload         7
+        85: aload_0
+        86: getfield      #33                 // Field name:Ljava/lang/String;
+        89: invokestatic  #124                // Method net/minecraftforge/fml/common/asm/ASMTransformerWrapper.getTransformerWrapper:(Lnet/minecraft/launchwrapper/LaunchClassLoader;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        92: invokevirtual #128                // Method net/minecraft/launchwrapper/LaunchClassLoader.registerTransformer:(Ljava/lang/String;)V
+        95: aload_2
+        96: aload         7
+        98: invokeinterface #132,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       103: pop
+       104: iinc          6, 1
+       107: goto          55
+    // Remaining GUI/coremod setup omitted.

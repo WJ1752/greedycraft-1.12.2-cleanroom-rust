@@ -1,0 +1,25 @@
+Compiled from "MixinMinecraft.java"
+public class github.kasuminova.stellarcore.mixin.minecraft.resources.MixinMinecraft {
+  public net.minecraft.client.resources.DefaultResourcePack field_110450_ap;
+
+  public github.kasuminova.stellarcore.mixin.minecraft.resources.MixinMinecraft();
+    Code:
+         0: aload_0
+         1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private void injectRefreshResourcesBefore(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: aload_0
+         1: getfield      #28                 // Field field_110450_ap:Lnet/minecraft/client/resources/DefaultResourcePack;
+         4: astore_3
+         5: aload_3
+         6: instanceof    #30                 // class github/kasuminova/stellarcore/mixin/util/StellarCoreResourcePack
+         9: ifeq          23
+        12: aload_3
+        13: checkcast     #30                 // class github/kasuminova/stellarcore/mixin/util/StellarCoreResourcePack
+        16: astore_2
+        17: aload_2
+        18: invokeinterface #33,  1           // InterfaceMethod github/kasuminova/stellarcore/mixin/util/StellarCoreResourcePack.stellar_core$onReload:()V
+        23: return
+}

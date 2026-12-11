@@ -1,0 +1,221 @@
+Compiled from "CustomRewardsLoader.java"
+public class chanceCubes.config.CustomRewardsLoader {
+  public void loadCustomRewards();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field folder:Ljava/io/File;
+         4: invokevirtual #104                // Method java/io/File.listFiles:()[Ljava/io/File;
+         7: astore_1
+         8: aload_1
+         9: arraylength
+        10: istore_2
+        11: iconst_0
+        12: istore_3
+        13: iload_3
+        14: iload_2
+        15: if_icmpge     416
+        18: aload_1
+        19: iload_3
+        20: aaload
+        21: astore        4
+        23: aload         4
+        25: invokevirtual #110                // Method java/io/File.isFile:()Z
+        28: ifeq          410
+        31: aload         4
+        33: invokevirtual #113                // Method java/io/File.getName:()Ljava/lang/String;
+        36: ldc           #115                // String .json
+        38: invokevirtual #121                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        41: ifne          47
+        44: goto          410
+        47: aload         4
+        49: invokevirtual #113                // Method java/io/File.getName:()Ljava/lang/String;
+        52: aload         4
+        54: invokevirtual #113                // Method java/io/File.getName:()Ljava/lang/String;
+        57: ldc           #123                // String .
+        59: invokevirtual #127                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+        62: invokevirtual #131                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        65: ldc           #115                // String .json
+        67: invokevirtual #135                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+        70: ifeq          410
+        73: getstatic     #80                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+        76: getstatic     #138                // Field org/apache/logging/log4j/Level.INFO:Lorg/apache/logging/log4j/Level;
+        79: new           #43                 // class java/lang/StringBuilder
+        82: dup
+        83: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+        86: ldc           #140                // String Loading custom rewards file
+        88: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        91: aload         4
+        93: invokevirtual #113                // Method java/io/File.getName:()Ljava/lang/String;
+        96: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        99: invokevirtual #57                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       102: invokeinterface #94,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       107: getstatic     #37                 // Field json:Lcom/google/gson/JsonParser;
+       110: new           #142                // class java/io/FileReader
+       113: dup
+       114: aload         4
+       116: invokespecial #144                // Method java/io/FileReader."<init>":(Ljava/io/File;)V
+       119: invokevirtual #148                // Method com/google/gson/JsonParser.parse:(Ljava/io/Reader;)Lcom/google/gson/JsonElement;
+       122: astore        5
+       124: goto          205
+       127: astore        6
+       129: getstatic     #80                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       132: getstatic     #86                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+       135: new           #43                 // class java/lang/StringBuilder
+       138: dup
+       139: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+       142: ldc           #150                // String Unable to parse the file
+       144: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       147: aload         4
+       149: invokevirtual #113                // Method java/io/File.getName:()Ljava/lang/String;
+       152: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       155: ldc           #152                // String . Skipping file loading.
+       157: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       160: invokevirtual #57                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       163: invokeinterface #94,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       168: getstatic     #80                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       171: getstatic     #86                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+       174: new           #43                 // class java/lang/StringBuilder
+       177: dup
+       178: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+       181: ldc           #154                // String Parse Error:
+       183: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       186: aload         6
+       188: invokevirtual #157                // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+       191: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       194: invokevirtual #57                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       197: invokeinterface #94,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       202: goto          410
+       205: iconst_0
+       206: istore        6
+       208: aload         5
+       210: invokevirtual #163                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       213: invokevirtual #169                // Method com/google/gson/JsonObject.entrySet:()Ljava/util/Set;
+       216: invokeinterface #175,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       221: astore        7
+       223: aload         7
+       225: invokeinterface #180,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       230: ifeq          361
+       233: aload         7
+       235: invokeinterface #184,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       240: checkcast     #7                  // class java/util/Map$Entry
+       243: astore        8
+       245: aload         8
+       247: invokestatic  #190                // Method chanceCubes/parsers/RewardParser.parseReward:(Ljava/util/Map$Entry;)LchanceCubes/util/CustomEntry;
+       250: astore        9
+       252: aload         9
+       254: invokevirtual #195                // Method chanceCubes/util/CustomEntry.getKey:()Ljava/lang/Object;
+       257: checkcast     #197                // class chanceCubes/rewards/defaultRewards/BasicReward
+       260: astore        10
+       262: aload         10
+       264: ifnonnull     322
+       267: getstatic     #80                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       270: getstatic     #86                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+       273: new           #43                 // class java/lang/StringBuilder
+       276: dup
+       277: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+       280: ldc           #199                // String Seems your reward is setup incorrectly, or is disabled for this version of minecraft with a depedency, and Chance Cubes was not able to parse the reward
+       282: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       285: aload         8
+       287: invokeinterface #200,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       292: checkcast     #117                // class java/lang/String
+       295: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       298: ldc           #202                // String  for the file
+       300: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       303: aload         4
+       305: invokevirtual #113                // Method java/io/File.getName:()Ljava/lang/String;
+       308: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       311: invokevirtual #57                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       314: invokeinterface #94,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       319: goto          223
+       322: aload         9
+       324: invokevirtual #205                // Method chanceCubes/util/CustomEntry.getValue:()Ljava/lang/Object;
+       327: checkcast     #207                // class java/lang/Boolean
+       330: invokevirtual #210                // Method java/lang/Boolean.booleanValue:()Z
+       333: ifeq          347
+       336: getstatic     #216                // Field chanceCubes/registry/global/GlobalCCRewardRegistry.GIANT:LchanceCubes/registry/global/GlobalCCRewardRegistry;
+       339: aload         10
+       341: invokevirtual #220                // Method chanceCubes/registry/global/GlobalCCRewardRegistry.registerReward:(LchanceCubes/rewards/IChanceCubeReward;)V
+       344: goto          355
+       347: getstatic     #223                // Field chanceCubes/registry/global/GlobalCCRewardRegistry.DEFAULT:LchanceCubes/registry/global/GlobalCCRewardRegistry;
+       350: aload         10
+       352: invokevirtual #220                // Method chanceCubes/registry/global/GlobalCCRewardRegistry.registerReward:(LchanceCubes/rewards/IChanceCubeReward;)V
+       355: iinc          6, 1
+       358: goto          223
+       361: getstatic     #80                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       364: getstatic     #138                // Field org/apache/logging/log4j/Level.INFO:Lorg/apache/logging/log4j/Level;
+       367: new           #43                 // class java/lang/StringBuilder
+       370: dup
+       371: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+       374: ldc           #225                // String Loaded custom rewards file
+       376: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       379: aload         4
+       381: invokevirtual #113                // Method java/io/File.getName:()Ljava/lang/String;
+       384: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       387: ldc           #227                // String ! Added
+       389: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       392: iload         6
+       394: invokevirtual #230                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       397: ldc           #232                // String  rewards
+       399: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       402: invokevirtual #57                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       405: invokeinterface #94,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       410: iinc          3, 1
+       413: goto          13
+       416: new           #234                // class java/text/SimpleDateFormat
+       419: dup
+       420: ldc           #236                // String MM/dd
+       422: invokespecial #237                // Method java/text/SimpleDateFormat."<init>":(Ljava/lang/String;)V
+       425: new           #239                // class java/util/Date
+       428: dup
+       429: invokespecial #240                // Method java/util/Date."<init>":()V
+       432: invokevirtual #244                // Method java/text/SimpleDateFormat.format:(Ljava/util/Date;)Ljava/lang/String;
+       435: astore_1
+       436: ldc           #246                // String POST
+       438: ldc           #248                // String https://api.theprogrammingturkey.com/chance_cubes/ChanceCubesAPI.php
+       440: iconst_2
+       441: anewarray     #192                // class chanceCubes/util/CustomEntry
+       444: dup
+       445: iconst_0
+       446: new           #192                // class chanceCubes/util/CustomEntry
+       449: dup
+       450: ldc           #250                // String version
+       452: ldc           #252                // String 1.12.2-5.0.2.385
+       454: invokespecial #255                // Method chanceCubes/util/CustomEntry."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+       457: aastore
+       458: dup
+       459: iconst_1
+       460: new           #192                // class chanceCubes/util/CustomEntry
+       463: dup
+       464: ldc_w         #257                // String date
+       467: aload_1
+       468: invokespecial #255                // Method chanceCubes/util/CustomEntry."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+       471: aastore
+       472: invokestatic  #263                // Method chanceCubes/util/HTTPUtil.getWebFile:(Ljava/lang/String;Ljava/lang/String;[LchanceCubes/util/CustomEntry;)Lcom/google/gson/JsonElement;
+       475: invokevirtual #163                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       478: astore_2
+       479: aload_0
+       480: aload_2
+       481: ldc_w         #265                // String Disabled Rewards
+       484: invokevirtual #269                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       487: invokevirtual #273                // Method com/google/gson/JsonElement.getAsJsonArray:()Lcom/google/gson/JsonArray;
+       490: invokespecial #277                // Method loadDisabledRewards:(Lcom/google/gson/JsonArray;)V
+       493: aload_0
+       494: aload_2
+       495: ldc_w         #279                // String Holiday Rewards
+       498: invokevirtual #269                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       501: invokespecial #283                // Method loadHolidayRewards:(Lcom/google/gson/JsonElement;)V
+       504: goto          526
+       507: astore_1
+       508: getstatic     #80                 // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       511: getstatic     #86                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+       514: ldc_w         #285                // String Failed to fetch remote information for the mod!
+       517: invokeinterface #94,  3           // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+       522: aload_1
+       523: invokevirtual #74                 // Method java/lang/Exception.printStackTrace:()V
+       526: return
+      Exception table:
+         from    to  target type
+            73   124   127   Class java/lang/Exception
+           416   504   507   Class java/lang/Exception
+

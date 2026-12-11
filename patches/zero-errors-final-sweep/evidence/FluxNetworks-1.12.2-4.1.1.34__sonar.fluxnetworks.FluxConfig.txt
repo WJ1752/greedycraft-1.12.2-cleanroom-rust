@@ -1,0 +1,490 @@
+Compiled from "FluxConfig.java"
+public class sonar.fluxnetworks.FluxConfig {
+  public static net.minecraftforge.common.config.Configuration config;
+    descriptor: Lnet/minecraftforge/common/config/Configuration;
+
+  public static final java.lang.String GENERAL;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String CLIENT;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String ENERGY;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String NETWORKS;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String BLACKLIST;
+    descriptor: Ljava/lang/String;
+
+  public static boolean enableButtonSound;
+    descriptor: Z
+
+  public static boolean enableOneProbeBasicInfo;
+    descriptor: Z
+
+  public static boolean enableOneProbeAdvancedInfo;
+    descriptor: Z
+
+  public static boolean enableOneProbeSneaking;
+    descriptor: Z
+
+  public static boolean enableFluxRecipe;
+    descriptor: Z
+
+  public static boolean enableOldRecipe;
+    descriptor: Z
+
+  public static boolean enableChunkLoading;
+    descriptor: Z
+
+  public static boolean enableSuperAdmin;
+    descriptor: Z
+
+  public static int defaultLimit;
+    descriptor: I
+
+  public static int basicCapacity;
+    descriptor: I
+
+  public static int basicTransfer;
+    descriptor: I
+
+  public static int herculeanCapacity;
+    descriptor: I
+
+  public static int herculeanTransfer;
+    descriptor: I
+
+  public static int gargantuanCapacity;
+    descriptor: I
+
+  public static int gargantuanTransfer;
+    descriptor: I
+
+  public static int maximumPerPlayer;
+    descriptor: I
+
+  public static int superAdminRequiredPermission;
+    descriptor: I
+
+  public static java.lang.String[] blockBlacklistStrings;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] itemBlackListStrings;
+    descriptor: [Ljava/lang/String;
+
+  public sonar.fluxnetworks.FluxConfig();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #49                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void init(java.io.File);
+    descriptor: (Ljava/io/File;)V
+    Code:
+         0: new           #55                 // class net/minecraftforge/common/config/Configuration
+         3: dup
+         4: new           #57                 // class java/io/File
+         7: dup
+         8: aload_0
+         9: invokevirtual #61                 // Method java/io/File.getPath:()Ljava/lang/String;
+        12: ldc           #63                 // String flux_networks.cfg
+        14: invokespecial #66                 // Method java/io/File."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        17: invokespecial #68                 // Method net/minecraftforge/common/config/Configuration."<init>":(Ljava/io/File;)V
+        20: putstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        23: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        26: invokevirtual #73                 // Method net/minecraftforge/common/config/Configuration.load:()V
+        29: invokestatic  #76                 // Method read:()V
+        32: invokestatic  #79                 // Method verifyAndReadBlacklist:()V
+        35: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        38: invokevirtual #82                 // Method net/minecraftforge/common/config/Configuration.save:()V
+        41: invokestatic  #85                 // Method generateFluxChunkConfig:()V
+        44: return
+
+  public static void verifyAndReadBlacklist();
+    descriptor: ()V
+    Code:
+         0: getstatic     #95                 // Field sonar/fluxnetworks/common/handler/TileEntityHandler.blockBlacklist:Ljava/util/Map;
+         3: invokeinterface #100,  1          // InterfaceMethod java/util/Map.clear:()V
+         8: getstatic     #102                // Field blockBlacklistStrings:[Ljava/lang/String;
+        11: astore_0
+        12: aload_0
+        13: arraylength
+        14: istore_1
+        15: iconst_0
+        16: istore_2
+        17: iload_2
+        18: iload_1
+        19: if_icmpge     183
+        22: aload_0
+        23: iload_2
+        24: aaload
+        25: astore_3
+        26: aload_3
+        27: ldc           #105                // String :
+        29: invokevirtual #111                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        32: ifne          67
+        35: getstatic     #117                // Field sonar/fluxnetworks/FluxNetworks.logger:Lorg/apache/logging/log4j/Logger;
+        38: new           #119                // class java/lang/StringBuilder
+        41: dup
+        42: invokespecial #120                // Method java/lang/StringBuilder."<init>":()V
+        45: ldc           #122                // String BLACKLIST ERROR:
+        47: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        50: aload_3
+        51: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        54: ldc           #128                // String  has incorrect formatting, please use \'modid:name@meta\'
+        56: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        59: invokevirtual #131                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        62: invokeinterface #137,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+        67: aload_3
+        68: astore        4
+        70: iconst_m1
+        71: istore        5
+        73: aload_3
+        74: ldc           #139                // String @
+        76: invokevirtual #111                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        79: ifeq          161
+        82: aload_3
+        83: ldc           #139                // String @
+        85: invokevirtual #143                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        88: astore        6
+        90: aload         6
+        92: iconst_0
+        93: aaload
+        94: astore        4
+        96: aload         6
+        98: iconst_1
+        99: aaload
+       100: invokestatic  #149                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+       103: istore        5
+       105: getstatic     #95                 // Field sonar/fluxnetworks/common/handler/TileEntityHandler.blockBlacklist:Ljava/util/Map;
+       108: aload         4
+       110: iload         5
+       112: invokestatic  #153                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       115: invokeinterface #157,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       120: pop
+       121: goto          158
+       124: astore        7
+       126: getstatic     #117                // Field sonar/fluxnetworks/FluxNetworks.logger:Lorg/apache/logging/log4j/Logger;
+       129: new           #119                // class java/lang/StringBuilder
+       132: dup
+       133: invokespecial #120                // Method java/lang/StringBuilder."<init>":()V
+       136: ldc           #122                // String BLACKLIST ERROR:
+       138: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       141: aload_3
+       142: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       145: ldc           #159                // String  has incorrect formatting, meta must be positive integer\'
+       147: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       150: invokevirtual #131                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       153: invokeinterface #137,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+       158: goto          177
+       161: getstatic     #95                 // Field sonar/fluxnetworks/common/handler/TileEntityHandler.blockBlacklist:Ljava/util/Map;
+       164: aload         4
+       166: iload         5
+       168: invokestatic  #153                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       171: invokeinterface #157,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       176: pop
+       177: iinc          2, 1
+       180: goto          17
+       183: getstatic     #164                // Field sonar/fluxnetworks/common/handler/ItemEnergyHandler.itemBlackList:Ljava/util/Map;
+       186: invokeinterface #100,  1          // InterfaceMethod java/util/Map.clear:()V
+       191: getstatic     #166                // Field itemBlackListStrings:[Ljava/lang/String;
+       194: astore_0
+       195: aload_0
+       196: arraylength
+       197: istore_1
+       198: iconst_0
+       199: istore_2
+       200: iload_2
+       201: iload_1
+       202: if_icmpge     366
+       205: aload_0
+       206: iload_2
+       207: aaload
+       208: astore_3
+       209: aload_3
+       210: ldc           #105                // String :
+       212: invokevirtual #111                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+       215: ifne          250
+       218: getstatic     #117                // Field sonar/fluxnetworks/FluxNetworks.logger:Lorg/apache/logging/log4j/Logger;
+       221: new           #119                // class java/lang/StringBuilder
+       224: dup
+       225: invokespecial #120                // Method java/lang/StringBuilder."<init>":()V
+       228: ldc           #122                // String BLACKLIST ERROR:
+       230: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       233: aload_3
+       234: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       237: ldc           #128                // String  has incorrect formatting, please use \'modid:name@meta\'
+       239: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       242: invokevirtual #131                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       245: invokeinterface #137,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+       250: aload_3
+       251: astore        4
+       253: iconst_m1
+       254: istore        5
+       256: aload_3
+       257: ldc           #139                // String @
+       259: invokevirtual #111                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+       262: ifeq          344
+       265: aload_3
+       266: ldc           #139                // String @
+       268: invokevirtual #143                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+       271: astore        6
+       273: aload         6
+       275: iconst_0
+       276: aaload
+       277: astore        4
+       279: aload         6
+       281: iconst_1
+       282: aaload
+       283: invokestatic  #149                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+       286: istore        5
+       288: getstatic     #164                // Field sonar/fluxnetworks/common/handler/ItemEnergyHandler.itemBlackList:Ljava/util/Map;
+       291: aload         4
+       293: iload         5
+       295: invokestatic  #153                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       298: invokeinterface #157,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       303: pop
+       304: goto          341
+       307: astore        7
+       309: getstatic     #117                // Field sonar/fluxnetworks/FluxNetworks.logger:Lorg/apache/logging/log4j/Logger;
+       312: new           #119                // class java/lang/StringBuilder
+       315: dup
+       316: invokespecial #120                // Method java/lang/StringBuilder."<init>":()V
+       319: ldc           #122                // String BLACKLIST ERROR:
+       321: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       324: aload_3
+       325: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       328: ldc           #159                // String  has incorrect formatting, meta must be positive integer\'
+       330: invokevirtual #126                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       333: invokevirtual #131                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       336: invokeinterface #137,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+       341: goto          360
+       344: getstatic     #164                // Field sonar/fluxnetworks/common/handler/ItemEnergyHandler.itemBlackList:Ljava/util/Map;
+       347: aload         4
+       349: iload         5
+       351: invokestatic  #153                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       354: invokeinterface #157,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       359: pop
+       360: iinc          2, 1
+       363: goto          200
+       366: return
+      Exception table:
+         from    to  target type
+            96   121   124   Class java/lang/Exception
+           279   304   307   Class java/lang/Exception
+
+  public static void generateFluxChunkConfig();
+    descriptor: ()V
+    Code:
+         0: invokestatic  #177                // Method net/minecraftforge/common/ForgeChunkManager.getConfig:()Lnet/minecraftforge/common/config/Configuration;
+         3: ldc           #179                // String fluxnetworks
+         5: invokevirtual #183                // Method net/minecraftforge/common/config/Configuration.hasCategory:(Ljava/lang/String;)Z
+         8: ifne          51
+        11: invokestatic  #177                // Method net/minecraftforge/common/ForgeChunkManager.getConfig:()Lnet/minecraftforge/common/config/Configuration;
+        14: ldc           #179                // String fluxnetworks
+        16: ldc           #185                // String maximumChunksPerTicket
+        18: ldc           #186                // int 1000000
+        20: invokevirtual #190                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;I)Lnet/minecraftforge/common/config/Property;
+        23: iconst_0
+        24: invokevirtual #196                // Method net/minecraftforge/common/config/Property.setMinValue:(I)Lnet/minecraftforge/common/config/Property;
+        27: pop
+        28: invokestatic  #177                // Method net/minecraftforge/common/ForgeChunkManager.getConfig:()Lnet/minecraftforge/common/config/Configuration;
+        31: ldc           #179                // String fluxnetworks
+        33: ldc           #198                // String maximumTicketCount
+        35: ldc           #186                // int 1000000
+        37: invokevirtual #190                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;I)Lnet/minecraftforge/common/config/Property;
+        40: iconst_0
+        41: invokevirtual #196                // Method net/minecraftforge/common/config/Property.setMinValue:(I)Lnet/minecraftforge/common/config/Property;
+        44: pop
+        45: invokestatic  #177                // Method net/minecraftforge/common/ForgeChunkManager.getConfig:()Lnet/minecraftforge/common/config/Configuration;
+        48: invokevirtual #82                 // Method net/minecraftforge/common/config/Configuration.save:()V
+        51: return
+
+  public static void read();
+    descriptor: ()V
+    Code:
+         0: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         3: ldc           #200                // String Default Transfer Limit
+         5: ldc           #17                 // String energy
+         7: ldc           #201                // int 800000
+         9: iconst_0
+        10: ldc           #202                // int 2147483647
+        12: ldc           #204                // String The default transfer limit of a flux connector
+        14: invokevirtual #208                // Method net/minecraftforge/common/config/Configuration.getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)I
+        17: putstatic     #210                // Field defaultLimit:I
+        20: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        23: ldc           #212                // String Basic Storage Capacity
+        25: ldc           #17                 // String energy
+        27: ldc           #186                // int 1000000
+        29: iconst_0
+        30: ldc           #202                // int 2147483647
+        32: ldc           #214                // String
+        34: invokevirtual #208                // Method net/minecraftforge/common/config/Configuration.getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)I
+        37: putstatic     #216                // Field basicCapacity:I
+        40: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        43: ldc           #218                // String Basic Storage Transfer
+        45: ldc           #17                 // String energy
+        47: sipush        20000
+        50: iconst_0
+        51: ldc           #202                // int 2147483647
+        53: ldc           #214                // String
+        55: invokevirtual #208                // Method net/minecraftforge/common/config/Configuration.getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)I
+        58: putstatic     #220                // Field basicTransfer:I
+        61: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        64: ldc           #222                // String Herculean Storage Capacity
+        66: ldc           #17                 // String energy
+        68: ldc           #223                // int 8000000
+        70: iconst_0
+        71: ldc           #202                // int 2147483647
+        73: ldc           #214                // String
+        75: invokevirtual #208                // Method net/minecraftforge/common/config/Configuration.getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)I
+        78: putstatic     #225                // Field herculeanCapacity:I
+        81: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        84: ldc           #227                // String Herculean Storage Transfer
+        86: ldc           #17                 // String energy
+        88: ldc           #228                // int 120000
+        90: iconst_0
+        91: ldc           #202                // int 2147483647
+        93: ldc           #214                // String
+        95: invokevirtual #208                // Method net/minecraftforge/common/config/Configuration.getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)I
+        98: putstatic     #230                // Field herculeanTransfer:I
+       101: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       104: ldc           #232                // String Gargantuan Storage Capacity
+       106: ldc           #17                 // String energy
+       108: ldc           #233                // int 128000000
+       110: iconst_0
+       111: ldc           #202                // int 2147483647
+       113: ldc           #214                // String
+       115: invokevirtual #208                // Method net/minecraftforge/common/config/Configuration.getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)I
+       118: putstatic     #235                // Field gargantuanCapacity:I
+       121: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       124: ldc           #237                // String Gargantuan Storage Transfer
+       126: ldc           #17                 // String energy
+       128: ldc           #238                // int 1440000
+       130: iconst_0
+       131: ldc           #202                // int 2147483647
+       133: ldc           #214                // String
+       135: invokevirtual #208                // Method net/minecraftforge/common/config/Configuration.getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)I
+       138: putstatic     #240                // Field gargantuanTransfer:I
+       141: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       144: ldc           #242                // String Maximum Networks Per Player
+       146: ldc           #20                 // String networks
+       148: iconst_3
+       149: iconst_m1
+       150: ldc           #202                // int 2147483647
+       152: ldc           #244                // String Maximum networks each player can have. -1 = no limit
+       154: invokevirtual #208                // Method net/minecraftforge/common/config/Configuration.getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)I
+       157: putstatic     #246                // Field maximumPerPlayer:I
+       160: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       163: ldc           #248                // String Allow Network Super Admin
+       165: ldc           #20                 // String networks
+       167: iconst_1
+       168: ldc           #250                // String Allows someone to be a network super admin, otherwise, no one can access or dismantle your flux devices or delete your networks without permission
+       170: invokevirtual #254                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+       173: putstatic     #256                // Field enableSuperAdmin:Z
+       176: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       179: ldc_w         #258                // String Permission level required to activate Super Admin
+       182: ldc           #20                 // String networks
+       184: iconst_1
+       185: iconst_0
+       186: ldc           #202                // int 2147483647
+       188: ldc_w         #260                // String See ops.json. If the player has permission level equal or greater to the value set here they will be able to Activate Super Admin. Setting this to 0 will allow anyone to active Super Admin.
+       191: invokevirtual #208                // Method net/minecraftforge/common/config/Configuration.getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)I
+       194: putstatic     #262                // Field superAdminRequiredPermission:I
+       197: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       200: ldc_w         #264                // String Enable Flux Recipe
+       203: ldc           #11                 // String general
+       205: iconst_1
+       206: ldc_w         #266                // String Enables redstones being compressed with the bedrock and obsidian to get flux
+       209: invokevirtual #254                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+       212: putstatic     #268                // Field enableFluxRecipe:Z
+       215: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       218: ldc_w         #270                // String Enable Old Recipe
+       221: ldc           #11                 // String general
+       223: iconst_0
+       224: ldc_w         #272                // String Enables redstone being turned into Flux when dropped in fire. (Need \"Enable Flux Recipe\" = true, so the default recipe can\'t be disabled if turns this on)
+       227: invokevirtual #254                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+       230: putstatic     #274                // Field enableOldRecipe:Z
+       233: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       236: ldc_w         #276                // String Allow Flux Chunk Loading
+       239: ldc           #11                 // String general
+       241: iconst_1
+       242: ldc_w         #278                // String Allows flux tiles to work as chunk loaders
+       245: invokevirtual #254                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+       248: putstatic     #280                // Field enableChunkLoading:Z
+       251: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       254: ldc_w         #282                // String Enable GUI Button Sound
+       257: ldc           #14                 // String client
+       259: iconst_1
+       260: ldc_w         #284                // String Enable navigation buttons sound when pressing it
+       263: invokevirtual #254                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+       266: putstatic     #286                // Field enableButtonSound:Z
+       269: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       272: ldc_w         #288                // String Enable Basic One Probe Info
+       275: ldc           #14                 // String client
+       277: iconst_1
+       278: ldc_w         #290                // String Displays: Network Name, Live Transfer Rate & Internal Buffer
+       281: invokevirtual #254                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+       284: putstatic     #292                // Field enableOneProbeBasicInfo:Z
+       287: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       290: ldc_w         #294                // String Enable Advanced One Probe Info
+       293: ldc           #14                 // String client
+       295: iconst_1
+       296: ldc_w         #296                // String Displays: Transfer Limit & Priority etc
+       299: invokevirtual #254                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+       302: putstatic     #298                // Field enableOneProbeAdvancedInfo:Z
+       305: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+       308: ldc_w         #300                // String Enable sneaking to display Advanced One Probe Info
+       311: ldc           #14                 // String client
+       313: iconst_1
+       314: ldc_w         #302                // String Displays Advanced Info when sneaking only
+       317: invokevirtual #254                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+       320: putstatic     #304                // Field enableOneProbeSneaking:Z
+       323: ldc_w         #306                // String Block Connection Blacklist
+       326: ldc           #23                 // String blacklists
+       328: iconst_1
+       329: anewarray     #107                // class java/lang/String
+       332: dup
+       333: iconst_0
+       334: ldc_w         #308                // String actuallyadditions:block_phantom_energyface
+       337: aastore
+       338: ldc_w         #310                // String a blacklist for blocks which flux connections shouldn\'t connect to, use format \'modid:name@meta\'
+       341: invokestatic  #314                // Method getBlackList:(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+       344: putstatic     #102                // Field blockBlacklistStrings:[Ljava/lang/String;
+       347: ldc_w         #316                // String Item Transfer Blacklist
+       350: ldc           #23                 // String blacklists
+       352: iconst_0
+       353: anewarray     #107                // class java/lang/String
+       356: ldc_w         #318                // String a blacklist for items which the Flux Controller shouldn\'t transfer to, use format \'modid:name@meta\'
+       359: invokestatic  #314                // Method getBlackList:(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+       362: putstatic     #166                // Field itemBlackListStrings:[Ljava/lang/String;
+       365: return
+
+  public static java.lang.String[] getBlackList(java.lang.String, java.lang.String, java.lang.String[], java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+    Code:
+         0: getstatic     #70                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         3: aload_1
+         4: aload_0
+         5: aload_2
+         6: invokevirtual #321                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+         9: astore        4
+        11: aload         4
+        13: aload_0
+        14: invokevirtual #325                // Method net/minecraftforge/common/config/Property.setLanguageKey:(Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        17: pop
+        18: aload         4
+        20: aconst_null
+        21: invokevirtual #329                // Method net/minecraftforge/common/config/Property.setValidValues:([Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        24: pop
+        25: aload         4
+        27: aload_3
+        28: invokevirtual #332                // Method net/minecraftforge/common/config/Property.setComment:(Ljava/lang/String;)V
+        31: aload         4
+        33: invokevirtual #336                // Method net/minecraftforge/common/config/Property.getStringList:()[Ljava/lang/String;
+        36: areturn
+}

@@ -1,0 +1,238 @@
+Compiled from "AtlasPngReader.java"
+public final class github.kasuminova.stellarcore.client.texture.AtlasPngReader {
+  private static final int PREFIX_SIZE;
+
+  private static final java.lang.ThreadLocal<byte[]> PREFIX;
+
+  private final javax.imageio.spi.ImageReaderSpi provider;
+
+  private github.kasuminova.stellarcore.client.texture.AtlasPngReader(javax.imageio.spi.ImageReaderSpi);
+    Code:
+         0: aload_0
+         1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #23                 // Field provider:Ljavax/imageio/spi/ImageReaderSpi;
+         9: return
+
+  public static github.kasuminova.stellarcore.client.texture.AtlasPngReader forAtlas();
+    Code:
+         0: ldc           #29                 // String PNG
+         2: invokestatic  #35                 // Method javax/imageio/ImageIO.getImageReadersByFormatName:(Ljava/lang/String;)Ljava/util/Iterator;
+         5: astore_0
+         6: aload_0
+         7: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        12: ifne          17
+        15: aconst_null
+        16: areturn
+        17: aload_0
+        18: invokeinterface #45,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        23: checkcast     #47                 // class javax/imageio/ImageReader
+        26: astore_1
+        27: aload_1
+        28: ifnonnull     33
+        31: aconst_null
+        32: areturn
+        33: aload_1
+        34: invokevirtual #51                 // Method javax/imageio/ImageReader.getOriginatingProvider:()Ljavax/imageio/spi/ImageReaderSpi;
+        37: astore_2
+        38: aload_2
+        39: ifnull        62
+        42: aload_0
+        43: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        48: ifne          62
+        51: new           #2                  // class github/kasuminova/stellarcore/client/texture/AtlasPngReader
+        54: dup
+        55: aload_2
+        56: invokespecial #53                 // Method "<init>":(Ljavax/imageio/spi/ImageReaderSpi;)V
+        59: goto          63
+        62: aconst_null
+        63: astore_3
+        64: aload_1
+        65: invokevirtual #58                 // Method javax/imageio/ImageReader.dispose:()V
+        68: aload_3
+        69: areturn
+        70: astore        4
+        72: aload_1
+        73: invokevirtual #58                 // Method javax/imageio/ImageReader.dispose:()V
+        76: aload         4
+        78: athrow
+      Exception table:
+         from    to  target type
+            33    64    70   any
+            70    72    70   any
+
+  public java.awt.image.BufferedImage read(net.minecraft.client.resources.IResource, net.minecraft.client.renderer.texture.TextureAtlasSprite) throws java.io.IOException;
+    Code:
+         0: getstatic     #71                 // Field PREFIX:Ljava/lang/ThreadLocal;
+         3: invokevirtual #76                 // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+         6: checkcast     #78                 // class "[B"
+         9: astore_3
+        10: aload_3
+        11: ifnonnull     20
+        14: sipush        2048
+        17: newarray       byte
+        19: astore_3
+        20: getstatic     #71                 // Field PREFIX:Ljava/lang/ThreadLocal;
+        23: aconst_null
+        24: invokevirtual #82                 // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+        27: aload_1
+        28: invokeinterface #88,  1           // InterfaceMethod net/minecraft/client/resources/IResource.func_110527_b:()Ljava/io/InputStream;
+        33: astore        4
+        35: iconst_0
+        36: istore        5
+        38: iload         5
+        40: aload_3
+        41: arraylength
+        42: if_icmpge     79
+        45: aload         4
+        47: aload_3
+        48: iload         5
+        50: aload_3
+        51: arraylength
+        52: iload         5
+        54: isub
+        55: invokevirtual #93                 // Method java/io/InputStream.read:([BII)I
+        58: istore        6
+        60: iload         6
+        62: iconst_m1
+        63: if_icmpne     69
+        66: goto          79
+        69: iload         5
+        71: iload         6
+        73: iadd
+        74: istore        5
+        76: goto          38
+        79: new           #95                 // class net/minecraft/client/renderer/texture/PngSizeInfo
+        82: dup
+        83: new           #97                 // class java/io/ByteArrayInputStream
+        86: dup
+        87: aload_3
+        88: iconst_0
+        89: iload         5
+        91: invokespecial #100                // Method java/io/ByteArrayInputStream."<init>":([BII)V
+        94: invokespecial #103                // Method net/minecraft/client/renderer/texture/PngSizeInfo."<init>":(Ljava/io/InputStream;)V
+        97: astore        6
+        99: aload_2
+       100: aload         6
+       102: aload_1
+       103: ldc           #105                // String animation
+       105: invokeinterface #109,  2          // InterfaceMethod net/minecraft/client/resources/IResource.func_110526_a:(Ljava/lang/String;)Lnet/minecraft/client/resources/data/IMetadataSection;
+       110: ifnull        117
+       113: iconst_1
+       114: goto          118
+       117: iconst_0
+       118: invokevirtual #115                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_188538_a:(Lnet/minecraft/client/renderer/texture/PngSizeInfo;Z)V
+       121: iload         5
+       123: aload_3
+       124: arraylength
+       125: if_icmpge     141
+       128: new           #7                  // class github/kasuminova/stellarcore/client/texture/AtlasPngReader$PrefixImageInput
+       131: dup
+       132: aload_3
+       133: iload         5
+       135: invokespecial #118                // Method github/kasuminova/stellarcore/client/texture/AtlasPngReader$PrefixImageInput."<init>":([BI)V
+       138: goto          161
+       141: new           #120                // class java/io/SequenceInputStream
+       144: dup
+       145: new           #97                 // class java/io/ByteArrayInputStream
+       148: dup
+       149: aload_3
+       150: invokespecial #123                // Method java/io/ByteArrayInputStream."<init>":([B)V
+       153: aload         4
+       155: invokespecial #126                // Method java/io/SequenceInputStream."<init>":(Ljava/io/InputStream;Ljava/io/InputStream;)V
+       158: invokestatic  #130                // Method javax/imageio/ImageIO.createImageInputStream:(Ljava/lang/Object;)Ljavax/imageio/stream/ImageInputStream;
+       161: astore        7
+       163: aload         7
+       165: ifnonnull     178
+       168: new           #69                 // class java/io/IOException
+       171: dup
+       172: ldc           #134                // String No ImageInputStream for atlas PNG
+       174: invokespecial #137                // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+       177: athrow
+       178: aload_0
+       179: getfield      #23                 // Field provider:Ljavax/imageio/spi/ImageReaderSpi;
+       182: invokevirtual #141                // Method javax/imageio/spi/ImageReaderSpi.createReaderInstance:()Ljavax/imageio/ImageReader;
+       185: astore        8
+       187: aload         8
+       189: aload         7
+       191: iconst_1
+       192: iconst_1
+       193: invokevirtual #145                // Method javax/imageio/ImageReader.setInput:(Ljava/lang/Object;ZZ)V
+       196: aload         8
+       198: iconst_0
+       199: aload         8
+       201: invokevirtual #149                // Method javax/imageio/ImageReader.getDefaultReadParam:()Ljavax/imageio/ImageReadParam;
+       204: invokevirtual #152                // Method javax/imageio/ImageReader.read:(ILjavax/imageio/ImageReadParam;)Ljava/awt/image/BufferedImage;
+       207: astore        9
+       209: aload         8
+       211: invokevirtual #58                 // Method javax/imageio/ImageReader.dispose:()V
+       214: aload         7
+       216: ifnull        226
+       219: aload         7
+       221: invokeinterface #155,  1          // InterfaceMethod javax/imageio/stream/ImageInputStream.close:()V
+       226: aload         4
+       228: ifnull        236
+       231: aload         4
+       233: invokevirtual #158                // Method java/io/InputStream.close:()V
+       236: getstatic     #71                 // Field PREFIX:Ljava/lang/ThreadLocal;
+       239: aload_3
+       240: invokevirtual #82                 // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+       243: aload         9
+       245: areturn
+       246: astore        10
+       248: aload         8
+       250: invokevirtual #58                 // Method javax/imageio/ImageReader.dispose:()V
+       253: aload         10
+       255: athrow
+       256: astore        8
+       258: aload         7
+       260: ifnull        282
+       263: aload         7
+       265: invokeinterface #155,  1          // InterfaceMethod javax/imageio/stream/ImageInputStream.close:()V
+       270: goto          282
+       273: astore        9
+       275: aload         8
+       277: aload         9
+       279: invokevirtual #162                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       282: aload         8
+       284: athrow
+       285: astore        5
+       287: aload         4
+       289: ifnull        309
+       292: aload         4
+       294: invokevirtual #158                // Method java/io/InputStream.close:()V
+       297: goto          309
+       300: astore        6
+       302: aload         5
+       304: aload         6
+       306: invokevirtual #162                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       309: aload         5
+       311: athrow
+       312: astore        11
+       314: getstatic     #71                 // Field PREFIX:Ljava/lang/ThreadLocal;
+       317: aload_3
+       318: invokevirtual #82                 // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+       321: aload         11
+       323: athrow
+      Exception table:
+         from    to  target type
+           187   209   246   any
+           246   248   246   any
+           163   214   256   Class java/lang/Throwable
+           246   256   256   Class java/lang/Throwable
+           263   270   273   Class java/lang/Throwable
+            35   226   285   Class java/lang/Throwable
+           246   285   285   Class java/lang/Throwable
+           292   297   300   Class java/lang/Throwable
+            27   236   312   any
+           246   314   312   any
+
+  static {};
+    Code:
+         0: new           #73                 // class java/lang/ThreadLocal
+         3: dup
+         4: invokespecial #178                // Method java/lang/ThreadLocal."<init>":()V
+         7: putstatic     #71                 // Field PREFIX:Ljava/lang/ThreadLocal;
+        10: return
+}

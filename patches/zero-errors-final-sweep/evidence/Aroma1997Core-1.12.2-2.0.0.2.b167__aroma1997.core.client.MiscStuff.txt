@@ -1,0 +1,173 @@
+Compiled from "MiscStuff.java"
+public class aroma1997.core.client.MiscStuff {
+  private static java.util.HashMap<java.util.UUID, aroma1997.core.client.PlayerInfo> info;
+    descriptor: Ljava/util/HashMap;
+
+  private static aroma1997.core.client.PlayerInfo EMPTY_PLAYERINFO;
+    descriptor: Laroma1997/core/client/PlayerInfo;
+
+  public aroma1997.core.client.MiscStuff();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #28                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void init();
+    descriptor: ()V
+    Code:
+         0: new           #33                 // class java/lang/Thread
+         3: dup
+         4: invokedynamic #49,  0             // InvokeDynamic #0:run:()Ljava/lang/Runnable;
+         9: ldc           #51                 // String Aroma1997Core-InitThread
+        11: invokespecial #54                 // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;Ljava/lang/String;)V
+        14: invokevirtual #57                 // Method java/lang/Thread.start:()V
+        17: return
+
+  private static void load();
+    descriptor: ()V
+    Code:
+         0: new           #61                 // class com/google/gson/JsonParser
+         3: dup
+         4: invokespecial #62                 // Method com/google/gson/JsonParser."<init>":()V
+         7: new           #64                 // class java/io/InputStreamReader
+        10: dup
+        11: new           #66                 // class java/net/URL
+        14: dup
+        15: ldc           #68                 // String https://files.aroma1997.org/mcmods/info.json
+        17: invokespecial #71                 // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        20: invokevirtual #75                 // Method java/net/URL.openStream:()Ljava/io/InputStream;
+        23: invokespecial #78                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        26: invokevirtual #82                 // Method com/google/gson/JsonParser.parse:(Ljava/io/Reader;)Lcom/google/gson/JsonElement;
+        29: invokevirtual #88                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+        32: astore_0
+        33: aload_0
+        34: invokevirtual #94                 // Method com/google/gson/JsonObject.entrySet:()Ljava/util/Set;
+        37: invokeinterface #100,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        42: astore_1
+        43: aload_1
+        44: invokeinterface #106,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        49: ifeq          169
+        52: aload_1
+        53: invokeinterface #110,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        58: checkcast     #11                 // class java/util/Map$Entry
+        61: astore_2
+        62: aload_2
+        63: invokeinterface #113,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        68: checkcast     #115                // class java/lang/String
+        71: ldc           #117                // String _
+        73: invokevirtual #121                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        76: ifeq          82
+        79: goto          43
+        82: aload_2
+        83: invokeinterface #113,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        88: checkcast     #115                // class java/lang/String
+        91: invokestatic  #125                // Method getPlayerInfoForModify:(Ljava/lang/String;)Laroma1997/core/client/PlayerInfo;
+        94: astore_3
+        95: aload_2
+        96: invokeinterface #128,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       101: checkcast     #84                 // class com/google/gson/JsonElement
+       104: invokevirtual #88                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       107: invokevirtual #94                 // Method com/google/gson/JsonObject.entrySet:()Ljava/util/Set;
+       110: invokeinterface #100,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       115: astore        4
+       117: aload         4
+       119: invokeinterface #106,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       124: ifeq          166
+       127: aload         4
+       129: invokeinterface #110,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       134: checkcast     #11                 // class java/util/Map$Entry
+       137: astore        5
+       139: aload_3
+       140: aload         5
+       142: invokeinterface #113,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       147: checkcast     #115                // class java/lang/String
+       150: aload         5
+       152: invokeinterface #128,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       157: checkcast     #84                 // class com/google/gson/JsonElement
+       160: invokevirtual #134                // Method aroma1997/core/client/PlayerInfo.add:(Ljava/lang/String;Lcom/google/gson/JsonElement;)V
+       163: goto          117
+       166: goto          43
+       169: goto          179
+       172: astore_0
+       173: ldc           #136                // String Failed to initialize Client Stuff.
+       175: aload_0
+       176: invokestatic  #142                // Method aroma1997/core/log/LogHelperPre.logException:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       179: return
+      Exception table:
+         from    to  target type
+             0   169   172   Class java/lang/Exception
+
+  public static aroma1997.core.client.PlayerInfo getPlayerInfo(com.mojang.authlib.GameProfile);
+    descriptor: (Lcom/mojang/authlib/GameProfile;)Laroma1997/core/client/PlayerInfo;
+    Code:
+         0: getstatic     #153                // Field info:Ljava/util/HashMap;
+         3: aload_0
+         4: invokevirtual #159                // Method com/mojang/authlib/GameProfile.getId:()Ljava/util/UUID;
+         7: invokevirtual #165                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #130                // class aroma1997/core/client/PlayerInfo
+        13: astore_1
+        14: aload_1
+        15: ifnonnull     22
+        18: getstatic     #167                // Field EMPTY_PLAYERINFO:Laroma1997/core/client/PlayerInfo;
+        21: astore_1
+        22: aload_1
+        23: areturn
+
+  public static aroma1997.core.client.PlayerInfo getPlayerInfoForModify(java.lang.String);
+    descriptor: (Ljava/lang/String;)Laroma1997/core/client/PlayerInfo;
+    Code:
+         0: aload_0
+         1: ldc           #172                // String .*
+         3: invokevirtual #176                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         6: ifeq          13
+         9: getstatic     #167                // Field EMPTY_PLAYERINFO:Laroma1997/core/client/PlayerInfo;
+        12: areturn
+        13: aload_0
+        14: invokestatic  #182                // Method java/util/UUID.fromString:(Ljava/lang/String;)Ljava/util/UUID;
+        17: astore_1
+        18: getstatic     #153                // Field info:Ljava/util/HashMap;
+        21: aload_1
+        22: invokevirtual #185                // Method java/util/HashMap.containsKey:(Ljava/lang/Object;)Z
+        25: ifeq          39
+        28: getstatic     #153                // Field info:Ljava/util/HashMap;
+        31: aload_1
+        32: invokevirtual #165                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        35: checkcast     #130                // class aroma1997/core/client/PlayerInfo
+        38: areturn
+        39: new           #130                // class aroma1997/core/client/PlayerInfo
+        42: dup
+        43: aload_1
+        44: invokespecial #188                // Method aroma1997/core/client/PlayerInfo."<init>":(Ljava/util/UUID;)V
+        47: astore_2
+        48: getstatic     #153                // Field info:Ljava/util/HashMap;
+        51: aload_1
+        52: aload_2
+        53: invokevirtual #192                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        56: pop
+        57: aload_2
+        58: areturn
+
+  public static void reloadAll();
+    descriptor: ()V
+    Code:
+         0: getstatic     #153                // Field info:Ljava/util/HashMap;
+         3: invokevirtual #200                // Method java/util/HashMap.clear:()V
+         6: invokestatic  #202                // Method init:()V
+         9: invokestatic  #207                // Method aroma1997/core/client/ThreadDownloadCape.resetThreads:()V
+        12: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #161                // class java/util/HashMap
+         3: dup
+         4: invokespecial #209                // Method java/util/HashMap."<init>":()V
+         7: putstatic     #153                // Field info:Ljava/util/HashMap;
+        10: new           #130                // class aroma1997/core/client/PlayerInfo
+        13: dup
+        14: invokestatic  #212                // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
+        17: invokespecial #188                // Method aroma1997/core/client/PlayerInfo."<init>":(Ljava/util/UUID;)V
+        20: putstatic     #167                // Field EMPTY_PLAYERINFO:Laroma1997/core/client/PlayerInfo;
+        23: return
+}

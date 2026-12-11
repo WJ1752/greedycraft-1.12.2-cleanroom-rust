@@ -1,0 +1,120 @@
+Compiled from "BlockTankCustom.java"
+public class xyz.phanta.fluiddrawers.block.BlockTankCustom extends xyz.phanta.fluiddrawers.block.base.BlockTankBase {
+  public xyz.phanta.fluiddrawers.block.BlockTankCustom();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: ldc           #14                 // String tank_custom
+         3: getstatic     #20                 // Field net/minecraft/block/material/Material.field_151575_d:Lnet/minecraft/block/material/Material;
+         6: invokespecial #23                 // Method xyz/phanta/fluiddrawers/block/base/BlockTankBase."<init>":(Ljava/lang/String;Lnet/minecraft/block/material/Material;)V
+         9: aload_0
+        10: getstatic     #29                 // Field net/minecraft/block/SoundType.field_185848_a:Lnet/minecraft/block/SoundType;
+        13: invokevirtual #33                 // Method func_149672_a:(Lnet/minecraft/block/SoundType;)Lnet/minecraft/block/Block;
+        16: pop
+        17: aload_0
+        18: invokedynamic #52,  0             // InvokeDynamic #0:apply:()Ljava/util/function/BiFunction;
+        23: invokevirtual #56                 // Method setTileFactory:(Ljava/util/function/BiFunction;)V
+        26: return
+
+  protected void accrueExtendedProperties(io.github.phantamanta44.libnine.util.collection.Accrue<net.minecraftforge.common.property.IUnlistedProperty<?>>);
+    descriptor: (Lio/github/phantamanta44/libnine/util/collection/Accrue;)V
+    Code:
+         0: aload_1
+         1: getstatic     #66                 // Field xyz/phanta/fluiddrawers/client/util/FramedModelData.PROP:Lnet/minecraftforge/common/property/IUnlistedProperty;
+         4: invokevirtual #72                 // Method io/github/phantamanta44/libnine/util/collection/Accrue.accept:(Ljava/lang/Object;)V
+         7: return
+
+  protected io.github.phantamanta44.libnine.item.L9ItemBlock initItemBlock();
+    descriptor: ()Lio/github/phantamanta44/libnine/item/L9ItemBlock;
+    Code:
+         0: new           #79                 // class xyz/phanta/fluiddrawers/item/block/ItemBlockTankCustom
+         3: dup
+         4: aload_0
+         5: invokespecial #82                 // Method xyz/phanta/fluiddrawers/item/block/ItemBlockTankCustom."<init>":(Lxyz/phanta/fluiddrawers/block/BlockTankCustom;)V
+         8: areturn
+
+  protected net.minecraft.item.ItemStack getDroppedDrawerItem(xyz.phanta.fluiddrawers.tile.TileTank);
+    descriptor: (Lxyz/phanta/fluiddrawers/tile/TileTank;)Lnet/minecraft/item/ItemStack;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #87                 // Method xyz/phanta/fluiddrawers/block/base/BlockTankBase.getDroppedDrawerItem:(Lxyz/phanta/fluiddrawers/tile/TileTank;)Lnet/minecraft/item/ItemStack;
+         5: astore_2
+         6: aload_1
+         7: instanceof    #89                 // class xyz/phanta/fluiddrawers/tile/base/FramedTile
+        10: ifeq          49
+        13: aload_2
+        14: invokevirtual #95                 // Method net/minecraft/item/ItemStack.func_77978_p:()Lnet/minecraft/nbt/NBTTagCompound;
+        17: astore_3
+        18: aload_3
+        19: ifnonnull     30
+        22: new           #97                 // class net/minecraft/nbt/NBTTagCompound
+        25: dup
+        26: invokespecial #99                 // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+        29: astore_3
+        30: aload_1
+        31: checkcast     #89                 // class xyz/phanta/fluiddrawers/tile/base/FramedTile
+        34: invokeinterface #103,  1          // InterfaceMethod xyz/phanta/fluiddrawers/tile/base/FramedTile.getMaterialData:()Lcom/jaquadro/minecraft/storagedrawers/block/tile/tiledata/MaterialData;
+        39: aload_3
+        40: invokevirtual #109                // Method com/jaquadro/minecraft/storagedrawers/block/tile/tiledata/MaterialData.writeToNBT:(Lnet/minecraft/nbt/NBTTagCompound;)Lnet/minecraft/nbt/NBTTagCompound;
+        43: pop
+        44: aload_2
+        45: aload_3
+        46: invokevirtual #113                // Method net/minecraft/item/ItemStack.func_77982_d:(Lnet/minecraft/nbt/NBTTagCompound;)V
+        49: aload_2
+        50: areturn
+
+  public boolean canRenderInLayer(net.minecraft.block.state.IBlockState, net.minecraft.util.BlockRenderLayer);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/BlockRenderLayer;)Z
+    Code:
+         0: aload_2
+         1: getstatic     #127                // Field net/minecraft/util/BlockRenderLayer.CUTOUT:Lnet/minecraft/util/BlockRenderLayer;
+         4: if_acmpeq     14
+         7: aload_2
+         8: getstatic     #130                // Field net/minecraft/util/BlockRenderLayer.TRANSLUCENT:Lnet/minecraft/util/BlockRenderLayer;
+        11: if_acmpne     18
+        14: iconst_1
+        15: goto          19
+        18: iconst_0
+        19: ireturn
+
+  public net.minecraft.block.state.IBlockState getExtendedState(net.minecraft.block.state.IBlockState, net.minecraft.world.IBlockAccess, net.minecraft.util.math.BlockPos);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: invokespecial #137                // Method xyz/phanta/fluiddrawers/block/base/BlockTankBase.getExtendedState:(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;
+         7: astore_1
+         8: aload_1
+         9: instanceof    #139                // class net/minecraftforge/common/property/IExtendedBlockState
+        12: ifeq          53
+        15: aload_0
+        16: aload_2
+        17: aload_3
+        18: invokevirtual #143                // Method getTileEntity:(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+        21: checkcast     #145                // class xyz/phanta/fluiddrawers/tile/TileTankCustom
+        24: astore        4
+        26: aload         4
+        28: ifnull        53
+        31: aload_1
+        32: checkcast     #139                // class net/minecraftforge/common/property/IExtendedBlockState
+        35: getstatic     #66                 // Field xyz/phanta/fluiddrawers/client/util/FramedModelData.PROP:Lnet/minecraftforge/common/property/IUnlistedProperty;
+        38: new           #62                 // class xyz/phanta/fluiddrawers/client/util/FramedModelData
+        41: dup
+        42: aload         4
+        44: invokespecial #148                // Method xyz/phanta/fluiddrawers/client/util/FramedModelData."<init>":(Lxyz/phanta/fluiddrawers/tile/base/FramedTile;)V
+        47: invokeinterface #152,  3          // InterfaceMethod net/minecraftforge/common/property/IExtendedBlockState.withProperty:(Lnet/minecraftforge/common/property/IUnlistedProperty;Ljava/lang/Object;)Lnet/minecraftforge/common/property/IExtendedBlockState;
+        52: areturn
+        53: aload_1
+        54: areturn
+
+  private static net.minecraft.tileentity.TileEntity lambda$new$0(net.minecraft.world.World, java.lang.Integer);
+    descriptor: (Lnet/minecraft/world/World;Ljava/lang/Integer;)Lnet/minecraft/tileentity/TileEntity;
+    Code:
+         0: new           #145                // class xyz/phanta/fluiddrawers/tile/TileTankCustom
+         3: dup
+         4: invokespecial #158                // Method xyz/phanta/fluiddrawers/tile/TileTankCustom."<init>":()V
+         7: areturn
+}

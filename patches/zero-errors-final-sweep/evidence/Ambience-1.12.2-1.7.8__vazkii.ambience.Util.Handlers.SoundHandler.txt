@@ -1,0 +1,471 @@
+Compiled from "SoundHandler.java"
+public class vazkii.ambience.Util.Handlers.SoundHandler {
+  public static final java.util.List<java.lang.String> SOUNDS;
+    descriptor: Ljava/util/List;
+
+  public vazkii.ambience.Util.Handlers.SoundHandler();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void registerSounds();
+    descriptor: ()V
+    Code:
+         0: new           #21                 // class java/io/FileInputStream
+         3: dup
+         4: new           #23                 // class java/lang/StringBuilder
+         7: dup
+         8: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+        11: getstatic     #30                 // Field vazkii/ambience/Ambience.resourcesDir:Ljava/io/File;
+        14: invokevirtual #34                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        17: ldc           #36                 // String \\sounds.json
+        19: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        22: invokevirtual #43                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        25: invokespecial #46                 // Method java/io/FileInputStream."<init>":(Ljava/lang/String;)V
+        28: astore_0
+        29: new           #48                 // class java/io/BufferedReader
+        32: dup
+        33: new           #50                 // class java/io/InputStreamReader
+        36: dup
+        37: aload_0
+        38: ldc           #52                 // String UTF-8
+        40: invokespecial #55                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+        43: invokespecial #58                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        46: astore_1
+        47: new           #60                 // class com/google/gson/JsonParser
+        50: dup
+        51: invokespecial #61                 // Method com/google/gson/JsonParser."<init>":()V
+        54: astore_2
+        55: aload_2
+        56: aload_1
+        57: invokevirtual #65                 // Method com/google/gson/JsonParser.parse:(Ljava/io/Reader;)Lcom/google/gson/JsonElement;
+        60: astore_3
+        61: aload_3
+        62: ifnull        174
+        65: aload_3
+        66: invokevirtual #68                 // Method com/google/gson/JsonElement.toString:()Ljava/lang/String;
+        69: ldc           #70                 // String \"name\":\"
+        71: invokevirtual #76                 // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        74: astore        4
+        76: new           #78                 // class java/util/ArrayList
+        79: dup
+        80: invokespecial #79                 // Method java/util/ArrayList."<init>":()V
+        83: astore        5
+        85: iconst_1
+        86: istore        6
+        88: iload         6
+        90: aload         4
+        92: arraylength
+        93: if_icmpge     174
+        96: aload         4
+        98: iload         6
+       100: aaload
+       101: ldc           #87                 // String \",\"
+       103: invokevirtual #76                 // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+       106: iconst_0
+       107: aaload
+       108: bipush        9
+       110: invokevirtual #91                 // Method java/lang/String.substring:(I)Ljava/lang/String;
+       113: astore        7
+       115: new           #93                 // class net/minecraft/util/ResourceLocation
+       118: dup
+       119: ldc           #95                 // String ambience
+       121: aload         7
+       123: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       126: astore        8
+       128: new           #100                // class net/minecraft/util/SoundEvent
+       131: dup
+       132: aload         8
+       134: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       137: astore        9
+       139: aload         9
+       141: aload         7
+       143: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       146: pop
+       147: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       150: aload         9
+       152: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       157: getstatic     #121                // Field SOUNDS:Ljava/util/List;
+       160: aload         7
+       162: invokeinterface #125,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       167: pop
+       168: iinc          6, 1
+       171: goto          88
+       174: goto          190
+       177: astore_0
+       178: aload_0
+       179: invokevirtual #128                // Method java/io/UnsupportedEncodingException.printStackTrace:()V
+       182: goto          190
+       185: astore_0
+       186: aload_0
+       187: invokevirtual #129                // Method java/io/FileNotFoundException.printStackTrace:()V
+       190: new           #93                 // class net/minecraft/util/ResourceLocation
+       193: dup
+       194: ldc           #95                 // String ambience
+       196: ldc           #131                // String bell1
+       198: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       201: astore_0
+       202: new           #100                // class net/minecraft/util/SoundEvent
+       205: dup
+       206: aload_0
+       207: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       210: astore_1
+       211: aload_1
+       212: ldc           #131                // String bell1
+       214: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       217: pop
+       218: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       221: aload_1
+       222: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       227: getstatic     #121                // Field SOUNDS:Ljava/util/List;
+       230: ldc           #131                // String bell1
+       232: invokeinterface #125,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       237: pop
+       238: new           #93                 // class net/minecraft/util/ResourceLocation
+       241: dup
+       242: ldc           #95                 // String ambience
+       244: ldc           #133                // String bell2
+       246: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       249: astore_0
+       250: new           #100                // class net/minecraft/util/SoundEvent
+       253: dup
+       254: aload_0
+       255: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       258: astore_1
+       259: aload_1
+       260: ldc           #133                // String bell2
+       262: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       265: pop
+       266: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       269: aload_1
+       270: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       275: getstatic     #121                // Field SOUNDS:Ljava/util/List;
+       278: ldc           #133                // String bell2
+       280: invokeinterface #125,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       285: pop
+       286: new           #93                 // class net/minecraft/util/ResourceLocation
+       289: dup
+       290: ldc           #95                 // String ambience
+       292: ldc           #135                // String wdrop1
+       294: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       297: astore_0
+       298: new           #100                // class net/minecraft/util/SoundEvent
+       301: dup
+       302: aload_0
+       303: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       306: astore_1
+       307: aload_1
+       308: ldc           #135                // String wdrop1
+       310: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       313: pop
+       314: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       317: aload_1
+       318: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       323: new           #93                 // class net/minecraft/util/ResourceLocation
+       326: dup
+       327: ldc           #95                 // String ambience
+       329: ldc           #137                // String wdrop2
+       331: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       334: astore_0
+       335: new           #100                // class net/minecraft/util/SoundEvent
+       338: dup
+       339: aload_0
+       340: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       343: astore_1
+       344: aload_1
+       345: ldc           #137                // String wdrop2
+       347: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       350: pop
+       351: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       354: aload_1
+       355: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       360: new           #93                 // class net/minecraft/util/ResourceLocation
+       363: dup
+       364: ldc           #95                 // String ambience
+       366: ldc           #139                // String wdrop3
+       368: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       371: astore_0
+       372: new           #100                // class net/minecraft/util/SoundEvent
+       375: dup
+       376: aload_0
+       377: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       380: astore_1
+       381: aload_1
+       382: ldc           #139                // String wdrop3
+       384: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       387: pop
+       388: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       391: aload_1
+       392: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       397: new           #93                 // class net/minecraft/util/ResourceLocation
+       400: dup
+       401: ldc           #95                 // String ambience
+       403: ldc           #141                // String wdrop4
+       405: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       408: astore_0
+       409: new           #100                // class net/minecraft/util/SoundEvent
+       412: dup
+       413: aload_0
+       414: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       417: astore_1
+       418: aload_1
+       419: ldc           #141                // String wdrop4
+       421: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       424: pop
+       425: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       428: aload_1
+       429: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       434: new           #93                 // class net/minecraft/util/ResourceLocation
+       437: dup
+       438: ldc           #95                 // String ambience
+       440: ldc           #143                // String horn1
+       442: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       445: astore_0
+       446: new           #100                // class net/minecraft/util/SoundEvent
+       449: dup
+       450: aload_0
+       451: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       454: astore_1
+       455: aload_1
+       456: ldc           #143                // String horn1
+       458: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       461: pop
+       462: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       465: aload_1
+       466: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       471: new           #93                 // class net/minecraft/util/ResourceLocation
+       474: dup
+       475: ldc           #95                 // String ambience
+       477: ldc           #145                // String horn2
+       479: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       482: astore_0
+       483: new           #100                // class net/minecraft/util/SoundEvent
+       486: dup
+       487: aload_0
+       488: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       491: astore_1
+       492: aload_1
+       493: ldc           #145                // String horn2
+       495: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       498: pop
+       499: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       502: aload_1
+       503: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       508: new           #93                 // class net/minecraft/util/ResourceLocation
+       511: dup
+       512: ldc           #95                 // String ambience
+       514: ldc           #147                // String horn3
+       516: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       519: astore_0
+       520: new           #100                // class net/minecraft/util/SoundEvent
+       523: dup
+       524: aload_0
+       525: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       528: astore_1
+       529: aload_1
+       530: ldc           #147                // String horn3
+       532: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       535: pop
+       536: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       539: aload_1
+       540: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       545: iconst_1
+       546: istore_2
+       547: iload_2
+       548: iconst_5
+       549: if_icmpgt     629
+       552: new           #93                 // class net/minecraft/util/ResourceLocation
+       555: dup
+       556: ldc           #95                 // String ambience
+       558: new           #23                 // class java/lang/StringBuilder
+       561: dup
+       562: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+       565: ldc           #149                // String ocarina
+       567: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       570: iload_2
+       571: invokevirtual #152                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       574: invokevirtual #43                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       577: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       580: astore_0
+       581: new           #100                // class net/minecraft/util/SoundEvent
+       584: dup
+       585: aload_0
+       586: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       589: astore_1
+       590: aload_1
+       591: new           #23                 // class java/lang/StringBuilder
+       594: dup
+       595: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+       598: ldc           #149                // String ocarina
+       600: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       603: iload_2
+       604: invokevirtual #152                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       607: invokevirtual #43                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       610: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       613: pop
+       614: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       617: aload_1
+       618: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       623: iinc          2, 1
+       626: goto          547
+       629: new           #93                 // class net/minecraft/util/ResourceLocation
+       632: dup
+       633: ldc           #95                 // String ambience
+       635: ldc           #154                // String match_sound
+       637: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       640: astore_0
+       641: new           #100                // class net/minecraft/util/SoundEvent
+       644: dup
+       645: aload_0
+       646: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       649: astore_1
+       650: aload_1
+       651: ldc           #154                // String match_sound
+       653: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       656: pop
+       657: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       660: aload_1
+       661: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       666: new           #93                 // class net/minecraft/util/ResourceLocation
+       669: dup
+       670: ldc           #95                 // String ambience
+       672: ldc           #156                // String sunssong
+       674: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       677: astore_0
+       678: new           #100                // class net/minecraft/util/SoundEvent
+       681: dup
+       682: aload_0
+       683: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       686: astore_1
+       687: aload_1
+       688: ldc           #156                // String sunssong
+       690: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       693: pop
+       694: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       697: aload_1
+       698: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       703: new           #93                 // class net/minecraft/util/ResourceLocation
+       706: dup
+       707: ldc           #95                 // String ambience
+       709: ldc           #158                // String songofstorms
+       711: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       714: astore_0
+       715: new           #100                // class net/minecraft/util/SoundEvent
+       718: dup
+       719: aload_0
+       720: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       723: astore_1
+       724: aload_1
+       725: ldc           #158                // String songofstorms
+       727: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       730: pop
+       731: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       734: aload_1
+       735: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       740: new           #93                 // class net/minecraft/util/ResourceLocation
+       743: dup
+       744: ldc           #95                 // String ambience
+       746: ldc           #160                // String bolerooffire
+       748: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       751: astore_0
+       752: new           #100                // class net/minecraft/util/SoundEvent
+       755: dup
+       756: aload_0
+       757: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       760: astore_1
+       761: aload_1
+       762: ldc           #160                // String bolerooffire
+       764: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       767: pop
+       768: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       771: aload_1
+       772: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       777: new           #93                 // class net/minecraft/util/ResourceLocation
+       780: dup
+       781: ldc           #95                 // String ambience
+       783: ldc           #162                // String horsesong
+       785: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       788: astore_0
+       789: new           #100                // class net/minecraft/util/SoundEvent
+       792: dup
+       793: aload_0
+       794: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       797: astore_1
+       798: aload_1
+       799: ldc           #162                // String horsesong
+       801: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       804: pop
+       805: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       808: aload_1
+       809: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       814: new           #93                 // class net/minecraft/util/ResourceLocation
+       817: dup
+       818: ldc           #95                 // String ambience
+       820: ldc           #164                // String preludeoflight
+       822: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       825: astore_0
+       826: new           #100                // class net/minecraft/util/SoundEvent
+       829: dup
+       830: aload_0
+       831: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       834: astore_1
+       835: aload_1
+       836: ldc           #164                // String preludeoflight
+       838: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       841: pop
+       842: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       845: aload_1
+       846: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       851: new           #93                 // class net/minecraft/util/ResourceLocation
+       854: dup
+       855: ldc           #95                 // String ambience
+       857: ldc           #166                // String serenadeofwater
+       859: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       862: astore_0
+       863: new           #100                // class net/minecraft/util/SoundEvent
+       866: dup
+       867: aload_0
+       868: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       871: astore_1
+       872: aload_1
+       873: ldc           #166                // String serenadeofwater
+       875: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       878: pop
+       879: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       882: aload_1
+       883: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       888: new           #93                 // class net/minecraft/util/ResourceLocation
+       891: dup
+       892: ldc           #95                 // String ambience
+       894: ldc           #168                // String minuetofforest
+       896: invokespecial #98                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       899: astore_0
+       900: new           #100                // class net/minecraft/util/SoundEvent
+       903: dup
+       904: aload_0
+       905: invokespecial #103                // Method net/minecraft/util/SoundEvent."<init>":(Lnet/minecraft/util/ResourceLocation;)V
+       908: astore_1
+       909: aload_1
+       910: ldc           #168                // String minuetofforest
+       912: invokevirtual #107                // Method net/minecraft/util/SoundEvent.setRegistryName:(Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+       915: pop
+       916: getstatic     #113                // Field net/minecraftforge/fml/common/registry/ForgeRegistries.SOUND_EVENTS:Lnet/minecraftforge/registries/IForgeRegistry;
+       919: aload_1
+       920: invokeinterface #119,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       925: return
+      Exception table:
+         from    to  target type
+             0   174   177   Class java/io/UnsupportedEncodingException
+             0   174   185   Class java/io/FileNotFoundException
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #78                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #79                 // Method java/util/ArrayList."<init>":()V
+         7: putstatic     #121                // Field SOUNDS:Ljava/util/List;
+        10: return
+}

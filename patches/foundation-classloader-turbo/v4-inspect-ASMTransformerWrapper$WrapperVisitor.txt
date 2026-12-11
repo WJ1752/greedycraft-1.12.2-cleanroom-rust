@@ -1,0 +1,60 @@
+Compiled from "ASMTransformerWrapper.java"
+class net.minecraftforge.fml.common.asm.ASMTransformerWrapper$WrapperVisitor extends org.objectweb.asm.ClassVisitor {
+  private final java.lang.String name;
+
+  private final java.lang.String parentClass;
+
+  public net.minecraftforge.fml.common.asm.ASMTransformerWrapper$WrapperVisitor(org.objectweb.asm.ClassVisitor, java.lang.String, java.lang.String);
+    Code:
+         0: aload_0
+         1: ldc           #14                 // int 589824
+         3: aload_1
+         4: invokespecial #17                 // Method org/objectweb/asm/ClassVisitor."<init>":(ILorg/objectweb/asm/ClassVisitor;)V
+         7: aload_0
+         8: aload_2
+         9: bipush        46
+        11: bipush        47
+        13: invokevirtual #23                 // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        16: putfield      #25                 // Field name:Ljava/lang/String;
+        19: aload_0
+        20: aload_3
+        21: putfield      #27                 // Field parentClass:Ljava/lang/String;
+        24: return
+
+  public void visit(int, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String[]);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: iload_2
+         3: aload_0
+         4: getfield      #25                 // Field name:Ljava/lang/String;
+         7: aload         4
+         9: aload         5
+        11: aload         6
+        13: invokespecial #35                 // Method org/objectweb/asm/ClassVisitor.visit:(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+        16: return
+
+  public org.objectweb.asm.FieldVisitor visitField(int, java.lang.String, java.lang.String, java.lang.String, java.lang.Object);
+    Code:
+         0: aload_2
+         1: ldc           #45                 // String parentClass
+         3: invokevirtual #49                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         6: ifeq          23
+         9: aload_0
+        10: iload_1
+        11: aload_2
+        12: aload_3
+        13: aload         4
+        15: aload_0
+        16: getfield      #27                 // Field parentClass:Ljava/lang/String;
+        19: invokespecial #51                 // Method org/objectweb/asm/ClassVisitor.visitField:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Lorg/objectweb/asm/FieldVisitor;
+        22: areturn
+        23: aload_0
+        24: iload_1
+        25: aload_2
+        26: aload_3
+        27: aload         4
+        29: aload         5
+        31: invokespecial #51                 // Method org/objectweb/asm/ClassVisitor.visitField:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Lorg/objectweb/asm/FieldVisitor;
+        34: areturn
+}

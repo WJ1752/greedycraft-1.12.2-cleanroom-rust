@@ -1,5 +1,25 @@
 # GreedyCraft Cleanroom migration log
 
+## v1.3.6 90 秒内启动、开放 8G 堆 / 6 区块 ~6 GiB、区块空洞自愈与光影/帧时间全面根治
+
+- **Foundation `TransformedClassCache` v4 + Java 25 AOT 启动提速**（见 `patches/foundation-classloader-turbo/`）：实现紧凑开放寻址类缓存回放（55,864+ 类）、解包 `$wrapper.` 转换器名、过滤空 Manifest、将 `DirectZipClassReader` 空闲释放阈值调至 120s 防止启动中途关闭 JAR 句柄，并在到达主菜单完成一次启动落盘后暂停游玩期周期全量重写（仅在退出游戏时统一落盘晚加载类），彻底消除游玩期间 255 MB 全量刷盘与全局类加载锁卡顿。21,917 项单元/回归测试 + ASM `BasicVerifier` + JDK 25 `-Xverify:all` 全通。
+- **`gc112-resource-fastpath-1.0.jar` 启动/切光影/零报错深度强化**（见 `patches/resource-reload-speedup/`）：
+  - 7 项启动快路径（懒加载 `SearchTree`、零正则 `TextFormatting`、CraftTweaker/匠魂工具提示与熔炼匹配快路径、`FolderResourcePack` 文件缓存、OptiFine `ResUtils.collectFilesZIP` 精简缓存、`FMLClientHandler.finishMinecraftLoading` 资源回收）。
+  - 切光影防卡死与零拷贝解码：`StbPngDecoder` 复用 `ThreadLocal<byte[]>` 消除 95,000+ 临时字节数组分配；保留 74 条精简 CTM ZIP 路径索引（约 55 KB），切光影 CTM 扫描从 `28,000 ms` 降至 **`18 ms`（1,555× 提速）**；选择性跳过光影重载无关资源监听器（Patchouli/音频/语言/字体等）；在 `Shaders.loadShaderPack` 中泵送窗口消息防止 Windows 未响应。
+  - 修复 `StellarCore` 与 `TConstruct` `ModifierModelLoader` 方法名错配（`onResourceManagerReload` vs `func_110549_a` 导致 `stellar_core$cacheLoaded` 未重置、切光影报 31 条 `tconstruct-API`/`conarm` `LoaderException`）；降级 `cyclicmagic` 新玩家首次进服空档误报为 `INFO`；为 `MemoryCleaner` 接入跨维度清理钩子。16,619 项验证（含 16 线程 18,724 次并发重载 0 异常、3,000 张 PNG 像素一致与 8 个保护类逐字节一致）全部通过。
+- **区块加载提速、并发安全与 `16×16×16` 空洞自愈**（见 `patches/chunk-turbo/`）：
+  - `PlayerChunkMap.tick()` 已生成区块发送上限 `81 → 128`；`ChunkRenderDispatcher` 调整为 **4 个 `Chunk Batcher` 线程 / 8 个 `RegionRenderCacheBuilder`（2:1）**。
+  - 为 `ChunkProviderClient` 注入零分配 `StampedLock` 乐观读保护 `Long2ObjectOpenHashMap` 并发读写（6 读 1 写 × 50,000 次压力测试 0 漏读）。
+  - 修复 `RenderGlobal.updateChunks` 与 `RenderGlobal.setupTerrain`（近身 `<= 27.7` 格同步重建）清脏顺序竞态（先清脏再提交、拒绝则回滚脏标记）。
+  - 修复 `ChunkRenderWorker` 缺邻块静默早退丢重试（补全 `generator.finish()` + 延迟重试并唤醒 `displayListEntitiesDirty`），并内置每 250ms 轮询的轻量不可见空洞自愈器（检测到世界非空但网格为 `DUMMY`/`isEmpty()` 时清理过期 `RenderChunk.chunk` 引用并自动重标刷新，4 秒单区段冷却防空转）。530 方法 ASM `BasicVerifier` + 380 行为断言 + JDK 25 `-Xverify:all` 全通。
+- **开放大堆上限、根治 30 秒冻结与 1% Low 平滑**：
+  - `scripts/launch-greedycraft-112.ps1`：`balanced` 档在 `>= 20 GiB` 主机开放 `-Xms2048M -Xmx8192M`（`12–20 GiB` 为 `-Xmx6144M`）、`-XX:MaxDirectMemorySize=1024M`，启用 `-XX:+ExplicitGCInvokesConcurrent`，移除 15 秒周期 GC，收紧 `-XX:MaxGCPauseMillis=50`，放宽堆回缩评估至 `45s / 20s`；保留紧缩堆参数确保 6 区块无光影下工作集稳定在 ~6 GiB。
+  - `memorycleaner.cfg` 将 `I:forceCleanPercentage` 设为 `100`（解决原模组以已提交堆而非最大堆作分母导致的每 30 秒 2–3 秒 STW 冻结，保留进服/换维度清理）；`optionsof.txt` 关闭 `ofFastMath` 与 `ofChunkUpdatesDynamic`、`ofChunkUpdates:2`、`ofRenderRegions:false`；`dynview.cfg` 放开 `6–16` 视距；平滑 `chunkgenlimit.cfg`（`6 / 12ms`）与 `cqrepoured.cfg`（`8000 / 8ms`）。
+- **实机可视窗口验收（RTX 3070 Ti / 31.8 GiB / Windows x64，`-VisibleWindow` 1920×1080，`-Xmx8192M`）**：
+  - **启动耗时**：冷基线 `175.6 s` → Wave 17 纪录 **`81.28 s`**（Surge `75.37 s`），Wave 19 全套无卡顿配置实测 **`87.33 s`**（Surge `81.19 s`），均满足 `<= 90 s` 目标；`47,493` 张纹理图集缓存 `48–61 ms` 命中。
+  - **报错与烟测**：Wave 19 & Wave 20 全流程验收 `runtime_errors = 0`、`crafttweaker_errors = 0`、`crafttweaker_warnings = 0`、`cleanmix_critical = 0`、`crash_reports = 0`、`chisel_ctm_sprites = 420`、`enderio_alloy_recipes = 1083`、全机械与四维度烟测 **`PASS`**。
+  - **帧率、1% Low 与内存**：Wave 19 6 区块全维度烟测中，主世界探索 **559 FPS / P99 `8.08 ms`（124 FPS 1% Low）**、下界 **662 FPS / P99 `7.44 ms`**、末地 **840 FPS / P99 `3.16 ms`**、稳态 **694 FPS / P99 `3.60 ms`（278 FPS 1% Low）** 与 `6.59 ms` tick 锁满 20 TPS；主世界 6 区块无光影工作集 **`6.08–6.09 GiB`**（Wave 18b 紧缩稳态 PrivWS `5.96 GiB`），同时开放 `8,192 MiB` 上限供玩家自由开启光影与 12–16 区块视距。
+
 ## v1.3.5 便携模型快照、内嵌图集与 AE2 兼容
 
 - **StellarCore 便携模型指纹与内嵌默认图集布局**（见 `patches/stellarcore-atlas/`）：将目录资源指纹从绝对路径和修改时间改为相对路径、字节长度与 CRC32，并随发行模板附带验证后的 `stellarcore_vanilla_model_cache_ec23b6ee0c3ae775.dat`（23,454 项）与 `stellarcore_blockstate_cache_ec23b6ee0c3ae775.dat`（6,653 项）；在 `StellarCore-1.6.11.jar` 中内嵌经校验的默认图集布局 `gc112-default-atlas.dat`。新路径隔离副本在移除本地 `stellarcore_stitcher_cache_*.dat` 后启动，实测零失效命中上述全部模型与方块状态快照，并命中内嵌布局以 `284 ms` 完成全部 `47,472` 张纹理拼接（`cached + 0 extra`）。在 RTX 3070 Ti / 31.8 GiB 主机上，可见窗口入口到主菜单计时降至 **152.961–168.525 秒**（仍待独立重启冷启动复测）。

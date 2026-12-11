@@ -1,0 +1,320 @@
+Compiled from "ModBase.java"
+public class org.orecruncher.dsurround.ModBase {
+  public static final java.lang.String SERVER_VERSION;
+    descriptor: Ljava/lang/String;
+
+  protected static org.orecruncher.dsurround.ModBase instance;
+    descriptor: Lorg/orecruncher/dsurround/ModBase;
+
+  protected static org.orecruncher.dsurround.proxy.IProxy proxy;
+    descriptor: Lorg/orecruncher/dsurround/proxy/IProxy;
+
+  protected static org.orecruncher.lib.logging.ModLog logger;
+    descriptor: Lorg/orecruncher/lib/logging/ModLog;
+
+  protected static net.minecraftforge.common.config.Configuration config;
+    descriptor: Lnet/minecraftforge/common/config/Configuration;
+
+  protected static java.io.File dataDirectory;
+    descriptor: Ljava/io/File;
+
+  protected static boolean installedOnServer;
+    descriptor: Z
+
+  protected static boolean devMode;
+    descriptor: Z
+
+  protected static boolean isInitialized;
+    descriptor: Z
+
+  public static org.orecruncher.dsurround.ModBase instance();
+    descriptor: ()Lorg/orecruncher/dsurround/ModBase;
+    Code:
+         0: getstatic     #79                 // Field instance:Lorg/orecruncher/dsurround/ModBase;
+         3: areturn
+
+  public static org.orecruncher.dsurround.proxy.IProxy proxy();
+    descriptor: ()Lorg/orecruncher/dsurround/proxy/IProxy;
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: areturn
+
+  public static net.minecraftforge.common.config.Configuration config();
+    descriptor: ()Lnet/minecraftforge/common/config/Configuration;
+    Code:
+         0: getstatic     #85                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         3: areturn
+
+  public static org.orecruncher.lib.logging.ModLog log();
+    descriptor: ()Lorg/orecruncher/lib/logging/ModLog;
+    Code:
+         0: getstatic     #89                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+         3: areturn
+
+  public static java.io.File dataDirectory();
+    descriptor: ()Ljava/io/File;
+    Code:
+         0: getstatic     #92                 // Field dataDirectory:Ljava/io/File;
+         3: areturn
+
+  public static boolean isInstalledOnServer();
+    descriptor: ()Z
+    Code:
+         0: getstatic     #96                 // Field installedOnServer:Z
+         3: ireturn
+
+  public static boolean isDeveloperMode();
+    descriptor: ()Z
+    Code:
+         0: getstatic     #99                 // Field devMode:Z
+         3: ireturn
+
+  public static boolean isInitialized();
+    descriptor: ()Z
+    Code:
+         0: getstatic     #101                // Field isInitialized:Z
+         3: ireturn
+
+  public static boolean routePacketToServer();
+    descriptor: ()Z
+    Code:
+         0: invokestatic  #107                // Method isInstalledOnServer:()Z
+         3: ifeq          19
+         6: invokestatic  #113                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         9: invokevirtual #116                // Method net/minecraft/client/Minecraft.func_71387_A:()Z
+        12: ifne          19
+        15: iconst_1
+        16: goto          20
+        19: iconst_0
+        20: ireturn
+
+  public org.orecruncher.dsurround.ModBase();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #120                // Method java/lang/Object."<init>":()V
+         4: ldc           #121                // String dsurround
+         6: ldc           #121                // String dsurround
+         8: invokestatic  #127                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+        11: invokestatic  #133                // Method org/orecruncher/lib/logging/ModLog.setLogger:(Ljava/lang/String;Lorg/apache/logging/log4j/Logger;)Lorg/orecruncher/lib/logging/ModLog;
+        14: putstatic     #89                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+        17: ldc           #135                // String dsurround.devMode
+        19: invokestatic  #141                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+        22: astore_1
+        23: aload_1
+        24: invokestatic  #147                // Method org/apache/commons/lang3/StringUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+        27: ifne          55
+        30: ldc           #149                // String true
+        32: aload_1
+        33: invokevirtual #155                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        36: ifeq          55
+        39: iconst_1
+        40: putstatic     #99                 // Field devMode:Z
+        43: getstatic     #89                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+        46: ldc           #157                // String RUNNING IN DEVELOPMENT MODE
+        48: iconst_0
+        49: anewarray     #4                  // class java/lang/Object
+        52: invokevirtual #161                // Method org/orecruncher/lib/logging/ModLog.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+        55: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: getstatic     #172                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         3: aload_0
+         4: invokevirtual #178                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+         7: new           #180                // class java/io/File
+        10: dup
+        11: aload_1
+        12: invokevirtual #185                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModConfigurationDirectory:()Ljava/io/File;
+        15: ldc           #121                // String dsurround
+        17: invokespecial #188                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        20: putstatic     #92                 // Field dataDirectory:Ljava/io/File;
+        23: getstatic     #92                 // Field dataDirectory:Ljava/io/File;
+        26: invokevirtual #191                // Method java/io/File.mkdirs:()Z
+        29: pop
+        30: new           #193                // class net/minecraftforge/common/config/Configuration
+        33: dup
+        34: new           #180                // class java/io/File
+        37: dup
+        38: getstatic     #92                 // Field dataDirectory:Ljava/io/File;
+        41: ldc           #195                // String dsurround.cfg
+        43: invokespecial #188                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        46: ldc           #196                // String 3.6.2.1
+        48: invokespecial #197                // Method net/minecraftforge/common/config/Configuration."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        51: putstatic     #85                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        54: getstatic     #85                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        57: invokevirtual #200                // Method net/minecraftforge/common/config/Configuration.load:()V
+        60: getstatic     #85                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        63: invokestatic  #203                // Method org/orecruncher/dsurround/ModOptions.load:(Lnet/minecraftforge/common/config/Configuration;)V
+        66: getstatic     #85                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        69: invokevirtual #206                // Method net/minecraftforge/common/config/Configuration.save:()V
+        72: getstatic     #89                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+        75: getstatic     #209                // Field org/orecruncher/dsurround/ModOptions$logging.enableDebugLogging:Z
+        78: invokevirtual #213                // Method org/orecruncher/lib/logging/ModLog.setDebug:(Z)Lorg/orecruncher/lib/logging/ModLog;
+        81: pop
+        82: getstatic     #89                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+        85: getstatic     #217                // Field org/orecruncher/dsurround/ModOptions$logging.debugFlagMask:I
+        88: invokevirtual #221                // Method org/orecruncher/lib/logging/ModLog.setTraceMask:(I)Lorg/orecruncher/lib/logging/ModLog;
+        91: pop
+        92: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+        95: aload_1
+        96: invokeinterface #225,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+       101: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: aload_1
+         4: invokeinterface #231,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         9: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: aload_1
+         4: invokeinterface #236,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         9: getstatic     #85                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        12: invokevirtual #206                // Method net/minecraftforge/common/config/Configuration.save:()V
+        15: return
+
+  public void loadCompleted(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: aload_1
+         4: invokeinterface #241,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.loadCompleted:(Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+         9: iconst_1
+        10: putstatic     #101                // Field isInitialized:Z
+        13: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: invokestatic  #246                // Method log:()Lorg/orecruncher/lib/logging/ModLog;
+         3: ldc           #248                // String Invalid fingerprint detected!
+         5: iconst_0
+         6: anewarray     #4                  // class java/lang/Object
+         9: invokevirtual #251                // Method org/orecruncher/lib/logging/ModLog.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+        12: return
+
+  public boolean checkModLists(java.util.Map<java.lang.String, java.lang.String>, net.minecraftforge.fml.relauncher.Side);
+    descriptor: (Ljava/util/Map;Lnet/minecraftforge/fml/relauncher/Side;)Z
+    Code:
+         0: aload_1
+         1: ldc           #121                // String dsurround
+         3: invokeinterface #261,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         8: checkcast     #151                // class java/lang/String
+        11: astore_3
+        12: aload_2
+        13: getstatic     #266                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+        16: if_acmpne     90
+        19: aload_3
+        20: invokestatic  #147                // Method org/apache/commons/lang3/StringUtils.isEmpty:(Ljava/lang/CharSequence;)Z
+        23: ifne          30
+        26: iconst_1
+        27: goto          31
+        30: iconst_0
+        31: putstatic     #96                 // Field installedOnServer:Z
+        34: getstatic     #96                 // Field installedOnServer:Z
+        37: ifeq          90
+        40: invokestatic  #246                // Method log:()Lorg/orecruncher/lib/logging/ModLog;
+        43: ldc_w         #268                // String %s version %s is installed on the server
+        46: iconst_2
+        47: anewarray     #4                  // class java/lang/Object
+        50: dup
+        51: iconst_0
+        52: ldc_w         #270                // String Dynamic Surroundings
+        55: aastore
+        56: dup
+        57: iconst_1
+        58: aload_3
+        59: aastore
+        60: invokevirtual #161                // Method org/orecruncher/lib/logging/ModLog.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+        63: aload_3
+        64: ldc           #54                 // String 3.5.0.0
+        66: invokestatic  #276                // Method org/orecruncher/lib/VersionHelper.compareVersions:(Ljava/lang/String;Ljava/lang/String;)I
+        69: ifge          90
+        72: invokestatic  #246                // Method log:()Lorg/orecruncher/lib/logging/ModLog;
+        75: ldc_w         #278                // String For the best experience the server should be running at least version %s
+        78: iconst_1
+        79: anewarray     #4                  // class java/lang/Object
+        82: dup
+        83: iconst_0
+        84: ldc           #54                 // String 3.5.0.0
+        86: aastore
+        87: invokevirtual #161                // Method org/orecruncher/lib/logging/ModLog.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+        90: iconst_1
+        91: ireturn
+
+  public void clientConnect(net.minecraftforge.fml.common.network.FMLNetworkEvent$ClientConnectedToServerEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/network/FMLNetworkEvent$ClientConnectedToServerEvent;)V
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: aload_1
+         4: invokeinterface #291,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.clientConnect:(Lnet/minecraftforge/fml/common/network/FMLNetworkEvent$ClientConnectedToServerEvent;)V
+         9: return
+
+  public void clientDisconnect(net.minecraftforge.fml.common.network.FMLNetworkEvent$ClientDisconnectionFromServerEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/network/FMLNetworkEvent$ClientDisconnectionFromServerEvent;)V
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: aload_1
+         4: invokeinterface #296,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.clientDisconnect:(Lnet/minecraftforge/fml/common/network/FMLNetworkEvent$ClientDisconnectionFromServerEvent;)V
+         9: iconst_0
+        10: putstatic     #96                 // Field installedOnServer:Z
+        13: return
+
+  public void playerLogin(net.minecraftforge.fml.common.gameevent.PlayerEvent$PlayerLoggedInEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent;)V
+    Code:
+         0: getstatic     #302                // Field org/orecruncher/dsurround/ModOptions$logging.enableVersionChecking:Z
+         3: ifeq          12
+         6: aload_1
+         7: ldc           #121                // String dsurround
+         9: invokestatic  #308                // Method org/orecruncher/lib/VersionChecker.doCheck:(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent;Ljava/lang/String;)V
+        12: return
+
+  public void serverAboutToStart(net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerAboutToStartEvent;)V
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: aload_1
+         4: invokeinterface #313,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.serverAboutToStart:(Lnet/minecraftforge/fml/common/event/FMLServerAboutToStartEvent;)V
+         9: return
+
+  public void serverStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: aload_1
+         4: invokeinterface #318,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.serverStarting:(Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+         9: return
+
+  public void serverStopping(net.minecraftforge.fml.common.event.FMLServerStoppingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStoppingEvent;)V
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: aload_1
+         4: invokeinterface #323,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.serverStopping:(Lnet/minecraftforge/fml/common/event/FMLServerStoppingEvent;)V
+         9: return
+
+  public void serverStopped(net.minecraftforge.fml.common.event.FMLServerStoppedEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStoppedEvent;)V
+    Code:
+         0: getstatic     #82                 // Field proxy:Lorg/orecruncher/dsurround/proxy/IProxy;
+         3: aload_1
+         4: invokeinterface #328,  2          // InterfaceMethod org/orecruncher/dsurround/proxy/IProxy.serverStopped:(Lnet/minecraftforge/fml/common/event/FMLServerStoppedEvent;)V
+         9: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: getstatic     #333                // Field org/orecruncher/lib/logging/ModLog.NULL_LOGGER:Lorg/orecruncher/lib/logging/ModLog;
+         3: putstatic     #89                 // Field logger:Lorg/orecruncher/lib/logging/ModLog;
+         6: iconst_0
+         7: putstatic     #101                // Field isInitialized:Z
+        10: return
+}

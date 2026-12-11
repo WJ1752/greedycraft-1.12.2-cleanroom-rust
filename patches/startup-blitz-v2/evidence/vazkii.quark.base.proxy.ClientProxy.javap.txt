@@ -1,0 +1,91 @@
+Compiled from "ClientProxy.java"
+public class vazkii.quark.base.proxy.ClientProxy extends vazkii.quark.base.proxy.CommonProxy {
+  private static vazkii.quark.base.client.ResourceProxy resourceProxy;
+
+  public vazkii.quark.base.proxy.ClientProxy();
+    Code:
+         0: aload_0
+         1: invokespecial #11                 // Method vazkii/quark/base/proxy/CommonProxy."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    Code:
+         0: invokestatic  #21                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: getfield      #25                 // Field net/minecraft/client/Minecraft.field_110449_ao:Ljava/util/List;
+         6: astore_2
+         7: new           #27                 // class vazkii/quark/base/client/ResourceProxy
+        10: dup
+        11: aload_1
+        12: invokevirtual #33                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSourceFile:()Ljava/io/File;
+        15: invokespecial #36                 // Method vazkii/quark/base/client/ResourceProxy."<init>":(Ljava/io/File;)V
+        18: putstatic     #38                 // Field resourceProxy:Lvazkii/quark/base/client/ResourceProxy;
+        21: aload_2
+        22: getstatic     #38                 // Field resourceProxy:Lvazkii/quark/base/client/ResourceProxy;
+        25: invokeinterface #44,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        30: pop
+        31: aload_2
+        32: invokestatic  #50                 // Method vazkii/quark/vanity/feature/EmoteSystem.addResourcePack:(Ljava/util/List;)V
+        35: aload_0
+        36: aload_1
+        37: invokespecial #52                 // Method vazkii/quark/base/proxy/CommonProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        40: aload_1
+        41: invokestatic  #57                 // Method vazkii/quark/base/module/ModuleLoader.preInitClient:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        44: invokestatic  #63                 // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+        47: iconst_1
+        48: anewarray     #65                 // class net/minecraftforge/client/resource/IResourceType
+        51: dup
+        52: iconst_0
+        53: getstatic     #71                 // Field net/minecraftforge/client/resource/VanillaResourceType.TEXTURES:Lnet/minecraftforge/client/resource/VanillaResourceType;
+        56: aastore
+        57: invokevirtual #75                 // Method net/minecraftforge/fml/client/FMLClientHandler.refreshResources:([Lnet/minecraftforge/client/resource/IResourceType;)V
+        60: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    Code:
+         0: invokestatic  #86                 // Method vazkii/quark/base/client/ContributorRewardHandler.setupClient:()V
+         3: aload_0
+         4: aload_1
+         5: invokespecial #88                 // Method vazkii/quark/base/proxy/CommonProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         8: aload_1
+         9: invokestatic  #91                 // Method vazkii/quark/base/module/ModuleLoader.initClient:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+        12: getstatic     #97                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        15: ldc           #99                 // class vazkii/quark/base/client/gui/config/ConfigEvents
+        17: invokevirtual #105                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        20: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #110                // Method vazkii/quark/base/proxy/CommonProxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         5: aload_1
+         6: invokestatic  #113                // Method vazkii/quark/base/module/ModuleLoader.postInitClient:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         9: return
+
+  public void doEmote(java.lang.String, java.lang.String, int);
+    Code:
+         0: invokestatic  #21                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: getfield      #120                // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+         6: astore        4
+         8: aload         4
+        10: aload_1
+        11: invokevirtual #126                // Method net/minecraft/world/World.func_72924_a:(Ljava/lang/String;)Lnet/minecraft/entity/player/EntityPlayer;
+        14: astore        5
+        16: aload         5
+        18: instanceof    #128                // class net/minecraft/client/entity/AbstractClientPlayer
+        21: ifeq          34
+        24: aload         5
+        26: checkcast     #128                // class net/minecraft/client/entity/AbstractClientPlayer
+        29: aload_2
+        30: iload_3
+        31: invokestatic  #134                // Method vazkii/quark/vanity/client/emotes/EmoteHandler.putEmote:(Lnet/minecraft/client/entity/AbstractClientPlayer;Ljava/lang/String;I)V
+        34: return
+
+  public void addResourceOverride(java.lang.String, java.lang.String);
+    Code:
+         0: getstatic     #38                 // Field resourceProxy:Lvazkii/quark/base/client/ResourceProxy;
+         3: aload_1
+         4: aload_2
+         5: invokevirtual #150                // Method vazkii/quark/base/client/ResourceProxy.addResource:(Ljava/lang/String;Ljava/lang/String;)V
+         8: return
+}

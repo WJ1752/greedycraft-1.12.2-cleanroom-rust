@@ -1,0 +1,204 @@
+Compiled from "AstralSorcery.java"
+public class hellfirepvp.astralsorcery.AstralSorcery {
+  public static final java.lang.String MODID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String VERSION;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String CLIENT_PROXY;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String COMMON_PROXY;
+    descriptor: Ljava/lang/String;
+
+  private static boolean devEnvChache;
+    descriptor: Z
+
+  public static hellfirepvp.astralsorcery.AstralSorcery instance;
+    descriptor: Lhellfirepvp/astralsorcery/AstralSorcery;
+
+  public static org.apache.logging.log4j.Logger log;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public static hellfirepvp.astralsorcery.common.CommonProxy proxy;
+    descriptor: Lhellfirepvp/astralsorcery/common/CommonProxy;
+
+  public hellfirepvp.astralsorcery.AstralSorcery();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #73                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #83                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModMetadata:()Lnet/minecraftforge/fml/common/ModMetadata;
+       4: ldc           #50                 // String 1.10.27
+       6: putfield      #87                 // Field net/minecraftforge/fml/common/ModMetadata.version:Ljava/lang/String;
+       9: getstatic     #93                 // Field net/minecraft/launchwrapper/Launch.blackboard:Ljava/util/Map;
+      12: ldc           #95                 // String fml.deobfuscatedEnvironment
+      14: invokeinterface #101,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      19: checkcast     #103                // class java/lang/Boolean
+      22: invokevirtual #107                // Method java/lang/Boolean.booleanValue:()Z
+      25: putstatic     #109                // Field devEnvChache:Z
+      28: getstatic     #111                // Field proxy:Lhellfirepvp/astralsorcery/common/CommonProxy;
+      31: invokevirtual #116                // Method hellfirepvp/astralsorcery/common/CommonProxy.setupConfiguration:()V
+      34: aload_1
+      35: invokevirtual #120                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSuggestedConfigurationFile:()Ljava/io/File;
+      38: invokestatic  #126                // Method hellfirepvp/astralsorcery/common/data/config/Config.loadAndSetup:(Ljava/io/File;)V
+      41: getstatic     #111                // Field proxy:Lhellfirepvp/astralsorcery/common/CommonProxy;
+      44: invokevirtual #129                // Method hellfirepvp/astralsorcery/common/CommonProxy.registerConfigDataRegistries:()V
+      47: aload_1
+      48: invokevirtual #132                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModConfigurationDirectory:()Ljava/io/File;
+      51: invokestatic  #135                // Method hellfirepvp/astralsorcery/common/data/config/Config.loadDataRegistries:(Ljava/io/File;)V
+      54: getstatic     #139                // Field hellfirepvp/astralsorcery/common/data/config/ConfigDataAdapter$LoadPhase.PRE_INIT:Lhellfirepvp/astralsorcery/common/data/config/ConfigDataAdapter$LoadPhase;
+      57: invokestatic  #143                // Method hellfirepvp/astralsorcery/common/data/config/Config.loadConfigRegistries:(Lhellfirepvp/astralsorcery/common/data/config/ConfigDataAdapter$LoadPhase;)V
+      60: getstatic     #111                // Field proxy:Lhellfirepvp/astralsorcery/common/CommonProxy;
+      63: invokevirtual #145                // Method hellfirepvp/astralsorcery/common/CommonProxy.preInit:()V
+      66: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+       0: getstatic     #152                // Field hellfirepvp/astralsorcery/common/data/config/ConfigDataAdapter$LoadPhase.INIT:Lhellfirepvp/astralsorcery/common/data/config/ConfigDataAdapter$LoadPhase;
+       3: invokestatic  #143                // Method hellfirepvp/astralsorcery/common/data/config/Config.loadConfigRegistries:(Lhellfirepvp/astralsorcery/common/data/config/ConfigDataAdapter$LoadPhase;)V
+       6: getstatic     #158                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       9: aload_0
+      10: invokevirtual #164                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+      13: getstatic     #111                // Field proxy:Lhellfirepvp/astralsorcery/common/CommonProxy;
+      16: invokevirtual #166                // Method hellfirepvp/astralsorcery/common/CommonProxy.init:()V
+      19: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+       0: getstatic     #172                // Field hellfirepvp/astralsorcery/common/data/config/ConfigDataAdapter$LoadPhase.POST_INIT:Lhellfirepvp/astralsorcery/common/data/config/ConfigDataAdapter$LoadPhase;
+       3: invokestatic  #143                // Method hellfirepvp/astralsorcery/common/data/config/Config.loadConfigRegistries:(Lhellfirepvp/astralsorcery/common/data/config/ConfigDataAdapter$LoadPhase;)V
+       6: getstatic     #111                // Field proxy:Lhellfirepvp/astralsorcery/common/CommonProxy;
+       9: invokevirtual #174                // Method hellfirepvp/astralsorcery/common/CommonProxy.postInit:()V
+      12: return
+
+  public boolean checkModLists(java.util.Map<java.lang.String, java.lang.String>, net.minecraftforge.fml.relauncher.Side);
+    descriptor: (Ljava/util/Map;Lnet/minecraftforge/fml/relauncher/Side;)Z
+    Code:
+       0: aload_2
+       1: getstatic     #184                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+       4: if_acmpne     34
+       7: aload_1
+       8: getstatic     #190                // Field hellfirepvp/astralsorcery/common/base/Mods.JEI:Lhellfirepvp/astralsorcery/common/base/Mods;
+      11: getfield      #192                // Field hellfirepvp/astralsorcery/common/base/Mods.modid:Ljava/lang/String;
+      14: invokeinterface #196,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      19: istore_3
+      20: getstatic     #190                // Field hellfirepvp/astralsorcery/common/base/Mods.JEI:Lhellfirepvp/astralsorcery/common/base/Mods;
+      23: invokevirtual #199                // Method hellfirepvp/astralsorcery/common/base/Mods.isPresent:()Z
+      26: ifeq          34
+      29: aload_0
+      30: iload_3
+      31: invokespecial #203                // Method notifyServerConnection:(Z)V
+      34: iconst_1
+      35: ireturn
+
+  private void notifyServerConnection(boolean);
+    descriptor: (Z)V
+    Code:
+       0: invokestatic  #215                // Method hellfirepvp/astralsorcery/common/integrations/mods/jei/util/JEISessionHandler.getInstance:()Lhellfirepvp/astralsorcery/common/integrations/mods/jei/util/JEISessionHandler;
+       3: iload_1
+       4: invokevirtual #218                // Method hellfirepvp/astralsorcery/common/integrations/mods/jei/util/JEISessionHandler.setJeiOnServer:(Z)V
+       7: return
+
+  public void onServerStart(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+       0: aload_1
+       1: new           #222                // class hellfirepvp/astralsorcery/common/cmd/CommandAstralSorcery
+       4: dup
+       5: invokespecial #223                // Method hellfirepvp/astralsorcery/common/cmd/CommandAstralSorcery."<init>":()V
+       8: invokevirtual #229                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+      11: return
+
+  public void onServerStarted(net.minecraftforge.fml.common.event.FMLServerStartedEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartedEvent;)V
+    Code:
+       0: getstatic     #237                // Field hellfirepvp/astralsorcery/common/auxiliary/CelestialGatewaySystem.instance:Lhellfirepvp/astralsorcery/common/auxiliary/CelestialGatewaySystem;
+       3: invokevirtual #239                // Method hellfirepvp/astralsorcery/common/auxiliary/CelestialGatewaySystem.onServerStart:()V
+       6: return
+
+  public void onClientFinish(hellfirepvp.astralsorcery.common.event.ClientInitializedEvent);
+    descriptor: (Lhellfirepvp/astralsorcery/common/event/ClientInitializedEvent;)V
+    Code:
+       0: getstatic     #111                // Field proxy:Lhellfirepvp/astralsorcery/common/CommonProxy;
+       3: invokevirtual #246                // Method hellfirepvp/astralsorcery/common/CommonProxy.clientFinishedLoading:()V
+       6: return
+
+  public void onServerStopping(net.minecraftforge.fml.common.event.FMLServerStoppingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStoppingEvent;)V
+    Code:
+       0: invokestatic  #254                // Method hellfirepvp/astralsorcery/common/data/research/ResearchManager.saveAndClearServerCache:()V
+       3: invokestatic  #259                // Method hellfirepvp/astralsorcery/common/starlight/network/StarlightTransmissionHandler.getInstance:()Lhellfirepvp/astralsorcery/common/starlight/network/StarlightTransmissionHandler;
+       6: invokevirtual #262                // Method hellfirepvp/astralsorcery/common/starlight/network/StarlightTransmissionHandler.serverCleanHandlers:()V
+       9: getstatic     #268                // Field hellfirepvp/astralsorcery/common/constellation/perk/PerkEffectHelper.perkCooldowns:Lhellfirepvp/astralsorcery/common/util/data/TimeoutListContainer;
+      12: invokevirtual #273                // Method hellfirepvp/astralsorcery/common/util/data/TimeoutListContainer.clear:()V
+      15: getstatic     #279                // Field hellfirepvp/astralsorcery/common/event/listener/EventHandlerEntity.invulnerabilityCooldown:Lhellfirepvp/astralsorcery/common/util/data/TimeoutList;
+      18: invokevirtual #282                // Method hellfirepvp/astralsorcery/common/util/data/TimeoutList.clear:()V
+      21: getstatic     #285                // Field hellfirepvp/astralsorcery/common/event/listener/EventHandlerEntity.ritualFlight:Lhellfirepvp/astralsorcery/common/util/data/TimeoutList;
+      24: invokevirtual #282                // Method hellfirepvp/astralsorcery/common/util/data/TimeoutList.clear:()V
+      27: getstatic     #288                // Field hellfirepvp/astralsorcery/common/event/listener/EventHandlerEntity.attackStack:Ljava/util/Map;
+      30: invokeinterface #289,  1          // InterfaceMethod java/util/Map.clear:()V
+      35: getstatic     #293                // Field hellfirepvp/astralsorcery/common/event/listener/EventHandlerEntity.spawnDenyRegions:Lhellfirepvp/astralsorcery/common/util/data/TickTokenizedMap;
+      38: invokevirtual #296                // Method hellfirepvp/astralsorcery/common/util/data/TickTokenizedMap.clear:()V
+      41: ldc_w         #298                // String PatreonFlares
+      44: invokestatic  #304                // Method hellfirepvp/astralsorcery/common/data/SyncDataHolder.getDataServer:(Ljava/lang/String;)Lhellfirepvp/astralsorcery/common/data/AbstractData;
+      47: checkcast     #306                // class hellfirepvp/astralsorcery/common/data/DataPatreonFlares
+      50: getstatic     #184                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+      53: invokevirtual #310                // Method hellfirepvp/astralsorcery/common/data/DataPatreonFlares.cleanUp:(Lnet/minecraftforge/fml/relauncher/Side;)V
+      56: invokestatic  #315                // Method hellfirepvp/astralsorcery/common/constellation/perk/PerkAttributeHelper.clearServer:()V
+      59: invokestatic  #320                // Method hellfirepvp/astralsorcery/common/base/ShootingStarHandler.getInstance:()Lhellfirepvp/astralsorcery/common/base/ShootingStarHandler;
+      62: invokevirtual #323                // Method hellfirepvp/astralsorcery/common/base/ShootingStarHandler.clearServerCache:()V
+      65: getstatic     #329                // Field hellfirepvp/astralsorcery/common/util/PlayerActivityManager.INSTANCE:Lhellfirepvp/astralsorcery/common/util/PlayerActivityManager;
+      68: getstatic     #184                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+      71: invokevirtual #332                // Method hellfirepvp/astralsorcery/common/util/PlayerActivityManager.clearCache:(Lnet/minecraftforge/fml/relauncher/Side;)V
+      74: return
+
+  public void onServerStop(net.minecraftforge.fml.common.event.FMLServerStoppedEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStoppedEvent;)V
+    Code:
+       0: invokestatic  #340                // Method hellfirepvp/astralsorcery/common/data/world/WorldCacheManager.wipeCache:()V
+       3: invokestatic  #346                // Method hellfirepvp/astralsorcery/common/constellation/perk/attribute/AttributeTypeRegistry.getTypes:()Ljava/util/Collection;
+       6: invokedynamic #364,  0            // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+      11: invokeinterface #370,  2          // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+      16: getstatic     #376                // Field hellfirepvp/astralsorcery/common/constellation/perk/tree/PerkTree.PERK_TREE:Lhellfirepvp/astralsorcery/common/constellation/perk/tree/PerkTree;
+      19: getstatic     #184                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+      22: invokevirtual #377                // Method hellfirepvp/astralsorcery/common/constellation/perk/tree/PerkTree.clearCache:(Lnet/minecraftforge/fml/relauncher/Side;)V
+      25: return
+
+  public static boolean isRunningInDevEnvironment();
+    descriptor: ()Z
+    Code:
+       0: getstatic     #109                // Field devEnvChache:Z
+       3: ireturn
+
+  private static void lambda$onServerStop$0(hellfirepvp.astralsorcery.common.constellation.perk.attribute.PerkAttributeType);
+    descriptor: (Lhellfirepvp/astralsorcery/common/constellation/perk/attribute/PerkAttributeType;)V
+    Code:
+       0: aload_0
+       1: getstatic     #184                // Field net/minecraftforge/fml/relauncher/Side.SERVER:Lnet/minecraftforge/fml/relauncher/Side;
+       4: invokevirtual #383                // Method hellfirepvp/astralsorcery/common/constellation/perk/attribute/PerkAttributeType.clear:(Lnet/minecraftforge/fml/relauncher/Side;)V
+       7: return
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: iconst_0
+       1: putstatic     #109                // Field devEnvChache:Z
+       4: ldc           #48                 // String Astral Sorcery
+       6: invokestatic  #392                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+       9: putstatic     #394                // Field log:Lorg/apache/logging/log4j/Logger;
+      12: invokestatic  #399                // Method net/minecraftforge/fluids/FluidRegistry.enableUniversalBucket:()V
+      15: return
+}

@@ -1,0 +1,66 @@
+Compiled from "JechCore.java"
+public class me.towdium.jecharacters.core.JechCore implements net.minecraftforge.fml.relauncher.IFMLLoadingPlugin {
+  public static final java.lang.String MODID;
+
+  public static final org.apache.logging.log4j.Logger LOG;
+
+  public static final java.lang.String VERSION;
+
+  public static java.io.File source;
+
+  public static boolean INITIALIZED;
+
+  public me.towdium.jecharacters.core.JechCore();
+    Code:
+         0: aload_0
+         1: invokespecial #24                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public java.lang.String[] getASMTransformerClass();
+    Code:
+         0: iconst_1
+         1: anewarray     #30                 // class java/lang/String
+         4: dup
+         5: iconst_0
+         6: ldc           #32                 // String me.towdium.jecharacters.core.JechClassTransformer
+         8: aastore
+         9: areturn
+
+  public java.lang.String getModContainerClass();
+    Code:
+         0: ldc           #36                 // String me.towdium.jecharacters.core.JechModContainer
+         2: areturn
+
+  public java.lang.String getSetupClass();
+    Code:
+         0: ldc           #39                 // String me.towdium.jecharacters.core.JechCallHook
+         2: areturn
+
+  public void injectData(java.util.Map<java.lang.String, java.lang.Object>);
+    Code:
+         0: aload_1
+         1: ldc           #43                 // String mcLocation
+         3: invokeinterface #49,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         8: checkcast     #51                 // class java/io/File
+        11: invokestatic  #57                 // Method me/towdium/jecharacters/JechConfig.init:(Ljava/io/File;)V
+        14: aload_1
+        15: ldc           #59                 // String coremodLocation
+        17: invokeinterface #49,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        22: checkcast     #51                 // class java/io/File
+        25: putstatic     #61                 // Field source:Ljava/io/File;
+        28: return
+
+  public java.lang.String getAccessTransformerClass();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  static {};
+    Code:
+         0: ldc           #11                 // String jecharacters
+         2: invokestatic  #72                 // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         5: putstatic     #74                 // Field LOG:Lorg/apache/logging/log4j/Logger;
+         8: iconst_0
+         9: putstatic     #76                 // Field INITIALIZED:Z
+        12: return
+}

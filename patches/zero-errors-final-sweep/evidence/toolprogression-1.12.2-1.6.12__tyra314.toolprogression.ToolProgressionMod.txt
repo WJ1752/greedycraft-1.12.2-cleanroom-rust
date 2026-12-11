@@ -1,0 +1,88 @@
+Compiled from "ToolProgressionMod.java"
+public class tyra314.toolprogression.ToolProgressionMod {
+  public static final java.lang.String MODID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String VERSION;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String SHA_HASH;
+    descriptor: Ljava/lang/String;
+
+  public static tyra314.toolprogression.proxy.CommonProxy proxy;
+    descriptor: Ltyra314/toolprogression/proxy/CommonProxy;
+
+  public static tyra314.toolprogression.ToolProgressionMod INSTANCE;
+    descriptor: Ltyra314/toolprogression/ToolProgressionMod;
+
+  public static final org.apache.logging.log4j.Logger logger;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public tyra314.toolprogression.ToolProgressionMod();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #47                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: getstatic     #53                 // Field proxy:Ltyra314/toolprogression/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #57                 // Method tyra314/toolprogression/proxy/CommonProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+         7: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #53                 // Field proxy:Ltyra314/toolprogression/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #63                 // Method tyra314/toolprogression/proxy/CommonProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         7: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #53                 // Field proxy:Ltyra314/toolprogression/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #69                 // Method tyra314/toolprogression/proxy/CommonProxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         7: return
+
+  public void serverLoad(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: aload_1
+         1: new           #74                 // class tyra314/toolprogression/command/ToolProgressionCommand
+         4: dup
+         5: invokespecial #75                 // Method tyra314/toolprogression/command/ToolProgressionCommand."<init>":()V
+         8: invokevirtual #81                 // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        11: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #86                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         3: new           #88                 // class java/lang/StringBuilder
+         6: dup
+         7: invokespecial #89                 // Method java/lang/StringBuilder."<init>":()V
+        10: ldc           #91                 // String Invalid fingerprint detected! The file
+        12: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        15: aload_1
+        16: invokevirtual #101                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        19: invokevirtual #107                // Method java/io/File.getName:()Ljava/lang/String;
+        22: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        25: ldc           #109                // String  may have been tampered with. This version will NOT be supported by the author!
+        27: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        30: invokevirtual #112                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        33: invokeinterface #118,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        38: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc           #27                 // String toolprogression
+         2: invokestatic  #126                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         5: putstatic     #86                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         8: return
+}

@@ -1,0 +1,520 @@
+Compiled from "SimpleMixinPatcher.java"
+public class com.enderio.core.common.transform.SimpleMixinPatcher implements net.minecraft.launchwrapper.IClassTransformer {
+  private final com.enderio.core.common.transform.EnderCorePlugin plugin;
+
+  private final java.util.Map<java.lang.String, byte[]> capturedSources;
+
+  private final com.google.common.collect.Multimap<java.lang.String, com.enderio.core.common.transform.EnderCorePlugin$MixinData> interfaceTargets;
+
+  public com.enderio.core.common.transform.SimpleMixinPatcher();
+    Code:
+         0: aload_0
+         1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #33                 // Method com/enderio/core/common/transform/EnderCorePlugin.instance:()Lcom/enderio/core/common/transform/EnderCorePlugin;
+         8: putfield      #35                 // Field plugin:Lcom/enderio/core/common/transform/EnderCorePlugin;
+        11: aload_0
+        12: new           #37                 // class java/util/HashMap
+        15: dup
+        16: invokespecial #38                 // Method java/util/HashMap."<init>":()V
+        19: putfield      #40                 // Field capturedSources:Ljava/util/Map;
+        22: aload_0
+        23: invokestatic  #46                 // Method com/google/common/collect/HashMultimap.create:()Lcom/google/common/collect/HashMultimap;
+        26: putfield      #48                 // Field interfaceTargets:Lcom/google/common/collect/Multimap;
+        29: return
+
+  public byte[] transform(java.lang.String, java.lang.String, byte[]);
+    Code:
+         0: aload_3
+         1: ifnonnull     6
+         4: aload_3
+         5: areturn
+         6: new           #54                 // class java/util/ArrayList
+         9: dup
+        10: invokespecial #55                 // Method java/util/ArrayList."<init>":()V
+        13: astore        4
+        15: aload_0
+        16: getfield      #35                 // Field plugin:Lcom/enderio/core/common/transform/EnderCorePlugin;
+        19: getfield      #59                 // Field com/enderio/core/common/transform/EnderCorePlugin.mixins:Ljava/util/Set;
+        22: invokeinterface #65,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        27: astore        5
+        29: aload         5
+        31: invokeinterface #73,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        36: ifeq          111
+        39: aload         5
+        41: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        46: checkcast     #9                  // class com/enderio/core/common/transform/EnderCorePlugin$MixinData
+        49: astore        6
+        51: aload         6
+        53: getfield      #81                 // Field com/enderio/core/common/transform/EnderCorePlugin$MixinData.target:Ljava/lang/String;
+        56: aload_2
+        57: invokevirtual #87                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        60: ifeq          73
+        63: aload         4
+        65: aload         6
+        67: invokeinterface #90,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        72: pop
+        73: aload         6
+        75: getfield      #93                 // Field com/enderio/core/common/transform/EnderCorePlugin$MixinData.source:Ljava/lang/String;
+        78: aload_2
+        79: invokevirtual #87                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        82: ifeq          108
+        85: aload_0
+        86: getfield      #40                 // Field capturedSources:Ljava/util/Map;
+        89: aload_2
+        90: aload_3
+        91: invokeinterface #99,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        96: pop
+        97: getstatic     #103                // Field com/enderio/core/common/transform/EnderCorePlugin.mixinLogger:Lorg/apache/logging/log4j/Logger;
+       100: ldc           #105                // String Found mixin source class data for {}.
+       102: aload_2
+       103: invokeinterface #111,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+       108: goto          29
+       111: aload         4
+       113: invokeinterface #114,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       118: ifeq          135
+       121: aload_0
+       122: getfield      #48                 // Field interfaceTargets:Lcom/google/common/collect/Multimap;
+       125: invokeinterface #117,  1          // InterfaceMethod com/google/common/collect/Multimap.isEmpty:()Z
+       130: ifeq          135
+       133: aload_3
+       134: areturn
+       135: new           #119                // class org/objectweb/asm/tree/ClassNode
+       138: dup
+       139: invokespecial #120                // Method org/objectweb/asm/tree/ClassNode."<init>":()V
+       142: astore        5
+       144: new           #122                // class org/objectweb/asm/ClassReader
+       147: dup
+       148: aload_3
+       149: invokespecial #125                // Method org/objectweb/asm/ClassReader."<init>":([B)V
+       152: astore        6
+       154: aload         6
+       156: aload         5
+       158: iconst_0
+       159: invokevirtual #129                // Method org/objectweb/asm/ClassReader.accept:(Lorg/objectweb/asm/ClassVisitor;I)V
+       162: aload         4
+       164: invokeinterface #114,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       169: ifne          214
+       172: aload         5
+       174: getfield      #133                // Field org/objectweb/asm/tree/ClassNode.access:I
+       177: sipush        512
+       180: iand
+       181: ifeq          214
+       184: aload_0
+       185: getfield      #48                 // Field interfaceTargets:Lcom/google/common/collect/Multimap;
+       188: aload         5
+       190: getfield      #136                // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+       193: aload         4
+       195: invokeinterface #140,  3          // InterfaceMethod com/google/common/collect/Multimap.putAll:(Ljava/lang/Object;Ljava/lang/Iterable;)Z
+       200: pop
+       201: getstatic     #103                // Field com/enderio/core/common/transform/EnderCorePlugin.mixinLogger:Lorg/apache/logging/log4j/Logger;
+       204: ldc           #142                // String Found interface target {}
+       206: aload_2
+       207: invokeinterface #111,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+       212: aload_3
+       213: areturn
+       214: aload_0
+       215: getfield      #48                 // Field interfaceTargets:Lcom/google/common/collect/Multimap;
+       218: invokeinterface #117,  1          // InterfaceMethod com/google/common/collect/Multimap.isEmpty:()Z
+       223: ifne          378
+       226: aload         4
+       228: invokeinterface #146,  1          // InterfaceMethod java/util/List.size:()I
+       233: istore        7
+       235: aload         5
+       237: getfield      #150                // Field org/objectweb/asm/tree/ClassNode.interfaces:Ljava/util/List;
+       240: invokeinterface #154,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       245: aload_0
+       246: getfield      #48                 // Field interfaceTargets:Lcom/google/common/collect/Multimap;
+       249: dup
+       250: invokevirtual #158                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       253: pop
+       254: invokedynamic #178,  0            // InvokeDynamic #0:apply:(Lcom/google/common/collect/Multimap;)Ljava/util/function/Function;
+       259: invokeinterface #184,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       264: invokedynamic #197,  0            // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+       269: invokeinterface #201,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       274: aload         4
+       276: dup
+       277: invokevirtual #158                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       280: pop
+       281: invokedynamic #212,  0            // InvokeDynamic #2:accept:(Ljava/util/List;)Ljava/util/function/Consumer;
+       286: invokeinterface #216,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+       291: aload         4
+       293: invokeinterface #146,  1          // InterfaceMethod java/util/List.size:()I
+       298: iload         7
+       300: if_icmple     378
+       303: aload         4
+       305: invokeinterface #146,  1          // InterfaceMethod java/util/List.size:()I
+       310: iload         7
+       312: isub
+       313: istore        8
+       315: getstatic     #103                // Field com/enderio/core/common/transform/EnderCorePlugin.mixinLogger:Lorg/apache/logging/log4j/Logger;
+       318: ldc           #218                // String Found {} {} to apply to class {} from implemented interfaces: {}
+       320: iload         8
+       322: invokestatic  #224                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       325: iload         8
+       327: iconst_1
+       328: if_icmple     336
+       331: ldc           #226                // String patches
+       333: goto          338
+       336: ldc           #230                // String patch
+       338: aload_2
+       339: aload         5
+       341: getfield      #150                // Field org/objectweb/asm/tree/ClassNode.interfaces:Ljava/util/List;
+       344: invokeinterface #154,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       349: aload_0
+       350: getfield      #48                 // Field interfaceTargets:Lcom/google/common/collect/Multimap;
+       353: dup
+       354: invokevirtual #158                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       357: pop
+       358: invokedynamic #239,  0            // InvokeDynamic #3:test:(Lcom/google/common/collect/Multimap;)Ljava/util/function/Predicate;
+       363: invokeinterface #201,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       368: invokeinterface #243,  1          // InterfaceMethod java/util/stream/Stream.toArray:()[Ljava/lang/Object;
+       373: invokeinterface #246,  6          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+       378: aload         4
+       380: invokeinterface #114,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       385: ifne          1073
+       388: aload         5
+       390: getfield      #249                // Field org/objectweb/asm/tree/ClassNode.visibleAnnotations:Ljava/util/List;
+       393: ifnull        433
+       396: aload         5
+       398: getfield      #249                // Field org/objectweb/asm/tree/ClassNode.visibleAnnotations:Ljava/util/List;
+       401: invokeinterface #154,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       406: invokedynamic #256,  0            // InvokeDynamic #4:test:()Ljava/util/function/Predicate;
+       411: invokeinterface #260,  2          // InterfaceMethod java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+       416: ifeq          433
+       419: getstatic     #103                // Field com/enderio/core/common/transform/EnderCorePlugin.mixinLogger:Lorg/apache/logging/log4j/Logger;
+       422: ldc_w         #262                // String Not mixing into class {} because it is itself a mixin
+       425: aload_2
+       426: invokeinterface #111,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+       431: aload_3
+       432: areturn
+       433: getstatic     #103                // Field com/enderio/core/common/transform/EnderCorePlugin.mixinLogger:Lorg/apache/logging/log4j/Logger;
+       436: ldc_w         #264                // String Patching {} mixins onto class {} ({})
+       439: aload         4
+       441: invokeinterface #146,  1          // InterfaceMethod java/util/List.size:()I
+       446: invokestatic  #224                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       449: aload_2
+       450: aload         4
+       452: invokeinterface #154,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       457: invokedynamic #273,  0            // InvokeDynamic #5:apply:()Ljava/util/function/Function;
+       462: invokeinterface #184,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       467: ldc_w         #275                // String ,
+       470: invokestatic  #281                // Method java/util/stream/Collectors.joining:(Ljava/lang/CharSequence;)Ljava/util/stream/Collector;
+       473: invokeinterface #285,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       478: invokeinterface #288,  5          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+       483: aload         4
+       485: invokeinterface #289,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       490: astore        7
+       492: aload         7
+       494: invokeinterface #73,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       499: ifeq          1039
+       502: aload         7
+       504: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       509: checkcast     #9                  // class com/enderio/core/common/transform/EnderCorePlugin$MixinData
+       512: astore        8
+       514: aload_0
+       515: getfield      #40                 // Field capturedSources:Ljava/util/Map;
+       518: aload         8
+       520: getfield      #93                 // Field com/enderio/core/common/transform/EnderCorePlugin$MixinData.source:Ljava/lang/String;
+       523: invokeinterface #291,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       528: checkcast     #228                // class "[B"
+       531: astore        9
+       533: aload         9
+       535: ifnonnull     573
+       538: getstatic     #103                // Field com/enderio/core/common/transform/EnderCorePlugin.mixinLogger:Lorg/apache/logging/log4j/Logger;
+       541: new           #293                // class java/lang/StringBuilder
+       544: dup
+       545: invokespecial #294                // Method java/lang/StringBuilder."<init>":()V
+       548: ldc_w         #296                // String Skipping mixin patch due to unloaded class:
+       551: invokevirtual #300                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       554: aload         8
+       556: getfield      #93                 // Field com/enderio/core/common/transform/EnderCorePlugin$MixinData.source:Ljava/lang/String;
+       559: invokevirtual #300                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       562: invokevirtual #304                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       565: invokeinterface #308,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+       570: goto          1036
+       573: new           #119                // class org/objectweb/asm/tree/ClassNode
+       576: dup
+       577: invokespecial #120                // Method org/objectweb/asm/tree/ClassNode."<init>":()V
+       580: astore        10
+       582: new           #122                // class org/objectweb/asm/ClassReader
+       585: dup
+       586: aload         9
+       588: invokespecial #125                // Method org/objectweb/asm/ClassReader."<init>":([B)V
+       591: astore        11
+       593: aload         11
+       595: aload         10
+       597: iconst_0
+       598: invokevirtual #129                // Method org/objectweb/asm/ClassReader.accept:(Lorg/objectweb/asm/ClassVisitor;I)V
+       601: aload         5
+       603: getfield      #136                // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+       606: invokestatic  #314                // Method org/objectweb/asm/Type.getObjectType:(Ljava/lang/String;)Lorg/objectweb/asm/Type;
+       609: astore        12
+       611: aload         10
+       613: getfield      #317                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       616: invokeinterface #289,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       621: astore        13
+       623: aload         13
+       625: invokeinterface #73,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       630: ifeq          794
+       633: aload         13
+       635: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       640: checkcast     #319                // class org/objectweb/asm/tree/MethodNode
+       643: astore        14
+       645: aload         14
+       647: getfield      #323                // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+       650: invokevirtual #328                // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+       653: astore        15
+       655: aload         15
+       657: invokeinterface #331,  1          // InterfaceMethod java/util/ListIterator.hasNext:()Z
+       662: ifeq          752
+       665: aload         15
+       667: invokeinterface #332,  1          // InterfaceMethod java/util/ListIterator.next:()Ljava/lang/Object;
+       672: checkcast     #334                // class org/objectweb/asm/tree/AbstractInsnNode
+       675: astore        16
+       677: aload         16
+       679: instanceof    #336                // class org/objectweb/asm/tree/MethodInsnNode
+       682: ifeq          749
+       685: aload         16
+       687: checkcast     #336                // class org/objectweb/asm/tree/MethodInsnNode
+       690: astore        17
+       692: aload         17
+       694: getfield      #339                // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+       697: invokestatic  #314                // Method org/objectweb/asm/Type.getObjectType:(Ljava/lang/String;)Lorg/objectweb/asm/Type;
+       700: invokevirtual #342                // Method org/objectweb/asm/Type.getClassName:()Ljava/lang/String;
+       703: aload         8
+       705: getfield      #93                 // Field com/enderio/core/common/transform/EnderCorePlugin$MixinData.source:Ljava/lang/String;
+       708: invokevirtual #87                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       711: ifeq          749
+       714: aload         17
+       716: aload         12
+       718: invokevirtual #345                // Method org/objectweb/asm/Type.getInternalName:()Ljava/lang/String;
+       721: putfield      #339                // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+       724: aload         17
+       726: invokevirtual #348                // Method org/objectweb/asm/tree/MethodInsnNode.getOpcode:()I
+       729: sipush        185
+       732: if_icmpne     749
+       735: aload         17
+       737: sipush        182
+       740: invokevirtual #352                // Method org/objectweb/asm/tree/MethodInsnNode.setOpcode:(I)V
+       743: aload         17
+       745: iconst_0
+       746: putfield      #356                // Field org/objectweb/asm/tree/MethodInsnNode.itf:Z
+       749: goto          655
+       752: aload         14
+       754: getfield      #359                // Field org/objectweb/asm/tree/MethodNode.localVariables:Ljava/util/List;
+       757: invokeinterface #146,  1          // InterfaceMethod java/util/List.size:()I
+       762: ifle          791
+       765: aload         14
+       767: getfield      #359                // Field org/objectweb/asm/tree/MethodNode.localVariables:Ljava/util/List;
+       770: iconst_0
+       771: invokeinterface #362,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       776: checkcast     #364                // class org/objectweb/asm/tree/LocalVariableNode
+       779: astore        16
+       781: aload         16
+       783: aload         12
+       785: invokevirtual #367                // Method org/objectweb/asm/Type.getDescriptor:()Ljava/lang/String;
+       788: putfield      #370                // Field org/objectweb/asm/tree/LocalVariableNode.desc:Ljava/lang/String;
+       791: goto          623
+       794: aload         10
+       796: getfield      #150                // Field org/objectweb/asm/tree/ClassNode.interfaces:Ljava/util/List;
+       799: invokeinterface #154,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       804: aload         5
+       806: invokedynamic #378,  0            // InvokeDynamic #6:test:(Lorg/objectweb/asm/tree/ClassNode;)Ljava/util/function/Predicate;
+       811: invokeinterface #201,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       816: invokestatic  #382                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+       819: invokeinterface #285,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       824: checkcast     #67                 // class java/util/List
+       827: astore        13
+       829: aload         13
+       831: invokeinterface #114,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       836: ifne          895
+       839: aload         5
+       841: getfield      #150                // Field org/objectweb/asm/tree/ClassNode.interfaces:Ljava/util/List;
+       844: aload         13
+       846: invokeinterface #206,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+       851: pop
+       852: getstatic     #103                // Field com/enderio/core/common/transform/EnderCorePlugin.mixinLogger:Lorg/apache/logging/log4j/Logger;
+       855: ldc_w         #384                // String Added {} new {}: {}
+       858: aload         13
+       860: invokeinterface #146,  1          // InterfaceMethod java/util/List.size:()I
+       865: invokestatic  #224                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       868: aload         13
+       870: invokeinterface #146,  1          // InterfaceMethod java/util/List.size:()I
+       875: iconst_1
+       876: if_icmpne     885
+       879: ldc_w         #386                // String interface
+       882: goto          888
+       885: ldc_w         #387                // String interfaces
+       888: aload         13
+       890: invokeinterface #288,  5          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+       895: aload         10
+       897: getfield      #317                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       900: invokeinterface #154,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       905: invokedynamic #394,  0            // InvokeDynamic #7:test:()Ljava/util/function/Predicate;
+       910: invokeinterface #201,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       915: invokedynamic #399,  0            // InvokeDynamic #8:test:()Ljava/util/function/Predicate;
+       920: invokeinterface #201,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       925: aload         5
+       927: invokedynamic #405,  0            // InvokeDynamic #9:test:(Lorg/objectweb/asm/tree/ClassNode;)Ljava/util/function/Predicate;
+       932: invokeinterface #201,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       937: invokestatic  #382                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+       940: invokeinterface #285,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       945: checkcast     #67                 // class java/util/List
+       948: astore        14
+       950: aload         14
+       952: invokeinterface #114,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       957: ifne          1036
+       960: aload         5
+       962: getfield      #317                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       965: aload         14
+       967: invokeinterface #206,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+       972: pop
+       973: getstatic     #103                // Field com/enderio/core/common/transform/EnderCorePlugin.mixinLogger:Lorg/apache/logging/log4j/Logger;
+       976: ldc_w         #384                // String Added {} new {}: {}
+       979: aload         14
+       981: invokeinterface #146,  1          // InterfaceMethod java/util/List.size:()I
+       986: invokestatic  #224                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       989: aload         14
+       991: invokeinterface #146,  1          // InterfaceMethod java/util/List.size:()I
+       996: iconst_1
+       997: if_icmpne     1006
+      1000: ldc_w         #407                // String method
+      1003: goto          1009
+      1006: ldc_w         #408                // String methods
+      1009: aload         14
+      1011: invokeinterface #154,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+      1016: invokedynamic #415,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+      1021: invokeinterface #184,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      1026: invokeinterface #243,  1          // InterfaceMethod java/util/stream/Stream.toArray:()[Ljava/lang/Object;
+      1031: invokeinterface #288,  5          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+      1036: goto          492
+      1039: new           #417                // class com/enderio/core/common/transform/NoClassloadClassWriter
+      1042: dup
+      1043: iconst_3
+      1044: invokespecial #419                // Method com/enderio/core/common/transform/NoClassloadClassWriter."<init>":(I)V
+      1047: astore        7
+      1049: aload         5
+      1051: aload         7
+      1053: invokevirtual #422                // Method org/objectweb/asm/tree/ClassNode.accept:(Lorg/objectweb/asm/ClassVisitor;)V
+      1056: getstatic     #103                // Field com/enderio/core/common/transform/EnderCorePlugin.mixinLogger:Lorg/apache/logging/log4j/Logger;
+      1059: ldc_w         #424                // String Successfully patched.
+      1062: invokeinterface #426,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      1067: aload         7
+      1069: invokevirtual #432                // Method org/objectweb/asm/ClassWriter.toByteArray:()[B
+      1072: areturn
+      1073: aload_3
+      1074: areturn
+
+  private static java.lang.String lambda$transform$7(org.objectweb.asm.tree.MethodNode);
+    Code:
+         0: new           #293                // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #294                // Method java/lang/StringBuilder."<init>":()V
+         7: aload_0
+         8: getfield      #466                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+        11: invokevirtual #300                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        14: aload_0
+        15: getfield      #467                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+        18: invokevirtual #300                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        21: invokevirtual #304                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        24: areturn
+
+  private static boolean lambda$transform$6(org.objectweb.asm.tree.ClassNode, org.objectweb.asm.tree.MethodNode);
+    Code:
+         0: aload_0
+         1: getfield      #317                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+         4: invokeinterface #154,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+         9: aload_1
+        10: invokedynamic #475,  0            // InvokeDynamic #11:test:(Lorg/objectweb/asm/tree/MethodNode;)Ljava/util/function/Predicate;
+        15: invokeinterface #201,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        20: invokeinterface #478,  1          // InterfaceMethod java/util/stream/Stream.count:()J
+        25: lconst_0
+        26: lcmp
+        27: ifne          34
+        30: iconst_1
+        31: goto          35
+        34: iconst_0
+        35: ireturn
+
+  private static boolean lambda$null$5(org.objectweb.asm.tree.MethodNode, org.objectweb.asm.tree.MethodNode);
+    Code:
+         0: aload_1
+         1: getfield      #466                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+         4: aload_0
+         5: getfield      #466                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+         8: invokevirtual #87                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        11: ifeq          32
+        14: aload_1
+        15: getfield      #467                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+        18: aload_0
+        19: getfield      #467                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+        22: invokevirtual #87                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        25: ifeq          32
+        28: iconst_1
+        29: goto          33
+        32: iconst_0
+        33: ireturn
+
+  private static boolean lambda$transform$4(org.objectweb.asm.tree.MethodNode);
+    Code:
+         0: aload_0
+         1: getfield      #480                // Field org/objectweb/asm/tree/MethodNode.access:I
+         4: sipush        1024
+         7: iand
+         8: ifne          15
+        11: iconst_1
+        12: goto          16
+        15: iconst_0
+        16: ireturn
+
+  private static boolean lambda$transform$3(org.objectweb.asm.tree.MethodNode);
+    Code:
+         0: aload_0
+         1: getfield      #466                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+         4: ldc_w         #481                // String <init>
+         7: invokevirtual #87                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        10: ifne          17
+        13: iconst_1
+        14: goto          18
+        17: iconst_0
+        18: ireturn
+
+  private static boolean lambda$transform$2(org.objectweb.asm.tree.ClassNode, java.lang.String);
+    Code:
+         0: aload_0
+         1: getfield      #150                // Field org/objectweb/asm/tree/ClassNode.interfaces:Ljava/util/List;
+         4: aload_1
+         5: invokeinterface #484,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+        10: ifne          17
+        13: iconst_1
+        14: goto          18
+        17: iconst_0
+        18: ireturn
+
+  private static java.lang.String lambda$transform$1(com.enderio.core.common.transform.EnderCorePlugin$MixinData);
+    Code:
+         0: aload_0
+         1: getfield      #93                 // Field com/enderio/core/common/transform/EnderCorePlugin$MixinData.source:Ljava/lang/String;
+         4: ldc_w         #487                // String ^.*\\.
+         7: ldc_w         #489                // String
+        10: invokevirtual #493                // Method java/lang/String.replaceFirst:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        13: areturn
+
+  private static boolean lambda$transform$0(org.objectweb.asm.tree.AnnotationNode);
+    Code:
+         0: aload_0
+         1: getfield      #496                // Field org/objectweb/asm/tree/AnnotationNode.desc:Ljava/lang/String;
+         4: ldc_w         #498                // String com/enderio/core/common/transform/SimpleMixin
+         7: invokevirtual #501                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        10: ifne          26
+        13: aload_0
+        14: getfield      #496                // Field org/objectweb/asm/tree/AnnotationNode.desc:Ljava/lang/String;
+        17: ldc_w         #503                // String com/enderio/core/common/mixin/SimpleMixin
+        20: invokevirtual #501                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        23: ifeq          30
+        26: iconst_1
+        27: goto          31
+        30: iconst_0
+        31: ireturn
+}

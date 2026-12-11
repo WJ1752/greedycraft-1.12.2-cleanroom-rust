@@ -1,0 +1,1027 @@
+{
+  "measured_at_utc": "2026-12-10T07:32:43.5284438Z",
+  "java_exe": "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+  "repetitions": 3,
+  "workload": "java -version; no application/JIT workload",
+  "measurement": "PowerShell Start-Process Hidden/Wait including process supervision and file redirection",
+  "warmup": {
+    "name": "warmup",
+    "run": 0,
+    "flags": [],
+    "exit_code": 0,
+    "wall_ms": 775.433,
+    "cpu_ms": 62.5,
+    "peak_working_set_bytes": null,
+    "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+    "stdout_file": "warmup-0.stdout.txt",
+    "stderr_file": "warmup-0.stderr.txt"
+  },
+  "summary": [
+    {
+      "name": "baseline",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 237.396,
+      "min_wall_ms": 229.268,
+      "max_wall_ms": 386.038,
+      "flags": [],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "g1",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 305.046,
+      "min_wall_ms": 285.883,
+      "max_wall_ms": 659.706,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "g1-compact",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 259.034,
+      "min_wall_ms": 243.95,
+      "max_wall_ms": 633.726,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "g1-no-compact",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 329.945,
+      "min_wall_ms": 275.771,
+      "max_wall_ms": 887.041,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:-UseCompactObjectHeaders"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "pack",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 262.179,
+      "min_wall_ms": 230.231,
+      "max_wall_ms": 352.941,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "pack-ci2",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 271.207,
+      "min_wall_ms": 232.157,
+      "max_wall_ms": 280.823,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=2"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "pack-ci4",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 253.642,
+      "min_wall_ms": 250.711,
+      "max_wall_ms": 263.256,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=4"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "pack-ci8",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 298.877,
+      "min_wall_ms": 270.067,
+      "max_wall_ms": 350.957,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=8"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "pack-tier1",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 224.717,
+      "min_wall_ms": 220.756,
+      "max_wall_ms": 234.651,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:TieredStopAtLevel=1"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode, emulated-client)"
+    },
+    {
+      "name": "pack-threshold1000",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 232.36,
+      "min_wall_ms": 209.483,
+      "max_wall_ms": 303.95,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CompileThreshold=1000"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "pack-threshold10000",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 233.875,
+      "min_wall_ms": 189.283,
+      "max_wall_ms": 290.314,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CompileThreshold=10000"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "pack-diagnostic",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 301.046,
+      "min_wall_ms": 198.096,
+      "max_wall_ms": 347.622,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:+UnlockDiagnosticVMOptions"
+      ],
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "pack-noverify",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 395.112,
+      "min_wall_ms": 384.218,
+      "max_wall_ms": 426.61,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-noverify"
+      ],
+      "diagnostics": "OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    },
+    {
+      "name": "pack-xverify-none",
+      "runs": 3,
+      "exit_codes": [
+        0
+      ],
+      "median_wall_ms": 396.536,
+      "min_wall_ms": 384.178,
+      "max_wall_ms": 483.369,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-Xverify:none"
+      ],
+      "diagnostics": "OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)"
+    }
+  ],
+  "samples": [
+    {
+      "name": "baseline",
+      "run": 1,
+      "flags": [],
+      "exit_code": 0,
+      "wall_ms": 386.038,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "baseline-1.stdout.txt",
+      "stderr_file": "baseline-1.stderr.txt"
+    },
+    {
+      "name": "g1",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC"
+      ],
+      "exit_code": 0,
+      "wall_ms": 659.706,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "g1-1.stdout.txt",
+      "stderr_file": "g1-1.stderr.txt"
+    },
+    {
+      "name": "g1-compact",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders"
+      ],
+      "exit_code": 0,
+      "wall_ms": 633.726,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "g1-compact-1.stdout.txt",
+      "stderr_file": "g1-compact-1.stderr.txt"
+    },
+    {
+      "name": "g1-no-compact",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:-UseCompactObjectHeaders"
+      ],
+      "exit_code": 0,
+      "wall_ms": 887.041,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "g1-no-compact-1.stdout.txt",
+      "stderr_file": "g1-no-compact-1.stderr.txt"
+    },
+    {
+      "name": "pack",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication"
+      ],
+      "exit_code": 0,
+      "wall_ms": 262.179,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-1.stdout.txt",
+      "stderr_file": "pack-1.stderr.txt"
+    },
+    {
+      "name": "pack-ci2",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=2"
+      ],
+      "exit_code": 0,
+      "wall_ms": 280.823,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-ci2-1.stdout.txt",
+      "stderr_file": "pack-ci2-1.stderr.txt"
+    },
+    {
+      "name": "pack-ci4",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=4"
+      ],
+      "exit_code": 0,
+      "wall_ms": 263.256,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-ci4-1.stdout.txt",
+      "stderr_file": "pack-ci4-1.stderr.txt"
+    },
+    {
+      "name": "pack-ci8",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=8"
+      ],
+      "exit_code": 0,
+      "wall_ms": 350.957,
+      "cpu_ms": 62.5,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-ci8-1.stdout.txt",
+      "stderr_file": "pack-ci8-1.stderr.txt"
+    },
+    {
+      "name": "pack-tier1",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:TieredStopAtLevel=1"
+      ],
+      "exit_code": 0,
+      "wall_ms": 224.717,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode, emulated-client)",
+      "stdout_file": "pack-tier1-1.stdout.txt",
+      "stderr_file": "pack-tier1-1.stderr.txt"
+    },
+    {
+      "name": "pack-threshold1000",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CompileThreshold=1000"
+      ],
+      "exit_code": 0,
+      "wall_ms": 303.95,
+      "cpu_ms": 62.5,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-threshold1000-1.stdout.txt",
+      "stderr_file": "pack-threshold1000-1.stderr.txt"
+    },
+    {
+      "name": "pack-threshold10000",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CompileThreshold=10000"
+      ],
+      "exit_code": 0,
+      "wall_ms": 233.875,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-threshold10000-1.stdout.txt",
+      "stderr_file": "pack-threshold10000-1.stderr.txt"
+    },
+    {
+      "name": "pack-diagnostic",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:+UnlockDiagnosticVMOptions"
+      ],
+      "exit_code": 0,
+      "wall_ms": 301.046,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-diagnostic-1.stdout.txt",
+      "stderr_file": "pack-diagnostic-1.stderr.txt"
+    },
+    {
+      "name": "pack-noverify",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-noverify"
+      ],
+      "exit_code": 0,
+      "wall_ms": 426.61,
+      "cpu_ms": 109.375,
+      "peak_working_set_bytes": null,
+      "diagnostics": "OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-noverify-1.stdout.txt",
+      "stderr_file": "pack-noverify-1.stderr.txt"
+    },
+    {
+      "name": "pack-xverify-none",
+      "run": 1,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-Xverify:none"
+      ],
+      "exit_code": 0,
+      "wall_ms": 384.178,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-xverify-none-1.stdout.txt",
+      "stderr_file": "pack-xverify-none-1.stderr.txt"
+    },
+    {
+      "name": "baseline",
+      "run": 2,
+      "flags": [],
+      "exit_code": 0,
+      "wall_ms": 229.268,
+      "cpu_ms": 109.375,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "baseline-2.stdout.txt",
+      "stderr_file": "baseline-2.stderr.txt"
+    },
+    {
+      "name": "g1",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC"
+      ],
+      "exit_code": 0,
+      "wall_ms": 285.883,
+      "cpu_ms": 125.0,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "g1-2.stdout.txt",
+      "stderr_file": "g1-2.stderr.txt"
+    },
+    {
+      "name": "g1-compact",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders"
+      ],
+      "exit_code": 0,
+      "wall_ms": 243.95,
+      "cpu_ms": 109.375,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "g1-compact-2.stdout.txt",
+      "stderr_file": "g1-compact-2.stderr.txt"
+    },
+    {
+      "name": "g1-no-compact",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:-UseCompactObjectHeaders"
+      ],
+      "exit_code": 0,
+      "wall_ms": 329.945,
+      "cpu_ms": 109.375,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "g1-no-compact-2.stdout.txt",
+      "stderr_file": "g1-no-compact-2.stderr.txt"
+    },
+    {
+      "name": "pack",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication"
+      ],
+      "exit_code": 0,
+      "wall_ms": 352.941,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-2.stdout.txt",
+      "stderr_file": "pack-2.stderr.txt"
+    },
+    {
+      "name": "pack-ci2",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=2"
+      ],
+      "exit_code": 0,
+      "wall_ms": 232.157,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-ci2-2.stdout.txt",
+      "stderr_file": "pack-ci2-2.stderr.txt"
+    },
+    {
+      "name": "pack-ci4",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=4"
+      ],
+      "exit_code": 0,
+      "wall_ms": 253.642,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-ci4-2.stdout.txt",
+      "stderr_file": "pack-ci4-2.stderr.txt"
+    },
+    {
+      "name": "pack-ci8",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=8"
+      ],
+      "exit_code": 0,
+      "wall_ms": 270.067,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-ci8-2.stdout.txt",
+      "stderr_file": "pack-ci8-2.stderr.txt"
+    },
+    {
+      "name": "pack-tier1",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:TieredStopAtLevel=1"
+      ],
+      "exit_code": 0,
+      "wall_ms": 220.756,
+      "cpu_ms": 156.25,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode, emulated-client)",
+      "stdout_file": "pack-tier1-2.stdout.txt",
+      "stderr_file": "pack-tier1-2.stderr.txt"
+    },
+    {
+      "name": "pack-threshold1000",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CompileThreshold=1000"
+      ],
+      "exit_code": 0,
+      "wall_ms": 209.483,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-threshold1000-2.stdout.txt",
+      "stderr_file": "pack-threshold1000-2.stderr.txt"
+    },
+    {
+      "name": "pack-threshold10000",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CompileThreshold=10000"
+      ],
+      "exit_code": 0,
+      "wall_ms": 290.314,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-threshold10000-2.stdout.txt",
+      "stderr_file": "pack-threshold10000-2.stderr.txt"
+    },
+    {
+      "name": "pack-diagnostic",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:+UnlockDiagnosticVMOptions"
+      ],
+      "exit_code": 0,
+      "wall_ms": 347.622,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-diagnostic-2.stdout.txt",
+      "stderr_file": "pack-diagnostic-2.stderr.txt"
+    },
+    {
+      "name": "pack-noverify",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-noverify"
+      ],
+      "exit_code": 0,
+      "wall_ms": 395.112,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-noverify-2.stdout.txt",
+      "stderr_file": "pack-noverify-2.stderr.txt"
+    },
+    {
+      "name": "pack-xverify-none",
+      "run": 2,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-Xverify:none"
+      ],
+      "exit_code": 0,
+      "wall_ms": 396.536,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-xverify-none-2.stdout.txt",
+      "stderr_file": "pack-xverify-none-2.stderr.txt"
+    },
+    {
+      "name": "baseline",
+      "run": 3,
+      "flags": [],
+      "exit_code": 0,
+      "wall_ms": 237.396,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "baseline-3.stdout.txt",
+      "stderr_file": "baseline-3.stderr.txt"
+    },
+    {
+      "name": "g1",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC"
+      ],
+      "exit_code": 0,
+      "wall_ms": 305.046,
+      "cpu_ms": 62.5,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "g1-3.stdout.txt",
+      "stderr_file": "g1-3.stderr.txt"
+    },
+    {
+      "name": "g1-compact",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders"
+      ],
+      "exit_code": 0,
+      "wall_ms": 259.034,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "g1-compact-3.stdout.txt",
+      "stderr_file": "g1-compact-3.stderr.txt"
+    },
+    {
+      "name": "g1-no-compact",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:-UseCompactObjectHeaders"
+      ],
+      "exit_code": 0,
+      "wall_ms": 275.771,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "g1-no-compact-3.stdout.txt",
+      "stderr_file": "g1-no-compact-3.stderr.txt"
+    },
+    {
+      "name": "pack",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication"
+      ],
+      "exit_code": 0,
+      "wall_ms": 230.231,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-3.stdout.txt",
+      "stderr_file": "pack-3.stderr.txt"
+    },
+    {
+      "name": "pack-ci2",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=2"
+      ],
+      "exit_code": 0,
+      "wall_ms": 271.207,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-ci2-3.stdout.txt",
+      "stderr_file": "pack-ci2-3.stderr.txt"
+    },
+    {
+      "name": "pack-ci4",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=4"
+      ],
+      "exit_code": 0,
+      "wall_ms": 250.711,
+      "cpu_ms": 62.5,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-ci4-3.stdout.txt",
+      "stderr_file": "pack-ci4-3.stderr.txt"
+    },
+    {
+      "name": "pack-ci8",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CICompilerCount=8"
+      ],
+      "exit_code": 0,
+      "wall_ms": 298.877,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-ci8-3.stdout.txt",
+      "stderr_file": "pack-ci8-3.stderr.txt"
+    },
+    {
+      "name": "pack-tier1",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:TieredStopAtLevel=1"
+      ],
+      "exit_code": 0,
+      "wall_ms": 234.651,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode, emulated-client)",
+      "stdout_file": "pack-tier1-3.stdout.txt",
+      "stderr_file": "pack-tier1-3.stderr.txt"
+    },
+    {
+      "name": "pack-threshold1000",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CompileThreshold=1000"
+      ],
+      "exit_code": 0,
+      "wall_ms": 232.36,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-threshold1000-3.stdout.txt",
+      "stderr_file": "pack-threshold1000-3.stderr.txt"
+    },
+    {
+      "name": "pack-threshold10000",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:CompileThreshold=10000"
+      ],
+      "exit_code": 0,
+      "wall_ms": 189.283,
+      "cpu_ms": 62.5,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-threshold10000-3.stdout.txt",
+      "stderr_file": "pack-threshold10000-3.stderr.txt"
+    },
+    {
+      "name": "pack-diagnostic",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-XX:+UnlockDiagnosticVMOptions"
+      ],
+      "exit_code": 0,
+      "wall_ms": 198.096,
+      "cpu_ms": 93.75,
+      "peak_working_set_bytes": null,
+      "diagnostics": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-diagnostic-3.stdout.txt",
+      "stderr_file": "pack-diagnostic-3.stderr.txt"
+    },
+    {
+      "name": "pack-noverify",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-noverify"
+      ],
+      "exit_code": 0,
+      "wall_ms": 384.218,
+      "cpu_ms": 78.125,
+      "peak_working_set_bytes": null,
+      "diagnostics": "OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-noverify-3.stdout.txt",
+      "stderr_file": "pack-noverify-3.stderr.txt"
+    },
+    {
+      "name": "pack-xverify-none",
+      "run": 3,
+      "flags": [
+        "-Xms512M",
+        "-Xmx4G",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:+UseStringDeduplication",
+        "-Xverify:none"
+      ],
+      "exit_code": 0,
+      "wall_ms": 483.369,
+      "cpu_ms": 109.375,
+      "peak_working_set_bytes": null,
+      "diagnostics": "OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode)",
+      "stdout_file": "pack-xverify-none-3.stdout.txt",
+      "stderr_file": "pack-xverify-none-3.stderr.txt"
+    }
+  ]
+}

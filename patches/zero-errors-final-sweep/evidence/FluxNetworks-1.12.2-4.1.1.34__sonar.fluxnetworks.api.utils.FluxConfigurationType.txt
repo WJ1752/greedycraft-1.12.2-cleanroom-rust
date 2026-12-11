@@ -1,0 +1,248 @@
+Compiled from "FluxConfigurationType.java"
+public class sonar.fluxnetworks.api.utils.FluxConfigurationType {
+  public static sonar.fluxnetworks.api.utils.FluxConfigurationType NETWORK;
+    descriptor: Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+
+  public static sonar.fluxnetworks.api.utils.FluxConfigurationType PRIORITY;
+    descriptor: Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+
+  public static sonar.fluxnetworks.api.utils.FluxConfigurationType PRIORITY_SETTING;
+    descriptor: Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+
+  public static sonar.fluxnetworks.api.utils.FluxConfigurationType TRANSFER;
+    descriptor: Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+
+  public static sonar.fluxnetworks.api.utils.FluxConfigurationType TRANSFER_SETTING;
+    descriptor: Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+
+  public static sonar.fluxnetworks.api.utils.FluxConfigurationType[] VALUES;
+    descriptor: [Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+
+  public int ordinal;
+    descriptor: I
+
+  public java.lang.String key;
+    descriptor: Ljava/lang/String;
+
+  public sonar.fluxnetworks.api.utils.FluxConfigurationType$ICopyMethod copy;
+    descriptor: Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;
+
+  public sonar.fluxnetworks.api.utils.FluxConfigurationType$IPasteMethod paste;
+    descriptor: Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;
+
+  public sonar.fluxnetworks.api.utils.FluxConfigurationType(int, java.lang.String, sonar.fluxnetworks.api.utils.FluxConfigurationType$ICopyMethod, sonar.fluxnetworks.api.utils.FluxConfigurationType$IPasteMethod);
+    descriptor: (ILjava/lang/String;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;)V
+    Code:
+         0: aload_0
+         1: invokespecial #37                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iload_1
+         6: putfield      #39                 // Field ordinal:I
+         9: aload_0
+        10: aload_2
+        11: putfield      #41                 // Field key:Ljava/lang/String;
+        14: aload_0
+        15: aload_3
+        16: putfield      #43                 // Field copy:Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;
+        19: aload_0
+        20: aload         4
+        22: putfield      #45                 // Field paste:Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;
+        25: return
+
+  public java.lang.String getNBTName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #41                 // Field key:Ljava/lang/String;
+         4: areturn
+
+  public static void copyNetwork(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_2
+         1: invokevirtual #56                 // Method sonar/fluxnetworks/common/tileentity/TileFluxCore.getNetwork:()Lsonar/fluxnetworks/api/network/IFluxNetwork;
+         4: invokeinterface #62,  1           // InterfaceMethod sonar/fluxnetworks/api/network/IFluxNetwork.isInvalid:()Z
+         9: ifne          29
+        12: aload_2
+        13: invokevirtual #66                 // Method sonar/fluxnetworks/common/tileentity/TileFluxCore.getNetworkID:()I
+        16: iconst_m1
+        17: if_icmpeq     29
+        20: aload_0
+        21: aload_1
+        22: aload_2
+        23: invokevirtual #66                 // Method sonar/fluxnetworks/common/tileentity/TileFluxCore.getNetworkID:()I
+        26: invokevirtual #72                 // Method net/minecraft/nbt/NBTTagCompound.func_74768_a:(Ljava/lang/String;I)V
+        29: return
+
+  public static void pasteNetwork(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #81                 // Method net/minecraft/nbt/NBTTagCompound.func_74762_e:(Ljava/lang/String;)I
+         5: istore_3
+         6: iload_3
+         7: iconst_m1
+         8: if_icmpeq     39
+        11: getstatic     #87                 // Field sonar/fluxnetworks/common/connection/FluxNetworkCache.instance:Lsonar/fluxnetworks/common/connection/FluxNetworkCache;
+        14: iload_3
+        15: invokevirtual #90                 // Method sonar/fluxnetworks/common/connection/FluxNetworkCache.getNetwork:(I)Lsonar/fluxnetworks/api/network/IFluxNetwork;
+        18: astore        4
+        20: aload_2
+        21: invokevirtual #56                 // Method sonar/fluxnetworks/common/tileentity/TileFluxCore.getNetwork:()Lsonar/fluxnetworks/api/network/IFluxNetwork;
+        24: aload_2
+        25: iconst_0
+        26: invokeinterface #94,  3           // InterfaceMethod sonar/fluxnetworks/api/network/IFluxNetwork.queueConnectionRemoval:(Lsonar/fluxnetworks/api/tiles/IFluxConnector;Z)V
+        31: aload         4
+        33: aload_2
+        34: invokeinterface #98,  2           // InterfaceMethod sonar/fluxnetworks/api/network/IFluxNetwork.queueConnectionAddition:(Lsonar/fluxnetworks/api/tiles/IFluxConnector;)V
+        39: return
+
+  public static void copyPriority(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: getfield      #105                // Field sonar/fluxnetworks/common/tileentity/TileFluxCore.priority:I
+         6: invokevirtual #72                 // Method net/minecraft/nbt/NBTTagCompound.func_74768_a:(Ljava/lang/String;I)V
+         9: return
+
+  public static void pastePriority(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_2
+         1: aload_0
+         2: aload_1
+         3: invokevirtual #81                 // Method net/minecraft/nbt/NBTTagCompound.func_74762_e:(Ljava/lang/String;)I
+         6: putfield      #105                // Field sonar/fluxnetworks/common/tileentity/TileFluxCore.priority:I
+         9: return
+
+  public static void copyPrioritySetting(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: getfield      #111                // Field sonar/fluxnetworks/common/tileentity/TileFluxCore.surgeMode:Z
+         6: invokevirtual #115                // Method net/minecraft/nbt/NBTTagCompound.func_74757_a:(Ljava/lang/String;Z)V
+         9: return
+
+  public static void pastePrioritySetting(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_2
+         1: aload_0
+         2: aload_1
+         3: invokevirtual #120                // Method net/minecraft/nbt/NBTTagCompound.func_74767_n:(Ljava/lang/String;)Z
+         6: putfield      #111                // Field sonar/fluxnetworks/common/tileentity/TileFluxCore.surgeMode:Z
+         9: return
+
+  public static void copyTransfer(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: getfield      #125                // Field sonar/fluxnetworks/common/tileentity/TileFluxCore.limit:J
+         6: invokevirtual #129                // Method net/minecraft/nbt/NBTTagCompound.func_74772_a:(Ljava/lang/String;J)V
+         9: return
+
+  public static void pasteTransfer(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_2
+         1: aload_0
+         2: aload_1
+         3: invokevirtual #134                // Method net/minecraft/nbt/NBTTagCompound.func_74763_f:(Ljava/lang/String;)J
+         6: putfield      #125                // Field sonar/fluxnetworks/common/tileentity/TileFluxCore.limit:J
+         9: return
+
+  public static void copyTransferSetting(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: getfield      #138                // Field sonar/fluxnetworks/common/tileentity/TileFluxCore.disableLimit:Z
+         6: invokevirtual #115                // Method net/minecraft/nbt/NBTTagCompound.func_74757_a:(Ljava/lang/String;Z)V
+         9: return
+
+  public static void pasteTransferSetting(net.minecraft.nbt.NBTTagCompound, java.lang.String, sonar.fluxnetworks.common.tileentity.TileFluxCore);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Ljava/lang/String;Lsonar/fluxnetworks/common/tileentity/TileFluxCore;)V
+    Code:
+         0: aload_2
+         1: aload_0
+         2: aload_1
+         3: invokevirtual #120                // Method net/minecraft/nbt/NBTTagCompound.func_74767_n:(Ljava/lang/String;)Z
+         6: putfield      #138                // Field sonar/fluxnetworks/common/tileentity/TileFluxCore.disableLimit:Z
+         9: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class sonar/fluxnetworks/api/utils/FluxConfigurationType
+         3: dup
+         4: iconst_0
+         5: ldc           #142                // String network
+         7: invokedynamic #157,  0            // InvokeDynamic #0:copyFromTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;
+        12: invokedynamic #164,  0            // InvokeDynamic #1:pasteToTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;
+        17: invokespecial #166                // Method "<init>":(ILjava/lang/String;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;)V
+        20: putstatic     #168                // Field NETWORK:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+        23: new           #2                  // class sonar/fluxnetworks/api/utils/FluxConfigurationType
+        26: dup
+        27: iconst_2
+        28: ldc           #169                // String priority
+        30: invokedynamic #173,  0            // InvokeDynamic #2:copyFromTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;
+        35: invokedynamic #177,  0            // InvokeDynamic #3:pasteToTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;
+        40: invokespecial #166                // Method "<init>":(ILjava/lang/String;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;)V
+        43: putstatic     #179                // Field PRIORITY:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+        46: new           #2                  // class sonar/fluxnetworks/api/utils/FluxConfigurationType
+        49: dup
+        50: iconst_3
+        51: ldc           #181                // String p_setting
+        53: invokedynamic #185,  0            // InvokeDynamic #4:copyFromTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;
+        58: invokedynamic #189,  0            // InvokeDynamic #5:pasteToTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;
+        63: invokespecial #166                // Method "<init>":(ILjava/lang/String;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;)V
+        66: putstatic     #191                // Field PRIORITY_SETTING:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+        69: new           #2                  // class sonar/fluxnetworks/api/utils/FluxConfigurationType
+        72: dup
+        73: iconst_4
+        74: ldc           #193                // String transfer
+        76: invokedynamic #197,  0            // InvokeDynamic #6:copyFromTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;
+        81: invokedynamic #201,  0            // InvokeDynamic #7:pasteToTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;
+        86: invokespecial #166                // Method "<init>":(ILjava/lang/String;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;)V
+        89: putstatic     #203                // Field TRANSFER:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+        92: new           #2                  // class sonar/fluxnetworks/api/utils/FluxConfigurationType
+        95: dup
+        96: iconst_5
+        97: ldc           #205                // String t_setting
+        99: invokedynamic #209,  0            // InvokeDynamic #8:copyFromTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;
+       104: invokedynamic #213,  0            // InvokeDynamic #9:pasteToTile:()Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;
+       109: invokespecial #166                // Method "<init>":(ILjava/lang/String;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$ICopyMethod;Lsonar/fluxnetworks/api/utils/FluxConfigurationType$IPasteMethod;)V
+       112: putstatic     #215                // Field TRANSFER_SETTING:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+       115: iconst_5
+       116: anewarray     #2                  // class sonar/fluxnetworks/api/utils/FluxConfigurationType
+       119: dup
+       120: iconst_0
+       121: getstatic     #168                // Field NETWORK:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+       124: aastore
+       125: dup
+       126: iconst_1
+       127: getstatic     #179                // Field PRIORITY:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+       130: aastore
+       131: dup
+       132: iconst_2
+       133: getstatic     #191                // Field PRIORITY_SETTING:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+       136: aastore
+       137: dup
+       138: iconst_3
+       139: getstatic     #203                // Field TRANSFER:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+       142: aastore
+       143: dup
+       144: iconst_4
+       145: getstatic     #215                // Field TRANSFER_SETTING:Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+       148: aastore
+       149: putstatic     #217                // Field VALUES:[Lsonar/fluxnetworks/api/utils/FluxConfigurationType;
+       152: return
+}

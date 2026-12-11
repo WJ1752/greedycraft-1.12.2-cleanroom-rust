@@ -1,0 +1,53 @@
+Compiled from "GuiMessageBoxReloadingResources.java"
+public class com.tmtravlr.additions.gui.message.GuiMessageBoxReloadingResources extends com.tmtravlr.additions.gui.message.GuiMessageBox {
+  private int delay;
+
+  public com.tmtravlr.additions.gui.message.GuiMessageBoxReloadingResources(net.minecraft.client.gui.GuiScreen);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: ldc           #11                 // String gui.popup.reloadResources.title
+         4: iconst_0
+         5: anewarray     #13                 // class java/lang/Object
+         8: invokestatic  #19                 // Method net/minecraft/client/resources/I18n.func_135052_a:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        11: new           #21                 // class net/minecraft/util/text/TextComponentTranslation
+        14: dup
+        15: ldc           #23                 // String gui.popup.reloadResources.message
+        17: iconst_0
+        18: anewarray     #13                 // class java/lang/Object
+        21: invokespecial #26                 // Method net/minecraft/util/text/TextComponentTranslation."<init>":(Ljava/lang/String;[Ljava/lang/Object;)V
+        24: ldc           #28                 // String
+        26: invokespecial #31                 // Method com/tmtravlr/additions/gui/message/GuiMessageBox."<init>":(Lnet/minecraft/client/gui/GuiScreen;Ljava/lang/String;Lnet/minecraft/util/text/ITextComponent;Ljava/lang/String;)V
+        29: aload_0
+        30: bipush        20
+        32: putfield      #33                 // Field delay:I
+        35: return
+
+  public void func_73866_w_();
+    Code:
+         0: aload_0
+         1: invokespecial #41                 // Method com/tmtravlr/additions/gui/message/GuiMessageBox.func_73866_w_:()V
+         4: aload_0
+         5: getfield      #45                 // Field field_146292_n:Ljava/util/List;
+         8: invokeinterface #50,  1           // InterfaceMethod java/util/List.clear:()V
+        13: return
+
+  public void func_73876_c();
+    Code:
+         0: aload_0
+         1: dup
+         2: getfield      #33                 // Field delay:I
+         5: dup_x1
+         6: iconst_1
+         7: isub
+         8: putfield      #33                 // Field delay:I
+        11: ifgt          31
+        14: getstatic     #57                 // Field com/tmtravlr/additions/AdditionsMod.proxy:Lcom/tmtravlr/additions/CommonProxy;
+        17: invokevirtual #62                 // Method com/tmtravlr/additions/CommonProxy.refreshResources:()V
+        20: aload_0
+        21: getfield      #66                 // Field field_146297_k:Lnet/minecraft/client/Minecraft;
+        24: aload_0
+        25: getfield      #68                 // Field parentScreen:Lnet/minecraft/client/gui/GuiScreen;
+        28: invokevirtual #73                 // Method net/minecraft/client/Minecraft.func_147108_a:(Lnet/minecraft/client/gui/GuiScreen;)V
+        31: return
+}

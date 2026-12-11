@@ -1,0 +1,667 @@
+Compiled from "SimpleGraphMapper.java"
+public class moze_intel.projecte.emc.SimpleGraphMapper<T, V extends java.lang.Comparable<V>, A extends moze_intel.projecte.emc.arithmetics.IValueArithmetic<V>> extends moze_intel.projecte.emc.collector.MappingCollector<T, V, A> implements moze_intel.projecte.emc.generators.IValueGenerator<T, V> {
+  private static final boolean OVERWRITE_FIXED_VALUES;
+
+  private final V ZERO;
+
+  private static boolean logFoundExploits;
+
+  public moze_intel.projecte.emc.SimpleGraphMapper(A);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #32                 // Method moze_intel/projecte/emc/collector/MappingCollector."<init>":(Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;)V
+       5: aload_0
+       6: aload_1
+       7: invokeinterface #38,  1           // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.getZero:()Ljava/lang/Comparable;
+      12: putfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+      15: return
+
+  private static <K, V extends java.lang.Comparable<V>> boolean hasSmallerOrEqual(java.util.Map<K, V>, K, V);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #52,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       7: ifeq          33
+      10: aload_0
+      11: aload_1
+      12: invokeinterface #56,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      17: checkcast     #58                 // class java/lang/Comparable
+      20: aload_2
+      21: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+      26: ifgt          33
+      29: iconst_1
+      30: goto          34
+      33: iconst_0
+      34: ireturn
+
+  private static <K, V extends java.lang.Comparable<V>> boolean hasSmaller(java.util.Map<K, V>, K, V);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #52,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       7: ifeq          33
+      10: aload_0
+      11: aload_1
+      12: invokeinterface #56,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      17: checkcast     #58                 // class java/lang/Comparable
+      20: aload_2
+      21: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+      26: ifge          33
+      29: iconst_1
+      30: goto          34
+      33: iconst_0
+      34: ireturn
+
+  static void setLogFoundExploits(boolean);
+    Code:
+       0: iload_0
+       1: putstatic     #74                 // Field logFoundExploits:Z
+       4: return
+
+  private static <K, V extends java.lang.Comparable<V>> boolean updateMapWithMinimum(java.util.Map<K, V>, K, V);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokestatic  #78                 // Method hasSmaller:(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Comparable;)Z
+       6: ifne          20
+       9: aload_0
+      10: aload_1
+      11: aload_2
+      12: invokeinterface #82,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      17: pop
+      18: iconst_1
+      19: ireturn
+      20: iconst_0
+      21: ireturn
+
+  private boolean canOverride(T, V);
+    Code:
+       0: aload_0
+       1: getfield      #87                 // Field fixValueBeforeInherit:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #52,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      10: ifeq          41
+      13: aload_0
+      14: getfield      #87                 // Field fixValueBeforeInherit:Ljava/util/Map;
+      17: aload_1
+      18: invokeinterface #56,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      23: checkcast     #58                 // class java/lang/Comparable
+      26: aload_2
+      27: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+      32: ifne          39
+      35: iconst_1
+      36: goto          40
+      39: iconst_0
+      40: ireturn
+      41: iconst_1
+      42: ireturn
+
+  public java.util.Map<T, V> generateValues();
+    Code:
+       0: new           #93                 // class java/util/HashMap
+       3: dup
+       4: invokespecial #96                 // Method java/util/HashMap."<init>":()V
+       7: astore_1
+       8: new           #93                 // class java/util/HashMap
+      11: dup
+      12: invokespecial #96                 // Method java/util/HashMap."<init>":()V
+      15: astore_2
+      16: new           #93                 // class java/util/HashMap
+      19: dup
+      20: invokespecial #96                 // Method java/util/HashMap."<init>":()V
+      23: astore_3
+      24: aload_0
+      25: getfield      #87                 // Field fixValueBeforeInherit:Ljava/util/Map;
+      28: invokeinterface #100,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      33: invokeinterface #106,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      38: astore        4
+      40: aload         4
+      42: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      47: ifeq          102
+      50: aload         4
+      52: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      57: checkcast     #10                 // class java/util/Map$Entry
+      60: astore        5
+      62: aload_2
+      63: aload         5
+      65: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      70: aload         5
+      72: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      77: invokeinterface #82,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      82: pop
+      83: aload_3
+      84: aload         5
+      86: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      91: ldc           #124                // String fixValueBefore
+      93: invokeinterface #82,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      98: pop
+      99: goto          40
+     102: aload_2
+     103: invokeinterface #127,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+     108: ifne          1001
+     111: aload_2
+     112: invokeinterface #127,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+     117: ifne          455
+     120: new           #93                 // class java/util/HashMap
+     123: dup
+     124: invokespecial #96                 // Method java/util/HashMap."<init>":()V
+     127: astore        4
+     129: ldc           #129                // String Loop
+     131: invokestatic  #133                // Method debugPrintln:(Ljava/lang/String;)V
+     134: aload_2
+     135: invokeinterface #100,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     140: invokeinterface #106,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     145: astore        5
+     147: aload         5
+     149: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     154: ifeq          449
+     157: aload         5
+     159: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     164: checkcast     #10                 // class java/util/Map$Entry
+     167: astore        6
+     169: aload_0
+     170: aload         6
+     172: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     177: aload         6
+     179: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     184: checkcast     #58                 // class java/lang/Comparable
+     187: invokespecial #135                // Method canOverride:(Ljava/lang/Object;Ljava/lang/Comparable;)Z
+     190: ifeq          446
+     193: aload_1
+     194: aload         6
+     196: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     201: aload         6
+     203: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     208: checkcast     #58                 // class java/lang/Comparable
+     211: invokestatic  #137                // Method updateMapWithMinimum:(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Comparable;)Z
+     214: ifeq          446
+     217: ldc           #139                // String Set Value for {} to {} because {}
+     219: iconst_3
+     220: anewarray     #141                // class java/lang/Object
+     223: dup
+     224: iconst_0
+     225: aload         6
+     227: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     232: aastore
+     233: dup
+     234: iconst_1
+     235: aload         6
+     237: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     242: aastore
+     243: dup
+     244: iconst_2
+     245: aload_3
+     246: aload         6
+     248: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     253: invokeinterface #56,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     258: aastore
+     259: invokestatic  #145                // Method debugFormat:(Ljava/lang/String;[Ljava/lang/Object;)V
+     262: aload_0
+     263: aload         6
+     265: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     270: invokevirtual #149                // Method getUsesFor:(Ljava/lang/Object;)Ljava/util/Set;
+     273: invokeinterface #106,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     278: astore        7
+     280: aload         7
+     282: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     287: ifeq          446
+     290: aload         7
+     292: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     297: checkcast     #15                 // class moze_intel/projecte/emc/collector/MappingCollector$Conversion
+     300: astore        8
+     302: aload_0
+     303: getfield      #152                // Field overwriteConversion:Ljava/util/Map;
+     306: aload         8
+     308: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     311: invokeinterface #52,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+     316: ifeq          341
+     319: aload_0
+     320: getfield      #152                // Field overwriteConversion:Ljava/util/Map;
+     323: aload         8
+     325: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     328: invokeinterface #56,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     333: aload         8
+     335: if_acmpeq     341
+     338: goto          280
+     341: aload         8
+     343: getfield      #158                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.arithmeticForConversion:Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;
+     346: aload_0
+     347: aload_1
+     348: aload         8
+     350: invokespecial #162                // Method valueForConversion:(Ljava/util/Map;Lmoze_intel/projecte/emc/collector/MappingCollector$Conversion;)Ljava/lang/Comparable;
+     353: aload         8
+     355: getfield      #166                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.outnumber:I
+     358: i2l
+     359: invokeinterface #170,  4          // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.div:(Ljava/lang/Comparable;J)Ljava/lang/Comparable;
+     364: astore        9
+     366: aload         9
+     368: aload_0
+     369: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     372: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+     377: ifgt          395
+     380: aload         8
+     382: getfield      #158                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.arithmeticForConversion:Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;
+     385: aload         9
+     387: invokeinterface #174,  2          // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.isFree:(Ljava/lang/Comparable;)Z
+     392: ifeq          443
+     395: aload_1
+     396: aload         8
+     398: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     401: aload         9
+     403: invokestatic  #176                // Method hasSmallerOrEqual:(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Comparable;)Z
+     406: ifne          443
+     409: aload         4
+     411: aload         8
+     413: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     416: aload         9
+     418: invokestatic  #137                // Method updateMapWithMinimum:(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Comparable;)Z
+     421: ifeq          443
+     424: aload_3
+     425: aload         8
+     427: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     430: aload         6
+     432: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     437: invokeinterface #82,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     442: pop
+     443: goto          280
+     446: goto          147
+     449: aload         4
+     451: astore_2
+     452: goto          111
+     455: aload_0
+     456: getfield      #179                // Field conversionsFor:Ljava/util/Map;
+     459: invokeinterface #100,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     464: invokeinterface #106,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     469: astore        4
+     471: aload         4
+     473: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     478: ifeq          998
+     481: aload         4
+     483: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     488: checkcast     #10                 // class java/util/Map$Entry
+     491: astore        5
+     493: aconst_null
+     494: astore        6
+     496: aload         5
+     498: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     503: checkcast     #102                // class java/util/Set
+     506: invokeinterface #106,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     511: astore        7
+     513: aload         7
+     515: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     520: ifeq          847
+     523: aload         7
+     525: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     530: checkcast     #15                 // class moze_intel/projecte/emc/collector/MappingCollector$Conversion
+     533: astore        8
+     535: aload_0
+     536: aload_1
+     537: aload         8
+     539: invokespecial #162                // Method valueForConversion:(Ljava/util/Map;Lmoze_intel/projecte/emc/collector/MappingCollector$Conversion;)Ljava/lang/Comparable;
+     542: astore        9
+     544: aload         8
+     546: getfield      #158                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.arithmeticForConversion:Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;
+     549: aload         9
+     551: aload         8
+     553: getfield      #166                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.outnumber:I
+     556: i2l
+     557: invokeinterface #170,  4          // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.div:(Ljava/lang/Comparable;J)Ljava/lang/Comparable;
+     562: astore        10
+     564: aload_1
+     565: aload         5
+     567: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     572: aload_0
+     573: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     576: invokeinterface #182,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     581: checkcast     #58                 // class java/lang/Comparable
+     584: astore        11
+     586: aload         10
+     588: aload_0
+     589: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     592: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+     597: ifgt          615
+     600: aload         8
+     602: getfield      #158                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.arithmeticForConversion:Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;
+     605: aload         10
+     607: invokeinterface #174,  2          // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.isFree:(Ljava/lang/Comparable;)Z
+     612: ifeq          636
+     615: aload         6
+     617: ifnull        632
+     620: aload         6
+     622: aload         10
+     624: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+     629: ifle          636
+     632: aload         10
+     634: astore        6
+     636: aload_0
+     637: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     640: aload         9
+     642: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+     647: ifge          844
+     650: aload         10
+     652: aload         11
+     654: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+     659: ifge          844
+     662: aload_0
+     663: getfield      #152                // Field overwriteConversion:Ljava/util/Map;
+     666: aload         8
+     668: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     671: invokeinterface #52,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+     676: ifeq          737
+     679: aload_0
+     680: getfield      #152                // Field overwriteConversion:Ljava/util/Map;
+     683: aload         8
+     685: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     688: invokeinterface #56,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     693: aload         8
+     695: if_acmpeq     737
+     698: getstatic     #74                 // Field logFoundExploits:Z
+     701: ifeq          844
+     704: getstatic     #188                // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+     707: ldc           #190                // String EMC Exploit: \"{}\" ingredient cost: {} value of result: {} setValueFromConversion: {}
+     709: aload         8
+     711: aload         9
+     713: aload         11
+     715: aload_0
+     716: getfield      #152                // Field overwriteConversion:Ljava/util/Map;
+     719: aload         8
+     721: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     724: invokeinterface #56,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     729: invokeinterface #196,  6          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+     734: goto          844
+     737: aload_0
+     738: aload         5
+     740: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     745: aload_0
+     746: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     749: invokespecial #135                // Method canOverride:(Ljava/lang/Object;Ljava/lang/Comparable;)Z
+     752: ifeq          822
+     755: ldc           #198                // String Setting {} to 0 because result ({}) > cost ({}): {}
+     757: iconst_4
+     758: anewarray     #141                // class java/lang/Object
+     761: dup
+     762: iconst_0
+     763: aload         5
+     765: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     770: aastore
+     771: dup
+     772: iconst_1
+     773: aload         11
+     775: aastore
+     776: dup
+     777: iconst_2
+     778: aload         9
+     780: aastore
+     781: dup
+     782: iconst_3
+     783: aload         8
+     785: aastore
+     786: invokestatic  #145                // Method debugFormat:(Ljava/lang/String;[Ljava/lang/Object;)V
+     789: aload_2
+     790: aload         8
+     792: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     795: aload_0
+     796: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     799: invokeinterface #82,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     804: pop
+     805: aload_3
+     806: aload         8
+     808: getfield      #155                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.output:Ljava/lang/Object;
+     811: ldc           #200                // String exploit recipe
+     813: invokeinterface #82,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     818: pop
+     819: goto          844
+     822: getstatic     #74                 // Field logFoundExploits:Z
+     825: ifeq          844
+     828: getstatic     #188                // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+     831: ldc           #202                // String EMC Exploit: ingredients ({}) cost {} but output value is {}
+     833: aload         8
+     835: aload         9
+     837: aload         11
+     839: invokeinterface #205,  5          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+     844: goto          513
+     847: aload         6
+     849: ifnull        864
+     852: aload         6
+     854: aload_0
+     855: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     858: invokevirtual #208                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+     861: ifeq          995
+     864: aload_1
+     865: aload         5
+     867: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     872: invokeinterface #52,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+     877: ifeq          995
+     880: aload_1
+     881: aload         5
+     883: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     888: invokeinterface #56,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     893: checkcast     #58                 // class java/lang/Comparable
+     896: aload_0
+     897: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     900: invokevirtual #208                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+     903: ifne          995
+     906: aload_0
+     907: aload         5
+     909: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     914: aload_0
+     915: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     918: invokespecial #135                // Method canOverride:(Ljava/lang/Object;Ljava/lang/Comparable;)Z
+     921: ifeq          995
+     924: aload_1
+     925: aload         5
+     927: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     932: aload_0
+     933: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     936: invokestatic  #78                 // Method hasSmaller:(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Comparable;)Z
+     939: ifne          995
+     942: ldc           #210                // String Removing Value for {} because it does not have any nonzero-conversions anymore.
+     944: iconst_1
+     945: anewarray     #141                // class java/lang/Object
+     948: dup
+     949: iconst_0
+     950: aload         5
+     952: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     957: aastore
+     958: invokestatic  #145                // Method debugFormat:(Ljava/lang/String;[Ljava/lang/Object;)V
+     961: aload_2
+     962: aload         5
+     964: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     969: aload_0
+     970: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     973: invokeinterface #82,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     978: pop
+     979: aload_3
+     980: aload         5
+     982: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     987: ldc           #212                // String all conversions dead
+     989: invokeinterface #82,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     994: pop
+     995: goto          471
+     998: goto          102
+    1001: ldc           #214                // String
+    1003: invokestatic  #133                // Method debugPrintln:(Ljava/lang/String;)V
+    1006: aload_0
+    1007: getfield      #217                // Field fixValueAfterInherit:Ljava/util/Map;
+    1010: invokeinterface #100,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+    1015: invokeinterface #106,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+    1020: astore        4
+    1022: aload         4
+    1024: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+    1029: ifeq          1068
+    1032: aload         4
+    1034: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+    1039: checkcast     #10                 // class java/util/Map$Entry
+    1042: astore        5
+    1044: aload_1
+    1045: aload         5
+    1047: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+    1052: aload         5
+    1054: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+    1059: invokeinterface #82,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1064: pop
+    1065: goto          1022
+    1068: aload_1
+    1069: invokeinterface #100,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+    1074: aload_0
+    1075: invokedynamic #235,  0            // InvokeDynamic #0:test:(Lmoze_intel/projecte/emc/SimpleGraphMapper;)Ljava/util/function/Predicate;
+    1080: invokeinterface #239,  2          // InterfaceMethod java/util/Set.removeIf:(Ljava/util/function/Predicate;)Z
+    1085: pop
+    1086: aload_1
+    1087: areturn
+
+  private V valueForConversion(java.util.Map<T, V>, moze_intel.projecte.emc.collector.MappingCollector<T, V, A>.Conversion);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #265                // Method valueForConversionUnsafe:(Ljava/util/Map;Lmoze_intel/projecte/emc/collector/MappingCollector$Conversion;)Ljava/lang/Comparable;
+       6: areturn
+       7: astore_3
+       8: getstatic     #188                // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+      11: ldc_w         #267                // String Could not calculate value for {}: {}
+      14: aload_2
+      15: invokevirtual #271                // Method moze_intel/projecte/emc/collector/MappingCollector$Conversion.toString:()Ljava/lang/String;
+      18: aload_3
+      19: invokevirtual #272                // Method java/lang/ArithmeticException.toString:()Ljava/lang/String;
+      22: invokeinterface #275,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      27: aload_0
+      28: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+      31: areturn
+      32: astore_3
+      33: getstatic     #188                // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+      36: ldc_w         #267                // String Could not calculate value for {}: {}
+      39: aload_2
+      40: invokevirtual #271                // Method moze_intel/projecte/emc/collector/MappingCollector$Conversion.toString:()Ljava/lang/String;
+      43: aload_3
+      44: invokevirtual #276                // Method java/lang/Exception.toString:()Ljava/lang/String;
+      47: invokeinterface #275,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      52: aload_3
+      53: invokevirtual #279                // Method java/lang/Exception.printStackTrace:()V
+      56: aload_0
+      57: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+      60: areturn
+    Exception table:
+       from    to  target type
+           0     6     7   Class java/lang/ArithmeticException
+           0     6    32   Class java/lang/Exception
+
+  private V valueForConversionUnsafe(java.util.Map<T, V>, moze_intel.projecte.emc.collector.MappingCollector<T, V, A>.Conversion);
+    Code:
+       0: aload_2
+       1: getfield      #284                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.value:Ljava/lang/Comparable;
+       4: astore_3
+       5: iconst_1
+       6: istore        4
+       8: iconst_0
+       9: istore        5
+      11: aload_2
+      12: getfield      #287                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.ingredientsWithAmount:Ljava/util/Map;
+      15: invokeinterface #100,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      20: invokeinterface #106,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      25: astore        6
+      27: aload         6
+      29: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      34: ifeq          221
+      37: aload         6
+      39: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      44: checkcast     #10                 // class java/util/Map$Entry
+      47: astore        7
+      49: aload_1
+      50: aload         7
+      52: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      57: invokeinterface #52,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      62: ifeq          213
+      65: aload         7
+      67: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      72: checkcast     #289                // class java/lang/Integer
+      75: invokevirtual #293                // Method java/lang/Integer.intValue:()I
+      78: ifne          84
+      81: goto          27
+      84: aload_2
+      85: getfield      #158                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.arithmeticForConversion:Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;
+      88: aload         7
+      90: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      95: checkcast     #289                // class java/lang/Integer
+      98: invokevirtual #293                // Method java/lang/Integer.intValue:()I
+     101: i2l
+     102: aload_1
+     103: aload         7
+     105: invokeinterface #119,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     110: invokeinterface #56,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     115: checkcast     #58                 // class java/lang/Comparable
+     118: invokeinterface #297,  4          // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.mul:(JLjava/lang/Comparable;)Ljava/lang/Comparable;
+     123: astore        8
+     125: aload         8
+     127: aload_0
+     128: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     131: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+     136: ifeq          205
+     139: aload_2
+     140: getfield      #158                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.arithmeticForConversion:Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;
+     143: aload         8
+     145: invokeinterface #174,  2          // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.isFree:(Ljava/lang/Comparable;)Z
+     150: ifne          210
+     153: aload_2
+     154: getfield      #158                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.arithmeticForConversion:Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;
+     157: aload_3
+     158: aload         8
+     160: invokeinterface #301,  3          // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.add:(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable;
+     165: astore_3
+     166: aload         8
+     168: aload_0
+     169: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     172: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+     177: ifle          199
+     180: aload         7
+     182: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     187: checkcast     #289                // class java/lang/Integer
+     190: invokevirtual #293                // Method java/lang/Integer.intValue:()I
+     193: ifle          199
+     196: iconst_1
+     197: istore        5
+     199: iconst_0
+     200: istore        4
+     202: goto          210
+     205: aload_0
+     206: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     209: areturn
+     210: goto          218
+     213: aload_0
+     214: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     217: areturn
+     218: goto          27
+     221: iload         4
+     223: ifne          244
+     226: iload         5
+     228: ifeq          254
+     231: aload_3
+     232: aload_0
+     233: getfield      #40                 // Field ZERO:Ljava/lang/Comparable;
+     236: invokeinterface #62,  2           // InterfaceMethod java/lang/Comparable.compareTo:(Ljava/lang/Object;)I
+     241: ifgt          254
+     244: aload_2
+     245: getfield      #158                // Field moze_intel/projecte/emc/collector/MappingCollector$Conversion.arithmeticForConversion:Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;
+     248: invokeinterface #304,  1          // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.getFree:()Ljava/lang/Comparable;
+     253: areturn
+     254: aload_3
+     255: areturn
+
+  private boolean lambda$generateValues$0(java.util.Map$Entry);
+    Code:
+       0: aload_0
+       1: getfield      #309                // Field arithmetic:Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;
+       4: aload_1
+       5: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      10: checkcast     #58                 // class java/lang/Comparable
+      13: invokeinterface #174,  2          // InterfaceMethod moze_intel/projecte/emc/arithmetics/IValueArithmetic.isFree:(Ljava/lang/Comparable;)Z
+      18: ireturn
+
+  static {};
+    Code:
+       0: iconst_1
+       1: putstatic     #74                 // Field logFoundExploits:Z
+       4: return
+}

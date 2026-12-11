@@ -1,0 +1,221 @@
+Compiled from "PatreonManager.java"
+public class shadows.placebo.patreon.PatreonManager {
+  public static final it.unimi.dsi.fastutil.ints.Int2ObjectMap<java.util.function.Consumer<java.lang.String>> DATA_PARSERS;
+    descriptor: Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;
+
+  public static final java.util.Map<java.util.UUID, net.minecraft.util.EnumParticleTypes> PATREONS;
+    descriptor: Ljava/util/Map;
+
+  public shadows.placebo.patreon.PatreonManager();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #36                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void init(net.minecraftforge.client.event.ModelRegistryEvent);
+    descriptor: (Lnet/minecraftforge/client/event/ModelRegistryEvent;)V
+    Code:
+         0: new           #43                 // class java/lang/Thread
+         3: dup
+         4: invokedynamic #59,  0             // InvokeDynamic #0:run:()Ljava/lang/Runnable;
+         9: ldc           #61                 // String Placebo Patreon Loader
+        11: invokespecial #64                 // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;Ljava/lang/String;)V
+        14: invokevirtual #67                 // Method java/lang/Thread.start:()V
+        17: return
+
+  static void parseV0Data(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: ldc           #73                 // String
+         3: invokevirtual #79                 // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+         6: astore_1
+         7: aload_1
+         8: arraylength
+         9: iconst_2
+        10: if_icmpeq     25
+        13: getstatic     #85                 // Field shadows/placebo/Placebo.LOG:Lorg/apache/logging/log4j/Logger;
+        16: ldc           #87                 // String Invalid patreon data entry (version 0) {} will be ignored.
+        18: aload_0
+        19: invokeinterface #93,  3           // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+        24: return
+        25: aload_1
+        26: iconst_0
+        27: aaload
+        28: invokestatic  #101                // Method java/util/UUID.fromString:(Ljava/lang/String;)Ljava/util/UUID;
+        31: astore_2
+        32: aload_1
+        33: iconst_1
+        34: aaload
+        35: invokestatic  #107                // Method net/minecraft/util/EnumParticleTypes.func_186831_a:(Ljava/lang/String;)Lnet/minecraft/util/EnumParticleTypes;
+        38: astore_3
+        39: getstatic     #109                // Field PATREONS:Ljava/util/Map;
+        42: aload_2
+        43: aload_3
+        44: invokeinterface #115,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        49: pop
+        50: return
+
+  public static void onPlayerTick(net.minecraftforge.fml.common.gameevent.TickEvent$PlayerTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent;)V
+    Code:
+         0: aload_0
+         1: getfield      #127                // Field net/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+         4: getfield      #133                // Field net/minecraft/entity/player/EntityPlayer.field_70170_p:Lnet/minecraft/world/World;
+         7: getfield      #139                // Field net/minecraft/world/World.field_72995_K:Z
+        10: ifeq          138
+        13: invokestatic  #145                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        16: getfield      #149                // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+        19: getfield      #155                // Field net/minecraft/client/multiplayer/WorldClient.field_73012_v:Ljava/util/Random;
+        22: astore_1
+        23: aload_1
+        24: bipush        35
+        26: invokevirtual #161                // Method java/util/Random.nextInt:(I)I
+        29: ifne          138
+        32: getstatic     #109                // Field PATREONS:Ljava/util/Map;
+        35: aload_0
+        36: getfield      #127                // Field net/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        39: invokevirtual #165                // Method net/minecraft/entity/player/EntityPlayer.func_146103_bH:()Lcom/mojang/authlib/GameProfile;
+        42: invokevirtual #171                // Method com/mojang/authlib/GameProfile.getId:()Ljava/util/UUID;
+        45: invokeinterface #175,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        50: checkcast     #103                // class net/minecraft/util/EnumParticleTypes
+        53: astore_2
+        54: aload_2
+        55: ifnonnull     59
+        58: return
+        59: aload_0
+        60: getfield      #127                // Field net/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        63: getfield      #179                // Field net/minecraft/entity/player/EntityPlayer.field_70169_q:D
+        66: dstore_3
+        67: aload_0
+        68: getfield      #127                // Field net/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        71: getfield      #182                // Field net/minecraft/entity/player/EntityPlayer.field_70167_r:D
+        74: dstore        5
+        76: aload_0
+        77: getfield      #127                // Field net/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent.player:Lnet/minecraft/entity/player/EntityPlayer;
+        80: getfield      #185                // Field net/minecraft/entity/player/EntityPlayer.field_70166_s:D
+        83: dstore        7
+        85: invokestatic  #145                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        88: getfield      #149                // Field net/minecraft/client/Minecraft.field_71441_e:Lnet/minecraft/client/multiplayer/WorldClient;
+        91: aload_2
+        92: iconst_1
+        93: dload_3
+        94: dload         5
+        96: ldc2_w        #186                // double 0.7d
+        99: dadd
+       100: dload         7
+       102: aload_1
+       103: ldc2_w        #188                // double -0.05d
+       106: ldc2_w        #190                // double 0.05d
+       109: invokestatic  #197                // Method net/minecraft/util/math/MathHelper.func_82716_a:(Ljava/util/Random;DD)D
+       112: aload_1
+       113: ldc2_w        #198                // double 0.03d
+       116: ldc2_w        #200                // double 0.15d
+       119: invokestatic  #197                // Method net/minecraft/util/math/MathHelper.func_82716_a:(Ljava/util/Random;DD)D
+       122: aload_1
+       123: ldc2_w        #188                // double -0.05d
+       126: ldc2_w        #190                // double 0.05d
+       129: invokestatic  #197                // Method net/minecraft/util/math/MathHelper.func_82716_a:(Ljava/util/Random;DD)D
+       132: iconst_0
+       133: newarray       int
+       135: invokevirtual #205                // Method net/minecraft/client/multiplayer/WorldClient.func_175682_a:(Lnet/minecraft/util/EnumParticleTypes;ZDDDDDD[I)V
+       138: return
+
+  private static void lambda$init$0();
+    descriptor: ()V
+    Code:
+         0: getstatic     #85                 // Field shadows/placebo/Placebo.LOG:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #214                // String Loading patreon data...
+         5: invokeinterface #217,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        10: new           #219                // class java/net/URL
+        13: dup
+        14: ldc           #221                // String https://raw.githubusercontent.com/Shadows-of-Fire/Placebo/master/PatreonInfo.txt
+        16: invokespecial #223                // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        19: astore_0
+        20: new           #225                // class java/io/BufferedReader
+        23: dup
+        24: new           #227                // class java/io/InputStreamReader
+        27: dup
+        28: aload_0
+        29: invokevirtual #231                // Method java/net/URL.openStream:()Ljava/io/InputStream;
+        32: invokespecial #234                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        35: invokespecial #237                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        38: astore_1
+        39: aload_1
+        40: invokevirtual #241                // Method java/io/BufferedReader.ready:()Z
+        43: ifeq          140
+        46: aload_1
+        47: invokevirtual #245                // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        50: astore_2
+        51: aload_2
+        52: ldc           #73                 // String
+        54: iconst_2
+        55: invokevirtual #248                // Method java/lang/String.split:(Ljava/lang/String;I)[Ljava/lang/String;
+        58: astore_3
+        59: aload_3
+        60: arraylength
+        61: iconst_2
+        62: if_icmpeq     79
+        65: getstatic     #85                 // Field shadows/placebo/Placebo.LOG:Lorg/apache/logging/log4j/Logger;
+        68: ldc           #250                // String Invalid patreon data entry {} will be ignored.
+        70: aload_2
+        71: invokeinterface #93,  3           // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+        76: goto          39
+        79: aload_3
+        80: iconst_0
+        81: aaload
+        82: invokestatic  #256                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        85: istore        4
+        87: getstatic     #258                // Field DATA_PARSERS:Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;
+        90: iload         4
+        92: invokeinterface #263,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/Int2ObjectMap.get:(I)Ljava/lang/Object;
+        97: checkcast     #265                // class java/util/function/Consumer
+       100: astore        5
+       102: aload         5
+       104: ifnonnull     127
+       107: getstatic     #85                 // Field shadows/placebo/Placebo.LOG:Lorg/apache/logging/log4j/Logger;
+       110: ldc_w         #267                // String Invalid patreon data entry {} with invalid data version {} will be ignored.
+       113: aload_2
+       114: iload         4
+       116: invokestatic  #271                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       119: invokeinterface #274,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       124: goto          39
+       127: aload         5
+       129: aload_3
+       130: iconst_1
+       131: aaload
+       132: invokeinterface #278,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       137: goto          39
+       140: aload_1
+       141: invokevirtual #281                // Method java/io/BufferedReader.close:()V
+       144: goto          163
+       147: astore_0
+       148: getstatic     #85                 // Field shadows/placebo/Placebo.LOG:Lorg/apache/logging/log4j/Logger;
+       151: ldc_w         #283                // String Exception loading patreon data!
+       154: invokeinterface #285,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+       159: aload_0
+       160: invokevirtual #288                // Method java/io/IOException.printStackTrace:()V
+       163: return
+      Exception table:
+         from    to  target type
+            10   144   147   Class java/io/IOException
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #302                // class it/unimi/dsi/fastutil/ints/Int2ObjectOpenHashMap
+         3: dup
+         4: invokespecial #303                // Method it/unimi/dsi/fastutil/ints/Int2ObjectOpenHashMap."<init>":()V
+         7: putstatic     #258                // Field DATA_PARSERS:Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;
+        10: new           #305                // class java/util/HashMap
+        13: dup
+        14: invokespecial #306                // Method java/util/HashMap."<init>":()V
+        17: putstatic     #109                // Field PATREONS:Ljava/util/Map;
+        20: getstatic     #258                // Field DATA_PARSERS:Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;
+        23: iconst_0
+        24: invokedynamic #314,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+        29: invokeinterface #317,  3          // InterfaceMethod it/unimi/dsi/fastutil/ints/Int2ObjectMap.put:(ILjava/lang/Object;)Ljava/lang/Object;
+        34: pop
+        35: return
+}

@@ -1,0 +1,33 @@
+Compiled from "ASMTransformerWrapper.java"
+class net.minecraftforge.fml.common.asm.ASMTransformerWrapper$ASMGenConnection extends java.net.URLConnection {
+  private final java.lang.String file;
+
+  protected net.minecraftforge.fml.common.asm.ASMTransformerWrapper$ASMGenConnection(java.net.URL, java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #15                 // Method java/net/URLConnection."<init>":(Ljava/net/URL;)V
+         5: aload_0
+         6: aload_2
+         7: putfield      #17                 // Field file:Ljava/lang/String;
+        10: return
+
+  public void connect() throws java.io.IOException;
+    Code:
+         0: new           #27                 // class java/lang/UnsupportedOperationException
+         3: dup
+         4: invokespecial #29                 // Method java/lang/UnsupportedOperationException."<init>":()V
+         7: athrow
+
+  public java.io.InputStream getInputStream();
+    Code:
+         0: new           #33                 // class java/io/ByteArrayInputStream
+         3: dup
+         4: getstatic     #37                 // Field net/minecraftforge/fml/common/asm/ASMTransformerWrapper.wrapperCache:Lcom/google/common/cache/LoadingCache;
+         7: aload_0
+         8: getfield      #17                 // Field file:Ljava/lang/String;
+        11: invokeinterface #43,  2           // InterfaceMethod com/google/common/cache/LoadingCache.getUnchecked:(Ljava/lang/Object;)Ljava/lang/Object;
+        16: checkcast     #45                 // class "[B"
+        19: invokespecial #48                 // Method java/io/ByteArrayInputStream."<init>":([B)V
+        22: areturn
+}

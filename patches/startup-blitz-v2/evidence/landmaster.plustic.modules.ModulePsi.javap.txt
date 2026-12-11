@@ -1,0 +1,243 @@
+Compiled from "ModulePsi.java"
+public class landmaster.plustic.modules.ModulePsi implements landmaster.plustic.modules.IModule {
+  public landmaster.plustic.modules.ModulePsi();
+    Code:
+         0: aload_0
+         1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void init();
+    Code:
+         0: getstatic     #30                 // Field landmaster/plustic/config/Config.psi:Z
+         3: ifeq          358
+         6: ldc           #32                 // String Psi
+         8: invokestatic  #38                 // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+        11: ifne          22
+        14: ldc           #39                 // String psi
+        16: invokestatic  #38                 // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+        19: ifeq          358
+        22: new           #41                 // class slimeknights/tconstruct/library/materials/Material
+        25: dup
+        26: ldc           #43                 // String psimetal
+        28: ldc           #44                 // int 7184127
+        30: invokespecial #47                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+        33: astore_1
+        34: aload_1
+        35: getstatic     #53                 // Field landmaster/plustic/traits/Psicological.psicological:Llandmaster/plustic/traits/Psicological;
+        38: invokevirtual #57                 // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+        41: pop
+        42: aload_1
+        43: getstatic     #63                 // Field landmaster/plustic/traits/Global.global:Llandmaster/plustic/traits/Global;
+        46: invokevirtual #57                 // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+        49: pop
+        50: aload_1
+        51: ldc           #65                 // String ingotPsi
+        53: iconst_1
+        54: sipush        144
+        57: invokevirtual #69                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+        60: aload_1
+        61: iconst_0
+        62: invokevirtual #73                 // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+        65: iconst_1
+        66: invokevirtual #76                 // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+        69: pop
+        70: aload_1
+        71: ldc           #65                 // String ingotPsi
+        73: invokestatic  #82                 // Method landmaster/plustic/util/Utils.setDispItem:(Lslimeknights/tconstruct/library/materials/Material;Ljava/lang/String;)V
+        76: getstatic     #88                 // Field landmaster/plustic/PlusTiC.proxy:Llandmaster/plustic/proxy/CommonProxy;
+        79: aload_1
+        80: ldc           #44                 // int 7184127
+        82: invokevirtual #94                 // Method landmaster/plustic/proxy/CommonProxy.setRenderInfo:(Lslimeknights/tconstruct/library/materials/Material;I)V
+        85: ldc           #43                 // String psimetal
+        87: ldc           #44                 // int 7184127
+        89: invokestatic  #98                 // Method landmaster/plustic/util/Utils.fluidMetal:(Ljava/lang/String;I)Llandmaster/plustic/fluids/FluidMolten;
+        92: astore_2
+        93: aload_2
+        94: sipush        696
+        97: invokevirtual #104                // Method landmaster/plustic/fluids/FluidMolten.setTemperature:(I)Lnet/minecraftforge/fluids/Fluid;
+       100: pop
+       101: aload_2
+       102: invokestatic  #108                // Method landmaster/plustic/util/Utils.initFluidMetal:(Lnet/minecraftforge/fluids/Fluid;)V
+       105: aload_1
+       106: aload_2
+       107: invokevirtual #112                // Method slimeknights/tconstruct/library/materials/Material.setFluid:(Lnet/minecraftforge/fluids/Fluid;)Lslimeknights/tconstruct/library/materials/Material;
+       110: pop
+       111: aload_1
+       112: new           #114                // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+       115: dup
+       116: sipush        620
+       119: ldc           #115                // float 7.0f
+       121: ldc           #116                // float 5.0f
+       123: iconst_3
+       124: invokespecial #119                // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+       127: iconst_3
+       128: anewarray     #121                // class slimeknights/tconstruct/library/materials/IMaterialStats
+       131: dup
+       132: iconst_0
+       133: new           #123                // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+       136: dup
+       137: ldc           #124                // float 1.3f
+       139: bipush        -10
+       141: invokespecial #127                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+       144: aastore
+       145: dup
+       146: iconst_1
+       147: new           #129                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+       150: dup
+       151: bipush        30
+       153: invokespecial #132                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+       156: aastore
+       157: dup
+       158: iconst_2
+       159: new           #134                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+       162: dup
+       163: fconst_1
+       164: ldc           #135                // float 1.6f
+       166: ldc           #136                // float 4.0f
+       168: invokespecial #139                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+       171: aastore
+       172: invokestatic  #145                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+       175: getstatic     #149                // Field landmaster/plustic/PlusTiC.materials:Ljava/util/Map;
+       178: ldc           #39                 // String psi
+       180: aload_1
+       181: invokeinterface #155,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       186: pop
+       187: new           #41                 // class slimeknights/tconstruct/library/materials/Material
+       190: dup
+       191: ldc           #157                // String psigem
+       193: ldc           #158                // int 541603
+       195: invokespecial #47                 // Method slimeknights/tconstruct/library/materials/Material."<init>":(Ljava/lang/String;I)V
+       198: astore_3
+       199: aload_3
+       200: getstatic     #53                 // Field landmaster/plustic/traits/Psicological.psicological:Llandmaster/plustic/traits/Psicological;
+       203: invokevirtual #57                 // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+       206: pop
+       207: aload_3
+       208: getstatic     #164                // Field landmaster/plustic/traits/Portly.portly:Llandmaster/plustic/traits/Portly;
+       211: invokevirtual #57                 // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+       214: pop
+       215: aload_3
+       216: ldc           #166                // String gemPsi
+       218: iconst_1
+       219: sipush        144
+       222: invokevirtual #69                 // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       225: aload_3
+       226: iconst_1
+       227: invokevirtual #73                 // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       230: pop
+       231: new           #168                // class landmaster/plustic/util/OreRegisterPromise
+       234: dup
+       235: ldc           #166                // String gemPsi
+       237: iconst_0
+       238: anewarray     #170                // class java/lang/String
+       241: invokespecial #173                // Method landmaster/plustic/util/OreRegisterPromise."<init>":(Ljava/lang/String;[Ljava/lang/String;)V
+       244: aload_3
+       245: dup
+       246: invokevirtual #177                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       249: pop
+       250: invokedynamic #196,  0            // InvokeDynamic #0:accept:(Lslimeknights/tconstruct/library/materials/Material;)Ljava/util/function/Consumer;
+       255: invokevirtual #200                // Method landmaster/plustic/util/OreRegisterPromise.thenAccept:(Ljava/util/function/Consumer;)Ljava/util/concurrent/CompletableFuture;
+       258: pop
+       259: getstatic     #88                 // Field landmaster/plustic/PlusTiC.proxy:Llandmaster/plustic/proxy/CommonProxy;
+       262: aload_3
+       263: ldc           #158                // int 541603
+       265: invokevirtual #94                 // Method landmaster/plustic/proxy/CommonProxy.setRenderInfo:(Lslimeknights/tconstruct/library/materials/Material;I)V
+       268: aload_3
+       269: new           #114                // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+       272: dup
+       273: sipush        620
+       276: ldc           #115                // float 7.0f
+       278: ldc           #116                // float 5.0f
+       280: iconst_3
+       281: invokespecial #119                // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+       284: iconst_4
+       285: anewarray     #121                // class slimeknights/tconstruct/library/materials/IMaterialStats
+       288: dup
+       289: iconst_0
+       290: new           #123                // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+       293: dup
+       294: ldc           #124                // float 1.3f
+       296: bipush        -10
+       298: invokespecial #127                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+       301: aastore
+       302: dup
+       303: iconst_1
+       304: new           #129                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+       307: dup
+       308: bipush        30
+       310: invokespecial #132                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+       313: aastore
+       314: dup
+       315: iconst_2
+       316: new           #134                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+       319: dup
+       320: fconst_1
+       321: ldc           #135                // float 1.6f
+       323: ldc           #136                // float 4.0f
+       325: invokespecial #139                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+       328: aastore
+       329: dup
+       330: iconst_3
+       331: new           #202                // class landmaster/plustic/tools/stats/LaserMediumMaterialStats
+       334: dup
+       335: ldc           #203                // float 5.4f
+       337: ldc           #204                // float 23.0f
+       339: invokespecial #207                // Method landmaster/plustic/tools/stats/LaserMediumMaterialStats."<init>":(FF)V
+       342: aastore
+       343: invokestatic  #145                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+       346: getstatic     #149                // Field landmaster/plustic/PlusTiC.materials:Ljava/util/Map;
+       349: ldc           #209                // String psiGem
+       351: aload_3
+       352: invokeinterface #155,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       357: pop
+       358: return
+
+  public static void meltingRecipeRegister(slimeknights.tconstruct.library.events.TinkerRegisterEvent$MeltingRegisterEvent);
+    Code:
+         0: getstatic     #30                 // Field landmaster/plustic/config/Config.psi:Z
+         3: ifeq          102
+         6: ldc           #32                 // String Psi
+         8: invokestatic  #38                 // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+        11: ifne          22
+        14: ldc           #39                 // String psi
+        16: invokestatic  #38                 // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+        19: ifeq          102
+        22: ldc           #217                // String dustPsi
+        24: iconst_0
+        25: invokestatic  #223                // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+        28: invokevirtual #229                // Method net/minecraft/util/NonNullList.stream:()Ljava/util/stream/Stream;
+        31: ldc           #231                // String blockPsiDust
+        33: iconst_0
+        34: invokestatic  #223                // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;Z)Lnet/minecraft/util/NonNullList;
+        37: invokevirtual #229                // Method net/minecraft/util/NonNullList.stream:()Ljava/util/stream/Stream;
+        40: invokestatic  #237                // InterfaceMethod java/util/stream/Stream.concat:(Ljava/util/stream/Stream;Ljava/util/stream/Stream;)Ljava/util/stream/Stream;
+        43: aload_0
+        44: invokevirtual #241                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$MeltingRegisterEvent.getRecipe:()Ljava/lang/Object;
+        47: checkcast     #243                // class slimeknights/tconstruct/library/smeltery/MeltingRecipe
+        50: dup
+        51: invokevirtual #177                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        54: pop
+        55: invokedynamic #255,  0            // InvokeDynamic #1:test:(Lslimeknights/tconstruct/library/smeltery/MeltingRecipe;)Ljava/util/function/Predicate;
+        60: invokeinterface #259,  2          // InterfaceMethod java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+        65: ifeq          102
+        68: invokestatic  #263                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+        71: invokevirtual #267                // Method net/minecraftforge/fml/common/Loader.activeModContainer:()Lnet/minecraftforge/fml/common/ModContainer;
+        74: ifnull        102
+        77: invokestatic  #263                // Method net/minecraftforge/fml/common/Loader.instance:()Lnet/minecraftforge/fml/common/Loader;
+        80: invokevirtual #267                // Method net/minecraftforge/fml/common/Loader.activeModContainer:()Lnet/minecraftforge/fml/common/ModContainer;
+        83: invokeinterface #273,  1          // InterfaceMethod net/minecraftforge/fml/common/ModContainer.getModId:()Ljava/lang/String;
+        88: ldc_w         #275                // String tconstruct
+        91: invokevirtual #278                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+        94: ifeq          102
+        97: aload_0
+        98: iconst_1
+        99: invokevirtual #282                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$MeltingRegisterEvent.setCanceled:(Z)V
+       102: return
+
+  static {};
+    Code:
+         0: getstatic     #291                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         3: ldc           #2                  // class landmaster/plustic/modules/ModulePsi
+         5: invokevirtual #296                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+         8: return
+}

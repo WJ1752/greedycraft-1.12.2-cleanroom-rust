@@ -1,0 +1,205 @@
+{
+  "status": "PASS",
+  "jdk": "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon",
+  "flags": [
+    "-Xms64m",
+    "-Xmx512m",
+    "-XX:+UseG1GC",
+    "-XX:+UseCompactObjectHeaders"
+  ],
+  "scope": "Java 25 application JAR and custom URLClassLoader probe; no game launch or startup claim",
+  "cache_created": true,
+  "cache_mapped_and_linked": true,
+  "cache_sha256": "19625ea612acd711aff044dabf442b599f12d0c3c0bf10937f2a8c278beedd69",
+  "application_and_custom_class_sources": [
+    "[0.041s][info][class,load] AotProbe source: file:/F:/%e5%8f%8d%e9%87%8d%e5%8a%9b%e9%a1%b9%e7%9b%ae/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/patches/jvm-aot-boot/benchmarks/fixtures/aot/probe.jar",
+    "[0.047s][info][class,load] AotPayload source: shared objects file"
+  ],
+  "changed_classpath_exit": 0,
+  "samples": [
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "wall_ms": 120.043,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-cp",
+        "probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25",
+      "stderr": ""
+    },
+    {
+      "name": "train",
+      "exit_code": 0,
+      "wall_ms": 617.053,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:AOTCacheOutput=probe.aot",
+        "-Xlog:aot=info:file=train-aot.log",
+        "-cp",
+        "probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25\n[0.175s][warning][aot] Skipping AotProbe: Unsupported location\nTemporary AOTConfiguration recorded: probe.aot.config\nLaunching child process C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java to assemble AOT cache probe.aot using configuration probe.aot.config\nReading AOTConfiguration probe.aot.config and writing AOTCache probe.aot\nAOTCache creation is complete: probe.aot 10878976 bytes\nRemoved temporary AOT configuration file probe.aot.config",
+      "stderr": "Picked up JAVA_TOOL_OPTIONS: -Djava.class.path=probe.jar -Xms64m -Xmx512m -XX:+UseG1GC -XX:+UseCompactObjectHeaders -Xlog:aot=info:file=train-aot.log -XX:AOTCacheOutput=probe.aot -XX:AOTConfiguration=probe.aot.config -XX:AOTMode=create\nCould not rename log file 'train-aot.log' to 'train-aot.log.1' (Permission denied)."
+    },
+    {
+      "name": "reuse",
+      "exit_code": 0,
+      "wall_ms": 67.761,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:AOTMode=on",
+        "-XX:AOTCache=probe.aot",
+        "-Xlog:aot=debug:file=reuse-aot.log",
+        "-Xlog:class+load=info:file=reuse-classes.log",
+        "-cp",
+        "probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25",
+      "stderr": ""
+    },
+    {
+      "name": "baseline-0",
+      "exit_code": 0,
+      "wall_ms": 107.289,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-cp",
+        "probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25",
+      "stderr": ""
+    },
+    {
+      "name": "reuse-0",
+      "exit_code": 0,
+      "wall_ms": 53.213,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:AOTMode=on",
+        "-XX:AOTCache=probe.aot",
+        "-cp",
+        "probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25",
+      "stderr": ""
+    },
+    {
+      "name": "baseline-1",
+      "exit_code": 0,
+      "wall_ms": 108.328,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-cp",
+        "probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25",
+      "stderr": ""
+    },
+    {
+      "name": "reuse-1",
+      "exit_code": 0,
+      "wall_ms": 55.656,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:AOTMode=on",
+        "-XX:AOTCache=probe.aot",
+        "-cp",
+        "probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25",
+      "stderr": ""
+    },
+    {
+      "name": "baseline-2",
+      "exit_code": 0,
+      "wall_ms": 107.784,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-cp",
+        "probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25",
+      "stderr": ""
+    },
+    {
+      "name": "reuse-2",
+      "exit_code": 0,
+      "wall_ms": 53.086,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:AOTMode=on",
+        "-XX:AOTCache=probe.aot",
+        "-cp",
+        "probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25",
+      "stderr": ""
+    },
+    {
+      "name": "classpath-change",
+      "exit_code": 0,
+      "wall_ms": 66.28,
+      "command": [
+        "C:\\Users\\HP\\AppData\\Roaming\\sunrise\\launcher\\minecraft\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe",
+        "-Xms64m",
+        "-Xmx512m",
+        "-XX:+UseG1GC",
+        "-XX:+UseCompactObjectHeaders",
+        "-XX:AOTMode=on",
+        "-XX:AOTCache=probe.aot",
+        "-cp",
+        "extra.jar;probe.jar",
+        "AotProbe"
+      ],
+      "stdout": "PASS application_entries=2000 custom_loader_payload=25",
+      "stderr": ""
+    }
+  ]
+}

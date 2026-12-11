@@ -1,0 +1,20 @@
+Compiled from "MixinMinecraftShaderShutdown.java"
+public abstract class mods.Hileb.optirefine.mixin.defaults.minecraft.client.MixinMinecraftShaderShutdown {
+  public mods.Hileb.optirefine.mixin.defaults.minecraft.client.MixinMinecraftShaderShutdown();
+    Code:
+         0: aload_0
+         1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private void optiRefine$clearModernResourcePaths(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: invokestatic  #27                 // Method mods/Hileb/optirefine/optifine/resources/ModernResourcePaths.clearCache:()V
+         3: return
+
+  private void optiRefine$releaseShaderResources(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: invokestatic  #42                 // Method org/lwjgl/opengl/Display.isCreated:()Z
+         3: ifeq          9
+         6: invokestatic  #47                 // Method net/optifine/shaders/Shaders.uninit:()V
+         9: return
+}

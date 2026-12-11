@@ -1,0 +1,238 @@
+Compiled from "Bookshelf.java"
+public class net.darkhax.bookshelf.Bookshelf {
+  public static final net.darkhax.bookshelf.lib.LoggingHelper LOG;
+    descriptor: Lnet/darkhax/bookshelf/lib/LoggingHelper;
+
+  public net.darkhax.bookshelf.Bookshelf();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #42                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void onConstruction(net.minecraftforge.fml.common.event.FMLConstructionEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLConstructionEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #53                 // Method net/minecraftforge/fml/common/event/FMLConstructionEvent.getASMHarvestedData:()Lnet/minecraftforge/fml/common/discovery/ASMDataTable;
+         4: invokestatic  #59                 // Method net/darkhax/bookshelf/util/AnnotationUtils.setAnnotationData:(Lnet/minecraftforge/fml/common/discovery/ASMDataTable;)V
+         7: getstatic     #65                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        10: aload_0
+        11: invokevirtual #71                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        14: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: new           #77                 // class net/darkhax/bookshelf/BookshelfConfig
+         3: dup
+         4: aload_1
+         5: invokevirtual #83                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSuggestedConfigurationFile:()Ljava/io/File;
+         8: invokespecial #86                 // Method net/darkhax/bookshelf/BookshelfConfig."<init>":(Ljava/io/File;)V
+        11: pop
+        12: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: invokestatic  #94                 // Method net/darkhax/bookshelf/util/OreDictUtils.initAdditionalVanillaEntries:()V
+         3: invokestatic  #100                // Method net/darkhax/bookshelf/registry/RegistryHelper.getAllHelpers:()Ljava/util/List;
+         6: invokeinterface #106,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        11: astore_2
+        12: aload_2
+        13: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        18: ifeq          50
+        21: aload_2
+        22: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        27: checkcast     #96                 // class net/darkhax/bookshelf/registry/RegistryHelper
+        30: astore_3
+        31: aload_3
+        32: invokevirtual #119                // Method net/darkhax/bookshelf/registry/RegistryHelper.hasAutoRegistry:()Z
+        35: ifeq          47
+        38: aload_3
+        39: invokevirtual #123                // Method net/darkhax/bookshelf/registry/RegistryHelper.getAutoRegistry:()Lnet/darkhax/bookshelf/registry/IAutoRegistry;
+        42: invokeinterface #127,  1          // InterfaceMethod net/darkhax/bookshelf/registry/IAutoRegistry.init:()V
+        47: goto          12
+        50: return
+
+  public void clientInit(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: invokestatic  #100                // Method net/darkhax/bookshelf/registry/RegistryHelper.getAllHelpers:()Ljava/util/List;
+         3: invokeinterface #106,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         8: astore_2
+         9: aload_2
+        10: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          47
+        18: aload_2
+        19: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #96                 // class net/darkhax/bookshelf/registry/RegistryHelper
+        27: astore_3
+        28: aload_3
+        29: invokevirtual #119                // Method net/darkhax/bookshelf/registry/RegistryHelper.hasAutoRegistry:()Z
+        32: ifeq          44
+        35: aload_3
+        36: invokevirtual #123                // Method net/darkhax/bookshelf/registry/RegistryHelper.getAutoRegistry:()Lnet/darkhax/bookshelf/registry/IAutoRegistry;
+        39: invokeinterface #137,  1          // InterfaceMethod net/darkhax/bookshelf/registry/IAutoRegistry.clientInit:()V
+        44: goto          9
+        47: return
+
+  public void serverStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: invokestatic  #145                // Method net/darkhax/bookshelf/BookshelfRegistry.getCommands:()Lnet/darkhax/bookshelf/lib/ModTrackingList;
+         3: invokevirtual #148                // Method net/darkhax/bookshelf/lib/ModTrackingList.iterator:()Ljava/util/Iterator;
+         6: astore_2
+         7: aload_2
+         8: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        13: ifeq          34
+        16: aload_2
+        17: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        22: checkcast     #150                // class net/minecraft/command/ICommand
+        25: astore_3
+        26: aload_1
+        27: aload_3
+        28: invokevirtual #156                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        31: goto          7
+        34: return
+
+  public void onWorldLoaded(net.minecraftforge.event.world.WorldEvent$Load);
+    descriptor: (Lnet/minecraftforge/event/world/WorldEvent$Load;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #166                // Method net/minecraftforge/event/world/WorldEvent$Load.getWorld:()Lnet/minecraft/world/World;
+         4: getfield      #172                // Field net/minecraft/world/World.field_72995_K:Z
+         7: ifne          47
+        10: invokestatic  #175                // Method net/darkhax/bookshelf/BookshelfRegistry.getGameRules:()Lnet/darkhax/bookshelf/lib/ModTrackingList;
+        13: invokevirtual #148                // Method net/darkhax/bookshelf/lib/ModTrackingList.iterator:()Ljava/util/Iterator;
+        16: astore_2
+        17: aload_2
+        18: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        23: ifeq          47
+        26: aload_2
+        27: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        32: checkcast     #177                // class net/darkhax/bookshelf/world/gamerule/GameRule
+        35: astore_3
+        36: aload_3
+        37: aload_1
+        38: invokevirtual #166                // Method net/minecraftforge/event/world/WorldEvent$Load.getWorld:()Lnet/minecraft/world/World;
+        41: invokevirtual #181                // Method net/darkhax/bookshelf/world/gamerule/GameRule.initialize:(Lnet/minecraft/world/World;)V
+        44: goto          17
+        47: return
+
+  public void onAnvilUpdate(net.minecraftforge.event.AnvilUpdateEvent);
+    descriptor: (Lnet/minecraftforge/event/AnvilUpdateEvent;)V
+    Code:
+         0: invokestatic  #189                // Method net/darkhax/bookshelf/BookshelfRegistry.getAnvilRecipes:()Lnet/darkhax/bookshelf/lib/ModTrackingList;
+         3: invokevirtual #148                // Method net/darkhax/bookshelf/lib/ModTrackingList.iterator:()Ljava/util/Iterator;
+         6: astore_2
+         7: aload_2
+         8: invokeinterface #112,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        13: ifeq          117
+        16: aload_2
+        17: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        22: checkcast     #191                // class net/darkhax/bookshelf/crafting/IAnvilRecipe
+        25: astore_3
+        26: aload_3
+        27: aload_1
+        28: invokevirtual #197                // Method net/minecraftforge/event/AnvilUpdateEvent.getLeft:()Lnet/minecraft/item/ItemStack;
+        31: aload_1
+        32: invokevirtual #200                // Method net/minecraftforge/event/AnvilUpdateEvent.getRight:()Lnet/minecraft/item/ItemStack;
+        35: aload_1
+        36: invokevirtual #204                // Method net/minecraftforge/event/AnvilUpdateEvent.getName:()Ljava/lang/String;
+        39: invokeinterface #208,  4          // InterfaceMethod net/darkhax/bookshelf/crafting/IAnvilRecipe.isValidRecipe:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Z
+        44: ifeq          114
+        47: aload_1
+        48: aload_3
+        49: aload_1
+        50: invokevirtual #197                // Method net/minecraftforge/event/AnvilUpdateEvent.getLeft:()Lnet/minecraft/item/ItemStack;
+        53: aload_1
+        54: invokevirtual #200                // Method net/minecraftforge/event/AnvilUpdateEvent.getRight:()Lnet/minecraft/item/ItemStack;
+        57: aload_1
+        58: invokevirtual #204                // Method net/minecraftforge/event/AnvilUpdateEvent.getName:()Ljava/lang/String;
+        61: invokeinterface #212,  4          // InterfaceMethod net/darkhax/bookshelf/crafting/IAnvilRecipe.getExperienceCost:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Ljava/lang/String;)I
+        66: invokevirtual #216                // Method net/minecraftforge/event/AnvilUpdateEvent.setCost:(I)V
+        69: aload_1
+        70: aload_3
+        71: aload_1
+        72: invokevirtual #197                // Method net/minecraftforge/event/AnvilUpdateEvent.getLeft:()Lnet/minecraft/item/ItemStack;
+        75: aload_1
+        76: invokevirtual #200                // Method net/minecraftforge/event/AnvilUpdateEvent.getRight:()Lnet/minecraft/item/ItemStack;
+        79: aload_1
+        80: invokevirtual #204                // Method net/minecraftforge/event/AnvilUpdateEvent.getName:()Ljava/lang/String;
+        83: invokeinterface #219,  4          // InterfaceMethod net/darkhax/bookshelf/crafting/IAnvilRecipe.getMaterialCost:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Ljava/lang/String;)I
+        88: invokevirtual #222                // Method net/minecraftforge/event/AnvilUpdateEvent.setMaterialCost:(I)V
+        91: aload_1
+        92: aload_3
+        93: aload_1
+        94: invokevirtual #197                // Method net/minecraftforge/event/AnvilUpdateEvent.getLeft:()Lnet/minecraft/item/ItemStack;
+        97: aload_1
+        98: invokevirtual #200                // Method net/minecraftforge/event/AnvilUpdateEvent.getRight:()Lnet/minecraft/item/ItemStack;
+       101: aload_1
+       102: invokevirtual #204                // Method net/minecraftforge/event/AnvilUpdateEvent.getName:()Ljava/lang/String;
+       105: invokeinterface #226,  4          // InterfaceMethod net/darkhax/bookshelf/crafting/IAnvilRecipe.getOutput:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Lnet/minecraft/item/ItemStack;
+       110: invokevirtual #230                // Method net/minecraftforge/event/AnvilUpdateEvent.setOutput:(Lnet/minecraft/item/ItemStack;)V
+       113: return
+       114: goto          7
+       117: return
+
+  public void onClientTick(net.minecraftforge.fml.common.gameevent.TickEvent$ClientTickEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/gameevent/TickEvent$ClientTickEvent;)V
+    Code:
+         0: invokestatic  #240                // Method net/darkhax/bookshelf/util/RenderUtils.requireRenderReload:()Z
+         3: ifeq          19
+         6: invokestatic  #246                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         9: getfield      #250                // Field net/minecraft/client/Minecraft.field_71438_f:Lnet/minecraft/client/renderer/RenderGlobal;
+        12: invokevirtual #255                // Method net/minecraft/client/renderer/RenderGlobal.func_72712_a:()V
+        15: iconst_0
+        16: invokestatic  #259                // Method net/darkhax/bookshelf/util/RenderUtils.markRenderersForReload:(Z)V
+        19: return
+
+  public void onLoadComplete(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+    Code:
+         0: invokestatic  #267                // Method net/darkhax/bookshelf/client/RomanNumerals.insertRomanNumerals:()V
+         3: invokestatic  #246                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         6: invokevirtual #271                // Method net/minecraft/client/Minecraft.func_110442_L:()Lnet/minecraft/client/resources/IResourceManager;
+         9: checkcast     #273                // class net/minecraft/client/resources/IReloadableResourceManager
+        12: invokedynamic #290,  0            // InvokeDynamic #0:func_110549_a:()Lnet/minecraft/client/resources/IResourceManagerReloadListener;
+        17: invokeinterface #294,  2          // InterfaceMethod net/minecraft/client/resources/IReloadableResourceManager.func_110542_a:(Lnet/minecraft/client/resources/IResourceManagerReloadListener;)V
+        22: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #301                // Field net/darkhax/bookshelf/lib/Constants.LOG:Lnet/darkhax/bookshelf/lib/LoggingHelper;
+         3: new           #303                // class java/lang/StringBuilder
+         6: dup
+         7: invokespecial #304                // Method java/lang/StringBuilder."<init>":()V
+        10: ldc_w         #306                // String Invalid fingerprint detected! The file
+        13: invokevirtual #310                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        16: aload_1
+        17: invokevirtual #315                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        20: invokevirtual #318                // Method java/io/File.getName:()Ljava/lang/String;
+        23: invokevirtual #310                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: ldc_w         #320                // String  may have been tampered with. This version will NOT be supported by the author!
+        29: invokevirtual #310                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        32: invokevirtual #323                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        35: iconst_0
+        36: anewarray     #4                  // class java/lang/Object
+        39: invokevirtual #329                // Method net/darkhax/bookshelf/lib/LoggingHelper.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+        42: return
+
+  private static void lambda$onLoadComplete$0(net.minecraft.client.resources.IResourceManager);
+    descriptor: (Lnet/minecraft/client/resources/IResourceManager;)V
+    Code:
+         0: invokestatic  #267                // Method net/darkhax/bookshelf/client/RomanNumerals.insertRomanNumerals:()V
+         3: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #325                // class net/darkhax/bookshelf/lib/LoggingHelper
+         3: dup
+         4: ldc_w         #334                // String Bookshelf
+         7: invokespecial #337                // Method net/darkhax/bookshelf/lib/LoggingHelper."<init>":(Ljava/lang/String;)V
+        10: putstatic     #338                // Field LOG:Lnet/darkhax/bookshelf/lib/LoggingHelper;
+        13: return
+}

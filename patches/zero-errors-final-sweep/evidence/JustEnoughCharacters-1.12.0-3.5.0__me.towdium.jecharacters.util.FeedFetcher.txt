@@ -1,0 +1,149 @@
+Compiled from "FeedFetcher.java"
+public class me.towdium.jecharacters.util.FeedFetcher {
+  public me.towdium.jecharacters.util.FeedFetcher();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #27                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void fetch();
+    descriptor: ()V
+    Code:
+         0: aconst_null
+         1: astore_0
+         2: new           #34                 // class java/net/URL
+         5: dup
+         6: ldc           #36                 // String https://raw.githubusercontent.com/Towdium/JustEnoughCharacters/1.12.0/feed.json
+         8: invokespecial #39                 // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        11: astore_1
+        12: aload_1
+        13: invokevirtual #43                 // Method java/net/URL.openConnection:()Ljava/net/URLConnection;
+        16: astore_2
+        17: aload_2
+        18: sipush        10000
+        21: invokevirtual #49                 // Method java/net/URLConnection.setReadTimeout:(I)V
+        24: aload_2
+        25: invokevirtual #53                 // Method java/net/URLConnection.getInputStream:()Ljava/io/InputStream;
+        28: ldc           #55                 // String UTF-8
+        30: invokestatic  #61                 // Method org/apache/commons/io/IOUtils.toString:(Ljava/io/InputStream;Ljava/lang/String;)Ljava/lang/String;
+        33: astore_3
+        34: new           #63                 // class com/google/gson/JsonParser
+        37: dup
+        38: invokespecial #64                 // Method com/google/gson/JsonParser."<init>":()V
+        41: aload_3
+        42: invokevirtual #68                 // Method com/google/gson/JsonParser.parse:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        45: astore        4
+        47: aload         4
+        49: invokevirtual #74                 // Method com/google/gson/JsonElement.getAsJsonArray:()Lcom/google/gson/JsonArray;
+        52: astore        5
+        54: aload         5
+        56: invokevirtual #80                 // Method com/google/gson/JsonArray.iterator:()Ljava/util/Iterator;
+        59: astore        6
+        61: aload         6
+        63: invokeinterface #88,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        68: ifeq          128
+        71: aload         6
+        73: invokeinterface #92,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        78: checkcast     #70                 // class com/google/gson/JsonElement
+        81: astore        7
+        83: aload         7
+        85: invokevirtual #96                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+        88: astore        8
+        90: aload         8
+        92: ldc           #98                 // String version
+        94: invokevirtual #103                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        97: invokevirtual #107                // Method com/google/gson/JsonElement.getAsInt:()I
+       100: iconst_1
+       101: if_icmpne     125
+       104: new           #109                // class com/google/gson/Gson
+       107: dup
+       108: invokespecial #110                // Method com/google/gson/Gson."<init>":()V
+       111: aload         8
+       113: ldc           #7                  // class me/towdium/jecharacters/util/FeedFetcher$Feed
+       115: invokevirtual #114                // Method com/google/gson/Gson.fromJson:(Lcom/google/gson/JsonElement;Ljava/lang/Class;)Ljava/lang/Object;
+       118: checkcast     #7                  // class me/towdium/jecharacters/util/FeedFetcher$Feed
+       121: astore_0
+       122: goto          128
+       125: goto          61
+       128: aload_0
+       129: ifnonnull     133
+       132: return
+       133: getstatic     #118                // Field me/towdium/jecharacters/JechConfig.listDefaultString:[Ljava/lang/String;
+       136: getstatic     #121                // Field me/towdium/jecharacters/JechConfig.listAdditionalString:[Ljava/lang/String;
+       139: getstatic     #125                // Field me/towdium/jecharacters/JechConfig$Item.LIST_ADDITIONAL_STRING:Lme/towdium/jecharacters/JechConfig$Item;
+       142: aload_0
+       143: getfield      #129                // Field me/towdium/jecharacters/util/FeedFetcher$Feed.string:Ljava/util/List;
+       146: invokestatic  #133                // Method update:([Ljava/lang/String;[Ljava/lang/String;Lme/towdium/jecharacters/JechConfig$Item;Ljava/util/List;)V
+       149: getstatic     #136                // Field me/towdium/jecharacters/JechConfig.listDefaultRegExp:[Ljava/lang/String;
+       152: getstatic     #139                // Field me/towdium/jecharacters/JechConfig.listAdditionalRegExp:[Ljava/lang/String;
+       155: getstatic     #142                // Field me/towdium/jecharacters/JechConfig$Item.LIST_ADDITIONAL_REGEXP:Lme/towdium/jecharacters/JechConfig$Item;
+       158: aload_0
+       159: getfield      #145                // Field me/towdium/jecharacters/util/FeedFetcher$Feed.regexp:Ljava/util/List;
+       162: invokestatic  #133                // Method update:([Ljava/lang/String;[Ljava/lang/String;Lme/towdium/jecharacters/JechConfig$Item;Ljava/util/List;)V
+       165: getstatic     #148                // Field me/towdium/jecharacters/JechConfig.listDefaultSuffix:[Ljava/lang/String;
+       168: getstatic     #151                // Field me/towdium/jecharacters/JechConfig.listAdditionalSuffix:[Ljava/lang/String;
+       171: getstatic     #154                // Field me/towdium/jecharacters/JechConfig$Item.LIST_ADDITIONAL_SUFFIX:Lme/towdium/jecharacters/JechConfig$Item;
+       174: aload_0
+       175: getfield      #157                // Field me/towdium/jecharacters/util/FeedFetcher$Feed.suffix:Ljava/util/List;
+       178: invokestatic  #133                // Method update:([Ljava/lang/String;[Ljava/lang/String;Lme/towdium/jecharacters/JechConfig$Item;Ljava/util/List;)V
+       181: getstatic     #160                // Field me/towdium/jecharacters/JechConfig.listDefaultStrsKt:[Ljava/lang/String;
+       184: getstatic     #163                // Field me/towdium/jecharacters/JechConfig.listAdditionalStrsKt:[Ljava/lang/String;
+       187: getstatic     #166                // Field me/towdium/jecharacters/JechConfig$Item.LIST_ADDITIONAL_STRSKT:Lme/towdium/jecharacters/JechConfig$Item;
+       190: aload_0
+       191: getfield      #169                // Field me/towdium/jecharacters/util/FeedFetcher$Feed.strskt:Ljava/util/List;
+       194: invokestatic  #133                // Method update:([Ljava/lang/String;[Ljava/lang/String;Lme/towdium/jecharacters/JechConfig$Item;Ljava/util/List;)V
+       197: invokestatic  #171                // Method me/towdium/jecharacters/JechConfig.update:()V
+       200: getstatic     #177                // Field me/towdium/jecharacters/transform/TransformerRegistry.configurables:Ljava/util/ArrayList;
+       203: invokedynamic #196,  0            // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+       208: invokevirtual #202                // Method java/util/ArrayList.forEach:(Ljava/util/function/Consumer;)V
+       211: goto          229
+       214: astore_0
+       215: getstatic     #208                // Field me/towdium/jecharacters/core/JechCore.LOG:Lorg/apache/logging/log4j/Logger;
+       218: ldc           #210                // String Caught an exception when fetching online data:
+       220: invokeinterface #215,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+       225: aload_0
+       226: invokevirtual #218                // Method java/io/IOException.printStackTrace:()V
+       229: return
+      Exception table:
+         from    to  target type
+             0   132   214   Class java/io/IOException
+           133   211   214   Class java/io/IOException
+
+  private static void update(java.lang.String[], java.lang.String[], me.towdium.jecharacters.JechConfig$Item, java.util.List<java.lang.String>);
+    descriptor: ([Ljava/lang/String;[Ljava/lang/String;Lme/towdium/jecharacters/JechConfig$Item;Ljava/util/List;)V
+    Code:
+         0: new           #237                // class java/util/HashSet
+         3: dup
+         4: invokespecial #238                // Method java/util/HashSet."<init>":()V
+         7: astore        4
+         9: aload         4
+        11: aload_1
+        12: invokestatic  #244                // Method java/util/Collections.addAll:(Ljava/util/Collection;[Ljava/lang/Object;)Z
+        15: pop
+        16: aload_3
+        17: ifnull        27
+        20: aload         4
+        22: aload_3
+        23: invokevirtual #247                // Method java/util/HashSet.addAll:(Ljava/util/Collection;)Z
+        26: pop
+        27: aload         4
+        29: aload_0
+        30: invokestatic  #253                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        33: invokevirtual #256                // Method java/util/HashSet.removeAll:(Ljava/util/Collection;)Z
+        36: pop
+        37: aload_2
+        38: invokevirtual #260                // Method me/towdium/jecharacters/JechConfig$Item.getProperty:()Lnet/minecraftforge/common/config/Property;
+        41: aload         4
+        43: invokevirtual #264                // Method java/util/HashSet.stream:()Ljava/util/stream/Stream;
+        46: invokeinterface #269,  1          // InterfaceMethod java/util/stream/Stream.sorted:()Ljava/util/stream/Stream;
+        51: invokestatic  #275                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+        54: invokeinterface #279,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+        59: checkcast     #281                // class java/util/List
+        62: iconst_0
+        63: anewarray     #82                 // class java/lang/String
+        66: invokeinterface #285,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+        71: checkcast     #286                // class "[Ljava/lang/String;"
+        74: invokevirtual #292                // Method net/minecraftforge/common/config/Property.set:([Ljava/lang/String;)V
+        77: return
+}

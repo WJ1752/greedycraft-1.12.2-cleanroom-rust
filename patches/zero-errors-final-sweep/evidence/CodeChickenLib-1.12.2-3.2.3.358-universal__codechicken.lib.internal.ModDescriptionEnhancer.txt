@@ -1,0 +1,467 @@
+Compiled from "ModDescriptionEnhancer.java"
+public class codechicken.lib.internal.ModDescriptionEnhancer {
+  private static boolean hasInit;
+    descriptor: Z
+
+  private static java.util.Map<java.lang.String, java.util.List<java.lang.String>> supporters;
+    descriptor: Ljava/util/Map;
+
+  private static java.util.Map<java.lang.String, net.minecraftforge.fml.common.ModMetadata> mods;
+    descriptor: Ljava/util/Map;
+
+  private static long lastDownload;
+    descriptor: J
+
+  private static boolean shouldDownload;
+    descriptor: Z
+
+  public codechicken.lib.internal.ModDescriptionEnhancer();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void init();
+    descriptor: ()V
+    Code:
+         0: getstatic     #38                 // Field hasInit:Z
+         3: ifeq          7
+         6: return
+         7: iconst_1
+         8: putstatic     #38                 // Field hasInit:Z
+        11: new           #40                 // class java/io/File
+        14: dup
+        15: ldc           #42                 // String config/codechicken/supporters.marker
+        17: invokespecial #45                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+        20: astore_0
+        21: new           #40                 // class java/io/File
+        24: dup
+        25: ldc           #47                 // String config/codechicken/supporters.json
+        27: invokespecial #45                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+        30: astore_1
+        31: aload_1
+        32: invokevirtual #51                 // Method java/io/File.exists:()Z
+        35: ifne          42
+        38: iconst_1
+        39: goto          43
+        42: iconst_0
+        43: putstatic     #53                 // Field shouldDownload:Z
+        46: new           #55                 // class java/util/Date
+        49: dup
+        50: invokespecial #56                 // Method java/util/Date."<init>":()V
+        53: astore_2
+        54: aload_0
+        55: invokevirtual #51                 // Method java/io/File.exists:()Z
+        58: ifeq          114
+        61: new           #58                 // class java/io/FileReader
+        64: dup
+        65: aload_0
+        66: invokespecial #61                 // Method java/io/FileReader."<init>":(Ljava/io/File;)V
+        69: astore_3
+        70: aload_3
+        71: invokestatic  #67                 // Method org/apache/commons/io/IOUtils.toString:(Ljava/io/Reader;)Ljava/lang/String;
+        74: invokevirtual #73                 // Method java/lang/String.trim:()Ljava/lang/String;
+        77: invokestatic  #79                 // Method java/lang/Long.valueOf:(Ljava/lang/String;)Ljava/lang/Long;
+        80: invokevirtual #83                 // Method java/lang/Long.longValue:()J
+        83: putstatic     #85                 // Field lastDownload:J
+        86: aload_3
+        87: invokestatic  #89                 // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Reader;)V
+        90: goto          193
+        93: astore_3
+        94: getstatic     #97                 // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+        97: ldc           #99                 // String Error reading supporters marker file. Deleting..
+        99: invokestatic  #105                // Method codechicken/lib/internal/CCLLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Object;)V
+       102: aload_0
+       103: invokevirtual #108                // Method java/io/File.delete:()Z
+       106: pop
+       107: lconst_0
+       108: putstatic     #85                 // Field lastDownload:J
+       111: goto          193
+       114: iconst_1
+       115: putstatic     #53                 // Field shouldDownload:Z
+       118: aload_0
+       119: invokevirtual #112                // Method java/io/File.getParentFile:()Ljava/io/File;
+       122: invokevirtual #51                 // Method java/io/File.exists:()Z
+       125: ifne          136
+       128: aload_0
+       129: invokevirtual #112                // Method java/io/File.getParentFile:()Ljava/io/File;
+       132: invokevirtual #115                // Method java/io/File.mkdirs:()Z
+       135: pop
+       136: aload_0
+       137: invokevirtual #51                 // Method java/io/File.exists:()Z
+       140: ifne          148
+       143: aload_0
+       144: invokevirtual #118                // Method java/io/File.createNewFile:()Z
+       147: pop
+       148: new           #120                // class java/io/PrintWriter
+       151: dup
+       152: new           #122                // class java/io/FileOutputStream
+       155: dup
+       156: aload_0
+       157: invokespecial #123                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+       160: invokespecial #126                // Method java/io/PrintWriter."<init>":(Ljava/io/OutputStream;)V
+       163: astore_3
+       164: aload_3
+       165: aload_2
+       166: invokevirtual #129                // Method java/util/Date.getTime:()J
+       169: invokevirtual #133                // Method java/io/PrintWriter.print:(J)V
+       172: aload_3
+       173: invokevirtual #136                // Method java/io/PrintWriter.flush:()V
+       176: aload_3
+       177: invokestatic  #139                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Writer;)V
+       180: goto          193
+       183: astore_3
+       184: getstatic     #97                 // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+       187: aload_3
+       188: ldc           #141                // String Error writing supporters marker file.
+       190: invokestatic  #144                // Method codechicken/lib/internal/CCLLog.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/Throwable;Ljava/lang/Object;)V
+       193: new           #146                // class java/lang/Thread
+       196: dup
+       197: aload_2
+       198: aload_1
+       199: invokedynamic #163,  0            // InvokeDynamic #0:run:(Ljava/util/Date;Ljava/io/File;)Ljava/lang/Runnable;
+       204: invokespecial #166                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+       207: astore_3
+       208: aload_3
+       209: iconst_1
+       210: invokevirtual #170                // Method java/lang/Thread.setDaemon:(Z)V
+       213: aload_3
+       214: ldc           #172                // String CC Supporters Downloader
+       216: invokevirtual #175                // Method java/lang/Thread.setName:(Ljava/lang/String;)V
+       219: aload_3
+       220: invokevirtual #178                // Method java/lang/Thread.start:()V
+       223: return
+      Exception table:
+         from    to  target type
+            61    90    93   Class java/io/IOException
+            61    90    93   Class java/lang/NumberFormatException
+           118   180   183   Class java/io/IOException
+
+  private static void parse(java.io.File) throws java.io.IOException;
+    descriptor: (Ljava/io/File;)V
+    Code:
+         0: new           #195                // class com/google/gson/stream/JsonReader
+         3: dup
+         4: new           #58                 // class java/io/FileReader
+         7: dup
+         8: aload_0
+         9: invokespecial #61                 // Method java/io/FileReader."<init>":(Ljava/io/File;)V
+        12: invokespecial #197                // Method com/google/gson/stream/JsonReader."<init>":(Ljava/io/Reader;)V
+        15: astore_1
+        16: aload_1
+        17: iconst_1
+        18: invokevirtual #200                // Method com/google/gson/stream/JsonReader.setLenient:(Z)V
+        21: new           #202                // class com/google/gson/JsonParser
+        24: dup
+        25: invokespecial #203                // Method com/google/gson/JsonParser."<init>":()V
+        28: astore_2
+        29: aload_2
+        30: aload_1
+        31: invokevirtual #206                // Method com/google/gson/JsonParser.parse:(Lcom/google/gson/stream/JsonReader;)Lcom/google/gson/JsonElement;
+        34: invokevirtual #212                // Method com/google/gson/JsonElement.getAsJsonArray:()Lcom/google/gson/JsonArray;
+        37: astore_3
+        38: aload_3
+        39: invokevirtual #218                // Method com/google/gson/JsonArray.iterator:()Ljava/util/Iterator;
+        42: astore        4
+        44: aload         4
+        46: invokeinterface #223,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        51: ifeq          163
+        54: aload         4
+        56: invokeinterface #227,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        61: checkcast     #208                // class com/google/gson/JsonElement
+        64: astore        5
+        66: aload         5
+        68: invokevirtual #231                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+        71: astore        6
+        73: aload         6
+        75: ldc           #233                // String mod
+        77: invokevirtual #239                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        80: invokevirtual #242                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+        83: astore        7
+        85: new           #244                // class java/util/ArrayList
+        88: dup
+        89: invokespecial #245                // Method java/util/ArrayList."<init>":()V
+        92: astore        8
+        94: aload         6
+        96: ldc           #246                // String supporters
+        98: invokevirtual #239                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       101: invokevirtual #212                // Method com/google/gson/JsonElement.getAsJsonArray:()Lcom/google/gson/JsonArray;
+       104: invokevirtual #218                // Method com/google/gson/JsonArray.iterator:()Ljava/util/Iterator;
+       107: astore        9
+       109: aload         9
+       111: invokeinterface #223,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       116: ifeq          147
+       119: aload         9
+       121: invokeinterface #227,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       126: checkcast     #208                // class com/google/gson/JsonElement
+       129: astore        10
+       131: aload         8
+       133: aload         10
+       135: invokevirtual #242                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+       138: invokeinterface #252,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       143: pop
+       144: goto          109
+       147: getstatic     #254                // Field supporters:Ljava/util/Map;
+       150: aload         7
+       152: aload         8
+       154: invokeinterface #258,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       159: pop
+       160: goto          44
+       163: return
+
+  private static void applySupporters();
+    descriptor: ()V
+    Code:
+         0: getstatic     #254                // Field supporters:Ljava/util/Map;
+         3: invokeinterface #276,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+         8: invokeinterface #279,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        13: astore_0
+        14: aload_0
+        15: invokeinterface #223,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        20: ifeq          140
+        23: aload_0
+        24: invokeinterface #227,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        29: checkcast     #7                  // class java/util/Map$Entry
+        32: astore_1
+        33: getstatic     #281                // Field mods:Ljava/util/Map;
+        36: aload_1
+        37: invokeinterface #284,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        42: invokeinterface #287,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        47: ifeq          137
+        50: getstatic     #281                // Field mods:Ljava/util/Map;
+        53: aload_1
+        54: invokeinterface #284,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        59: invokeinterface #290,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        64: checkcast     #292                // class net/minecraftforge/fml/common/ModMetadata
+        67: astore_2
+        68: aload_1
+        69: invokeinterface #295,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        74: checkcast     #248                // class java/util/List
+        77: invokestatic  #299                // Method generateList:(Ljava/util/List;)Ljava/lang/String;
+        80: astore_3
+        81: aload_2
+        82: getfield      #302                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+        85: ldc_w         #304                // String <supporters>
+        88: invokevirtual #308                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        91: ifeq          112
+        94: aload_2
+        95: aload_2
+        96: getfield      #302                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+        99: ldc_w         #304                // String <supporters>
+       102: aload_3
+       103: invokevirtual #312                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+       106: putfield      #302                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+       109: goto          137
+       112: aload_2
+       113: new           #314                // class java/lang/StringBuilder
+       116: dup
+       117: invokespecial #315                // Method java/lang/StringBuilder."<init>":()V
+       120: aload_2
+       121: getfield      #302                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+       124: invokevirtual #319                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       127: aload_3
+       128: invokevirtual #319                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       131: invokevirtual #321                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       134: putfield      #302                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+       137: goto          14
+       140: return
+
+  private static java.lang.String generateList(java.util.List<java.lang.String>);
+    descriptor: (Ljava/util/List;)Ljava/lang/String;
+    Code:
+         0: new           #314                // class java/lang/StringBuilder
+         3: dup
+         4: ldc_w         #330                // String \n
+         7: invokespecial #331                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+        10: astore_1
+        11: aload_1
+        12: getstatic     #337                // Field net/minecraft/util/text/TextFormatting.GOLD:Lnet/minecraft/util/text/TextFormatting;
+        15: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        18: ldc_w         #342                // String Supporters:
+        21: invokevirtual #319                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        24: pop
+        25: aload_0
+        26: invokeinterface #343,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        31: astore_2
+        32: aload_2
+        33: invokeinterface #223,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        38: ifeq          80
+        41: aload_2
+        42: invokeinterface #227,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        47: checkcast     #69                 // class java/lang/String
+        50: astore_3
+        51: aload_1
+        52: ldc_w         #330                // String \n
+        55: invokevirtual #319                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        58: ldc_w         #345                // String
+        61: invokevirtual #319                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        64: pop
+        65: aload_1
+        66: getstatic     #348                // Field net/minecraft/util/text/TextFormatting.AQUA:Lnet/minecraft/util/text/TextFormatting;
+        69: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        72: aload_3
+        73: invokevirtual #319                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        76: pop
+        77: goto          32
+        80: aload_1
+        81: invokevirtual #321                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        84: areturn
+
+  public static void registerEnhancement(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+    Code:
+         0: getstatic     #281                // Field mods:Ljava/util/Map;
+         3: aload_1
+         4: invokestatic  #359                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+         7: aload_0
+         8: invokevirtual #363                // Method net/minecraftforge/fml/common/FMLCommonHandler.findContainerFor:(Ljava/lang/Object;)Lnet/minecraftforge/fml/common/ModContainer;
+        11: invokeinterface #369,  1          // InterfaceMethod net/minecraftforge/fml/common/ModContainer.getMetadata:()Lnet/minecraftforge/fml/common/ModMetadata;
+        16: invokeinterface #258,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        21: pop
+        22: return
+
+  public static void enhanceMod(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+    Code:
+         0: invokestatic  #359                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+         3: aload_0
+         4: invokevirtual #363                // Method net/minecraftforge/fml/common/FMLCommonHandler.findContainerFor:(Ljava/lang/Object;)Lnet/minecraftforge/fml/common/ModContainer;
+         7: astore_1
+         8: aload_1
+         9: invokeinterface #369,  1          // InterfaceMethod net/minecraftforge/fml/common/ModContainer.getMetadata:()Lnet/minecraftforge/fml/common/ModMetadata;
+        14: aload_1
+        15: invokeinterface #369,  1          // InterfaceMethod net/minecraftforge/fml/common/ModContainer.getMetadata:()Lnet/minecraftforge/fml/common/ModMetadata;
+        20: getfield      #302                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+        23: invokestatic  #378                // Method enhanceDesc:(Ljava/lang/String;)Ljava/lang/String;
+        26: putfield      #302                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+        29: return
+
+  public static java.lang.String enhanceDesc(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: ldc_w         #342                // String Supporters:
+         4: invokevirtual #385                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+         7: istore_1
+         8: iload_1
+         9: ifge          14
+        12: aload_0
+        13: areturn
+        14: aload_0
+        15: iload_1
+        16: invokevirtual #389                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        19: astore_2
+        20: aload_2
+        21: ldc_w         #391                // String \\b(\\w+)\\b
+        24: new           #314                // class java/lang/StringBuilder
+        27: dup
+        28: invokespecial #315                // Method java/lang/StringBuilder."<init>":()V
+        31: getstatic     #348                // Field net/minecraft/util/text/TextFormatting.AQUA:Lnet/minecraft/util/text/TextFormatting;
+        34: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        37: ldc_w         #393                // String $1
+        40: invokevirtual #319                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        43: invokevirtual #321                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        46: invokevirtual #397                // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        49: astore_2
+        50: new           #314                // class java/lang/StringBuilder
+        53: dup
+        54: invokespecial #315                // Method java/lang/StringBuilder."<init>":()V
+        57: aload_0
+        58: iconst_0
+        59: iload_1
+        60: invokevirtual #400                // Method java/lang/String.substring:(II)Ljava/lang/String;
+        63: invokevirtual #319                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        66: aload_2
+        67: invokevirtual #319                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        70: invokevirtual #321                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        73: areturn
+
+  private static void lambda$init$0(java.util.Date, java.io.File);
+    descriptor: (Ljava/util/Date;Ljava/io/File;)V
+    Code:
+         0: getstatic     #53                 // Field shouldDownload:Z
+         3: ifne          21
+         6: aload_0
+         7: invokevirtual #129                // Method java/util/Date.getTime:()J
+        10: getstatic     #85                 // Field lastDownload:J
+        13: ldc2_w        #405                // long 86400000l
+        16: ladd
+        17: lcmp
+        18: iflt          114
+        21: aload_1
+        22: invokevirtual #51                 // Method java/io/File.exists:()Z
+        25: ifne          33
+        28: aload_1
+        29: invokevirtual #118                // Method java/io/File.createNewFile:()Z
+        32: pop
+        33: new           #408                // class java/net/URL
+        36: dup
+        37: ldc_w         #410                // String http://chickenbones.net/Files/supporters.json
+        40: invokespecial #411                // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        43: astore_2
+        44: aload_2
+        45: invokevirtual #415                // Method java/net/URL.openConnection:()Ljava/net/URLConnection;
+        48: astore_3
+        49: aload_3
+        50: sipush        5000
+        53: invokevirtual #421                // Method java/net/URLConnection.setConnectTimeout:(I)V
+        56: aload_3
+        57: sipush        5000
+        60: invokevirtual #424                // Method java/net/URLConnection.setReadTimeout:(I)V
+        63: aload_3
+        64: ldc_w         #426                // String User-Agent
+        67: ldc_w         #428                // String CC Supporters Downloader.
+        70: invokevirtual #431                // Method java/net/URLConnection.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V
+        73: aload_3
+        74: invokevirtual #435                // Method java/net/URLConnection.getInputStream:()Ljava/io/InputStream;
+        77: astore        4
+        79: new           #122                // class java/io/FileOutputStream
+        82: dup
+        83: aload_1
+        84: invokespecial #123                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+        87: astore        5
+        89: aload         4
+        91: aload         5
+        93: invokestatic  #439                // Method org/apache/commons/io/IOUtils.copy:(Ljava/io/InputStream;Ljava/io/OutputStream;)I
+        96: pop
+        97: iconst_2
+        98: anewarray     #441                // class java/io/Closeable
+       101: dup
+       102: iconst_0
+       103: aload         4
+       105: aastore
+       106: dup
+       107: iconst_1
+       108: aload         5
+       110: aastore
+       111: invokestatic  #444                // Method org/apache/commons/io/IOUtils.closeQuietly:([Ljava/io/Closeable;)V
+       114: aload_1
+       115: invokestatic  #446                // Method parse:(Ljava/io/File;)V
+       118: invokestatic  #448                // Method applySupporters:()V
+       121: goto          129
+       124: astore_2
+       125: aload_2
+       126: invokevirtual #451                // Method java/lang/Exception.printStackTrace:()V
+       129: return
+      Exception table:
+         from    to  target type
+             0   121   124   Class java/lang/Exception
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: iconst_0
+         1: putstatic     #38                 // Field hasInit:Z
+         4: new           #462                // class java/util/HashMap
+         7: dup
+         8: invokespecial #463                // Method java/util/HashMap."<init>":()V
+        11: putstatic     #254                // Field supporters:Ljava/util/Map;
+        14: new           #462                // class java/util/HashMap
+        17: dup
+        18: invokespecial #463                // Method java/util/HashMap."<init>":()V
+        21: putstatic     #281                // Field mods:Ljava/util/Map;
+        24: lconst_0
+        25: putstatic     #85                 // Field lastDownload:J
+        28: return
+}

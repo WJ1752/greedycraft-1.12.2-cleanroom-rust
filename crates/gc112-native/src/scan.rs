@@ -5,10 +5,10 @@ use std::fs::File;
 use std::io::{self, BufReader, Read, Seek, SeekFrom};
 use std::path::Path;
 
-const CHUNK: usize = 256 * 1024;
+pub(crate) const CHUNK: usize = 256 * 1024;
 const EOCD_LEN: usize = 22;
 
-#[derive(Default)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Scan {
     pub(crate) bytes: u64,
     pub(crate) hash: u64,
@@ -20,15 +20,23 @@ pub(crate) struct Scan {
 
 pub(crate) fn scan(path: &Path, jar: bool, verify_only: bool) -> io::Result<Scan> {
     let mut file = File::open(path)?;
+    scan_file(&mut file, jar, verify_only, &mut vec![0; CHUNK])
+}
+
+pub(crate) fn scan_file(
+    file: &mut File,
+    jar: bool,
+    verify_only: bool,
+    buffer: &mut [u8],
+) -> io::Result<Scan> {
     let mut result = Scan {
         hash: 0xcbf29ce484222325,
         ..Scan::default()
     };
-    let mut buffer = vec![0; CHUNK];
     let mut line = Vec::new();
     let mut in_comment = false;
     loop {
-        let n = match file.read(&mut buffer) {
+        let n = match file.read(buffer) {
             Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
             read => read?,
         };
@@ -61,6 +69,19 @@ pub(crate) fn scan(path: &Path, jar: bool, verify_only: bool) -> io::Result<Scan
         };
     }
     Ok(result)
+}
+
+/// Read into the OS page cache without hashing or reparsing an unchanged file.
+pub(crate) fn warm_file(file: &mut File, buffer: &mut [u8]) -> io::Result<u64> {
+    let mut bytes = 0;
+    loop {
+        match file.read(buffer) {
+            Ok(0) => return Ok(bytes),
+            Ok(n) => bytes += n as u64,
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
+            Err(e) => return Err(e),
+        }
+    }
 }
 
 // Count physical lines and individual recipe/stage calls, skipping quoted text and comments.

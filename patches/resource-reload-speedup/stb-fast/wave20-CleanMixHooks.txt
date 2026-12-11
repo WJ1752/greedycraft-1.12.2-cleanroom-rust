@@ -1,0 +1,798 @@
+Compiled from "CleanMixHooks.java"
+public final class com.cleanroommc.cleanmix.CleanMixHooks {
+  private static java.util.List<java.lang.String> crashes;
+
+  private com.cleanroommc.cleanmix.CleanMixHooks();
+    Code:
+         0: aload_0
+         1: invokespecial #41                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void crash(java.lang.String);
+    Code:
+         0: invokestatic  #51                 // Method org/spongepowered/asm/service/MixinService.getService:()Lorg/spongepowered/asm/service/IMixinService;
+         3: ldc           #53                 // String CleanMix
+         5: invokeinterface #59,  2           // InterfaceMethod org/spongepowered/asm/service/IMixinService.getLogger:(Ljava/lang/String;)Lorg/spongepowered/asm/logging/ILogger;
+        10: aload_0
+        11: iconst_0
+        12: anewarray     #4                  // class java/lang/Object
+        15: invokeinterface #65,  3           // InterfaceMethod org/spongepowered/asm/logging/ILogger.fatal:(Ljava/lang/String;[Ljava/lang/Object;)V
+        20: getstatic     #67                 // Field crashes:Ljava/util/List;
+        23: ifnonnull     35
+        26: new           #69                 // class java/lang/IllegalStateException
+        29: dup
+        30: aload_0
+        31: invokespecial #71                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        34: athrow
+        35: getstatic     #67                 // Field crashes:Ljava/util/List;
+        38: aload_0
+        39: invokeinterface #77,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        44: pop
+        45: return
+
+  public static void flushCrashes();
+    Code:
+         0: getstatic     #67                 // Field crashes:Ljava/util/List;
+         3: astore_0
+         4: aconst_null
+         5: putstatic     #67                 // Field crashes:Ljava/util/List;
+         8: aload_0
+         9: invokeinterface #84,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+        14: ifne          31
+        17: new           #69                 // class java/lang/IllegalStateException
+        20: dup
+        21: ldc           #86                 // String
+        23: aload_0
+        24: invokestatic  #92                 // Method java/lang/String.join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+        27: invokespecial #71                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        30: athrow
+        31: return
+
+  public static java.lang.String addMixinMetadataToCrashReport(java.lang.Throwable);
+    Code:
+         0: new           #97                 // class java/util/LinkedHashMap
+         3: dup
+         4: invokespecial #98                 // Method java/util/LinkedHashMap."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: ifnull        175
+        12: aload_0
+        13: instanceof    #100                // class java/lang/NoClassDefFoundError
+        16: ifeq          43
+        19: aload_0
+        20: invokevirtual #106                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+        23: invokestatic  #112                // Method org/spongepowered/asm/mixin/transformer/ClassInfo.fromCache:(Ljava/lang/String;)Lorg/spongepowered/asm/mixin/transformer/ClassInfo;
+        26: astore_2
+        27: aload_2
+        28: ifnull        43
+        31: aload_1
+        32: aload_0
+        33: invokevirtual #106                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+        36: aload_2
+        37: invokeinterface #116,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        42: pop
+        43: aload_0
+        44: invokevirtual #120                // Method java/lang/Throwable.getStackTrace:()[Ljava/lang/StackTraceElement;
+        47: astore_2
+        48: aload_2
+        49: astore_3
+        50: aload_3
+        51: arraylength
+        52: istore        4
+        54: iconst_0
+        55: istore        5
+        57: iload         5
+        59: iload         4
+        61: if_icmpge     167
+        64: aload_3
+        65: iload         5
+        67: aaload
+        68: astore        6
+        70: aload         6
+        72: invokevirtual #127                // Method java/lang/StackTraceElement.getClassName:()Ljava/lang/String;
+        75: bipush        46
+        77: bipush        47
+        79: invokevirtual #131                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        82: astore        7
+        84: aload_1
+        85: aload         7
+        87: invokeinterface #134,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        92: ifeq          161
+        95: aload         7
+        97: invokestatic  #112                // Method org/spongepowered/asm/mixin/transformer/ClassInfo.fromCache:(Ljava/lang/String;)Lorg/spongepowered/asm/mixin/transformer/ClassInfo;
+       100: astore        8
+       102: aload         8
+       104: ifnull        161
+       107: aload_1
+       108: aload         7
+       110: aload         8
+       112: invokeinterface #116,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       117: pop
+       118: aload         8
+       120: invokevirtual #137                // Method org/spongepowered/asm/mixin/transformer/ClassInfo.getSuperName:()Ljava/lang/String;
+       123: astore        7
+       125: aload         7
+       127: ifnull        161
+       130: aload         7
+       132: invokevirtual #138                // Method java/lang/String.isEmpty:()Z
+       135: ifne          161
+       138: ldc           #139                // String java/lang/Object
+       140: aload         7
+       142: invokevirtual #142                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       145: ifeq          151
+       148: goto          161
+       151: aload         8
+       153: invokevirtual #146                // Method org/spongepowered/asm/mixin/transformer/ClassInfo.getSuperClass:()Lorg/spongepowered/asm/mixin/transformer/ClassInfo;
+       156: astore        8
+       158: goto          102
+       161: iinc          5, 1
+       164: goto          57
+       167: aload_0
+       168: invokevirtual #150                // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+       171: astore_0
+       172: goto          8
+       175: aload_1
+       176: invokeinterface #151,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+       181: ifeq          187
+       184: ldc           #153                // String \nNo Mixin Metadata is found in the Stacktrace.\n
+       186: areturn
+       187: new           #155                // class java/lang/StringBuilder
+       190: dup
+       191: ldc           #157                // String \nMixins in Stacktrace:
+       193: invokespecial #158                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+       196: astore_2
+       197: iconst_0
+       198: istore_3
+       199: aload_1
+       200: invokeinterface #162,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       205: invokeinterface #168,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       210: astore        4
+       212: aload         4
+       214: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       219: ifeq          264
+       222: aload         4
+       224: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       229: checkcast     #7                  // class java/util/Map$Entry
+       232: astore        5
+       234: iload_3
+       235: aload_2
+       236: aload         5
+       238: invokeinterface #180,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       243: checkcast     #88                 // class java/lang/String
+       246: aload         5
+       248: invokeinterface #183,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       253: checkcast     #108                // class org/spongepowered/asm/mixin/transformer/ClassInfo
+       256: invokestatic  #187                // Method findAndAddMixinMetadata:(Ljava/lang/StringBuilder;Ljava/lang/String;Lorg/spongepowered/asm/mixin/transformer/ClassInfo;)Z
+       259: ior
+       260: istore_3
+       261: goto          212
+       264: iload_3
+       265: ifeq          273
+       268: aload_2
+       269: invokevirtual #190                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       272: areturn
+       273: ldc           #153                // String \nNo Mixin Metadata is found in the Stacktrace.\n
+       275: areturn
+
+  public static void loadMixinBooterEarlyMixins(java.util.List<net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper>);
+    Code:
+         0: invokestatic  #51                 // Method org/spongepowered/asm/service/MixinService.getService:()Lorg/spongepowered/asm/service/IMixinService;
+         3: ldc           #53                 // String CleanMix
+         5: invokeinterface #59,  2           // InterfaceMethod org/spongepowered/asm/service/IMixinService.getLogger:(Ljava/lang/String;)Lorg/spongepowered/asm/logging/ILogger;
+        10: astore_1
+        11: invokestatic  #217                // Method com/cleanroommc/discovery/CleanroomModDiscoverer.instance:()Lcom/cleanroommc/discovery/CleanroomModDiscoverer;
+        14: invokevirtual #220                // Method com/cleanroommc/discovery/CleanroomModDiscoverer.presentMods:()Ljava/util/Set;
+        17: astore_2
+        18: new           #222                // class java/util/LinkedHashSet
+        21: dup
+        22: invokespecial #223                // Method java/util/LinkedHashSet."<init>":()V
+        25: astore_3
+        26: new           #225                // class zone/rong/mixinbooter/Context
+        29: dup
+        30: aconst_null
+        31: aload_2
+        32: invokespecial #228                // Method zone/rong/mixinbooter/Context."<init>":(Ljava/lang/String;Ljava/util/Collection;)V
+        35: astore        4
+        37: aload_0
+        38: invokeinterface #229,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        43: astore        5
+        45: aload         5
+        47: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        52: ifeq          218
+        55: aload         5
+        57: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        62: checkcast     #12                 // class net/minecraftforge/fml/relauncher/CoreModManager$FMLPluginWrapper
+        65: astore        6
+        67: aload         6
+        69: getfield      #233                // Field net/minecraftforge/fml/relauncher/CoreModManager$FMLPluginWrapper.coreModInstance:Lnet/minecraftforge/fml/relauncher/IFMLLoadingPlugin;
+        72: astore        7
+        74: aload         7
+        76: instanceof    #235                // class zone/rong/mixinbooter/IMixinConfigHijacker
+        79: ifeq          191
+        82: aload         7
+        84: checkcast     #235                // class zone/rong/mixinbooter/IMixinConfigHijacker
+        87: astore        8
+        89: aload_1
+        90: ldc           #237                // String Loading config hijacker {}.
+        92: iconst_1
+        93: anewarray     #4                  // class java/lang/Object
+        96: dup
+        97: iconst_0
+        98: aload         8
+       100: invokeinterface #241,  1          // InterfaceMethod zone/rong/mixinbooter/IMixinConfigHijacker.getClass:()Ljava/lang/Class;
+       105: invokevirtual #246                // Method java/lang/Class.getName:()Ljava/lang/String;
+       108: aastore
+       109: invokeinterface #249,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       114: aload         8
+       116: aload         4
+       118: invokeinterface #253,  2          // InterfaceMethod zone/rong/mixinbooter/IMixinConfigHijacker.getHijackedMixinConfigs:(Lzone/rong/mixinbooter/Context;)Ljava/util/Set;
+       123: invokeinterface #168,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       128: astore        9
+       130: aload         9
+       132: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       137: ifeq          191
+       140: aload         9
+       142: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       147: checkcast     #88                 // class java/lang/String
+       150: astore        10
+       152: aload         10
+       154: invokestatic  #260                // Method org/spongepowered/asm/mixin/transformer/Config.blacklist:(Ljava/lang/String;)V
+       157: aload_1
+       158: ldc_w         #262                // String {} will hijack the mixin config {}
+       161: iconst_2
+       162: anewarray     #4                  // class java/lang/Object
+       165: dup
+       166: iconst_0
+       167: aload         8
+       169: invokeinterface #241,  1          // InterfaceMethod zone/rong/mixinbooter/IMixinConfigHijacker.getClass:()Ljava/lang/Class;
+       174: invokevirtual #246                // Method java/lang/Class.getName:()Ljava/lang/String;
+       177: aastore
+       178: dup
+       179: iconst_1
+       180: aload         10
+       182: aastore
+       183: invokeinterface #249,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       188: goto          130
+       191: aload         7
+       193: instanceof    #264                // class zone/rong/mixinbooter/IEarlyMixinLoader
+       196: ifeq          215
+       199: aload         7
+       201: checkcast     #264                // class zone/rong/mixinbooter/IEarlyMixinLoader
+       204: astore        8
+       206: aload_3
+       207: aload         8
+       209: invokeinterface #265,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       214: pop
+       215: goto          45
+       218: aload_3
+       219: invokeinterface #168,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       224: astore        5
+       226: aload         5
+       228: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       233: ifeq          408
+       236: aload         5
+       238: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       243: checkcast     #264                // class zone/rong/mixinbooter/IEarlyMixinLoader
+       246: astore        6
+       248: aload_1
+       249: ldc_w         #267                // String Loading early loader {} for its mixins.
+       252: iconst_1
+       253: anewarray     #4                  // class java/lang/Object
+       256: dup
+       257: iconst_0
+       258: aload         6
+       260: invokeinterface #268,  1          // InterfaceMethod zone/rong/mixinbooter/IEarlyMixinLoader.getClass:()Ljava/lang/Class;
+       265: invokevirtual #246                // Method java/lang/Class.getName:()Ljava/lang/String;
+       268: aastore
+       269: invokeinterface #249,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       274: aload         6
+       276: invokeinterface #272,  1          // InterfaceMethod zone/rong/mixinbooter/IEarlyMixinLoader.getMixinConfigs:()Ljava/util/List;
+       281: invokeinterface #229,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       286: astore        7
+       288: aload         7
+       290: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       295: ifeq          369
+       298: aload         7
+       300: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       305: checkcast     #88                 // class java/lang/String
+       308: astore        8
+       310: new           #225                // class zone/rong/mixinbooter/Context
+       313: dup
+       314: aload         8
+       316: aload_2
+       317: invokespecial #228                // Method zone/rong/mixinbooter/Context."<init>":(Ljava/lang/String;Ljava/util/Collection;)V
+       320: astore        4
+       322: aload         6
+       324: aload         4
+       326: invokeinterface #276,  2          // InterfaceMethod zone/rong/mixinbooter/IEarlyMixinLoader.shouldMixinConfigQueue:(Lzone/rong/mixinbooter/Context;)Z
+       331: ifeq          366
+       334: aload_1
+       335: ldc_w         #278                // String Adding [{}] mixin configuration.
+       338: iconst_1
+       339: anewarray     #4                  // class java/lang/Object
+       342: dup
+       343: iconst_0
+       344: aload         8
+       346: aastore
+       347: invokeinterface #249,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       352: aload         8
+       354: invokestatic  #283                // Method org/spongepowered/asm/mixin/Mixins.addConfiguration:(Ljava/lang/String;)V
+       357: aload         6
+       359: aload         4
+       361: invokeinterface #287,  2          // InterfaceMethod zone/rong/mixinbooter/IEarlyMixinLoader.onMixinConfigQueued:(Lzone/rong/mixinbooter/Context;)V
+       366: goto          288
+       369: goto          405
+       372: astore        7
+       374: aload_1
+       375: ldc_w         #289                // String Failed to execute early loader [{}].
+       378: iconst_2
+       379: anewarray     #4                  // class java/lang/Object
+       382: dup
+       383: iconst_0
+       384: aload         6
+       386: invokeinterface #268,  1          // InterfaceMethod zone/rong/mixinbooter/IEarlyMixinLoader.getClass:()Ljava/lang/Class;
+       391: invokevirtual #246                // Method java/lang/Class.getName:()Ljava/lang/String;
+       394: aastore
+       395: dup
+       396: iconst_1
+       397: aload         7
+       399: aastore
+       400: invokeinterface #292,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       405: goto          226
+       408: invokestatic  #297                // Method zone/rong/mixinbooter/fb/FBMod.applyEarly:()V
+       411: invokestatic  #300                // Method applyMixinConfigurations:()V
+       414: return
+      Exception table:
+         from    to  target type
+           274   369   372   Class java/lang/Throwable
+
+  public static void loadMixinBooterLateMixins(net.minecraftforge.fml.common.discovery.ASMDataTable);
+    Code:
+         0: invokestatic  #51                 // Method org/spongepowered/asm/service/MixinService.getService:()Lorg/spongepowered/asm/service/IMixinService;
+         3: ldc           #53                 // String CleanMix
+         5: invokeinterface #59,  2           // InterfaceMethod org/spongepowered/asm/service/IMixinService.getLogger:(Ljava/lang/String;)Lorg/spongepowered/asm/logging/ILogger;
+        10: astore_1
+        11: invokestatic  #325                // Method flushCrashes:()V
+        14: aload_0
+        15: ldc_w         #327                // class zone/rong/mixinbooter/ILateMixinLoader
+        18: invokevirtual #246                // Method java/lang/Class.getName:()Ljava/lang/String;
+        21: bipush        46
+        23: bipush        47
+        25: invokevirtual #131                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        28: invokevirtual #331                // Method net/minecraftforge/fml/common/discovery/ASMDataTable.getAll:(Ljava/lang/String;)Ljava/util/Set;
+        31: astore_2
+        32: new           #333                // class java/util/HashSet
+        35: dup
+        36: invokespecial #334                // Method java/util/HashSet."<init>":()V
+        39: astore_3
+        40: aload_0
+        41: ldc_w         #336                // class zone/rong/mixinbooter/MixinLoader
+        44: invokevirtual #246                // Method java/lang/Class.getName:()Ljava/lang/String;
+        47: invokevirtual #331                // Method net/minecraftforge/fml/common/discovery/ASMDataTable.getAll:(Ljava/lang/String;)Ljava/util/Set;
+        50: astore        4
+        52: aload         4
+        54: invokeinterface #168,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        59: astore        5
+        61: aload         5
+        63: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        68: ifeq          173
+        71: aload         5
+        73: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        78: checkcast     #17                 // class net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData
+        81: astore        6
+        83: aload         6
+        85: invokevirtual #337                // Method net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData.getClassName:()Ljava/lang/String;
+        88: invokestatic  #341                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+        91: astore        7
+        93: aload_1
+        94: ldc_w         #343                // String Loading annotated late loader [{}] for its mixins.
+        97: iconst_1
+        98: anewarray     #4                  // class java/lang/Object
+       101: dup
+       102: iconst_0
+       103: aload         7
+       105: invokevirtual #246                // Method java/lang/Class.getName:()Ljava/lang/String;
+       108: aastore
+       109: invokeinterface #249,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       114: aload         7
+       116: iconst_0
+       117: anewarray     #243                // class java/lang/Class
+       120: invokevirtual #347                // Method java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+       123: iconst_0
+       124: anewarray     #4                  // class java/lang/Object
+       127: invokevirtual #353                // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+       130: astore        8
+       132: aload         8
+       134: instanceof    #327                // class zone/rong/mixinbooter/ILateMixinLoader
+       137: ifeq          152
+       140: aload_3
+       141: aload         8
+       143: checkcast     #327                // class zone/rong/mixinbooter/ILateMixinLoader
+       146: invokeinterface #265,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       151: pop
+       152: goto          170
+       155: astore        7
+       157: new           #355                // class java/lang/RuntimeException
+       160: dup
+       161: ldc_w         #357                // String Unexpected error.
+       164: aload         7
+       166: invokespecial #360                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       169: athrow
+       170: goto          61
+       173: aload_2
+       174: invokeinterface #168,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       179: astore        5
+       181: aload         5
+       183: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       188: ifeq          288
+       191: aload         5
+       193: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       198: checkcast     #17                 // class net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData
+       201: astore        6
+       203: aload         6
+       205: invokevirtual #337                // Method net/minecraftforge/fml/common/discovery/ASMDataTable$ASMData.getClassName:()Ljava/lang/String;
+       208: bipush        47
+       210: bipush        46
+       212: invokevirtual #131                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+       215: invokestatic  #341                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+       218: astore        7
+       220: aload_1
+       221: ldc_w         #362                // String Loading late loader [{}] for its mixins.
+       224: iconst_1
+       225: anewarray     #4                  // class java/lang/Object
+       228: dup
+       229: iconst_0
+       230: aload         7
+       232: invokevirtual #246                // Method java/lang/Class.getName:()Ljava/lang/String;
+       235: aastore
+       236: invokeinterface #249,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       241: aload_3
+       242: aload         7
+       244: iconst_0
+       245: anewarray     #243                // class java/lang/Class
+       248: invokevirtual #347                // Method java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+       251: iconst_0
+       252: anewarray     #4                  // class java/lang/Object
+       255: invokevirtual #353                // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+       258: checkcast     #327                // class zone/rong/mixinbooter/ILateMixinLoader
+       261: invokeinterface #265,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       266: pop
+       267: goto          285
+       270: astore        7
+       272: new           #355                // class java/lang/RuntimeException
+       275: dup
+       276: ldc_w         #357                // String Unexpected error.
+       279: aload         7
+       281: invokespecial #360                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       284: athrow
+       285: goto          181
+       288: aload_3
+       289: invokeinterface #168,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       294: astore        5
+       296: aload         5
+       298: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       303: ifeq          457
+       306: aload         5
+       308: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       313: checkcast     #327                // class zone/rong/mixinbooter/ILateMixinLoader
+       316: astore        6
+       318: aload         6
+       320: invokeinterface #363,  1          // InterfaceMethod zone/rong/mixinbooter/ILateMixinLoader.getMixinConfigs:()Ljava/util/List;
+       325: invokeinterface #229,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       330: astore        7
+       332: aload         7
+       334: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       339: ifeq          418
+       342: aload         7
+       344: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       349: checkcast     #88                 // class java/lang/String
+       352: astore        8
+       354: new           #225                // class zone/rong/mixinbooter/Context
+       357: dup
+       358: aload         8
+       360: invokestatic  #217                // Method com/cleanroommc/discovery/CleanroomModDiscoverer.instance:()Lcom/cleanroommc/discovery/CleanroomModDiscoverer;
+       363: invokevirtual #220                // Method com/cleanroommc/discovery/CleanroomModDiscoverer.presentMods:()Ljava/util/Set;
+       366: invokespecial #228                // Method zone/rong/mixinbooter/Context."<init>":(Ljava/lang/String;Ljava/util/Collection;)V
+       369: astore        9
+       371: aload         6
+       373: aload         9
+       375: invokeinterface #364,  2          // InterfaceMethod zone/rong/mixinbooter/ILateMixinLoader.shouldMixinConfigQueue:(Lzone/rong/mixinbooter/Context;)Z
+       380: ifeq          415
+       383: aload_1
+       384: ldc_w         #278                // String Adding [{}] mixin configuration.
+       387: iconst_1
+       388: anewarray     #4                  // class java/lang/Object
+       391: dup
+       392: iconst_0
+       393: aload         8
+       395: aastore
+       396: invokeinterface #249,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       401: aload         8
+       403: invokestatic  #283                // Method org/spongepowered/asm/mixin/Mixins.addConfiguration:(Ljava/lang/String;)V
+       406: aload         6
+       408: aload         9
+       410: invokeinterface #365,  2          // InterfaceMethod zone/rong/mixinbooter/ILateMixinLoader.onMixinConfigQueued:(Lzone/rong/mixinbooter/Context;)V
+       415: goto          332
+       418: goto          454
+       421: astore        7
+       423: aload_1
+       424: ldc_w         #367                // String Failed to execute late loader [{}].
+       427: iconst_2
+       428: anewarray     #4                  // class java/lang/Object
+       431: dup
+       432: iconst_0
+       433: aload         6
+       435: invokeinterface #368,  1          // InterfaceMethod zone/rong/mixinbooter/ILateMixinLoader.getClass:()Ljava/lang/Class;
+       440: invokevirtual #246                // Method java/lang/Class.getName:()Ljava/lang/String;
+       443: aastore
+       444: dup
+       445: iconst_1
+       446: aload         7
+       448: aastore
+       449: invokeinterface #292,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       454: goto          296
+       457: invokestatic  #371                // Method zone/rong/mixinbooter/fb/FBMod.applyLate:()V
+       460: return
+      Exception table:
+         from    to  target type
+            83   152   155   Class java/lang/Throwable
+           203   267   270   Class java/lang/Throwable
+           318   418   421   Class java/lang/Throwable
+
+  private static void applyMixinConfigurations();
+    Code:
+         0: invokestatic  #217                // Method com/cleanroommc/discovery/CleanroomModDiscoverer.instance:()Lcom/cleanroommc/discovery/CleanroomModDiscoverer;
+         3: invokevirtual #392                // Method com/cleanroommc/discovery/CleanroomModDiscoverer.mixinConfigurationClasses:()Ljava/util/List;
+         6: invokeinterface #229,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        11: astore_0
+        12: aload_0
+        13: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        18: ifeq          335
+        21: aload_0
+        22: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        27: checkcast     #88                 // class java/lang/String
+        30: astore_1
+        31: aload_1
+        32: iconst_1
+        33: getstatic     #398                // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+        36: invokestatic  #401                // Method java/lang/Class.forName:(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+        39: astore_2
+        40: goto          59
+        43: astore_3
+        44: new           #355                // class java/lang/RuntimeException
+        47: dup
+        48: aload_1
+        49: invokedynamic #413,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        54: aload_3
+        55: invokespecial #360                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        58: athrow
+        59: aload_2
+        60: invokevirtual #417                // Method java/lang/Class.getFields:()[Ljava/lang/reflect/Field;
+        63: astore_3
+        64: aload_3
+        65: arraylength
+        66: istore        4
+        68: iconst_0
+        69: istore        5
+        71: iload         5
+        73: iload         4
+        75: if_icmpge     332
+        78: aload_3
+        79: iload         5
+        81: aaload
+        82: astore        6
+        84: aload         6
+        86: ldc           #24                 // class com/cleanroommc/cleanmix/MixinConfiguration
+        88: invokevirtual #425                // Method java/lang/reflect/Field.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+        91: checkcast     #24                 // class com/cleanroommc/cleanmix/MixinConfiguration
+        94: astore        7
+        96: aload         7
+        98: ifnull        205
+       101: iconst_1
+       102: anewarray     #88                 // class java/lang/String
+       105: dup
+       106: iconst_0
+       107: aload         7
+       109: invokeinterface #428,  1          // InterfaceMethod com/cleanroommc/cleanmix/MixinConfiguration.name:()Ljava/lang/String;
+       114: aastore
+       115: invokestatic  #434                // Method com/cleanroommc/cleanmix/ConditionalMixin.of:([Ljava/lang/String;)Lcom/cleanroommc/cleanmix/ConditionalMixin;
+       118: aload_2
+       119: aload         6
+       121: invokevirtual #435                // Method java/lang/reflect/Field.getName:()Ljava/lang/String;
+       124: invokevirtual #439                // Method com/cleanroommc/cleanmix/ConditionalMixin.option:(Ljava/lang/Class;Ljava/lang/String;)Lcom/cleanroommc/cleanmix/ConditionalMixin;
+       127: astore        8
+       129: aload         7
+       131: invokeinterface #443,  1          // InterfaceMethod com/cleanroommc/cleanmix/MixinConfiguration.depends:()[Lcom/cleanroommc/cleanmix/MixinConfiguration$Dependency;
+       136: astore        9
+       138: aload         9
+       140: arraylength
+       141: istore        10
+       143: iconst_0
+       144: istore        11
+       146: iload         11
+       148: iload         10
+       150: if_icmpge     199
+       153: aload         9
+       155: iload         11
+       157: aaload
+       158: astore        12
+       160: aload         8
+       162: aload         12
+       164: invokeinterface #448,  1          // InterfaceMethod com/cleanroommc/cleanmix/MixinConfiguration$Dependency.modid:()Ljava/lang/String;
+       169: aload         12
+       171: invokeinterface #451,  1          // InterfaceMethod com/cleanroommc/cleanmix/MixinConfiguration$Dependency.version:()Ljava/lang/String;
+       176: aload         12
+       178: invokeinterface #454,  1          // InterfaceMethod com/cleanroommc/cleanmix/MixinConfiguration$Dependency.reason:()Ljava/lang/String;
+       183: aload         12
+       185: invokeinterface #456,  1          // InterfaceMethod com/cleanroommc/cleanmix/MixinConfiguration$Dependency.crash:()Z
+       190: invokestatic  #460                // Method requires:(Lcom/cleanroommc/cleanmix/ConditionalMixin;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+       193: iinc          11, 1
+       196: goto          146
+       199: aload         8
+       201: invokevirtual #463                // Method com/cleanroommc/cleanmix/ConditionalMixin.register:()Z
+       204: pop
+       205: aload         6
+       207: ldc           #29                 // class zone/rong/mixinbooter/util/MixinConfiguration
+       209: invokevirtual #425                // Method java/lang/reflect/Field.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+       212: checkcast     #29                 // class zone/rong/mixinbooter/util/MixinConfiguration
+       215: astore        8
+       217: aload         8
+       219: ifnull        326
+       222: iconst_1
+       223: anewarray     #88                 // class java/lang/String
+       226: dup
+       227: iconst_0
+       228: aload         8
+       230: invokeinterface #464,  1          // InterfaceMethod zone/rong/mixinbooter/util/MixinConfiguration.name:()Ljava/lang/String;
+       235: aastore
+       236: invokestatic  #434                // Method com/cleanroommc/cleanmix/ConditionalMixin.of:([Ljava/lang/String;)Lcom/cleanroommc/cleanmix/ConditionalMixin;
+       239: aload_2
+       240: aload         6
+       242: invokevirtual #435                // Method java/lang/reflect/Field.getName:()Ljava/lang/String;
+       245: invokevirtual #439                // Method com/cleanroommc/cleanmix/ConditionalMixin.option:(Ljava/lang/Class;Ljava/lang/String;)Lcom/cleanroommc/cleanmix/ConditionalMixin;
+       248: astore        9
+       250: aload         8
+       252: invokeinterface #467,  1          // InterfaceMethod zone/rong/mixinbooter/util/MixinConfiguration.depends:()[Lzone/rong/mixinbooter/util/MixinConfiguration$Dependency;
+       257: astore        10
+       259: aload         10
+       261: arraylength
+       262: istore        11
+       264: iconst_0
+       265: istore        12
+       267: iload         12
+       269: iload         11
+       271: if_icmpge     320
+       274: aload         10
+       276: iload         12
+       278: aaload
+       279: astore        13
+       281: aload         9
+       283: aload         13
+       285: invokeinterface #470,  1          // InterfaceMethod zone/rong/mixinbooter/util/MixinConfiguration$Dependency.modid:()Ljava/lang/String;
+       290: aload         13
+       292: invokeinterface #471,  1          // InterfaceMethod zone/rong/mixinbooter/util/MixinConfiguration$Dependency.version:()Ljava/lang/String;
+       297: aload         13
+       299: invokeinterface #472,  1          // InterfaceMethod zone/rong/mixinbooter/util/MixinConfiguration$Dependency.reason:()Ljava/lang/String;
+       304: aload         13
+       306: invokeinterface #473,  1          // InterfaceMethod zone/rong/mixinbooter/util/MixinConfiguration$Dependency.crash:()Z
+       311: invokestatic  #460                // Method requires:(Lcom/cleanroommc/cleanmix/ConditionalMixin;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+       314: iinc          12, 1
+       317: goto          267
+       320: aload         9
+       322: invokevirtual #463                // Method com/cleanroommc/cleanmix/ConditionalMixin.register:()Z
+       325: pop
+       326: iinc          5, 1
+       329: goto          71
+       332: goto          12
+       335: return
+      Exception table:
+         from    to  target type
+            31    40    43   Class java/lang/ClassNotFoundException
+
+  private static void requires(com.cleanroommc.cleanmix.ConditionalMixin, java.lang.String, java.lang.String, java.lang.String, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #490                // Method com/cleanroommc/cleanmix/ConditionalMixin.requires:(Ljava/lang/String;)Lcom/cleanroommc/cleanmix/ConditionalMixin;
+         5: pop
+         6: aload_2
+         7: invokevirtual #138                // Method java/lang/String.isEmpty:()Z
+        10: ifne          19
+        13: aload_0
+        14: aload_2
+        15: invokevirtual #492                // Method com/cleanroommc/cleanmix/ConditionalMixin.version:(Ljava/lang/String;)Lcom/cleanroommc/cleanmix/ConditionalMixin;
+        18: pop
+        19: aload_3
+        20: invokevirtual #138                // Method java/lang/String.isEmpty:()Z
+        23: ifne          32
+        26: aload_0
+        27: aload_3
+        28: invokevirtual #495                // Method com/cleanroommc/cleanmix/ConditionalMixin.because:(Ljava/lang/String;)Lcom/cleanroommc/cleanmix/ConditionalMixin;
+        31: pop
+        32: iload         4
+        34: ifeq          45
+        37: aload_0
+        38: invokevirtual #499                // Method com/cleanroommc/cleanmix/ConditionalMixin.orCrash:()Lcom/cleanroommc/cleanmix/ConditionalMixin;
+        41: pop
+        42: goto          50
+        45: aload_0
+        46: invokevirtual #502                // Method com/cleanroommc/cleanmix/ConditionalMixin.orWarn:()Lcom/cleanroommc/cleanmix/ConditionalMixin;
+        49: pop
+        50: return
+
+  private static boolean findAndAddMixinMetadata(java.lang.StringBuilder, java.lang.String, org.spongepowered.asm.mixin.transformer.ClassInfo);
+    Code:
+         0: aload_2
+         1: invokevirtual #506                // Method org/spongepowered/asm/mixin/transformer/ClassInfo.getMixins:()Ljava/util/Set;
+         4: astore_3
+         5: aload_3
+         6: invokeinterface #507,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+        11: ifne          143
+        14: aload_0
+        15: ldc_w         #509                // String \n\t
+        18: invokevirtual #513                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        21: pop
+        22: aload_0
+        23: aload_1
+        24: invokevirtual #513                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        27: pop
+        28: aload_0
+        29: bipush        58
+        31: invokevirtual #516                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+        34: pop
+        35: aload_3
+        36: invokeinterface #168,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        41: astore        4
+        43: aload         4
+        45: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        50: ifeq          141
+        53: aload         4
+        55: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        60: checkcast     #518                // class org/spongepowered/asm/mixin/extensibility/IMixinInfo
+        63: astore        5
+        65: aload_0
+        66: ldc_w         #520                // String \n\t\t
+        69: invokevirtual #513                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        72: pop
+        73: aload_0
+        74: aload         5
+        76: invokeinterface #521,  1          // InterfaceMethod org/spongepowered/asm/mixin/extensibility/IMixinInfo.getClassName:()Ljava/lang/String;
+        81: invokevirtual #513                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        84: pop
+        85: aload_0
+        86: ldc_w         #523                // String  (
+        89: invokevirtual #513                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        92: pop
+        93: aload_0
+        94: aload         5
+        96: invokeinterface #527,  1          // InterfaceMethod org/spongepowered/asm/mixin/extensibility/IMixinInfo.getConfig:()Lorg/spongepowered/asm/mixin/extensibility/IMixinConfig;
+       101: invokevirtual #530                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       104: pop
+       105: aload_0
+       106: ldc_w         #532                // String ) [
+       109: invokevirtual #513                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       112: pop
+       113: aload_0
+       114: aload         5
+       116: invokeinterface #527,  1          // InterfaceMethod org/spongepowered/asm/mixin/extensibility/IMixinInfo.getConfig:()Lorg/spongepowered/asm/mixin/extensibility/IMixinConfig;
+       121: invokeinterface #537,  1          // InterfaceMethod org/spongepowered/asm/mixin/extensibility/IMixinConfig.getCleanSourceId:()Ljava/lang/String;
+       126: invokevirtual #513                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       129: pop
+       130: aload_0
+       131: ldc_w         #539                // String ]
+       134: invokevirtual #513                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       137: pop
+       138: goto          43
+       141: iconst_1
+       142: ireturn
+       143: iconst_0
+       144: ireturn
+
+  static {};
+    Code:
+         0: new           #546                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #547                // Method java/util/ArrayList."<init>":()V
+         7: putstatic     #67                 // Field crashes:Ljava/util/List;
+        10: return
+}

@@ -1,0 +1,1446 @@
+Compiled from "ModuleBase.java"
+public class shnupbups.tinkersaether.modules.ModuleBase {
+  public static shnupbups.tinkersaether.modules.ModuleBase base;
+
+  public static final slimeknights.tconstruct.library.materials.Material skyroot;
+
+  public static final slimeknights.tconstruct.library.materials.Material holystone;
+
+  public static final slimeknights.tconstruct.library.materials.Material goldenAmber;
+
+  public static final slimeknights.tconstruct.library.materials.Material zanite;
+
+  public static final slimeknights.tconstruct.library.materials.Material gravitite;
+
+  public static final slimeknights.tconstruct.library.materials.Material valkyrie;
+
+  public static final slimeknights.tconstruct.library.materials.Material swet;
+
+  public static final slimeknights.tconstruct.library.materials.Material candyCane;
+
+  public static final slimeknights.tconstruct.library.materials.Material aercloudBlue;
+
+  public static final slimeknights.tconstruct.library.materials.Material aercloudCold;
+
+  public static final slimeknights.tconstruct.library.materials.Material aercloudGold;
+
+  public static final slimeknights.tconstruct.library.materials.Material icestone;
+
+  public static final slimeknights.tconstruct.library.materials.Material skyrootLeaf;
+
+  public static final slimeknights.tconstruct.library.materials.Material goldenOakLeaf;
+
+  public static final slimeknights.tconstruct.library.materials.Material crystalLeaf;
+
+  public static final slimeknights.tconstruct.library.materials.Material holidayLeaf;
+
+  public static final slimeknights.tconstruct.library.materials.Material goldenFeather;
+
+  public static final shnupbups.tinkersaether.items.TAItem valkyrieIngot;
+
+  public static final shnupbups.tinkersaether.items.TAItem valkyrieNugget;
+
+  public static final shnupbups.tinkersaether.blocks.TABlock valkyrieBlock;
+
+  public static final shnupbups.tinkersaether.items.TAItem swetCrystal;
+
+  public shnupbups.tinkersaether.modules.ModuleBase();
+    Code:
+         0: aload_0
+         1: invokespecial #53                 // Method java/lang/Object."<init>":()V
+         4: getstatic     #59                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         7: aload_0
+         8: invokevirtual #65                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        11: return
+
+  public void preInit();
+    Code:
+         0: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #75                 // String Base Module - Begin PreInit
+         5: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        10: getstatic     #86                 // Field shnupbups/tinkersaether/config/TAConfig.skyroot:Z
+        13: ifeq          198
+        16: getstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+        19: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+        22: dup
+        23: bipush        40
+        25: ldc           #91                 // float 2.1f
+        27: fconst_2
+        28: iconst_0
+        29: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+        32: iconst_4
+        33: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+        36: dup
+        37: iconst_0
+        38: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+        41: dup
+        42: ldc           #99                 // float 1.1f
+        44: bipush        30
+        46: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+        49: aastore
+        50: dup
+        51: iconst_1
+        52: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+        55: dup
+        56: bipush        20
+        58: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+        61: aastore
+        62: dup
+        63: iconst_2
+        64: new           #109                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+        67: dup
+        68: ldc           #110                // float 1.05f
+        70: ldc           #110                // float 1.05f
+        72: ldc           #111                // float 0.05f
+        74: invokespecial #114                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+        77: aastore
+        78: dup
+        79: iconst_3
+        80: new           #116                // class slimeknights/tconstruct/library/materials/ArrowShaftMaterialStats
+        83: dup
+        84: ldc           #110                // float 1.05f
+        86: iconst_0
+        87: invokespecial #117                // Method slimeknights/tconstruct/library/materials/ArrowShaftMaterialStats."<init>":(FI)V
+        90: aastore
+        91: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+        94: getstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+        97: iconst_1
+        98: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       101: iconst_0
+       102: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       105: pop
+       106: getstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+       109: ldc           #134                // String stickSkyroot
+       111: iconst_1
+       112: bipush        72
+       114: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       117: getstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+       120: ldc           #140                // String plankSkyroot
+       122: iconst_1
+       123: sipush        144
+       126: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       129: getstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+       132: ldc           #142                // String logSkyroot
+       134: iconst_1
+       135: sipush        576
+       138: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       141: getstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+       144: getstatic     #148                // Field shnupbups/tinkersaether/traits/Skyrooted.skyrooted:Lshnupbups/tinkersaether/traits/Skyrooted;
+       147: ldc           #150                // String head
+       149: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       152: pop
+       153: getstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+       156: getstatic     #160                // Field slimeknights/tconstruct/tools/TinkerTraits.ecological:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+       159: ldc           #150                // String head
+       161: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       164: pop
+       165: getstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+       168: getstatic     #160                // Field slimeknights/tconstruct/tools/TinkerTraits.ecological:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+       171: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+       174: pop
+       175: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+       178: dup
+       179: getstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+       182: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+       185: ldc           #140                // String plankSkyroot
+       187: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       190: astore_1
+       191: aload_1
+       192: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       195: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+       198: getstatic     #180                // Field shnupbups/tinkersaether/config/TAConfig.holystone:Z
+       201: ifeq          342
+       204: getstatic     #182                // Field holystone:Lslimeknights/tconstruct/library/materials/Material;
+       207: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+       210: dup
+       211: sipush        130
+       214: ldc           #183                // float 4.1f
+       216: ldc           #184                // float 3.0f
+       218: iconst_1
+       219: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+       222: iconst_3
+       223: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+       226: dup
+       227: iconst_0
+       228: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+       231: dup
+       232: ldc           #185                // float 0.5f
+       234: bipush        -50
+       236: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+       239: aastore
+       240: dup
+       241: iconst_1
+       242: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+       245: dup
+       246: bipush        25
+       248: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+       251: aastore
+       252: dup
+       253: iconst_2
+       254: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+       257: aastore
+       258: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+       261: getstatic     #182                // Field holystone:Lslimeknights/tconstruct/library/materials/Material;
+       264: iconst_1
+       265: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       268: iconst_0
+       269: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       272: pop
+       273: getstatic     #182                // Field holystone:Lslimeknights/tconstruct/library/materials/Material;
+       276: ldc           #190                // String holystone
+       278: iconst_1
+       279: sipush        144
+       282: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       285: getstatic     #182                // Field holystone:Lslimeknights/tconstruct/library/materials/Material;
+       288: getstatic     #196                // Field shnupbups/tinkersaether/traits/Enlightened.enlightened:Lshnupbups/tinkersaether/traits/Enlightened;
+       291: ldc           #150                // String head
+       293: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       296: pop
+       297: getstatic     #182                // Field holystone:Lslimeknights/tconstruct/library/materials/Material;
+       300: getstatic     #199                // Field slimeknights/tconstruct/tools/TinkerTraits.cheapskate:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+       303: ldc           #150                // String head
+       305: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       308: pop
+       309: getstatic     #182                // Field holystone:Lslimeknights/tconstruct/library/materials/Material;
+       312: getstatic     #202                // Field slimeknights/tconstruct/tools/TinkerTraits.cheap:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+       315: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+       318: pop
+       319: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+       322: dup
+       323: getstatic     #182                // Field holystone:Lslimeknights/tconstruct/library/materials/Material;
+       326: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+       329: ldc           #190                // String holystone
+       331: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       334: astore_1
+       335: aload_1
+       336: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       339: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+       342: getstatic     #204                // Field shnupbups/tinkersaether/config/TAConfig.zanite:Z
+       345: ifeq          509
+       348: getstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+       351: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+       354: dup
+       355: sipush        210
+       358: fconst_2
+       359: ldc           #207                // float 4.0f
+       361: iconst_2
+       362: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+       365: iconst_3
+       366: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+       369: dup
+       370: iconst_0
+       371: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+       374: dup
+       375: ldc           #208                // float 0.9f
+       377: bipush        65
+       379: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+       382: aastore
+       383: dup
+       384: iconst_1
+       385: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+       388: dup
+       389: bipush        50
+       391: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+       394: aastore
+       395: dup
+       396: iconst_2
+       397: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+       400: aastore
+       401: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+       404: getstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+       407: iconst_1
+       408: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       411: iconst_0
+       412: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       415: pop
+       416: getstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+       419: ldc           #210                // String gemZanite
+       421: iconst_1
+       422: sipush        144
+       425: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       428: getstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+       431: ldc           #212                // String blockZanite
+       433: iconst_1
+       434: sipush        1296
+       437: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       440: getstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+       443: getstatic     #218                // Field shnupbups/tinkersaether/traits/Gilded.gilded:Lshnupbups/tinkersaether/traits/Gilded;
+       446: ldc           #150                // String head
+       448: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       451: pop
+       452: getstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+       455: getstatic     #224                // Field shnupbups/tinkersaether/traits/Zany.zany:Lshnupbups/tinkersaether/traits/Zany;
+       458: ldc           #150                // String head
+       460: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       463: pop
+       464: getstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+       467: getstatic     #227                // Field slimeknights/tconstruct/tools/TinkerTraits.jagged:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+       470: ldc           #150                // String head
+       472: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       475: pop
+       476: getstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+       479: getstatic     #227                // Field slimeknights/tconstruct/tools/TinkerTraits.jagged:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+       482: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+       485: pop
+       486: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+       489: dup
+       490: getstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+       493: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+       496: ldc           #210                // String gemZanite
+       498: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       501: astore_1
+       502: aload_1
+       503: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       506: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+       509: getstatic     #229                // Field shnupbups/tinkersaether/config/TAConfig.gravitite:Z
+       512: ifeq          676
+       515: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+       518: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+       521: dup
+       522: sipush        950
+       525: ldc           #232                // float 7.5f
+       527: ldc           #233                // float 5.0f
+       529: iconst_3
+       530: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+       533: iconst_3
+       534: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+       537: dup
+       538: iconst_0
+       539: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+       542: dup
+       543: ldc           #208                // float 0.9f
+       545: bipush        90
+       547: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+       550: aastore
+       551: dup
+       552: iconst_1
+       553: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+       556: dup
+       557: bipush        90
+       559: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+       562: aastore
+       563: dup
+       564: iconst_2
+       565: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+       568: aastore
+       569: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+       572: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+       575: iconst_0
+       576: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       579: iconst_1
+       580: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       583: pop
+       584: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+       587: ldc           #235                // String blockEnchantedGravitite
+       589: iconst_1
+       590: sipush        144
+       593: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       596: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+       599: getstatic     #241                // Field shnupbups/tinkersaether/traits/Antigrav.antigrav:Lshnupbups/tinkersaether/traits/Antigrav;
+       602: ldc           #150                // String head
+       604: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       607: pop
+       608: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+       611: getstatic     #247                // Field shnupbups/tinkersaether/traits/Launching.launching:Lshnupbups/tinkersaether/traits/Launching;
+       614: ldc           #150                // String head
+       616: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       619: pop
+       620: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+       623: getstatic     #218                // Field shnupbups/tinkersaether/traits/Gilded.gilded:Lshnupbups/tinkersaether/traits/Gilded;
+       626: ldc           #150                // String head
+       628: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       631: pop
+       632: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+       635: getstatic     #247                // Field shnupbups/tinkersaether/traits/Launching.launching:Lshnupbups/tinkersaether/traits/Launching;
+       638: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+       641: pop
+       642: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+       645: dup
+       646: aconst_null
+       647: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+       650: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+       653: sipush        900
+       656: invokestatic  #253                // Method shnupbups/tinkersaether/fluids/FluidHelper.createFluid:(Lslimeknights/tconstruct/library/materials/Material;I)Lslimeknights/tconstruct/library/fluid/FluidMolten;
+       659: aconst_null
+       660: invokespecial #256                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Ljava/lang/String;Lslimeknights/tconstruct/library/materials/Material;Lnet/minecraftforge/fluids/Fluid;Ljava/lang/String;)V
+       663: ldc           #235                // String blockEnchantedGravitite
+       665: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       668: astore_1
+       669: aload_1
+       670: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       673: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+       676: getstatic     #258                // Field shnupbups/tinkersaether/config/TAConfig.goldenAmber:Z
+       679: ifeq          801
+       682: getstatic     #260                // Field goldenAmber:Lslimeknights/tconstruct/library/materials/Material;
+       685: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+       688: dup
+       689: sipush        300
+       692: ldc_w         #261                // float 1.5f
+       695: ldc_w         #262                // float 7.2f
+       698: iconst_0
+       699: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+       702: iconst_3
+       703: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+       706: dup
+       707: iconst_0
+       708: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+       711: dup
+       712: ldc_w         #263                // float 0.7f
+       715: bipush        40
+       717: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+       720: aastore
+       721: dup
+       722: iconst_1
+       723: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+       726: dup
+       727: bipush        30
+       729: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+       732: aastore
+       733: dup
+       734: iconst_2
+       735: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+       738: aastore
+       739: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+       742: getstatic     #260                // Field goldenAmber:Lslimeknights/tconstruct/library/materials/Material;
+       745: iconst_1
+       746: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       749: iconst_0
+       750: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       753: pop
+       754: getstatic     #260                // Field goldenAmber:Lslimeknights/tconstruct/library/materials/Material;
+       757: ldc_w         #265                // String gemGoldenAmber
+       760: iconst_1
+       761: sipush        144
+       764: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       767: getstatic     #260                // Field goldenAmber:Lslimeknights/tconstruct/library/materials/Material;
+       770: getstatic     #218                // Field shnupbups/tinkersaether/traits/Gilded.gilded:Lshnupbups/tinkersaether/traits/Gilded;
+       773: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+       776: pop
+       777: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+       780: dup
+       781: getstatic     #260                // Field goldenAmber:Lslimeknights/tconstruct/library/materials/Material;
+       784: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+       787: ldc_w         #265                // String gemGoldenAmber
+       790: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       793: astore_1
+       794: aload_1
+       795: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+       798: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+       801: getstatic     #267                // Field shnupbups/tinkersaether/config/TAConfig.valkyrie:Z
+       804: ifeq          1017
+       807: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       810: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+       813: dup
+       814: sipush        1000
+       817: ldc_w         #270                // float 8.0f
+       820: ldc_w         #271                // float 6.5f
+       823: iconst_4
+       824: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+       827: iconst_3
+       828: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+       831: dup
+       832: iconst_0
+       833: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+       836: dup
+       837: fconst_1
+       838: bipush        80
+       840: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+       843: aastore
+       844: dup
+       845: iconst_1
+       846: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+       849: dup
+       850: bipush        70
+       852: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+       855: aastore
+       856: dup
+       857: iconst_2
+       858: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+       861: aastore
+       862: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+       865: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       868: iconst_0
+       869: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       872: iconst_1
+       873: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+       876: pop
+       877: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       880: ldc_w         #273                // String blockValkyrie
+       883: iconst_1
+       884: sipush        1296
+       887: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       890: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       893: getstatic     #275                // Field valkyrieBlock:Lshnupbups/tinkersaether/blocks/TABlock;
+       896: sipush        1296
+       899: invokevirtual #278                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/block/Block;I)V
+       902: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       905: ldc_w         #280                // String ingotValkryie
+       908: iconst_1
+       909: sipush        144
+       912: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       915: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       918: getstatic     #282                // Field valkyrieIngot:Lshnupbups/tinkersaether/items/TAItem;
+       921: iconst_1
+       922: sipush        144
+       925: invokevirtual #285                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/Item;II)V
+       928: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       931: ldc_w         #287                // String nuggetValkryie
+       934: iconst_1
+       935: bipush        16
+       937: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+       940: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       943: getstatic     #289                // Field valkyrieNugget:Lshnupbups/tinkersaether/items/TAItem;
+       946: iconst_1
+       947: bipush        16
+       949: invokevirtual #285                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/Item;II)V
+       952: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       955: getstatic     #218                // Field shnupbups/tinkersaether/traits/Gilded.gilded:Lshnupbups/tinkersaether/traits/Gilded;
+       958: ldc           #150                // String head
+       960: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       963: pop
+       964: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       967: getstatic     #295                // Field shnupbups/tinkersaether/traits/Reach.reach:Lshnupbups/tinkersaether/traits/Reach;
+       970: ldc           #150                // String head
+       972: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+       975: pop
+       976: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       979: getstatic     #295                // Field shnupbups/tinkersaether/traits/Reach.reach:Lshnupbups/tinkersaether/traits/Reach;
+       982: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+       985: pop
+       986: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+       989: dup
+       990: aconst_null
+       991: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       994: getstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+       997: sipush        1000
+      1000: invokestatic  #253                // Method shnupbups/tinkersaether/fluids/FluidHelper.createFluid:(Lslimeknights/tconstruct/library/materials/Material;I)Lslimeknights/tconstruct/library/fluid/FluidMolten;
+      1003: ldc_w         #297                // String Valkyrie
+      1006: invokespecial #256                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Ljava/lang/String;Lslimeknights/tconstruct/library/materials/Material;Lnet/minecraftforge/fluids/Fluid;Ljava/lang/String;)V
+      1009: astore_1
+      1010: aload_1
+      1011: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1014: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      1017: getstatic     #299                // Field shnupbups/tinkersaether/config/TAConfig.swet:Z
+      1020: ifeq          1164
+      1023: getstatic     #301                // Field swet:Lslimeknights/tconstruct/library/materials/Material;
+      1026: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+      1029: dup
+      1030: sipush        1100
+      1033: ldc_w         #302                // float 4.5f
+      1036: fconst_2
+      1037: iconst_0
+      1038: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+      1041: iconst_3
+      1042: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+      1045: dup
+      1046: iconst_0
+      1047: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+      1050: dup
+      1051: ldc_w         #263                // float 0.7f
+      1054: bipush        -100
+      1056: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+      1059: aastore
+      1060: dup
+      1061: iconst_1
+      1062: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+      1065: dup
+      1066: sipush        360
+      1069: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+      1072: aastore
+      1073: dup
+      1074: iconst_2
+      1075: new           #109                // class slimeknights/tconstruct/library/materials/BowMaterialStats
+      1078: dup
+      1079: fconst_1
+      1080: ldc_w         #261                // float 1.5f
+      1083: ldc           #185                // float 0.5f
+      1085: invokespecial #114                // Method slimeknights/tconstruct/library/materials/BowMaterialStats."<init>":(FFF)V
+      1088: aastore
+      1089: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      1092: getstatic     #301                // Field swet:Lslimeknights/tconstruct/library/materials/Material;
+      1095: iconst_1
+      1096: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1099: iconst_0
+      1100: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1103: pop
+      1104: getstatic     #301                // Field swet:Lslimeknights/tconstruct/library/materials/Material;
+      1107: ldc_w         #304                // String slimecrystalSwet
+      1110: iconst_1
+      1111: sipush        144
+      1114: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      1117: getstatic     #301                // Field swet:Lslimeknights/tconstruct/library/materials/Material;
+      1120: getstatic     #306                // Field swetCrystal:Lshnupbups/tinkersaether/items/TAItem;
+      1123: iconst_1
+      1124: sipush        144
+      1127: invokevirtual #285                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Lnet/minecraft/item/Item;II)V
+      1130: getstatic     #301                // Field swet:Lslimeknights/tconstruct/library/materials/Material;
+      1133: getstatic     #312                // Field shnupbups/tinkersaether/traits/Swetty.swetty:Lshnupbups/tinkersaether/traits/Swetty;
+      1136: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      1139: pop
+      1140: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      1143: dup
+      1144: getstatic     #301                // Field swet:Lslimeknights/tconstruct/library/materials/Material;
+      1147: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      1150: ldc_w         #304                // String slimecrystalSwet
+      1153: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1156: astore_1
+      1157: aload_1
+      1158: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1161: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      1164: getstatic     #314                // Field shnupbups/tinkersaether/config/TAConfig.candyCane:Z
+      1167: ifeq          1298
+      1170: getstatic     #316                // Field candyCane:Lslimeknights/tconstruct/library/materials/Material;
+      1173: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+      1176: dup
+      1177: sipush        250
+      1180: ldc_w         #317                // float 2.5f
+      1183: ldc           #233                // float 5.0f
+      1185: iconst_0
+      1186: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+      1189: iconst_3
+      1190: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+      1193: dup
+      1194: iconst_0
+      1195: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+      1198: dup
+      1199: ldc_w         #318                // float 1.2f
+      1202: bipush        -120
+      1204: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+      1207: aastore
+      1208: dup
+      1209: iconst_1
+      1210: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+      1213: dup
+      1214: bipush        120
+      1216: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+      1219: aastore
+      1220: dup
+      1221: iconst_2
+      1222: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+      1225: aastore
+      1226: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      1229: getstatic     #316                // Field candyCane:Lslimeknights/tconstruct/library/materials/Material;
+      1232: iconst_1
+      1233: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1236: iconst_0
+      1237: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1240: pop
+      1241: getstatic     #316                // Field candyCane:Lslimeknights/tconstruct/library/materials/Material;
+      1244: ldc_w         #319                // String candyCane
+      1247: iconst_1
+      1248: sipush        144
+      1251: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      1254: getstatic     #316                // Field candyCane:Lslimeknights/tconstruct/library/materials/Material;
+      1257: getstatic     #325                // Field shnupbups/tinkersaether/traits/Festive.festive:Lshnupbups/tinkersaether/traits/Festive;
+      1260: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      1263: pop
+      1264: getstatic     #316                // Field candyCane:Lslimeknights/tconstruct/library/materials/Material;
+      1267: getstatic     #328                // Field slimeknights/tconstruct/tools/TinkerTraits.tasty:Lslimeknights/tconstruct/library/traits/AbstractTrait;
+      1270: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      1273: pop
+      1274: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      1277: dup
+      1278: getstatic     #316                // Field candyCane:Lslimeknights/tconstruct/library/materials/Material;
+      1281: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      1284: ldc_w         #319                // String candyCane
+      1287: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1290: astore_1
+      1291: aload_1
+      1292: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1295: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      1298: getstatic     #330                // Field shnupbups/tinkersaether/config/TAConfig.aercloudCold:Z
+      1301: ifeq          1420
+      1304: getstatic     #332                // Field aercloudCold:Lslimeknights/tconstruct/library/materials/Material;
+      1307: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+      1310: dup
+      1311: sipush        2000
+      1314: ldc           #185                // float 0.5f
+      1316: fconst_0
+      1317: iconst_0
+      1318: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+      1321: iconst_3
+      1322: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+      1325: dup
+      1326: iconst_0
+      1327: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+      1330: dup
+      1331: ldc_w         #333                // float 0.2f
+      1334: sipush        -500
+      1337: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+      1340: aastore
+      1341: dup
+      1342: iconst_1
+      1343: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+      1346: dup
+      1347: iconst_0
+      1348: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+      1351: aastore
+      1352: dup
+      1353: iconst_2
+      1354: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+      1357: aastore
+      1358: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      1361: getstatic     #332                // Field aercloudCold:Lslimeknights/tconstruct/library/materials/Material;
+      1364: iconst_1
+      1365: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1368: iconst_0
+      1369: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1372: pop
+      1373: getstatic     #332                // Field aercloudCold:Lslimeknights/tconstruct/library/materials/Material;
+      1376: ldc_w         #334                // String aercloudCold
+      1379: iconst_1
+      1380: sipush        144
+      1383: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      1386: getstatic     #332                // Field aercloudCold:Lslimeknights/tconstruct/library/materials/Material;
+      1389: getstatic     #340                // Field shnupbups/tinkersaether/traits/Cushy.cushy:Lshnupbups/tinkersaether/traits/Cushy;
+      1392: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      1395: pop
+      1396: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      1399: dup
+      1400: getstatic     #332                // Field aercloudCold:Lslimeknights/tconstruct/library/materials/Material;
+      1403: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      1406: ldc_w         #334                // String aercloudCold
+      1409: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1412: astore_1
+      1413: aload_1
+      1414: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1417: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      1420: getstatic     #342                // Field shnupbups/tinkersaether/config/TAConfig.aercloudBlue:Z
+      1423: ifeq          1566
+      1426: getstatic     #344                // Field aercloudBlue:Lslimeknights/tconstruct/library/materials/Material;
+      1429: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+      1432: dup
+      1433: sipush        2000
+      1436: ldc           #185                // float 0.5f
+      1438: fconst_0
+      1439: iconst_0
+      1440: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+      1443: iconst_3
+      1444: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+      1447: dup
+      1448: iconst_0
+      1449: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+      1452: dup
+      1453: ldc_w         #333                // float 0.2f
+      1456: sipush        -500
+      1459: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+      1462: aastore
+      1463: dup
+      1464: iconst_1
+      1465: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+      1468: dup
+      1469: iconst_0
+      1470: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+      1473: aastore
+      1474: dup
+      1475: iconst_2
+      1476: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+      1479: aastore
+      1480: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      1483: getstatic     #344                // Field aercloudBlue:Lslimeknights/tconstruct/library/materials/Material;
+      1486: iconst_1
+      1487: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1490: iconst_0
+      1491: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1494: pop
+      1495: getstatic     #344                // Field aercloudBlue:Lslimeknights/tconstruct/library/materials/Material;
+      1498: ldc_w         #345                // String aercloudBlue
+      1501: iconst_1
+      1502: sipush        144
+      1505: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      1508: getstatic     #344                // Field aercloudBlue:Lslimeknights/tconstruct/library/materials/Material;
+      1511: getstatic     #340                // Field shnupbups/tinkersaether/traits/Cushy.cushy:Lshnupbups/tinkersaether/traits/Cushy;
+      1514: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      1517: pop
+      1518: getstatic     #344                // Field aercloudBlue:Lslimeknights/tconstruct/library/materials/Material;
+      1521: getstatic     #340                // Field shnupbups/tinkersaether/traits/Cushy.cushy:Lshnupbups/tinkersaether/traits/Cushy;
+      1524: ldc           #150                // String head
+      1526: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+      1529: pop
+      1530: getstatic     #344                // Field aercloudBlue:Lslimeknights/tconstruct/library/materials/Material;
+      1533: getstatic     #247                // Field shnupbups/tinkersaether/traits/Launching.launching:Lshnupbups/tinkersaether/traits/Launching;
+      1536: ldc           #150                // String head
+      1538: invokevirtual #154                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;Ljava/lang/String;)Lslimeknights/tconstruct/library/materials/Material;
+      1541: pop
+      1542: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      1545: dup
+      1546: getstatic     #344                // Field aercloudBlue:Lslimeknights/tconstruct/library/materials/Material;
+      1549: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      1552: ldc_w         #345                // String aercloudBlue
+      1555: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1558: astore_1
+      1559: aload_1
+      1560: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1563: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      1566: getstatic     #347                // Field shnupbups/tinkersaether/config/TAConfig.aercloudGold:Z
+      1569: ifeq          1690
+      1572: getstatic     #349                // Field aercloudGold:Lslimeknights/tconstruct/library/materials/Material;
+      1575: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+      1578: dup
+      1579: sipush        2500
+      1582: fconst_1
+      1583: ldc_w         #350                // float 0.1f
+      1586: iconst_0
+      1587: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+      1590: iconst_3
+      1591: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+      1594: dup
+      1595: iconst_0
+      1596: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+      1599: dup
+      1600: ldc_w         #351                // float 0.25f
+      1603: sipush        -400
+      1606: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+      1609: aastore
+      1610: dup
+      1611: iconst_1
+      1612: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+      1615: dup
+      1616: bipush        20
+      1618: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+      1621: aastore
+      1622: dup
+      1623: iconst_2
+      1624: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+      1627: aastore
+      1628: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      1631: getstatic     #349                // Field aercloudGold:Lslimeknights/tconstruct/library/materials/Material;
+      1634: iconst_1
+      1635: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1638: iconst_0
+      1639: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1642: pop
+      1643: getstatic     #349                // Field aercloudGold:Lslimeknights/tconstruct/library/materials/Material;
+      1646: ldc_w         #352                // String aercloudGold
+      1649: iconst_1
+      1650: sipush        144
+      1653: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      1656: getstatic     #349                // Field aercloudGold:Lslimeknights/tconstruct/library/materials/Material;
+      1659: getstatic     #340                // Field shnupbups/tinkersaether/traits/Cushy.cushy:Lshnupbups/tinkersaether/traits/Cushy;
+      1662: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      1665: pop
+      1666: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      1669: dup
+      1670: getstatic     #349                // Field aercloudGold:Lslimeknights/tconstruct/library/materials/Material;
+      1673: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      1676: ldc_w         #352                // String aercloudGold
+      1679: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1682: astore_1
+      1683: aload_1
+      1684: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1687: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      1690: getstatic     #354                // Field shnupbups/tinkersaether/config/TAConfig.icestone:Z
+      1693: ifeq          1814
+      1696: getstatic     #356                // Field icestone:Lslimeknights/tconstruct/library/materials/Material;
+      1699: new           #90                 // class slimeknights/tconstruct/library/materials/HeadMaterialStats
+      1702: dup
+      1703: sipush        250
+      1706: ldc_w         #357                // float 4.2f
+      1709: ldc_w         #358                // float 3.5f
+      1712: iconst_1
+      1713: invokespecial #94                 // Method slimeknights/tconstruct/library/materials/HeadMaterialStats."<init>":(IFFI)V
+      1716: iconst_3
+      1717: anewarray     #96                 // class slimeknights/tconstruct/library/materials/IMaterialStats
+      1720: dup
+      1721: iconst_0
+      1722: new           #98                 // class slimeknights/tconstruct/library/materials/HandleMaterialStats
+      1725: dup
+      1726: ldc           #185                // float 0.5f
+      1728: bipush        -20
+      1730: invokespecial #102                // Method slimeknights/tconstruct/library/materials/HandleMaterialStats."<init>":(FI)V
+      1733: aastore
+      1734: dup
+      1735: iconst_1
+      1736: new           #104                // class slimeknights/tconstruct/library/materials/ExtraMaterialStats
+      1739: dup
+      1740: bipush        40
+      1742: invokespecial #107                // Method slimeknights/tconstruct/library/materials/ExtraMaterialStats."<init>":(I)V
+      1745: aastore
+      1746: dup
+      1747: iconst_2
+      1748: getstatic     #189                // Field shnupbups/tinkersaether/TinkersAether.plzNo:Lslimeknights/tconstruct/library/materials/BowMaterialStats;
+      1751: aastore
+      1752: invokestatic  #123                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;[Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      1755: getstatic     #356                // Field icestone:Lslimeknights/tconstruct/library/materials/Material;
+      1758: iconst_1
+      1759: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1762: iconst_0
+      1763: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1766: pop
+      1767: getstatic     #356                // Field icestone:Lslimeknights/tconstruct/library/materials/Material;
+      1770: ldc_w         #359                // String icestone
+      1773: iconst_1
+      1774: sipush        144
+      1777: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      1780: getstatic     #356                // Field icestone:Lslimeknights/tconstruct/library/materials/Material;
+      1783: getstatic     #365                // Field shnupbups/tinkersaether/traits/Refrigeration.refrigeration:Lshnupbups/tinkersaether/traits/Refrigeration;
+      1786: invokevirtual #163                // Method slimeknights/tconstruct/library/materials/Material.addTrait:(Lslimeknights/tconstruct/library/traits/ITrait;)Lslimeknights/tconstruct/library/materials/Material;
+      1789: pop
+      1790: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      1793: dup
+      1794: getstatic     #356                // Field icestone:Lslimeknights/tconstruct/library/materials/Material;
+      1797: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      1800: ldc_w         #359                // String icestone
+      1803: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1806: astore_1
+      1807: aload_1
+      1808: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1811: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      1814: getstatic     #367                // Field shnupbups/tinkersaether/config/TAConfig.skyrootLeaf:Z
+      1817: ifeq          1886
+      1820: getstatic     #369                // Field skyrootLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1823: new           #371                // class slimeknights/tconstruct/library/materials/FletchingMaterialStats
+      1826: dup
+      1827: ldc           #185                // float 0.5f
+      1829: ldc_w         #372                // float 1.6f
+      1832: invokespecial #375                // Method slimeknights/tconstruct/library/materials/FletchingMaterialStats."<init>":(FF)V
+      1835: invokestatic  #378                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      1838: getstatic     #369                // Field skyrootLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1841: iconst_1
+      1842: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1845: iconst_0
+      1846: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1849: pop
+      1850: getstatic     #369                // Field skyrootLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1853: ldc_w         #380                // String treeLeavesSkyroot
+      1856: iconst_1
+      1857: bipush        72
+      1859: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      1862: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      1865: dup
+      1866: getstatic     #369                // Field skyrootLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1869: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      1872: ldc_w         #380                // String treeLeavesSkyroot
+      1875: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1878: astore_1
+      1879: aload_1
+      1880: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1883: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      1886: getstatic     #382                // Field shnupbups/tinkersaether/config/TAConfig.goldenOakLeaf:Z
+      1889: ifeq          1959
+      1892: getstatic     #384                // Field goldenOakLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1895: new           #371                // class slimeknights/tconstruct/library/materials/FletchingMaterialStats
+      1898: dup
+      1899: ldc_w         #263                // float 0.7f
+      1902: ldc_w         #385                // float 1.7f
+      1905: invokespecial #375                // Method slimeknights/tconstruct/library/materials/FletchingMaterialStats."<init>":(FF)V
+      1908: invokestatic  #378                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      1911: getstatic     #384                // Field goldenOakLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1914: iconst_1
+      1915: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1918: iconst_0
+      1919: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1922: pop
+      1923: getstatic     #384                // Field goldenOakLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1926: ldc_w         #387                // String treeLeavesGoldenOak
+      1929: iconst_1
+      1930: bipush        72
+      1932: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      1935: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      1938: dup
+      1939: getstatic     #384                // Field goldenOakLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1942: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      1945: ldc_w         #387                // String treeLeavesGoldenOak
+      1948: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1951: astore_1
+      1952: aload_1
+      1953: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      1956: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      1959: getstatic     #389                // Field shnupbups/tinkersaether/config/TAConfig.crystalLeaf:Z
+      1962: ifeq          2030
+      1965: getstatic     #391                // Field crystalLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1968: new           #371                // class slimeknights/tconstruct/library/materials/FletchingMaterialStats
+      1971: dup
+      1972: ldc_w         #392                // float 0.8f
+      1975: fconst_2
+      1976: invokespecial #375                // Method slimeknights/tconstruct/library/materials/FletchingMaterialStats."<init>":(FF)V
+      1979: invokestatic  #378                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      1982: getstatic     #391                // Field crystalLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1985: iconst_1
+      1986: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1989: iconst_0
+      1990: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      1993: pop
+      1994: getstatic     #391                // Field crystalLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      1997: ldc_w         #394                // String treeLeavesCrystal
+      2000: iconst_1
+      2001: bipush        72
+      2003: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      2006: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      2009: dup
+      2010: getstatic     #391                // Field crystalLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      2013: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      2016: ldc_w         #394                // String treeLeavesCrystal
+      2019: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      2022: astore_1
+      2023: aload_1
+      2024: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      2027: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      2030: getstatic     #396                // Field shnupbups/tinkersaether/config/TAConfig.holidayLeaf:Z
+      2033: ifeq          2102
+      2036: getstatic     #398                // Field holidayLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      2039: new           #371                // class slimeknights/tconstruct/library/materials/FletchingMaterialStats
+      2042: dup
+      2043: ldc           #208                // float 0.9f
+      2045: ldc_w         #399                // float 1.8f
+      2048: invokespecial #375                // Method slimeknights/tconstruct/library/materials/FletchingMaterialStats."<init>":(FF)V
+      2051: invokestatic  #378                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      2054: getstatic     #398                // Field holidayLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      2057: iconst_1
+      2058: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      2061: iconst_0
+      2062: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      2065: pop
+      2066: getstatic     #398                // Field holidayLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      2069: ldc_w         #401                // String treeLeavesHoliday
+      2072: iconst_1
+      2073: bipush        72
+      2075: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      2078: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      2081: dup
+      2082: getstatic     #398                // Field holidayLeaf:Lslimeknights/tconstruct/library/materials/Material;
+      2085: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      2088: ldc_w         #401                // String treeLeavesHoliday
+      2091: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      2094: astore_1
+      2095: aload_1
+      2096: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      2099: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      2102: getstatic     #403                // Field shnupbups/tinkersaether/config/TAConfig.goldenFeather:Z
+      2105: ifeq          2172
+      2108: getstatic     #405                // Field goldenFeather:Lslimeknights/tconstruct/library/materials/Material;
+      2111: new           #371                // class slimeknights/tconstruct/library/materials/FletchingMaterialStats
+      2114: dup
+      2115: fconst_1
+      2116: fconst_2
+      2117: invokespecial #375                // Method slimeknights/tconstruct/library/materials/FletchingMaterialStats."<init>":(FF)V
+      2120: invokestatic  #378                // Method slimeknights/tconstruct/library/TinkerRegistry.addMaterialStats:(Lslimeknights/tconstruct/library/materials/Material;Lslimeknights/tconstruct/library/materials/IMaterialStats;)V
+      2123: getstatic     #405                // Field goldenFeather:Lslimeknights/tconstruct/library/materials/Material;
+      2126: iconst_1
+      2127: invokevirtual #129                // Method slimeknights/tconstruct/library/materials/Material.setCraftable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      2130: iconst_0
+      2131: invokevirtual #132                // Method slimeknights/tconstruct/library/materials/Material.setCastable:(Z)Lslimeknights/tconstruct/library/materials/Material;
+      2134: pop
+      2135: getstatic     #405                // Field goldenFeather:Lslimeknights/tconstruct/library/materials/Material;
+      2138: ldc_w         #407                // String featherGold
+      2141: iconst_1
+      2142: sipush        144
+      2145: invokevirtual #138                // Method slimeknights/tconstruct/library/materials/Material.addItem:(Ljava/lang/String;II)V
+      2148: new           #165                // class slimeknights/tconstruct/library/MaterialIntegration
+      2151: dup
+      2152: getstatic     #405                // Field goldenFeather:Lslimeknights/tconstruct/library/materials/Material;
+      2155: invokespecial #168                // Method slimeknights/tconstruct/library/MaterialIntegration."<init>":(Lslimeknights/tconstruct/library/materials/Material;)V
+      2158: ldc_w         #407                // String featherGold
+      2161: invokevirtual #172                // Method slimeknights/tconstruct/library/MaterialIntegration.setRepresentativeItem:(Ljava/lang/String;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      2164: astore_1
+      2165: aload_1
+      2166: invokestatic  #176                // Method slimeknights/tconstruct/library/TinkerRegistry.integrate:(Lslimeknights/tconstruct/library/MaterialIntegration;)Lslimeknights/tconstruct/library/MaterialIntegration;
+      2169: invokevirtual #178                // Method slimeknights/tconstruct/library/MaterialIntegration.preInit:()V
+      2172: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+      2175: ldc_w         #409                // String Base Module - Materials Registered
+      2178: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      2183: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+      2186: ldc_w         #411                // String Base Module - End PreInit
+      2189: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      2194: return
+
+  public void init();
+    Code:
+         0: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #432                // String Base Module - Begin Init
+         6: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        11: invokestatic  #436                // Method shnupbups/tinkersaether/misc/OreDict.register:()V
+        14: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+        17: ldc_w         #438                // String Base Module - OreDict Registered
+        20: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        25: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+        28: ldc_w         #440                // String Base Module - End Init
+        31: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        36: return
+
+  public void postInit();
+    Code:
+         0: getstatic     #229                // Field shnupbups/tinkersaether/config/TAConfig.gravitite:Z
+         3: ifeq          58
+         6: ldc           #235                // String blockEnchantedGravitite
+         8: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+        11: invokevirtual #445                // Method slimeknights/tconstruct/library/materials/Material.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        14: sipush        144
+        17: invokestatic  #449                // Method slimeknights/tconstruct/library/TinkerRegistry.registerMelting:(Ljava/lang/String;Lnet/minecraftforge/fluids/Fluid;I)V
+        20: new           #451                // class slimeknights/tconstruct/library/smeltery/CastingRecipe
+        23: dup
+        24: ldc           #235                // String blockEnchantedGravitite
+        26: invokestatic  #457                // Method shnupbups/tinkersaether/misc/MiscUtils.stackFromOreDict:(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;
+        29: getstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+        32: invokevirtual #445                // Method slimeknights/tconstruct/library/materials/Material.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        35: sipush        144
+        38: sipush        180
+        41: invokespecial #460                // Method slimeknights/tconstruct/library/smeltery/CastingRecipe."<init>":(Lnet/minecraft/item/ItemStack;Lnet/minecraftforge/fluids/Fluid;II)V
+        44: invokestatic  #464                // Method slimeknights/tconstruct/library/TinkerRegistry.registerBasinCasting:(Lslimeknights/tconstruct/library/smeltery/ICastingRecipe;)V
+        47: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+        50: ldc_w         #466                // String Base Module - Gravitite Stuffs Registered
+        53: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        58: return
+
+  public void disableOreSmelting(slimeknights.tconstruct.library.events.TinkerRegisterEvent$MeltingRegisterEvent);
+    Code:
+         0: aload_1
+         1: invokevirtual #473                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$MeltingRegisterEvent.getRecipe:()Ljava/lang/Object;
+         4: checkcast     #475                // class slimeknights/tconstruct/library/smeltery/MeltingRecipe
+         7: getfield      #479                // Field slimeknights/tconstruct/library/smeltery/MeltingRecipe.input:Lslimeknights/mantle/util/RecipeMatch;
+        10: invokevirtual #485                // Method slimeknights/mantle/util/RecipeMatch.getInputs:()Ljava/util/List;
+        13: ldc_w         #487                // String oreGravitite
+        16: invokestatic  #457                // Method shnupbups/tinkersaether/misc/MiscUtils.stackFromOreDict:(Ljava/lang/String;)Lnet/minecraft/item/ItemStack;
+        19: invokeinterface #493,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+        24: ifeq          42
+        27: aload_1
+        28: getstatic     #496                // Field shnupbups/tinkersaether/config/TAConfig.gravititeOreMelt:Z
+        31: ifne          38
+        34: iconst_1
+        35: goto          39
+        38: iconst_0
+        39: invokevirtual #500                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$MeltingRegisterEvent.setCanceled:(Z)V
+        42: return
+
+  public void registerRecipes(net.minecraftforge.event.RegistryEvent$Register<net.minecraft.item.crafting.IRecipe>);
+    Code:
+         0: aload_1
+         1: invokevirtual #508                // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+         4: astore_2
+         5: getstatic     #511                // Field shnupbups/tinkersaether/config/TAConfig.gravititeForge:Z
+         8: ifeq          17
+        11: aload_2
+        12: ldc           #235                // String blockEnchantedGravitite
+        14: invokestatic  #517                // Method slimeknights/tconstruct/tools/TinkerTools.registerToolForgeBlock:(Lnet/minecraftforge/registries/IForgeRegistry;Ljava/lang/String;)V
+        17: getstatic     #267                // Field shnupbups/tinkersaether/config/TAConfig.valkyrie:Z
+        20: ifeq          36
+        23: getstatic     #522                // Field shnupbups/tinkersaether/config/TAConfig.valkyrieForge:Z
+        26: ifeq          36
+        29: aload_2
+        30: ldc_w         #273                // String blockValkyrie
+        33: invokestatic  #517                // Method slimeknights/tconstruct/tools/TinkerTools.registerToolForgeBlock:(Lnet/minecraftforge/registries/IForgeRegistry;Ljava/lang/String;)V
+        36: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+        39: ldc_w         #524                // String Base Module - Recipes Registered
+        42: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        47: return
+
+  public void registerItems(net.minecraftforge.event.RegistryEvent$Register<net.minecraft.item.Item>);
+    Code:
+         0: aload_1
+         1: invokevirtual #508                // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+         4: astore_2
+         5: getstatic     #267                // Field shnupbups/tinkersaether/config/TAConfig.valkyrie:Z
+         8: ifeq          132
+        11: aload_2
+        12: getstatic     #282                // Field valkyrieIngot:Lshnupbups/tinkersaether/items/TAItem;
+        15: invokeinterface #533,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+        20: aload_2
+        21: getstatic     #289                // Field valkyrieNugget:Lshnupbups/tinkersaether/items/TAItem;
+        24: invokeinterface #533,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+        29: new           #535                // class net/minecraft/item/ItemBlock
+        32: dup
+        33: getstatic     #275                // Field valkyrieBlock:Lshnupbups/tinkersaether/blocks/TABlock;
+        36: invokespecial #538                // Method net/minecraft/item/ItemBlock."<init>":(Lnet/minecraft/block/Block;)V
+        39: getstatic     #275                // Field valkyrieBlock:Lshnupbups/tinkersaether/blocks/TABlock;
+        42: invokevirtual #544                // Method shnupbups/tinkersaether/blocks/TABlock.getRegistryName:()Lnet/minecraft/util/ResourceLocation;
+        45: invokevirtual #548                // Method net/minecraft/item/ItemBlock.setRegistryName:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+        48: checkcast     #550                // class net/minecraft/item/Item
+        51: getstatic     #275                // Field valkyrieBlock:Lshnupbups/tinkersaether/blocks/TABlock;
+        54: invokevirtual #554                // Method shnupbups/tinkersaether/blocks/TABlock.func_149739_a:()Ljava/lang/String;
+        57: invokevirtual #558                // Method net/minecraft/item/Item.func_77655_b:(Ljava/lang/String;)Lnet/minecraft/item/Item;
+        60: astore_3
+        61: aload_2
+        62: aload_3
+        63: invokeinterface #533,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+        68: getstatic     #562                // Field shnupbups/tinkersaether/TinkersAether.proxy:Lshnupbups/tinkersaether/proxy/CommonProxy;
+        71: getstatic     #282                // Field valkyrieIngot:Lshnupbups/tinkersaether/items/TAItem;
+        74: iconst_0
+        75: ldc_w         #564                // String valkyrie_ingot
+        78: invokevirtual #570                // Method shnupbups/tinkersaether/proxy/CommonProxy.registerItemRenderer:(Lnet/minecraft/item/Item;ILjava/lang/String;)V
+        81: getstatic     #562                // Field shnupbups/tinkersaether/TinkersAether.proxy:Lshnupbups/tinkersaether/proxy/CommonProxy;
+        84: getstatic     #289                // Field valkyrieNugget:Lshnupbups/tinkersaether/items/TAItem;
+        87: iconst_0
+        88: ldc_w         #572                // String valkyrie_nugget
+        91: invokevirtual #570                // Method shnupbups/tinkersaether/proxy/CommonProxy.registerItemRenderer:(Lnet/minecraft/item/Item;ILjava/lang/String;)V
+        94: getstatic     #562                // Field shnupbups/tinkersaether/TinkersAether.proxy:Lshnupbups/tinkersaether/proxy/CommonProxy;
+        97: aload_3
+        98: iconst_0
+        99: ldc_w         #574                // String valkyrie_block
+       102: invokevirtual #570                // Method shnupbups/tinkersaether/proxy/CommonProxy.registerItemRenderer:(Lnet/minecraft/item/Item;ILjava/lang/String;)V
+       105: ldc_w         #576                // String ingotValkyrie
+       108: getstatic     #282                // Field valkyrieIngot:Lshnupbups/tinkersaether/items/TAItem;
+       111: invokestatic  #582                // Method net/minecraftforge/oredict/OreDictionary.registerOre:(Ljava/lang/String;Lnet/minecraft/item/Item;)V
+       114: ldc_w         #584                // String nuggetValkyrie
+       117: getstatic     #289                // Field valkyrieNugget:Lshnupbups/tinkersaether/items/TAItem;
+       120: invokestatic  #582                // Method net/minecraftforge/oredict/OreDictionary.registerOre:(Ljava/lang/String;Lnet/minecraft/item/Item;)V
+       123: ldc_w         #273                // String blockValkyrie
+       126: getstatic     #275                // Field valkyrieBlock:Lshnupbups/tinkersaether/blocks/TABlock;
+       129: invokestatic  #587                // Method net/minecraftforge/oredict/OreDictionary.registerOre:(Ljava/lang/String;Lnet/minecraft/block/Block;)V
+       132: getstatic     #299                // Field shnupbups/tinkersaether/config/TAConfig.swet:Z
+       135: ifeq          178
+       138: aload_2
+       139: getstatic     #306                // Field swetCrystal:Lshnupbups/tinkersaether/items/TAItem;
+       142: invokeinterface #533,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+       147: getstatic     #562                // Field shnupbups/tinkersaether/TinkersAether.proxy:Lshnupbups/tinkersaether/proxy/CommonProxy;
+       150: getstatic     #306                // Field swetCrystal:Lshnupbups/tinkersaether/items/TAItem;
+       153: iconst_0
+       154: ldc_w         #589                // String swet_crystal
+       157: invokevirtual #570                // Method shnupbups/tinkersaether/proxy/CommonProxy.registerItemRenderer:(Lnet/minecraft/item/Item;ILjava/lang/String;)V
+       160: ldc_w         #591                // String slimecrystal
+       163: getstatic     #306                // Field swetCrystal:Lshnupbups/tinkersaether/items/TAItem;
+       166: invokestatic  #582                // Method net/minecraftforge/oredict/OreDictionary.registerOre:(Ljava/lang/String;Lnet/minecraft/item/Item;)V
+       169: ldc_w         #304                // String slimecrystalSwet
+       172: getstatic     #306                // Field swetCrystal:Lshnupbups/tinkersaether/items/TAItem;
+       175: invokestatic  #582                // Method net/minecraftforge/oredict/OreDictionary.registerOre:(Ljava/lang/String;Lnet/minecraft/item/Item;)V
+       178: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+       181: ldc_w         #593                // String Base Module - Items Registered
+       184: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       189: return
+
+  public void registerBlocks(net.minecraftforge.event.RegistryEvent$Register<net.minecraft.block.Block>);
+    Code:
+         0: aload_1
+         1: invokevirtual #508                // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+         4: astore_2
+         5: getstatic     #267                // Field shnupbups/tinkersaether/config/TAConfig.valkyrie:Z
+         8: ifeq          39
+        11: getstatic     #275                // Field valkyrieBlock:Lshnupbups/tinkersaether/blocks/TABlock;
+        14: ldc_w         #600                // String pickaxe
+        17: iconst_3
+        18: invokevirtual #604                // Method shnupbups/tinkersaether/blocks/TABlock.setHarvestLevel:(Ljava/lang/String;I)V
+        21: getstatic     #275                // Field valkyrieBlock:Lshnupbups/tinkersaether/blocks/TABlock;
+        24: ldc           #207                // float 4.0f
+        26: invokevirtual #608                // Method shnupbups/tinkersaether/blocks/TABlock.func_149711_c:(F)Lnet/minecraft/block/Block;
+        29: pop
+        30: aload_2
+        31: getstatic     #275                // Field valkyrieBlock:Lshnupbups/tinkersaether/blocks/TABlock;
+        34: invokeinterface #533,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+        39: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+        42: ldc_w         #610                // String Base Module - Blocks Registered
+        45: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        50: return
+
+  public void onRegisterEnchantmentEvent(net.minecraftforge.event.RegistryEvent$Register<com.gildedgames.the_aether.api.enchantments.AetherEnchantment>);
+    Code:
+         0: aload_1
+         1: invokevirtual #508                // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+         4: astore_2
+         5: getstatic     #267                // Field shnupbups/tinkersaether/config/TAConfig.valkyrie:Z
+         8: ifeq          53
+        11: getstatic     #616                // Field shnupbups/tinkersaether/config/TAConfig.valkyrieMedalEnchant:Z
+        14: ifeq          53
+        17: aload_2
+        18: new           #618                // class com/gildedgames/the_aether/api/enchantments/AetherEnchantment
+        21: dup
+        22: new           #620                // class net/minecraft/item/ItemStack
+        25: dup
+        26: getstatic     #625                // Field com/gildedgames/the_aether/items/ItemsAether.victory_medal:Lnet/minecraft/item/Item;
+        29: invokespecial #628                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+        32: new           #620                // class net/minecraft/item/ItemStack
+        35: dup
+        36: getstatic     #289                // Field valkyrieNugget:Lshnupbups/tinkersaether/items/TAItem;
+        39: invokespecial #628                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+        42: sipush        250
+        45: invokespecial #631                // Method com/gildedgames/the_aether/api/enchantments/AetherEnchantment."<init>":(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;I)V
+        48: invokeinterface #533,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+        53: getstatic     #73                 // Field shnupbups/tinkersaether/TinkersAether.logger:Lorg/apache/logging/log4j/Logger;
+        56: ldc_w         #633                // String Base Module - Enchantment Recipes Registered
+        59: invokeinterface #81,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+        64: return
+
+  public void onLootTableLoad(net.minecraftforge.event.LootTableLoadEvent);
+    Code:
+         0: getstatic     #267                // Field shnupbups/tinkersaether/config/TAConfig.valkyrie:Z
+         3: ifeq          202
+         6: getstatic     #640                // Field shnupbups/tinkersaether/config/TAConfig.valkyrieDungeonChest:Z
+         9: ifeq          202
+        12: aload_1
+        13: invokevirtual #645                // Method net/minecraftforge/event/LootTableLoadEvent.getName:()Lnet/minecraft/util/ResourceLocation;
+        16: invokevirtual #650                // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+        19: ldc_w         #652                // String aether_legacy:chests/silver_dungeon_chest
+        22: invokevirtual #657                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        25: ifeq          109
+        28: new           #659                // class net/minecraft/world/storage/loot/LootEntryTable
+        31: dup
+        32: new           #647                // class net/minecraft/util/ResourceLocation
+        35: dup
+        36: ldc_w         #660                // String tinkersaether
+        39: ldc_w         #662                // String inject/silver_dungeon_chest
+        42: invokespecial #665                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        45: bipush        100
+        47: bipush        10
+        49: iconst_0
+        50: anewarray     #667                // class net/minecraft/world/storage/loot/conditions/LootCondition
+        53: ldc_w         #669                // String ta_inject_entry
+        56: invokespecial #672                // Method net/minecraft/world/storage/loot/LootEntryTable."<init>":(Lnet/minecraft/util/ResourceLocation;II[Lnet/minecraft/world/storage/loot/conditions/LootCondition;Ljava/lang/String;)V
+        59: astore_2
+        60: aload_1
+        61: invokevirtual #676                // Method net/minecraftforge/event/LootTableLoadEvent.getTable:()Lnet/minecraft/world/storage/loot/LootTable;
+        64: new           #678                // class net/minecraft/world/storage/loot/LootPool
+        67: dup
+        68: iconst_1
+        69: anewarray     #680                // class net/minecraft/world/storage/loot/LootEntry
+        72: dup
+        73: iconst_0
+        74: aload_2
+        75: aastore
+        76: iconst_0
+        77: anewarray     #667                // class net/minecraft/world/storage/loot/conditions/LootCondition
+        80: new           #682                // class net/minecraft/world/storage/loot/RandomValueRange
+        83: dup
+        84: fconst_1
+        85: invokespecial #685                // Method net/minecraft/world/storage/loot/RandomValueRange."<init>":(F)V
+        88: new           #682                // class net/minecraft/world/storage/loot/RandomValueRange
+        91: dup
+        92: fconst_0
+        93: fconst_1
+        94: invokespecial #686                // Method net/minecraft/world/storage/loot/RandomValueRange."<init>":(FF)V
+        97: ldc_w         #688                // String ta_inject_pool
+       100: invokespecial #691                // Method net/minecraft/world/storage/loot/LootPool."<init>":([Lnet/minecraft/world/storage/loot/LootEntry;[Lnet/minecraft/world/storage/loot/conditions/LootCondition;Lnet/minecraft/world/storage/loot/RandomValueRange;Lnet/minecraft/world/storage/loot/RandomValueRange;Ljava/lang/String;)V
+       103: invokevirtual #697                // Method net/minecraft/world/storage/loot/LootTable.addPool:(Lnet/minecraft/world/storage/loot/LootPool;)V
+       106: goto          202
+       109: aload_1
+       110: invokevirtual #645                // Method net/minecraftforge/event/LootTableLoadEvent.getName:()Lnet/minecraft/util/ResourceLocation;
+       113: invokevirtual #650                // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+       116: ldc_w         #699                // String aether_legacy:chests/silver_dungeon_reward
+       119: invokevirtual #657                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       122: ifeq          202
+       125: new           #659                // class net/minecraft/world/storage/loot/LootEntryTable
+       128: dup
+       129: new           #647                // class net/minecraft/util/ResourceLocation
+       132: dup
+       133: ldc_w         #660                // String tinkersaether
+       136: ldc_w         #701                // String inject/silver_dungeon_reward
+       139: invokespecial #665                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       142: bipush        100
+       144: iconst_0
+       145: iconst_0
+       146: anewarray     #667                // class net/minecraft/world/storage/loot/conditions/LootCondition
+       149: ldc_w         #669                // String ta_inject_entry
+       152: invokespecial #672                // Method net/minecraft/world/storage/loot/LootEntryTable."<init>":(Lnet/minecraft/util/ResourceLocation;II[Lnet/minecraft/world/storage/loot/conditions/LootCondition;Ljava/lang/String;)V
+       155: astore_2
+       156: aload_1
+       157: invokevirtual #676                // Method net/minecraftforge/event/LootTableLoadEvent.getTable:()Lnet/minecraft/world/storage/loot/LootTable;
+       160: new           #678                // class net/minecraft/world/storage/loot/LootPool
+       163: dup
+       164: iconst_1
+       165: anewarray     #680                // class net/minecraft/world/storage/loot/LootEntry
+       168: dup
+       169: iconst_0
+       170: aload_2
+       171: aastore
+       172: iconst_0
+       173: anewarray     #667                // class net/minecraft/world/storage/loot/conditions/LootCondition
+       176: new           #682                // class net/minecraft/world/storage/loot/RandomValueRange
+       179: dup
+       180: fconst_1
+       181: invokespecial #685                // Method net/minecraft/world/storage/loot/RandomValueRange."<init>":(F)V
+       184: new           #682                // class net/minecraft/world/storage/loot/RandomValueRange
+       187: dup
+       188: fconst_0
+       189: fconst_1
+       190: invokespecial #686                // Method net/minecraft/world/storage/loot/RandomValueRange."<init>":(FF)V
+       193: ldc_w         #688                // String ta_inject_pool
+       196: invokespecial #691                // Method net/minecraft/world/storage/loot/LootPool."<init>":([Lnet/minecraft/world/storage/loot/LootEntry;[Lnet/minecraft/world/storage/loot/conditions/LootCondition;Lnet/minecraft/world/storage/loot/RandomValueRange;Lnet/minecraft/world/storage/loot/RandomValueRange;Ljava/lang/String;)V
+       199: invokevirtual #697                // Method net/minecraft/world/storage/loot/LootTable.addPool:(Lnet/minecraft/world/storage/loot/LootPool;)V
+       202: return
+
+  static {};
+    Code:
+         0: new           #2                  // class shnupbups/tinkersaether/modules/ModuleBase
+         3: dup
+         4: invokespecial #706                // Method "<init>":()V
+         7: putstatic     #708                // Field base:Lshnupbups/tinkersaether/modules/ModuleBase;
+        10: ldc_w         #709                // String skyroot
+        13: ldc_w         #710                // int 7103294
+        16: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+        19: putstatic     #88                 // Field skyroot:Lslimeknights/tconstruct/library/materials/Material;
+        22: ldc           #190                // String holystone
+        24: ldc_w         #717                // int 11053736
+        27: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+        30: putstatic     #182                // Field holystone:Lslimeknights/tconstruct/library/materials/Material;
+        33: ldc_w         #719                // String golden_amber
+        36: ldc_w         #720                // int 16770076
+        39: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+        42: putstatic     #260                // Field goldenAmber:Lslimeknights/tconstruct/library/materials/Material;
+        45: ldc_w         #721                // String zanite
+        48: ldc_w         #722                // int 6689245
+        51: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+        54: putstatic     #206                // Field zanite:Lslimeknights/tconstruct/library/materials/Material;
+        57: ldc_w         #723                // String gravitite
+        60: ldc_w         #724                // int 13391274
+        63: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+        66: putstatic     #231                // Field gravitite:Lslimeknights/tconstruct/library/materials/Material;
+        69: ldc_w         #725                // String valkyrie
+        72: ldc_w         #726                // int 15658717
+        75: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+        78: putstatic     #269                // Field valkyrie:Lslimeknights/tconstruct/library/materials/Material;
+        81: ldc_w         #727                // String swet
+        84: ldc_w         #728                // int 2729689
+        87: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+        90: putstatic     #301                // Field swet:Lslimeknights/tconstruct/library/materials/Material;
+        93: ldc_w         #730                // String candy_cane
+        96: ldc_w         #731                // int 16724787
+        99: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       102: putstatic     #316                // Field candyCane:Lslimeknights/tconstruct/library/materials/Material;
+       105: ldc_w         #733                // String aercloud_blue
+       108: ldc_w         #734                // int 10072770
+       111: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       114: putstatic     #344                // Field aercloudBlue:Lslimeknights/tconstruct/library/materials/Material;
+       117: ldc_w         #736                // String aercloud_cold
+       120: ldc_w         #737                // int 11184810
+       123: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       126: putstatic     #332                // Field aercloudCold:Lslimeknights/tconstruct/library/materials/Material;
+       129: ldc_w         #739                // String aercloud_gold
+       132: ldc_w         #740                // int 16773537
+       135: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       138: putstatic     #349                // Field aercloudGold:Lslimeknights/tconstruct/library/materials/Material;
+       141: ldc_w         #359                // String icestone
+       144: ldc_w         #741                // int 10066335
+       147: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       150: putstatic     #356                // Field icestone:Lslimeknights/tconstruct/library/materials/Material;
+       153: ldc_w         #743                // String skyroot_leaf
+       156: ldc_w         #744                // int 12582751
+       159: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       162: putstatic     #369                // Field skyrootLeaf:Lslimeknights/tconstruct/library/materials/Material;
+       165: ldc_w         #746                // String golden_oak_leaf
+       168: ldc_w         #747                // int 15398991
+       171: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       174: putstatic     #384                // Field goldenOakLeaf:Lslimeknights/tconstruct/library/materials/Material;
+       177: ldc_w         #749                // String crystal_leaf
+       180: ldc_w         #750                // int 2730713
+       183: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       186: putstatic     #391                // Field crystalLeaf:Lslimeknights/tconstruct/library/materials/Material;
+       189: ldc_w         #752                // String holiday_leaf
+       192: ldc_w         #753                // int 13082859
+       195: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       198: putstatic     #398                // Field holidayLeaf:Lslimeknights/tconstruct/library/materials/Material;
+       201: ldc_w         #755                // String golden_feather
+       204: ldc_w         #756                // int 16773724
+       207: invokestatic  #716                // Method shnupbups/tinkersaether/Materials.mat:(Ljava/lang/String;I)Lslimeknights/tconstruct/library/materials/Material;
+       210: putstatic     #405                // Field goldenFeather:Lslimeknights/tconstruct/library/materials/Material;
+       213: new           #758                // class shnupbups/tinkersaether/items/TAItem
+       216: dup
+       217: ldc_w         #564                // String valkyrie_ingot
+       220: invokespecial #760                // Method shnupbups/tinkersaether/items/TAItem."<init>":(Ljava/lang/String;)V
+       223: invokevirtual #764                // Method shnupbups/tinkersaether/items/TAItem.setBeaconPayment:()Lshnupbups/tinkersaether/items/TAItem;
+       226: putstatic     #282                // Field valkyrieIngot:Lshnupbups/tinkersaether/items/TAItem;
+       229: new           #758                // class shnupbups/tinkersaether/items/TAItem
+       232: dup
+       233: ldc_w         #572                // String valkyrie_nugget
+       236: invokespecial #760                // Method shnupbups/tinkersaether/items/TAItem."<init>":(Ljava/lang/String;)V
+       239: putstatic     #289                // Field valkyrieNugget:Lshnupbups/tinkersaether/items/TAItem;
+       242: new           #540                // class shnupbups/tinkersaether/blocks/TABlock
+       245: dup
+       246: ldc_w         #574                // String valkyrie_block
+       249: getstatic     #770                // Field net/minecraft/block/material/Material.field_151573_f:Lnet/minecraft/block/material/Material;
+       252: invokespecial #773                // Method shnupbups/tinkersaether/blocks/TABlock."<init>":(Ljava/lang/String;Lnet/minecraft/block/material/Material;)V
+       255: invokevirtual #777                // Method shnupbups/tinkersaether/blocks/TABlock.setBeaconBase:()Lshnupbups/tinkersaether/blocks/TABlock;
+       258: putstatic     #275                // Field valkyrieBlock:Lshnupbups/tinkersaether/blocks/TABlock;
+       261: new           #758                // class shnupbups/tinkersaether/items/TAItem
+       264: dup
+       265: ldc_w         #589                // String swet_crystal
+       268: invokespecial #760                // Method shnupbups/tinkersaether/items/TAItem."<init>":(Ljava/lang/String;)V
+       271: putstatic     #306                // Field swetCrystal:Lshnupbups/tinkersaether/items/TAItem;
+       274: return
+}

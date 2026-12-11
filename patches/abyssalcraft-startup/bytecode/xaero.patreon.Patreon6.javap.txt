@@ -1,0 +1,345 @@
+Compiled from "Patreon6.java"
+public class xaero.patreon.Patreon6 {
+  public static void checkPatreon();
+    descriptor: ()V
+    Code:
+         0: getstatic     #50                 // Field patrons:Ljava/util/HashMap;
+         3: dup
+         4: astore_0
+         5: monitorenter
+         6: getstatic     #52                 // Field loaded:Z
+         9: ifeq          15
+        12: aload_0
+        13: monitorexit
+        14: return
+        15: invokestatic  #55                 // Method loadSettings:()V
+        18: new           #57                 // class java/lang/StringBuilder
+        21: dup
+        22: invokespecial #58                 // Method java/lang/StringBuilder."<init>":()V
+        25: ldc           #60                 // String http://data.chocolateminecraft.com/Versions_
+        27: invokevirtual #64                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        30: getstatic     #66                 // Field KEY_VERSION:I
+        33: invokevirtual #69                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+        36: ldc           #71                 // String /Patreon.txt
+        38: invokevirtual #64                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        41: invokevirtual #75                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        44: astore_1
+        45: aload_1
+        46: ldc           #77                 // String
+        48: ldc           #79                 // String %20
+        50: invokevirtual #85                 // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        53: astore_1
+        54: new           #87                 // class java/net/URL
+        57: dup
+        58: aload_1
+        59: invokespecial #90                 // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        62: astore_2
+        63: aload_2
+        64: invokevirtual #94                 // Method java/net/URL.openConnection:()Ljava/net/URLConnection;
+        67: astore        4
+        69: aload         4
+        71: sipush        900
+        74: invokevirtual #100                // Method java/net/URLConnection.setReadTimeout:(I)V
+        77: aload         4
+        79: sipush        900
+        82: invokevirtual #103                // Method java/net/URLConnection.setConnectTimeout:(I)V
+        85: aload         4
+        87: invokevirtual #107                // Method java/net/URLConnection.getContentLengthLong:()J
+        90: ldc2_w        #108                // long 524288l
+        93: lcmp
+        94: ifle          107
+        97: new           #111                // class java/io/IOException
+       100: dup
+       101: ldc           #113                // String Input too long to trust!
+       103: invokespecial #114                // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+       106: athrow
+       107: new           #116                // class java/io/BufferedReader
+       110: dup
+       111: new           #118                // class java/io/InputStreamReader
+       114: dup
+       115: new           #120                // class xaero/patreon/decrypt/DecryptInputStream
+       118: dup
+       119: aload         4
+       121: invokevirtual #124                // Method java/net/URLConnection.getInputStream:()Ljava/io/InputStream;
+       124: getstatic     #126                // Field cipher:Ljavax/crypto/Cipher;
+       127: invokespecial #129                // Method xaero/patreon/decrypt/DecryptInputStream."<init>":(Ljava/io/InputStream;Ljavax/crypto/Cipher;)V
+       130: invokespecial #132                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+       133: invokespecial #135                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+       136: astore_3
+       137: iconst_m1
+       138: istore        6
+       140: aload_3
+       141: invokevirtual #138                // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+       144: dup
+       145: astore        5
+       147: ifnull        274
+       150: aload         5
+       152: ldc           #140                // String LAYOUTS
+       154: invokevirtual #144                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       157: ifne          274
+       160: aload         5
+       162: ldc           #146                // String PATREON
+       164: invokevirtual #150                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       167: ifeq          204
+       170: aload         5
+       172: bipush        7
+       174: invokevirtual #154                // Method java/lang/String.substring:(I)Ljava/lang/String;
+       177: invokestatic  #160                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+       180: istore        6
+       182: getstatic     #50                 // Field patrons:Ljava/util/HashMap;
+       185: iload         6
+       187: invokestatic  #164                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       190: new           #166                // class java/util/ArrayList
+       193: dup
+       194: invokespecial #167                // Method java/util/ArrayList."<init>":()V
+       197: invokevirtual #173                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       200: pop
+       201: goto          140
+       204: iload         6
+       206: iconst_m1
+       207: if_icmpne     213
+       210: goto          140
+       213: aload         5
+       215: ldc           #175                // String \\t
+       217: invokevirtual #179                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+       220: astore        7
+       222: getstatic     #50                 // Field patrons:Ljava/util/HashMap;
+       225: iload         6
+       227: invokestatic  #164                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       230: invokevirtual #183                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       233: checkcast     #166                // class java/util/ArrayList
+       236: aload         7
+       238: iconst_0
+       239: aaload
+       240: invokevirtual #186                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+       243: pop
+       244: aload         7
+       246: iconst_0
+       247: aaload
+       248: invokestatic  #192                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       251: invokevirtual #196                // Method net/minecraft/client/Minecraft.func_110432_I:()Lnet/minecraft/util/Session;
+       254: invokevirtual #202                // Method net/minecraft/util/Session.func_148256_e:()Lcom/mojang/authlib/GameProfile;
+       257: invokevirtual #207                // Method com/mojang/authlib/GameProfile.getName:()Ljava/lang/String;
+       260: invokevirtual #210                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+       263: ifeq          271
+       266: iload         6
+       268: putstatic     #212                // Field patronPledge:I
+       271: goto          140
+       274: aload_3
+       275: invokevirtual #138                // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+       278: putstatic     #214                // Field updateLocation:Ljava/lang/String;
+       281: aload_3
+       282: invokevirtual #138                // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+       285: dup
+       286: astore        5
+       288: ifnull        337
+       291: aload         5
+       293: ldc           #175                // String \\t
+       295: invokevirtual #179                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+       298: astore        7
+       300: getstatic     #216                // Field mods:Ljava/util/HashMap;
+       303: aload         7
+       305: iconst_0
+       306: aaload
+       307: new           #218                // class xaero/patreon/PatreonMod4
+       310: dup
+       311: aload         7
+       313: iconst_0
+       314: aaload
+       315: aload         7
+       317: iconst_1
+       318: aaload
+       319: aload         7
+       321: iconst_2
+       322: aaload
+       323: aload         7
+       325: iconst_3
+       326: aaload
+       327: invokespecial #221                // Method xaero/patreon/PatreonMod4."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+       330: invokevirtual #173                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       333: pop
+       334: goto          281
+       337: aload_3
+       338: invokevirtual #224                // Method java/io/BufferedReader.close:()V
+       341: iconst_1
+       342: putstatic     #52                 // Field loaded:Z
+       345: goto          381
+       348: astore_3
+       349: aload_3
+       350: invokevirtual #227                // Method java/lang/Throwable.printStackTrace:()V
+       353: getstatic     #50                 // Field patrons:Ljava/util/HashMap;
+       356: invokevirtual #230                // Method java/util/HashMap.clear:()V
+       359: getstatic     #216                // Field mods:Ljava/util/HashMap;
+       362: invokevirtual #230                // Method java/util/HashMap.clear:()V
+       365: iconst_1
+       366: putstatic     #52                 // Field loaded:Z
+       369: goto          381
+       372: astore        8
+       374: iconst_1
+       375: putstatic     #52                 // Field loaded:Z
+       378: aload         8
+       380: athrow
+       381: aload_0
+       382: monitorexit
+       383: goto          393
+       386: astore        9
+       388: aload_0
+       389: monitorexit
+       390: aload         9
+       392: athrow
+       393: return
+      Exception table:
+         from    to  target type
+            54   341   348   Class java/lang/Throwable
+            54   341   372   any
+           348   365   372   any
+           372   374   372   any
+             6    14   386   any
+            15   383   386   any
+           386   390   386   any
+
+  public static void loadSettings();
+    descriptor: ()V
+    Code:
+         0: getstatic     #281                // Field optionsFile:Ljava/io/File;
+         3: invokevirtual #308                // Method java/io/File.exists:()Z
+         6: ifne          13
+         9: invokestatic  #310                // Method saveSettings:()V
+        12: return
+        13: new           #116                // class java/io/BufferedReader
+        16: dup
+        17: new           #312                // class java/io/FileReader
+        20: dup
+        21: getstatic     #281                // Field optionsFile:Ljava/io/File;
+        24: invokespecial #313                // Method java/io/FileReader."<init>":(Ljava/io/File;)V
+        27: invokespecial #135                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        30: astore_0
+        31: aload_0
+        32: invokevirtual #138                // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        35: dup
+        36: astore_1
+        37: ifnull        75
+        40: aload_1
+        41: ldc_w         #315                // String :
+        44: invokevirtual #179                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        47: astore_2
+        48: aload_2
+        49: iconst_0
+        50: aaload
+        51: ldc_w         #316                // String showCapes
+        54: invokevirtual #210                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+        57: ifeq          72
+        60: aload_2
+        61: iconst_1
+        62: aaload
+        63: ldc_w         #318                // String true
+        66: invokevirtual #144                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        69: putstatic     #291                // Field showCapes:Z
+        72: goto          31
+        75: aload_0
+        76: invokevirtual #224                // Method java/io/BufferedReader.close:()V
+        79: goto          87
+        82: astore_0
+        83: aload_0
+        84: invokevirtual #299                // Method java/io/IOException.printStackTrace:()V
+        87: return
+      Exception table:
+         from    to  target type
+             0    12    82   Class java/io/IOException
+            13    79    82   Class java/io/IOException
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #169                // class java/util/HashMap
+         3: dup
+         4: invokespecial #380                // Method java/util/HashMap."<init>":()V
+         7: putstatic     #50                 // Field patrons:Ljava/util/HashMap;
+        10: iconst_0
+        11: putstatic     #52                 // Field loaded:Z
+        14: iconst_1
+        15: putstatic     #291                // Field showCapes:Z
+        18: iconst_m1
+        19: putstatic     #212                // Field patronPledge:I
+        22: new           #169                // class java/util/HashMap
+        25: dup
+        26: invokespecial #380                // Method java/util/HashMap."<init>":()V
+        29: putstatic     #216                // Field mods:Ljava/util/HashMap;
+        32: new           #166                // class java/util/ArrayList
+        35: dup
+        36: invokespecial #167                // Method java/util/ArrayList."<init>":()V
+        39: putstatic     #370                // Field outdatedMods:Ljava/util/ArrayList;
+        42: aconst_null
+        43: putstatic     #126                // Field cipher:Ljavax/crypto/Cipher;
+        46: iconst_2
+        47: putstatic     #66                 // Field KEY_VERSION:I
+        50: ldc_w         #382                // String MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqg2aSbG53XaP+1b8kcP2x3hukI5WRWI6W+SzrLCIpAErFZGzzhkPuIPEwAie1hK0i6gBuGE4H47pF7dfaL8w53NzxSqVLzRbgzIcCf0VIhW4PfAmyBFsTQcrGJZESSWCxyj6aG5ERSqEualXycum6/v2d9Ux5tXTElnJDttEr/cBB37dJBisjJjlzQeVtnS7VMD2/WVGSVsI5MRzEZT4WEW6b81DaJT9Hoy0nJIEIYEAxPYRNwOhEJahfFiOXcx0YWYGqeuuyKpBeKkkGc7VnTaQNaZtoUJPo7a2Dp/XRhJ/vCzixbymMnaPT+OVlnGGfXxM5z9nb8pp9hQfoGidsQIDAQAB
+        53: putstatic     #384                // Field publicKeyString:Ljava/lang/String;
+        56: ldc_w         #386                // String RSA
+        59: invokestatic  #392                // Method javax/crypto/Cipher.getInstance:(Ljava/lang/String;)Ljavax/crypto/Cipher;
+        62: putstatic     #126                // Field cipher:Ljavax/crypto/Cipher;
+        65: ldc_w         #386                // String RSA
+        68: invokestatic  #397                // Method java/security/KeyFactory.getInstance:(Ljava/lang/String;)Ljava/security/KeyFactory;
+        71: astore_0
+        72: invokestatic  #401                // Method java/util/Base64.getDecoder:()Ljava/util/Base64$Decoder;
+        75: getstatic     #384                // Field publicKeyString:Ljava/lang/String;
+        78: invokevirtual #405                // Method java/lang/String.getBytes:()[B
+        81: invokevirtual #409                // Method java/util/Base64$Decoder.decode:([B)[B
+        84: astore_1
+        85: new           #411                // class java/security/spec/X509EncodedKeySpec
+        88: dup
+        89: aload_1
+        90: invokespecial #414                // Method java/security/spec/X509EncodedKeySpec."<init>":([B)V
+        93: astore_2
+        94: aload_0
+        95: aload_2
+        96: invokevirtual #418                // Method java/security/KeyFactory.generatePublic:(Ljava/security/spec/KeySpec;)Ljava/security/PublicKey;
+        99: astore_3
+       100: getstatic     #126                // Field cipher:Ljavax/crypto/Cipher;
+       103: iconst_2
+       104: aload_3
+       105: invokevirtual #422                // Method javax/crypto/Cipher.init:(ILjava/security/Key;)V
+       108: goto          120
+       111: astore_0
+       112: aconst_null
+       113: putstatic     #126                // Field cipher:Ljavax/crypto/Cipher;
+       116: aload_0
+       117: invokevirtual #423                // Method java/lang/Exception.printStackTrace:()V
+       120: new           #304                // class java/io/File
+       123: dup
+       124: ldc_w         #425                // String ./config/xaeropatreon.txt
+       127: invokespecial #426                // Method java/io/File."<init>":(Ljava/lang/String;)V
+       130: putstatic     #281                // Field optionsFile:Ljava/io/File;
+       133: aconst_null
+       134: putstatic     #324                // Field rendersCapes:Ljava/lang/String;
+       137: new           #335                // class net/minecraft/util/ResourceLocation
+       140: dup
+       141: ldc_w         #428                // String xaeropatreon
+       144: ldc_w         #430                // String capes/cape1.png
+       147: invokespecial #433                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       150: putstatic     #333                // Field cape1:Lnet/minecraft/util/ResourceLocation;
+       153: new           #335                // class net/minecraft/util/ResourceLocation
+       156: dup
+       157: ldc_w         #428                // String xaeropatreon
+       160: ldc_w         #435                // String capes/cape2.png
+       163: invokespecial #433                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       166: putstatic     #337                // Field cape2:Lnet/minecraft/util/ResourceLocation;
+       169: new           #335                // class net/minecraft/util/ResourceLocation
+       172: dup
+       173: ldc_w         #428                // String xaeropatreon
+       176: ldc_w         #437                // String capes/cape3.png
+       179: invokespecial #433                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       182: putstatic     #339                // Field cape3:Lnet/minecraft/util/ResourceLocation;
+       185: new           #335                // class net/minecraft/util/ResourceLocation
+       188: dup
+       189: ldc_w         #428                // String xaeropatreon
+       192: ldc_w         #439                // String capes/cape4.png
+       195: invokespecial #433                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       198: putstatic     #341                // Field cape4:Lnet/minecraft/util/ResourceLocation;
+       201: iconst_0
+       202: putstatic     #322                // Field pauseCapes:Z
+       205: return
+      Exception table:
+         from    to  target type
+            56   108   111   Class java/lang/Exception
+}

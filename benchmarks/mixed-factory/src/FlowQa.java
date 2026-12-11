@@ -33,6 +33,8 @@ public final class FlowQa {
     private static final String SUITE=System.getenv("GC112_MACHINE_SUITE");
     private static final String VISIBLE_GATE=System.getenv("GC112_QA_VISIBLE_GATE");
     private static final String WORLD_GATE=System.getenv("GC112_QA_WORLD_GATE");
+    private static final boolean GAMEPLAY_MEMORY="1".equals(System.getenv("GC112_QA_GAMEPLAY_MEMORY"));
+    private static boolean workloadFinished;
     private static MachineSuite machines;
     private static final Map<String,ArrayList<Long>> frames=new LinkedHashMap<>(), ticks=new LinkedHashMap<>();
     private static volatile boolean ready, finished;
@@ -114,6 +116,8 @@ public final class FlowQa {
                 mc.func_71371_a(SAVE,SAVE,settings);
             }
             if(!opened || mc.field_71441_e==null || mc.field_71439_g==null) return;
+            MemoryTelemetry.sample(mc,stage);
+            if(GAMEPLAY_MEMORY) GameplayMemory.clientTick(mc);
             TransportStructures.clientTick(mc.field_71439_g);
             PortalStructures.clientTick(mc.field_71439_g);
             VanillaEndCoverage.clientTick(mc.field_71439_g);
@@ -157,12 +161,18 @@ public final class FlowQa {
     @SubscribeEvent public static void server(TickEvent.ServerTickEvent event) {
         if(!ENABLED || !ready || finished) return;
         if(event.phase==TickEvent.Phase.START){tickStart=System.nanoTime();return;}
+        if(tickStart!=0)sample(ticks,stage,System.nanoTime()-tickStart);
         try {
             MinecraftServer server=FMLCommonHandler.instance().getMinecraftServerInstance();
             WorldServer world=server.func_71218_a(0);
             if(server.func_184103_al().func_181057_v().isEmpty()) return;
             EntityPlayerMP player=server.func_184103_al().func_181057_v().get(0);
             if (WORLD_GATE != null && !WORLD_GATE.trim().isEmpty() && !new File(WORLD_GATE).isFile()) return;
+            if(workloadFinished) {
+                if(!stage.equals(GameplayMemory.phase())) phase(GameplayMemory.phase());
+                if(GameplayMemory.update(server,player)) finished=true;
+                return;
+            }
             if (SUITE != null && !"mixed".equals(SUITE)) {
                 if (machines == null) {
                     String registryCases = System.getenv("GC112_QA_REGISTRY_CASES");
@@ -216,10 +226,9 @@ public final class FlowQa {
                     catalog.put(LogisticsCoverage.GROUP, LogisticsCoverage::run);
                     machines = new MachineSuite(SUITE, catalog);
                 }
-                if (machines.update(world, player)) {log("SUITES_FINISHED");finished=true;}
+                if (machines.update(world, player)) {log("SUITES_FINISHED");if(GAMEPLAY_MEMORY)workloadFinished=true;else finished=true;}
                 return;
             }
-            if(tickStart!=0)sample(ticks,stage,System.nanoTime()-tickStart);
             age++;
             switch(stage) {
                 case "arrival":
@@ -238,7 +247,7 @@ public final class FlowQa {
                     if(work==600)phase("plantWalk");
                     if(work==1200){camera(player,-122.5,184,309.5,0);phase("plantBlocked");}
                     if(work==1440)phase("plantRecovery");
-                    if(work==1800){FactoryScenario.finish(world);log("PASS");finished=true;}
+                    if(work==1800){FactoryScenario.finish(world);log("PASS");if(GAMEPLAY_MEMORY)workloadFinished=true;else finished=true;}
             }
         } catch(Throwable e){fail(e);}
     }

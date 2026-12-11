@@ -1,0 +1,496 @@
+Compiled from "RandomPatches.java"
+public final class com.therandomlabs.randompatches.RandomPatches {
+  public static final java.lang.String MOD_ID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String VERSION;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MINECRAFT_VERSIONS;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String CERTIFICATE_FINGERPRINT;
+    descriptor: Ljava/lang/String;
+
+  public static final int SORTING_INDEX;
+    descriptor: I
+
+  public static final boolean IS_DEOBFUSCATED;
+    descriptor: Z
+
+  public static final java.lang.String DEFAULT_WINDOW_TITLE;
+    descriptor: Ljava/lang/String;
+
+  public static final boolean BIGGER_PACKETS_PLEASE_INSTALLED;
+    descriptor: Z
+
+  public static final boolean EIGENCRAFT_INSTALLED;
+    descriptor: Z
+
+  public static final boolean ICE_AND_FIRE_INSTALLED;
+    descriptor: Z
+
+  public static final boolean LITELOADER_INSTALLED;
+    descriptor: Z
+
+  public static final boolean LITTLETILES_INSTALLED;
+    descriptor: Z
+
+  public static final boolean PARTICLE_FIXES_INSTALLED;
+    descriptor: Z
+
+  public static final boolean REBIND_INSTALLED;
+    descriptor: Z
+
+  public static final boolean REPLAY_MOD_INSTALLED;
+    descriptor: Z
+
+  public static final boolean REBIND_NARRATOR_INSTALLED;
+    descriptor: Z
+
+  public static final boolean SPONGEFORGE_INSTALLED;
+    descriptor: Z
+
+  public static final boolean UNRIDE_KEYBIND_INSTALLED;
+    descriptor: Z
+
+  public static final boolean VANILLAFIX_INSTALLED;
+    descriptor: Z
+
+  public static final org.apache.logging.log4j.Logger LOGGER;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public com.therandomlabs.randompatches.RandomPatches();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #85                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: getstatic     #95                 // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.IS_CLIENT:Z
+         3: ifeq          39
+         6: getstatic     #98                 // Field com/therandomlabs/randompatches/config/RPConfig$Client.rpreloadclient:Z
+         9: ifeq          39
+        12: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+        15: bipush        8
+        17: if_icmple     39
+        20: getstatic     #107                // Field net/minecraftforge/client/ClientCommandHandler.instance:Lnet/minecraftforge/client/ClientCommandHandler;
+        23: ldc           #108                // String rpreloadclient
+        25: ldc           #14                 // class com/therandomlabs/randompatches/config/RPConfig
+        27: invokedynamic #125,  0            // InvokeDynamic #0:reload:()Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ConfigReloader;
+        32: invokestatic  #129                // Method com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload.client:(Ljava/lang/String;Ljava/lang/Class;Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ConfigReloader;)Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload;
+        35: invokevirtual #133                // Method net/minecraftforge/client/ClientCommandHandler.func_71560_a:(Lnet/minecraft/command/ICommand;)Lnet/minecraft/command/ICommand;
+        38: pop
+        39: invokestatic  #137                // Method com/therandomlabs/randompatches/config/RPConfig$Misc.areEndPortalTweaksEnabled:()Z
+        42: ifeq          75
+        45: new           #139                // class com/therandomlabs/randompatches/client/RPTileEntityEndPortalRenderer
+        48: dup
+        49: invokespecial #140                // Method com/therandomlabs/randompatches/client/RPTileEntityEndPortalRenderer."<init>":()V
+        52: astore_2
+        53: aload_2
+        54: getstatic     #146                // Field net/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher.field_147556_a:Lnet/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher;
+        57: invokevirtual #150                // Method com/therandomlabs/randompatches/client/RPTileEntityEndPortalRenderer.func_147497_a:(Lnet/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher;)V
+        60: getstatic     #146                // Field net/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher.field_147556_a:Lnet/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher;
+        63: getfield      #154                // Field net/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher.field_147559_m:Ljava/util/Map;
+        66: ldc           #156                // class net/minecraft/tileentity/TileEntityEndPortal
+        68: aload_2
+        69: invokeinterface #162,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        74: pop
+        75: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: invokestatic  #173                // Method com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/ConfigManager.registerEventHandler:()V
+         3: invokestatic  #176                // Method com/therandomlabs/randompatches/config/RPConfig$Client.isDismountKeybindEnabled:()Z
+         6: ifeq          12
+         9: invokestatic  #179                // Method com/therandomlabs/randompatches/hook/client/dismount/EntityPlayerSPHook$DismountKeybind.register:()V
+        12: invokestatic  #182                // Method com/therandomlabs/randompatches/config/RPConfig$Client.isNarratorKeybindEnabled:()Z
+        15: ifeq          21
+        18: invokestatic  #183                // Method com/therandomlabs/randompatches/hook/client/MinecraftHook$ToggleNarratorKeybind.register:()V
+        21: return
+
+  public void serverStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: getstatic     #189                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.rpreload:Z
+         3: ifeq          34
+         6: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+         9: bipush        8
+        11: if_icmple     34
+        14: aload_1
+        15: ldc           #190                // String rpreload
+        17: ldc           #108                // String rpreloadclient
+        19: ldc           #14                 // class com/therandomlabs/randompatches/config/RPConfig
+        21: ldc           #192                // String RandomPatches configuration reloaded!
+        23: invokedynamic #197,  0            // InvokeDynamic #1:reload:()Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ConfigReloader;
+        28: invokestatic  #201                // Method com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload.server:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/String;Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ConfigReloader;)Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload;
+        31: invokevirtual #207                // Method net/minecraftforge/fml/common/event/FMLServerStartingEvent.registerServerCommand:(Lnet/minecraft/command/ICommand;)V
+        34: return
+
+  public static void containerInit();
+    descriptor: ()V
+    Code:
+         0: ldc           #2                  // class com/therandomlabs/randompatches/RandomPatches
+         2: ldc           #61                 // String 20d08fb3fe9c268a63a75d337fb507464c8aaccd
+         4: invokestatic  #215                // Method com/therandomlabs/randompatches/util/RPUtils.hasFingerprint:(Ljava/lang/Class;Ljava/lang/String;)Z
+         7: ifne          39
+        10: getstatic     #217                // Field IS_DEOBFUSCATED:Z
+        13: ifeq          29
+        16: getstatic     #219                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+        19: ldc           #221                // String Invalid fingerprint detected!
+        21: invokeinterface #227,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+        26: goto          39
+        29: getstatic     #219                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+        32: ldc           #221                // String Invalid fingerprint detected!
+        34: invokeinterface #230,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+        39: return
+
+  public static void registerPatches();
+    descriptor: ()V
+    Code:
+         0: getstatic     #234                // Field com/therandomlabs/randompatches/config/RPConfig$Boats.patchEntityBoat:Z
+         3: ifeq          26
+         6: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+         9: bipush        8
+        11: if_icmple     26
+        14: ldc           #236                // String net.minecraft.entity.item.EntityBoat
+        16: new           #238                // class com/therandomlabs/randompatches/patch/EntityBoatPatch
+        19: dup
+        20: invokespecial #239                // Method com/therandomlabs/randompatches/patch/EntityBoatPatch."<init>":()V
+        23: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+        26: invokestatic  #176                // Method com/therandomlabs/randompatches/config/RPConfig$Client.isDismountKeybindEnabled:()Z
+        29: ifeq          73
+        32: ldc           #246                // String net.minecraft.client.entity.EntityPlayerSP
+        34: getstatic     #252                // Field com/therandomlabs/randompatches/patch/client/dismount/EntityPlayerSPPatch.INSTANCE:Lcom/therandomlabs/randompatches/patch/client/dismount/EntityPlayerSPPatch;
+        37: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+        40: ldc           #254                // String net.minecraft.client.network.NetHandlerPlayClient
+        42: new           #256                // class com/therandomlabs/randompatches/patch/client/dismount/NetHandlerPlayClientPatch
+        45: dup
+        46: invokespecial #257                // Method com/therandomlabs/randompatches/patch/client/dismount/NetHandlerPlayClientPatch."<init>":()V
+        49: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+        52: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+        55: bipush        8
+        57: if_icmple     73
+        60: ldc_w         #259                // String net.minecraft.client.settings.KeyBinding
+        63: new           #261                // class com/therandomlabs/randompatches/patch/client/dismount/KeyBindingPatch
+        66: dup
+        67: invokespecial #262                // Method com/therandomlabs/randompatches/patch/client/dismount/KeyBindingPatch."<init>":()V
+        70: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+        73: getstatic     #265                // Field com/therandomlabs/randompatches/config/RPConfig$Client.fastLanguageSwitch:Z
+        76: ifeq          98
+        79: getstatic     #95                 // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.IS_CLIENT:Z
+        82: ifeq          98
+        85: ldc_w         #267                // String net.minecraft.client.gui.GuiLanguage$List
+        88: new           #269                // class com/therandomlabs/randompatches/patch/client/GuiLanguageListPatch
+        91: dup
+        92: invokespecial #270                // Method com/therandomlabs/randompatches/patch/client/GuiLanguageListPatch."<init>":()V
+        95: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+        98: getstatic     #274                // Field com/therandomlabs/randompatches/config/RPConfig$Client.framerateLimitSliderStepSize:F
+       101: ldc_w         #275                // float 10.0f
+       104: fcmpl
+       105: ifeq          127
+       108: getstatic     #95                 // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.IS_CLIENT:Z
+       111: ifeq          127
+       114: ldc_w         #277                // String net.minecraft.client.settings.GameSettings$Options
+       117: new           #279                // class com/therandomlabs/randompatches/patch/client/OptionsPatch
+       120: dup
+       121: invokespecial #280                // Method com/therandomlabs/randompatches/patch/client/OptionsPatch."<init>":()V
+       124: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       127: getstatic     #283                // Field com/therandomlabs/randompatches/config/RPConfig$Client.invisiblePlayerModelFix:Z
+       130: ifeq          160
+       133: getstatic     #95                 // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.IS_CLIENT:Z
+       136: ifeq          160
+       139: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+       142: bipush        8
+       144: if_icmple     160
+       147: ldc_w         #285                // String net.minecraft.client.renderer.entity.RenderPlayer
+       150: new           #287                // class com/therandomlabs/randompatches/patch/client/RenderPlayerPatch
+       153: dup
+       154: invokespecial #288                // Method com/therandomlabs/randompatches/patch/client/RenderPlayerPatch."<init>":()V
+       157: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       160: getstatic     #291                // Field com/therandomlabs/randompatches/config/RPConfig$Client.patchMinecraftClass:Z
+       163: ifeq          191
+       166: getstatic     #95                 // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.IS_CLIENT:Z
+       169: ifeq          191
+       172: getstatic     #293                // Field LITELOADER_INSTALLED:Z
+       175: ifne          191
+       178: ldc_w         #295                // String net.minecraft.client.Minecraft
+       181: new           #297                // class com/therandomlabs/randompatches/patch/client/MinecraftPatch
+       184: dup
+       185: invokespecial #298                // Method com/therandomlabs/randompatches/patch/client/MinecraftPatch."<init>":()V
+       188: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       191: getstatic     #301                // Field com/therandomlabs/randompatches/config/RPConfig$Client.patchPotionGlint:Z
+       194: ifeq          216
+       197: getstatic     #95                 // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.IS_CLIENT:Z
+       200: ifeq          216
+       203: ldc_w         #303                // String net.minecraft.item.ItemPotion
+       206: new           #305                // class com/therandomlabs/randompatches/patch/client/ItemPotionPatch
+       209: dup
+       210: invokespecial #306                // Method com/therandomlabs/randompatches/patch/client/ItemPotionPatch."<init>":()V
+       213: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       216: getstatic     #309                // Field com/therandomlabs/randompatches/config/RPConfig$Client.patchTitleScreenOnDisconnect:Z
+       219: ifeq          235
+       222: ldc_w         #311                // String net.minecraft.client.gui.GuiIngameMenu
+       225: new           #313                // class com/therandomlabs/randompatches/patch/client/GuiIngameMenuPatch
+       228: dup
+       229: invokespecial #314                // Method com/therandomlabs/randompatches/patch/client/GuiIngameMenuPatch."<init>":()V
+       232: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       235: getstatic     #317                // Field com/therandomlabs/randompatches/config/RPConfig$Client.patchSmoothEyeLevelChanges:Z
+       238: ifeq          260
+       241: getstatic     #95                 // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.IS_CLIENT:Z
+       244: ifeq          260
+       247: ldc_w         #319                // String net.minecraft.client.renderer.EntityRenderer
+       250: new           #321                // class com/therandomlabs/randompatches/patch/client/EntityRendererPatch
+       253: dup
+       254: invokespecial #322                // Method com/therandomlabs/randompatches/patch/client/EntityRendererPatch."<init>":()V
+       257: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       260: invokestatic  #325                // Method com/therandomlabs/randompatches/config/RPConfig$Misc.isObserverSignalFixEnabled:()Z
+       263: ifeq          279
+       266: ldc_w         #327                // String net.minecraft.block.BlockObserver
+       269: new           #329                // class com/therandomlabs/randompatches/patch/BlockObserverPatch
+       272: dup
+       273: invokespecial #330                // Method com/therandomlabs/randompatches/patch/BlockObserverPatch."<init>":()V
+       276: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       279: getstatic     #333                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.dismountPositionFix:Z
+       282: ifeq          306
+       285: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+       288: bipush        10
+       290: if_icmple     306
+       293: ldc_w         #335                // String net.minecraft.entity.EntityLivingBase
+       296: new           #337                // class com/therandomlabs/randompatches/patch/EntityLivingBasePatch
+       299: dup
+       300: invokespecial #338                // Method com/therandomlabs/randompatches/patch/EntityLivingBasePatch."<init>":()V
+       303: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       306: invokestatic  #137                // Method com/therandomlabs/randompatches/config/RPConfig$Misc.areEndPortalTweaksEnabled:()Z
+       309: ifeq          347
+       312: ldc_w         #340                // String net.minecraft.block.BlockEndPortal
+       315: getstatic     #345                // Field com/therandomlabs/randompatches/patch/endportal/BlockEndPortalPatch.INSTANCE:Lcom/therandomlabs/randompatches/patch/endportal/BlockEndPortalPatch;
+       318: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       321: ldc_w         #347                // String net.minecraft.client.renderer.BlockModelShapes
+       324: new           #349                // class com/therandomlabs/randompatches/patch/endportal/BlockModelShapesPatch
+       327: dup
+       328: invokespecial #350                // Method com/therandomlabs/randompatches/patch/endportal/BlockModelShapesPatch."<init>":()V
+       331: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       334: ldc_w         #352                // String net.minecraft.tileentity.TileEntityEndPortal
+       337: new           #354                // class com/therandomlabs/randompatches/patch/endportal/TileEntityEndPortalPatch
+       340: dup
+       341: invokespecial #355                // Method com/therandomlabs/randompatches/patch/endportal/TileEntityEndPortalPatch."<init>":()V
+       344: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       347: getstatic     #358                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.fixTickNextTickListOutOfSynch:Z
+       350: ifeq          366
+       353: ldc_w         #360                // String net.minecraft.world.WorldServer
+       356: new           #362                // class com/therandomlabs/randompatches/patch/WorldServerPatch
+       359: dup
+       360: invokespecial #363                // Method com/therandomlabs/randompatches/patch/WorldServerPatch."<init>":()V
+       363: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       366: getstatic     #366                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.mc2025Fix:Z
+       369: ifeq          399
+       372: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+       375: bipush        9
+       377: if_icmple     399
+       380: getstatic     #368                // Field EIGENCRAFT_INSTALLED:Z
+       383: ifne          399
+       386: ldc_w         #370                // String net.minecraft.entity.Entity
+       389: new           #372                // class com/therandomlabs/randompatches/patch/EntityPatch
+       392: dup
+       393: invokespecial #373                // Method com/therandomlabs/randompatches/patch/EntityPatch."<init>":()V
+       396: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       399: getstatic     #376                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.minecartAIFix:Z
+       402: ifeq          424
+       405: getstatic     #368                // Field EIGENCRAFT_INSTALLED:Z
+       408: ifne          424
+       411: ldc_w         #378                // String net.minecraft.entity.item.EntityMinecart
+       414: new           #380                // class com/therandomlabs/randompatches/patch/EntityMinecartPatch
+       417: dup
+       418: invokespecial #381                // Method com/therandomlabs/randompatches/patch/EntityMinecartPatch."<init>":()V
+       421: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       424: getstatic     #384                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.miningGhostBlocksFix:Z
+       427: ifeq          451
+       430: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+       433: bipush        8
+       435: if_icmple     451
+       438: ldc_w         #386                // String net.minecraft.server.management.PlayerInteractionManager
+       441: new           #388                // class com/therandomlabs/randompatches/patch/PlayerInteractionManagerPatch
+       444: dup
+       445: invokespecial #389                // Method com/therandomlabs/randompatches/patch/PlayerInteractionManagerPatch."<init>":()V
+       448: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       451: getstatic     #392                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.particleFixes:Z
+       454: ifeq          484
+       457: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+       460: bipush        9
+       462: if_icmple     484
+       465: getstatic     #394                // Field PARTICLE_FIXES_INSTALLED:Z
+       468: ifne          484
+       471: ldc_w         #396                // String net.minecraft.world.ServerWorldEventHandler
+       474: new           #398                // class com/therandomlabs/randompatches/patch/ServerWorldEventHandlerPatch
+       477: dup
+       478: invokespecial #399                // Method com/therandomlabs/randompatches/patch/ServerWorldEventHandlerPatch."<init>":()V
+       481: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       484: getstatic     #402                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.patchNetHandlerPlayServer:Z
+       487: ifeq          511
+       490: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+       493: bipush        8
+       495: if_icmple     511
+       498: ldc_w         #404                // String net.minecraft.network.NetHandlerPlayServer
+       501: new           #406                // class com/therandomlabs/randompatches/patch/NetHandlerPlayServerPatch
+       504: dup
+       505: invokespecial #407                // Method com/therandomlabs/randompatches/patch/NetHandlerPlayServerPatch."<init>":()V
+       508: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       511: getstatic     #410                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.patchPacketSizeLimit:Z
+       514: ifeq          561
+       517: getstatic     #412                // Field BIGGER_PACKETS_PLEASE_INSTALLED:Z
+       520: ifne          561
+       523: getstatic     #414                // Field LITTLETILES_INSTALLED:Z
+       526: ifne          561
+       529: getstatic     #416                // Field SPONGEFORGE_INSTALLED:Z
+       532: ifne          561
+       535: ldc_w         #418                // String net.minecraft.network.NettyCompressionDecoder
+       538: new           #420                // class com/therandomlabs/randompatches/patch/packetsize/NettyCompressionDecoderPatch
+       541: dup
+       542: invokespecial #421                // Method com/therandomlabs/randompatches/patch/packetsize/NettyCompressionDecoderPatch."<init>":()V
+       545: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       548: ldc_w         #423                // String net.minecraft.network.PacketBuffer
+       551: new           #425                // class com/therandomlabs/randompatches/patch/packetsize/PacketBufferPatch
+       554: dup
+       555: invokespecial #426                // Method com/therandomlabs/randompatches/patch/packetsize/PacketBufferPatch."<init>":()V
+       558: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       561: ldc_w         #428                // String net.minecraft.tileentity.TileEntityPiston
+       564: new           #430                // class com/therandomlabs/randompatches/patch/TileEntityPistonPatch
+       567: dup
+       568: invokespecial #431                // Method com/therandomlabs/randompatches/patch/TileEntityPistonPatch."<init>":()V
+       571: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       574: getstatic     #434                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.portalBucketReplacementFix:Z
+       577: ifeq          601
+       580: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+       583: bipush        8
+       585: if_icmple     601
+       588: ldc_w         #436                // String net.minecraft.item.ItemBucket
+       591: new           #438                // class com/therandomlabs/randompatches/patch/ItemBucketPatch
+       594: dup
+       595: invokespecial #439                // Method com/therandomlabs/randompatches/patch/ItemBucketPatch."<init>":()V
+       598: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       601: invokestatic  #442                // Method com/therandomlabs/randompatches/config/RPConfig$Misc.isRecipeBookNBTFixEnabled:()Z
+       604: ifeq          620
+       607: ldc_w         #444                // String net.minecraft.util.ServerRecipeBookHelper
+       610: new           #446                // class com/therandomlabs/randompatches/patch/ServerRecipeBookHelperPatch
+       613: dup
+       614: invokespecial #447                // Method com/therandomlabs/randompatches/patch/ServerRecipeBookHelperPatch."<init>":()V
+       617: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       620: getstatic     #450                // Field com/therandomlabs/randompatches/config/RPConfig$Misc.skullStackingFix:Z
+       623: ifeq          639
+       626: ldc_w         #452                // String net.minecraft.nbt.NBTTagCompound
+       629: new           #454                // class com/therandomlabs/randompatches/patch/NBTTagCompoundPatch
+       632: dup
+       633: invokespecial #455                // Method com/therandomlabs/randompatches/patch/NBTTagCompoundPatch."<init>":()V
+       636: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       639: getstatic     #458                // Field com/therandomlabs/randompatches/config/RPConfig$Timeouts.patchLoginTimeout:Z
+       642: ifeq          666
+       645: getstatic     #101                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION_NUMBER:I
+       648: bipush        8
+       650: if_icmple     666
+       653: ldc_w         #460                // String net.minecraft.server.network.NetHandlerLoginServer
+       656: new           #462                // class com/therandomlabs/randompatches/patch/NetHandlerLoginServerPatch
+       659: dup
+       660: invokespecial #463                // Method com/therandomlabs/randompatches/patch/NetHandlerLoginServerPatch."<init>":()V
+       663: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       666: getstatic     #466                // Field com/therandomlabs/randompatches/config/RPConfig$Timeouts.patchNetworkManager:Z
+       669: ifeq          691
+       672: getstatic     #95                 // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.IS_CLIENT:Z
+       675: ifeq          691
+       678: ldc_w         #468                // String net.minecraft.network.NetworkManager$5
+       681: new           #470                // class com/therandomlabs/randompatches/patch/client/NetworkManagerPatch
+       684: dup
+       685: invokespecial #471                // Method com/therandomlabs/randompatches/patch/client/NetworkManagerPatch."<init>":()V
+       688: invokestatic  #244                // Method com/therandomlabs/randompatches/core/RPTransformer.register:(Ljava/lang/String;Lcom/therandomlabs/randompatches/core/Patch;)V
+       691: return
+
+  private static void lambda$serverStarting$1(com.therandomlabs.randompatches.repackage.com.therandomlabs.randomlib.config.CommandConfigReload$ReloadPhase, net.minecraft.command.ICommand, net.minecraft.command.ICommandSender);
+    descriptor: (Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ReloadPhase;Lnet/minecraft/command/ICommand;Lnet/minecraft/command/ICommandSender;)V
+    Code:
+         0: aload_0
+         1: getstatic     #475                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ReloadPhase.POST:Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ReloadPhase;
+         4: if_acmpne     11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: putstatic     #478                // Field com/therandomlabs/randompatches/config/RPConfig$Window.setWindowSettings:Z
+        15: return
+
+  private static void lambda$preInit$0(com.therandomlabs.randompatches.repackage.com.therandomlabs.randomlib.config.CommandConfigReload$ReloadPhase, net.minecraft.command.ICommand, net.minecraft.command.ICommandSender);
+    descriptor: (Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ReloadPhase;Lnet/minecraft/command/ICommand;Lnet/minecraft/command/ICommandSender;)V
+    Code:
+         0: aload_0
+         1: getstatic     #475                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ReloadPhase.POST:Lcom/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/config/CommandConfigReload$ReloadPhase;
+         4: if_acmpne     11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: putstatic     #478                // Field com/therandomlabs/randompatches/config/RPConfig$Window.setWindowSettings:Z
+        15: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: getstatic     #489                // Field net/minecraft/launchwrapper/Launch.blackboard:Ljava/util/Map;
+         3: ldc_w         #491                // String fml.deobfuscatedEnvironment
+         6: invokeinterface #495,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        11: checkcast     #497                // class java/lang/Boolean
+        14: invokevirtual #500                // Method java/lang/Boolean.booleanValue:()Z
+        17: putstatic     #217                // Field IS_DEOBFUSCATED:Z
+        20: new           #502                // class java/lang/StringBuilder
+        23: dup
+        24: invokespecial #503                // Method java/lang/StringBuilder."<init>":()V
+        27: ldc_w         #505                // String Minecraft
+        30: invokevirtual #509                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: getstatic     #512                // Field com/therandomlabs/randompatches/repackage/com/therandomlabs/randomlib/TRLUtils.MC_VERSION:Ljava/lang/String;
+        36: invokevirtual #509                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        39: invokevirtual #516                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        42: putstatic     #518                // Field DEFAULT_WINDOW_TITLE:Ljava/lang/String;
+        45: ldc_w         #520                // String net.elnounch.mc.biggerpacketsplz.BiggerPacketsPlzCoreMod
+        48: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+        51: putstatic     #412                // Field BIGGER_PACKETS_PLEASE_INSTALLED:Z
+        54: ldc_w         #526                // String org.gr1m.mc.mup.core.MupCore
+        57: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+        60: putstatic     #368                // Field EIGENCRAFT_INSTALLED:Z
+        63: ldc_w         #528                // String com.github.alexthe666.iceandfire.asm.IceAndFirePlugin
+        66: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+        69: putstatic     #530                // Field ICE_AND_FIRE_INSTALLED:Z
+        72: ldc_w         #532                // String com.mumfrey.liteloader.core.LiteLoader
+        75: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+        78: putstatic     #293                // Field LITELOADER_INSTALLED:Z
+        81: ldc_w         #534                // String com.creativemd.littletiles.LittleTilesCore
+        84: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+        87: putstatic     #414                // Field LITTLETILES_INSTALLED:Z
+        90: ldc_w         #536                // String com.fuzs.particlefixes.ParticleFixes
+        93: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+        96: putstatic     #394                // Field PARTICLE_FIXES_INSTALLED:Z
+        99: ldc_w         #538                // String austeretony.rebind.common.core.ReBindCorePlugin
+       102: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+       105: putstatic     #540                // Field REBIND_INSTALLED:Z
+       108: ldc_w         #542                // String com.replaymod.core.ReplayMod
+       111: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+       114: putstatic     #544                // Field REPLAY_MOD_INSTALLED:Z
+       117: ldc_w         #546                // String quaternary.rebindnarrator.RebindNarrator
+       120: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+       123: putstatic     #548                // Field REBIND_NARRATOR_INSTALLED:Z
+       126: ldc_w         #550                // String org.spongepowered.mod.SpongeMod
+       129: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+       132: putstatic     #416                // Field SPONGEFORGE_INSTALLED:Z
+       135: ldc_w         #552                // String io.github.barteks2x.unridekeybind.core.UnRideKeybindCoremod
+       138: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+       141: putstatic     #554                // Field UNRIDE_KEYBIND_INSTALLED:Z
+       144: ldc_w         #556                // String org.dimdev.vanillafix.VanillaFix
+       147: invokestatic  #524                // Method com/therandomlabs/randompatches/util/RPUtils.detect:(Ljava/lang/String;)Z
+       150: putstatic     #558                // Field VANILLAFIX_INSTALLED:Z
+       153: ldc           #49                 // String randompatches
+       155: invokestatic  #564                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+       158: putstatic     #219                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+       161: return
+}

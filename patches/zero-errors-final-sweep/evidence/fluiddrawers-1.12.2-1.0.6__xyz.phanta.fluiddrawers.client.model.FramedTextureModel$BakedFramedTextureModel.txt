@@ -1,0 +1,196 @@
+Compiled from "FramedTextureModel.java"
+class xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel extends xyz.phanta.fluiddrawers.client.model.base.DelegatingBakedModel {
+  private final net.minecraft.client.renderer.block.model.IBakedModel backing;
+    descriptor: Lnet/minecraft/client/renderer/block/model/IBakedModel;
+
+  private final net.minecraft.client.renderer.texture.TextureAtlasSprite defSpriteFront;
+    descriptor: Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+
+  private final net.minecraft.client.renderer.texture.TextureAtlasSprite defSpriteSide;
+    descriptor: Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+
+  private final net.minecraft.client.renderer.texture.TextureAtlasSprite defSpriteTrim;
+    descriptor: Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+
+  private final com.google.common.cache.Cache<xyz.phanta.fluiddrawers.client.util.FramedModelData, xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel$FramedModelInstance> instanceCache;
+    descriptor: Lcom/google/common/cache/Cache;
+
+  private final xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper itemMapper;
+    descriptor: Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper;
+
+  xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel(net.minecraft.client.renderer.block.model.IBakedModel, net.minecraft.client.renderer.texture.TextureAtlasSprite, net.minecraft.client.renderer.texture.TextureAtlasSprite, net.minecraft.client.renderer.texture.TextureAtlasSprite);
+    descriptor: (Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+    Code:
+         0: aload_0
+         1: invokespecial #35                 // Method xyz/phanta/fluiddrawers/client/model/base/DelegatingBakedModel."<init>":()V
+         4: aload_0
+         5: invokestatic  #41                 // Method com/google/common/cache/CacheBuilder.newBuilder:()Lcom/google/common/cache/CacheBuilder;
+         8: ldc2_w        #42                 // long 1000l
+        11: invokevirtual #47                 // Method com/google/common/cache/CacheBuilder.maximumSize:(J)Lcom/google/common/cache/CacheBuilder;
+        14: ldc2_w        #48                 // long 5l
+        17: getstatic     #55                 // Field java/util/concurrent/TimeUnit.MINUTES:Ljava/util/concurrent/TimeUnit;
+        20: invokevirtual #59                 // Method com/google/common/cache/CacheBuilder.expireAfterWrite:(JLjava/util/concurrent/TimeUnit;)Lcom/google/common/cache/CacheBuilder;
+        23: invokevirtual #63                 // Method com/google/common/cache/CacheBuilder.build:()Lcom/google/common/cache/Cache;
+        26: putfield      #65                 // Field instanceCache:Lcom/google/common/cache/Cache;
+        29: aload_0
+        30: new           #13                 // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper
+        33: dup
+        34: aload_0
+        35: invokespecial #68                 // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper."<init>":(Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;)V
+        38: putfield      #70                 // Field itemMapper:Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper;
+        41: aload_0
+        42: aload_1
+        43: putfield      #72                 // Field backing:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        46: aload_0
+        47: new           #10                 // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelInstance
+        50: dup
+        51: aload_0
+        52: getstatic     #78                 // Field xyz/phanta/fluiddrawers/client/util/FramedModelData.EMPTY:Lxyz/phanta/fluiddrawers/client/util/FramedModelData;
+        55: invokespecial #81                 // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelInstance."<init>":(Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;Lxyz/phanta/fluiddrawers/client/util/FramedModelData;)V
+        58: putfield      #84                 // Field delegate:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        61: aload_0
+        62: aload_2
+        63: putfield      #86                 // Field defSpriteFront:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        66: aload_0
+        67: aload_3
+        68: putfield      #88                 // Field defSpriteSide:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        71: aload_0
+        72: aload         4
+        74: putfield      #90                 // Field defSpriteTrim:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        77: return
+
+  public net.minecraft.client.renderer.block.model.ItemOverrideList func_188617_f();
+    descriptor: ()Lnet/minecraft/client/renderer/block/model/ItemOverrideList;
+    Code:
+         0: aload_0
+         1: getfield      #70                 // Field itemMapper:Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper;
+         4: areturn
+
+  public java.util.List<net.minecraft.client.renderer.block.model.BakedQuad> func_188616_a(net.minecraft.block.state.IBlockState, net.minecraft.util.EnumFacing, long);
+    descriptor: (Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/EnumFacing;J)Ljava/util/List;
+    Code:
+         0: aload_1
+         1: instanceof    #99                 // class net/minecraftforge/common/property/IExtendedBlockState
+         4: ifeq          44
+         7: aload_1
+         8: checkcast     #99                 // class net/minecraftforge/common/property/IExtendedBlockState
+        11: getstatic     #103                // Field xyz/phanta/fluiddrawers/client/util/FramedModelData.PROP:Lnet/minecraftforge/common/property/IUnlistedProperty;
+        14: invokeinterface #107,  2          // InterfaceMethod net/minecraftforge/common/property/IExtendedBlockState.getValue:(Lnet/minecraftforge/common/property/IUnlistedProperty;)Ljava/lang/Object;
+        19: checkcast     #74                 // class xyz/phanta/fluiddrawers/client/util/FramedModelData
+        22: astore        5
+        24: aload         5
+        26: ifnull        44
+        29: aload_0
+        30: aload         5
+        32: invokespecial #111                // Method getFramedModelInstance:(Lxyz/phanta/fluiddrawers/client/util/FramedModelData;)Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        35: aload_1
+        36: aload_2
+        37: lload_3
+        38: invokeinterface #115,  5          // InterfaceMethod net/minecraft/client/renderer/block/model/IBakedModel.func_188616_a:(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/EnumFacing;J)Ljava/util/List;
+        43: areturn
+        44: aload_0
+        45: aload_1
+        46: aload_2
+        47: lload_3
+        48: invokespecial #116                // Method xyz/phanta/fluiddrawers/client/model/base/DelegatingBakedModel.func_188616_a:(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/EnumFacing;J)Ljava/util/List;
+        51: areturn
+
+  private net.minecraft.client.renderer.block.model.IBakedModel getFramedModelInstance(xyz.phanta.fluiddrawers.client.util.FramedModelData);
+    descriptor: (Lxyz/phanta/fluiddrawers/client/util/FramedModelData;)Lnet/minecraft/client/renderer/block/model/IBakedModel;
+    Code:
+         0: aload_0
+         1: getfield      #65                 // Field instanceCache:Lcom/google/common/cache/Cache;
+         4: aload_1
+         5: aload_0
+         6: aload_1
+         7: invokedynamic #145,  0            // InvokeDynamic #0:call:(Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;Lxyz/phanta/fluiddrawers/client/util/FramedModelData;)Ljava/util/concurrent/Callable;
+        12: invokeinterface #151,  3          // InterfaceMethod com/google/common/cache/Cache.get:(Ljava/lang/Object;Ljava/util/concurrent/Callable;)Ljava/lang/Object;
+        17: checkcast     #113                // class net/minecraft/client/renderer/block/model/IBakedModel
+        20: areturn
+        21: astore_2
+        22: aload_0
+        23: areturn
+      Exception table:
+         from    to  target type
+             0    20    21   Class java/util/concurrent/ExecutionException
+
+  private net.minecraft.client.renderer.texture.TextureAtlasSprite getStackSpriteOrDefault(net.minecraft.item.ItemStack, net.minecraft.client.renderer.texture.TextureAtlasSprite);
+    descriptor: (Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_1
+         1: invokevirtual #161                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+         4: ifeq          9
+         7: aload_2
+         8: areturn
+         9: aload_1
+        10: invokestatic  #167                // Method com/jaquadro/minecraft/chameleon/resources/IconUtil.getIconFromStack:(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        13: astore_3
+        14: aload_3
+        15: ifnull        22
+        18: aload_3
+        19: goto          23
+        22: aload_2
+        23: areturn
+
+  private xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel$FramedModelInstance lambda$getFramedModelInstance$0(xyz.phanta.fluiddrawers.client.util.FramedModelData) throws java.lang.Exception;
+    descriptor: (Lxyz/phanta/fluiddrawers/client/util/FramedModelData;)Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelInstance;
+    Code:
+         0: new           #10                 // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelInstance
+         3: dup
+         4: aload_0
+         5: aload_1
+         6: invokespecial #81                 // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelInstance."<init>":(Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;Lxyz/phanta/fluiddrawers/client/util/FramedModelData;)V
+         9: areturn
+
+  static net.minecraft.client.renderer.block.model.IBakedModel access$000(xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel, xyz.phanta.fluiddrawers.client.util.FramedModelData);
+    descriptor: (Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;Lxyz/phanta/fluiddrawers/client/util/FramedModelData;)Lnet/minecraft/client/renderer/block/model/IBakedModel;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #111                // Method getFramedModelInstance:(Lxyz/phanta/fluiddrawers/client/util/FramedModelData;)Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         5: areturn
+
+  static net.minecraft.client.renderer.block.model.IBakedModel access$100(xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel);
+    descriptor: (Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;)Lnet/minecraft/client/renderer/block/model/IBakedModel;
+    Code:
+         0: aload_0
+         1: getfield      #72                 // Field backing:Lnet/minecraft/client/renderer/block/model/IBakedModel;
+         4: areturn
+
+  static net.minecraft.client.renderer.texture.TextureAtlasSprite access$200(xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel);
+    descriptor: (Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: getfield      #86                 // Field defSpriteFront:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         4: areturn
+
+  static net.minecraft.client.renderer.texture.TextureAtlasSprite access$300(xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel, net.minecraft.item.ItemStack, net.minecraft.client.renderer.texture.TextureAtlasSprite);
+    descriptor: (Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #187                // Method getStackSpriteOrDefault:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         6: areturn
+
+  static net.minecraft.client.renderer.texture.TextureAtlasSprite access$400(xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel);
+    descriptor: (Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field defSpriteSide:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         4: areturn
+
+  static net.minecraft.client.renderer.texture.TextureAtlasSprite access$500(xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel);
+    descriptor: (Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: getfield      #90                 // Field defSpriteTrim:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         4: areturn
+
+  static xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper access$600(xyz.phanta.fluiddrawers.client.model.FramedTextureModel$BakedFramedTextureModel);
+    descriptor: (Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel;)Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper;
+    Code:
+         0: aload_0
+         1: getfield      #70                 // Field itemMapper:Lxyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel$FramedModelItemMapper;
+         4: areturn
+}

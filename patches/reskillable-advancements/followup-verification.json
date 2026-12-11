@@ -1,0 +1,110 @@
+{
+  "commands": [
+    {
+      "command": "$env:PYTHONDONTWRITEBYTECODE='1'; python -B patches/modularmachinery-components/build-mouse-wheel.py --jdk F:/java21 --apply",
+      "exit_code": 0,
+      "behavior_output": "PASS LWJGLY-2.8.0: 17 scenarios, 417 assertions; real Mouse + original drawInfo wheel bytecode; no native window\nPASS LWJGL2-2.9.4: 12 scenarios, 86 assertions; real Mouse + original drawInfo wheel bytecode; no native window\n",
+      "verification": {
+        "input_sha256": "bfee09b2825d7e205a025818b2ee77264b6e92b9d1657b2b7d56941f387d8846",
+        "jar": "instance/game/mods/modularmachinery-1.12.2-1.11.1.jar",
+        "jar_sha256": "830278a9247a2e4d0cd44f9bff675c700ffe7b9944ce24607fc3dafc3a12820c",
+        "applied": true,
+        "java_release": 8,
+        "all_compiled_classes_major": 52,
+        "compiled_class_count": 15,
+        "offline_behavior_tests": [
+          "PASS LWJGLY-2.8.0: 17 scenarios, 417 assertions; real Mouse + original drawInfo wheel bytecode; no native window",
+          "PASS LWJGL2-2.9.4: 12 scenarios, 86 assertions; real Mouse + original drawInfo wheel bytecode; no native window"
+        ],
+        "protected_files_sha256": {
+          "instance/game/mods/gc112-modularmachinery-components-1.0.jar": "a9651ab978fc21bf1baf65fcece7fd87ef60f3e239e0aa5180f7cb709dcdae8f",
+          "patches/modularmachinery-components/MatchingComponents.java": "9374a59325249fa298b3431e30149252fe30f0d4aec8525accea798e6f016b29",
+          "patches/modularmachinery-components/ComponentQueryPlugin.java": "c5c65100a5ad3342a8d994487f3288a140b9cee7669c75a462b0bcd1ef6c01ac",
+          "patches/modularmachinery-components/MANIFEST.MF": "64373957549d31605b4344f78ea45912062ce455dd5d31d89e66483fc7315bae"
+        },
+        "changed_entries": [
+          "META-INF/MANIFEST.MF",
+          "hellfirepvp/modularmachinery/client/ClientMouseJEIGuiEventHandler.class"
+        ],
+        "added_entries": [
+          "greedycraft/modularmachinery/MouseWheelCompat.class"
+        ],
+        "removed_signature_entries": [
+          "META-INF/HELLFIRE.DSA",
+          "META-INF/HELLFIRE.SF"
+        ],
+        "unchanged_payload_entries": 542
+      },
+      "compiler_diagnostic": "Non-fatal unknown enum constant Side.CLIENT: Java 21 javac reads Cleanroom Side.class major 69; expected major 65. Console text was decoded with replacement characters. No runtime assertion failed."
+    },
+    {
+      "command": "$env:PYTHONDONTWRITEBYTECODE='1'; python -B patches/reskillable-advancements/build.py --apply",
+      "exit_code": 0,
+      "behavior_output": "PASS 105 offline assertions; AdvancementManager loads four removed vanilla recipes, real CraftTweaker shaped recipe and existing Guide-API renderers\n",
+      "verification": {
+        "applied": true,
+        "tests_passes": 1,
+        "minecraft_launched": false,
+        "mapped_minecraft_jar": "F:\\反重力项目\\GCR\\.cache\\qa-v134-functional\\build\\compile-client-srg.jar",
+        "mapped_minecraft_sha256": "c248e8096c85bb4c17d90c7384cc1b361e35b4b42cfeddbaca25d410863ca66d",
+        "recipe_registry_writes": 0,
+        "files": {
+          "reskillable": {
+            "before_sha256": "51980b3de8f6181956c1351f694cfa5aee81832f716d75bbd8f656c206a1e744",
+            "after_sha256": "e179b854c9533115143885ec9b9eb10dac7d3c528dfb8ae05c40e9970c4f7760",
+            "changed_entries": [
+              "greedycraft/reskillable/AdvancementRewardsTransformer.class",
+              "greedycraft/reskillable/RemovedRecipeRewards.class"
+            ],
+            "added_helpers": [],
+            "unchanged_entries_and_raw_zip_records": 237,
+            "runtime_class_major": 52
+          },
+          "guide": {
+            "before_sha256": "c069e05f834b9794c8da4d4d965c01d1a4e1d31210eb0cc108d0e8c54b867816",
+            "after_sha256": "c069e05f834b9794c8da4d4d965c01d1a4e1d31210eb0cc108d0e8c54b867816",
+            "changed_entries": [],
+            "added_helpers": [],
+            "unchanged_entries_and_raw_zip_records": 120,
+            "runtime_class_major": 52
+          }
+        }
+      }
+    }
+  ],
+  "changed_content_paths": [
+    "patches/reskillable-advancements/build.py",
+    "patches/reskillable-advancements/test-results.txt",
+    "patches/reskillable-advancements/verification.json",
+    "patches/reskillable-advancements/VerifyWorker7.java",
+    "instance/game/mods/Reskillable-1.12.2-1.13.0.jar"
+  ],
+  "regenerated_identical_paths": [
+    "patches/modularmachinery-components/mouse-wheel-inspection.txt",
+    "patches/modularmachinery-components/mouse-wheel-test-results.txt",
+    "patches/modularmachinery-components/mouse-wheel-verification.json"
+  ],
+  "installed_sha256": {
+    "instance/game/mods/Reskillable-1.12.2-1.13.0.jar": "e179b854c9533115143885ec9b9eb10dac7d3c528dfb8ae05c40e9970c4f7760",
+    "instance/game/mods/Guide-API-1.12-2.1.8-63.jar": "c069e05f834b9794c8da4d4d965c01d1a4e1d31210eb0cc108d0e8c54b867816",
+    "instance/game/mods/modularmachinery-1.12.2-1.11.1.jar": "830278a9247a2e4d0cd44f9bff675c700ffe7b9944ce24607fc3dafc3a12820c"
+  },
+  "components_optimization_preserved": {
+    "instance/game/mods/gc112-modularmachinery-components-1.0.jar": "a9651ab978fc21bf1baf65fcece7fd87ef60f3e239e0aa5180f7cb709dcdae8f",
+    "patches/modularmachinery-components/MatchingComponents.java": "9374a59325249fa298b3431e30149252fe30f0d4aec8525accea798e6f016b29",
+    "patches/modularmachinery-components/ComponentQueryPlugin.java": "c5c65100a5ad3342a8d994487f3288a140b9cee7669c75a462b0bcd1ef6c01ac",
+    "patches/modularmachinery-components/MANIFEST.MF": "64373957549d31605b4344f78ea45912062ce455dd5d31d89e66483fc7315bae"
+  },
+  "offline_suite_runs": {
+    "mouse_wheel": 1,
+    "reskillable_guide": 1
+  },
+  "minecraft_launched": false,
+  "limitations": [
+    "No native window, in-game JEI/Guide rendering, or full world startup was performed.",
+    "Existing registry, ItemStack, CraftTweaker output and inventory trigger fixtures avoid Minecraft bootstrap; real recipe/impossible triggers, mapped AdvancementManager loader/Gson, MCRecipeShaped class and Guide renderers were exercised.",
+    "MM Java 21 compilation emitted the recorded Side.CLIENT annotation warning; both real Mouse backends passed."
+  ],
+  "git_writes": false,
+  "geckolib_utility": "patches/geckolib-tree-index/run.py imported read only with bytecode disabled and WORK redirected to the owned patch directory"
+}

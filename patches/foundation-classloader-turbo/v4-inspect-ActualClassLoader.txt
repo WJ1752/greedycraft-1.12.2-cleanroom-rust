@@ -1,0 +1,1941 @@
+Compiled from "ActualClassLoader.java"
+public class top.outlands.foundation.boot.ActualClassLoader extends java.net.URLClassLoader {
+  public static final int BUFFER_SIZE;
+
+  private static final int MAX_EMPTY_READS;
+
+  private final java.util.List<java.net.URL> sources;
+
+  private final java.util.Set<java.lang.String> sourceSet;
+
+  private final java.lang.Object addURLLock;
+
+  private java.lang.ClassLoader parent;
+
+  public static final top.outlands.foundation.boot.PrefixMatcher classLoaderInclusions;
+
+  public static final top.outlands.foundation.boot.PrefixMatcher classLoaderExceptions;
+
+  public static final top.outlands.foundation.boot.PrefixMatcher transformerExceptions;
+
+  private final java.util.Map<java.lang.String, java.lang.Class<?>> cachedClasses;
+
+  private final java.util.Map<java.lang.String, java.lang.Throwable> invalidClassesMap;
+
+  private final java.util.Set<java.lang.String> invalidClasses;
+
+  private final java.util.Map<java.lang.String, byte[]> resourceCache;
+
+  private final java.util.Set<java.lang.String> negativeResourceCache;
+
+  private final java.lang.ThreadLocal<byte[]> loadBuffer;
+
+  private static final java.lang.String[] RESERVED_NAMES;
+
+  private static final boolean DUMP;
+
+  private static final boolean VERBOSE;
+
+  private static final java.lang.String TARGET;
+
+  private static java.io.File dumpSubDir;
+
+  static top.outlands.foundation.boot.TransformerHolder transformerHolder;
+
+  private java.util.Map<java.lang.Package, java.util.jar.Manifest> packageManifests;
+
+  private static java.util.jar.Manifest EMPTY;
+
+  private final top.outlands.foundation.boot.FileClassBytes gc112$fileClassBytes;
+
+  private volatile top.outlands.foundation.boot.JarResourceIndex gc112$jarResourceIndex;
+
+  private java.lang.ref.WeakReference gc112$retiredJarResourceIndex;
+
+  private final top.outlands.foundation.boot.DirectZipClassReader gc112$directZip;
+
+  public top.outlands.foundation.boot.ActualClassLoader(java.net.URL[]);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aconst_null
+         3: invokespecial #1                  // Method "<init>":([Ljava/net/URL;Ljava/lang/ClassLoader;)V
+         6: aload_0
+         7: new           #1125               // class top/outlands/foundation/boot/DirectZipClassReader
+        10: dup
+        11: invokespecial #1126               // Method top/outlands/foundation/boot/DirectZipClassReader."<init>":()V
+        14: putfield      #1128               // Field gc112$directZip:Ltop/outlands/foundation/boot/DirectZipClassReader;
+        17: return
+
+  public top.outlands.foundation.boot.ActualClassLoader(java.net.URL[], java.lang.ClassLoader);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #7                  // Method java/net/URLClassLoader."<init>":([Ljava/net/URL;Ljava/lang/ClassLoader;)V
+         6: aload_0
+         7: new           #10                 // class java/util/HashSet
+        10: dup
+        11: invokespecial #12                 // Method java/util/HashSet."<init>":()V
+        14: putfield      #15                 // Field sourceSet:Ljava/util/Set;
+        17: aload_0
+        18: new           #19                 // class java/lang/Object
+        21: dup
+        22: invokespecial #21                 // Method java/lang/Object."<init>":()V
+        25: putfield      #22                 // Field addURLLock:Ljava/lang/Object;
+        28: aload_0
+        29: aload_0
+        30: invokevirtual #26                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        33: invokevirtual #30                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        36: putfield      #36                 // Field parent:Ljava/lang/ClassLoader;
+        39: aload_0
+        40: new           #40                 // class java/util/concurrent/ConcurrentHashMap
+        43: dup
+        44: invokespecial #42                 // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+        47: putfield      #43                 // Field cachedClasses:Ljava/util/Map;
+        50: aload_0
+        51: new           #40                 // class java/util/concurrent/ConcurrentHashMap
+        54: dup
+        55: bipush        32
+        57: invokespecial #47                 // Method java/util/concurrent/ConcurrentHashMap."<init>":(I)V
+        60: putfield      #50                 // Field invalidClassesMap:Ljava/util/Map;
+        63: aload_0
+        64: invokestatic  #53                 // Method java/util/concurrent/ConcurrentHashMap.newKeySet:()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+        67: putfield      #57                 // Field invalidClasses:Ljava/util/Set;
+        70: aload_0
+        71: new           #40                 // class java/util/concurrent/ConcurrentHashMap
+        74: dup
+        75: sipush        1024
+        78: invokespecial #47                 // Method java/util/concurrent/ConcurrentHashMap."<init>":(I)V
+        81: putfield      #60                 // Field resourceCache:Ljava/util/Map;
+        84: aload_0
+        85: new           #1064               // class top/outlands/foundation/boot/FileClassBytes
+        88: dup
+        89: aload_0
+        90: getfield      #60                 // Field resourceCache:Ljava/util/Map;
+        93: invokespecial #1067               // Method top/outlands/foundation/boot/FileClassBytes."<init>":(Ljava/util/Map;)V
+        96: putfield      #1069               // Field gc112$fileClassBytes:Ltop/outlands/foundation/boot/FileClassBytes;
+        99: aload_0
+       100: invokestatic  #53                 // Method java/util/concurrent/ConcurrentHashMap.newKeySet:()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+       103: putfield      #63                 // Field negativeResourceCache:Ljava/util/Set;
+       106: aload_0
+       107: new           #66                 // class java/lang/ThreadLocal
+       110: dup
+       111: invokespecial #68                 // Method java/lang/ThreadLocal."<init>":()V
+       114: putfield      #69                 // Field loadBuffer:Ljava/lang/ThreadLocal;
+       117: aload_0
+       118: aconst_null
+       119: putfield      #73                 // Field packageManifests:Ljava/util/Map;
+       122: aload_0
+       123: getfield      #36                 // Field parent:Ljava/lang/ClassLoader;
+       126: aload_2
+       127: if_acmpeq     135
+       130: aload_0
+       131: aload_2
+       132: putfield      #36                 // Field parent:Ljava/lang/ClassLoader;
+       135: aload_0
+       136: new           #76                 // class java/util/concurrent/CopyOnWriteArrayList
+       139: dup
+       140: aload_1
+       141: invokestatic  #78                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+       144: invokespecial #84                 // Method java/util/concurrent/CopyOnWriteArrayList."<init>":(Ljava/util/Collection;)V
+       147: putfield      #87                 // Field sources:Ljava/util/List;
+       150: aload_0
+       151: getfield      #15                 // Field sourceSet:Ljava/util/Set;
+       154: aload_0
+       155: getfield      #87                 // Field sources:Ljava/util/List;
+       158: invokeinterface #91,  1           // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       163: invokedynamic #97,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       168: invokeinterface #101,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       173: invokeinterface #107,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+       178: invokeinterface #111,  2          // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+       183: pop
+       184: aload_0
+       185: ldc           #117                // String org.objectweb.asm.
+       187: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       190: aload_0
+       191: ldc           #123                // String org.spongepowered.asm.
+       193: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       196: aload_0
+       197: ldc           #125                // String com.llamalad7.mixinextras.
+       199: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       202: aload_0
+       203: ldc           #127                // String net.minecraft
+       205: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       208: aload_0
+       209: ldc           #129                // String top.outlands.foundation.
+       211: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       214: aload_0
+       215: ldc           #131                // String org.lwjgl
+       217: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       220: aload_0
+       221: ldc           #133                // String com.cleanroommc.
+       223: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       226: aload_0
+       227: ldc           #135                // String ibxm.
+       229: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       232: aload_0
+       233: ldc           #137                // String paulscode.sound.codecs.
+       235: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       238: aload_0
+       239: ldc           #139                // String zone.rong.mixinbooter.
+       241: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       244: aload_0
+       245: ldc           #141                // String paulscode.sound.
+       247: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       250: aload_0
+       251: ldc           #143                // String com.mojang.
+       253: invokevirtual #119                // Method addClassLoaderInclusion:(Ljava/lang/String;)V
+       256: aload_0
+       257: ldc           #145                // String java.
+       259: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       262: aload_0
+       263: ldc           #150                // String org.slf4j.
+       265: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       268: aload_0
+       269: ldc           #152                // String gnu.trove.
+       271: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       274: aload_0
+       275: ldc           #154                // String com.google.common.
+       277: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       280: aload_0
+       281: ldc           #156                // String com.google.gson.
+       283: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       286: aload_0
+       287: ldc           #158                // String com.google.thirdparty.publicsuffix.
+       289: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       292: aload_0
+       293: ldc           #160                // String com.ibm.icu.
+       295: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       298: aload_0
+       299: ldc           #162                // String io.netty.
+       301: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       304: aload_0
+       305: ldc           #164                // String jakarta.
+       307: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       310: aload_0
+       311: ldc           #166                // String net.java.
+       313: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       316: aload_0
+       317: ldc           #168                // String org.openjdk.
+       319: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       322: aload_0
+       323: ldc           #170                // String oshi.
+       325: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       328: aload_0
+       329: ldc           #172                // String it.unimi.dsi.
+       331: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       334: aload_0
+       335: ldc           #174                // String org.apache.commons.compress.
+       337: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       340: aload_0
+       341: ldc           #176                // String org.apache.commons.logging.
+       343: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       346: aload_0
+       347: ldc           #178                // String org.apache.commons.codec.
+       349: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       352: aload_0
+       353: ldc           #180                // String org.apache.commons.lang3.
+       355: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       358: aload_0
+       359: ldc           #182                // String org.apache.commons.text.
+       361: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       364: aload_0
+       365: ldc           #184                // String org.apache.commons.io.
+       367: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       370: aload_0
+       371: ldc           #186                // String org.apache.logging.
+       373: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       376: aload_0
+       377: ldc           #188                // String org.apache.hc.
+       379: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       382: aload_0
+       383: ldc           #190                // String org.apache.maven.
+       385: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       388: aload_0
+       389: ldc           #192                // String javax.accessibility.
+       391: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       394: aload_0
+       395: ldc           #194                // String javax.annotation
+       397: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       400: aload_0
+       401: ldc           #196                // String javax.crypto.
+       403: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       406: aload_0
+       407: ldc           #198                // String javax.imageio.
+       409: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       412: aload_0
+       413: ldc           #200                // String javax.lang
+       415: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       418: aload_0
+       419: ldc           #202                // String javax.management.
+       421: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       424: aload_0
+       425: ldc           #204                // String javax.naming.
+       427: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       430: aload_0
+       431: ldc           #206                // String javax.net.
+       433: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       436: aload_0
+       437: ldc           #208                // String javax.print.
+       439: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       442: aload_0
+       443: ldc           #210                // String javax.script.
+       445: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       448: aload_0
+       449: ldc           #212                // String javax.smartcardio.
+       451: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       454: aload_0
+       455: ldc           #214                // String javax.sound.
+       457: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       460: aload_0
+       461: ldc           #216                // String javax.sql.
+       463: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       466: aload_0
+       467: ldc           #218                // String javax.swing.
+       469: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       472: aload_0
+       473: ldc           #220                // String javax.tools.
+       475: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       478: aload_0
+       479: ldc           #222                // String javax.transaction.
+       481: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       484: aload_0
+       485: ldc           #224                // String javax.xml.
+       487: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       490: aload_0
+       491: ldc           #226                // String net.minecraft.launchwrapper.LaunchClassLoader
+       493: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       496: aload_0
+       497: ldc           #228                // String net.minecraft.launchwrapper.Launch
+       499: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       502: aload_0
+       503: ldc           #230                // String top.outlands.foundation.boot.
+       505: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       508: aload_0
+       509: ldc           #232                // String top.outlands.foundation.function.
+       511: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       514: aload_0
+       515: ldc           #234                // String top.outlands.foundation.trie.
+       517: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       520: aload_0
+       521: ldc           #236                // String net.minecraftforge.server.terminalconsole.
+       523: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       526: aload_0
+       527: ldc           #238                // String com.mojang.util.QueueLogAppender
+       529: invokevirtual #147                // Method addClassLoaderExclusion0:(Ljava/lang/String;)V
+       532: aload_0
+       533: ldc           #240                // String org.spongepowered.asm.bridge.
+       535: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       538: aload_0
+       539: ldc           #245                // String org.spongepowered.asm.lib.
+       541: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       544: aload_0
+       545: ldc           #247                // String org.spongepowered.asm.launch.
+       547: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       550: aload_0
+       551: ldc           #249                // String org.spongepowered.asm.logging.
+       553: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       556: aload_0
+       557: ldc           #251                // String org.spongepowered.asm.mixin.
+       559: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       562: aload_0
+       563: ldc           #253                // String org.spongepowered.asm.obfuscation.
+       565: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       568: aload_0
+       569: ldc           #255                // String org.spongepowered.asm.service.
+       571: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       574: aload_0
+       575: ldc_w         #257                // String org.spongepowered.asm.transformers.
+       578: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       581: aload_0
+       582: ldc_w         #259                // String org.spongepowered.asm.util.
+       585: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       588: aload_0
+       589: ldc_w         #261                // String org.spongepowered.include.com.google.
+       592: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       595: aload_0
+       596: ldc_w         #263                // String org.spongepowered.tools.
+       599: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       602: aload_0
+       603: ldc           #125                // String com.llamalad7.mixinextras.
+       605: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+       608: getstatic     #265                // Field DUMP:Z
+       611: ifeq          678
+       614: new           #269                // class java/io/File
+       617: dup
+       618: getstatic     #271                // Field net/minecraft/launchwrapper/Launch.minecraftHome:Ljava/io/File;
+       621: ldc_w         #277                // String CLASS_DUMP
+       624: invokespecial #279                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       627: astore_3
+       628: aload_3
+       629: invokevirtual #282                // Method java/io/File.exists:()Z
+       632: ifne          640
+       635: aload_3
+       636: invokevirtual #286                // Method java/io/File.mkdirs:()Z
+       639: pop
+       640: iconst_0
+       641: istore        4
+       643: iinc          4, 1
+       646: new           #269                // class java/io/File
+       649: dup
+       650: aload_3
+       651: iload         4
+       653: invokestatic  #289                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+       656: invokespecial #279                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+       659: putstatic     #295                // Field dumpSubDir:Ljava/io/File;
+       662: getstatic     #295                // Field dumpSubDir:Ljava/io/File;
+       665: invokevirtual #282                // Method java/io/File.exists:()Z
+       668: ifne          643
+       671: getstatic     #295                // Field dumpSubDir:Ljava/io/File;
+       674: invokevirtual #286                // Method java/io/File.mkdirs:()Z
+       677: pop
+       678: getstatic     #298                // Field VERBOSE:Z
+       681: ifeq          707
+       684: getstatic     #301                // Field TARGET:Ljava/lang/String;
+       687: invokevirtual #305                // Method java/lang/String.isEmpty:()Z
+       690: ifne          707
+       693: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       696: ldc_w         #314                // String Target class found, will print stacktrace when this class is loading: {}
+       699: getstatic     #301                // Field TARGET:Ljava/lang/String;
+       702: invokeinterface #316,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+       707: aload_0
+       708: new           #1083               // class top/outlands/foundation/boot/JarResourceIndex
+       711: dup
+       712: aload_1
+       713: invokespecial #1085               // Method top/outlands/foundation/boot/JarResourceIndex."<init>":([Ljava/net/URL;)V
+       716: putfield      #1089               // Field gc112$jarResourceIndex:Ltop/outlands/foundation/boot/JarResourceIndex;
+       719: aload_0
+       720: new           #1125               // class top/outlands/foundation/boot/DirectZipClassReader
+       723: dup
+       724: invokespecial #1126               // Method top/outlands/foundation/boot/DirectZipClassReader."<init>":()V
+       727: putfield      #1128               // Field gc112$directZip:Ltop/outlands/foundation/boot/DirectZipClassReader;
+       730: return
+
+  public static top.outlands.foundation.boot.TransformerHolder getTransformerHolder();
+    Code:
+         0: getstatic     #322                // Field transformerHolder:Ltop/outlands/foundation/boot/TransformerHolder;
+         3: areturn
+
+  public void registerTransformer(java.lang.String);
+    Code:
+         0: getstatic     #322                // Field transformerHolder:Ltop/outlands/foundation/boot/TransformerHolder;
+         3: getfield      #326                // Field top/outlands/foundation/boot/TransformerHolder.registerTransformerFunction:Ljava/util/function/Consumer;
+         6: aload_1
+         7: invokeinterface #332,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        12: return
+
+  public java.lang.Class<?> findClass(java.lang.String) throws java.lang.ClassNotFoundException;
+    Code:
+         0: aload_0
+         1: getfield      #57                 // Field invalidClasses:Ljava/util/Set;
+         4: aload_1
+         5: invokeinterface #338,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        10: ifeq          57
+        13: aload_0
+        14: getfield      #50                 // Field invalidClassesMap:Ljava/util/Map;
+        17: aload_1
+        18: invokeinterface #342,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        23: checkcast     #348                // class java/lang/Throwable
+        26: astore_2
+        27: aload_2
+        28: ifnonnull     42
+        31: new           #350                // class java/lang/ClassNotFoundException
+        34: dup
+        35: aload_1
+        36: invokespecial #352                // Method java/lang/ClassNotFoundException."<init>":(Ljava/lang/String;)V
+        39: goto          56
+        42: new           #350                // class java/lang/ClassNotFoundException
+        45: dup
+        46: aload_1
+        47: invokedynamic #354,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        52: aload_2
+        53: invokespecial #358                // Method java/lang/ClassNotFoundException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        56: athrow
+        57: getstatic     #361                // Field classLoaderExceptions:Ltop/outlands/foundation/boot/PrefixMatcher;
+        60: aload_1
+        61: invokevirtual #365                // Method top/outlands/foundation/boot/PrefixMatcher.matches:(Ljava/lang/String;)Z
+        64: ifeq          76
+        67: aload_0
+        68: getfield      #36                 // Field parent:Ljava/lang/ClassLoader;
+        71: aload_1
+        72: invokevirtual #371                // Method java/lang/ClassLoader.loadClass:(Ljava/lang/String;)Ljava/lang/Class;
+        75: areturn
+        76: aload_0
+        77: getfield      #43                 // Field cachedClasses:Ljava/util/Map;
+        80: aload_1
+        81: invokeinterface #377,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        86: ifeq          103
+        89: aload_0
+        90: getfield      #43                 // Field cachedClasses:Ljava/util/Map;
+        93: aload_1
+        94: invokeinterface #342,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        99: checkcast     #31                 // class java/lang/Class
+       102: areturn
+       103: aload_0
+       104: aload_1
+       105: invokestatic  #1149               // Method top/outlands/foundation/boot/TransformedClassCache.tryLoad:(Ltop/outlands/foundation/boot/ActualClassLoader;Ljava/lang/String;)Ljava/lang/Class;
+       108: dup
+       109: ifnull        113
+       112: areturn
+       113: pop
+       114: iconst_0
+       115: istore_3
+       116: aload_0
+       117: aload_1
+       118: invokevirtual #380                // Method transformName:(Ljava/lang/String;)Ljava/lang/String;
+       121: astore        4
+       123: getstatic     #298                // Field VERBOSE:Z
+       126: ifeq          200
+       129: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       132: ldc_w         #383                // String Loading target class: {}
+       135: aload         4
+       137: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+       142: getstatic     #301                // Field TARGET:Ljava/lang/String;
+       145: invokevirtual #305                // Method java/lang/String.isEmpty:()Z
+       148: ifne          200
+       151: aload         4
+       153: getstatic     #301                // Field TARGET:Ljava/lang/String;
+       156: invokevirtual #388                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       159: ifeq          200
+       162: invokestatic  #391                // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+       165: invokevirtual #397                // Method java/lang/Thread.getStackTrace:()[Ljava/lang/StackTraceElement;
+       168: invokestatic  #401                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+       171: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       174: dup
+       175: invokestatic  #404                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       178: pop
+       179: invokedynamic #409,  0            // InvokeDynamic #2:accept:(Lorg/apache/logging/log4j/Logger;)Ljava/util/function/Consumer;
+       184: invokeinterface #412,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+       189: getstatic     #322                // Field transformerHolder:Ltop/outlands/foundation/boot/TransformerHolder;
+       192: getfield      #416                // Field top/outlands/foundation/boot/TransformerHolder.debugPrinter:Ljava/lang/Runnable;
+       195: invokeinterface #420,  1          // InterfaceMethod java/lang/Runnable.run:()V
+       200: aload_0
+       201: getfield      #43                 // Field cachedClasses:Ljava/util/Map;
+       204: aload         4
+       206: invokeinterface #377,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       211: ifeq          240
+       214: aload_0
+       215: getfield      #43                 // Field cachedClasses:Ljava/util/Map;
+       218: aload         4
+       220: invokeinterface #342,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       225: checkcast     #31                 // class java/lang/Class
+       228: astore        5
+       230: iload_3
+       231: ifeq          237
+       234: invokestatic  #425                // Method top/outlands/foundation/boot/LoadingContext.pop:()V
+       237: aload         5
+       239: areturn
+       240: aload_0
+       241: aload_1
+       242: invokevirtual #430                // Method untransformName:(Ljava/lang/String;)Ljava/lang/String;
+       245: astore        5
+       247: aload         5
+       249: bipush        46
+       251: invokevirtual #433                // Method java/lang/String.lastIndexOf:(I)I
+       254: istore        6
+       256: iload         6
+       258: iconst_m1
+       259: if_icmpne     268
+       262: ldc_w         #437                // String
+       265: goto          276
+       268: aload         5
+       270: iconst_0
+       271: iload         6
+       273: invokevirtual #439                // Method java/lang/String.substring:(II)Ljava/lang/String;
+       276: astore        7
+       278: aload         5
+       280: bipush        46
+       282: bipush        47
+       284: invokevirtual #443                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+       287: ldc_w         #447                // String .class
+       290: invokevirtual #449                // Method java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+       293: astore        8
+       295: aload_0
+       296: aload         8
+       298: invokevirtual #452                // Method findCodeSourceConnectionFor:(Ljava/lang/String;)Ljava/net/URLConnection;
+       301: astore        9
+       303: aconst_null
+       304: astore        10
+       306: aconst_null
+       307: astore        11
+       309: aconst_null
+       310: astore        12
+       312: iload         6
+       314: iconst_m1
+       315: if_icmple     594
+       318: aload         5
+       320: ldc_w         #456                // String net.minecraft.
+       323: invokevirtual #458                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       326: ifne          594
+       329: aload         9
+       331: instanceof    #461                // class java/net/JarURLConnection
+       334: ifeq          516
+       337: aload         9
+       339: checkcast     #461                // class java/net/JarURLConnection
+       342: astore        13
+       344: aload         13
+       346: invokevirtual #463                // Method java/net/JarURLConnection.getJarFile:()Ljava/util/jar/JarFile;
+       349: astore        14
+       351: aload         14
+       353: invokevirtual #467                // Method java/util/jar/JarFile.getManifest:()Ljava/util/jar/Manifest;
+       356: astore        11
+       358: aload         11
+       360: ifnull        513
+       363: aload         14
+       365: aload         8
+       367: invokevirtual #473                // Method java/util/jar/JarFile.getJarEntry:(Ljava/lang/String;)Ljava/util/jar/JarEntry;
+       370: astore        15
+       372: aload_0
+       373: aload         7
+       375: invokevirtual #477                // Method getDefinedPackage:(Ljava/lang/String;)Ljava/lang/Package;
+       378: astore        12
+       380: aload_0
+       381: aload         5
+       383: invokevirtual #481                // Method getClassBytes:(Ljava/lang/String;)[B
+       386: pop
+       387: aload         15
+       389: ifnonnull     396
+       392: aconst_null
+       393: goto          401
+       396: aload         15
+       398: invokevirtual #485                // Method java/util/jar/JarEntry.getCodeSigners:()[Ljava/security/CodeSigner;
+       401: astore        10
+       403: aload         12
+       405: ifnonnull     442
+       408: aload_0
+       409: aload         7
+       411: aload         11
+       413: aload         13
+       415: invokevirtual #491                // Method java/net/JarURLConnection.getJarFileURL:()Ljava/net/URL;
+       418: invokevirtual #495                // Method definePackage:(Ljava/lang/String;Ljava/util/jar/Manifest;Ljava/net/URL;)Ljava/lang/Package;
+       421: pop
+       422: goto          513
+       425: astore        16
+       427: aload_0
+       428: aload         7
+       430: invokevirtual #477                // Method getDefinedPackage:(Ljava/lang/String;)Ljava/lang/Package;
+       433: ifnonnull     439
+       436: aload         16
+       438: athrow
+       439: goto          513
+       442: aload         12
+       444: invokevirtual #501                // Method java/lang/Package.isSealed:()Z
+       447: ifeq          484
+       450: aload         12
+       452: aload         13
+       454: invokevirtual #491                // Method java/net/JarURLConnection.getJarFileURL:()Ljava/net/URL;
+       457: invokevirtual #506                // Method java/lang/Package.isSealed:(Ljava/net/URL;)Z
+       460: ifne          484
+       463: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       466: ldc_w         #509                // String The jar file {} is trying to seal already secured path {}
+       469: aload         14
+       471: invokevirtual #511                // Method java/util/jar/JarFile.getName:()Ljava/lang/String;
+       474: aload         7
+       476: invokeinterface #515,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       481: goto          513
+       484: aload_0
+       485: aload         7
+       487: aload         11
+       489: invokevirtual #519                // Method isSealed:(Ljava/lang/String;Ljava/util/jar/Manifest;)Z
+       492: ifeq          513
+       495: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       498: ldc_w         #522                // String The jar file {} has a security seal for path {}, but that path is defined and not secure
+       501: aload         14
+       503: invokevirtual #511                // Method java/util/jar/JarFile.getName:()Ljava/lang/String;
+       506: aload         7
+       508: invokeinterface #515,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       513: goto          594
+       516: aload_0
+       517: aload         7
+       519: invokevirtual #524                // Method getPackage:(Ljava/lang/String;)Ljava/lang/Package;
+       522: astore        12
+       524: aload         12
+       526: ifnonnull     563
+       529: aload_0
+       530: aload         7
+       532: aconst_null
+       533: aconst_null
+       534: aconst_null
+       535: aconst_null
+       536: aconst_null
+       537: aconst_null
+       538: aconst_null
+       539: invokevirtual #527                // Method definePackage:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/net/URL;)Ljava/lang/Package;
+       542: pop
+       543: goto          594
+       546: astore        14
+       548: aload_0
+       549: aload         7
+       551: invokevirtual #477                // Method getDefinedPackage:(Ljava/lang/String;)Ljava/lang/Package;
+       554: ifnonnull     560
+       557: aload         14
+       559: athrow
+       560: goto          594
+       563: aload         12
+       565: invokevirtual #501                // Method java/lang/Package.isSealed:()Z
+       568: ifeq          594
+       571: aload         9
+       573: ifnull        594
+       576: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       579: ldc_w         #530                // String The URL {} is defining elements for sealed path {}
+       582: aload         9
+       584: invokevirtual #532                // Method java/net/URLConnection.getURL:()Ljava/net/URL;
+       587: aload         7
+       589: invokeinterface #515,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       594: aload         12
+       596: ifnonnull     613
+       599: iload         6
+       601: iconst_m1
+       602: if_icmple     613
+       605: aload_0
+       606: aload         7
+       608: invokevirtual #477                // Method getDefinedPackage:(Ljava/lang/String;)Ljava/lang/Package;
+       611: astore        12
+       613: aload         9
+       615: ifnonnull     622
+       618: aconst_null
+       619: goto          650
+       622: aload         9
+       624: instanceof    #461                // class java/net/JarURLConnection
+       627: ifeq          645
+       630: aload         9
+       632: checkcast     #461                // class java/net/JarURLConnection
+       635: astore        14
+       637: aload         14
+       639: invokevirtual #491                // Method java/net/JarURLConnection.getJarFileURL:()Ljava/net/URL;
+       642: goto          650
+       645: aload         9
+       647: invokevirtual #532                // Method java/net/URLConnection.getURL:()Ljava/net/URL;
+       650: astore        13
+       652: aload         12
+       654: aload         11
+       656: aload         13
+       658: invokestatic  #537                // Method top/outlands/foundation/boot/LoadingContext.push:(Ljava/lang/Package;Ljava/util/jar/Manifest;Ljava/net/URL;)V
+       661: iconst_1
+       662: istore_3
+       663: getstatic     #541                // Field transformerExceptions:Ltop/outlands/foundation/boot/PrefixMatcher;
+       666: aload_1
+       667: invokevirtual #365                // Method top/outlands/foundation/boot/PrefixMatcher.matches:(Ljava/lang/String;)Z
+       670: ifeq          791
+       673: aload_0
+       674: aload_1
+       675: invokevirtual #481                // Method getClassBytes:(Ljava/lang/String;)[B
+       678: astore_2
+       679: aload_0
+       680: aload         4
+       682: aload_2
+       683: invokevirtual #544                // Method runExplicitTransformers:(Ljava/lang/String;[B)[B
+       686: astore_2
+       687: aload         9
+       689: ifnonnull     696
+       692: aconst_null
+       693: goto          710
+       696: new           #548                // class java/security/CodeSource
+       699: dup
+       700: aload         9
+       702: invokevirtual #532                // Method java/net/URLConnection.getURL:()Ljava/net/URL;
+       705: aload         10
+       707: invokespecial #550                // Method java/security/CodeSource."<init>":(Ljava/net/URL;[Ljava/security/CodeSigner;)V
+       710: astore        14
+       712: aload_2
+       713: ifnonnull     726
+       716: new           #350                // class java/lang/ClassNotFoundException
+       719: dup
+       720: aload         4
+       722: invokespecial #352                // Method java/lang/ClassNotFoundException."<init>":(Ljava/lang/String;)V
+       725: athrow
+       726: aload_0
+       727: aload_1
+       728: aload_2
+       729: iconst_0
+       730: aload_2
+       731: arraylength
+       732: aload         14
+       734: invokespecial #553                // Method java/net/URLClassLoader.defineClass:(Ljava/lang/String;[BIILjava/security/CodeSource;)Ljava/lang/Class;
+       737: astore        15
+       739: aload_0
+       740: getfield      #43                 // Field cachedClasses:Ljava/util/Map;
+       743: aload_1
+       744: aload         15
+       746: invokeinterface #557,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       751: pop
+       752: getstatic     #265                // Field DUMP:Z
+       755: ifeq          765
+       758: aload_0
+       759: aload_2
+       760: aload         4
+       762: invokevirtual #561                // Method saveClassBytes:([BLjava/lang/String;)V
+       765: aload         15
+       767: astore        16
+       769: iload_3
+       770: ifeq          776
+       773: invokestatic  #425                // Method top/outlands/foundation/boot/LoadingContext.pop:()V
+       776: aload         16
+       778: areturn
+       779: astore        14
+       781: new           #567                // class java/lang/RuntimeException
+       784: dup
+       785: aload         14
+       787: invokespecial #569                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+       790: athrow
+       791: aload_0
+       792: aload         4
+       794: aload_0
+       795: aload         5
+       797: aload         4
+       799: aload_0
+       800: aload         5
+       802: invokevirtual #481                // Method getClassBytes:(Ljava/lang/String;)[B
+       805: invokevirtual #572                // Method runTransformers:(Ljava/lang/String;Ljava/lang/String;[B)[B
+       808: invokevirtual #544                // Method runExplicitTransformers:(Ljava/lang/String;[B)[B
+       811: astore_2
+       812: getstatic     #265                // Field DUMP:Z
+       815: ifeq          825
+       818: aload_0
+       819: aload_2
+       820: aload         4
+       822: invokevirtual #561                // Method saveClassBytes:([BLjava/lang/String;)V
+       825: aload         9
+       827: ifnonnull     834
+       830: aconst_null
+       831: goto          848
+       834: new           #548                // class java/security/CodeSource
+       837: dup
+       838: aload         9
+       840: invokevirtual #532                // Method java/net/URLConnection.getURL:()Ljava/net/URL;
+       843: aload         10
+       845: invokespecial #550                // Method java/security/CodeSource."<init>":(Ljava/net/URL;[Ljava/security/CodeSigner;)V
+       848: astore        14
+       850: aload_2
+       851: ifnonnull     862
+       854: new           #350                // class java/lang/ClassNotFoundException
+       857: dup
+       858: invokespecial #576                // Method java/lang/ClassNotFoundException."<init>":()V
+       861: athrow
+       862: aload_0
+       863: aload         4
+       865: aload_2
+       866: iconst_0
+       867: aload_2
+       868: arraylength
+       869: aload         14
+       871: invokevirtual #577                // Method defineClass:(Ljava/lang/String;[BIILjava/security/CodeSource;)Ljava/lang/Class;
+       874: astore        15
+       876: aload_0
+       877: getfield      #43                 // Field cachedClasses:Ljava/util/Map;
+       880: aload         4
+       882: aload         15
+       884: invokeinterface #557,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       889: pop
+       890: aload_1
+       891: aload         4
+       893: aload         14
+       895: aload         11
+       897: aload_2
+       898: invokestatic  #1153               // Method top/outlands/foundation/boot/TransformedClassCache.record:(Ljava/lang/String;Ljava/lang/String;Ljava/security/CodeSource;Ljava/util/jar/Manifest;[B)V
+       901: getstatic     #298                // Field VERBOSE:Z
+       904: ifeq          975
+       907: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       910: ldc_w         #578                // String Target class with name {} was successfully loaded.
+       913: aload         4
+       915: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+       920: getstatic     #301                // Field TARGET:Ljava/lang/String;
+       923: invokevirtual #305                // Method java/lang/String.isEmpty:()Z
+       926: ifne          975
+       929: aload         4
+       931: getstatic     #301                // Field TARGET:Ljava/lang/String;
+       934: invokevirtual #388                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       937: ifeq          975
+       940: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       943: ldc_w         #580                // String Class: {}
+       946: aload         15
+       948: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+       953: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       956: ldc_w         #582                // String Class source: {}
+       959: aload         15
+       961: invokevirtual #584                // Method java/lang/Class.getProtectionDomain:()Ljava/security/ProtectionDomain;
+       964: invokevirtual #588                // Method java/security/ProtectionDomain.getCodeSource:()Ljava/security/CodeSource;
+       967: invokevirtual #594                // Method java/security/CodeSource.getLocation:()Ljava/net/URL;
+       970: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+       975: aload         15
+       977: astore        16
+       979: iload_3
+       980: ifeq          986
+       983: invokestatic  #425                // Method top/outlands/foundation/boot/LoadingContext.pop:()V
+       986: aload         16
+       988: areturn
+       989: astore        4
+       991: aload_0
+       992: getfield      #50                 // Field invalidClassesMap:Ljava/util/Map;
+       995: aload_1
+       996: aload         4
+       998: invokeinterface #557,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      1003: pop
+      1004: aload_0
+      1005: getfield      #57                 // Field invalidClasses:Ljava/util/Set;
+      1008: aload_1
+      1009: invokeinterface #597,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      1014: pop
+      1015: getstatic     #298                // Field VERBOSE:Z
+      1018: ifeq          1061
+      1021: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+      1024: ldc_w         #600                // String Failed to load class {}, caused by {}
+      1027: aload_1
+      1028: aload         4
+      1030: invokeinterface #602,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      1035: aload         4
+      1037: invokevirtual #604                // Method java/lang/Throwable.getStackTrace:()[Ljava/lang/StackTraceElement;
+      1040: invokestatic  #401                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+      1043: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+      1046: dup
+      1047: invokestatic  #404                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      1050: pop
+      1051: invokedynamic #409,  0            // InvokeDynamic #2:accept:(Lorg/apache/logging/log4j/Logger;)Ljava/util/function/Consumer;
+      1056: invokeinterface #412,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+      1061: new           #350                // class java/lang/ClassNotFoundException
+      1064: dup
+      1065: aload_1
+      1066: aload         4
+      1068: invokespecial #358                // Method java/lang/ClassNotFoundException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      1071: athrow
+      1072: astore        17
+      1074: iload_3
+      1075: ifeq          1081
+      1078: invokestatic  #425                // Method top/outlands/foundation/boot/LoadingContext.pop:()V
+      1081: aload         17
+      1083: athrow
+      Exception table:
+         from    to  target type
+           408   422   425   Class java/lang/IllegalArgumentException
+           529   543   546   Class java/lang/IllegalArgumentException
+           673   769   779   Class java/io/IOException
+           116   230   989   Class java/lang/Throwable
+           240   769   989   Class java/lang/Throwable
+           779   979   989   Class java/lang/Throwable
+           116   230  1072   any
+           240   769  1072   any
+           779   979  1072   any
+           989  1074  1072   any
+
+  protected java.lang.Class<?> loadClass(java.lang.String, boolean) throws java.lang.ClassNotFoundException;
+    Code:
+         0: getstatic     #605                // Field classLoaderInclusions:Ltop/outlands/foundation/boot/PrefixMatcher;
+         3: aload_1
+         4: invokevirtual #365                // Method top/outlands/foundation/boot/PrefixMatcher.matches:(Ljava/lang/String;)Z
+         7: ifeq          16
+        10: aload_0
+        11: aload_1
+        12: invokevirtual #608                // Method findClass:(Ljava/lang/String;)Ljava/lang/Class;
+        15: areturn
+        16: aload_0
+        17: aload_1
+        18: iload_2
+        19: invokespecial #611                // Method java/net/URLClassLoader.loadClass:(Ljava/lang/String;Z)Ljava/lang/Class;
+        22: areturn
+
+  public void saveClassBytes(byte[], java.lang.String);
+    Code:
+         0: aload_1
+         1: ifnonnull     5
+         4: return
+         5: new           #269                // class java/io/File
+         8: dup
+         9: getstatic     #295                // Field dumpSubDir:Ljava/io/File;
+        12: aload_2
+        13: bipush        46
+        15: getstatic     #614                // Field java/io/File.separatorChar:C
+        18: invokevirtual #443                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        21: invokedynamic #618,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        26: invokespecial #279                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        29: astore_3
+        30: aload_3
+        31: invokevirtual #619                // Method java/io/File.getParentFile:()Ljava/io/File;
+        34: astore        4
+        36: aload         4
+        38: invokevirtual #282                // Method java/io/File.exists:()Z
+        41: ifne          50
+        44: aload         4
+        46: invokevirtual #286                // Method java/io/File.mkdirs:()Z
+        49: pop
+        50: aload_3
+        51: invokevirtual #282                // Method java/io/File.exists:()Z
+        54: ifeq          62
+        57: aload_3
+        58: invokevirtual #623                // Method java/io/File.delete:()Z
+        61: pop
+        62: new           #626                // class java/io/FileOutputStream
+        65: dup
+        66: aload_3
+        67: invokespecial #628                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+        70: astore        5
+        72: aload         5
+        74: aload_1
+        75: invokevirtual #631                // Method java/io/OutputStream.write:([B)V
+        78: aload         5
+        80: invokevirtual #637                // Method java/io/OutputStream.close:()V
+        83: goto          102
+        86: astore        5
+        88: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        91: ldc_w         #640                // String Could not save transformed class \"%s\"
+        94: aload_2
+        95: aload         5
+        97: invokeinterface #515,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       102: return
+      Exception table:
+         from    to  target type
+            62    83    86   Class java/io/IOException
+
+  public java.lang.String untransformName(java.lang.String);
+    Code:
+         0: getstatic     #322                // Field transformerHolder:Ltop/outlands/foundation/boot/TransformerHolder;
+         3: getfield      #642                // Field top/outlands/foundation/boot/TransformerHolder.unTransformNameFunction:Ljava/util/function/Function;
+         6: aload_1
+         7: invokeinterface #646,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        12: checkcast     #290                // class java/lang/String
+        15: astore_1
+        16: aload_1
+        17: areturn
+
+  public java.lang.String transformName(java.lang.String);
+    Code:
+         0: getstatic     #322                // Field transformerHolder:Ltop/outlands/foundation/boot/TransformerHolder;
+         3: getfield      #650                // Field top/outlands/foundation/boot/TransformerHolder.transformNameFunction:Ljava/util/function/Function;
+         6: aload_1
+         7: invokeinterface #646,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        12: checkcast     #290                // class java/lang/String
+        15: astore_1
+        16: aload_1
+        17: areturn
+
+  protected boolean isSealed(java.lang.String, java.util.jar.Manifest);
+    Code:
+         0: aload_2
+         1: aload_1
+         2: invokevirtual #653                // Method java/util/jar/Manifest.getAttributes:(Ljava/lang/String;)Ljava/util/jar/Attributes;
+         5: astore_3
+         6: aconst_null
+         7: astore        4
+         9: aload_3
+        10: ifnull        22
+        13: aload_3
+        14: getstatic     #659                // Field java/util/jar/Attributes$Name.SEALED:Ljava/util/jar/Attributes$Name;
+        17: invokevirtual #665                // Method java/util/jar/Attributes.getValue:(Ljava/util/jar/Attributes$Name;)Ljava/lang/String;
+        20: astore        4
+        22: aload         4
+        24: ifnonnull     45
+        27: aload_2
+        28: invokevirtual #671                // Method java/util/jar/Manifest.getMainAttributes:()Ljava/util/jar/Attributes;
+        31: astore_3
+        32: aload_3
+        33: ifnull        45
+        36: aload_3
+        37: getstatic     #659                // Field java/util/jar/Attributes$Name.SEALED:Ljava/util/jar/Attributes$Name;
+        40: invokevirtual #665                // Method java/util/jar/Attributes.getValue:(Ljava/util/jar/Attributes$Name;)Ljava/lang/String;
+        43: astore        4
+        45: ldc_w         #675                // String true
+        48: aload         4
+        50: invokevirtual #677                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+        53: ireturn
+
+  protected java.net.URLConnection findCodeSourceConnectionFor(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #680                // Method findResource:(Ljava/lang/String;)Ljava/net/URL;
+         5: astore_2
+         6: aload_2
+         7: ifnull        29
+        10: aload_2
+        11: aload_0
+        12: getfield      #1128               // Field gc112$directZip:Ltop/outlands/foundation/boot/DirectZipClassReader;
+        15: invokestatic  #1132               // Method top/outlands/foundation/boot/DirectZipClassReader.connection:(Ljava/net/URL;Ltop/outlands/foundation/boot/DirectZipClassReader;)Ljava/net/URLConnection;
+        18: areturn
+        19: astore_3
+        20: new           #567                // class java/lang/RuntimeException
+        23: dup
+        24: aload_3
+        25: invokespecial #569                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        28: athrow
+        29: aconst_null
+        30: areturn
+      Exception table:
+         from    to  target type
+            10    18    19   Class java/io/IOException
+
+  protected byte[] runTransformers(java.lang.String, java.lang.String, byte[]);
+    Code:
+         0: getstatic     #322                // Field transformerHolder:Ltop/outlands/foundation/boot/TransformerHolder;
+         3: getfield      #690                // Field top/outlands/foundation/boot/TransformerHolder.runTransformersFunction:Ltop/outlands/foundation/function/TransformerFunction;
+         6: aload_1
+         7: aload_2
+         8: aload_3
+         9: invokeinterface #694,  4          // InterfaceMethod top/outlands/foundation/function/TransformerFunction.apply:(Ljava/lang/String;Ljava/lang/String;[B)[B
+        14: astore_3
+        15: aload_3
+        16: areturn
+
+  protected byte[] runExplicitTransformers(java.lang.String, byte[]);
+    Code:
+         0: getstatic     #322                // Field transformerHolder:Ltop/outlands/foundation/boot/TransformerHolder;
+         3: getfield      #698                // Field top/outlands/foundation/boot/TransformerHolder.runExplicitTransformersFunction:Ltop/outlands/foundation/function/ExplicitTransformerFunction;
+         6: aload_1
+         7: aload_2
+         8: invokeinterface #702,  3          // InterfaceMethod top/outlands/foundation/function/ExplicitTransformerFunction.apply:(Ljava/lang/String;[B)[B
+        13: astore_2
+        14: aload_2
+        15: areturn
+
+  public java.util.List<net.minecraft.launchwrapper.IClassTransformer> getTransformers();
+    Code:
+         0: getstatic     #706                // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+         3: areturn
+
+  public void addURL(java.net.URL);
+    Code:
+         0: aload_1
+         1: ifnonnull     5
+         4: return
+         5: aload_0
+         6: getfield      #22                 // Field addURLLock:Ljava/lang/Object;
+         9: dup
+        10: astore_2
+        11: monitorenter
+        12: aload_0
+        13: getfield      #15                 // Field sourceSet:Ljava/util/Set;
+        16: aload_1
+        17: invokevirtual #709                // Method java/net/URL.toExternalForm:()Ljava/lang/String;
+        20: invokeinterface #338,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        25: ifeq          31
+        28: aload_2
+        29: monitorexit
+        30: return
+        31: aload_0
+        32: aload_1
+        33: invokespecial #712                // Method java/net/URLClassLoader.addURL:(Ljava/net/URL;)V
+        36: aload_0
+        37: aload_1
+        38: invokespecial #1100               // Method gc112$addIndexURL:(Ljava/net/URL;)V
+        41: aload_0
+        42: getfield      #87                 // Field sources:Ljava/util/List;
+        45: aload_1
+        46: invokeinterface #716,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        51: pop
+        52: aload_0
+        53: getfield      #15                 // Field sourceSet:Ljava/util/Set;
+        56: aload_1
+        57: invokevirtual #709                // Method java/net/URL.toExternalForm:()Ljava/lang/String;
+        60: invokeinterface #597,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        65: pop
+        66: aload_2
+        67: monitorexit
+        68: goto          76
+        71: astore_3
+        72: aload_2
+        73: monitorexit
+        74: aload_3
+        75: athrow
+        76: return
+      Exception table:
+         from    to  target type
+            12    30    71   any
+            31    68    71   any
+            71    74    71   any
+
+  public java.util.List<java.net.URL> getSources();
+    Code:
+         0: aload_0
+         1: getfield      #87                 // Field sources:Ljava/util/List;
+         4: areturn
+
+  protected byte[] readFully(java.io.InputStream) throws java.io.IOException;
+    Code:
+         0: aload_1
+         1: instanceof    #1134               // class top/outlands/foundation/boot/DirectZipClassReader$Bytes
+         4: ifeq          15
+         7: aload_1
+         8: checkcast     #1134               // class top/outlands/foundation/boot/DirectZipClassReader$Bytes
+        11: getfield      #1137               // Field top/outlands/foundation/boot/DirectZipClassReader$Bytes.bytes:[B
+        14: areturn
+        15: aload_0
+        16: invokevirtual #717                // Method getOrCreateBuffer:()[B
+        19: astore_2
+        20: iconst_0
+        21: istore_3
+        22: iconst_0
+        23: istore        4
+        25: iload_3
+        26: aload_2
+        27: arraylength
+        28: if_icmpne     40
+        31: aload_2
+        32: aload_2
+        33: arraylength
+        34: iconst_1
+        35: ishl
+        36: invokestatic  #721                // Method java/util/Arrays.copyOf:([BI)[B
+        39: astore_2
+        40: aload_1
+        41: aload_2
+        42: iload_3
+        43: aload_2
+        44: arraylength
+        45: iload_3
+        46: isub
+        47: invokevirtual #725                // Method java/io/InputStream.read:([BII)I
+        50: istore        5
+        52: iload         5
+        54: ifge          60
+        57: goto          127
+        60: iload         5
+        62: ifle          76
+        65: iload_3
+        66: iload         5
+        68: iadd
+        69: istore_3
+        70: iconst_0
+        71: istore        4
+        73: goto          25
+        76: iinc          4, 1
+        79: iload         4
+        81: bipush        16
+        83: if_icmple     101
+        86: new           #565                // class java/io/IOException
+        89: dup
+        90: iload         4
+        92: invokedynamic #731,  0            // InvokeDynamic #4:makeConcatWithConstants:(I)Ljava/lang/String;
+        97: invokespecial #733                // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+       100: athrow
+       101: aload_1
+       102: invokevirtual #734                // Method java/io/InputStream.read:()I
+       105: istore        6
+       107: iload         6
+       109: ifge          115
+       112: goto          127
+       115: aload_2
+       116: iload_3
+       117: iinc          3, 1
+       120: iload         6
+       122: i2b
+       123: bastore
+       124: goto          25
+       127: goto          148
+       130: astore        5
+       132: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       135: ldc_w         #737                // String Failed to read class bytes from stream
+       138: aload         5
+       140: invokeinterface #739,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       145: aload         5
+       147: athrow
+       148: aload_2
+       149: iload_3
+       150: invokestatic  #721                // Method java/util/Arrays.copyOf:([BI)[B
+       153: areturn
+      Exception table:
+         from    to  target type
+            25   127   130   Class java/io/IOException
+
+  protected byte[] getOrCreateBuffer();
+    Code:
+         0: aload_0
+         1: getfield      #69                 // Field loadBuffer:Ljava/lang/ThreadLocal;
+         4: invokevirtual #741                // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+         7: checkcast     #744                // class "[B"
+        10: astore_1
+        11: aload_1
+        12: ifnonnull     38
+        15: aload_0
+        16: getfield      #69                 // Field loadBuffer:Ljava/lang/ThreadLocal;
+        19: sipush        4096
+        22: newarray       byte
+        24: invokevirtual #746                // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+        27: aload_0
+        28: getfield      #69                 // Field loadBuffer:Ljava/lang/ThreadLocal;
+        31: invokevirtual #741                // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+        34: checkcast     #744                // class "[B"
+        37: astore_1
+        38: aload_1
+        39: areturn
+
+  private void addClassLoaderExclusion0(java.lang.String);
+    Code:
+         0: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #749                // String Adding classloader exclusion {}
+         6: aload_1
+         7: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        12: getstatic     #361                // Field classLoaderExceptions:Ltop/outlands/foundation/boot/PrefixMatcher;
+        15: aload_1
+        16: invokevirtual #751                // Method top/outlands/foundation/boot/PrefixMatcher.add:(Ljava/lang/String;)Z
+        19: pop
+        20: return
+
+  private void addClassLoaderInclusion(java.lang.String);
+    Code:
+         0: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #753                // String Adding classloader inclusion {}
+         6: aload_1
+         7: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        12: getstatic     #605                // Field classLoaderInclusions:Ltop/outlands/foundation/boot/PrefixMatcher;
+        15: aload_1
+        16: invokevirtual #751                // Method top/outlands/foundation/boot/PrefixMatcher.add:(Ljava/lang/String;)Z
+        19: pop
+        20: return
+
+  public void addClassLoaderExclusion(java.lang.String);
+    Code:
+         0: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #755                // String A mod is trying to add CL exclusion {}, adding transformer exclude instead.
+         6: aload_1
+         7: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        12: aload_0
+        13: aload_1
+        14: invokevirtual #242                // Method addTransformerExclusion:(Ljava/lang/String;)V
+        17: return
+
+  public void addTransformerExclusion(java.lang.String);
+    Code:
+         0: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #757                // String Adding transformer exclusion {}
+         6: aload_1
+         7: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        12: getstatic     #541                // Field transformerExceptions:Ltop/outlands/foundation/boot/PrefixMatcher;
+        15: aload_1
+        16: invokevirtual #751                // Method top/outlands/foundation/boot/PrefixMatcher.add:(Ljava/lang/String;)Z
+        19: pop
+        20: return
+
+  public void removeTransformerExclusion(java.lang.String);
+    Code:
+         0: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #759                // String Removing transformer exclusion {}
+         6: aload_1
+         7: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        12: getstatic     #541                // Field transformerExceptions:Ltop/outlands/foundation/boot/PrefixMatcher;
+        15: aload_1
+        16: invokevirtual #761                // Method top/outlands/foundation/boot/PrefixMatcher.remove:(Ljava/lang/String;)Z
+        19: pop
+        20: return
+
+  public byte[] getClassBytes(java.lang.String) throws java.io.IOException;
+    Code:
+         0: aload_0
+         1: getfield      #63                 // Field negativeResourceCache:Ljava/util/Set;
+         4: aload_1
+         5: invokeinterface #338,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        10: ifeq          15
+        13: aconst_null
+        14: areturn
+        15: aload_0
+        16: getfield      #1069               // Field gc112$fileClassBytes:Ltop/outlands/foundation/boot/FileClassBytes;
+        19: aload_1
+        20: invokevirtual #1071               // Method top/outlands/foundation/boot/FileClassBytes.get:(Ljava/lang/String;)[B
+        23: astore        8
+        25: aload         8
+        27: ifnull        33
+        30: aload         8
+        32: areturn
+        33: aload_1
+        34: bipush        46
+        36: invokevirtual #764                // Method java/lang/String.indexOf:(I)I
+        39: iconst_m1
+        40: if_icmpne     119
+        43: getstatic     #767                // Field RESERVED_NAMES:[Ljava/lang/String;
+        46: astore_2
+        47: aload_2
+        48: arraylength
+        49: istore_3
+        50: iconst_0
+        51: istore        4
+        53: iload         4
+        55: iload_3
+        56: if_icmpge     119
+        59: aload_2
+        60: iload         4
+        62: aaload
+        63: astore        5
+        65: aload_1
+        66: getstatic     #771                // Field java/util/Locale.ENGLISH:Ljava/util/Locale;
+        69: invokevirtual #777                // Method java/lang/String.toUpperCase:(Ljava/util/Locale;)Ljava/lang/String;
+        72: aload         5
+        74: invokevirtual #458                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        77: ifeq          113
+        80: aload_0
+        81: aload_1
+        82: invokedynamic #781,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        87: invokevirtual #481                // Method getClassBytes:(Ljava/lang/String;)[B
+        90: astore        6
+        92: aload         6
+        94: ifnull        113
+        97: aload_0
+        98: getfield      #60                 // Field resourceCache:Ljava/util/Map;
+       101: aload_1
+       102: aload         6
+       104: invokeinterface #557,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       109: pop
+       110: aload         6
+       112: areturn
+       113: iinc          4, 1
+       116: goto          53
+       119: aconst_null
+       120: astore_2
+       121: aload_1
+       122: bipush        46
+       124: bipush        47
+       126: invokevirtual #443                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+       129: ldc_w         #447                // String .class
+       132: invokevirtual #449                // Method java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+       135: astore_3
+       136: aload_0
+       137: aload_3
+       138: invokevirtual #680                // Method findResource:(Ljava/lang/String;)Ljava/net/URL;
+       141: astore        4
+       143: aload         4
+       145: ifnonnull     169
+       148: aload_0
+       149: getfield      #63                 // Field negativeResourceCache:Ljava/util/Set;
+       152: aload_1
+       153: invokeinterface #597,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       158: pop
+       159: aconst_null
+       160: astore        5
+       162: aload_2
+       163: invokestatic  #782                // Method closeSilently:(Ljava/io/Closeable;)V
+       166: aload         5
+       168: areturn
+       169: aload         4
+       171: aload_0
+       172: getfield      #1128               // Field gc112$directZip:Ltop/outlands/foundation/boot/DirectZipClassReader;
+       175: invokestatic  #1140               // Method top/outlands/foundation/boot/DirectZipClassReader.stream:(Ljava/net/URL;Ltop/outlands/foundation/boot/DirectZipClassReader;)Ljava/io/InputStream;
+       178: astore_2
+       179: aload_0
+       180: aload_2
+       181: invokevirtual #790                // Method readFully:(Ljava/io/InputStream;)[B
+       184: astore        5
+       186: aload_0
+       187: getfield      #1069               // Field gc112$fileClassBytes:Ltop/outlands/foundation/boot/FileClassBytes;
+       190: aload_1
+       191: aload         5
+       193: aload         4
+       195: invokevirtual #1075               // Method top/outlands/foundation/boot/FileClassBytes.remember:(Ljava/lang/String;[BLjava/net/URL;)V
+       198: aload         5
+       200: astore        6
+       202: aload_2
+       203: invokestatic  #782                // Method closeSilently:(Ljava/io/Closeable;)V
+       206: aload         6
+       208: areturn
+       209: astore        7
+       211: aload_2
+       212: invokestatic  #782                // Method closeSilently:(Ljava/io/Closeable;)V
+       215: aload         7
+       217: athrow
+      Exception table:
+         from    to  target type
+           121   162   209   any
+           169   202   209   any
+           209   211   209   any
+
+  public byte[] testGetClassBytes(java.lang.String) throws java.io.IOException;
+    Code:
+         0: aload_0
+         1: getfield      #1069               // Field gc112$fileClassBytes:Ltop/outlands/foundation/boot/FileClassBytes;
+         4: aload_1
+         5: invokevirtual #1071               // Method top/outlands/foundation/boot/FileClassBytes.get:(Ljava/lang/String;)[B
+         8: astore        8
+        10: aload         8
+        12: ifnull        18
+        15: aload         8
+        17: areturn
+        18: aload_1
+        19: bipush        46
+        21: invokevirtual #764                // Method java/lang/String.indexOf:(I)I
+        24: iconst_m1
+        25: if_icmpne     104
+        28: getstatic     #767                // Field RESERVED_NAMES:[Ljava/lang/String;
+        31: astore_2
+        32: aload_2
+        33: arraylength
+        34: istore_3
+        35: iconst_0
+        36: istore        4
+        38: iload         4
+        40: iload_3
+        41: if_icmpge     104
+        44: aload_2
+        45: iload         4
+        47: aaload
+        48: astore        5
+        50: aload_1
+        51: getstatic     #771                // Field java/util/Locale.ENGLISH:Ljava/util/Locale;
+        54: invokevirtual #777                // Method java/lang/String.toUpperCase:(Ljava/util/Locale;)Ljava/lang/String;
+        57: aload         5
+        59: invokevirtual #458                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        62: ifeq          98
+        65: aload_0
+        66: aload_1
+        67: invokedynamic #781,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        72: invokevirtual #481                // Method getClassBytes:(Ljava/lang/String;)[B
+        75: astore        6
+        77: aload         6
+        79: ifnull        98
+        82: aload_0
+        83: getfield      #60                 // Field resourceCache:Ljava/util/Map;
+        86: aload_1
+        87: aload         6
+        89: invokeinterface #557,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        94: pop
+        95: aload         6
+        97: areturn
+        98: iinc          4, 1
+       101: goto          38
+       104: aconst_null
+       105: astore_2
+       106: aload_1
+       107: bipush        46
+       109: bipush        47
+       111: invokevirtual #443                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+       114: ldc_w         #447                // String .class
+       117: invokevirtual #449                // Method java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+       120: astore_3
+       121: aload_0
+       122: aload_3
+       123: invokevirtual #680                // Method findResource:(Ljava/lang/String;)Ljava/net/URL;
+       126: astore        4
+       128: aload         4
+       130: ifnonnull     143
+       133: aconst_null
+       134: astore        5
+       136: aload_2
+       137: invokestatic  #782                // Method closeSilently:(Ljava/io/Closeable;)V
+       140: aload         5
+       142: areturn
+       143: aload         4
+       145: invokevirtual #786                // Method java/net/URL.openStream:()Ljava/io/InputStream;
+       148: astore_2
+       149: aload_0
+       150: aload_2
+       151: invokevirtual #790                // Method readFully:(Ljava/io/InputStream;)[B
+       154: astore        5
+       156: aload_2
+       157: invokestatic  #782                // Method closeSilently:(Ljava/io/Closeable;)V
+       160: aload         5
+       162: areturn
+       163: astore        7
+       165: aload_2
+       166: invokestatic  #782                // Method closeSilently:(Ljava/io/Closeable;)V
+       169: aload         7
+       171: athrow
+      Exception table:
+         from    to  target type
+           106   136   163   any
+           143   156   163   any
+           163   165   163   any
+
+  public void printDebugMessage();
+    Code:
+         0: getstatic     #322                // Field transformerHolder:Ltop/outlands/foundation/boot/TransformerHolder;
+         3: getfield      #416                // Field top/outlands/foundation/boot/TransformerHolder.debugPrinter:Ljava/lang/Runnable;
+         6: invokeinterface #420,  1          // InterfaceMethod java/lang/Runnable.run:()V
+        11: return
+
+  public java.util.Map<java.lang.String, java.lang.Class<?>> getCachedClasses();
+    Code:
+         0: aload_0
+         1: getfield      #43                 // Field cachedClasses:Ljava/util/Map;
+         4: areturn
+
+  public java.util.Set<java.lang.String> getInvalidClasses();
+    Code:
+         0: aload_0
+         1: getfield      #57                 // Field invalidClasses:Ljava/util/Set;
+         4: invokestatic  #794                // Method java/util/Collections.unmodifiableSet:(Ljava/util/Set;)Ljava/util/Set;
+         7: areturn
+
+  public void registerInvalidClass(java.lang.String);
+    Code:
+         0: getstatic     #308                // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #800                // String Registering invalid class {}
+         6: aload_1
+         7: invokeinterface #385,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        12: aload_0
+        13: getfield      #57                 // Field invalidClasses:Ljava/util/Set;
+        16: aload_1
+        17: invokeinterface #597,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        22: pop
+        23: return
+
+  public java.lang.Class<?> defineClass(java.lang.String, byte[]);
+    Code:
+         0: getstatic     #265                // Field DUMP:Z
+         3: ifeq          12
+         6: aload_0
+         7: aload_2
+         8: aload_1
+         9: invokevirtual #561                // Method saveClassBytes:([BLjava/lang/String;)V
+        12: aload_0
+        13: aload_1
+        14: aload_2
+        15: iconst_0
+        16: aload_2
+        17: arraylength
+        18: invokevirtual #802                // Method defineClass:(Ljava/lang/String;[BII)Ljava/lang/Class;
+        21: astore_3
+        22: aload_0
+        23: getfield      #43                 // Field cachedClasses:Ljava/util/Map;
+        26: aload_1
+        27: aload_3
+        28: invokeinterface #557,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        33: pop
+        34: aload_3
+        35: areturn
+
+  public java.lang.Class<?> defineClass(java.lang.String, byte[], java.security.CodeSource);
+    Code:
+         0: getstatic     #265                // Field DUMP:Z
+         3: ifeq          12
+         6: aload_0
+         7: aload_2
+         8: aload_1
+         9: invokevirtual #561                // Method saveClassBytes:([BLjava/lang/String;)V
+        12: aload_0
+        13: aload_1
+        14: aload_2
+        15: iconst_0
+        16: aload_2
+        17: arraylength
+        18: aload_3
+        19: invokevirtual #577                // Method defineClass:(Ljava/lang/String;[BIILjava/security/CodeSource;)Ljava/lang/Class;
+        22: astore        4
+        24: aload_0
+        25: getfield      #43                 // Field cachedClasses:Ljava/util/Map;
+        28: aload_1
+        29: aload         4
+        31: invokeinterface #557,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        36: pop
+        37: aload         4
+        39: areturn
+
+  public boolean isClassLoaded(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #805                // Method findLoadedClass:(Ljava/lang/String;)Ljava/lang/Class;
+         5: ifnull        12
+         8: iconst_1
+         9: goto          13
+        12: iconst_0
+        13: ireturn
+
+  public boolean isClassExist(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #808                // Method testGetClassBytes:(Ljava/lang/String;)[B
+         5: ifnull        12
+         8: iconst_1
+         9: goto          13
+        12: iconst_0
+        13: ireturn
+        14: astore_2
+        15: iconst_0
+        16: ireturn
+      Exception table:
+         from    to  target type
+             0    13    14   Class java/lang/Throwable
+
+  public java.lang.Package definePackage(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aconst_null
+         3: aconst_null
+         4: invokevirtual #495                // Method definePackage:(Ljava/lang/String;Ljava/util/jar/Manifest;Ljava/net/URL;)Ljava/lang/Package;
+         7: areturn
+
+  protected static void closeSilently(java.io.Closeable);
+    Code:
+         0: aload_0
+         1: ifnull        14
+         4: aload_0
+         5: invokeinterface #811,  1          // InterfaceMethod java/io/Closeable.close:()V
+        10: goto          14
+        13: astore_1
+        14: return
+      Exception table:
+         from    to  target type
+             4    10    13   Class java/io/IOException
+
+  public void clearNegativeEntries(java.util.Set<java.lang.String>);
+    Code:
+         0: aload_0
+         1: getfield      #63                 // Field negativeResourceCache:Ljava/util/Set;
+         4: aload_1
+         5: invokeinterface #814,  2          // InterfaceMethod java/util/Set.removeAll:(Ljava/util/Collection;)Z
+        10: pop
+        11: return
+
+  public java.util.List<java.lang.String> getTransformerExclusions();
+    Code:
+         0: getstatic     #541                // Field transformerExceptions:Ltop/outlands/foundation/boot/PrefixMatcher;
+         3: invokevirtual #817                // Method top/outlands/foundation/boot/PrefixMatcher.prefixes:()Ljava/util/List;
+         6: areturn
+
+  static {};
+    Code:
+         0: new           #366                // class top/outlands/foundation/boot/PrefixMatcher
+         3: dup
+         4: invokespecial #820                // Method top/outlands/foundation/boot/PrefixMatcher."<init>":()V
+         7: putstatic     #605                // Field classLoaderInclusions:Ltop/outlands/foundation/boot/PrefixMatcher;
+        10: new           #366                // class top/outlands/foundation/boot/PrefixMatcher
+        13: dup
+        14: invokespecial #820                // Method top/outlands/foundation/boot/PrefixMatcher."<init>":()V
+        17: putstatic     #361                // Field classLoaderExceptions:Ltop/outlands/foundation/boot/PrefixMatcher;
+        20: new           #366                // class top/outlands/foundation/boot/PrefixMatcher
+        23: dup
+        24: invokespecial #820                // Method top/outlands/foundation/boot/PrefixMatcher."<init>":()V
+        27: putstatic     #541                // Field transformerExceptions:Ltop/outlands/foundation/boot/PrefixMatcher;
+        30: bipush        22
+        32: anewarray     #290                // class java/lang/String
+        35: dup
+        36: iconst_0
+        37: ldc_w         #821                // String CON
+        40: aastore
+        41: dup
+        42: iconst_1
+        43: ldc_w         #823                // String PRN
+        46: aastore
+        47: dup
+        48: iconst_2
+        49: ldc_w         #825                // String AUX
+        52: aastore
+        53: dup
+        54: iconst_3
+        55: ldc_w         #827                // String NUL
+        58: aastore
+        59: dup
+        60: iconst_4
+        61: ldc_w         #829                // String COM1
+        64: aastore
+        65: dup
+        66: iconst_5
+        67: ldc_w         #831                // String COM2
+        70: aastore
+        71: dup
+        72: bipush        6
+        74: ldc_w         #833                // String COM3
+        77: aastore
+        78: dup
+        79: bipush        7
+        81: ldc_w         #835                // String COM4
+        84: aastore
+        85: dup
+        86: bipush        8
+        88: ldc_w         #837                // String COM5
+        91: aastore
+        92: dup
+        93: bipush        9
+        95: ldc_w         #839                // String COM6
+        98: aastore
+        99: dup
+       100: bipush        10
+       102: ldc_w         #841                // String COM7
+       105: aastore
+       106: dup
+       107: bipush        11
+       109: ldc_w         #843                // String COM8
+       112: aastore
+       113: dup
+       114: bipush        12
+       116: ldc_w         #845                // String COM9
+       119: aastore
+       120: dup
+       121: bipush        13
+       123: ldc_w         #847                // String LPT1
+       126: aastore
+       127: dup
+       128: bipush        14
+       130: ldc_w         #849                // String LPT2
+       133: aastore
+       134: dup
+       135: bipush        15
+       137: ldc_w         #851                // String LPT3
+       140: aastore
+       141: dup
+       142: bipush        16
+       144: ldc_w         #853                // String LPT4
+       147: aastore
+       148: dup
+       149: bipush        17
+       151: ldc_w         #855                // String LPT5
+       154: aastore
+       155: dup
+       156: bipush        18
+       158: ldc_w         #857                // String LPT6
+       161: aastore
+       162: dup
+       163: bipush        19
+       165: ldc_w         #859                // String LPT7
+       168: aastore
+       169: dup
+       170: bipush        20
+       172: ldc_w         #861                // String LPT8
+       175: aastore
+       176: dup
+       177: bipush        21
+       179: ldc_w         #863                // String LPT9
+       182: aastore
+       183: putstatic     #767                // Field RESERVED_NAMES:[Ljava/lang/String;
+       186: ldc_w         #865                // String foundation.dump
+       189: ldc_w         #867                // String false
+       192: invokestatic  #869                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       195: invokestatic  #875                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+       198: putstatic     #265                // Field DUMP:Z
+       201: ldc_w         #880                // String foundation.verbose
+       204: ldc_w         #867                // String false
+       207: invokestatic  #869                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       210: invokestatic  #875                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+       213: putstatic     #298                // Field VERBOSE:Z
+       216: ldc_w         #882                // String foundation.target
+       219: ldc_w         #437                // String
+       222: invokestatic  #869                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       225: putstatic     #301                // Field TARGET:Ljava/lang/String;
+       228: new           #327                // class top/outlands/foundation/boot/TransformerHolder
+       231: dup
+       232: invokespecial #884                // Method top/outlands/foundation/boot/TransformerHolder."<init>":()V
+       235: putstatic     #322                // Field transformerHolder:Ltop/outlands/foundation/boot/TransformerHolder;
+       238: new           #654                // class java/util/jar/Manifest
+       241: dup
+       242: invokespecial #885                // Method java/util/jar/Manifest."<init>":()V
+       245: putstatic     #886                // Field EMPTY:Ljava/util/jar/Manifest;
+       248: return
+
+  public static void gc112$finishFileClassBytes(java.lang.ClassLoader, java.util.concurrent.ConcurrentMap);
+    Code:
+         0: aload_0
+         1: instanceof    #2                  // class top/outlands/foundation/boot/ActualClassLoader
+         4: ifeq          25
+         7: aload_0
+         8: checkcast     #2                  // class top/outlands/foundation/boot/ActualClassLoader
+        11: getfield      #1069               // Field gc112$fileClassBytes:Ltop/outlands/foundation/boot/FileClassBytes;
+        14: aload_1
+        15: invokevirtual #1081               // Method top/outlands/foundation/boot/FileClassBytes.finish:(Ljava/util/concurrent/ConcurrentMap;)V
+        18: aload_0
+        19: checkcast     #2                  // class top/outlands/foundation/boot/ActualClassLoader
+        22: invokespecial #1103               // Method gc112$releaseJarResourceIndex:()V
+        25: return
+
+  public java.net.URL findResource(java.lang.String);
+    Code:
+         0: aload_0
+         1: getfield      #1089               // Field gc112$jarResourceIndex:Ltop/outlands/foundation/boot/JarResourceIndex;
+         4: astore_2
+         5: aload_2
+         6: ifnull        15
+         9: aload_2
+        10: aload_1
+        11: invokevirtual #1091               // Method top/outlands/foundation/boot/JarResourceIndex.findResource:(Ljava/lang/String;)Ljava/net/URL;
+        14: areturn
+        15: aload_0
+        16: aload_1
+        17: invokespecial #1104               // Method java/net/URLClassLoader.findResource:(Ljava/lang/String;)Ljava/net/URL;
+        20: areturn
+
+  public java.util.Enumeration findResources(java.lang.String) throws java.io.IOException;
+    Code:
+         0: aload_0
+         1: getfield      #1089               // Field gc112$jarResourceIndex:Ltop/outlands/foundation/boot/JarResourceIndex;
+         4: astore_2
+         5: aload_2
+         6: ifnull        15
+         9: aload_2
+        10: aload_1
+        11: invokevirtual #1095               // Method top/outlands/foundation/boot/JarResourceIndex.findResources:(Ljava/lang/String;)Ljava/util/Enumeration;
+        14: areturn
+        15: aload_0
+        16: aload_1
+        17: invokespecial #1105               // Method java/net/URLClassLoader.findResources:(Ljava/lang/String;)Ljava/util/Enumeration;
+        20: areturn
+
+  public void close() throws java.io.IOException;
+    Code:
+         0: aload_0
+         1: getfield      #1128               // Field gc112$directZip:Ltop/outlands/foundation/boot/DirectZipClassReader;
+         4: invokevirtual #1143               // Method top/outlands/foundation/boot/DirectZipClassReader.clear:()V
+         7: aload_0
+         8: invokespecial #1108               // Method gc112$closeJarResourceIndex:()V
+        11: aload_0
+        12: invokespecial #1097               // Method java/net/URLClassLoader.close:()V
+        15: return
+        16: astore_1
+        17: aload_0
+        18: invokespecial #1097               // Method java/net/URLClassLoader.close:()V
+        21: aload_1
+        22: athrow
+      Exception table:
+         from    to  target type
+             7    11    16   any
+
+  private top.outlands.foundation.boot.JarResourceIndex gc112$liveJarResourceIndex();
+    Code:
+         0: aload_0
+         1: getfield      #1089               // Field gc112$jarResourceIndex:Ltop/outlands/foundation/boot/JarResourceIndex;
+         4: astore_1
+         5: aload_1
+         6: ifnull        11
+         9: aload_1
+        10: areturn
+        11: aload_0
+        12: getfield      #1114               // Field gc112$retiredJarResourceIndex:Ljava/lang/ref/WeakReference;
+        15: astore_2
+        16: aload_2
+        17: ifnull        28
+        20: aload_2
+        21: invokevirtual #1117               // Method java/lang/ref/WeakReference.get:()Ljava/lang/Object;
+        24: checkcast     #1083               // class top/outlands/foundation/boot/JarResourceIndex
+        27: areturn
+        28: aconst_null
+        29: areturn
+
+  private void gc112$releaseJarResourceIndex();
+    Code:
+         0: aload_0
+         1: getfield      #1128               // Field gc112$directZip:Ltop/outlands/foundation/boot/DirectZipClassReader;
+         4: invokevirtual #1143               // Method top/outlands/foundation/boot/DirectZipClassReader.clear:()V
+         7: aload_0
+         8: getfield      #1089               // Field gc112$jarResourceIndex:Ltop/outlands/foundation/boot/JarResourceIndex;
+        11: astore_1
+        12: aload_1
+        13: ifnull        33
+        16: aload_0
+        17: new           #1116               // class java/lang/ref/WeakReference
+        20: dup
+        21: aload_1
+        22: invokespecial #1119               // Method java/lang/ref/WeakReference."<init>":(Ljava/lang/Object;)V
+        25: putfield      #1114               // Field gc112$retiredJarResourceIndex:Ljava/lang/ref/WeakReference;
+        28: aload_0
+        29: aconst_null
+        30: putfield      #1089               // Field gc112$jarResourceIndex:Ltop/outlands/foundation/boot/JarResourceIndex;
+        33: return
+
+  private void gc112$addIndexURL(java.net.URL);
+    Code:
+         0: aload_0
+         1: invokespecial #1121               // Method gc112$liveJarResourceIndex:()Ltop/outlands/foundation/boot/JarResourceIndex;
+         4: astore_2
+         5: aload_2
+         6: ifnull        14
+         9: aload_2
+        10: aload_1
+        11: invokevirtual #1090               // Method top/outlands/foundation/boot/JarResourceIndex.addURL:(Ljava/net/URL;)V
+        14: return
+
+  private void gc112$closeJarResourceIndex() throws java.io.IOException;
+    Code:
+         0: aload_0
+         1: invokespecial #1121               // Method gc112$liveJarResourceIndex:()Ltop/outlands/foundation/boot/JarResourceIndex;
+         4: astore_1
+         5: aload_1
+         6: ifnull        13
+         9: aload_1
+        10: invokevirtual #1096               // Method top/outlands/foundation/boot/JarResourceIndex.close:()V
+        13: return
+}

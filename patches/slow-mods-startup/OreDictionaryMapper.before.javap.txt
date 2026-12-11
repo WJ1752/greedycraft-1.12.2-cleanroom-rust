@@ -1,0 +1,112 @@
+Compiled from "OreDictionaryMapper.java"
+public class moze_intel.projecte.emc.mappers.OreDictionaryMapper implements moze_intel.projecte.emc.mappers.IEMCMapper<moze_intel.projecte.emc.json.NormalizedSimpleStack, java.lang.Long> {
+  private static final java.util.Set<java.lang.String> BLACKLIST_EXCEPTIONS;
+
+  public moze_intel.projecte.emc.mappers.OreDictionaryMapper();
+    Code:
+       0: aload_0
+       1: invokespecial #15                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public void addMappings(moze_intel.projecte.emc.collector.IMappingCollector<moze_intel.projecte.emc.json.NormalizedSimpleStack, java.lang.Long>, net.minecraftforge.common.config.Configuration);
+    Code:
+       0: aload_2
+       1: ldc           #21                 // String blacklistOresAndDusts
+       3: ldc           #23                 // String
+       5: iconst_1
+       6: ldc           #25                 // String Set EMC=0 for everything that has an OD Name that starts with `ore`, `dust` or `crushed` besides `dustPlastic`
+       8: invokevirtual #31                 // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+      11: ifeq          176
+      14: invokestatic  #37                 // Method net/minecraftforge/oredict/OreDictionary.getOreNames:()[Ljava/lang/String;
+      17: astore_3
+      18: aload_3
+      19: arraylength
+      20: istore        4
+      22: iconst_0
+      23: istore        5
+      25: iload         5
+      27: iload         4
+      29: if_icmpge     176
+      32: aload_3
+      33: iload         5
+      35: aaload
+      36: astore        6
+      38: aload         6
+      40: ifnonnull     46
+      43: goto          170
+      46: aload         6
+      48: ldc           #43                 // String ore
+      50: invokevirtual #47                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      53: ifne          76
+      56: aload         6
+      58: ldc           #49                 // String dust
+      60: invokevirtual #47                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      63: ifne          76
+      66: aload         6
+      68: ldc           #51                 // String crushed
+      70: invokevirtual #47                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      73: ifeq          170
+      76: getstatic     #53                 // Field BLACKLIST_EXCEPTIONS:Ljava/util/Set;
+      79: aload         6
+      81: invokeinterface #59,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      86: ifeq          92
+      89: goto          170
+      92: aload         6
+      94: invokestatic  #65                 // Method moze_intel/projecte/utils/ItemHelper.getODItems:(Ljava/lang/String;)Ljava/util/List;
+      97: invokeinterface #71,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     102: astore        7
+     104: aload         7
+     106: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     111: ifeq          170
+     114: aload         7
+     116: invokeinterface #81,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     121: checkcast     #83                 // class net/minecraft/item/ItemStack
+     124: astore        8
+     126: aload         8
+     128: invokevirtual #86                 // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+     131: ifeq          137
+     134: goto          104
+     137: aload_1
+     138: aload         8
+     140: invokestatic  #92                 // Method moze_intel/projecte/emc/json/NSSItem.create:(Lnet/minecraft/item/ItemStack;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+     143: lconst_0
+     144: invokestatic  #98                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     147: invokeinterface #104,  3          // InterfaceMethod moze_intel/projecte/emc/collector/IMappingCollector.setValueBefore:(Ljava/lang/Object;Ljava/lang/Comparable;)V
+     152: aload_1
+     153: aload         8
+     155: invokestatic  #92                 // Method moze_intel/projecte/emc/json/NSSItem.create:(Lnet/minecraft/item/ItemStack;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+     158: lconst_0
+     159: invokestatic  #98                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     162: invokeinterface #107,  3          // InterfaceMethod moze_intel/projecte/emc/collector/IMappingCollector.setValueAfter:(Ljava/lang/Object;Ljava/lang/Comparable;)V
+     167: goto          104
+     170: iinc          5, 1
+     173: goto          25
+     176: return
+
+  public java.lang.String getName();
+    Code:
+       0: ldc           #120                // String OreDictionaryMapper
+       2: areturn
+
+  public java.lang.String getDescription();
+    Code:
+       0: ldc           #123                // String Blacklist some OreDictionary names from getting an EMC value
+       2: areturn
+
+  public boolean isAvailable();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  static {};
+    Code:
+       0: iconst_1
+       1: anewarray     #41                 // class java/lang/String
+       4: dup
+       5: iconst_0
+       6: ldc           #127                // String dustPlastic
+       8: aastore
+       9: invokestatic  #133                // Method com/google/common/collect/Sets.newHashSet:([Ljava/lang/Object;)Ljava/util/HashSet;
+      12: putstatic     #53                 // Field BLACKLIST_EXCEPTIONS:Ljava/util/Set;
+      15: return
+}

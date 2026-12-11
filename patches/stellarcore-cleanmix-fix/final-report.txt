@@ -1,0 +1,117 @@
+StellarCore CleanMix finishing and install report
+
+The verified .work/StellarCore.candidate.jar is installed at
+instance/game/mods/StellarCore-1.6.11.jar.
+Installed/candidate SHA256:
+43edd676ebd0e1b9911622ae399b7b97e165fbee6c7c037fd5ea7bb6002e3f94
+Original baseline SHA256:
+1916c1326faf8cd934f6ba023ec4925c2ee0f4672f09461b53ab012267d0d511
+
+Only github/kasuminova/stellarcore/mixin/StellarCoreEarlyMixinLoader.class
+differs from baseline-sha256.json. All other 1326 entry payload hashes match.
+The 1327 unique entry names, their order, ZIP metadata, CRC checks and loader
+class version 52 passed. All 7 protected source hashes still match the recorded
+baseline. install-report.json records their exact expected and final hashes.
+No concurrent drift was observed in the candidate, original, config, historical
+log, existing test output, baseline or seven protected sources during finishing.
+
+Wave3 shows Cleanroom discovers mods before StellarCore registers its ASM parser
+mixin; CleanMix then reports ASMModParser was loaded too early. The existing
+patch reuses isCleanroomLoader() to suppress just that mixin on Cleanroom, even
+if the option is enabled later. Ordinary Forge still honors the configured
+ASMModParserImprovements value. The existing config keeps that option false.
+
+PatchCleanMixGate.java now uses Java 8 syntax and Paths.get. build.py compiles
+with --release 8 and verifies both build helper classes are version 52. It reuses
+the shared patches/JeiFoamPatchIO.java ASM analysis/write implementation through
+a syntax-adapted temporary copy under this scope, without modifying the shared
+source. No replacement verifier or framework was added. One necessary build
+verification produced the exact same already-tested JAR. Both build helpers and
+all 12 existing test/probe class files are class version 52.
+
+Build command:
+python patches/stellarcore-cleanmix-fix/build.py --input patches/stellarcore-cleanmix-fix/.work/StellarCore.before.jar --output patches/stellarcore-cleanmix-fix/.work/StellarCore.rebuilt-release8.jar --jdk F:/java21
+
+ParallelTextureLoad=true is retained. The actual loader's lambda$static$42
+gates mixins.stellar_core_minecraft_texture_load.json from parallelTextureLoad.
+Wave3 registers that mixin. MixinTextureMap preloads with Collection.parallelStream(),
+uses nonblocking sprite/location sets and SpriteBufferedImageCache maps, skips
+sprites with custom loaders, preserves the normal load path for uncached
+resources and catches failed preloads before falling back. Existing OptiFine
+logic initializes and joins its mipmap task. Wave3 records missing-file warnings
+on ForkJoinPool workers and later creates the 8192x8192 atlas. Missing resources
+are not evidence that disabling parallel texture loading fixes those warnings.
+The installed filename check found OptiFine_1.12.2_HD_U_G5.jar and no VintageFix
+JAR. These observed paths support keeping the enabled parallel option; this
+audit does not claim a newly measured speedup or universal compatibility.
+
+ResourceLocationCanonicalization=true and
+ResourceLocationCanonicalizationAsync=true are retained. Actual bootstrap
+bindings select lambda$static$31 for the async mixin when both options are true;
+lambda$static$30 selects the synchronous mixin only when async is false. Wave3
+registers the async mixin and starts the LowerCaseStringPool worker. The actual
+ResourceLocation and ModelResourceLocation constructor mixins defer work through
+LowerCaseStringPool. Its worker uses the existing MPSC queue and weak references;
+namespace/path/variant canonicalization uses the existing nonblocking map and
+Locale.ROOT implementation. Turning async off would select synchronous constructor
+work. The log and unchanged mixin bytecode provide no evidence to justify that
+switch. The existing config documents temporary memory overhead; this audit did
+not measure memory. The installed filename check found no CensoredASM/LoliASM/
+Fermium/Blahaj/NormalASM JAR.
+
+stellar_core.cfg was left byte-for-byte unchanged. Config SHA256:
+a8bb092df9280b7e9933f27ec931e9c68d16e00ff5ac059bd4954fa8e0bde1eb
+Read-only Wave3 reference log SHA256:
+6ee99b9620484e07070e882bea7dcf310ac20ef10825edf39a6efcb93a191c74
+
+The existing 8 scenario tests were not rerun because the rebuilt candidate is
+byte-identical to the tested candidate. Their exact output and ConfigAnytime
+false/true probe outputs are preserved below. No game launch or new end-to-end
+timing was performed or inferred. Timing in wave3-evidence.txt belongs only to
+that historical run.
+
+The scoped machine report is install-report.json. Supporting evidence is in
+build-report.json, baseline-sha256.json, wave3-evidence.txt and the three
+bytecode-audit-*.txt files. JEI and integration remain assigned to the parent.
+No git commit, push or index operations were performed.
+
+Exact pre-existing test-results.txt output follows; the original file is untouched:
+
+PASS patched=false cleanroom=false enabled=false registered=0
+PASS patched=false cleanroom=false enabled=true registered=1
+PASS patched=false cleanroom=true enabled=false registered=0
+PASS patched=false cleanroom=true enabled=true registered=1
+PASS patched=true cleanroom=false enabled=false registered=0
+PASS patched=true cleanroom=false enabled=true registered=1
+PASS patched=true cleanroom=true enabled=false registered=0
+PASS patched=true cleanroom=true enabled=true registered=0
+ASM option name: ASMModParserImprovements
+Constructor default: true
+Bound ASM option: false
+ASM option name: ASMModParserImprovements
+Constructor default: true
+Bound ASM option: true
+PASS all 1326 other JAR entries unchanged, all 7 protected sources unchanged, loader version 52
+
+Existing test-results.txt SHA256: 2ca70ab6ad9a2edfe8f22c71e94b4911dd55a7b2454ec041a323d8ac67dc2123
+
+Exact installation verification output:
+PASS verified existing candidate SHA256 43edd676ebd0e1b9911622ae399b7b97e165fbee6c7c037fd5ea7bb6002e3f94
+PASS Java 8 build reproduced identical candidate; build helpers class version 52
+PASS installed_verified_candidate_with_atomic_replace
+PASS installed JAR SHA256 43edd676ebd0e1b9911622ae399b7b97e165fbee6c7c037fd5ea7bb6002e3f94
+PASS installed JAR CRC, 1327 unique names and entry order unchanged
+PASS all 1326 other JAR entry SHA256 values unchanged; only github/kasuminova/stellarcore/mixin/StellarCoreEarlyMixinLoader.class changed
+PASS ZIP entry metadata preserved; loader class version 52
+PASS 7/7 protected sources unchanged from recorded baseline
+PASS all 12 existing test helper class files version 52
+PASS config bytes unchanged SHA256 a8bb092df9280b7e9933f27ec931e9c68d16e00ff5ac059bd4954fa8e0bde1eb
+PASS read-only Wave3 reference log SHA256 6ee99b9620484e07070e882bea7dcf310ac20ef10825edf39a6efcb93a191c74
+PASS existing test-results.txt preserved SHA256 2ca70ab6ad9a2edfe8f22c71e94b4911dd55a7b2454ec041a323d8ac67dc2123
+INFO existing eight scenarios and configuration probe outputs reused; full suite rerun=false
+INFO new game launch=false; no new end-to-end timing claimed
+INFO concurrency drift=[]
+INFO git commit/push/index operations=false
+
+Exact build stdout:
+43edd676ebd0e1b9911622ae399b7b97e165fbee6c7c037fd5ea7bb6002e3f94  F:\反重力项目\GCR\.cache\repo-greedycraft-1.12.2-cleanroom-rust\patches\stellarcore-cleanmix-fix\.work\StellarCore.rebuilt-release8.jar

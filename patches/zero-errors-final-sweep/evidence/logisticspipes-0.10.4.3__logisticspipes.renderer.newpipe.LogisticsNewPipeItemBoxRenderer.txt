@@ -1,0 +1,164 @@
+Compiled from "LogisticsNewPipeItemBoxRenderer.java"
+public class logisticspipes.renderer.newpipe.LogisticsNewPipeItemBoxRenderer {
+  private static final int RENDER_SIZE;
+    descriptor: I
+
+  private int renderList;
+    descriptor: I
+
+  private static final net.minecraft.util.ResourceLocation BLOCKS;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  private static final java.util.Map<logisticspipes.utils.FluidIdentifier, int[]> renderLists;
+    descriptor: Ljava/util/Map;
+
+  public logisticspipes.renderer.newpipe.LogisticsNewPipeItemBoxRenderer();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #18                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iconst_m1
+         6: putfield      #20                 // Field renderList:I
+         9: return
+
+  public void doRenderItem(net.minecraft.item.ItemStack, float, double, double, double, double, double, double, double);
+    descriptor: (Lnet/minecraft/item/ItemStack;FDDDDDDD)V
+    Code:
+         0: getstatic     #35                 // Field logisticspipes/renderer/newpipe/LogisticsNewRenderPipe.innerTransportBox:Llogisticspipes/proxy/object3d/interfaces/IModel3D;
+         3: ifnonnull     7
+         6: return
+         7: invokestatic  #40                 // Method org/lwjgl/opengl/GL11.glPushMatrix:()V
+        10: aload_0
+        11: getfield      #20                 // Field renderList:I
+        14: iconst_m1
+        15: if_icmpne     101
+        18: aload_0
+        19: iconst_1
+        20: invokestatic  #46                 // Method net/minecraft/client/renderer/GLAllocation.func_74526_a:(I)I
+        23: putfield      #20                 // Field renderList:I
+        26: aload_0
+        27: getfield      #20                 // Field renderList:I
+        30: sipush        4864
+        33: invokestatic  #50                 // Method org/lwjgl/opengl/GL11.glNewList:(II)V
+        36: getstatic     #56                 // Field logisticspipes/proxy/SimpleServiceLocator.cclProxy:Llogisticspipes/proxy/interfaces/ICCLProxy;
+        39: invokeinterface #62,  1           // InterfaceMethod logisticspipes/proxy/interfaces/ICCLProxy.getRenderState:()Llogisticspipes/proxy/object3d/interfaces/IRenderState;
+        44: invokeinterface #67,  1           // InterfaceMethod logisticspipes/proxy/object3d/interfaces/IRenderState.reset:()V
+        49: getstatic     #56                 // Field logisticspipes/proxy/SimpleServiceLocator.cclProxy:Llogisticspipes/proxy/interfaces/ICCLProxy;
+        52: invokeinterface #62,  1           // InterfaceMethod logisticspipes/proxy/interfaces/ICCLProxy.getRenderState:()Llogisticspipes/proxy/object3d/interfaces/IRenderState;
+        57: bipush        7
+        59: getstatic     #73                 // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181703_c:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+        62: invokeinterface #77,  3           // InterfaceMethod logisticspipes/proxy/object3d/interfaces/IRenderState.startDrawing:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+        67: getstatic     #35                 // Field logisticspipes/renderer/newpipe/LogisticsNewRenderPipe.innerTransportBox:Llogisticspipes/proxy/object3d/interfaces/IModel3D;
+        70: iconst_1
+        71: anewarray     #79                 // class logisticspipes/proxy/object3d/interfaces/I3DOperation
+        74: dup
+        75: iconst_0
+        76: getstatic     #83                 // Field logisticspipes/renderer/newpipe/LogisticsNewRenderPipe.innerBoxTexture:Llogisticspipes/proxy/object3d/interfaces/TextureTransformation;
+        79: aastore
+        80: invokeinterface #89,  2           // InterfaceMethod logisticspipes/proxy/object3d/interfaces/IModel3D.render:([Llogisticspipes/proxy/object3d/interfaces/I3DOperation;)V
+        85: getstatic     #56                 // Field logisticspipes/proxy/SimpleServiceLocator.cclProxy:Llogisticspipes/proxy/interfaces/ICCLProxy;
+        88: invokeinterface #62,  1           // InterfaceMethod logisticspipes/proxy/interfaces/ICCLProxy.getRenderState:()Llogisticspipes/proxy/object3d/interfaces/IRenderState;
+        93: invokeinterface #92,  1           // InterfaceMethod logisticspipes/proxy/object3d/interfaces/IRenderState.draw:()V
+        98: invokestatic  #95                 // Method org/lwjgl/opengl/GL11.glEndList:()V
+       101: dload_3
+       102: dload         5
+       104: dload         7
+       106: invokestatic  #99                 // Method org/lwjgl/opengl/GL11.glTranslated:(DDD)V
+       109: invokestatic  #105                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       112: invokevirtual #109                // Method net/minecraft/client/Minecraft.func_110434_K:()Lnet/minecraft/client/renderer/texture/TextureManager;
+       115: getstatic     #111                // Field BLOCKS:Lnet/minecraft/util/ResourceLocation;
+       118: invokevirtual #117                // Method net/minecraft/client/renderer/texture/TextureManager.func_110577_a:(Lnet/minecraft/util/ResourceLocation;)V
+       121: dload         9
+       123: dload         9
+       125: dload         9
+       127: invokestatic  #120                // Method org/lwjgl/opengl/GL11.glScaled:(DDD)V
+       130: dload         15
+       132: dconst_0
+       133: dconst_1
+       134: dconst_0
+       135: invokestatic  #124                // Method org/lwjgl/opengl/GL11.glRotated:(DDDD)V
+       138: dload         13
+       140: dconst_1
+       141: dconst_0
+       142: dconst_0
+       143: invokestatic  #124                // Method org/lwjgl/opengl/GL11.glRotated:(DDDD)V
+       146: dload         15
+       148: dneg
+       149: dconst_0
+       150: dconst_1
+       151: dconst_0
+       152: invokestatic  #124                // Method org/lwjgl/opengl/GL11.glRotated:(DDDD)V
+       155: dload         11
+       157: dconst_0
+       158: dconst_1
+       159: dconst_0
+       160: invokestatic  #124                // Method org/lwjgl/opengl/GL11.glRotated:(DDDD)V
+       163: ldc2_w        #125                // double -0.5d
+       166: ldc2_w        #125                // double -0.5d
+       169: ldc2_w        #125                // double -0.5d
+       172: invokestatic  #99                 // Method org/lwjgl/opengl/GL11.glTranslated:(DDD)V
+       175: aload_0
+       176: getfield      #20                 // Field renderList:I
+       179: invokestatic  #130                // Method org/lwjgl/opengl/GL11.glCallList:(I)V
+       182: ldc2_w        #131                // double 0.5d
+       185: ldc2_w        #131                // double 0.5d
+       188: ldc2_w        #131                // double 0.5d
+       191: invokestatic  #99                 // Method org/lwjgl/opengl/GL11.glTranslated:(DDD)V
+       194: dload         13
+       196: dneg
+       197: dconst_1
+       198: dconst_0
+       199: dconst_0
+       200: invokestatic  #124                // Method org/lwjgl/opengl/GL11.glRotated:(DDDD)V
+       203: dload         11
+       205: dneg
+       206: dconst_0
+       207: dconst_1
+       208: dconst_0
+       209: invokestatic  #124                // Method org/lwjgl/opengl/GL11.glRotated:(DDDD)V
+       212: dconst_1
+       213: dload         9
+       215: ddiv
+       216: dconst_1
+       217: dload         9
+       219: ddiv
+       220: dconst_1
+       221: dload         9
+       223: ddiv
+       224: invokestatic  #120                // Method org/lwjgl/opengl/GL11.glScaled:(DDD)V
+       227: ldc2_w        #125                // double -0.5d
+       230: ldc2_w        #125                // double -0.5d
+       233: ldc2_w        #125                // double -0.5d
+       236: invokestatic  #99                 // Method org/lwjgl/opengl/GL11.glTranslated:(DDD)V
+       239: aload_1
+       240: invokevirtual #138                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+       243: ifne          275
+       246: aload_1
+       247: invokevirtual #142                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+       250: instanceof    #144                // class logisticspipes/items/LogisticsFluidContainer
+       253: ifeq          275
+       256: getstatic     #148                // Field logisticspipes/proxy/SimpleServiceLocator.logisticsFluidManager:Llogisticspipes/logistics/ILogisticsFluidManager;
+       259: aload_1
+       260: invokestatic  #154                // Method logisticspipes/utils/item/ItemIdentifierStack.getFromStack:(Lnet/minecraft/item/ItemStack;)Llogisticspipes/utils/item/ItemIdentifierStack;
+       263: invokeinterface #160,  2          // InterfaceMethod logisticspipes/logistics/ILogisticsFluidManager.getFluidFromContainer:(Llogisticspipes/utils/item/ItemIdentifierStack;)Llogisticspipes/utils/FluidIdentifierStack;
+       268: astore        17
+       270: aload         17
+       272: ifnull        275
+       275: invokestatic  #163                // Method org/lwjgl/opengl/GL11.glPopMatrix:()V
+       278: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #180                // class net/minecraft/util/ResourceLocation
+         3: dup
+         4: ldc           #182                // String textures/atlas/blocks.png
+         6: invokespecial #185                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+         9: putstatic     #111                // Field BLOCKS:Lnet/minecraft/util/ResourceLocation;
+        12: new           #187                // class java/util/HashMap
+        15: dup
+        16: invokespecial #188                // Method java/util/HashMap."<init>":()V
+        19: putstatic     #190                // Field renderLists:Ljava/util/Map;
+        22: return
+}

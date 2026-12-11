@@ -1,4 +1,4 @@
-# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.5)
+# GreedyCraft 1.12.2 Cleanroom + Java 25 + Rust 加速优化版 (v1.3.6)
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.12.2-62B47A?style=flat-square)](https://www.minecraft.net/)
 [![Cleanroom](https://img.shields.io/badge/Cleanroom-0.7.16--alpha-4C9AFF?style=flat-square)](https://github.com/CleanroomMC/Cleanroom)
@@ -6,7 +6,23 @@
 [![Rust](https://img.shields.io/badge/Rust-gc112--native-DEA584?style=flat-square)](#目录结构)
 [![License](https://img.shields.io/badge/Original%20Code-MIT-blue?style=flat-square)](#致谢与许可说明)
 
-基于 **GreedyCraft 1.35.2.118.0-fix（Minecraft 1.12.2 / 545+ 模组）** 深度迁移至 **Cleanroom + Java 25 LTS + Rust 原生预热加速** 的完整优化发行版，重点解决原版 Java 8 启动慢、内存占用高、区块加载滞后、光影/CTM 贴图异常与常见崩溃问题，并提供**标准画质、低端机流畅及低配 60 FPS 三种启动方式**。
+基于 **GreedyCraft 1.35.2.118.0-fix（Minecraft 1.12.2 / 545+ 模组）** 深度迁移至 **Cleanroom + Java 25 LTS + Rust 原生预热加速** 的完整优化发行版，重点解决原版 Java 8 启动慢、内存占用高、区块加载空洞/滞后、光影切换卡死与偶发停顿问题，并提供**标准画质、低端机流畅及低配 60 FPS 三种启动方式**。
+
+---
+
+## v1.3.6 核心优化（90 秒内启动 · 开放 8G 堆与 6 区块 ~6 GiB · 零报错 · 区块/光影/帧时间全面根治）
+
+- **启动速度突破 1.5 分钟（`81.28 s` / `87.33 s`）**：
+  - 引入 **Java 25 AOT 缓存** + **Foundation `TransformedClassCache` v4**（覆盖 55,864+ 类、紧凑开放寻址表、启动后自动释放空闲句柄，并在进入标题界面完成一次落盘后暂停游玩期全量重写，消除游玩中 255 MB 全局锁卡顿）。
+  - 自研 **`gc112-resource-fastpath-1.0.jar`** 新增 7 项启动期快路径（懒加载 `SearchTree`、零正则 `TextFormatting`、`FolderResourcePack` 索引、OptiFine `ResUtils.collectFilesZIP` 精简缓存等），实机可见窗口（`-VisibleWindow` 1920×1080）从冷启动 `175.6 s` 压降至热双缓存 **`81.28–87.33 s`**（Surge `75.37–81.19 s`），`47,493` 张纹理图集缓存 `48–61 ms` 命中。
+- **开放大堆上限 + 标准 6 区块无光影 ~6 GiB**：
+  - `balanced` 标准档不再锁死 4G：`>= 20 GiB` 主机默认 `-Xms2048M -Xmx8192M`（`12–20 GiB` 主机 `-Xmx6144M`），`-XX:MaxDirectMemorySize=1024M`，玩家可自由开启光影并拉高至 12–16 区块视距；同时通过精细 G1 堆控制与后台归还（`-XX:+ExplicitGCInvokesConcurrent`、`-XX:MaxGCPauseMillis=50`），在标准 6 区块无光影下主世界实测维持在 **`~5.96–6.09 GiB`** 工作集。
+- **零模组报错与光影秒切防崩**：
+  - 零拷贝 `StbPngDecoder`（消除 95,000+ 临时字节数组分配）、保留精简 `RESUTILS_ZIP_CACHE`（切光影 CTM 扫描从 `28,000 ms → 18 ms`，提速 **1,555×**）、选择性跳过光影重载无关监听器、加载期间窗口消息泵防 Windows 无响应。
+  - 修复 `StellarCore` 与 `TConstruct` `ModifierModelLoader` 重载方法名错配（`onResourceManagerReload` vs `func_110549_a`），彻底消除切换光影时的 31 条 `tconstruct-API` / `conarm` 报错，并降级 `cyclicmagic` 新玩家空档误报，全流程实机验收 **`runtime_errors = 0`、`crafttweaker_errors = 0`、`cleanmix_critical = 0`、`crash_reports = 0`**。
+- **区块加载提速、空洞自愈与 1% Low 帧平滑**：
+  - [chunkgenlimiter-1.1-core.jar](patches/chunk-turbo/)：服务端 `PlayerChunkMap` 已生成区块发包上限 `81 → 128`，客户端 `ChunkRenderDispatcher` 均衡 **4 线程 / 8 构建器（2:1）**；为 `ChunkProviderClient` 注入无分配 `StampedLock` 乐观读消除飞行卸载竞态；修复 `RenderGlobal.updateChunks` 与 `setupTerrain` 近身同步重建清脏竞态；修复 `ChunkRenderWorker` 缺邻块早退丢重试并内置 250ms 轻量空洞自愈器（自动清理过期 `RenderChunk.chunk` 缓存、带 4 秒冷却防空转）；关闭 `ofFastMath` 消除低头视锥误剔除。
+  - 根治 `MemoryCleaner` 因除以已提交堆导致每 30 秒 2–3 秒全停顿 STW 的隐患（`forceCleanPercentage=100`，保留进服与跨维度并发清理），平滑单 tick 区块与 CQR 地牢生成预算。主世界探索实测 **559–671 FPS**、P99 帧时间 **`8.08 ms`（124 FPS 1% Low）**，稳态 **694 FPS** / P99 **`3.60 ms`（278 FPS 1% Low）**、20 TPS 锁满。[完整实测与补丁记录](MIGRATION_LOG.md)
 
 ---
 
@@ -58,7 +74,7 @@
 
 ### 方式一：下载便携整合包（推荐，解压即玩）
 
-1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.5-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
+1. 解压 `GreedyCraft-1.12.2-Cleanroom-Rust-v1.3.6-Windows-x64.7z`，其中已包含 Java 25。可以从当前源码按下方「构建便携包」生成该文件，已发布的版本可在本仓库 **Releases** 页面查看。
 2. 将解压目录放在自己有写入权限的位置。
 3. 根据你的电脑配置双击对应入口：
 

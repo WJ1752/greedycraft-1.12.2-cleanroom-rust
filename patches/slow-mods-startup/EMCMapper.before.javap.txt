@@ -1,0 +1,396 @@
+Compiled from "EMCMapper.java"
+public final class moze_intel.projecte.emc.EMCMapper {
+  public static final java.util.Map<moze_intel.projecte.emc.SimpleStack, java.lang.Long> emc;
+
+  public static double covalenceLoss;
+
+  public static boolean covalenceLossRounding;
+
+  public moze_intel.projecte.emc.EMCMapper();
+    Code:
+       0: aload_0
+       1: invokespecial #31                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void map();
+    Code:
+       0: bipush        8
+       2: anewarray     #40                 // class moze_intel/projecte/emc/mappers/IEMCMapper
+       5: dup
+       6: iconst_0
+       7: new           #42                 // class moze_intel/projecte/emc/mappers/OreDictionaryMapper
+      10: dup
+      11: invokespecial #43                 // Method moze_intel/projecte/emc/mappers/OreDictionaryMapper."<init>":()V
+      14: aastore
+      15: dup
+      16: iconst_1
+      17: getstatic     #49                 // Field moze_intel/projecte/emc/mappers/APICustomEMCMapper.instance:Lmoze_intel/projecte/emc/mappers/APICustomEMCMapper;
+      20: aastore
+      21: dup
+      22: iconst_2
+      23: new           #51                 // class moze_intel/projecte/emc/mappers/customConversions/CustomConversionMapper
+      26: dup
+      27: invokespecial #52                 // Method moze_intel/projecte/emc/mappers/customConversions/CustomConversionMapper."<init>":()V
+      30: aastore
+      31: dup
+      32: iconst_3
+      33: new           #54                 // class moze_intel/projecte/emc/mappers/CustomEMCMapper
+      36: dup
+      37: invokespecial #55                 // Method moze_intel/projecte/emc/mappers/CustomEMCMapper."<init>":()V
+      40: aastore
+      41: dup
+      42: iconst_4
+      43: new           #57                 // class moze_intel/projecte/emc/mappers/CraftingMapper
+      46: dup
+      47: invokespecial #58                 // Method moze_intel/projecte/emc/mappers/CraftingMapper."<init>":()V
+      50: aastore
+      51: dup
+      52: iconst_5
+      53: new           #60                 // class moze_intel/projecte/emc/mappers/FluidMapper
+      56: dup
+      57: invokespecial #61                 // Method moze_intel/projecte/emc/mappers/FluidMapper."<init>":()V
+      60: aastore
+      61: dup
+      62: bipush        6
+      64: new           #63                 // class moze_intel/projecte/emc/mappers/SmeltingMapper
+      67: dup
+      68: invokespecial #64                 // Method moze_intel/projecte/emc/mappers/SmeltingMapper."<init>":()V
+      71: aastore
+      72: dup
+      73: bipush        7
+      75: new           #66                 // class moze_intel/projecte/emc/mappers/APICustomConversionMapper
+      78: dup
+      79: invokespecial #67                 // Method moze_intel/projecte/emc/mappers/APICustomConversionMapper."<init>":()V
+      82: aastore
+      83: invokestatic  #73                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      86: astore_0
+      87: new           #75                 // class moze_intel/projecte/emc/SimpleGraphMapper
+      90: dup
+      91: new           #77                 // class moze_intel/projecte/emc/arithmetics/HiddenBigFractionArithmetic
+      94: dup
+      95: invokespecial #78                 // Method moze_intel/projecte/emc/arithmetics/HiddenBigFractionArithmetic."<init>":()V
+      98: invokespecial #81                 // Method moze_intel/projecte/emc/SimpleGraphMapper."<init>":(Lmoze_intel/projecte/emc/arithmetics/IValueArithmetic;)V
+     101: astore_1
+     102: new           #83                 // class moze_intel/projecte/emc/generators/BigFractionToLongGenerator
+     105: dup
+     106: aload_1
+     107: invokespecial #86                 // Method moze_intel/projecte/emc/generators/BigFractionToLongGenerator."<init>":(Lmoze_intel/projecte/emc/generators/IValueGenerator;)V
+     110: astore_2
+     111: new           #88                 // class moze_intel/projecte/emc/collector/LongToBigFractionCollector
+     114: dup
+     115: aload_1
+     116: invokespecial #91                 // Method moze_intel/projecte/emc/collector/LongToBigFractionCollector."<init>":(Lmoze_intel/projecte/emc/collector/IExtendedMappingCollector;)V
+     119: astore_3
+     120: new           #93                 // class moze_intel/projecte/emc/collector/WildcardSetValueFixCollector
+     123: dup
+     124: aload_3
+     125: invokespecial #94                 // Method moze_intel/projecte/emc/collector/WildcardSetValueFixCollector."<init>":(Lmoze_intel/projecte/emc/collector/IExtendedMappingCollector;)V
+     128: astore_3
+     129: new           #96                 // class net/minecraftforge/common/config/Configuration
+     132: dup
+     133: new           #98                 // class java/io/File
+     136: dup
+     137: getstatic     #104                // Field moze_intel/projecte/PECore.CONFIG_DIR:Ljava/io/File;
+     140: ldc           #106                // String mapping.cfg
+     142: invokespecial #109                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     145: invokespecial #112                // Method net/minecraftforge/common/config/Configuration."<init>":(Ljava/io/File;)V
+     148: astore        4
+     150: aload         4
+     152: invokevirtual #115                // Method net/minecraftforge/common/config/Configuration.load:()V
+     155: aload         4
+     157: ldc           #117                // String dumpEverythingToFile
+     159: ldc           #119                // String general
+     161: iconst_0
+     162: ldc           #121                // String Want to take a look at the internals of EMC Calculation? Enable this to write all the conversions and setValue-Commands to config/ProjectE/mappingdump.json
+     164: invokevirtual #125                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+     167: ifeq          191
+     170: new           #127                // class moze_intel/projecte/emc/collector/DumpToFileCollector
+     173: dup
+     174: new           #98                 // class java/io/File
+     177: dup
+     178: getstatic     #104                // Field moze_intel/projecte/PECore.CONFIG_DIR:Ljava/io/File;
+     181: ldc           #129                // String mappingdump.json
+     183: invokespecial #109                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     186: aload_3
+     187: invokespecial #132                // Method moze_intel/projecte/emc/collector/DumpToFileCollector."<init>":(Ljava/io/File;Lmoze_intel/projecte/emc/collector/IExtendedMappingCollector;)V
+     190: astore_3
+     191: aload         4
+     193: ldc           #140                // String pregenerate
+     195: ldc           #119                // String general
+     197: iconst_0
+     198: ldc           #142                // String When the next EMC mapping occurs write the results to config/ProjectE/pregenerated_emc.json and only ever run the mapping again when that file does not exist, this setting is set to false, or an error occurred parsing that file.
+     200: invokevirtual #125                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+     203: istore        5
+     205: iload         5
+     207: ifeq          271
+     210: getstatic     #145                // Field moze_intel/projecte/PECore.PREGENERATED_EMC_FILE:Ljava/io/File;
+     213: invokevirtual #149                // Method java/io/File.canRead:()Z
+     216: ifeq          271
+     219: getstatic     #145                // Field moze_intel/projecte/PECore.PREGENERATED_EMC_FILE:Ljava/io/File;
+     222: new           #151                // class java/util/HashMap
+     225: dup
+     226: invokespecial #152                // Method java/util/HashMap."<init>":()V
+     229: dup
+     230: astore        6
+     232: invokestatic  #158                // Method moze_intel/projecte/emc/pregenerated/PregeneratedEMC.tryRead:(Ljava/io/File;Ljava/util/Map;)Z
+     235: ifeq          271
+     238: getstatic     #162                // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+     241: ldc           #164                // String Loaded %d values from pregenerated EMC File
+     243: iconst_1
+     244: anewarray     #4                  // class java/lang/Object
+     247: dup
+     248: iconst_0
+     249: aload         6
+     251: invokeinterface #168,  1          // InterfaceMethod java/util/Map.size:()I
+     256: invokestatic  #174                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     259: aastore
+     260: invokestatic  #180                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     263: invokeinterface #186,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+     268: goto          580
+     271: aload         4
+     273: ldc           #188                // String logEMCExploits
+     275: ldc           #119                // String general
+     277: iconst_1
+     278: ldc           #190                // String Log known EMC Exploits. This can not and will not find all possible exploits. This will only find exploits that result in fixed/custom emc values that the algorithm did not overwrite. Exploits that derive from conversions that are unknown to ProjectE will not be found.
+     280: invokevirtual #125                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+     283: invokestatic  #194                // Method moze_intel/projecte/emc/SimpleGraphMapper.setLogFoundExploits:(Z)V
+     286: ldc           #196                // String Starting to collect Mappings...
+     288: iconst_0
+     289: anewarray     #4                  // class java/lang/Object
+     292: invokestatic  #200                // Method moze_intel/projecte/PECore.debugLog:(Ljava/lang/String;[Ljava/lang/Object;)V
+     295: aload_0
+     296: invokeinterface #204,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     301: astore        7
+     303: aload         7
+     305: invokeinterface #209,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     310: ifeq          483
+     313: aload         7
+     315: invokeinterface #213,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     320: checkcast     #40                 // class moze_intel/projecte/emc/mappers/IEMCMapper
+     323: astore        8
+     325: aload         4
+     327: aload         8
+     329: invokeinterface #217,  1          // InterfaceMethod moze_intel/projecte/emc/mappers/IEMCMapper.getName:()Ljava/lang/String;
+     334: ldc           #219                // String enabledMappers
+     336: aload         8
+     338: invokeinterface #222,  1          // InterfaceMethod moze_intel/projecte/emc/mappers/IEMCMapper.isAvailable:()Z
+     343: aload         8
+     345: invokeinterface #225,  1          // InterfaceMethod moze_intel/projecte/emc/mappers/IEMCMapper.getDescription:()Ljava/lang/String;
+     350: invokevirtual #125                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+     353: ifeq          451
+     356: aload         8
+     358: invokeinterface #222,  1          // InterfaceMethod moze_intel/projecte/emc/mappers/IEMCMapper.isAvailable:()Z
+     363: ifeq          451
+     366: aload         8
+     368: invokeinterface #217,  1          // InterfaceMethod moze_intel/projecte/emc/mappers/IEMCMapper.getName:()Ljava/lang/String;
+     373: putstatic     #229                // Field moze_intel/projecte/emc/collector/DumpToFileCollector.currentGroupName:Ljava/lang/String;
+     376: aload         8
+     378: aload_3
+     379: new           #231                // class moze_intel/projecte/utils/PrefixConfiguration
+     382: dup
+     383: aload         4
+     385: new           #233                // class java/lang/StringBuilder
+     388: dup
+     389: invokespecial #234                // Method java/lang/StringBuilder."<init>":()V
+     392: ldc           #236                // String mapperConfigurations.
+     394: invokevirtual #240                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     397: aload         8
+     399: invokeinterface #217,  1          // InterfaceMethod moze_intel/projecte/emc/mappers/IEMCMapper.getName:()Ljava/lang/String;
+     404: invokevirtual #240                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     407: invokevirtual #243                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     410: invokespecial #246                // Method moze_intel/projecte/utils/PrefixConfiguration."<init>":(Lnet/minecraftforge/common/config/Configuration;Ljava/lang/String;)V
+     413: invokeinterface #250,  3          // InterfaceMethod moze_intel/projecte/emc/mappers/IEMCMapper.addMappings:(Lmoze_intel/projecte/emc/collector/IMappingCollector;Lnet/minecraftforge/common/config/Configuration;)V
+     418: new           #233                // class java/lang/StringBuilder
+     421: dup
+     422: invokespecial #234                // Method java/lang/StringBuilder."<init>":()V
+     425: ldc           #252                // String Collected Mappings from
+     427: invokevirtual #240                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     430: aload         8
+     432: invokevirtual #256                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     435: invokevirtual #259                // Method java/lang/Class.getName:()Ljava/lang/String;
+     438: invokevirtual #240                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     441: invokevirtual #243                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     444: iconst_0
+     445: anewarray     #4                  // class java/lang/Object
+     448: invokestatic  #200                // Method moze_intel/projecte/PECore.debugLog:(Ljava/lang/String;[Ljava/lang/Object;)V
+     451: goto          480
+     454: astore        9
+     456: getstatic     #162                // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+     459: ldc_w         #261                // String Exception during Mapping Collection from Mapper {}. PLEASE REPORT THIS! EMC VALUES MIGHT BE INCONSISTENT!
+     462: aload         8
+     464: invokevirtual #256                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     467: invokevirtual #259                // Method java/lang/Class.getName:()Ljava/lang/String;
+     470: invokeinterface #265,  3          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;Ljava/lang/Object;)V
+     475: aload         9
+     477: invokevirtual #268                // Method java/lang/Exception.printStackTrace:()V
+     480: goto          303
+     483: ldc_w         #270                // String NSSHelper
+     486: putstatic     #229                // Field moze_intel/projecte/emc/collector/DumpToFileCollector.currentGroupName:Ljava/lang/String;
+     489: aload_3
+     490: invokestatic  #275                // InterfaceMethod moze_intel/projecte/emc/json/NormalizedSimpleStack.addMappings:(Lmoze_intel/projecte/emc/collector/IMappingCollector;)V
+     493: ldc_w         #277                // String Mapping Collection finished
+     496: iconst_0
+     497: anewarray     #4                  // class java/lang/Object
+     500: invokestatic  #200                // Method moze_intel/projecte/PECore.debugLog:(Ljava/lang/String;[Ljava/lang/Object;)V
+     503: aload_3
+     504: invokeinterface #280,  1          // InterfaceMethod moze_intel/projecte/emc/collector/IExtendedMappingCollector.finishCollection:()V
+     509: ldc_w         #282                // String Starting to generate Values:
+     512: iconst_0
+     513: anewarray     #4                  // class java/lang/Object
+     516: invokestatic  #200                // Method moze_intel/projecte/PECore.debugLog:(Ljava/lang/String;[Ljava/lang/Object;)V
+     519: aload         4
+     521: invokevirtual #285                // Method net/minecraftforge/common/config/Configuration.save:()V
+     524: aload_2
+     525: invokeinterface #289,  1          // InterfaceMethod moze_intel/projecte/emc/generators/IValueGenerator.generateValues:()Ljava/util/Map;
+     530: astore        6
+     532: ldc_w         #291                // String Generated Values...
+     535: iconst_0
+     536: anewarray     #4                  // class java/lang/Object
+     539: invokestatic  #200                // Method moze_intel/projecte/PECore.debugLog:(Ljava/lang/String;[Ljava/lang/Object;)V
+     542: aload         6
+     544: invokestatic  #295                // Method filterEMCMap:(Ljava/util/Map;)V
+     547: iload         5
+     549: ifeq          580
+     552: getstatic     #145                // Field moze_intel/projecte/PECore.PREGENERATED_EMC_FILE:Ljava/io/File;
+     555: aload         6
+     557: invokestatic  #299                // Method moze_intel/projecte/emc/pregenerated/PregeneratedEMC.write:(Ljava/io/File;Ljava/util/Map;)V
+     560: ldc_w         #301                // String Wrote Pregen-file!
+     563: iconst_0
+     564: anewarray     #4                  // class java/lang/Object
+     567: invokestatic  #200                // Method moze_intel/projecte/PECore.debugLog:(Ljava/lang/String;[Ljava/lang/Object;)V
+     570: goto          580
+     573: astore        7
+     575: aload         7
+     577: invokevirtual #302                // Method java/io/IOException.printStackTrace:()V
+     580: aload         6
+     582: invokeinterface #306,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     587: invokeinterface #309,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     592: astore        7
+     594: aload         7
+     596: invokeinterface #209,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     601: ifeq          719
+     604: aload         7
+     606: invokeinterface #213,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     611: checkcast     #7                  // class java/util/Map$Entry
+     614: astore        8
+     616: aload         8
+     618: invokeinterface #312,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     623: checkcast     #314                // class moze_intel/projecte/emc/json/NSSItem
+     626: astore        9
+     628: getstatic     #320                // Field net/minecraft/item/Item.field_150901_e:Lnet/minecraft/util/registry/RegistryNamespaced;
+     631: new           #322                // class net/minecraft/util/ResourceLocation
+     634: dup
+     635: aload         9
+     637: getfield      #325                // Field moze_intel/projecte/emc/json/NSSItem.itemName:Ljava/lang/String;
+     640: invokespecial #327                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+     643: invokevirtual #333                // Method net/minecraft/util/registry/RegistryNamespaced.func_82594_a:(Ljava/lang/Object;)Ljava/lang/Object;
+     646: checkcast     #316                // class net/minecraft/item/Item
+     649: astore        10
+     651: aload         10
+     653: ifnull        692
+     656: getstatic     #335                // Field emc:Ljava/util/Map;
+     659: new           #337                // class moze_intel/projecte/emc/SimpleStack
+     662: dup
+     663: aload         10
+     665: invokevirtual #341                // Method net/minecraft/item/Item.getRegistryName:()Lnet/minecraft/util/ResourceLocation;
+     668: aload         9
+     670: getfield      #345                // Field moze_intel/projecte/emc/json/NSSItem.damage:I
+     673: invokespecial #348                // Method moze_intel/projecte/emc/SimpleStack."<init>":(Lnet/minecraft/util/ResourceLocation;I)V
+     676: aload         8
+     678: invokeinterface #351,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     683: invokeinterface #355,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     688: pop
+     689: goto          716
+     692: getstatic     #162                // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+     695: ldc_w         #357                // String Could not add EMC value for {}|{}. Can not get ItemID!
+     698: aload         9
+     700: getfield      #325                // Field moze_intel/projecte/emc/json/NSSItem.itemName:Ljava/lang/String;
+     703: aload         9
+     705: getfield      #345                // Field moze_intel/projecte/emc/json/NSSItem.damage:I
+     708: invokestatic  #174                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     711: invokeinterface #361,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     716: goto          594
+     719: getstatic     #367                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+     722: new           #369                // class moze_intel/projecte/api/event/EMCRemapEvent
+     725: dup
+     726: invokespecial #370                // Method moze_intel/projecte/api/event/EMCRemapEvent."<init>":()V
+     729: invokevirtual #376                // Method net/minecraftforge/fml/common/eventhandler/EventBus.post:(Lnet/minecraftforge/fml/common/eventhandler/Event;)Z
+     732: pop
+     733: invokestatic  #381                // Method moze_intel/projecte/playerData/Transmutation.cacheFullKnowledge:()V
+     736: invokestatic  #386                // Method moze_intel/projecte/emc/FuelMapper.loadMap:()V
+     739: invokestatic  #389                // Method moze_intel/projecte/PECore.refreshJEI:()V
+     742: return
+    Exception table:
+       from    to  target type
+         325   451   454   Class java/lang/Exception
+         552   570   573   Class java/io/IOException
+
+  private static void filterEMCMap(java.util.Map<moze_intel.projecte.emc.json.NormalizedSimpleStack, java.lang.Long>);
+    Code:
+       0: aload_0
+       1: invokeinterface #306,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       6: invokedynamic #438,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      11: invokeinterface #442,  2          // InterfaceMethod java/util/Set.removeIf:(Ljava/util/function/Predicate;)Z
+      16: pop
+      17: return
+
+  public static boolean mapContains(moze_intel.projecte.emc.SimpleStack);
+    Code:
+       0: getstatic     #335                // Field emc:Ljava/util/Map;
+       3: aload_0
+       4: invokeinterface #447,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       9: ireturn
+
+  public static long getEmcValue(moze_intel.projecte.emc.SimpleStack);
+    Code:
+       0: getstatic     #335                // Field emc:Ljava/util/Map;
+       3: aload_0
+       4: invokeinterface #454,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: checkcast     #456                // class java/lang/Long
+      12: invokevirtual #460                // Method java/lang/Long.longValue:()J
+      15: lreturn
+
+  public static void clearMaps();
+    Code:
+       0: getstatic     #335                // Field emc:Ljava/util/Map;
+       3: invokeinterface #465,  1          // InterfaceMethod java/util/Map.clear:()V
+       8: return
+
+  private static boolean lambda$filterEMCMap$0(java.util.Map$Entry);
+    Code:
+       0: aload_0
+       1: invokeinterface #312,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       6: instanceof    #314                // class moze_intel/projecte/emc/json/NSSItem
+       9: ifeq          47
+      12: aload_0
+      13: invokeinterface #312,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      18: checkcast     #314                // class moze_intel/projecte/emc/json/NSSItem
+      21: getfield      #345                // Field moze_intel/projecte/emc/json/NSSItem.damage:I
+      24: sipush        32767
+      27: if_icmpeq     47
+      30: aload_0
+      31: invokeinterface #351,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      36: checkcast     #456                // class java/lang/Long
+      39: invokevirtual #460                // Method java/lang/Long.longValue:()J
+      42: lconst_0
+      43: lcmp
+      44: ifgt          51
+      47: iconst_1
+      48: goto          52
+      51: iconst_0
+      52: ireturn
+
+  static {};
+    Code:
+       0: new           #468                // class java/util/LinkedHashMap
+       3: dup
+       4: invokespecial #469                // Method java/util/LinkedHashMap."<init>":()V
+       7: putstatic     #335                // Field emc:Ljava/util/Map;
+      10: getstatic     #473                // Field moze_intel/projecte/config/ProjectEConfig.difficulty:Lmoze_intel/projecte/config/ProjectEConfig$Difficulty;
+      13: getfield      #475                // Field moze_intel/projecte/config/ProjectEConfig$Difficulty.covalenceLoss:D
+      16: putstatic     #476                // Field covalenceLoss:D
+      19: getstatic     #473                // Field moze_intel/projecte/config/ProjectEConfig.difficulty:Lmoze_intel/projecte/config/ProjectEConfig$Difficulty;
+      22: getfield      #478                // Field moze_intel/projecte/config/ProjectEConfig$Difficulty.covalenceLossRounding:Z
+      25: putstatic     #479                // Field covalenceLossRounding:Z
+      28: return
+}

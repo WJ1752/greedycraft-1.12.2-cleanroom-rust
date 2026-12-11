@@ -1,0 +1,446 @@
+Compiled from "MixinTextureMap.java"
+public abstract class github.kasuminova.stellarcore.mixin.minecraft.texture_load.MixinTextureMap {
+  private java.util.Map<java.lang.String, net.minecraft.client.renderer.texture.TextureAtlasSprite> field_110574_e;
+
+  private int field_147636_j;
+
+  private int stellar_core$prevMipMapLevels;
+
+  private java.util.Set<net.minecraft.client.renderer.texture.TextureAtlasSprite> stellar_core$cachedTextures;
+
+  private java.util.Set<net.minecraft.util.ResourceLocation> stellar_core$cachedLocations;
+
+  public github.kasuminova.stellarcore.mixin.minecraft.texture_load.MixinTextureMap();
+    Code:
+         0: aload_0
+         1: invokespecial #41                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  protected abstract net.minecraft.util.ResourceLocation func_184396_a(net.minecraft.client.renderer.texture.TextureAtlasSprite);
+
+  private void injectLoadSpritesAfter(net.minecraft.client.resources.IResourceManager, net.minecraft.client.renderer.texture.ITextureMapPopulator, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: getstatic     #66                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+         3: invokevirtual #69                 // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.clear:()V
+         6: aload_0
+         7: new           #71                 // class github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashSet
+        10: dup
+        11: invokespecial #72                 // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashSet."<init>":()V
+        14: putfield      #74                 // Field stellar_core$cachedTextures:Ljava/util/Set;
+        17: aload_0
+        18: new           #71                 // class github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashSet
+        21: dup
+        22: invokespecial #72                 // Method github/kasuminova/stellarcore/shaded/org/jctools/maps/NonBlockingHashSet."<init>":()V
+        25: putfield      #76                 // Field stellar_core$cachedLocations:Ljava/util/Set;
+        28: aload_0
+        29: aload_1
+        30: invokespecial #80                 // Method stellar_core$initializeOptifineTask:(Lnet/minecraft/client/resources/IResourceManager;)Ljava/util/concurrent/Future;
+        33: astore        4
+        35: getstatic     #86                 // Field github/kasuminova/stellarcore/common/config/StellarCoreConfig.PERFORMANCE:Lgithub/kasuminova/stellarcore/common/config/category/Performance;
+        38: getfield      #90                 // Field github/kasuminova/stellarcore/common/config/category/Performance.vanilla:Lgithub/kasuminova/stellarcore/common/config/category/Performance$Vanilla;
+        41: getfield      #94                 // Field github/kasuminova/stellarcore/common/config/category/Performance$Vanilla.singleReadAtlasPng:Z
+        44: ifeq          53
+        47: invokestatic  #100                // Method github/kasuminova/stellarcore/client/texture/AtlasPngReader.forAtlas:()Lgithub/kasuminova/stellarcore/client/texture/AtlasPngReader;
+        50: goto          54
+        53: aconst_null
+        54: astore        5
+        56: aload_0
+        57: getfield      #104                // Field field_110574_e:Ljava/util/Map;
+        60: invokeinterface #110,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        65: invokeinterface #116,  1          // InterfaceMethod java/util/Collection.parallelStream:()Ljava/util/stream/Stream;
+        70: aload_0
+        71: aload_1
+        72: aload         5
+        74: invokedynamic #136,  0            // InvokeDynamic #0:accept:(Lgithub/kasuminova/stellarcore/mixin/minecraft/texture_load/MixinTextureMap;Lnet/minecraft/client/resources/IResourceManager;Lgithub/kasuminova/stellarcore/client/texture/AtlasPngReader;)Ljava/util/function/Consumer;
+        79: invokeinterface #142,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+        84: aload_0
+        85: new           #144                // class it/unimi/dsi/fastutil/objects/ReferenceOpenHashSet
+        88: dup
+        89: aload_0
+        90: getfield      #74                 // Field stellar_core$cachedTextures:Ljava/util/Set;
+        93: invokespecial #147                // Method it/unimi/dsi/fastutil/objects/ReferenceOpenHashSet."<init>":(Ljava/util/Collection;)V
+        96: putfield      #74                 // Field stellar_core$cachedTextures:Ljava/util/Set;
+        99: aload_0
+       100: new           #149                // class it/unimi/dsi/fastutil/objects/ObjectOpenHashSet
+       103: dup
+       104: aload_0
+       105: getfield      #76                 // Field stellar_core$cachedLocations:Ljava/util/Set;
+       108: invokespecial #150                // Method it/unimi/dsi/fastutil/objects/ObjectOpenHashSet."<init>":(Ljava/util/Collection;)V
+       111: putfield      #76                 // Field stellar_core$cachedLocations:Ljava/util/Set;
+       114: invokestatic  #156                // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+       117: invokevirtual #160                // Method net/minecraftforge/fml/client/FMLClientHandler.hasOptifine:()Z
+       120: ifne          124
+       123: return
+       124: aload_0
+       125: getfield      #162                // Field field_147636_j:I
+       128: iconst_4
+       129: if_icmplt     169
+       132: aload_0
+       133: aload         4
+       135: invokeinterface #166,  1          // InterfaceMethod java/util/concurrent/Future.get:()Ljava/lang/Object;
+       140: checkcast     #168                // class java/lang/Integer
+       143: invokevirtual #172                // Method java/lang/Integer.intValue:()I
+       146: putfield      #174                // Field stellar_core$prevMipMapLevels:I
+       149: goto          164
+       152: astore        6
+       154: new           #176                // class java/lang/RuntimeException
+       157: dup
+       158: aload         6
+       160: invokespecial #179                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+       163: athrow
+       164: aload_0
+       165: iconst_3
+       166: putfield      #162                // Field field_147636_j:I
+       169: return
+      Exception table:
+         from    to  target type
+           132   149   152   Class java/lang/Throwable
+
+  private void injectLoadTextureTail(net.minecraft.client.resources.IResourceManager, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: aload_0
+         1: invokestatic  #202                // Method it/unimi/dsi/fastutil/objects/ReferenceSets.emptySet:()Lit/unimi/dsi/fastutil/objects/ReferenceSet;
+         4: putfield      #74                 // Field stellar_core$cachedTextures:Ljava/util/Set;
+         7: aload_0
+         8: invokestatic  #207                // Method it/unimi/dsi/fastutil/objects/ObjectSets.emptySet:()Lit/unimi/dsi/fastutil/objects/ObjectSet;
+        11: putfield      #76                 // Field stellar_core$cachedLocations:Ljava/util/Set;
+        14: getstatic     #66                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+        17: invokevirtual #69                 // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.clear:()V
+        20: return
+
+  private net.minecraft.client.resources.IResource redirectGenerateMipmapsGetResource(net.minecraft.client.resources.IResourceManager, net.minecraft.util.ResourceLocation, net.minecraft.client.renderer.texture.TextureAtlasSprite) throws java.io.IOException;
+    Code:
+         0: getstatic     #66                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+         3: aload_3
+         4: invokevirtual #221                // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.getResourceAndRemove:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Lnet/minecraft/client/resources/IResource;
+         7: astore        4
+         9: aload         4
+        11: ifnull        17
+        14: aload         4
+        16: areturn
+        17: aload_1
+        18: aload_2
+        19: invokeinterface #229,  2          // InterfaceMethod net/minecraft/client/resources/IResourceManager.func_110536_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/resources/IResource;
+        24: areturn
+
+  private net.minecraft.client.resources.data.IMetadataSection redirectLoadTextureGetMetadata(net.minecraft.client.resources.IResource, java.lang.String);
+    Code:
+         0: aload_1
+         1: ifnull        12
+         4: aload_1
+         5: aload_2
+         6: invokeinterface #245,  2          // InterfaceMethod net/minecraft/client/resources/IResource.func_110526_a:(Ljava/lang/String;)Lnet/minecraft/client/resources/data/IMetadataSection;
+        11: areturn
+        12: aconst_null
+        13: areturn
+
+  private void redirectLoadTextureLoadSprite(net.minecraft.client.renderer.texture.TextureAtlasSprite, net.minecraft.client.renderer.texture.PngSizeInfo, boolean) throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: getfield      #74                 // Field stellar_core$cachedTextures:Ljava/util/Set;
+         4: aload_1
+         5: invokeinterface #258,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        10: ifne          19
+        13: aload_1
+        14: aload_2
+        15: iload_3
+        16: invokevirtual #264                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_188538_a:(Lnet/minecraft/client/renderer/texture/PngSizeInfo;Z)V
+        19: return
+
+  private net.minecraft.client.renderer.texture.PngSizeInfo redirectLoadTextureMakeFromResource(net.minecraft.client.resources.IResource) throws java.lang.Throwable;
+    Code:
+         0: aload_1
+         1: ifnull        9
+         4: aload_1
+         5: invokestatic  #275                // Method net/minecraft/client/renderer/texture/PngSizeInfo.func_188532_a:(Lnet/minecraft/client/resources/IResource;)Lnet/minecraft/client/renderer/texture/PngSizeInfo;
+         8: areturn
+         9: aconst_null
+        10: areturn
+
+  private net.minecraft.client.resources.IResource redirectLoadTextureGetResource(net.minecraft.client.resources.IResourceManager, net.minecraft.util.ResourceLocation) throws java.io.IOException;
+    Code:
+         0: aload_0
+         1: getfield      #76                 // Field stellar_core$cachedLocations:Ljava/util/Set;
+         4: aload_2
+         5: invokeinterface #258,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        10: ifne          42
+        13: getstatic     #282                // Field github/kasuminova/stellarcore/common/config/StellarCoreConfig.DEBUG:Lgithub/kasuminova/stellarcore/common/config/category/Debug;
+        16: getfield      #287                // Field github/kasuminova/stellarcore/common/config/category/Debug.enableDebugLog:Z
+        19: ifeq          34
+        22: getstatic     #293                // Field github/kasuminova/stellarcore/common/util/StellarLog.LOG:Lorg/apache/logging/log4j/Logger;
+        25: ldc_w         #295                // String [StellarCore-DEBUG] Loading uncached texture resource: {}
+        28: aload_2
+        29: invokeinterface #301,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+        34: aload_1
+        35: aload_2
+        36: invokeinterface #229,  2          // InterfaceMethod net/minecraft/client/resources/IResourceManager.func_110536_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/resources/IResource;
+        41: areturn
+        42: aconst_null
+        43: areturn
+
+  private java.util.concurrent.Future<java.lang.Integer> stellar_core$initializeOptifineTask(net.minecraft.client.resources.IResourceManager);
+    Code:
+         0: invokestatic  #156                // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+         3: invokevirtual #160                // Method net/minecraftforge/fml/client/FMLClientHandler.hasOptifine:()Z
+         6: ifeq          17
+         9: aload_0
+        10: getfield      #162                // Field field_147636_j:I
+        13: iconst_4
+        14: if_icmpge     19
+        17: aconst_null
+        18: areturn
+        19: ldc_w         #304                // class net/minecraft/client/renderer/texture/TextureMap
+        22: ldc_w         #306                // String detectMaxMipmapLevel
+        25: aconst_null
+        26: iconst_2
+        27: anewarray     #308                // class java/lang/Class
+        30: dup
+        31: iconst_0
+        32: ldc           #106                // class java/util/Map
+        34: aastore
+        35: dup
+        36: iconst_1
+        37: ldc           #225                // class net/minecraft/client/resources/IResourceManager
+        39: aastore
+        40: invokestatic  #314                // Method net/minecraftforge/fml/relauncher/ReflectionHelper.findMethod:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        43: astore_2
+        44: aload_0
+        45: aload_2
+        46: aload_1
+        47: invokedynamic #325,  0            // InvokeDynamic #1:get:(Lgithub/kasuminova/stellarcore/mixin/minecraft/texture_load/MixinTextureMap;Ljava/lang/reflect/Method;Lnet/minecraft/client/resources/IResourceManager;)Ljava/util/function/Supplier;
+        52: invokestatic  #331                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;)Ljava/util/concurrent/CompletableFuture;
+        55: areturn
+
+  private void injectLoadSpritesBeforeInitMissingImage(net.minecraft.client.resources.IResourceManager, net.minecraft.client.renderer.texture.ITextureMapPopulator, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: invokestatic  #156                // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+         3: invokevirtual #160                // Method net/minecraftforge/fml/client/FMLClientHandler.hasOptifine:()Z
+         6: ifne          10
+         9: return
+        10: aload_0
+        11: getfield      #174                // Field stellar_core$prevMipMapLevels:I
+        14: iconst_4
+        15: if_icmplt     26
+        18: aload_0
+        19: aload_0
+        20: getfield      #174                // Field stellar_core$prevMipMapLevels:I
+        23: putfield      #162                // Field field_147636_j:I
+        26: return
+
+  private net.minecraft.client.resources.data.IMetadataSection redirectLoadTextureAtlasGetMetadata(net.minecraft.client.resources.IResource, java.lang.String);
+    Code:
+         0: aload_1
+         1: ifnull        12
+         4: aload_1
+         5: aload_2
+         6: invokeinterface #245,  2          // InterfaceMethod net/minecraft/client/resources/IResource.func_110526_a:(Ljava/lang/String;)Lnet/minecraft/client/resources/data/IMetadataSection;
+        11: areturn
+        12: aconst_null
+        13: areturn
+
+  private void redirectLoadTextureAtlasLoadSprite(net.minecraft.client.renderer.texture.TextureAtlasSprite, net.minecraft.client.renderer.texture.PngSizeInfo, boolean) throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: getfield      #74                 // Field stellar_core$cachedTextures:Ljava/util/Set;
+         4: aload_1
+         5: invokeinterface #258,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        10: ifne          19
+        13: aload_1
+        14: aload_2
+        15: iload_3
+        16: invokevirtual #264                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_188538_a:(Lnet/minecraft/client/renderer/texture/PngSizeInfo;Z)V
+        19: return
+
+  private net.minecraft.client.renderer.texture.PngSizeInfo redirectLoadTextureAtlasMakeFromResource(net.minecraft.client.resources.IResource) throws java.lang.Throwable;
+    Code:
+         0: aload_1
+         1: ifnull        9
+         4: aload_1
+         5: invokestatic  #275                // Method net/minecraft/client/renderer/texture/PngSizeInfo.func_188532_a:(Lnet/minecraft/client/resources/IResource;)Lnet/minecraft/client/renderer/texture/PngSizeInfo;
+         8: areturn
+         9: aconst_null
+        10: areturn
+
+  private net.minecraft.client.resources.IResource redirectLoadTextureAtlasGetResource(net.minecraft.client.resources.IResourceManager, net.minecraft.util.ResourceLocation) throws java.io.IOException;
+    Code:
+         0: aload_0
+         1: getfield      #76                 // Field stellar_core$cachedLocations:Ljava/util/Set;
+         4: aload_2
+         5: invokeinterface #258,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        10: ifne          42
+        13: getstatic     #282                // Field github/kasuminova/stellarcore/common/config/StellarCoreConfig.DEBUG:Lgithub/kasuminova/stellarcore/common/config/category/Debug;
+        16: getfield      #287                // Field github/kasuminova/stellarcore/common/config/category/Debug.enableDebugLog:Z
+        19: ifeq          34
+        22: getstatic     #293                // Field github/kasuminova/stellarcore/common/util/StellarLog.LOG:Lorg/apache/logging/log4j/Logger;
+        25: ldc_w         #295                // String [StellarCore-DEBUG] Loading uncached texture resource: {}
+        28: aload_2
+        29: invokeinterface #301,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+        34: aload_1
+        35: aload_2
+        36: invokeinterface #229,  2          // InterfaceMethod net/minecraft/client/resources/IResourceManager.func_110536_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/resources/IResource;
+        41: areturn
+        42: aconst_null
+        43: areturn
+
+  private java.lang.Integer lambda$stellar_core$initializeOptifineTask$1(java.lang.reflect.Method, net.minecraft.client.resources.IResourceManager);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: checkcast     #304                // class net/minecraft/client/renderer/texture/TextureMap
+         5: iconst_2
+         6: anewarray     #4                  // class java/lang/Object
+         9: dup
+        10: iconst_0
+        11: aload_0
+        12: getfield      #104                // Field field_110574_e:Ljava/util/Map;
+        15: aastore
+        16: dup
+        17: iconst_1
+        18: aload_2
+        19: aastore
+        20: invokevirtual #344                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+        23: checkcast     #168                // class java/lang/Integer
+        26: invokevirtual #172                // Method java/lang/Integer.intValue:()I
+        29: invokestatic  #348                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        32: areturn
+        33: astore_3
+        34: new           #176                // class java/lang/RuntimeException
+        37: dup
+        38: aload_3
+        39: invokespecial #179                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        42: athrow
+      Exception table:
+         from    to  target type
+             0    32    33   Class java/lang/Throwable
+
+  private void lambda$injectLoadSpritesAfter$0(net.minecraft.client.resources.IResourceManager, github.kasuminova.stellarcore.client.texture.AtlasPngReader, net.minecraft.client.renderer.texture.TextureAtlasSprite);
+    Code:
+         0: aload_0
+         1: aload_3
+         2: invokevirtual #350                // Method func_184396_a:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Lnet/minecraft/util/ResourceLocation;
+         5: astore        4
+         7: aload_3
+         8: aload_1
+         9: aload         4
+        11: invokevirtual #354                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.hasCustomLoader:(Lnet/minecraft/client/resources/IResourceManager;Lnet/minecraft/util/ResourceLocation;)Z
+        14: ifeq          18
+        17: return
+        18: aconst_null
+        19: astore        5
+        21: iconst_0
+        22: istore        6
+        24: aload_2
+        25: ifnull        50
+        28: aload_1
+        29: aload         4
+        31: invokeinterface #229,  2          // InterfaceMethod net/minecraft/client/resources/IResourceManager.func_110536_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/resources/IResource;
+        36: astore        5
+        38: aload_2
+        39: aload         5
+        41: aload_3
+        42: invokevirtual #360                // Method github/kasuminova/stellarcore/client/texture/AtlasPngReader.read:(Lnet/minecraft/client/resources/IResource;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Ljava/awt/image/BufferedImage;
+        45: astore        7
+        47: goto          109
+        50: aload_1
+        51: aload         4
+        53: invokeinterface #229,  2          // InterfaceMethod net/minecraft/client/resources/IResourceManager.func_110536_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/resources/IResource;
+        58: invokestatic  #275                // Method net/minecraft/client/renderer/texture/PngSizeInfo.func_188532_a:(Lnet/minecraft/client/resources/IResource;)Lnet/minecraft/client/renderer/texture/PngSizeInfo;
+        61: astore        8
+        63: aload_1
+        64: aload         4
+        66: invokeinterface #229,  2          // InterfaceMethod net/minecraft/client/resources/IResourceManager.func_110536_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/resources/IResource;
+        71: astore        5
+        73: aload_3
+        74: aload         8
+        76: aload         5
+        78: ldc_w         #362                // String animation
+        81: invokeinterface #245,  2          // InterfaceMethod net/minecraft/client/resources/IResource.func_110526_a:(Ljava/lang/String;)Lnet/minecraft/client/resources/data/IMetadataSection;
+        86: ifnull        93
+        89: iconst_1
+        90: goto          94
+        93: iconst_0
+        94: invokevirtual #264                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_188538_a:(Lnet/minecraft/client/renderer/texture/PngSizeInfo;Z)V
+        97: aload         5
+        99: invokeinterface #366,  1          // InterfaceMethod net/minecraft/client/resources/IResource.func_110527_b:()Ljava/io/InputStream;
+       104: invokestatic  #372                // Method net/minecraft/client/renderer/texture/TextureUtil.func_177053_a:(Ljava/io/InputStream;)Ljava/awt/image/BufferedImage;
+       107: astore        7
+       109: aload         7
+       111: iconst_0
+       112: iconst_0
+       113: aload         7
+       115: invokevirtual #377                // Method java/awt/image/BufferedImage.getWidth:()I
+       118: aload         7
+       120: invokevirtual #380                // Method java/awt/image/BufferedImage.getHeight:()I
+       123: aload         7
+       125: invokevirtual #377                // Method java/awt/image/BufferedImage.getWidth:()I
+       128: aload         7
+       130: invokevirtual #380                // Method java/awt/image/BufferedImage.getHeight:()I
+       133: imul
+       134: newarray       int
+       136: iconst_0
+       137: aload         7
+       139: invokevirtual #377                // Method java/awt/image/BufferedImage.getWidth:()I
+       142: invokevirtual #384                // Method java/awt/image/BufferedImage.getRGB:(IIII[III)[I
+       145: astore        8
+       147: getstatic     #66                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+       150: aload_3
+       151: aload         7
+       153: invokevirtual #377                // Method java/awt/image/BufferedImage.getWidth:()I
+       156: aload         7
+       158: invokevirtual #380                // Method java/awt/image/BufferedImage.getHeight:()I
+       161: aload         8
+       163: invokevirtual #388                // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.put:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;II[I)V
+       166: getstatic     #66                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+       169: aload_3
+       170: aload         5
+       172: invokevirtual #391                // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.put:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/resources/IResource;)V
+       175: aload_0
+       176: getfield      #74                 // Field stellar_core$cachedTextures:Ljava/util/Set;
+       179: aload_3
+       180: invokeinterface #394,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       185: pop
+       186: aload_0
+       187: getfield      #76                 // Field stellar_core$cachedLocations:Ljava/util/Set;
+       190: aload         4
+       192: invokeinterface #394,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       197: pop
+       198: iconst_1
+       199: istore        6
+       201: iload         6
+       203: ifne          275
+       206: getstatic     #66                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+       209: aload_3
+       210: invokevirtual #397                // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.remove:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+       213: aload         5
+       215: invokestatic  #403                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+       218: goto          275
+       221: astore        7
+       223: getstatic     #293                // Field github/kasuminova/stellarcore/common/util/StellarLog.LOG:Lorg/apache/logging/log4j/Logger;
+       226: aload         7
+       228: invokeinterface #406,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/Object;)V
+       233: iload         6
+       235: ifne          275
+       238: getstatic     #66                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+       241: aload_3
+       242: invokevirtual #397                // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.remove:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+       245: aload         5
+       247: invokestatic  #403                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+       250: goto          275
+       253: astore        9
+       255: iload         6
+       257: ifne          272
+       260: getstatic     #66                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+       263: aload_3
+       264: invokevirtual #397                // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.remove:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+       267: aload         5
+       269: invokestatic  #403                // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/Closeable;)V
+       272: aload         9
+       274: athrow
+       275: return
+      Exception table:
+         from    to  target type
+            24   201   221   Class java/lang/Throwable
+            24   201   253   any
+           221   233   253   any
+           253   255   253   any
+}

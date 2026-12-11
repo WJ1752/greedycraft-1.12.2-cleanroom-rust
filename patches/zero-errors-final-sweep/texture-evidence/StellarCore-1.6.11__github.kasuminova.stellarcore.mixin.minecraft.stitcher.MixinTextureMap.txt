@@ -1,0 +1,416 @@
+Classfile jar:file:///F:/��������Ŀ/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/instance/game/mods/StellarCore-1.6.11.jar!/github/kasuminova/stellarcore/mixin/minecraft/stitcher/MixinTextureMap.class
+  Last modified 1980��2��1��; size 4672 bytes
+  SHA-256 checksum dcdbd4feaa1882c27a91bc7b057964cea1158372b941f00dc32e09fd72b8b6db
+  Compiled from "MixinTextureMap.java"
+public class github.kasuminova.stellarcore.mixin.minecraft.stitcher.MixinTextureMap
+  minor version: 0
+  major version: 52
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #2                          // github/kasuminova/stellarcore/mixin/minecraft/stitcher/MixinTextureMap
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 3, attributes: 3
+Constant pool:
+    #1 = Utf8               github/kasuminova/stellarcore/mixin/minecraft/stitcher/MixinTextureMap
+    #2 = Class              #1            // github/kasuminova/stellarcore/mixin/minecraft/stitcher/MixinTextureMap
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               MixinTextureMap.java
+    #6 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+    #7 = Utf8               value
+    #8 = Utf8               Lnet/minecraft/client/renderer/texture/TextureMap;
+    #9 = Utf8               github/kasuminova/stellarcore/common/config/category/Performance$Vanilla
+   #10 = Class              #9            // github/kasuminova/stellarcore/common/config/category/Performance$Vanilla
+   #11 = Utf8               github/kasuminova/stellarcore/common/config/category/Performance
+   #12 = Class              #11           // github/kasuminova/stellarcore/common/config/category/Performance
+   #13 = Utf8               Vanilla
+   #14 = Utf8               org/spongepowered/asm/mixin/injection/At$Shift
+   #15 = Class              #14           // org/spongepowered/asm/mixin/injection/At$Shift
+   #16 = Utf8               org/spongepowered/asm/mixin/injection/At
+   #17 = Class              #16           // org/spongepowered/asm/mixin/injection/At
+   #18 = Utf8               Shift
+   #19 = Utf8               field_110574_e
+   #20 = Utf8               Ljava/util/Map;
+   #21 = Utf8               Ljava/util/Map<Ljava/lang/String;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;>;
+   #22 = Utf8               Lorg/spongepowered/asm/mixin/Final;
+   #23 = Utf8               Lorg/spongepowered/asm/mixin/Shadow;
+   #24 = Utf8               <init>
+   #25 = Utf8               ()V
+   #26 = NameAndType        #24:#25       // "<init>":()V
+   #27 = Methodref          #4.#26        // java/lang/Object."<init>":()V
+   #28 = Utf8               this
+   #29 = Utf8               Lgithub/kasuminova/stellarcore/mixin/minecraft/stitcher/MixinTextureMap;
+   #30 = Utf8               injectLoadSpritesResetTracker
+   #31 = Utf8               (Lnet/minecraft/client/resources/IResourceManager;Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+   #32 = Utf8               Lorg/spongepowered/asm/mixin/injection/Inject;
+   #33 = Utf8               method
+   #34 = Utf8               loadSprites
+   #35 = Utf8               at
+   #36 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+   #37 = Utf8               HEAD
+   #38 = Utf8               net/minecraft/client/renderer/texture/TextureMap
+   #39 = Class              #38           // net/minecraft/client/renderer/texture/TextureMap
+   #40 = Utf8               github/kasuminova/stellarcore/client/texture/StitcherCache
+   #41 = Class              #40           // github/kasuminova/stellarcore/client/texture/StitcherCache
+   #42 = Utf8               hasCacheFor
+   #43 = Utf8               (Lnet/minecraft/client/renderer/texture/TextureMap;)Z
+   #44 = NameAndType        #42:#43       // hasCacheFor:(Lnet/minecraft/client/renderer/texture/TextureMap;)Z
+   #45 = Methodref          #41.#44       // github/kasuminova/stellarcore/client/texture/StitcherCache.hasCacheFor:(Lnet/minecraft/client/renderer/texture/TextureMap;)Z
+   #46 = Utf8               setActiveMap
+   #47 = Utf8               (Lnet/minecraft/client/renderer/texture/TextureMap;)V
+   #48 = NameAndType        #46:#47       // setActiveMap:(Lnet/minecraft/client/renderer/texture/TextureMap;)V
+   #49 = Methodref          #41.#48       // github/kasuminova/stellarcore/client/texture/StitcherCache.setActiveMap:(Lnet/minecraft/client/renderer/texture/TextureMap;)V
+   #50 = Utf8               resourceManager
+   #51 = Utf8               Lnet/minecraft/client/resources/IResourceManager;
+   #52 = Utf8               iconCreatorIn
+   #53 = Utf8               Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;
+   #54 = Utf8               ci
+   #55 = Utf8               Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+   #56 = Utf8               self
+   #57 = Utf8               injectLoadSpritesAfterRegisterSpritesFillFromCache
+   #58 = Utf8               INVOKE
+   #59 = Utf8               target
+   #60 = Utf8               Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;registerSprites(Lnet/minecraft/client/renderer/texture/TextureMap;)V
+   #61 = Utf8               shift
+   #62 = Utf8               Lorg/spongepowered/asm/mixin/injection/At$Shift;
+   #63 = Utf8               AFTER
+   #64 = Utf8               java/lang/Throwable
+   #65 = Class              #64           // java/lang/Throwable
+   #66 = Utf8               github/kasuminova/stellarcore/common/config/StellarCoreConfig
+   #67 = Class              #66           // github/kasuminova/stellarcore/common/config/StellarCoreConfig
+   #68 = Utf8               PERFORMANCE
+   #69 = Utf8               Lgithub/kasuminova/stellarcore/common/config/category/Performance;
+   #70 = NameAndType        #68:#69       // PERFORMANCE:Lgithub/kasuminova/stellarcore/common/config/category/Performance;
+   #71 = Fieldref           #67.#70       // github/kasuminova/stellarcore/common/config/StellarCoreConfig.PERFORMANCE:Lgithub/kasuminova/stellarcore/common/config/category/Performance;
+   #72 = Utf8               vanilla
+   #73 = Utf8               Lgithub/kasuminova/stellarcore/common/config/category/Performance$Vanilla;
+   #74 = NameAndType        #72:#73       // vanilla:Lgithub/kasuminova/stellarcore/common/config/category/Performance$Vanilla;
+   #75 = Fieldref           #12.#74       // github/kasuminova/stellarcore/common/config/category/Performance.vanilla:Lgithub/kasuminova/stellarcore/common/config/category/Performance$Vanilla;
+   #76 = Utf8               parallelModelLoader
+   #77 = Utf8               Z
+   #78 = NameAndType        #76:#77       // parallelModelLoader:Z
+   #79 = Fieldref           #10.#78       // github/kasuminova/stellarcore/common/config/category/Performance$Vanilla.parallelModelLoader:Z
+   #80 = Utf8               parallelTextureLoad
+   #81 = NameAndType        #80:#77       // parallelTextureLoad:Z
+   #82 = Fieldref           #10.#81       // github/kasuminova/stellarcore/common/config/category/Performance$Vanilla.parallelTextureLoad:Z
+   #83 = Utf8               getCacheFor
+   #84 = Utf8               (Lnet/minecraft/client/renderer/texture/TextureMap;)Lgithub/kasuminova/stellarcore/client/texture/StitcherCache;
+   #85 = NameAndType        #83:#84       // getCacheFor:(Lnet/minecraft/client/renderer/texture/TextureMap;)Lgithub/kasuminova/stellarcore/client/texture/StitcherCache;
+   #86 = Methodref          #41.#85       // github/kasuminova/stellarcore/client/texture/StitcherCache.getCacheFor:(Lnet/minecraft/client/renderer/texture/TextureMap;)Lgithub/kasuminova/stellarcore/client/texture/StitcherCache;
+   #87 = Utf8               getCachedSpriteNamesFromFile
+   #88 = Utf8               ()Ljava/util/Set;
+   #89 = NameAndType        #87:#88       // getCachedSpriteNamesFromFile:()Ljava/util/Set;
+   #90 = Methodref          #41.#89       // github/kasuminova/stellarcore/client/texture/StitcherCache.getCachedSpriteNamesFromFile:()Ljava/util/Set;
+   #91 = Utf8               java/util/Set
+   #92 = Class              #91           // java/util/Set
+   #93 = Utf8               isEmpty
+   #94 = Utf8               ()Z
+   #95 = NameAndType        #93:#94       // isEmpty:()Z
+   #96 = InterfaceMethodref #92.#95       // java/util/Set.isEmpty:()Z
+   #97 = Utf8               iterator
+   #98 = Utf8               ()Ljava/util/Iterator;
+   #99 = NameAndType        #97:#98       // iterator:()Ljava/util/Iterator;
+  #100 = InterfaceMethodref #92.#99       // java/util/Set.iterator:()Ljava/util/Iterator;
+  #101 = Utf8               java/util/Iterator
+  #102 = Class              #101          // java/util/Iterator
+  #103 = Utf8               hasNext
+  #104 = NameAndType        #103:#94      // hasNext:()Z
+  #105 = InterfaceMethodref #102.#104     // java/util/Iterator.hasNext:()Z
+  #106 = Utf8               next
+  #107 = Utf8               ()Ljava/lang/Object;
+  #108 = NameAndType        #106:#107     // next:()Ljava/lang/Object;
+  #109 = InterfaceMethodref #102.#108     // java/util/Iterator.next:()Ljava/lang/Object;
+  #110 = Utf8               java/lang/String
+  #111 = Class              #110          // java/lang/String
+  #112 = Methodref          #111.#95      // java/lang/String.isEmpty:()Z
+  #113 = Utf8               indexOf
+  #114 = Utf8               (I)I
+  #115 = NameAndType        #113:#114     // indexOf:(I)I
+  #116 = Methodref          #111.#115     // java/lang/String.indexOf:(I)I
+  #117 = NameAndType        #19:#20       // field_110574_e:Ljava/util/Map;
+  #118 = Fieldref           #2.#117       // github/kasuminova/stellarcore/mixin/minecraft/stitcher/MixinTextureMap.field_110574_e:Ljava/util/Map;
+  #119 = Utf8               java/util/Map
+  #120 = Class              #119          // java/util/Map
+  #121 = Utf8               containsKey
+  #122 = Utf8               (Ljava/lang/Object;)Z
+  #123 = NameAndType        #121:#122     // containsKey:(Ljava/lang/Object;)Z
+  #124 = InterfaceMethodref #120.#123     // java/util/Map.containsKey:(Ljava/lang/Object;)Z
+  #125 = Utf8               net/minecraft/util/ResourceLocation
+  #126 = Class              #125          // net/minecraft/util/ResourceLocation
+  #127 = Utf8               (Ljava/lang/String;)V
+  #128 = NameAndType        #24:#127      // "<init>":(Ljava/lang/String;)V
+  #129 = Methodref          #126.#128     // net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+  #130 = Utf8               func_174942_a
+  #131 = Utf8               (Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+  #132 = NameAndType        #130:#131     // func_174942_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+  #133 = Methodref          #39.#132      // net/minecraft/client/renderer/texture/TextureMap.func_174942_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+  #134 = Utf8               github/kasuminova/stellarcore/common/util/StellarLog
+  #135 = Class              #134          // github/kasuminova/stellarcore/common/util/StellarLog
+  #136 = Utf8               LOG
+  #137 = Utf8               Lorg/apache/logging/log4j/Logger;
+  #138 = NameAndType        #136:#137     // LOG:Lorg/apache/logging/log4j/Logger;
+  #139 = Fieldref           #135.#138     // github/kasuminova/stellarcore/common/util/StellarLog.LOG:Lorg/apache/logging/log4j/Logger;
+  #140 = Utf8               [StellarCore-MixinTextureMap] Pre-registered {} sprites from stitcher cache for atlas `{}`.
+  #141 = String             #140          // [StellarCore-MixinTextureMap] Pre-registered {} sprites from stitcher cache for atlas `{}`.
+  #142 = Utf8               java/lang/Integer
+  #143 = Class              #142          // java/lang/Integer
+  #144 = Utf8               valueOf
+  #145 = Utf8               (I)Ljava/lang/Integer;
+  #146 = NameAndType        #144:#145     // valueOf:(I)Ljava/lang/Integer;
+  #147 = Methodref          #143.#146     // java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+  #148 = Utf8               getBasePath
+  #149 = Utf8               ()Ljava/lang/String;
+  #150 = NameAndType        #148:#149     // getBasePath:()Ljava/lang/String;
+  #151 = Methodref          #39.#150      // net/minecraft/client/renderer/texture/TextureMap.getBasePath:()Ljava/lang/String;
+  #152 = Utf8               org/apache/logging/log4j/Logger
+  #153 = Class              #152          // org/apache/logging/log4j/Logger
+  #154 = Utf8               info
+  #155 = Utf8               (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #156 = NameAndType        #154:#155     // info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #157 = InterfaceMethodref #153.#156     // org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #158 = Utf8               spriteName
+  #159 = Utf8               Ljava/lang/String;
+  #160 = Utf8               cache
+  #161 = Utf8               Lgithub/kasuminova/stellarcore/client/texture/StitcherCache;
+  #162 = Utf8               cachedSpriteNames
+  #163 = Utf8               Ljava/util/Set<Ljava/lang/String;>;
+  #164 = Utf8               Ljava/util/Set;
+  #165 = Utf8               filled
+  #166 = Utf8               I
+  #167 = Utf8               Signature
+  #168 = Utf8               RuntimeVisibleAnnotations
+  #169 = Utf8               Code
+  #170 = Utf8               LineNumberTable
+  #171 = Utf8               LocalVariableTable
+  #172 = Utf8               StackMapTable
+  #173 = Utf8               LocalVariableTypeTable
+  #174 = Utf8               InnerClasses
+  #175 = Utf8               SourceFile
+  #176 = Utf8               RuntimeInvisibleAnnotations
+{
+  private java.util.Map<java.lang.String, net.minecraft.client.renderer.texture.TextureAtlasSprite> field_110574_e;
+    descriptor: Ljava/util/Map;
+    flags: (0x0002) ACC_PRIVATE
+    Signature: #21                          // Ljava/util/Map<Ljava/lang/String;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;>;
+    RuntimeVisibleAnnotations:
+      0: #22()
+        org.spongepowered.asm.mixin.Final
+      1: #23()
+        org.spongepowered.asm.mixin.Shadow
+
+  public github.kasuminova.stellarcore.mixin.minecraft.stitcher.MixinTextureMap();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #27                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 22: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lgithub/kasuminova/stellarcore/mixin/minecraft/stitcher/MixinTextureMap;
+
+  private void injectLoadSpritesResetTracker(net.minecraft.client.resources.IResourceManager, net.minecraft.client.renderer.texture.ITextureMapPopulator, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    descriptor: (Lnet/minecraft/client/resources/IResourceManager;Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=5, args_size=4
+         0: aload_0
+         1: checkcast     #39                 // class net/minecraft/client/renderer/texture/TextureMap
+         4: astore        4
+         6: aload         4
+         8: invokestatic  #45                 // Method github/kasuminova/stellarcore/client/texture/StitcherCache.hasCacheFor:(Lnet/minecraft/client/renderer/texture/TextureMap;)Z
+        11: ifeq          19
+        14: aload         4
+        16: invokestatic  #49                 // Method github/kasuminova/stellarcore/client/texture/StitcherCache.setActiveMap:(Lnet/minecraft/client/renderer/texture/TextureMap;)V
+        19: return
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 19
+          locals = [ class net/minecraft/client/renderer/texture/TextureMap ]
+      LineNumberTable:
+        line 31: 0
+        line 32: 6
+        line 33: 14
+        line 35: 19
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lgithub/kasuminova/stellarcore/mixin/minecraft/stitcher/MixinTextureMap;
+            0      20     1 resourceManager   Lnet/minecraft/client/resources/IResourceManager;
+            0      20     2 iconCreatorIn   Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;
+            0      20     3    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+            6      14     4  self   Lnet/minecraft/client/renderer/texture/TextureMap;
+    RuntimeVisibleAnnotations:
+      0: #32(#33=[s#34],#35=[@#36(#7=s#37)])
+        org.spongepowered.asm.mixin.injection.Inject(
+          method=["loadSprites"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="HEAD"
+          )]
+        )
+
+  private void injectLoadSpritesAfterRegisterSpritesFillFromCache(net.minecraft.client.resources.IResourceManager, net.minecraft.client.renderer.texture.ITextureMapPopulator, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    descriptor: (Lnet/minecraft/client/resources/IResourceManager;Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=11, args_size=4
+         0: getstatic     #71                 // Field github/kasuminova/stellarcore/common/config/StellarCoreConfig.PERFORMANCE:Lgithub/kasuminova/stellarcore/common/config/category/Performance;
+         3: getfield      #75                 // Field github/kasuminova/stellarcore/common/config/category/Performance.vanilla:Lgithub/kasuminova/stellarcore/common/config/category/Performance$Vanilla;
+         6: getfield      #79                 // Field github/kasuminova/stellarcore/common/config/category/Performance$Vanilla.parallelModelLoader:Z
+         9: ifne          25
+        12: getstatic     #71                 // Field github/kasuminova/stellarcore/common/config/StellarCoreConfig.PERFORMANCE:Lgithub/kasuminova/stellarcore/common/config/category/Performance;
+        15: getfield      #75                 // Field github/kasuminova/stellarcore/common/config/category/Performance.vanilla:Lgithub/kasuminova/stellarcore/common/config/category/Performance$Vanilla;
+        18: getfield      #82                 // Field github/kasuminova/stellarcore/common/config/category/Performance$Vanilla.parallelTextureLoad:Z
+        21: ifne          25
+        24: return
+        25: aload_0
+        26: checkcast     #39                 // class net/minecraft/client/renderer/texture/TextureMap
+        29: astore        4
+        31: aload         4
+        33: invokestatic  #86                 // Method github/kasuminova/stellarcore/client/texture/StitcherCache.getCacheFor:(Lnet/minecraft/client/renderer/texture/TextureMap;)Lgithub/kasuminova/stellarcore/client/texture/StitcherCache;
+        36: astore        5
+        38: aload         5
+        40: ifnonnull     44
+        43: return
+        44: aload         5
+        46: invokevirtual #90                 // Method github/kasuminova/stellarcore/client/texture/StitcherCache.getCachedSpriteNamesFromFile:()Ljava/util/Set;
+        49: astore        6
+        51: aload         6
+        53: invokeinterface #96,  1           // InterfaceMethod java/util/Set.isEmpty:()Z
+        58: ifeq          62
+        61: return
+        62: iconst_0
+        63: istore        7
+        65: aload         6
+        67: invokeinterface #100,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        72: astore        8
+        74: aload         8
+        76: invokeinterface #105,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        81: ifeq          165
+        84: aload         8
+        86: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        91: checkcast     #111                // class java/lang/String
+        94: astore        9
+        96: aload         9
+        98: ifnull        74
+       101: aload         9
+       103: invokevirtual #112                // Method java/lang/String.isEmpty:()Z
+       106: ifne          74
+       109: aload         9
+       111: bipush        58
+       113: invokevirtual #116                // Method java/lang/String.indexOf:(I)I
+       116: ifge          122
+       119: goto          74
+       122: aload_0
+       123: getfield      #118                // Field field_110574_e:Ljava/util/Map;
+       126: aload         9
+       128: invokeinterface #124,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       133: ifeq          139
+       136: goto          74
+       139: aload         4
+       141: new           #126                // class net/minecraft/util/ResourceLocation
+       144: dup
+       145: aload         9
+       147: invokespecial #129                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       150: invokevirtual #133                // Method net/minecraft/client/renderer/texture/TextureMap.func_174942_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       153: pop
+       154: iinc          7, 1
+       157: goto          162
+       160: astore        10
+       162: goto          74
+       165: iload         7
+       167: ifle          190
+       170: getstatic     #139                // Field github/kasuminova/stellarcore/common/util/StellarLog.LOG:Lorg/apache/logging/log4j/Logger;
+       173: ldc           #141                // String [StellarCore-MixinTextureMap] Pre-registered {} sprites from stitcher cache for atlas `{}`.
+       175: iload         7
+       177: invokestatic  #147                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       180: aload         4
+       182: invokevirtual #151                // Method net/minecraft/client/renderer/texture/TextureMap.getBasePath:()Ljava/lang/String;
+       185: invokeinterface #157,  4          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       190: return
+      Exception table:
+         from    to  target type
+           139   157   160   Class java/lang/Throwable
+      StackMapTable: number_of_entries = 10
+        frame_type = 25 /* same */
+        frame_type = 253 /* append */
+          offset_delta = 18
+          locals = [ class net/minecraft/client/renderer/texture/TextureMap, class github/kasuminova/stellarcore/client/texture/StitcherCache ]
+        frame_type = 252 /* append */
+          offset_delta = 17
+          locals = [ class java/util/Set ]
+        frame_type = 253 /* append */
+          offset_delta = 11
+          locals = [ int, class java/util/Iterator ]
+        frame_type = 252 /* append */
+          offset_delta = 47
+          locals = [ class java/lang/String ]
+        frame_type = 16 /* same */
+        frame_type = 84 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 250 /* chop */
+          offset_delta = 1
+        frame_type = 250 /* chop */
+          offset_delta = 2
+        frame_type = 24 /* same */
+      LineNumberTable:
+        line 52: 0
+        line 53: 24
+        line 56: 25
+        line 57: 31
+        line 58: 38
+        line 59: 43
+        line 62: 44
+        line 63: 51
+        line 64: 61
+        line 67: 62
+        line 68: 65
+        line 69: 96
+        line 70: 119
+        line 72: 122
+        line 73: 136
+        line 76: 139
+        line 77: 154
+        line 79: 157
+        line 78: 160
+        line 80: 162
+        line 82: 165
+        line 83: 170
+        line 85: 177
+        line 83: 185
+        line 88: 190
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           96      66     9 spriteName   Ljava/lang/String;
+            0     191     0  this   Lgithub/kasuminova/stellarcore/mixin/minecraft/stitcher/MixinTextureMap;
+            0     191     1 resourceManager   Lnet/minecraft/client/resources/IResourceManager;
+            0     191     2 iconCreatorIn   Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;
+            0     191     3    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+           31     160     4  self   Lnet/minecraft/client/renderer/texture/TextureMap;
+           38     153     5 cache   Lgithub/kasuminova/stellarcore/client/texture/StitcherCache;
+           51     140     6 cachedSpriteNames   Ljava/util/Set;
+           65     126     7 filled   I
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           51     140     6 cachedSpriteNames   Ljava/util/Set<Ljava/lang/String;>;
+    RuntimeVisibleAnnotations:
+      0: #32(#33=[s#34],#35=[@#36(#7=s#58,#59=s#60,#61=e#62.#63)])
+        org.spongepowered.asm.mixin.injection.Inject(
+          method=["loadSprites"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;registerSprites(Lnet/minecraft/client/renderer/texture/TextureMap;)V"
+            shift=Lorg/spongepowered/asm/mixin/injection/At$Shift;.AFTER
+          )]
+        )
+}
+InnerClasses:
+  public static #13= #10 of #12;          // Vanilla=class github/kasuminova/stellarcore/common/config/category/Performance$Vanilla of class github/kasuminova/stellarcore/common/config/category/Performance
+  public static final #18= #15 of #17;    // Shift=class org/spongepowered/asm/mixin/injection/At$Shift of class org/spongepowered/asm/mixin/injection/At
+SourceFile: "MixinTextureMap.java"
+RuntimeInvisibleAnnotations:
+  0: #6(#7=[c#8])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/renderer/texture/TextureMap;]
+    )

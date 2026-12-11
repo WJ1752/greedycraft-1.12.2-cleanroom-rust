@@ -1,0 +1,51 @@
+Compiled from "ASMTransformerWrapper.java"
+class net.minecraftforge.fml.common.asm.ASMTransformerWrapper$ASMGenHandler extends java.net.URLStreamHandler {
+  private net.minecraftforge.fml.common.asm.ASMTransformerWrapper$ASMGenHandler();
+    Code:
+         0: aload_0
+         1: invokespecial #22                 // Method java/net/URLStreamHandler."<init>":()V
+         4: return
+
+  protected java.net.URLConnection openConnection(java.net.URL) throws java.io.IOException;
+    Code:
+         0: aload_1
+         1: invokevirtual #35                 // Method java/net/URL.getFile:()Ljava/lang/String;
+         4: astore_2
+         5: aload_2
+         6: ldc           #37                 // String /
+         8: invokevirtual #43                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        11: ifeq          24
+        14: new           #10                 // class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler$1
+        17: dup
+        18: aload_0
+        19: aload_1
+        20: invokespecial #46                 // Method net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler$1."<init>":(Lnet/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenHandler;Ljava/net/URL;)V
+        23: areturn
+        24: aload_2
+        25: ldc           #37                 // String /
+        27: invokevirtual #50                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        30: ifne          50
+        33: new           #52                 // class java/lang/RuntimeException
+        36: dup
+        37: aload_1
+        38: invokestatic  #56                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        41: invokedynamic #68,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        46: invokespecial #71                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+        49: athrow
+        50: aload_2
+        51: iconst_1
+        52: invokevirtual #75                 // Method java/lang/String.substring:(I)Ljava/lang/String;
+        55: astore_2
+        56: getstatic     #79                 // Field net/minecraftforge/fml/common/asm/ASMTransformerWrapper.wrapperModMap:Ljava/util/Map;
+        59: aload_2
+        60: invokeinterface #84,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        65: ifeq          78
+        68: new           #12                 // class net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenConnection
+        71: dup
+        72: aload_1
+        73: aload_2
+        74: invokespecial #87                 // Method net/minecraftforge/fml/common/asm/ASMTransformerWrapper$ASMGenConnection."<init>":(Ljava/net/URL;Ljava/lang/String;)V
+        77: areturn
+        78: aconst_null
+        79: areturn
+}

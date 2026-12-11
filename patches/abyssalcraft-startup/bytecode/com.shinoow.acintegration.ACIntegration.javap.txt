@@ -1,0 +1,40 @@
+Compiled from "ACIntegration.java"
+public class com.shinoow.acintegration.ACIntegration {
+  private java.lang.String getSupporterList();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc_w         #448                // String
+         3: astore_2
+         4: new           #450                // class java/io/BufferedReader
+         7: dup
+         8: new           #452                // class java/io/InputStreamReader
+        11: dup
+        12: new           #454                // class java/net/URL
+        15: dup
+        16: ldc_w         #456                // String https://raw.githubusercontent.com/Shinoow/AbyssalCraft/master/supporters.txt
+        19: invokespecial #459                // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        22: invokevirtual #463                // Method java/net/URL.openStream:()Ljava/io/InputStream;
+        25: invokespecial #466                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        28: invokespecial #469                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        31: astore_1
+        32: aload_1
+        33: invokevirtual #472                // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        36: astore_2
+        37: aload_1
+        38: invokevirtual #475                // Method java/io/BufferedReader.close:()V
+        41: goto          64
+        44: astore_3
+        45: ldc           #51                 // String AbyssalCraft Integration
+        47: getstatic     #478                // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+        50: ldc_w         #480                // String Failed to fetch supporter list, using local version!
+        53: iconst_0
+        54: anewarray     #4                  // class java/lang/Object
+        57: invokestatic  #265                // Method net/minecraftforge/fml/common/FMLLog.log:(Ljava/lang/String;Lorg/apache/logging/log4j/Level;Ljava/lang/String;[Ljava/lang/Object;)V
+        60: ldc_w         #482                // String Gentlemangamer2015
+        63: astore_2
+        64: aload_2
+        65: areturn
+      Exception table:
+         from    to  target type
+             4    41    44   Class java/io/IOException
+

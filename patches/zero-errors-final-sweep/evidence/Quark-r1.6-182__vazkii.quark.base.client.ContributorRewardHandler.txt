@@ -1,0 +1,251 @@
+Compiled from "ContributorRewardHandler.java"
+public class vazkii.quark.base.client.ContributorRewardHandler {
+  private static final com.google.common.collect.ImmutableSet<java.lang.String> DEV_UUID;
+    descriptor: Lcom/google/common/collect/ImmutableSet;
+
+  private static final java.util.Set<java.lang.String> done;
+    descriptor: Ljava/util/Set;
+
+  private static java.lang.Thread thread;
+    descriptor: Ljava/lang/Thread;
+
+  private static java.lang.String name;
+    descriptor: Ljava/lang/String;
+
+  private static final java.util.Map<java.lang.String, java.lang.Integer> tiers;
+    descriptor: Ljava/util/Map;
+
+  private static java.util.Properties patreonTiers;
+    descriptor: Ljava/util/Properties;
+
+  public static int localPatronTier;
+    descriptor: I
+
+  public static java.lang.String featuredPatron;
+    descriptor: Ljava/lang/String;
+
+  public vazkii.quark.base.client.ContributorRewardHandler();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #58                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void setupClient();
+    descriptor: ()V
+    Code:
+         0: invokestatic  #71                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #75                 // Method net/minecraft/client/Minecraft.func_110432_I:()Lnet/minecraft/util/Session;
+         6: invokevirtual #81                 // Method net/minecraft/util/Session.func_111285_a:()Ljava/lang/String;
+         9: invokevirtual #86                 // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+        12: putstatic     #88                 // Field name:Ljava/lang/String;
+        15: return
+
+  public static void init();
+    descriptor: ()V
+    Code:
+         0: getstatic     #91                 // Field thread:Ljava/lang/Thread;
+         3: ifnull        16
+         6: getstatic     #91                 // Field thread:Ljava/lang/Thread;
+         9: invokevirtual #97                 // Method java/lang/Thread.isAlive:()Z
+        12: ifeq          16
+        15: return
+        16: new           #10                 // class vazkii/quark/base/client/ContributorRewardHandler$ThreadContributorListLoader
+        19: dup
+        20: invokespecial #98                 // Method vazkii/quark/base/client/ContributorRewardHandler$ThreadContributorListLoader."<init>":()V
+        23: putstatic     #91                 // Field thread:Ljava/lang/Thread;
+        26: return
+
+  public static int getTier(net.minecraft.entity.player.EntityPlayer);
+    descriptor: (Lnet/minecraft/entity/player/EntityPlayer;)I
+    Code:
+         0: aload_0
+         1: invokevirtual #105                // Method net/minecraft/entity/player/EntityPlayer.func_70005_c_:()Ljava/lang/String;
+         4: invokestatic  #108                // Method getTier:(Ljava/lang/String;)I
+         7: ireturn
+
+  public static int getTier(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+    Code:
+         0: getstatic     #112                // Field tiers:Ljava/util/Map;
+         3: aload_0
+         4: getstatic     #118                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+         7: invokevirtual #121                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+        10: iconst_0
+        11: invokestatic  #127                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        14: invokeinterface #133,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        19: checkcast     #123                // class java/lang/Integer
+        22: invokevirtual #137                // Method java/lang/Integer.intValue:()I
+        25: ireturn
+
+  public static void onRenderPlayer(net.minecraftforge.client.event.RenderPlayerEvent$Post);
+    descriptor: (Lnet/minecraftforge/client/event/RenderPlayerEvent$Post;)V
+    Code:
+         0: aload_0
+         1: invokevirtual #144                // Method net/minecraftforge/client/event/RenderPlayerEvent$Post.getEntityPlayer:()Lnet/minecraft/entity/player/EntityPlayer;
+         4: astore_1
+         5: aload_1
+         6: invokevirtual #148                // Method net/minecraft/entity/player/EntityPlayer.func_146103_bH:()Lcom/mojang/authlib/GameProfile;
+         9: invokestatic  #152                // Method net/minecraft/entity/player/EntityPlayer.func_146094_a:(Lcom/mojang/authlib/GameProfile;)Ljava/util/UUID;
+        12: invokevirtual #157                // Method java/util/UUID.toString:()Ljava/lang/String;
+        15: astore_2
+        16: aload_1
+        17: instanceof    #159                // class net/minecraft/client/entity/AbstractClientPlayer
+        20: ifeq          115
+        23: getstatic     #161                // Field DEV_UUID:Lcom/google/common/collect/ImmutableSet;
+        26: aload_2
+        27: invokevirtual #167                // Method com/google/common/collect/ImmutableSet.contains:(Ljava/lang/Object;)Z
+        30: ifeq          115
+        33: getstatic     #169                // Field done:Ljava/util/Set;
+        36: aload_2
+        37: invokeinterface #172,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        42: ifne          115
+        45: aload_1
+        46: checkcast     #159                // class net/minecraft/client/entity/AbstractClientPlayer
+        49: astore_3
+        50: aload_3
+        51: invokevirtual #175                // Method net/minecraft/client/entity/AbstractClientPlayer.func_152122_n:()Z
+        54: ifeq          115
+        57: aload_3
+        58: getfield      #179                // Field net/minecraft/client/entity/AbstractClientPlayer.field_175157_a:Lnet/minecraft/client/network/NetworkPlayerInfo;
+        61: getfield      #184                // Field net/minecraft/client/network/NetworkPlayerInfo.field_187107_a:Ljava/util/Map;
+        64: astore        4
+        66: new           #186                // class net/minecraft/util/ResourceLocation
+        69: dup
+        70: ldc           #187                // String quark
+        72: ldc           #189                // String textures/misc/dev_cape.png
+        74: invokespecial #192                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        77: astore        5
+        79: aload         4
+        81: getstatic     #196                // Field com/mojang/authlib/minecraft/MinecraftProfileTexture$Type.CAPE:Lcom/mojang/authlib/minecraft/MinecraftProfileTexture$Type;
+        84: aload         5
+        86: invokeinterface #199,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        91: pop
+        92: aload         4
+        94: getstatic     #202                // Field com/mojang/authlib/minecraft/MinecraftProfileTexture$Type.ELYTRA:Lcom/mojang/authlib/minecraft/MinecraftProfileTexture$Type;
+        97: aload         5
+        99: invokeinterface #199,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       104: pop
+       105: getstatic     #169                // Field done:Ljava/util/Set;
+       108: aload_2
+       109: invokeinterface #205,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       114: pop
+       115: return
+
+  public static void onPlayerJoin(net.minecraftforge.fml.common.network.FMLNetworkEvent$ClientConnectedToServerEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/network/FMLNetworkEvent$ClientConnectedToServerEvent;)V
+    Code:
+         0: invokestatic  #219                // Method init:()V
+         3: return
+
+  private static void load(java.util.Properties);
+    descriptor: (Ljava/util/Properties;)V
+    Code:
+         0: new           #224                // class java/util/ArrayList
+         3: dup
+         4: aload_0
+         5: invokevirtual #229                // Method java/util/Properties.size:()I
+         8: invokespecial #232                // Method java/util/ArrayList."<init>":(I)V
+        11: astore_1
+        12: aload_0
+        13: aload_1
+        14: invokedynamic #250,  0            // InvokeDynamic #0:accept:(Ljava/util/List;)Ljava/util/function/BiConsumer;
+        19: invokevirtual #254                // Method java/util/Properties.forEach:(Ljava/util/function/BiConsumer;)V
+        22: aload_1
+        23: invokeinterface #259,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        28: ifne          55
+        31: aload_1
+        32: invokestatic  #265                // Method java/lang/Math.random:()D
+        35: aload_1
+        36: invokeinterface #266,  1          // InterfaceMethod java/util/List.size:()I
+        41: i2d
+        42: dmul
+        43: d2i
+        44: invokeinterface #270,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        49: checkcast     #83                 // class java/lang/String
+        52: putstatic     #272                // Field featuredPatron:Ljava/lang/String;
+        55: return
+
+  private static void lambda$load$0(java.util.List, java.lang.Object, java.lang.Object);
+    descriptor: (Ljava/util/List;Ljava/lang/Object;Ljava/lang/Object;)V
+    Code:
+         0: aload_1
+         1: checkcast     #83                 // class java/lang/String
+         4: astore_3
+         5: aload_2
+         6: checkcast     #83                 // class java/lang/String
+         9: astore        4
+        11: aload         4
+        13: invokestatic  #279                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        16: istore        5
+        18: iload         5
+        20: bipush        10
+        22: if_icmpge     33
+        25: aload_0
+        26: aload_3
+        27: invokeinterface #280,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        32: pop
+        33: getstatic     #112                // Field tiers:Ljava/util/Map;
+        36: aload_3
+        37: getstatic     #118                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+        40: invokevirtual #121                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+        43: iload         5
+        45: invokestatic  #127                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        48: invokeinterface #199,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        53: pop
+        54: getstatic     #88                 // Field name:Ljava/lang/String;
+        57: ifnull        81
+        60: aload_3
+        61: getstatic     #118                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+        64: invokevirtual #121                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+        67: getstatic     #88                 // Field name:Ljava/lang/String;
+        70: invokevirtual #283                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        73: ifeq          81
+        76: iload         5
+        78: putstatic     #285                // Field localPatronTier:I
+        81: return
+
+  static java.util.Properties access$002(java.util.Properties);
+    descriptor: (Ljava/util/Properties;)Ljava/util/Properties;
+    Code:
+         0: aload_0
+         1: dup
+         2: putstatic     #294                // Field patreonTiers:Ljava/util/Properties;
+         5: areturn
+
+  static java.util.Properties access$000();
+    descriptor: ()Ljava/util/Properties;
+    Code:
+         0: getstatic     #294                // Field patreonTiers:Ljava/util/Properties;
+         3: areturn
+
+  static void access$100(java.util.Properties);
+    descriptor: (Ljava/util/Properties;)V
+    Code:
+         0: aload_0
+         1: invokestatic  #300                // Method load:(Ljava/util/Properties;)V
+         4: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc_w         #303                // String 8c826f34-113b-4238-a173-44639c53b6e6
+         3: ldc_w         #305                // String 0d054077-a977-4b19-9df9-8a4d5bf20ec3
+         6: ldc_w         #307                // String 458391f5-6303-4649-b416-e4c0d18f837a
+         9: invokestatic  #311                // Method com/google/common/collect/ImmutableSet.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableSet;
+        12: putstatic     #161                // Field DEV_UUID:Lcom/google/common/collect/ImmutableSet;
+        15: new           #313                // class java/util/WeakHashMap
+        18: dup
+        19: invokespecial #314                // Method java/util/WeakHashMap."<init>":()V
+        22: invokestatic  #320                // Method java/util/Collections.newSetFromMap:(Ljava/util/Map;)Ljava/util/Set;
+        25: putstatic     #169                // Field done:Ljava/util/Set;
+        28: new           #322                // class java/util/HashMap
+        31: dup
+        32: invokespecial #323                // Method java/util/HashMap."<init>":()V
+        35: putstatic     #112                // Field tiers:Ljava/util/Map;
+        38: iconst_0
+        39: putstatic     #285                // Field localPatronTier:I
+        42: ldc_w         #325                // String
+        45: putstatic     #272                // Field featuredPatron:Ljava/lang/String;
+        48: return
+}

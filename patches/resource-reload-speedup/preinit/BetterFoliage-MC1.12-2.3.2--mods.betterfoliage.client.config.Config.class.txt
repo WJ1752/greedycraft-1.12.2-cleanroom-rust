@@ -1,0 +1,197 @@
+Compiled from "Config.kt"
+public final class mods.betterfoliage.client.config.Config extends mods.octarinecore.common.config.DelegatingConfig {
+  static final kotlin.reflect.KProperty[] $$delegatedProperties;
+
+  private static final mods.octarinecore.common.config.ConfigPropertyBoolean enabled$delegate;
+
+  private static final mods.octarinecore.common.config.ConfigPropertyBoolean nVidia$delegate;
+
+  private static final java.util.List<mods.octarinecore.common.config.ConfigPropertyBase> forceReloadOptions;
+
+  public static final mods.betterfoliage.client.config.Config INSTANCE;
+
+  static {};
+    Code:
+         0: iconst_2
+         1: anewarray     #95                 // class kotlin/reflect/KProperty
+         4: dup
+         5: iconst_0
+         6: new           #97                 // class kotlin/jvm/internal/MutablePropertyReference1Impl
+         9: dup
+        10: ldc           #2                  // class mods/betterfoliage/client/config/Config
+        12: invokestatic  #103                // Method kotlin/jvm/internal/Reflection.getOrCreateKotlinClass:(Ljava/lang/Class;)Lkotlin/reflect/KClass;
+        15: ldc           #104                // String enabled
+        17: ldc           #106                // String getEnabled()Z
+        19: invokespecial #110                // Method kotlin/jvm/internal/MutablePropertyReference1Impl."<init>":(Lkotlin/reflect/KDeclarationContainer;Ljava/lang/String;Ljava/lang/String;)V
+        22: invokestatic  #114                // Method kotlin/jvm/internal/Reflection.mutableProperty1:(Lkotlin/jvm/internal/MutablePropertyReference1;)Lkotlin/reflect/KMutableProperty1;
+        25: checkcast     #95                 // class kotlin/reflect/KProperty
+        28: aastore
+        29: dup
+        30: iconst_1
+        31: new           #97                 // class kotlin/jvm/internal/MutablePropertyReference1Impl
+        34: dup
+        35: ldc           #2                  // class mods/betterfoliage/client/config/Config
+        37: invokestatic  #103                // Method kotlin/jvm/internal/Reflection.getOrCreateKotlinClass:(Ljava/lang/Class;)Lkotlin/reflect/KClass;
+        40: ldc           #115                // String nVidia
+        42: ldc           #117                // String getNVidia()Z
+        44: invokespecial #110                // Method kotlin/jvm/internal/MutablePropertyReference1Impl."<init>":(Lkotlin/reflect/KDeclarationContainer;Ljava/lang/String;Ljava/lang/String;)V
+        47: invokestatic  #114                // Method kotlin/jvm/internal/Reflection.mutableProperty1:(Lkotlin/jvm/internal/MutablePropertyReference1;)Lkotlin/reflect/KMutableProperty1;
+        50: checkcast     #95                 // class kotlin/reflect/KProperty
+        53: aastore
+        54: putstatic     #119                // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+        57: new           #2                  // class mods/betterfoliage/client/config/Config
+        60: dup
+        61: invokespecial #121                // Method "<init>":()V
+        64: astore_0
+        65: aload_0
+        66: putstatic     #123                // Field INSTANCE:Lmods/betterfoliage/client/config/Config;
+        69: iconst_1
+        70: invokestatic  #129                // Method mods/octarinecore/common/config/DelegatingConfigKt.boolean:(Z)Lmods/octarinecore/common/config/ConfigPropertyBoolean;
+        73: putstatic     #131                // Field enabled$delegate:Lmods/octarinecore/common/config/ConfigPropertyBoolean;
+        76: sipush        7936
+        79: invokestatic  #137                // Method org/lwjgl/opengl/GL11.glGetString:(I)Ljava/lang/String;
+        82: dup
+        83: ldc           #139                // String GL11.glGetString(GL11.GL_VENDOR)
+        85: invokestatic  #145                // Method kotlin/jvm/internal/Intrinsics.checkExpressionValueIsNotNull:(Ljava/lang/Object;Ljava/lang/String;)V
+        88: astore_1
+        89: iconst_0
+        90: istore_2
+        91: aload_1
+        92: dup
+        93: ifnonnull     106
+        96: new           #147                // class kotlin/TypeCastException
+        99: dup
+       100: ldc           #149                // String null cannot be cast to non-null type java.lang.String
+       102: invokespecial #152                // Method kotlin/TypeCastException."<init>":(Ljava/lang/String;)V
+       105: athrow
+       106: invokevirtual #158                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+       109: dup
+       110: ldc           #160                // String (this as java.lang.String).toLowerCase()
+       112: invokestatic  #145                // Method kotlin/jvm/internal/Intrinsics.checkExpressionValueIsNotNull:(Ljava/lang/Object;Ljava/lang/String;)V
+       115: checkcast     #162                // class java/lang/CharSequence
+       118: ldc           #164                // String nvidia
+       120: checkcast     #162                // class java/lang/CharSequence
+       123: iconst_0
+       124: iconst_2
+       125: aconst_null
+       126: invokestatic  #170                // Method kotlin/text/StringsKt.contains$default:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+       129: invokestatic  #129                // Method mods/octarinecore/common/config/DelegatingConfigKt.boolean:(Z)Lmods/octarinecore/common/config/ConfigPropertyBoolean;
+       132: putstatic     #172                // Field nVidia$delegate:Lmods/octarinecore/common/config/ConfigPropertyBoolean;
+       135: iconst_5
+       136: anewarray     #174                // class mods/octarinecore/common/config/ConfigPropertyBase
+       139: dup
+       140: iconst_0
+       141: getstatic     #177                // Field mods/betterfoliage/client/config/Config$blocks.INSTANCE:Lmods/betterfoliage/client/config/Config$blocks;
+       144: invokevirtual #181                // Method mods/betterfoliage/client/config/Config$blocks.getLeavesClasses:()Lmods/octarinecore/common/config/ConfigurableBlockMatcher;
+       147: checkcast     #174                // class mods/octarinecore/common/config/ConfigPropertyBase
+       150: aastore
+       151: dup
+       152: iconst_1
+       153: getstatic     #177                // Field mods/betterfoliage/client/config/Config$blocks.INSTANCE:Lmods/betterfoliage/client/config/Config$blocks;
+       156: invokevirtual #185                // Method mods/betterfoliage/client/config/Config$blocks.getLeavesModels:()Lmods/octarinecore/common/config/ModelTextureListConfigOption;
+       159: checkcast     #174                // class mods/octarinecore/common/config/ConfigPropertyBase
+       162: aastore
+       163: dup
+       164: iconst_2
+       165: getstatic     #177                // Field mods/betterfoliage/client/config/Config$blocks.INSTANCE:Lmods/betterfoliage/client/config/Config$blocks;
+       168: invokevirtual #188                // Method mods/betterfoliage/client/config/Config$blocks.getGrassClasses:()Lmods/octarinecore/common/config/ConfigurableBlockMatcher;
+       171: checkcast     #174                // class mods/octarinecore/common/config/ConfigPropertyBase
+       174: aastore
+       175: dup
+       176: iconst_3
+       177: getstatic     #177                // Field mods/betterfoliage/client/config/Config$blocks.INSTANCE:Lmods/betterfoliage/client/config/Config$blocks;
+       180: invokevirtual #191                // Method mods/betterfoliage/client/config/Config$blocks.getGrassModels:()Lmods/octarinecore/common/config/ModelTextureListConfigOption;
+       183: checkcast     #174                // class mods/octarinecore/common/config/ConfigPropertyBase
+       186: aastore
+       187: dup
+       188: iconst_4
+       189: aload_0
+       190: getstatic     #194                // Field mods/betterfoliage/client/config/Config$shortGrass.INSTANCE:Lmods/betterfoliage/client/config/Config$shortGrass;
+       193: ldc           #196                // String saturationThreshold
+       195: invokevirtual #200                // Method get:(Ljava/lang/Object;Ljava/lang/String;)Lmods/octarinecore/common/config/ConfigPropertyBase;
+       198: dup
+       199: ifnonnull     205
+       202: invokestatic  #203                // Method kotlin/jvm/internal/Intrinsics.throwNpe:()V
+       205: aastore
+       206: invokestatic  #211                // Method kotlin/collections/CollectionsKt.listOf:([Ljava/lang/Object;)Ljava/util/List;
+       209: putstatic     #213                // Field forceReloadOptions:Ljava/util/List;
+       212: return
+
+  public final boolean getEnabled();
+    Code:
+         0: getstatic     #131                // Field enabled$delegate:Lmods/octarinecore/common/config/ConfigPropertyBoolean;
+         3: aload_0
+         4: getstatic     #119                // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+         7: iconst_0
+         8: aaload
+         9: invokevirtual #219                // Method mods/octarinecore/common/config/ConfigPropertyBoolean.getValue:(Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+        12: checkcast     #221                // class java/lang/Boolean
+        15: invokevirtual #224                // Method java/lang/Boolean.booleanValue:()Z
+        18: ireturn
+
+  public final void setEnabled(boolean);
+    Code:
+         0: getstatic     #131                // Field enabled$delegate:Lmods/octarinecore/common/config/ConfigPropertyBoolean;
+         3: aload_0
+         4: getstatic     #119                // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+         7: iconst_0
+         8: aaload
+         9: iload_1
+        10: invokestatic  #229                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        13: invokevirtual #233                // Method mods/octarinecore/common/config/ConfigPropertyBoolean.setValue:(Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V
+        16: return
+
+  public final boolean getNVidia();
+    Code:
+         0: getstatic     #172                // Field nVidia$delegate:Lmods/octarinecore/common/config/ConfigPropertyBoolean;
+         3: aload_0
+         4: getstatic     #119                // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+         7: iconst_1
+         8: aaload
+         9: invokevirtual #219                // Method mods/octarinecore/common/config/ConfigPropertyBoolean.getValue:(Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+        12: checkcast     #221                // class java/lang/Boolean
+        15: invokevirtual #224                // Method java/lang/Boolean.booleanValue:()Z
+        18: ireturn
+
+  public final void setNVidia(boolean);
+    Code:
+         0: getstatic     #172                // Field nVidia$delegate:Lmods/octarinecore/common/config/ConfigPropertyBoolean;
+         3: aload_0
+         4: getstatic     #119                // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+         7: iconst_1
+         8: aaload
+         9: iload_1
+        10: invokestatic  #229                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        13: invokevirtual #233                // Method mods/octarinecore/common/config/ConfigPropertyBoolean.setValue:(Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V
+        16: return
+
+  public final java.util.List<mods.octarinecore.common.config.ConfigPropertyBase> getForceReloadOptions();
+    Code:
+         0: getstatic     #213                // Field forceReloadOptions:Ljava/util/List;
+         3: areturn
+
+  public void onChange(net.minecraftforge.fml.client.event.ConfigChangedEvent$PostConfigChangedEvent);
+    Code:
+         0: aload_1
+         1: ldc           #237                // String event
+         3: invokestatic  #240                // Method kotlin/jvm/internal/Intrinsics.checkParameterIsNotNull:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_0
+         7: getstatic     #213                // Field forceReloadOptions:Ljava/util/List;
+        10: invokevirtual #244                // Method hasChanged:(Ljava/util/List;)Z
+        13: ifeq          25
+        16: invokestatic  #250                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        19: invokevirtual #253                // Method net/minecraft/client/Minecraft.func_110436_a:()V
+        22: goto          34
+        25: invokestatic  #250                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        28: getfield      #257                // Field net/minecraft/client/Minecraft.field_71438_f:Lnet/minecraft/client/renderer/RenderGlobal;
+        31: invokevirtual #262                // Method net/minecraft/client/renderer/RenderGlobal.func_72712_a:()V
+        34: return
+
+  private mods.betterfoliage.client.config.Config();
+    Code:
+         0: aload_0
+         1: ldc_w         #264                // String betterfoliage
+         4: ldc_w         #264                // String betterfoliage
+         7: invokespecial #267                // Method mods/octarinecore/common/config/DelegatingConfig."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        10: return
+}

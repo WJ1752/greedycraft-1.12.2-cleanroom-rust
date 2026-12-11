@@ -1,0 +1,687 @@
+Compiled from "ClsManager.java"
+public class alexiil.mc.mod.load.ClsManager {
+  public static final alexiil.mc.mod.load.ClsManager$Resolution RESOLUTION;
+
+  private static final alexiil.mc.mod.load.repackage.buildcraft.lib.expression.FunctionContext FUNC_CTX;
+
+  private static final alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableObject<java.lang.String> NODE_STATUS;
+
+  private static final alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableObject<java.lang.String> NODE_STATUS_SUB;
+
+  private static final alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableDouble NODE_PERCENTAGE;
+
+  private static final alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableLong NODE_SCREEN_WIDTH;
+
+  private static final alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableLong NODE_SCREEN_HEIGHT;
+
+  private static final alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableDouble NODE_TIME;
+
+  private static final alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableBoolean NODE_IS_RELOADING;
+
+  private static final alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableObject<java.lang.String> NODE_ERROR_MESSAGE;
+
+  private static final java.util.List<java.lang.String> forgeProgressBarTitles;
+
+  private static final java.util.List<java.lang.String> forgeProgressBarMessages;
+
+  private static final java.util.List<java.lang.Double> forgeProgressBarPercents;
+
+  private static alexiil.mc.mod.load.render.MinecraftDisplayerRenderer instance;
+
+  private static net.minecraft.client.resources.IResourceManager resManager;
+
+  public alexiil.mc.mod.load.ClsManager();
+    Code:
+         0: aload_0
+         1: invokespecial #90                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static boolean load() throws alexiil.mc.mod.load.repackage.buildcraft.lib.expression.api.InvalidExpressionException;
+    Code:
+         0: invokestatic  #102                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #106                // Method net/minecraft/client/Minecraft.func_110442_L:()Lnet/minecraft/client/resources/IResourceManager;
+         6: putstatic     #108                // Field resManager:Lnet/minecraft/client/resources/IResourceManager;
+         9: invokestatic  #102                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+        12: invokevirtual #111                // Method net/minecraft/client/Minecraft.func_110436_a:()V
+        15: getstatic     #117                // Field alexiil/mc/mod/load/CustomLoadingScreen.customConfigPath:Ljava/lang/String;
+        18: astore_0
+        19: aload_0
+        20: invokestatic  #123                // Method alexiil/mc/mod/load/json/ConfigManager.getAsConfig:(Ljava/lang/String;)Lalexiil/mc/mod/load/json/JsonConfig;
+        23: astore_1
+        24: ldc           #125                // String sample/generic_error
+        26: invokestatic  #123                // Method alexiil/mc/mod/load/json/ConfigManager.getAsConfig:(Ljava/lang/String;)Lalexiil/mc/mod/load/json/JsonConfig;
+        29: astore_2
+        30: aload_1
+        31: ifnonnull     104
+        34: new           #127                // class java/lang/StringBuilder
+        37: dup
+        38: invokespecial #128                // Method java/lang/StringBuilder."<init>":()V
+        41: ldc           #130                // String Error: couldn\'t find the config file \'
+        43: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        46: aload_0
+        47: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        50: ldc           #136                // String \', defaulting to sample/generic_error
+        52: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        55: invokevirtual #140                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        58: invokestatic  #146                // Method alexiil/mc/mod/load/CLSLog.info:(Ljava/lang/String;)V
+        61: getstatic     #148                // Field NODE_ERROR_MESSAGE:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+        64: new           #127                // class java/lang/StringBuilder
+        67: dup
+        68: invokespecial #128                // Method java/lang/StringBuilder."<init>":()V
+        71: ldc           #130                // String Error: couldn\'t find the config file \'
+        73: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        76: aload_0
+        77: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        80: ldc           #150                // String \'
+        82: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        85: invokevirtual #140                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        88: putfield      #156                // Field alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject.value:Ljava/lang/Object;
+        91: aload_2
+        92: astore_1
+        93: aload_1
+        94: ifnonnull     112
+        97: ldc           #158                // String Error: couldn\'t find the generic error file! \'sample/generic_error\', not displaying anything custom!
+        99: invokestatic  #146                // Method alexiil/mc/mod/load/CLSLog.info:(Ljava/lang/String;)V
+       102: iconst_0
+       103: ireturn
+       104: getstatic     #148                // Field NODE_ERROR_MESSAGE:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+       107: ldc           #164                // String Unknown error! Check your logs + config file (this should never be shown normally)
+       109: putfield      #156                // Field alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject.value:Ljava/lang/Object;
+       112: new           #166                // class alexiil/mc/mod/load/render/MinecraftDisplayerRenderer
+       115: dup
+       116: aload_1
+       117: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       120: invokevirtual #172                // Method alexiil/mc/mod/load/json/JsonConfig.bake:(Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;)Lalexiil/mc/mod/load/baked/BakedConfigurable;
+       123: checkcast     #174                // class alexiil/mc/mod/load/baked/BakedConfig
+       126: invokespecial #177                // Method alexiil/mc/mod/load/render/MinecraftDisplayerRenderer."<init>":(Lalexiil/mc/mod/load/baked/BakedConfig;)V
+       129: putstatic     #179                // Field instance:Lalexiil/mc/mod/load/render/MinecraftDisplayerRenderer;
+       132: iconst_1
+       133: ireturn
+       134: astore_3
+       135: getstatic     #148                // Field NODE_ERROR_MESSAGE:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+       138: new           #127                // class java/lang/StringBuilder
+       141: dup
+       142: invokespecial #128                // Method java/lang/StringBuilder."<init>":()V
+       145: ldc           #181                // String Error: Failed to bake \'
+       147: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       150: aload_0
+       151: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       154: ldc           #183                // String \', check your logs for details!
+       156: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       159: invokevirtual #140                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       162: putfield      #156                // Field alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject.value:Ljava/lang/Object;
+       165: new           #127                // class java/lang/StringBuilder
+       168: dup
+       169: invokespecial #128                // Method java/lang/StringBuilder."<init>":()V
+       172: ldc           #185                // String Failed to bake
+       174: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       177: aload_0
+       178: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       181: invokevirtual #140                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       184: invokestatic  #188                // Method alexiil/mc/mod/load/CLSLog.warn:(Ljava/lang/String;)V
+       187: new           #190                // class java/util/HashMap
+       190: dup
+       191: invokespecial #191                // Method java/util/HashMap."<init>":()V
+       194: astore        4
+       196: ldc           #193                // String
+       198: ldc           #193                // String
+       200: aload         4
+       202: aload_3
+       203: invokestatic  #196                // Method warn:(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;)V
+       206: iconst_0
+       207: ireturn
+      Exception table:
+         from    to  target type
+           112   133   134   Class alexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/InvalidExpressionException
+
+  private static void warn(java.lang.String, java.lang.String, java.util.Map<java.lang.Throwable, java.lang.Integer>, java.lang.Throwable);
+    Code:
+         0: aload_3
+         1: ifnonnull     5
+         4: return
+         5: aload_2
+         6: aload_3
+         7: invokeinterface #211,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        12: checkcast     #213                // class java/lang/Integer
+        15: astore        4
+        17: iconst_1
+        18: istore        5
+        20: aload         4
+        22: ifnonnull     50
+        25: aload_2
+        26: aload_3
+        27: aload_2
+        28: invokeinterface #217,  1          // InterfaceMethod java/util/Map.size:()I
+        33: iconst_1
+        34: iadd
+        35: invokestatic  #221                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        38: dup
+        39: astore        4
+        41: invokeinterface #225,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        46: pop
+        47: iconst_0
+        48: istore        5
+        50: iload         5
+        52: ifeq          87
+        55: new           #127                // class java/lang/StringBuilder
+        58: dup
+        59: invokespecial #128                // Method java/lang/StringBuilder."<init>":()V
+        62: aload_0
+        63: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        66: aload_1
+        67: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        70: ldc           #227                // String  #
+        72: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        75: aload         4
+        77: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        80: invokevirtual #140                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        83: invokestatic  #188                // Method alexiil/mc/mod/load/CLSLog.warn:(Ljava/lang/String;)V
+        86: return
+        87: new           #127                // class java/lang/StringBuilder
+        90: dup
+        91: invokespecial #128                // Method java/lang/StringBuilder."<init>":()V
+        94: aload_0
+        95: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        98: aload_1
+        99: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       102: ldc           #227                // String  #
+       104: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       107: aload         4
+       109: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       112: ldc           #232                // String :
+       114: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       117: aload_3
+       118: invokevirtual #236                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       121: invokevirtual #241                // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+       124: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       127: ldc           #243                // String
+       129: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       132: aload_3
+       133: invokevirtual #248                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+       136: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       139: invokevirtual #140                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       142: invokestatic  #188                // Method alexiil/mc/mod/load/CLSLog.warn:(Ljava/lang/String;)V
+       145: new           #127                // class java/lang/StringBuilder
+       148: dup
+       149: invokespecial #128                // Method java/lang/StringBuilder."<init>":()V
+       152: aload_0
+       153: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       156: ldc           #250                // String
+       158: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       161: invokevirtual #140                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       164: ldc           #252                // String Caused by
+       166: aload_2
+       167: aload_3
+       168: invokevirtual #256                // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+       171: invokestatic  #196                // Method warn:(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;)V
+       174: aload_3
+       175: invokevirtual #260                // Method java/lang/Throwable.getSuppressed:()[Ljava/lang/Throwable;
+       178: astore        6
+       180: aload         6
+       182: arraylength
+       183: istore        7
+       185: iconst_0
+       186: istore        8
+       188: iload         8
+       190: iload         7
+       192: if_icmpge     236
+       195: aload         6
+       197: iload         8
+       199: aaload
+       200: astore        9
+       202: new           #127                // class java/lang/StringBuilder
+       205: dup
+       206: invokespecial #128                // Method java/lang/StringBuilder."<init>":()V
+       209: aload_0
+       210: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       213: ldc           #250                // String
+       215: invokevirtual #134                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       218: invokevirtual #140                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       221: ldc_w         #264                // String Suppressed
+       224: aload_2
+       225: aload         9
+       227: invokestatic  #196                // Method warn:(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;)V
+       230: iinc          8, 1
+       233: goto          188
+       236: return
+
+  public static void renderFrame();
+    Code:
+         0: invokestatic  #277                // Method alexiil/mc/mod/load/progress/SingleProgressBarTracker.lockUpdate:()Lalexiil/mc/mod/load/progress/SingleProgressBarTracker$LockUnlocker;
+         3: astore_0
+         4: aconst_null
+         5: astore_1
+         6: getstatic     #279                // Field NODE_IS_RELOADING:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableBoolean;
+         9: invokestatic  #282                // Method alexiil/mc/mod/load/progress/SingleProgressBarTracker.isInReload:()Z
+        12: putfield      #286                // Field alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableBoolean.value:Z
+        15: getstatic     #288                // Field NODE_STATUS:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+        18: invokestatic  #291                // Method alexiil/mc/mod/load/progress/SingleProgressBarTracker.getStatusText:()Ljava/lang/String;
+        21: putfield      #156                // Field alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject.value:Ljava/lang/Object;
+        24: getstatic     #293                // Field NODE_STATUS_SUB:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+        27: invokestatic  #296                // Method alexiil/mc/mod/load/progress/SingleProgressBarTracker.getSubStatus:()Ljava/lang/String;
+        30: putfield      #156                // Field alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject.value:Ljava/lang/Object;
+        33: getstatic     #298                // Field NODE_PERCENTAGE:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableDouble;
+        36: invokestatic  #301                // Method alexiil/mc/mod/load/progress/SingleProgressBarTracker.getProgress:()I
+        39: i2d
+        40: ldc2_w        #302                // double 1048576.0d
+        43: ddiv
+        44: putfield      #308                // Field alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableDouble.value:D
+        47: invokestatic  #312                // Method net/minecraftforge/fml/common/ProgressManager.barIterator:()Ljava/util/Iterator;
+        50: astore_2
+        51: getstatic     #314                // Field forgeProgressBarTitles:Ljava/util/List;
+        54: invokeinterface #319,  1          // InterfaceMethod java/util/List.clear:()V
+        59: getstatic     #321                // Field forgeProgressBarMessages:Ljava/util/List;
+        62: invokeinterface #319,  1          // InterfaceMethod java/util/List.clear:()V
+        67: getstatic     #323                // Field forgeProgressBarPercents:Ljava/util/List;
+        70: invokeinterface #319,  1          // InterfaceMethod java/util/List.clear:()V
+        75: aload_2
+        76: invokeinterface #328,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        81: ifeq          173
+        84: aload_2
+        85: invokeinterface #332,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        90: checkcast     #10                 // class net/minecraftforge/fml/common/ProgressManager$ProgressBar
+        93: astore_3
+        94: getstatic     #314                // Field forgeProgressBarTitles:Ljava/util/List;
+        97: aload_3
+        98: invokevirtual #335                // Method net/minecraftforge/fml/common/ProgressManager$ProgressBar.getTitle:()Ljava/lang/String;
+       101: invokeinterface #339,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       106: pop
+       107: getstatic     #321                // Field forgeProgressBarMessages:Ljava/util/List;
+       110: aload_3
+       111: invokevirtual #340                // Method net/minecraftforge/fml/common/ProgressManager$ProgressBar.getMessage:()Ljava/lang/String;
+       114: invokeinterface #339,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       119: pop
+       120: aload_3
+       121: invokevirtual #343                // Method net/minecraftforge/fml/common/ProgressManager$ProgressBar.getSteps:()I
+       124: i2d
+       125: dstore        4
+       127: dload         4
+       129: dconst_0
+       130: dcmpg
+       131: ifgt          150
+       134: getstatic     #323                // Field forgeProgressBarPercents:Ljava/util/List;
+       137: dconst_0
+       138: invokestatic  #348                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       141: invokeinterface #339,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       146: pop
+       147: goto          170
+       150: getstatic     #323                // Field forgeProgressBarPercents:Ljava/util/List;
+       153: aload_3
+       154: invokevirtual #351                // Method net/minecraftforge/fml/common/ProgressManager$ProgressBar.getStep:()I
+       157: i2d
+       158: dload         4
+       160: ddiv
+       161: invokestatic  #348                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       164: invokeinterface #339,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       169: pop
+       170: goto          75
+       173: aload_0
+       174: ifnull        252
+       177: aload_1
+       178: ifnull        199
+       181: aload_0
+       182: invokeinterface #354,  1          // InterfaceMethod alexiil/mc/mod/load/progress/SingleProgressBarTracker$LockUnlocker.close:()V
+       187: goto          252
+       190: astore_2
+       191: aload_1
+       192: aload_2
+       193: invokevirtual #358                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       196: goto          252
+       199: aload_0
+       200: invokeinterface #354,  1          // InterfaceMethod alexiil/mc/mod/load/progress/SingleProgressBarTracker$LockUnlocker.close:()V
+       205: goto          252
+       208: astore_2
+       209: aload_2
+       210: astore_1
+       211: aload_2
+       212: athrow
+       213: astore        6
+       215: aload_0
+       216: ifnull        249
+       219: aload_1
+       220: ifnull        243
+       223: aload_0
+       224: invokeinterface #354,  1          // InterfaceMethod alexiil/mc/mod/load/progress/SingleProgressBarTracker$LockUnlocker.close:()V
+       229: goto          249
+       232: astore        7
+       234: aload_1
+       235: aload         7
+       237: invokevirtual #358                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       240: goto          249
+       243: aload_0
+       244: invokeinterface #354,  1          // InterfaceMethod alexiil/mc/mod/load/progress/SingleProgressBarTracker$LockUnlocker.close:()V
+       249: aload         6
+       251: athrow
+       252: getstatic     #360                // Field RESOLUTION:Lalexiil/mc/mod/load/ClsManager$Resolution;
+       255: invokestatic  #364                // Method alexiil/mc/mod/load/ClsManager$Resolution.access$000:(Lalexiil/mc/mod/load/ClsManager$Resolution;)V
+       258: getstatic     #366                // Field NODE_TIME:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableDouble;
+       261: invokestatic  #372                // Method alexiil/mc/mod/load/render/MainSplashRenderer.getTotalTime:()J
+       264: l2d
+       265: ldc2_w        #373                // double 1000.0d
+       268: ddiv
+       269: putfield      #308                // Field alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableDouble.value:D
+       272: getstatic     #179                // Field instance:Lalexiil/mc/mod/load/render/MinecraftDisplayerRenderer;
+       275: invokevirtual #377                // Method alexiil/mc/mod/load/render/MinecraftDisplayerRenderer.render:()V
+       278: return
+      Exception table:
+         from    to  target type
+           181   187   190   Class java/lang/Throwable
+             6   173   208   Class java/lang/Throwable
+             6   173   213   any
+           223   229   232   Class java/lang/Throwable
+           208   215   213   any
+
+  public static boolean renderTransitionFrame();
+    Code:
+         0: invokestatic  #388                // Method renderFrame:()V
+         3: iconst_1
+         4: ireturn
+
+  public static net.minecraft.client.resources.IResource getResource(net.minecraft.util.ResourceLocation) throws java.io.IOException;
+    Code:
+         0: getstatic     #108                // Field resManager:Lnet/minecraft/client/resources/IResourceManager;
+         3: aload_0
+         4: invokeinterface #397,  2          // InterfaceMethod net/minecraft/client/resources/IResourceManager.func_110536_a:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/resources/IResource;
+         9: areturn
+
+  private static long lambda$static$7();
+    Code:
+         0: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+         3: invokevirtual #409                // Method java/lang/Runtime.totalMemory:()J
+         6: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+         9: invokevirtual #412                // Method java/lang/Runtime.freeMemory:()J
+        12: lsub
+        13: ldc2_w        #413                // long 1024l
+        16: ldiv
+        17: ldc2_w        #413                // long 1024l
+        20: ldiv
+        21: lreturn
+
+  private static long lambda$static$6();
+    Code:
+         0: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+         3: invokevirtual #412                // Method java/lang/Runtime.freeMemory:()J
+         6: ldc2_w        #413                // long 1024l
+         9: ldiv
+        10: ldc2_w        #413                // long 1024l
+        13: ldiv
+        14: lreturn
+
+  private static long lambda$static$5();
+    Code:
+         0: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+         3: invokevirtual #419                // Method java/lang/Runtime.maxMemory:()J
+         6: ldc2_w        #413                // long 1024l
+         9: ldiv
+        10: ldc2_w        #413                // long 1024l
+        13: ldiv
+        14: lreturn
+
+  private static long lambda$static$4();
+    Code:
+         0: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+         3: invokevirtual #409                // Method java/lang/Runtime.totalMemory:()J
+         6: ldc2_w        #413                // long 1024l
+         9: ldiv
+        10: ldc2_w        #413                // long 1024l
+        13: ldiv
+        14: lreturn
+
+  private static long lambda$static$3();
+    Code:
+         0: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+         3: invokevirtual #409                // Method java/lang/Runtime.totalMemory:()J
+         6: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+         9: invokevirtual #412                // Method java/lang/Runtime.freeMemory:()J
+        12: lsub
+        13: lreturn
+
+  private static double lambda$static$2(long);
+    Code:
+         0: lload_0
+         1: lconst_0
+         2: lcmp
+         3: iflt          20
+         6: lload_0
+         7: getstatic     #323                // Field forgeProgressBarPercents:Ljava/util/List;
+        10: invokeinterface #424,  1          // InterfaceMethod java/util/List.size:()I
+        15: i2l
+        16: lcmp
+        17: iflt          22
+        20: dconst_0
+        21: dreturn
+        22: getstatic     #323                // Field forgeProgressBarPercents:Ljava/util/List;
+        25: lload_0
+        26: l2i
+        27: invokeinterface #427,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        32: checkcast     #345                // class java/lang/Double
+        35: invokevirtual #431                // Method java/lang/Double.doubleValue:()D
+        38: dreturn
+
+  private static java.lang.String lambda$static$1(long);
+    Code:
+         0: lload_0
+         1: lconst_0
+         2: lcmp
+         3: iflt          20
+         6: lload_0
+         7: getstatic     #321                // Field forgeProgressBarMessages:Ljava/util/List;
+        10: invokeinterface #424,  1          // InterfaceMethod java/util/List.size:()I
+        15: i2l
+        16: lcmp
+        17: iflt          24
+        20: ldc_w         #437                // String Invalid Index
+        23: areturn
+        24: getstatic     #321                // Field forgeProgressBarMessages:Ljava/util/List;
+        27: lload_0
+        28: l2i
+        29: invokeinterface #427,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        34: checkcast     #160                // class java/lang/String
+        37: areturn
+
+  private static java.lang.String lambda$static$0(long);
+    Code:
+         0: lload_0
+         1: lconst_0
+         2: lcmp
+         3: iflt          20
+         6: lload_0
+         7: getstatic     #314                // Field forgeProgressBarTitles:Ljava/util/List;
+        10: invokeinterface #424,  1          // InterfaceMethod java/util/List.size:()I
+        15: i2l
+        16: lcmp
+        17: iflt          24
+        20: ldc_w         #437                // String Invalid Index
+        23: areturn
+        24: getstatic     #314                // Field forgeProgressBarTitles:Ljava/util/List;
+        27: lload_0
+        28: l2i
+        29: invokeinterface #427,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        34: checkcast     #160                // class java/lang/String
+        37: areturn
+
+  static alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableLong access$100();
+    Code:
+         0: getstatic     #442                // Field NODE_SCREEN_WIDTH:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableLong;
+         3: areturn
+
+  static alexiil.mc.mod.load.repackage.buildcraft.lib.expression.node.value.NodeVariableLong access$200();
+    Code:
+         0: getstatic     #445                // Field NODE_SCREEN_HEIGHT:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableLong;
+         3: areturn
+
+  static {};
+    Code:
+         0: new           #7                  // class alexiil/mc/mod/load/ClsManager$Resolution
+         3: dup
+         4: invokespecial #447                // Method alexiil/mc/mod/load/ClsManager$Resolution."<init>":()V
+         7: putstatic     #360                // Field RESOLUTION:Lalexiil/mc/mod/load/ClsManager$Resolution;
+        10: new           #449                // class alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext
+        13: dup
+        14: ldc_w         #451                // String CLS
+        17: iconst_2
+        18: anewarray     #449                // class alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext
+        21: dup
+        22: iconst_0
+        23: invokestatic  #457                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/DefaultContexts.createWithAll:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+        26: aastore
+        27: dup
+        28: iconst_1
+        29: getstatic     #462                // Field alexiil/mc/mod/load/ClsRandom.CTX_RANDOM:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+        32: aastore
+        33: invokespecial #465                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext."<init>":(Ljava/lang/String;[Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;)V
+        36: putstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+        39: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+        42: ldc_w         #467                // String status
+        45: invokevirtual #471                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.putVariableString:(Ljava/lang/String;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+        48: putstatic     #288                // Field NODE_STATUS:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+        51: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+        54: ldc_w         #473                // String sub_status
+        57: invokevirtual #471                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.putVariableString:(Ljava/lang/String;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+        60: putstatic     #293                // Field NODE_STATUS_SUB:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+        63: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+        66: ldc_w         #475                // String percentage
+        69: invokevirtual #479                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.putVariableDouble:(Ljava/lang/String;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableDouble;
+        72: putstatic     #298                // Field NODE_PERCENTAGE:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableDouble;
+        75: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+        78: ldc_w         #481                // String screen_width
+        81: invokevirtual #485                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.putVariableLong:(Ljava/lang/String;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableLong;
+        84: putstatic     #442                // Field NODE_SCREEN_WIDTH:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableLong;
+        87: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+        90: ldc_w         #487                // String screen_height
+        93: invokevirtual #485                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.putVariableLong:(Ljava/lang/String;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableLong;
+        96: putstatic     #445                // Field NODE_SCREEN_HEIGHT:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableLong;
+        99: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       102: ldc_w         #489                // String time
+       105: invokevirtual #479                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.putVariableDouble:(Ljava/lang/String;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableDouble;
+       108: putstatic     #366                // Field NODE_TIME:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableDouble;
+       111: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       114: ldc_w         #491                // String is_reloading
+       117: invokevirtual #495                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.putVariableBoolean:(Ljava/lang/String;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableBoolean;
+       120: putstatic     #279                // Field NODE_IS_RELOADING:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableBoolean;
+       123: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       126: ldc_w         #497                // String error_message
+       129: invokevirtual #471                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.putVariableString:(Ljava/lang/String;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+       132: putstatic     #148                // Field NODE_ERROR_MESSAGE:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/value/NodeVariableObject;
+       135: new           #499                // class java/util/ArrayList
+       138: dup
+       139: invokespecial #500                // Method java/util/ArrayList."<init>":()V
+       142: putstatic     #314                // Field forgeProgressBarTitles:Ljava/util/List;
+       145: new           #499                // class java/util/ArrayList
+       148: dup
+       149: invokespecial #500                // Method java/util/ArrayList."<init>":()V
+       152: putstatic     #321                // Field forgeProgressBarMessages:Ljava/util/List;
+       155: new           #499                // class java/util/ArrayList
+       158: dup
+       159: invokespecial #500                // Method java/util/ArrayList."<init>":()V
+       162: putstatic     #323                // Field forgeProgressBarPercents:Ljava/util/List;
+       165: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       168: ldc_w         #502                // String forge_progress_bar_count
+       171: getstatic     #314                // Field forgeProgressBarTitles:Ljava/util/List;
+       174: dup
+       175: invokevirtual #236                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       178: pop
+       179: invokedynamic #515,  0            // InvokeDynamic #0:apply:(Ljava/util/List;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       184: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       187: pop
+       188: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       191: ldc_w         #521                // String forge_progress_bar_title
+       194: ldc           #160                // class java/lang/String
+       196: invokedynamic #530,  0            // InvokeDynamic #1:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject$IFuncLongToObject;
+       201: invokevirtual #534                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l_o:(Ljava/lang/String;Ljava/lang/Class;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject$IFuncLongToObject;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject;
+       204: invokevirtual #538                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject.setNeverInline:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject;
+       207: pop
+       208: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       211: ldc_w         #540                // String forge_progress_bar_message
+       214: ldc           #160                // class java/lang/String
+       216: invokedynamic #544,  0            // InvokeDynamic #2:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject$IFuncLongToObject;
+       221: invokevirtual #534                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l_o:(Ljava/lang/String;Ljava/lang/Class;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject$IFuncLongToObject;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject;
+       224: invokevirtual #538                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject.setNeverInline:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject;
+       227: pop
+       228: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       231: ldc_w         #546                // String forge_progress_bar_percent
+       234: invokedynamic #553,  0            // InvokeDynamic #3:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToDouble$IFuncLongToDouble;
+       239: invokevirtual #557                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l_d:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToDouble$IFuncLongToDouble;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToDouble;
+       242: invokevirtual #560                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToDouble.setNeverInline:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToDouble;
+       245: pop
+       246: invokestatic  #564                // Method alexiil/mc/mod/load/Tips.load:()V
+       249: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       252: ldc_w         #566                // String tip
+       255: invokedynamic #575,  0            // InvokeDynamic #4:get:()Ljava/util/function/Supplier;
+       260: invokevirtual #579                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_s:(Ljava/lang/String;Ljava/util/function/Supplier;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncObject;
+       263: pop
+       264: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       267: ldc_w         #581                // String tip_count
+       270: invokedynamic #588,  0            // InvokeDynamic #5:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       275: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       278: pop
+       279: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       282: ldc_w         #590                // String has_tips
+       285: invokedynamic #598,  0            // InvokeDynamic #6:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToBoolean$IFuncToBoolean;
+       290: invokevirtual #602                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_b:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToBoolean$IFuncToBoolean;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncBoolean;
+       293: pop
+       294: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       297: ldc_w         #566                // String tip
+       300: ldc           #160                // class java/lang/String
+       302: invokedynamic #607,  0            // InvokeDynamic #7:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject$IFuncLongToObject;
+       307: invokevirtual #534                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l_o:(Ljava/lang/String;Ljava/lang/Class;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject$IFuncLongToObject;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncLongToObject;
+       310: pop
+       311: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       314: ldc_w         #609                // String memory_bytes_total
+       317: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+       320: dup
+       321: invokevirtual #236                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       324: pop
+       325: invokedynamic #613,  0            // InvokeDynamic #8:apply:(Ljava/lang/Runtime;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       330: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       333: pop
+       334: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       337: ldc_w         #615                // String memory_bytes_max
+       340: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+       343: dup
+       344: invokevirtual #236                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       347: pop
+       348: invokedynamic #617,  0            // InvokeDynamic #9:apply:(Ljava/lang/Runtime;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       353: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       356: pop
+       357: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       360: ldc_w         #619                // String memory_bytes_free
+       363: invokestatic  #406                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+       366: dup
+       367: invokevirtual #236                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       370: pop
+       371: invokedynamic #621,  0            // InvokeDynamic #10:apply:(Ljava/lang/Runtime;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       376: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       379: pop
+       380: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       383: ldc_w         #623                // String memory_bytes_used
+       386: invokedynamic #627,  0            // InvokeDynamic #11:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       391: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       394: pop
+       395: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       398: ldc_w         #629                // String memory_total
+       401: invokedynamic #633,  0            // InvokeDynamic #12:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       406: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       409: pop
+       410: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       413: ldc_w         #635                // String memory_max
+       416: invokedynamic #639,  0            // InvokeDynamic #13:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       421: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       424: pop
+       425: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       428: ldc_w         #641                // String memory_free
+       431: invokedynamic #645,  0            // InvokeDynamic #14:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       436: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       439: pop
+       440: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       443: ldc_w         #647                // String memory_used
+       446: invokedynamic #651,  0            // InvokeDynamic #15:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;
+       451: invokevirtual #519                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_l:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncToLong$IFuncToLong;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncLong;
+       454: pop
+       455: getstatic     #168                // Field FUNC_CTX:Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext;
+       458: ldc_w         #653                // String translate
+       461: invokedynamic #664,  0            // InvokeDynamic #16:apply:()Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncObjectToObject$IFuncObjectToObject;
+       466: invokevirtual #668                // Method alexiil/mc/mod/load/repackage/buildcraft/lib/expression/FunctionContext.put_s_s:(Ljava/lang/String;Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/node/func/NodeFuncObjectToObject$IFuncObjectToObject;)Lalexiil/mc/mod/load/repackage/buildcraft/lib/expression/api/INodeFunc$INodeFuncObject;
+       469: pop
+       470: return
+}

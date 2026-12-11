@@ -1,0 +1,59 @@
+Compiled from "MixinTextureAtlasSprite.java"
+public class github.kasuminova.stellarcore.mixin.minecraft.texture_load.MixinTextureAtlasSprite {
+  public github.kasuminova.stellarcore.mixin.minecraft.texture_load.MixinTextureAtlasSprite();
+    Code:
+         0: aload_0
+         1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private java.awt.image.BufferedImage redirectLoadSpriteFramesRead(java.io.InputStream) throws java.io.IOException;
+    Code:
+         0: getstatic     #32                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+         3: aload_0
+         4: checkcast     #34                 // class net/minecraft/client/renderer/texture/TextureAtlasSprite
+         7: invokevirtual #38                 // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.getImage:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Ljava/awt/image/BufferedImage;
+        10: astore_2
+        11: aload_2
+        12: ifnull        21
+        15: aload_1
+        16: invokestatic  #44                 // Method org/apache/commons/io/IOUtils.closeQuietly:(Ljava/io/InputStream;)V
+        19: aload_2
+        20: areturn
+        21: aload_1
+        22: invokestatic  #51                 // Method net/minecraft/client/renderer/texture/TextureUtil.func_177053_a:(Ljava/io/InputStream;)Ljava/awt/image/BufferedImage;
+        25: areturn
+
+  private int[] modifyLoadSpriteFramesgetRGB(java.awt.image.BufferedImage, int, int, int, int, int[], int, int, int[][]);
+    Code:
+         0: getstatic     #32                 // Field github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.INSTANCE:Lgithub/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache;
+         3: aload_0
+         4: checkcast     #34                 // class net/minecraft/client/renderer/texture/TextureAtlasSprite
+         7: invokevirtual #65                 // Method github/kasuminova/stellarcore/client/texture/SpriteBufferedImageCache.getRGBAndRemove:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)[I
+        10: astore        10
+        12: aload         10
+        14: ifnull        41
+        17: aload         10
+        19: arraylength
+        20: aload_1
+        21: invokevirtual #69                 // Method java/awt/image/BufferedImage.getWidth:()I
+        24: aload_1
+        25: invokevirtual #72                 // Method java/awt/image/BufferedImage.getHeight:()I
+        28: imul
+        29: if_icmpne     41
+        32: aload         9
+        34: iconst_0
+        35: aload         10
+        37: aastore
+        38: aload         10
+        40: areturn
+        41: aload_1
+        42: iload_2
+        43: iload_3
+        44: iload         4
+        46: iload         5
+        48: aload         6
+        50: iload         7
+        52: iload         8
+        54: invokevirtual #78                 // Method java/awt/image/BufferedImage.getRGB:(IIII[III)[I
+        57: areturn
+}

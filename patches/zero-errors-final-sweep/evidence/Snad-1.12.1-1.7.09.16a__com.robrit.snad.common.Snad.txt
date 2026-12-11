@@ -1,0 +1,67 @@
+Compiled from "Snad.java"
+public class com.robrit.snad.common.Snad {
+  private static com.robrit.snad.common.Snad instance;
+    descriptor: Lcom/robrit/snad/common/Snad;
+
+  private static com.robrit.snad.common.proxy.IProxy proxy;
+    descriptor: Lcom/robrit/snad/common/proxy/IProxy;
+
+  public com.robrit.snad.common.Snad();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #41                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static com.robrit.snad.common.Snad getInstance();
+    descriptor: ()Lcom/robrit/snad/common/Snad;
+    Code:
+         0: getstatic     #46                 // Field instance:Lcom/robrit/snad/common/Snad;
+         3: areturn
+
+  public static com.robrit.snad.common.proxy.IProxy getProxy();
+    descriptor: ()Lcom/robrit/snad/common/proxy/IProxy;
+    Code:
+         0: getstatic     #50                 // Field proxy:Lcom/robrit/snad/common/proxy/IProxy;
+         3: areturn
+
+  public static void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_0
+         1: invokevirtual #59                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSuggestedConfigurationFile:()Ljava/io/File;
+         4: invokestatic  #65                 // Method com/robrit/snad/common/event/ConfigurationHandler.setConfigFile:(Ljava/io/File;)V
+         7: invokestatic  #68                 // Method com/robrit/snad/common/event/ConfigurationHandler.init:()V
+        10: invokestatic  #71                 // Method com/robrit/snad/common/event/ConfigurationHandler.updateConfiguration:()V
+        13: aload_0
+        14: invokevirtual #75                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+        17: getstatic     #81                 // Field net/minecraftforge/fml/relauncher/Side.CLIENT:Lnet/minecraftforge/fml/relauncher/Side;
+        20: if_acmpne     31
+        23: getstatic     #50                 // Field proxy:Lcom/robrit/snad/common/proxy/IProxy;
+        26: invokeinterface #86,  1           // InterfaceMethod com/robrit/snad/common/proxy/IProxy.registerBlockModels:()V
+        31: return
+
+  public static void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: return
+
+  public static void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: return
+
+  public void invalidFingerprint(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: ldc           #96                 // String @FINGERPRINT@
+         2: ldc           #96                 // String @FINGERPRINT@
+         4: invokevirtual #102                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         7: ifeq          18
+        10: ldc           #104                // String No fingerprint found!
+        12: invokestatic  #110                // Method com/robrit/snad/common/util/LogHelper.error:(Ljava/lang/Object;)V
+        15: goto          23
+        18: ldc           #112                // String Invalid fingerprint found!
+        20: invokestatic  #115                // Method com/robrit/snad/common/util/LogHelper.warn:(Ljava/lang/Object;)V
+        23: return
+}

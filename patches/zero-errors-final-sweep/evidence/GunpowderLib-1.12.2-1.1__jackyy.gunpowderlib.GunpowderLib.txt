@@ -1,0 +1,84 @@
+Compiled from "GunpowderLib.java"
+public class jackyy.gunpowderlib.GunpowderLib {
+  public static final java.lang.String MODID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MODNAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String VERSION;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MCVERSION;
+    descriptor: Ljava/lang/String;
+
+  public static final org.apache.logging.log4j.Logger LOGGER;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public static final java.lang.String COMMON_PROXY;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String CLIENT_PROXY;
+    descriptor: Ljava/lang/String;
+
+  public static jackyy.gunpowderlib.proxy.CommonProxy proxy;
+    descriptor: Ljackyy/gunpowderlib/proxy/CommonProxy;
+
+  public jackyy.gunpowderlib.GunpowderLib();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #49                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: getstatic     #56                 // Field proxy:Ljackyy/gunpowderlib/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #60                 // Method jackyy/gunpowderlib/proxy/CommonProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+         7: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #56                 // Field proxy:Ljackyy/gunpowderlib/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #66                 // Method jackyy/gunpowderlib/proxy/CommonProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         7: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #56                 // Field proxy:Ljackyy/gunpowderlib/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #71                 // Method jackyy/gunpowderlib/proxy/CommonProxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         7: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #76                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: new           #78                 // class java/lang/StringBuilder
+         6: dup
+         7: invokespecial #79                 // Method java/lang/StringBuilder."<init>":()V
+        10: ldc           #81                 // String Invalid fingerprint detected! The file
+        12: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        15: aload_1
+        16: invokevirtual #91                 // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        19: invokevirtual #97                 // Method java/io/File.getName:()Ljava/lang/String;
+        22: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        25: ldc           #99                 // String  may have been modified. This will NOT be supported by the mod author!
+        27: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        30: invokevirtual #102                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        33: invokeinterface #108,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        38: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc           #28                 // String GunpowderLib
+         2: invokestatic  #116                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         5: putstatic     #76                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+         8: return
+}

@@ -1,0 +1,73 @@
+Compiled from "InternalNecroDataHandler.java"
+public class com.shinoow.abyssalcraft.common.handlers.InternalNecroDataHandler extends com.shinoow.abyssalcraft.api.internal.DummyNecroDataHandler {
+  private void setupPatreonData();
+    descriptor: ()V
+    Code:
+         0: invokestatic  #353                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+         3: invokevirtual #357                // Method net/minecraftforge/fml/common/FMLCommonHandler.getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+         6: invokevirtual #362                // Method net/minecraftforge/fml/relauncher/Side.isServer:()Z
+         9: ifeq          13
+        12: return
+        13: aconst_null
+        14: astore_1
+        15: new           #384                // class java/net/URL
+        18: dup
+        19: ldc_w         #1818               // String https://raw.githubusercontent.com/Shinoow/AbyssalCraft/master/patrons.json
+        22: invokespecial #385                // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        25: astore_2
+        26: aload_2
+        27: invokevirtual #1822               // Method java/net/URL.openStream:()Ljava/io/InputStream;
+        30: astore_3
+        31: new           #290                // class java/lang/String
+        34: dup
+        35: aload_3
+        36: invokestatic  #1828               // Method com/google/common/io/ByteStreams.toByteArray:(Ljava/io/InputStream;)[B
+        39: invokespecial #1831               // Method java/lang/String."<init>":([B)V
+        42: astore        4
+        44: aload_3
+        45: invokevirtual #1836               // Method java/io/InputStream.close:()V
+        48: new           #1838               // class com/google/gson/Gson
+        51: dup
+        52: invokespecial #1839               // Method com/google/gson/Gson."<init>":()V
+        55: aload         4
+        57: ldc_w         #1841               // class com/google/gson/JsonObject
+        60: invokevirtual #1845               // Method com/google/gson/Gson.fromJson:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+        63: checkcast     #1841               // class com/google/gson/JsonObject
+        66: invokestatic  #1851               // Method com/shinoow/abyssalcraft/lib/util/NecroDataJsonUtil.deserializeChapter:(Lcom/google/gson/JsonObject;)Lcom/shinoow/abyssalcraft/api/necronomicon/NecroData$Chapter;
+        69: astore_1
+        70: goto          131
+        73: astore_2
+        74: ldc_w         #1853               // String Failed to fetch the Patreon Data, using local version instead!
+        77: iconst_0
+        78: anewarray     #705                // class java/lang/Object
+        81: invokestatic  #1859               // Method com/shinoow/abyssalcraft/common/util/ACLogger.warning:(Ljava/lang/String;[Ljava/lang/Object;)V
+        84: new           #9                  // class com/shinoow/abyssalcraft/api/necronomicon/NecroData$Chapter
+        87: dup
+        88: ldc_w         #1861               // String patrons
+        91: getstatic     #1864               // Field com/shinoow/abyssalcraft/lib/NecronomiconText.LABEL_PATRONS:Ljava/lang/String;
+        94: iconst_0
+        95: invokespecial #43                 // Method com/shinoow/abyssalcraft/api/necronomicon/NecroData$Chapter."<init>":(Ljava/lang/String;Ljava/lang/String;I)V
+        98: astore_1
+        99: aload_1
+       100: new           #14                 // class com/shinoow/abyssalcraft/api/necronomicon/NecroData$Page
+       103: dup
+       104: iconst_1
+       105: getstatic     #1864               // Field com/shinoow/abyssalcraft/lib/NecronomiconText.LABEL_PATRONS:Ljava/lang/String;
+       108: iconst_0
+       109: new           #1866               // class net/minecraft/util/ResourceLocation
+       112: dup
+       113: ldc_w         #1868               // String abyssalcraft
+       116: ldc_w         #1870               // String textures/gui/necronomicon/patreon/gentlemangamer2015.png
+       119: invokespecial #1872               // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       122: ldc_w         #1874               // String Gentlemangamer2015
+       125: invokespecial #416                // Method com/shinoow/abyssalcraft/api/necronomicon/NecroData$Page."<init>":(ILjava/lang/String;ILjava/lang/Object;Ljava/lang/String;)V
+       128: invokevirtual #319                // Method com/shinoow/abyssalcraft/api/necronomicon/NecroData$Chapter.addPage:(Lcom/shinoow/abyssalcraft/api/necronomicon/NecroData$Page;)V
+       131: aload_1
+       132: ifnull        139
+       135: aload_1
+       136: invokestatic  #1878               // Method com/shinoow/abyssalcraft/client/gui/necronomicon/GuiNecronomicon.setPatreonInfo:(Lcom/shinoow/abyssalcraft/api/necronomicon/NecroData$Chapter;)V
+       139: return
+      Exception table:
+         from    to  target type
+            15    70    73   Class java/lang/Exception
+

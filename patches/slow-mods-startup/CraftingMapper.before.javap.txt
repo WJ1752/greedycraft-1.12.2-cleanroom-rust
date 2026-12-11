@@ -1,0 +1,355 @@
+Compiled from "CraftingMapper.java"
+public class moze_intel.projecte.emc.mappers.CraftingMapper implements moze_intel.projecte.emc.mappers.IEMCMapper<moze_intel.projecte.emc.json.NormalizedSimpleStack, java.lang.Long> {
+  private final java.util.List<moze_intel.projecte.emc.mappers.CraftingMapper$IRecipeMapper> recipeMappers;
+
+  private final java.util.Set<java.lang.Class> canNotMap;
+
+  private final java.util.Map<java.lang.Class, java.lang.Integer> recipeCount;
+
+  public moze_intel.projecte.emc.mappers.CraftingMapper();
+    Code:
+       0: aload_0
+       1: invokespecial #40                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_4
+       6: anewarray     #21                 // class moze_intel/projecte/emc/mappers/CraftingMapper$IRecipeMapper
+       9: dup
+      10: iconst_0
+      11: new           #15                 // class moze_intel/projecte/emc/mappers/CraftingMapper$VanillaRecipeMapper
+      14: dup
+      15: aconst_null
+      16: invokespecial #43                 // Method moze_intel/projecte/emc/mappers/CraftingMapper$VanillaRecipeMapper."<init>":(Lmoze_intel/projecte/emc/mappers/CraftingMapper$1;)V
+      19: aastore
+      20: dup
+      21: iconst_1
+      22: new           #12                 // class moze_intel/projecte/emc/mappers/CraftingMapper$PECustomRecipeMapper
+      25: dup
+      26: aconst_null
+      27: invokespecial #44                 // Method moze_intel/projecte/emc/mappers/CraftingMapper$PECustomRecipeMapper."<init>":(Lmoze_intel/projecte/emc/mappers/CraftingMapper$1;)V
+      30: aastore
+      31: dup
+      32: iconst_2
+      33: new           #46                 // class moze_intel/projecte/emc/mappers/CraftTweakerRecipeMapper
+      36: dup
+      37: invokespecial #47                 // Method moze_intel/projecte/emc/mappers/CraftTweakerRecipeMapper."<init>":()V
+      40: aastore
+      41: dup
+      42: iconst_3
+      43: new           #49                 // class moze_intel/projecte/emc/mappers/RecipeStagesRecipeMapper
+      46: dup
+      47: invokespecial #50                 // Method moze_intel/projecte/emc/mappers/RecipeStagesRecipeMapper."<init>":()V
+      50: aastore
+      51: invokestatic  #56                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      54: putfield      #58                 // Field recipeMappers:Ljava/util/List;
+      57: aload_0
+      58: new           #60                 // class java/util/HashSet
+      61: dup
+      62: invokespecial #61                 // Method java/util/HashSet."<init>":()V
+      65: putfield      #63                 // Field canNotMap:Ljava/util/Set;
+      68: aload_0
+      69: new           #65                 // class java/util/HashMap
+      72: dup
+      73: invokespecial #66                 // Method java/util/HashMap."<init>":()V
+      76: putfield      #68                 // Field recipeCount:Ljava/util/Map;
+      79: return
+
+  public void addMappings(moze_intel.projecte.emc.collector.IMappingCollector<moze_intel.projecte.emc.json.NormalizedSimpleStack, java.lang.Long>, net.minecraftforge.common.config.Configuration);
+    Code:
+       0: aload_0
+       1: getfield      #68                 // Field recipeCount:Ljava/util/Map;
+       4: invokeinterface #77,  1           // InterfaceMethod java/util/Map.clear:()V
+       9: aload_0
+      10: getfield      #63                 // Field canNotMap:Ljava/util/Set;
+      13: invokeinterface #80,  1           // InterfaceMethod java/util/Set.clear:()V
+      18: getstatic     #86                 // Field net/minecraft/item/crafting/CraftingManager.field_193380_a:Lnet/minecraft/util/registry/RegistryNamespaced;
+      21: invokevirtual #92                 // Method net/minecraft/util/registry/RegistryNamespaced.iterator:()Ljava/util/Iterator;
+      24: astore_3
+      25: aload_3
+      26: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      31: ifeq          659
+      34: aload_3
+      35: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      40: checkcast     #104                // class net/minecraft/item/crafting/IRecipe
+      43: astore        4
+      45: iconst_0
+      46: istore        5
+      48: aload         4
+      50: invokeinterface #108,  1          // InterfaceMethod net/minecraft/item/crafting/IRecipe.func_77571_b:()Lnet/minecraft/item/ItemStack;
+      55: astore        6
+      57: aload         6
+      59: invokevirtual #113                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+      62: ifeq          68
+      65: goto          25
+      68: aload         6
+      70: invokestatic  #119                // Method moze_intel/projecte/emc/json/NSSItem.create:(Lnet/minecraft/item/ItemStack;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+      73: astore        7
+      75: aload_0
+      76: getfield      #58                 // Field recipeMappers:Ljava/util/List;
+      79: invokeinterface #122,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      84: astore        8
+      86: aload         8
+      88: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      93: ifeq          546
+      96: aload         8
+      98: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     103: checkcast     #21                 // class moze_intel/projecte/emc/mappers/CraftingMapper$IRecipeMapper
+     106: astore        9
+     108: aload_2
+     109: new           #126                // class java/lang/StringBuilder
+     112: dup
+     113: invokespecial #127                // Method java/lang/StringBuilder."<init>":()V
+     116: ldc           #129                // String enable
+     118: invokevirtual #133                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     121: aload         9
+     123: invokeinterface #137,  1          // InterfaceMethod moze_intel/projecte/emc/mappers/CraftingMapper$IRecipeMapper.getName:()Ljava/lang/String;
+     128: invokevirtual #133                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     131: invokevirtual #140                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     134: ldc           #142                // String IRecipeImplementations
+     136: iconst_1
+     137: aload         9
+     139: invokeinterface #145,  1          // InterfaceMethod moze_intel/projecte/emc/mappers/CraftingMapper$IRecipeMapper.getDescription:()Ljava/lang/String;
+     144: invokevirtual #151                // Method net/minecraftforge/common/config/Configuration.getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+     147: ifne          153
+     150: goto          86
+     153: aload         9
+     155: aload         4
+     157: invokeinterface #155,  2          // InterfaceMethod moze_intel/projecte/emc/mappers/CraftingMapper$IRecipeMapper.canHandle:(Lnet/minecraft/item/crafting/IRecipe;)Z
+     162: ifeq          543
+     165: iconst_1
+     166: istore        5
+     168: aload         9
+     170: aload         4
+     172: invokeinterface #159,  2          // InterfaceMethod moze_intel/projecte/emc/mappers/CraftingMapper$IRecipeMapper.getIngredientsFor:(Lnet/minecraft/item/crafting/IRecipe;)Ljava/lang/Iterable;
+     177: invokeinterface #162,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     182: astore        10
+     184: aload         10
+     186: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     191: ifeq          540
+     194: aload         10
+     196: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     201: checkcast     #18                 // class moze_intel/projecte/emc/mappers/CraftingMapper$CraftingIngredients
+     204: astore        11
+     206: new           #164                // class moze_intel/projecte/emc/IngredientMap
+     209: dup
+     210: invokespecial #165                // Method moze_intel/projecte/emc/IngredientMap."<init>":()V
+     213: astore        12
+     215: aload         11
+     217: getfield      #169                // Field moze_intel/projecte/emc/mappers/CraftingMapper$CraftingIngredients.fixedIngredients:Ljava/lang/Iterable;
+     220: invokeinterface #162,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     225: astore        13
+     227: aload         13
+     229: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     234: ifeq          353
+     237: aload         13
+     239: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     244: checkcast     #110                // class net/minecraft/item/ItemStack
+     247: astore        14
+     249: aload         14
+     251: invokevirtual #113                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+     254: ifeq          260
+     257: goto          227
+     260: aload         14
+     262: invokevirtual #173                // Method net/minecraft/item/ItemStack.func_77952_i:()I
+     265: sipush        32767
+     268: if_icmpeq     303
+     271: aload         14
+     273: invokevirtual #177                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+     276: aload         14
+     278: invokevirtual #183                // Method net/minecraft/item/Item.hasContainerItem:(Lnet/minecraft/item/ItemStack;)Z
+     281: ifeq          303
+     284: aload         12
+     286: aload         14
+     288: invokevirtual #177                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+     291: aload         14
+     293: invokevirtual #187                // Method net/minecraft/item/Item.getContainerItem:(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/item/ItemStack;
+     296: invokestatic  #119                // Method moze_intel/projecte/emc/json/NSSItem.create:(Lnet/minecraft/item/ItemStack;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+     299: iconst_m1
+     300: invokevirtual #191                // Method moze_intel/projecte/emc/IngredientMap.addIngredient:(Ljava/lang/Object;I)V
+     303: aload         12
+     305: aload         14
+     307: invokestatic  #119                // Method moze_intel/projecte/emc/json/NSSItem.create:(Lnet/minecraft/item/ItemStack;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+     310: iconst_1
+     311: invokevirtual #191                // Method moze_intel/projecte/emc/IngredientMap.addIngredient:(Ljava/lang/Object;I)V
+     314: goto          350
+     317: astore        15
+     319: getstatic     #197                // Field moze_intel/projecte/PECore.LOGGER:Lorg/apache/logging/log4j/Logger;
+     322: ldc           #199                // String Exception in CraftingMapper when parsing Recipe Ingredients: RecipeType: {}, Ingredient: {}
+     324: aload         4
+     326: invokevirtual #203                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     329: invokevirtual #206                // Method java/lang/Class.getName:()Ljava/lang/String;
+     332: aload         14
+     334: invokevirtual #207                // Method net/minecraft/item/ItemStack.toString:()Ljava/lang/String;
+     337: invokeinterface #213,  4          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     342: aload         15
+     344: invokevirtual #216                // Method java/lang/Exception.printStackTrace:()V
+     347: goto          25
+     350: goto          227
+     353: aload         11
+     355: getfield      #219                // Field moze_intel/projecte/emc/mappers/CraftingMapper$CraftingIngredients.multiIngredients:Ljava/lang/Iterable;
+     358: invokeinterface #162,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     363: astore        13
+     365: aload         13
+     367: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     372: ifeq          519
+     375: aload         13
+     377: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     382: checkcast     #161                // class java/lang/Iterable
+     385: astore        14
+     387: aload         14
+     389: invokevirtual #220                // Method java/lang/Object.toString:()Ljava/lang/String;
+     392: invokestatic  #225                // Method moze_intel/projecte/emc/json/NSSFake.create:(Ljava/lang/String;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+     395: astore        15
+     397: aload         12
+     399: aload         15
+     401: iconst_1
+     402: invokevirtual #191                // Method moze_intel/projecte/emc/IngredientMap.addIngredient:(Ljava/lang/Object;I)V
+     405: aload         14
+     407: invokeinterface #162,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     412: astore        16
+     414: aload         16
+     416: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     421: ifeq          516
+     424: aload         16
+     426: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     431: checkcast     #110                // class net/minecraft/item/ItemStack
+     434: astore        17
+     436: aload         17
+     438: invokevirtual #113                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+     441: ifeq          447
+     444: goto          414
+     447: new           #164                // class moze_intel/projecte/emc/IngredientMap
+     450: dup
+     451: invokespecial #165                // Method moze_intel/projecte/emc/IngredientMap."<init>":()V
+     454: astore        18
+     456: aload         17
+     458: invokevirtual #177                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+     461: aload         17
+     463: invokevirtual #183                // Method net/minecraft/item/Item.hasContainerItem:(Lnet/minecraft/item/ItemStack;)Z
+     466: ifeq          488
+     469: aload         18
+     471: aload         17
+     473: invokevirtual #177                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+     476: aload         17
+     478: invokevirtual #187                // Method net/minecraft/item/Item.getContainerItem:(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/item/ItemStack;
+     481: invokestatic  #119                // Method moze_intel/projecte/emc/json/NSSItem.create:(Lnet/minecraft/item/ItemStack;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+     484: iconst_m1
+     485: invokevirtual #191                // Method moze_intel/projecte/emc/IngredientMap.addIngredient:(Ljava/lang/Object;I)V
+     488: aload         18
+     490: aload         17
+     492: invokestatic  #119                // Method moze_intel/projecte/emc/json/NSSItem.create:(Lnet/minecraft/item/ItemStack;)Lmoze_intel/projecte/emc/json/NormalizedSimpleStack;
+     495: iconst_1
+     496: invokevirtual #191                // Method moze_intel/projecte/emc/IngredientMap.addIngredient:(Ljava/lang/Object;I)V
+     499: aload_1
+     500: iconst_1
+     501: aload         15
+     503: aload         18
+     505: invokevirtual #229                // Method moze_intel/projecte/emc/IngredientMap.getMap:()Ljava/util/Map;
+     508: invokeinterface #235,  4          // InterfaceMethod moze_intel/projecte/emc/collector/IMappingCollector.addConversion:(ILjava/lang/Object;Ljava/util/Map;)V
+     513: goto          414
+     516: goto          365
+     519: aload_1
+     520: aload         6
+     522: invokevirtual #238                // Method net/minecraft/item/ItemStack.func_190916_E:()I
+     525: aload         7
+     527: aload         12
+     529: invokevirtual #229                // Method moze_intel/projecte/emc/IngredientMap.getMap:()Ljava/util/Map;
+     532: invokeinterface #235,  4          // InterfaceMethod moze_intel/projecte/emc/collector/IMappingCollector.addConversion:(ILjava/lang/Object;Ljava/util/Map;)V
+     537: goto          184
+     540: goto          546
+     543: goto          86
+     546: iload         5
+     548: ifne          591
+     551: aload_0
+     552: getfield      #63                 // Field canNotMap:Ljava/util/Set;
+     555: aload         4
+     557: invokevirtual #203                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     560: invokeinterface #242,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     565: ifeq          656
+     568: ldc           #244                // String Can not map Crafting Recipes with Type: {}
+     570: iconst_1
+     571: anewarray     #5                  // class java/lang/Object
+     574: dup
+     575: iconst_0
+     576: aload         4
+     578: invokevirtual #203                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     581: invokevirtual #206                // Method java/lang/Class.getName:()Ljava/lang/String;
+     584: aastore
+     585: invokestatic  #248                // Method moze_intel/projecte/PECore.debugLog:(Ljava/lang/String;[Ljava/lang/Object;)V
+     588: goto          656
+     591: iconst_0
+     592: istore        8
+     594: aload_0
+     595: getfield      #68                 // Field recipeCount:Ljava/util/Map;
+     598: aload         4
+     600: invokevirtual #203                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     603: invokeinterface #251,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+     608: ifeq          633
+     611: aload_0
+     612: getfield      #68                 // Field recipeCount:Ljava/util/Map;
+     615: aload         4
+     617: invokevirtual #203                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     620: invokeinterface #255,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     625: checkcast     #257                // class java/lang/Integer
+     628: invokevirtual #260                // Method java/lang/Integer.intValue:()I
+     631: istore        8
+     633: iinc          8, 1
+     636: aload_0
+     637: getfield      #68                 // Field recipeCount:Ljava/util/Map;
+     640: aload         4
+     642: invokevirtual #203                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     645: iload         8
+     647: invokestatic  #264                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     650: invokeinterface #268,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     655: pop
+     656: goto          25
+     659: ldc_w         #270                // String CraftingMapper Statistics:
+     662: iconst_0
+     663: anewarray     #5                  // class java/lang/Object
+     666: invokestatic  #248                // Method moze_intel/projecte/PECore.debugLog:(Ljava/lang/String;[Ljava/lang/Object;)V
+     669: aload_0
+     670: getfield      #68                 // Field recipeCount:Ljava/util/Map;
+     673: invokeinterface #274,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     678: invokeinterface #275,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     683: astore_3
+     684: aload_3
+     685: invokeinterface #98,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     690: ifeq          737
+     693: aload_3
+     694: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     699: checkcast     #24                 // class java/util/Map$Entry
+     702: astore        4
+     704: ldc_w         #277                // String Found {} Recipes of Type {}
+     707: iconst_2
+     708: anewarray     #5                  // class java/lang/Object
+     711: dup
+     712: iconst_0
+     713: aload         4
+     715: invokeinterface #280,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     720: aastore
+     721: dup
+     722: iconst_1
+     723: aload         4
+     725: invokeinterface #283,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     730: aastore
+     731: invokestatic  #248                // Method moze_intel/projecte/PECore.debugLog:(Ljava/lang/String;[Ljava/lang/Object;)V
+     734: goto          684
+     737: return
+    Exception table:
+       from    to  target type
+         260   314   317   Class java/lang/Exception
+
+  public java.lang.String getName();
+    Code:
+       0: ldc_w         #317                // String CraftingMapper
+       3: areturn
+
+  public java.lang.String getDescription();
+    Code:
+       0: ldc_w         #319                // String Add Conversions for Crafting Recipes gathered from net.minecraft.item.crafting.CraftingManager
+       3: areturn
+
+  public boolean isAvailable();
+    Code:
+       0: iconst_1
+       1: ireturn
+}

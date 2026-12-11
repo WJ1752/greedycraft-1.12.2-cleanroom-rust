@@ -1,0 +1,541 @@
+Compiled from "RenderTileTank.java"
+public class xyz.phanta.fluiddrawers.client.tesr.RenderTileTank<T extends xyz.phanta.fluiddrawers.tile.TileTank> extends net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer<T> {
+  private static final double d;
+    descriptor: D
+
+  public xyz.phanta.fluiddrawers.client.tesr.RenderTileTank();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #22                 // Method net/minecraft/client/renderer/tileentity/TileEntitySpecialRenderer."<init>":()V
+         4: return
+
+  public void render(T, double, double, double, float, int, float);
+    descriptor: (Lxyz/phanta/fluiddrawers/tile/TileTank;DDDFIF)V
+    Code:
+         0: aload_1
+         1: invokevirtual #33                 // Method xyz/phanta/fluiddrawers/tile/TileTank.getAttributes:()Lcom/jaquadro/minecraft/storagedrawers/api/storage/IDrawerAttributes;
+         4: invokeinterface #39,  1           // InterfaceMethod com/jaquadro/minecraft/storagedrawers/api/storage/IDrawerAttributes.isConcealed:()Z
+         9: ifeq          13
+        12: return
+        13: aload_1
+        14: invokevirtual #43                 // Method xyz/phanta/fluiddrawers/tile/TileTank.getFluidDrawerGroup:()Lxyz/phanta/fluiddrawers/drawers/SingletonFluidDrawerGroup;
+        17: invokevirtual #49                 // Method xyz/phanta/fluiddrawers/drawers/SingletonFluidDrawerGroup.getFluidDrawer:()Lxyz/phanta/fluiddrawers/drawers/FluidDrawer;
+        20: astore        11
+        22: aload         11
+        24: invokeinterface #55,  1           // InterfaceMethod xyz/phanta/fluiddrawers/drawers/FluidDrawer.getStoredFluid:()Lnet/minecraftforge/fluids/FluidStack;
+        29: astore        12
+        31: aload         12
+        33: ifnull        44
+        36: aload         12
+        38: getfield      #61                 // Field net/minecraftforge/fluids/FluidStack.amount:I
+        41: ifne          45
+        44: return
+        45: aload_0
+        46: getstatic     #67                 // Field net/minecraft/client/renderer/texture/TextureMap.field_110575_b:Lnet/minecraft/util/ResourceLocation;
+        49: invokevirtual #71                 // Method func_147499_a:(Lnet/minecraft/util/ResourceLocation;)V
+        52: invokestatic  #74                 // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+        55: dload_2
+        56: dload         4
+        58: dload         6
+        60: invokestatic  #78                 // Method net/minecraft/client/renderer/GlStateManager.func_179137_b:(DDD)V
+        63: aload_0
+        64: invokevirtual #82                 // Method func_178459_a:()Lnet/minecraft/world/World;
+        67: aload_1
+        68: invokevirtual #86                 // Method xyz/phanta/fluiddrawers/tile/TileTank.func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+        71: aload         12
+        73: invokevirtual #90                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        76: aload         12
+        78: invokevirtual #96                 // Method net/minecraftforge/fluids/Fluid.getLuminosity:(Lnet/minecraftforge/fluids/FluidStack;)I
+        81: invokevirtual #102                // Method net/minecraft/world/World.func_175626_b:(Lnet/minecraft/util/math/BlockPos;I)I
+        84: istore        13
+        86: aload         12
+        88: aload         11
+        90: invokeinterface #106,  1          // InterfaceMethod xyz/phanta/fluiddrawers/drawers/FluidDrawer.getMaxCapacity:()I
+        95: aload_1
+        96: invokevirtual #33                 // Method xyz/phanta/fluiddrawers/tile/TileTank.getAttributes:()Lcom/jaquadro/minecraft/storagedrawers/api/storage/IDrawerAttributes;
+        99: invokeinterface #109,  1          // InterfaceMethod com/jaquadro/minecraft/storagedrawers/api/storage/IDrawerAttributes.isUnlimitedVending:()Z
+       104: iload         13
+       106: bipush        16
+       108: ishr
+       109: ldc           #110                // int 65535
+       111: iand
+       112: iload         13
+       114: ldc           #110                // int 65535
+       116: iand
+       117: invokestatic  #114                // Method renderFluid:(Lnet/minecraftforge/fluids/FluidStack;IZII)V
+       120: aload_1
+       121: invokevirtual #33                 // Method xyz/phanta/fluiddrawers/tile/TileTank.getAttributes:()Lcom/jaquadro/minecraft/storagedrawers/api/storage/IDrawerAttributes;
+       124: invokeinterface #117,  1          // InterfaceMethod com/jaquadro/minecraft/storagedrawers/api/storage/IDrawerAttributes.isShowingQuantity:()Z
+       129: ifeq          289
+       132: aload_0
+       133: invokevirtual #121                // Method func_147498_b:()Lnet/minecraft/client/gui/FontRenderer;
+       136: astore        14
+       138: aload         12
+       140: invokevirtual #125                // Method net/minecraftforge/fluids/FluidStack.getLocalizedName:()Ljava/lang/String;
+       143: astore        15
+       145: ldc           #127                // String %,d mB
+       147: iconst_1
+       148: anewarray     #129                // class java/lang/Object
+       151: dup
+       152: iconst_0
+       153: aload         12
+       155: getfield      #61                 // Field net/minecraftforge/fluids/FluidStack.amount:I
+       158: invokestatic  #135                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       161: aastore
+       162: invokestatic  #141                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       165: astore        16
+       167: aload         14
+       169: aload         15
+       171: invokevirtual #147                // Method net/minecraft/client/gui/FontRenderer.func_78256_a:(Ljava/lang/String;)I
+       174: i2f
+       175: fconst_2
+       176: fdiv
+       177: fstore        17
+       179: aload         14
+       181: aload         16
+       183: invokevirtual #147                // Method net/minecraft/client/gui/FontRenderer.func_78256_a:(Ljava/lang/String;)I
+       186: i2f
+       187: fconst_2
+       188: fdiv
+       189: fstore        18
+       191: invokestatic  #74                 // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+       194: ldc           #148                // float 0.0078125f
+       196: ldc           #149                // float -0.0078125f
+       198: ldc           #148                // float 0.0078125f
+       200: invokestatic  #153                // Method net/minecraft/client/renderer/GlStateManager.func_179152_a:(FFF)V
+       203: ldc           #154                // float 180.0f
+       205: fconst_0
+       206: fconst_1
+       207: fconst_0
+       208: invokestatic  #158                // Method net/minecraft/client/renderer/GlStateManager.func_179114_b:(FFFF)V
+       211: ldc           #159                // float -64.0f
+       213: ldc           #160                // float -8.0f
+       215: aload         14
+       217: getfield      #163                // Field net/minecraft/client/gui/FontRenderer.field_78288_b:I
+       220: i2f
+       221: fconst_2
+       222: fdiv
+       223: fsub
+       224: ldc           #164                // float 0.01f
+       226: invokestatic  #167                // Method net/minecraft/client/renderer/GlStateManager.func_179109_b:(FFF)V
+       229: aload         14
+       231: aload         15
+       233: fload         17
+       235: aload         16
+       237: fload         18
+       239: invokestatic  #171                // Method renderLabelText:(Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;FLjava/lang/String;F)V
+       242: iconst_0
+       243: istore        19
+       245: iload         19
+       247: iconst_3
+       248: if_icmpge     286
+       251: ldc           #172                // float 64.01f
+       253: fconst_0
+       254: ldc           #173                // float -64.01f
+       256: invokestatic  #167                // Method net/minecraft/client/renderer/GlStateManager.func_179109_b:(FFF)V
+       259: ldc           #174                // float 90.0f
+       261: fconst_0
+       262: fconst_1
+       263: fconst_0
+       264: invokestatic  #158                // Method net/minecraft/client/renderer/GlStateManager.func_179114_b:(FFFF)V
+       267: aload         14
+       269: aload         15
+       271: fload         17
+       273: aload         16
+       275: fload         18
+       277: invokestatic  #171                // Method renderLabelText:(Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;FLjava/lang/String;F)V
+       280: iinc          19, 1
+       283: goto          245
+       286: invokestatic  #177                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+       289: invokestatic  #177                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+       292: return
+
+  private static void renderLabelText(net.minecraft.client.gui.FontRenderer, java.lang.String, float, java.lang.String, float);
+    descriptor: (Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;FLjava/lang/String;F)V
+    Code:
+         0: getstatic     #206                // Field xyz/phanta/fluiddrawers/FluidDrawersConfig.quantifyShowsFluidName:Z
+         3: ifeq          29
+         6: invokestatic  #74                 // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+         9: fload_2
+        10: fneg
+        11: ldc           #207                // float -16.0f
+        13: fconst_0
+        14: invokestatic  #167                // Method net/minecraft/client/renderer/GlStateManager.func_179109_b:(FFF)V
+        17: aload_0
+        18: aload_1
+        19: iconst_0
+        20: iconst_0
+        21: iconst_m1
+        22: invokevirtual #211                // Method net/minecraft/client/gui/FontRenderer.func_78276_b:(Ljava/lang/String;III)I
+        25: pop
+        26: invokestatic  #177                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+        29: invokestatic  #74                 // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+        32: fload         4
+        34: fneg
+        35: fconst_0
+        36: fconst_0
+        37: invokestatic  #167                // Method net/minecraft/client/renderer/GlStateManager.func_179109_b:(FFF)V
+        40: aload_0
+        41: aload_3
+        42: iconst_0
+        43: iconst_0
+        44: iconst_m1
+        45: invokevirtual #211                // Method net/minecraft/client/gui/FontRenderer.func_78276_b:(Ljava/lang/String;III)I
+        48: pop
+        49: invokestatic  #177                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+        52: return
+
+  public static void renderFluid(net.minecraftforge.fluids.FluidStack, int, boolean, int, int);
+    descriptor: (Lnet/minecraftforge/fluids/FluidStack;IZII)V
+    Code:
+         0: aload_0
+         1: invokestatic  #221                // Method io/github/phantamanta44/libnine/util/render/FluidRenderUtils.prepareRender:(Lnet/minecraftforge/fluids/FluidStack;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         4: astore        5
+         6: aload         5
+         8: ifnonnull     12
+        11: return
+        12: aload_0
+        13: invokevirtual #90                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        16: aload_0
+        17: invokevirtual #226                // Method net/minecraftforge/fluids/Fluid.getColor:(Lnet/minecraftforge/fluids/FluidStack;)I
+        20: istore        6
+        22: iload         6
+        24: iconst_2
+        25: invokestatic  #232                // Method io/github/phantamanta44/libnine/util/format/TextFormatUtils.getComponent:(II)F
+        28: fstore        7
+        30: iload         6
+        32: iconst_1
+        33: invokestatic  #232                // Method io/github/phantamanta44/libnine/util/format/TextFormatUtils.getComponent:(II)F
+        36: fstore        8
+        38: iload         6
+        40: iconst_0
+        41: invokestatic  #232                // Method io/github/phantamanta44/libnine/util/format/TextFormatUtils.getComponent:(II)F
+        44: fstore        9
+        46: iload_2
+        47: ifeq          59
+        50: fconst_1
+        51: fstore        10
+        53: fconst_1
+        54: fstore        11
+        56: goto          128
+        59: aload_0
+        60: invokevirtual #90                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        63: invokevirtual #235                // Method net/minecraftforge/fluids/Fluid.isGaseous:()Z
+        66: ifne          79
+        69: aload_0
+        70: invokevirtual #90                 // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        73: invokevirtual #238                // Method net/minecraftforge/fluids/Fluid.isLighterThanAir:()Z
+        76: ifeq          105
+        79: fconst_1
+        80: fstore        10
+        82: aload_0
+        83: getfield      #61                 // Field net/minecraftforge/fluids/FluidStack.amount:I
+        86: i2f
+        87: iload_1
+        88: i2f
+        89: fdiv
+        90: fconst_0
+        91: fconst_1
+        92: invokestatic  #244                // Method io/github/phantamanta44/libnine/util/math/MathUtils.clamp:(FFF)F
+        95: ldc           #164                // float 0.01f
+        97: invokestatic  #250                // Method java/lang/Math.max:(FF)F
+       100: fstore        11
+       102: goto          128
+       105: aload_0
+       106: getfield      #61                 // Field net/minecraftforge/fluids/FluidStack.amount:I
+       109: i2f
+       110: iload_1
+       111: i2f
+       112: fdiv
+       113: fconst_0
+       114: fconst_1
+       115: invokestatic  #244                // Method io/github/phantamanta44/libnine/util/math/MathUtils.clamp:(FFF)F
+       118: ldc           #164                // float 0.01f
+       120: invokestatic  #250                // Method java/lang/Math.max:(FF)F
+       123: fstore        10
+       125: fconst_1
+       126: fstore        11
+       128: invokestatic  #253                // Method net/minecraft/client/renderer/GlStateManager.func_179147_l:()V
+       131: getstatic     #257                // Field net/minecraft/client/renderer/GlStateManager$SourceFactor.SRC_ALPHA:Lnet/minecraft/client/renderer/GlStateManager$SourceFactor;
+       134: getstatic     #261                // Field net/minecraft/client/renderer/GlStateManager$DestFactor.ONE_MINUS_SRC_ALPHA:Lnet/minecraft/client/renderer/GlStateManager$DestFactor;
+       137: invokestatic  #265                // Method net/minecraft/client/renderer/GlStateManager.func_187401_a:(Lnet/minecraft/client/renderer/GlStateManager$SourceFactor;Lnet/minecraft/client/renderer/GlStateManager$DestFactor;)V
+       140: invokestatic  #268                // Method net/minecraft/client/renderer/GlStateManager.func_179118_c:()V
+       143: invokestatic  #271                // Method net/minecraft/client/renderer/GlStateManager.func_179140_f:()V
+       146: invokestatic  #74                 // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+       149: ldc2_w        #272                // double 0.5d
+       152: ldc2_w        #274                // double 0.125d
+       155: ldc2_w        #272                // double 0.5d
+       158: invokestatic  #78                 // Method net/minecraft/client/renderer/GlStateManager.func_179137_b:(DDD)V
+       161: invokestatic  #281                // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+       164: astore        12
+       166: aload         12
+       168: invokevirtual #285                // Method net/minecraft/client/renderer/Tessellator.func_178180_c:()Lnet/minecraft/client/renderer/BufferBuilder;
+       171: astore        13
+       173: invokestatic  #74                 // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+       176: aload         12
+       178: aload         13
+       180: aload         5
+       182: fload         10
+       184: fload         7
+       186: fload         8
+       188: fload         9
+       190: fload         11
+       192: iload_3
+       193: iload         4
+       195: invokestatic  #289                // Method drawFluidSide:(Lnet/minecraft/client/renderer/Tessellator;Lnet/minecraft/client/renderer/BufferBuilder;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;FFFFFII)V
+       198: iconst_0
+       199: istore        14
+       201: iload         14
+       203: iconst_3
+       204: if_icmpge     243
+       207: ldc           #174                // float 90.0f
+       209: fconst_0
+       210: fconst_1
+       211: fconst_0
+       212: invokestatic  #158                // Method net/minecraft/client/renderer/GlStateManager.func_179114_b:(FFFF)V
+       215: aload         12
+       217: aload         13
+       219: aload         5
+       221: fload         10
+       223: fload         7
+       225: fload         8
+       227: fload         9
+       229: fload         11
+       231: iload_3
+       232: iload         4
+       234: invokestatic  #289                // Method drawFluidSide:(Lnet/minecraft/client/renderer/Tessellator;Lnet/minecraft/client/renderer/BufferBuilder;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;FFFFFII)V
+       237: iinc          14, 1
+       240: goto          201
+       243: invokestatic  #177                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+       246: fload         10
+       248: fconst_1
+       249: fcmpg
+       250: ifge          469
+       253: fload         10
+       255: f2d
+       256: ldc2_w        #292                // double 0.75d
+       259: dmul
+       260: dstore        14
+       262: aload         13
+       264: bipush        7
+       266: getstatic     #299                // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181711_k:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+       269: invokevirtual #303                // Method net/minecraft/client/renderer/BufferBuilder.func_181668_a:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+       272: aload         13
+       274: ldc2_w        #304                // double -0.375d
+       277: dload         14
+       279: ldc2_w        #304                // double -0.375d
+       282: invokevirtual #309                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       285: aload         5
+       287: invokevirtual #313                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94209_e:()F
+       290: f2d
+       291: aload         5
+       293: invokevirtual #316                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+       296: f2d
+       297: invokevirtual #320                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       300: iload_3
+       301: iload         4
+       303: invokevirtual #324                // Method net/minecraft/client/renderer/BufferBuilder.func_187314_a:(II)Lnet/minecraft/client/renderer/BufferBuilder;
+       306: fload         7
+       308: fload         8
+       310: fload         9
+       312: fload         11
+       314: invokevirtual #328                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       317: invokevirtual #331                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       320: aload         13
+       322: ldc2_w        #304                // double -0.375d
+       325: dload         14
+       327: ldc2_w        #17                 // double 0.375d
+       330: invokevirtual #309                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       333: aload         5
+       335: invokevirtual #313                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94209_e:()F
+       338: f2d
+       339: aload         5
+       341: invokevirtual #334                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94210_h:()F
+       344: f2d
+       345: invokevirtual #320                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       348: iload_3
+       349: iload         4
+       351: invokevirtual #324                // Method net/minecraft/client/renderer/BufferBuilder.func_187314_a:(II)Lnet/minecraft/client/renderer/BufferBuilder;
+       354: fload         7
+       356: fload         8
+       358: fload         9
+       360: fload         11
+       362: invokevirtual #328                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       365: invokevirtual #331                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       368: aload         13
+       370: ldc2_w        #17                 // double 0.375d
+       373: dload         14
+       375: ldc2_w        #17                 // double 0.375d
+       378: invokevirtual #309                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       381: aload         5
+       383: invokevirtual #337                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94212_f:()F
+       386: f2d
+       387: aload         5
+       389: invokevirtual #334                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94210_h:()F
+       392: f2d
+       393: invokevirtual #320                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       396: iload_3
+       397: iload         4
+       399: invokevirtual #324                // Method net/minecraft/client/renderer/BufferBuilder.func_187314_a:(II)Lnet/minecraft/client/renderer/BufferBuilder;
+       402: fload         7
+       404: fload         8
+       406: fload         9
+       408: fload         11
+       410: invokevirtual #328                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       413: invokevirtual #331                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       416: aload         13
+       418: ldc2_w        #17                 // double 0.375d
+       421: dload         14
+       423: ldc2_w        #304                // double -0.375d
+       426: invokevirtual #309                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       429: aload         5
+       431: invokevirtual #337                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94212_f:()F
+       434: f2d
+       435: aload         5
+       437: invokevirtual #316                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+       440: f2d
+       441: invokevirtual #320                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       444: iload_3
+       445: iload         4
+       447: invokevirtual #324                // Method net/minecraft/client/renderer/BufferBuilder.func_187314_a:(II)Lnet/minecraft/client/renderer/BufferBuilder;
+       450: fload         7
+       452: fload         8
+       454: fload         9
+       456: fload         11
+       458: invokevirtual #328                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       461: invokevirtual #331                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       464: aload         12
+       466: invokevirtual #340                // Method net/minecraft/client/renderer/Tessellator.func_78381_a:()V
+       469: invokestatic  #177                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+       472: invokestatic  #343                // Method net/minecraft/client/renderer/GlStateManager.func_179145_e:()V
+       475: invokestatic  #346                // Method net/minecraft/client/renderer/GlStateManager.func_179141_d:()V
+       478: invokestatic  #349                // Method net/minecraft/client/renderer/GlStateManager.func_179084_k:()V
+       481: fconst_1
+       482: fconst_1
+       483: fconst_1
+       484: fconst_1
+       485: invokestatic  #352                // Method net/minecraft/client/renderer/GlStateManager.func_179131_c:(FFFF)V
+       488: return
+
+  private static void drawFluidSide(net.minecraft.client.renderer.Tessellator, net.minecraft.client.renderer.BufferBuilder, net.minecraft.client.renderer.texture.TextureAtlasSprite, float, float, float, float, float, int, int);
+    descriptor: (Lnet/minecraft/client/renderer/Tessellator;Lnet/minecraft/client/renderer/BufferBuilder;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;FFFFFII)V
+    Code:
+         0: aload_1
+         1: bipush        7
+         3: getstatic     #299                // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181711_k:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+         6: invokevirtual #303                // Method net/minecraft/client/renderer/BufferBuilder.func_181668_a:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+         9: aload_2
+        10: ldc2_w        #369                // double 3.0d
+        13: invokevirtual #374                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94214_a:(D)F
+        16: f2d
+        17: dstore        10
+        19: aload_2
+        20: ldc2_w        #375                // double 13.0d
+        23: invokevirtual #374                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94214_a:(D)F
+        26: f2d
+        27: dstore        12
+        29: aload_2
+        30: invokevirtual #316                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+        33: f2d
+        34: dstore        14
+        36: aload_2
+        37: fload_3
+        38: f2d
+        39: ldc2_w        #377                // double 16.0d
+        42: dmul
+        43: invokevirtual #381                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94207_b:(D)F
+        46: f2d
+        47: dstore        16
+        49: fload_3
+        50: f2d
+        51: ldc2_w        #292                // double 0.75d
+        54: dmul
+        55: dstore        18
+        57: aload_1
+        58: ldc2_w        #304                // double -0.375d
+        61: dload         18
+        63: ldc2_w        #17                 // double 0.375d
+        66: invokevirtual #309                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        69: dload         10
+        71: dload         14
+        73: invokevirtual #320                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        76: iload         8
+        78: iload         9
+        80: invokevirtual #324                // Method net/minecraft/client/renderer/BufferBuilder.func_187314_a:(II)Lnet/minecraft/client/renderer/BufferBuilder;
+        83: fload         4
+        85: fload         5
+        87: fload         6
+        89: fload         7
+        91: invokevirtual #328                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+        94: invokevirtual #331                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+        97: aload_1
+        98: ldc2_w        #304                // double -0.375d
+       101: dconst_0
+       102: ldc2_w        #17                 // double 0.375d
+       105: invokevirtual #309                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       108: dload         10
+       110: dload         16
+       112: invokevirtual #320                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       115: iload         8
+       117: iload         9
+       119: invokevirtual #324                // Method net/minecraft/client/renderer/BufferBuilder.func_187314_a:(II)Lnet/minecraft/client/renderer/BufferBuilder;
+       122: fload         4
+       124: fload         5
+       126: fload         6
+       128: fload         7
+       130: invokevirtual #328                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       133: invokevirtual #331                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       136: aload_1
+       137: ldc2_w        #17                 // double 0.375d
+       140: dconst_0
+       141: ldc2_w        #17                 // double 0.375d
+       144: invokevirtual #309                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       147: dload         12
+       149: dload         16
+       151: invokevirtual #320                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       154: iload         8
+       156: iload         9
+       158: invokevirtual #324                // Method net/minecraft/client/renderer/BufferBuilder.func_187314_a:(II)Lnet/minecraft/client/renderer/BufferBuilder;
+       161: fload         4
+       163: fload         5
+       165: fload         6
+       167: fload         7
+       169: invokevirtual #328                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       172: invokevirtual #331                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       175: aload_1
+       176: ldc2_w        #17                 // double 0.375d
+       179: dload         18
+       181: ldc2_w        #17                 // double 0.375d
+       184: invokevirtual #309                // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       187: dload         12
+       189: dload         14
+       191: invokevirtual #320                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       194: iload         8
+       196: iload         9
+       198: invokevirtual #324                // Method net/minecraft/client/renderer/BufferBuilder.func_187314_a:(II)Lnet/minecraft/client/renderer/BufferBuilder;
+       201: fload         4
+       203: fload         5
+       205: fload         6
+       207: fload         7
+       209: invokevirtual #328                // Method net/minecraft/client/renderer/BufferBuilder.func_181666_a:(FFFF)Lnet/minecraft/client/renderer/BufferBuilder;
+       212: invokevirtual #331                // Method net/minecraft/client/renderer/BufferBuilder.func_181675_d:()V
+       215: aload_0
+       216: invokevirtual #340                // Method net/minecraft/client/renderer/Tessellator.func_78381_a:()V
+       219: return
+
+  public void func_192841_a(net.minecraft.tileentity.TileEntity, double, double, double, float, int, float);
+    descriptor: (Lnet/minecraft/tileentity/TileEntity;DDDFIF)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #29                 // class xyz/phanta/fluiddrawers/tile/TileTank
+         5: dload_2
+         6: dload         4
+         8: dload         6
+        10: fload         8
+        12: iload         9
+        14: fload         10
+        16: invokevirtual #390                // Method render:(Lxyz/phanta/fluiddrawers/tile/TileTank;DDDFIF)V
+        19: return
+}

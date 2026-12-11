@@ -1,0 +1,71 @@
+Compiled from "PotionPurge.java"
+public class com.rwtema.extrautils2.potion.PotionPurge extends com.rwtema.extrautils2.potion.XUPotion {
+  public com.rwtema.extrautils2.potion.PotionPurge();
+    Code:
+         0: aload_0
+         1: ldc           #9                  // String Purging
+         3: iconst_1
+         4: ldc           #10                 // int 16738816
+         6: invokespecial #13                 // Method com/rwtema/extrautils2/potion/XUPotion."<init>":(Ljava/lang/String;ZI)V
+         9: return
+
+  public void func_76394_a(net.minecraft.entity.EntityLivingBase, int);
+    Code:
+         0: return
+
+  public void func_180793_a(net.minecraft.entity.Entity, net.minecraft.entity.Entity, net.minecraft.entity.EntityLivingBase, int, double);
+    Code:
+         0: aload_3
+         1: invokevirtual #30                 // Method net/minecraft/entity/EntityLivingBase.func_70674_bp:()V
+         4: aload_3
+         5: instanceof    #32                 // class net/minecraft/entity/player/EntityPlayer
+         8: ifeq          97
+        11: aload_3
+        12: checkcast     #32                 // class net/minecraft/entity/player/EntityPlayer
+        15: invokevirtual #36                 // Method net/minecraft/entity/player/EntityPlayer.func_71024_bL:()Lnet/minecraft/util/FoodStats;
+        18: astore        7
+        20: new           #38                 // class net/minecraft/nbt/NBTTagCompound
+        23: dup
+        24: invokespecial #40                 // Method net/minecraft/nbt/NBTTagCompound."<init>":()V
+        27: astore        8
+        29: aload         7
+        31: aload         8
+        33: invokevirtual #46                 // Method net/minecraft/util/FoodStats.func_75117_b:(Lnet/minecraft/nbt/NBTTagCompound;)V
+        36: aload_3
+        37: aload_1
+        38: if_acmpne     60
+        41: aload         8
+        43: ldc           #48                 // String foodLevel
+        45: iconst_0
+        46: invokevirtual #52                 // Method net/minecraft/nbt/NBTTagCompound.func_74768_a:(Ljava/lang/String;I)V
+        49: aload         8
+        51: ldc           #54                 // String foodSaturationLevel
+        53: fconst_0
+        54: invokevirtual #58                 // Method net/minecraft/nbt/NBTTagCompound.func_74776_a:(Ljava/lang/String;F)V
+        57: goto          90
+        60: aload         8
+        62: ldc           #48                 // String foodLevel
+        64: iconst_0
+        65: aload         8
+        67: ldc           #48                 // String foodLevel
+        69: invokevirtual #62                 // Method net/minecraft/nbt/NBTTagCompound.func_74762_e:(Ljava/lang/String;)I
+        72: iconst_1
+        73: iadd
+        74: iconst_2
+        75: idiv
+        76: invokestatic  #68                 // Method java/lang/Math.max:(II)I
+        79: invokevirtual #52                 // Method net/minecraft/nbt/NBTTagCompound.func_74768_a:(Ljava/lang/String;I)V
+        82: aload         8
+        84: ldc           #54                 // String foodSaturationLevel
+        86: fconst_0
+        87: invokevirtual #58                 // Method net/minecraft/nbt/NBTTagCompound.func_74776_a:(Ljava/lang/String;F)V
+        90: aload         7
+        92: aload         8
+        94: invokevirtual #71                 // Method net/minecraft/util/FoodStats.func_75112_a:(Lnet/minecraft/nbt/NBTTagCompound;)V
+        97: return
+
+  public boolean func_76403_b();
+    Code:
+         0: iconst_1
+         1: ireturn
+}

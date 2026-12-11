@@ -1,0 +1,755 @@
+Compiled from "TransformerDelegate.java"
+public class top.outlands.foundation.TransformerDelegate {
+  private static final boolean DEBUG_TRANSFORMER;
+
+  public top.outlands.foundation.TransformerDelegate();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static java.util.List<net.minecraft.launchwrapper.IClassTransformer> getTransformers();
+    Code:
+         0: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+         3: areturn
+
+  public static java.util.Map<java.lang.String, java.util.PriorityQueue<top.outlands.foundation.IExplicitTransformer>> getExplicitTransformers();
+    Code:
+         0: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+         3: areturn
+
+  public static void registerRenameTransformer(net.minecraft.launchwrapper.IClassNameTransformer);
+    Code:
+         0: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #23                 // String Registering rename transformer: {}
+         5: aload_0
+         6: invokeinterface #25,  1           // InterfaceMethod net/minecraft/launchwrapper/IClassNameTransformer.getClass:()Ljava/lang/Class;
+        11: invokevirtual #31                 // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+        14: invokeinterface #37,  3           // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        19: getstatic     #43                 // Field top/outlands/foundation/boot/TransformerHolder.renameTransformer:Lnet/minecraft/launchwrapper/IClassNameTransformer;
+        22: ifnonnull     36
+        25: aload_0
+        26: putstatic     #43                 // Field top/outlands/foundation/boot/TransformerHolder.renameTransformer:Lnet/minecraft/launchwrapper/IClassNameTransformer;
+        29: aload_0
+        30: checkcast     #47                 // class net/minecraft/launchwrapper/IClassTransformer
+        33: invokestatic  #49                 // Method registerTransformer:(Lnet/minecraft/launchwrapper/IClassTransformer;)V
+        36: return
+
+  public static void registerExplicitTransformer(java.lang.String, java.lang.String...);
+    Code:
+         0: aload_1
+         1: arraylength
+         2: ifne          6
+         5: return
+         6: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         9: ldc           #55                 // String Registering explicit transformer: {}
+        11: aload_0
+        12: invokeinterface #37,  3           // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        17: aload_0
+        18: ldc           #57                 // String .
+        20: invokevirtual #59                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        23: ifne          35
+        26: aload_0
+        27: bipush        47
+        29: bipush        46
+        31: invokevirtual #65                 // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        34: astore_0
+        35: getstatic     #69                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+        38: aload_0
+        39: invokevirtual #75                 // Method net/minecraft/launchwrapper/LaunchClassLoader.loadClass:(Ljava/lang/String;)Ljava/lang/Class;
+        42: iconst_0
+        43: anewarray     #32                 // class java/lang/Class
+        46: invokevirtual #81                 // Method java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+        49: iconst_0
+        50: anewarray     #2                  // class java/lang/Object
+        53: invokevirtual #85                 // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+        56: checkcast     #91                 // class top/outlands/foundation/IExplicitTransformer
+        59: astore_2
+        60: aload_2
+        61: aload_1
+        62: invokestatic  #93                 // Method registerExplicitTransformer:(Ltop/outlands/foundation/IExplicitTransformer;[Ljava/lang/String;)V
+        65: goto          81
+        68: astore_2
+        69: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        72: ldc           #99                 // String Error registering explicit transformer class {}
+        74: aload_0
+        75: aload_2
+        76: invokeinterface #101,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        81: return
+      Exception table:
+         from    to  target type
+            35    65    68   Class java/lang/Exception
+
+  public static void registerExplicitTransformer(top.outlands.foundation.IExplicitTransformer, java.lang.String...);
+    Code:
+         0: aload_1
+         1: arraylength
+         2: ifne          6
+         5: return
+         6: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         9: ldc           #105                // String Registering explicit transformer instance: {}
+        11: aload_0
+        12: invokeinterface #107,  1          // InterfaceMethod top/outlands/foundation/IExplicitTransformer.getClass:()Ljava/lang/Class;
+        17: invokevirtual #31                 // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+        20: invokeinterface #37,  3           // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        25: aload_1
+        26: astore_2
+        27: aload_2
+        28: arraylength
+        29: istore_3
+        30: iconst_0
+        31: istore        4
+        33: iload         4
+        35: iload_3
+        36: if_icmpge     122
+        39: aload_2
+        40: iload         4
+        42: aaload
+        43: astore        5
+        45: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+        48: aload         5
+        50: invokeinterface #108,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        55: ifeq          79
+        58: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+        61: aload         5
+        63: invokeinterface #114,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        68: checkcast     #118                // class java/util/PriorityQueue
+        71: aload_0
+        72: invokevirtual #120                // Method java/util/PriorityQueue.add:(Ljava/lang/Object;)Z
+        75: pop
+        76: goto          116
+        79: new           #118                // class java/util/PriorityQueue
+        82: dup
+        83: invokedynamic #123,  0            // InvokeDynamic #0:applyAsInt:()Ljava/util/function/ToIntFunction;
+        88: invokestatic  #127                // InterfaceMethod java/util/Comparator.comparingInt:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+        91: invokespecial #133                // Method java/util/PriorityQueue."<init>":(Ljava/util/Comparator;)V
+        94: astore        6
+        96: aload         6
+        98: aload_0
+        99: invokevirtual #120                // Method java/util/PriorityQueue.add:(Ljava/lang/Object;)Z
+       102: pop
+       103: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+       106: aload         5
+       108: aload         6
+       110: invokeinterface #136,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       115: pop
+       116: iinc          4, 1
+       119: goto          33
+       122: goto          146
+       125: astore_2
+       126: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+       129: ldc           #99                 // String Error registering explicit transformer class {}
+       131: aload_0
+       132: invokeinterface #140,  1          // InterfaceMethod top/outlands/foundation/IExplicitTransformer.getClass:()Ljava/lang/Class;
+       137: invokevirtual #31                 // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+       140: aload_2
+       141: invokeinterface #101,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       146: return
+      Exception table:
+         from    to  target type
+            25   122   125   Class java/lang/Exception
+
+  public static void registerTransformer(java.lang.String);
+    Code:
+         0: aload_0
+         1: ldc           #57                 // String .
+         3: invokevirtual #59                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+         6: ifne          18
+         9: aload_0
+        10: bipush        47
+        12: bipush        46
+        14: invokevirtual #65                 // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        17: astore_0
+        18: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        21: ldc           #141                // String Registering transformer: {}
+        23: aload_0
+        24: invokeinterface #37,  3           // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        29: getstatic     #69                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+        32: aload_0
+        33: invokevirtual #75                 // Method net/minecraft/launchwrapper/LaunchClassLoader.loadClass:(Ljava/lang/String;)Ljava/lang/Class;
+        36: iconst_0
+        37: anewarray     #32                 // class java/lang/Class
+        40: invokevirtual #81                 // Method java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+        43: iconst_0
+        44: anewarray     #2                  // class java/lang/Object
+        47: invokevirtual #85                 // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+        50: checkcast     #47                 // class net/minecraft/launchwrapper/IClassTransformer
+        53: astore_1
+        54: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+        57: aload_1
+        58: invokeinterface #143,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        63: pop
+        64: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+        67: invokedynamic #146,  0            // InvokeDynamic #1:applyAsInt:()Ljava/util/function/ToIntFunction;
+        72: invokestatic  #127                // InterfaceMethod java/util/Comparator.comparingInt:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+        75: invokeinterface #147,  2          // InterfaceMethod java/util/List.sort:(Ljava/util/Comparator;)V
+        80: goto          96
+        83: astore_1
+        84: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        87: ldc           #150                // String Error registering transformer class {}
+        89: aload_0
+        90: aload_1
+        91: invokeinterface #101,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        96: return
+      Exception table:
+         from    to  target type
+            29    80    83   Class java/lang/Exception
+
+  public static void registerTransformer(net.minecraft.launchwrapper.IClassTransformer);
+    Code:
+         0: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #152                // String Registering transformer instance: {}
+         5: aload_0
+         6: invokeinterface #154,  1          // InterfaceMethod net/minecraft/launchwrapper/IClassTransformer.getClass:()Ljava/lang/Class;
+        11: invokevirtual #155                // Method java/lang/Class.getName:()Ljava/lang/String;
+        14: invokeinterface #37,  3           // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        19: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+        22: aload_0
+        23: invokeinterface #143,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        28: pop
+        29: return
+
+  public static void unRegisterTransformer(java.lang.String);
+    Code:
+         0: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #158                // String Unregistering all transformers call: {}
+         5: aload_0
+         6: invokeinterface #37,  3           // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        11: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+        14: invokeinterface #160,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        19: aload_0
+        20: invokedynamic #164,  0            // InvokeDynamic #2:test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+        25: invokeinterface #168,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        30: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+        33: dup
+        34: invokestatic  #174                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        37: pop
+        38: invokedynamic #179,  0            // InvokeDynamic #3:accept:(Ljava/util/List;)Ljava/util/function/Consumer;
+        43: invokeinterface #183,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+        48: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+        51: invokedynamic #146,  0            // InvokeDynamic #1:applyAsInt:()Ljava/util/function/ToIntFunction;
+        56: invokestatic  #127                // InterfaceMethod java/util/Comparator.comparingInt:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+        59: invokeinterface #147,  2          // InterfaceMethod java/util/List.sort:(Ljava/util/Comparator;)V
+        64: goto          80
+        67: astore_1
+        68: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        71: ldc           #187                // String Error removing transformer class {}
+        73: aload_0
+        74: aload_1
+        75: invokeinterface #101,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        80: return
+      Exception table:
+         from    to  target type
+            11    64    67   Class java/lang/Exception
+
+  public static void unRegisterTransformer(net.minecraft.launchwrapper.IClassTransformer);
+    Code:
+         0: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc           #189                // String Unregistering transformer: {}
+         5: aload_0
+         6: invokeinterface #191,  1          // InterfaceMethod net/minecraft/launchwrapper/IClassTransformer.getClass:()Ljava/lang/Class;
+        11: invokevirtual #31                 // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+        14: invokeinterface #37,  3           // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        19: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+        22: aload_0
+        23: invokeinterface #192,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+        28: pop
+        29: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+        32: invokedynamic #146,  0            // InvokeDynamic #1:applyAsInt:()Ljava/util/function/ToIntFunction;
+        37: invokestatic  #127                // InterfaceMethod java/util/Comparator.comparingInt:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+        40: invokeinterface #147,  2          // InterfaceMethod java/util/List.sort:(Ljava/util/Comparator;)V
+        45: goto          61
+        48: astore_1
+        49: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        52: ldc           #187                // String Error removing transformer class {}
+        54: aload_0
+        55: aload_1
+        56: invokeinterface #101,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        61: return
+      Exception table:
+         from    to  target type
+            19    45    48   Class java/lang/Exception
+
+  private static java.lang.classfile.ClassHierarchyResolver newRemappingHierarchyResolver();
+    Code:
+         0: invokedynamic #195,  0            // InvokeDynamic #4:getClassInfo:()Ljava/lang/classfile/ClassHierarchyResolver;
+         5: areturn
+
+  static void fillTransformerHolder(top.outlands.foundation.boot.TransformerHolder);
+    Code:
+         0: new           #199                // class java/util/TreeMap
+         3: dup
+         4: invokespecial #201                // Method java/util/TreeMap."<init>":()V
+         7: putstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+        10: new           #202                // class java/util/LinkedList
+        13: dup
+        14: invokespecial #204                // Method java/util/LinkedList."<init>":()V
+        17: putstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+        20: getstatic     #205                // Field DEBUG_TRANSFORMER:Z
+        23: ifeq          56
+        26: iconst_1
+        27: anewarray     #209                // class java/lang/classfile/ClassFile$Option
+        30: dup
+        31: iconst_0
+        32: invokestatic  #211                // Method newRemappingHierarchyResolver:()Ljava/lang/classfile/ClassHierarchyResolver;
+        35: invokestatic  #214                // InterfaceMethod java/lang/classfile/ClassFile$ClassHierarchyResolverOption.of:(Ljava/lang/classfile/ClassHierarchyResolver;)Ljava/lang/classfile/ClassFile$ClassHierarchyResolverOption;
+        38: aastore
+        39: invokestatic  #220                // InterfaceMethod java/lang/classfile/ClassFile.of:([Ljava/lang/classfile/ClassFile$Option;)Ljava/lang/classfile/ClassFile;
+        42: astore_1
+        43: aload_0
+        44: aload_1
+        45: invokedynamic #225,  0            // InvokeDynamic #5:apply:(Ljava/lang/classfile/ClassFile;)Ltop/outlands/foundation/function/TransformerFunction;
+        50: putfield      #229                // Field top/outlands/foundation/boot/TransformerHolder.runTransformersFunction:Ltop/outlands/foundation/function/TransformerFunction;
+        53: goto          65
+        56: aload_0
+        57: invokedynamic #233,  0            // InvokeDynamic #6:apply:()Ltop/outlands/foundation/function/TransformerFunction;
+        62: putfield      #229                // Field top/outlands/foundation/boot/TransformerHolder.runTransformersFunction:Ltop/outlands/foundation/function/TransformerFunction;
+        65: aload_0
+        66: invokedynamic #236,  0            // InvokeDynamic #7:accept:()Ljava/util/function/Consumer;
+        71: putfield      #239                // Field top/outlands/foundation/boot/TransformerHolder.registerTransformerFunction:Ljava/util/function/Consumer;
+        74: getstatic     #205                // Field DEBUG_TRANSFORMER:Z
+        77: ifeq          92
+        80: aload_0
+        81: invokedynamic #243,  0            // InvokeDynamic #8:apply:()Ltop/outlands/foundation/function/ExplicitTransformerFunction;
+        86: putfield      #246                // Field top/outlands/foundation/boot/TransformerHolder.runExplicitTransformersFunction:Ltop/outlands/foundation/function/ExplicitTransformerFunction;
+        89: goto          101
+        92: aload_0
+        93: invokedynamic #250,  0            // InvokeDynamic #9:apply:()Ltop/outlands/foundation/function/ExplicitTransformerFunction;
+        98: putfield      #246                // Field top/outlands/foundation/boot/TransformerHolder.runExplicitTransformersFunction:Ltop/outlands/foundation/function/ExplicitTransformerFunction;
+       101: aload_0
+       102: invokedynamic #251,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+       107: putfield      #254                // Field top/outlands/foundation/boot/TransformerHolder.transformNameFunction:Ljava/util/function/Function;
+       110: aload_0
+       111: invokedynamic #258,  0            // InvokeDynamic #11:apply:()Ljava/util/function/Function;
+       116: putfield      #259                // Field top/outlands/foundation/boot/TransformerHolder.unTransformNameFunction:Ljava/util/function/Function;
+       119: aload_0
+       120: invokedynamic #262,  0            // InvokeDynamic #12:run:()Ljava/lang/Runnable;
+       125: putfield      #266                // Field top/outlands/foundation/boot/TransformerHolder.debugPrinter:Ljava/lang/Runnable;
+       128: return
+
+  private static void lambda$fillTransformerHolder$6();
+    Code:
+         0: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #270                // String =================== Running transformers ==================
+         6: invokeinterface #272,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+        11: invokestatic  #275                // Method getTransformers:()Ljava/util/List;
+        14: invokeinterface #160,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        19: invokedynamic #279,  0            // InvokeDynamic #13:apply:()Ljava/util/function/Function;
+        24: invokeinterface #280,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        29: invokedynamic #284,  0            // InvokeDynamic #14:accept:()Ljava/util/function/Consumer;
+        34: invokeinterface #183,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+        39: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        42: ldc_w         #285                // String ============== Running explicit transformers ==============
+        45: invokeinterface #272,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+        50: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+        53: invokedynamic #287,  0            // InvokeDynamic #15:accept:()Ljava/util/function/BiConsumer;
+        58: invokeinterface #290,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+        63: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        66: ldc_w         #293                // String ================= Transformer Exclusions ==================
+        69: invokeinterface #272,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+        74: getstatic     #69                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+        77: invokevirtual #295                // Method net/minecraft/launchwrapper/LaunchClassLoader.getTransformerExclusions:()Ljava/util/List;
+        80: invokedynamic #298,  0            // InvokeDynamic #16:accept:()Ljava/util/function/Consumer;
+        85: invokeinterface #299,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        90: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        93: ldc_w         #300                // String ====================== Class Paths ========================
+        96: invokeinterface #272,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+       101: getstatic     #69                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+       104: invokevirtual #302                // Method net/minecraft/launchwrapper/LaunchClassLoader.getURLs:()[Ljava/net/URL;
+       107: invokestatic  #306                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+       110: invokedynamic #311,  0            // InvokeDynamic #17:accept:()Ljava/util/function/Consumer;
+       115: invokeinterface #183,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+       120: return
+
+  private static void lambda$fillTransformerHolder$11(java.net.URL);
+    Code:
+         0: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: aload_0
+         4: invokeinterface #312,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/Object;)V
+         9: return
+
+  private static void lambda$fillTransformerHolder$10(java.lang.String);
+    Code:
+         0: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: aload_0
+         4: invokeinterface #272,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+         9: return
+
+  private static void lambda$fillTransformerHolder$9(java.lang.String, java.util.PriorityQueue);
+    Code:
+         0: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #315                // String {}\'s transformers:{}
+         6: aload_0
+         7: aload_1
+         8: invokevirtual #317                // Method java/util/PriorityQueue.toArray:()[Ljava/lang/Object;
+        11: invokestatic  #321                // Method java/util/Arrays.toString:([Ljava/lang/Object;)Ljava/lang/String;
+        14: invokeinterface #325,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        19: return
+
+  private static void lambda$fillTransformerHolder$8(java.lang.String);
+    Code:
+         0: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+         3: aload_0
+         4: invokeinterface #272,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+         9: return
+
+  private static java.lang.String lambda$fillTransformerHolder$7(net.minecraft.launchwrapper.IClassTransformer);
+    Code:
+         0: aload_0
+         1: invokeinterface #327,  1          // InterfaceMethod net/minecraft/launchwrapper/IClassTransformer.toString:()Ljava/lang/String;
+         6: aload_0
+         7: invokeinterface #329,  1          // InterfaceMethod net/minecraft/launchwrapper/IClassTransformer.getPriority:()I
+        12: invokedynamic #333,  0            // InvokeDynamic #18:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+        17: areturn
+
+  private static java.lang.String lambda$fillTransformerHolder$5(java.lang.String);
+    Code:
+         0: getstatic     #43                 // Field top/outlands/foundation/boot/TransformerHolder.renameTransformer:Lnet/minecraft/launchwrapper/IClassNameTransformer;
+         3: ifnull        16
+         6: getstatic     #43                 // Field top/outlands/foundation/boot/TransformerHolder.renameTransformer:Lnet/minecraft/launchwrapper/IClassNameTransformer;
+         9: aload_0
+        10: invokeinterface #337,  2          // InterfaceMethod net/minecraft/launchwrapper/IClassNameTransformer.unmapClassName:(Ljava/lang/String;)Ljava/lang/String;
+        15: areturn
+        16: aload_0
+        17: areturn
+
+  private static java.lang.String lambda$fillTransformerHolder$4(java.lang.String);
+    Code:
+         0: getstatic     #43                 // Field top/outlands/foundation/boot/TransformerHolder.renameTransformer:Lnet/minecraft/launchwrapper/IClassNameTransformer;
+         3: ifnull        16
+         6: getstatic     #43                 // Field top/outlands/foundation/boot/TransformerHolder.renameTransformer:Lnet/minecraft/launchwrapper/IClassNameTransformer;
+         9: aload_0
+        10: invokeinterface #341,  2          // InterfaceMethod net/minecraft/launchwrapper/IClassNameTransformer.remapClassName:(Ljava/lang/String;)Ljava/lang/String;
+        15: areturn
+        16: aload_0
+        17: areturn
+
+  private static byte[] lambda$fillTransformerHolder$3(java.lang.String, byte[]);
+    Code:
+         0: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #108,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+         9: ifeq          63
+        12: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+        15: aload_0
+        16: invokeinterface #114,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        21: checkcast     #118                // class java/util/PriorityQueue
+        24: astore_2
+        25: aload_2
+        26: ifnull        63
+        29: aload_2
+        30: invokevirtual #344                // Method java/util/PriorityQueue.isEmpty:()Z
+        33: ifne          53
+        36: aload_2
+        37: invokevirtual #348                // Method java/util/PriorityQueue.poll:()Ljava/lang/Object;
+        40: checkcast     #91                 // class top/outlands/foundation/IExplicitTransformer
+        43: aload_1
+        44: invokeinterface #352,  2          // InterfaceMethod top/outlands/foundation/IExplicitTransformer.transform:([B)[B
+        49: astore_1
+        50: goto          29
+        53: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+        56: aload_0
+        57: invokeinterface #356,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+        62: pop
+        63: aload_1
+        64: areturn
+
+  private static byte[] lambda$fillTransformerHolder$2(java.lang.String, byte[]);
+    Code:
+         0: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #108,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+         9: ifeq          91
+        12: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+        15: aload_0
+        16: invokeinterface #114,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        21: checkcast     #118                // class java/util/PriorityQueue
+        24: astore_2
+        25: aload_2
+        26: ifnull        91
+        29: aload_2
+        30: invokevirtual #344                // Method java/util/PriorityQueue.isEmpty:()Z
+        33: ifne          81
+        36: aload_2
+        37: invokevirtual #348                // Method java/util/PriorityQueue.poll:()Ljava/lang/Object;
+        40: checkcast     #91                 // class top/outlands/foundation/IExplicitTransformer
+        43: astore_3
+        44: aload_1
+        45: astore        4
+        47: aload_3
+        48: aload_1
+        49: invokeinterface #352,  2          // InterfaceMethod top/outlands/foundation/IExplicitTransformer.transform:([B)[B
+        54: astore_1
+        55: aload_1
+        56: aload         4
+        58: if_acmpeq     78
+        61: aload_1
+        62: ifnull        78
+        65: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        68: ldc_w         #358                // String Class {} has been modified by explicit transformer {}
+        71: aload_0
+        72: aload_3
+        73: invokeinterface #325,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        78: goto          29
+        81: getstatic     #13                 // Field top/outlands/foundation/boot/TransformerHolder.explicitTransformers:Ljava/util/Map;
+        84: aload_0
+        85: invokeinterface #356,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+        90: pop
+        91: aload_1
+        92: areturn
+
+  private static byte[] lambda$fillTransformerHolder$1(java.lang.String, java.lang.String, byte[]);
+    Code:
+         0: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+         3: astore_3
+         4: aload_3
+         5: invokeinterface #664,  1          // InterfaceMethod java/util/List.size:()I
+        10: istore        4
+        12: iload         4
+        14: aload_1
+        15: aload_2
+        16: invokestatic  #670                // Method top/outlands/foundation/boot/TransformedClassCache.beginTransform:(ILjava/lang/String;[B)Z
+        19: istore        5
+        21: iload         5
+        23: istore        9
+        25: iconst_0
+        26: istore        6
+        28: iload         6
+        30: iload         4
+        32: if_icmpge     90
+        35: aload_3
+        36: iload         6
+        38: invokeinterface #673,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        43: checkcast     #47                 // class net/minecraft/launchwrapper/IClassTransformer
+        46: astore        7
+        48: aload         7
+        50: aload_0
+        51: aload_1
+        52: aload_2
+        53: invokeinterface #372,  4          // InterfaceMethod net/minecraft/launchwrapper/IClassTransformer.transform:(Ljava/lang/String;Ljava/lang/String;[B)[B
+        58: astore        8
+        60: iload         9
+        62: ifeq          81
+        65: aload         8
+        67: aload_2
+        68: if_acmpeq     81
+        71: aload         7
+        73: invokestatic  #688                // Method top/outlands/foundation/boot/TransformedClassCache.checkPureTransformer:(Ljava/lang/Object;)Z
+        76: iload         5
+        78: iand
+        79: istore        5
+        81: aload         8
+        83: astore_2
+        84: iinc          6, 1
+        87: goto          28
+        90: iload         5
+        92: ifeq          103
+        95: aload_2
+        96: ifnull        103
+        99: iconst_1
+       100: goto          104
+       103: iconst_0
+       104: aload_1
+       105: swap
+       106: invokestatic  #681                // Method top/outlands/foundation/boot/TransformedClassCache.endTransform:(Ljava/lang/String;Z)V
+       109: aload_2
+       110: areturn
+
+  private static byte[] lambda$fillTransformerHolder$0(java.lang.classfile.ClassFile, java.lang.String, java.lang.String, byte[]);
+    Code:
+         0: getstatic     #7                  // Field top/outlands/foundation/boot/TransformerHolder.transformers:Ljava/util/List;
+         3: invokeinterface #360,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         8: astore        5
+        10: aload         5
+        12: invokeinterface #364,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        17: ifeq          115
+        20: aload         5
+        22: invokeinterface #369,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        27: checkcast     #47                 // class net/minecraft/launchwrapper/IClassTransformer
+        30: astore        6
+        32: aload_3
+        33: astore        4
+        35: aload         6
+        37: aload_1
+        38: aload_2
+        39: aload_3
+        40: invokeinterface #372,  4          // InterfaceMethod net/minecraft/launchwrapper/IClassTransformer.transform:(Ljava/lang/String;Ljava/lang/String;[B)[B
+        45: astore_3
+        46: aload_3
+        47: aload         4
+        49: if_acmpeq     112
+        52: aload_3
+        53: ifnull        112
+        56: aload_0
+        57: aload_3
+        58: invokeinterface #375,  2          // InterfaceMethod java/lang/classfile/ClassFile.verify:([B)Ljava/util/List;
+        63: astore        7
+        65: aload         7
+        67: invokeinterface #379,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        72: ifne          91
+        75: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        78: ldc_w         #380                // String Transformer {} produced invalid class for {}: {}
+        81: aload         6
+        83: aload_2
+        84: aload         7
+        86: invokeinterface #382,  5          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+        91: goto          112
+        94: astore        7
+        96: getstatic     #17                 // Field top/outlands/foundation/boot/Foundation.LOGGER:Lorg/apache/logging/log4j/Logger;
+        99: ldc_w         #387                // String Class file verification failed for {} after transformer {}: {}
+       102: aload_2
+       103: aload         6
+       105: aload         7
+       107: invokeinterface #382,  5          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+       112: goto          10
+       115: aload_3
+       116: areturn
+      Exception table:
+         from    to  target type
+            56    91    94   Class java/lang/Throwable
+
+  private static java.lang.classfile.ClassHierarchyResolver$ClassHierarchyInfo lambda$newRemappingHierarchyResolver$0(java.lang.constant.ClassDesc);
+    Code:
+         0: aload_0
+         1: invokeinterface #389,  1          // InterfaceMethod java/lang/constant/ClassDesc.descriptorString:()Ljava/lang/String;
+         6: astore_1
+         7: aload_1
+         8: iconst_1
+         9: aload_1
+        10: invokevirtual #394                // Method java/lang/String.length:()I
+        13: iconst_1
+        14: isub
+        15: invokevirtual #397                // Method java/lang/String.substring:(II)Ljava/lang/String;
+        18: astore_2
+        19: getstatic     #69                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+        22: aload_2
+        23: bipush        47
+        25: bipush        46
+        27: invokevirtual #65                 // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        30: invokevirtual #401                // Method net/minecraft/launchwrapper/LaunchClassLoader.untransformName:(Ljava/lang/String;)Ljava/lang/String;
+        33: bipush        46
+        35: bipush        47
+        37: invokevirtual #65                 // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        40: astore_3
+        41: aload_3
+        42: aload_2
+        43: invokevirtual #404                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        46: ifne          53
+        49: iconst_1
+        50: goto          54
+        53: iconst_0
+        54: istore        4
+        56: getstatic     #69                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+        59: aload_3
+        60: invokedynamic #407,  0            // InvokeDynamic #19:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        65: invokevirtual #409                // Method net/minecraft/launchwrapper/LaunchClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+        68: astore        5
+        70: aload         5
+        72: ifnonnull     97
+        75: iload         4
+        77: ifeq          97
+        80: getstatic     #69                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+        83: aload_2
+        84: invokedynamic #407,  0            // InvokeDynamic #19:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        89: invokevirtual #409                // Method net/minecraft/launchwrapper/LaunchClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+        92: astore        5
+        94: iconst_0
+        95: istore        4
+        97: aload         5
+        99: ifnonnull     104
+       102: aconst_null
+       103: areturn
+       104: aload         5
+       106: astore        6
+       108: new           #413                // class org/objectweb/asm/ClassReader
+       111: dup
+       112: aload         6
+       114: invokespecial #415                // Method org/objectweb/asm/ClassReader."<init>":(Ljava/io/InputStream;)V
+       117: astore        7
+       119: aload         7
+       121: invokevirtual #418                // Method org/objectweb/asm/ClassReader.getAccess:()I
+       124: sipush        512
+       127: iand
+       128: ifeq          149
+       131: invokestatic  #423                // InterfaceMethod java/lang/classfile/ClassHierarchyResolver$ClassHierarchyInfo.ofInterface:()Ljava/lang/classfile/ClassHierarchyResolver$ClassHierarchyInfo;
+       134: astore        8
+       136: aload         6
+       138: ifnull        146
+       141: aload         6
+       143: invokevirtual #429                // Method java/io/InputStream.close:()V
+       146: aload         8
+       148: areturn
+       149: aload         7
+       151: invokevirtual #434                // Method org/objectweb/asm/ClassReader.getSuperName:()Ljava/lang/String;
+       154: astore        8
+       156: aload         8
+       158: ifnull        190
+       161: iload         4
+       163: ifeq          190
+       166: getstatic     #69                 // Field net/minecraft/launchwrapper/Launch.classLoader:Lnet/minecraft/launchwrapper/LaunchClassLoader;
+       169: aload         8
+       171: bipush        47
+       173: bipush        46
+       175: invokevirtual #65                 // Method java/lang/String.replace:(CC)Ljava/lang/String;
+       178: invokevirtual #437                // Method net/minecraft/launchwrapper/LaunchClassLoader.transformName:(Ljava/lang/String;)Ljava/lang/String;
+       181: bipush        46
+       183: bipush        47
+       185: invokevirtual #65                 // Method java/lang/String.replace:(CC)Ljava/lang/String;
+       188: astore        8
+       190: aload         8
+       192: ifnonnull     199
+       195: aconst_null
+       196: goto          209
+       199: aload         8
+       201: invokedynamic #440,  0            // InvokeDynamic #20:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       206: invokestatic  #441                // InterfaceMethod java/lang/constant/ClassDesc.ofDescriptor:(Ljava/lang/String;)Ljava/lang/constant/ClassDesc;
+       209: invokestatic  #445                // InterfaceMethod java/lang/classfile/ClassHierarchyResolver$ClassHierarchyInfo.ofClass:(Ljava/lang/constant/ClassDesc;)Ljava/lang/classfile/ClassHierarchyResolver$ClassHierarchyInfo;
+       212: astore        9
+       214: aload         6
+       216: ifnull        224
+       219: aload         6
+       221: invokevirtual #429                // Method java/io/InputStream.close:()V
+       224: aload         9
+       226: areturn
+       227: astore        7
+       229: aload         6
+       231: ifnull        251
+       234: aload         6
+       236: invokevirtual #429                // Method java/io/InputStream.close:()V
+       239: goto          251
+       242: astore        8
+       244: aload         7
+       246: aload         8
+       248: invokevirtual #449                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       251: aload         7
+       253: athrow
+       254: astore        6
+       256: aconst_null
+       257: areturn
+      Exception table:
+         from    to  target type
+           108   136   227   Class java/lang/Throwable
+           149   214   227   Class java/lang/Throwable
+           234   239   242   Class java/lang/Throwable
+           104   146   254   Class java/lang/Throwable
+           149   224   254   Class java/lang/Throwable
+           227   254   254   Class java/lang/Throwable
+
+  private static boolean lambda$unRegisterTransformer$0(java.lang.String, net.minecraft.launchwrapper.IClassTransformer);
+    Code:
+         0: aload_1
+         1: invokeinterface #453,  1          // InterfaceMethod net/minecraft/launchwrapper/IClassTransformer.getClass:()Ljava/lang/Class;
+         6: invokevirtual #155                // Method java/lang/Class.getName:()Ljava/lang/String;
+         9: aload_0
+        10: invokevirtual #404                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        13: ireturn
+
+  static {};
+    Code:
+         0: ldc_w         #454                // String foundation.debug_transformer
+         3: ldc_w         #456                // String false
+         6: invokestatic  #458                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         9: invokestatic  #464                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+        12: putstatic     #205                // Field DEBUG_TRANSFORMER:Z
+        15: return
+}

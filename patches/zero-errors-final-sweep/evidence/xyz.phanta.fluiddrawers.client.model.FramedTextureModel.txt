@@ -1,0 +1,274 @@
+Compiled from "FramedTextureModel.java"
+public class xyz.phanta.fluiddrawers.client.model.FramedTextureModel implements net.minecraftforge.client.model.IModel {
+  private final net.minecraft.util.ResourceLocation backingModelLoc;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  private final net.minecraftforge.client.model.IModel backingModel;
+    descriptor: Lnet/minecraftforge/client/model/IModel;
+
+  private final net.minecraft.util.ResourceLocation defTexFront;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  private final net.minecraft.util.ResourceLocation defTexSide;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  private final net.minecraft.util.ResourceLocation defTexTrim;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  public xyz.phanta.fluiddrawers.client.model.FramedTextureModel(net.minecraft.util.ResourceLocation, net.minecraftforge.client.model.IModel, net.minecraft.util.ResourceLocation, net.minecraft.util.ResourceLocation, net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;Lnet/minecraftforge/client/model/IModel;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/util/ResourceLocation;)V
+    Code:
+         0: aload_0
+         1: invokespecial #35                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #37                 // Field backingModelLoc:Lnet/minecraft/util/ResourceLocation;
+         9: aload_0
+        10: aload_2
+        11: putfield      #39                 // Field backingModel:Lnet/minecraftforge/client/model/IModel;
+        14: aload_0
+        15: aload_3
+        16: putfield      #41                 // Field defTexFront:Lnet/minecraft/util/ResourceLocation;
+        19: aload_0
+        20: aload         4
+        22: putfield      #43                 // Field defTexSide:Lnet/minecraft/util/ResourceLocation;
+        25: aload_0
+        26: aload         5
+        28: putfield      #45                 // Field defTexTrim:Lnet/minecraft/util/ResourceLocation;
+        31: return
+
+  private net.minecraftforge.client.model.IModel map(java.util.function.UnaryOperator<net.minecraftforge.client.model.IModel>);
+    descriptor: (Ljava/util/function/UnaryOperator;)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: new           #2                  // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel
+         3: dup
+         4: aload_0
+         5: getfield      #37                 // Field backingModelLoc:Lnet/minecraft/util/ResourceLocation;
+         8: aload_1
+         9: aload_0
+        10: getfield      #39                 // Field backingModel:Lnet/minecraftforge/client/model/IModel;
+        13: invokeinterface #55,  2           // InterfaceMethod java/util/function/UnaryOperator.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        18: checkcast     #6                  // class net/minecraftforge/client/model/IModel
+        21: aload_0
+        22: getfield      #41                 // Field defTexFront:Lnet/minecraft/util/ResourceLocation;
+        25: aload_0
+        26: getfield      #43                 // Field defTexSide:Lnet/minecraft/util/ResourceLocation;
+        29: aload_0
+        30: getfield      #45                 // Field defTexTrim:Lnet/minecraft/util/ResourceLocation;
+        33: invokespecial #57                 // Method "<init>":(Lnet/minecraft/util/ResourceLocation;Lnet/minecraftforge/client/model/IModel;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/util/ResourceLocation;)V
+        36: areturn
+
+  public java.util.Collection<net.minecraft.util.ResourceLocation> getDependencies();
+    descriptor: ()Ljava/util/Collection;
+    Code:
+         0: aload_0
+         1: getfield      #37                 // Field backingModelLoc:Lnet/minecraft/util/ResourceLocation;
+         4: invokestatic  #68                 // Method java/util/Collections.singleton:(Ljava/lang/Object;)Ljava/util/Set;
+         7: areturn
+
+  public java.util.Collection<net.minecraft.util.ResourceLocation> getTextures();
+    descriptor: ()Ljava/util/Collection;
+    Code:
+         0: aload_0
+         1: getfield      #39                 // Field backingModel:Lnet/minecraftforge/client/model/IModel;
+         4: invokeinterface #71,  1           // InterfaceMethod net/minecraftforge/client/model/IModel.getTextures:()Ljava/util/Collection;
+         9: invokeinterface #77,  1           // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+        14: iconst_3
+        15: anewarray     #79                 // class net/minecraft/util/ResourceLocation
+        18: dup
+        19: iconst_0
+        20: aload_0
+        21: getfield      #41                 // Field defTexFront:Lnet/minecraft/util/ResourceLocation;
+        24: aastore
+        25: dup
+        26: iconst_1
+        27: aload_0
+        28: getfield      #43                 // Field defTexSide:Lnet/minecraft/util/ResourceLocation;
+        31: aastore
+        32: dup
+        33: iconst_2
+        34: aload_0
+        35: getfield      #45                 // Field defTexTrim:Lnet/minecraft/util/ResourceLocation;
+        38: aastore
+        39: invokestatic  #85                 // InterfaceMethod java/util/stream/Stream.of:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+        42: invokestatic  #89                 // InterfaceMethod java/util/stream/Stream.concat:(Ljava/util/stream/Stream;Ljava/util/stream/Stream;)Ljava/util/stream/Stream;
+        45: invokestatic  #95                 // Method java/util/stream/Collectors.toSet:()Ljava/util/stream/Collector;
+        48: invokeinterface #99,  2           // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+        53: checkcast     #73                 // class java/util/Collection
+        56: areturn
+
+  public net.minecraft.client.renderer.block.model.IBakedModel bake(net.minecraftforge.common.model.IModelState, net.minecraft.client.renderer.vertex.VertexFormat, java.util.function.Function<net.minecraft.util.ResourceLocation, net.minecraft.client.renderer.texture.TextureAtlasSprite>);
+    descriptor: (Lnet/minecraftforge/common/model/IModelState;Lnet/minecraft/client/renderer/vertex/VertexFormat;Ljava/util/function/Function;)Lnet/minecraft/client/renderer/block/model/IBakedModel;
+    Code:
+         0: new           #11                 // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel
+         3: dup
+         4: aload_0
+         5: getfield      #39                 // Field backingModel:Lnet/minecraftforge/client/model/IModel;
+         8: aload_1
+         9: aload_2
+        10: new           #14                 // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel$FramingTextureMapper
+        13: dup
+        14: aload_3
+        15: invokespecial #104                // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$FramingTextureMapper."<init>":(Ljava/util/function/Function;)V
+        18: invokeinterface #106,  4          // InterfaceMethod net/minecraftforge/client/model/IModel.bake:(Lnet/minecraftforge/common/model/IModelState;Lnet/minecraft/client/renderer/vertex/VertexFormat;Ljava/util/function/Function;)Lnet/minecraft/client/renderer/block/model/IBakedModel;
+        23: aload_3
+        24: aload_0
+        25: getfield      #41                 // Field defTexFront:Lnet/minecraft/util/ResourceLocation;
+        28: invokeinterface #109,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        33: checkcast     #111                // class net/minecraft/client/renderer/texture/TextureAtlasSprite
+        36: aload_3
+        37: aload_0
+        38: getfield      #43                 // Field defTexSide:Lnet/minecraft/util/ResourceLocation;
+        41: invokeinterface #109,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        46: checkcast     #111                // class net/minecraft/client/renderer/texture/TextureAtlasSprite
+        49: aload_3
+        50: aload_0
+        51: getfield      #45                 // Field defTexTrim:Lnet/minecraft/util/ResourceLocation;
+        54: invokeinterface #109,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        59: checkcast     #111                // class net/minecraft/client/renderer/texture/TextureAtlasSprite
+        62: invokespecial #114                // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel$BakedFramedTextureModel."<init>":(Lnet/minecraft/client/renderer/block/model/IBakedModel;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+        65: areturn
+
+  public net.minecraftforge.common.model.IModelState getDefaultState();
+    descriptor: ()Lnet/minecraftforge/common/model/IModelState;
+    Code:
+         0: aload_0
+         1: getfield      #39                 // Field backingModel:Lnet/minecraftforge/client/model/IModel;
+         4: invokeinterface #125,  1          // InterfaceMethod net/minecraftforge/client/model/IModel.getDefaultState:()Lnet/minecraftforge/common/model/IModelState;
+         9: areturn
+
+  public java.util.Optional<? extends net.minecraftforge.common.model.animation.IClip> getClip(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+    Code:
+         0: aload_0
+         1: getfield      #39                 // Field backingModel:Lnet/minecraftforge/client/model/IModel;
+         4: aload_1
+         5: invokeinterface #129,  2          // InterfaceMethod net/minecraftforge/client/model/IModel.getClip:(Ljava/lang/String;)Ljava/util/Optional;
+        10: areturn
+
+  public net.minecraftforge.client.model.IModel process(com.google.common.collect.ImmutableMap<java.lang.String, java.lang.String>);
+    descriptor: (Lcom/google/common/collect/ImmutableMap;)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #151,  0            // InvokeDynamic #0:apply:(Lcom/google/common/collect/ImmutableMap;)Ljava/util/function/UnaryOperator;
+         7: invokespecial #153                // Method map:(Ljava/util/function/UnaryOperator;)Lnet/minecraftforge/client/model/IModel;
+        10: areturn
+
+  public net.minecraftforge.client.model.IModel smoothLighting(boolean);
+    descriptor: (Z)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokedynamic #166,  0            // InvokeDynamic #1:apply:(Z)Ljava/util/function/UnaryOperator;
+         7: invokespecial #153                // Method map:(Ljava/util/function/UnaryOperator;)Lnet/minecraftforge/client/model/IModel;
+        10: areturn
+
+  public net.minecraftforge.client.model.IModel gui3d(boolean);
+    descriptor: (Z)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokedynamic #174,  0            // InvokeDynamic #2:apply:(Z)Ljava/util/function/UnaryOperator;
+         7: invokespecial #153                // Method map:(Ljava/util/function/UnaryOperator;)Lnet/minecraftforge/client/model/IModel;
+        10: areturn
+
+  public net.minecraftforge.client.model.IModel uvlock(boolean);
+    descriptor: (Z)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokedynamic #180,  0            // InvokeDynamic #3:apply:(Z)Ljava/util/function/UnaryOperator;
+         7: invokespecial #153                // Method map:(Ljava/util/function/UnaryOperator;)Lnet/minecraftforge/client/model/IModel;
+        10: areturn
+
+  public net.minecraftforge.client.model.IModel retexture(com.google.common.collect.ImmutableMap<java.lang.String, java.lang.String>);
+    descriptor: (Lcom/google/common/collect/ImmutableMap;)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: new           #2                  // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel
+         3: dup
+         4: aload_0
+         5: getfield      #37                 // Field backingModelLoc:Lnet/minecraft/util/ResourceLocation;
+         8: aload_0
+         9: getfield      #39                 // Field backingModel:Lnet/minecraftforge/client/model/IModel;
+        12: aload_1
+        13: invokeinterface #183,  2          // InterfaceMethod net/minecraftforge/client/model/IModel.retexture:(Lcom/google/common/collect/ImmutableMap;)Lnet/minecraftforge/client/model/IModel;
+        18: aload_1
+        19: aload_0
+        20: getfield      #41                 // Field defTexFront:Lnet/minecraft/util/ResourceLocation;
+        23: invokestatic  #187                // Method mapTex:(Lcom/google/common/collect/ImmutableMap;Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+        26: aload_1
+        27: aload_0
+        28: getfield      #43                 // Field defTexSide:Lnet/minecraft/util/ResourceLocation;
+        31: invokestatic  #187                // Method mapTex:(Lcom/google/common/collect/ImmutableMap;Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+        34: aload_1
+        35: aload_0
+        36: getfield      #45                 // Field defTexTrim:Lnet/minecraft/util/ResourceLocation;
+        39: invokestatic  #187                // Method mapTex:(Lcom/google/common/collect/ImmutableMap;Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+        42: invokespecial #57                 // Method "<init>":(Lnet/minecraft/util/ResourceLocation;Lnet/minecraftforge/client/model/IModel;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/util/ResourceLocation;)V
+        45: areturn
+
+  private static net.minecraft.util.ResourceLocation mapTex(com.google.common.collect.ImmutableMap<java.lang.String, java.lang.String>, net.minecraft.util.ResourceLocation);
+    descriptor: (Lcom/google/common/collect/ImmutableMap;Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #192                // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+         5: invokevirtual #197                // Method com/google/common/collect/ImmutableMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         8: checkcast     #199                // class java/lang/String
+        11: astore_2
+        12: aload_2
+        13: ifnonnull     18
+        16: aload_1
+        17: areturn
+        18: aload_2
+        19: invokevirtual #203                // Method java/lang/String.isEmpty:()Z
+        22: ifeq          29
+        25: getstatic     #208                // Field net/minecraft/client/renderer/texture/TextureMap.field_174945_f:Lnet/minecraft/util/ResourceLocation;
+        28: areturn
+        29: new           #79                 // class net/minecraft/util/ResourceLocation
+        32: dup
+        33: aload_2
+        34: invokespecial #211                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        37: areturn
+
+  public java.util.Optional<net.minecraft.client.renderer.block.model.ModelBlock> asVanillaModel();
+    descriptor: ()Ljava/util/Optional;
+    Code:
+         0: aload_0
+         1: getfield      #39                 // Field backingModel:Lnet/minecraftforge/client/model/IModel;
+         4: invokeinterface #218,  1          // InterfaceMethod net/minecraftforge/client/model/IModel.asVanillaModel:()Ljava/util/Optional;
+         9: areturn
+
+  private static net.minecraftforge.client.model.IModel lambda$uvlock$3(boolean, net.minecraftforge.client.model.IModel);
+    descriptor: (ZLnet/minecraftforge/client/model/IModel;)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: aload_1
+         1: iload_0
+         2: invokeinterface #220,  2          // InterfaceMethod net/minecraftforge/client/model/IModel.uvlock:(Z)Lnet/minecraftforge/client/model/IModel;
+         7: areturn
+
+  private static net.minecraftforge.client.model.IModel lambda$gui3d$2(boolean, net.minecraftforge.client.model.IModel);
+    descriptor: (ZLnet/minecraftforge/client/model/IModel;)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: aload_1
+         1: iload_0
+         2: invokeinterface #223,  2          // InterfaceMethod net/minecraftforge/client/model/IModel.gui3d:(Z)Lnet/minecraftforge/client/model/IModel;
+         7: areturn
+
+  private static net.minecraftforge.client.model.IModel lambda$smoothLighting$1(boolean, net.minecraftforge.client.model.IModel);
+    descriptor: (ZLnet/minecraftforge/client/model/IModel;)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: aload_1
+         1: iload_0
+         2: invokeinterface #225,  2          // InterfaceMethod net/minecraftforge/client/model/IModel.smoothLighting:(Z)Lnet/minecraftforge/client/model/IModel;
+         7: areturn
+
+  private static net.minecraftforge.client.model.IModel lambda$process$0(com.google.common.collect.ImmutableMap, net.minecraftforge.client.model.IModel);
+    descriptor: (Lcom/google/common/collect/ImmutableMap;Lnet/minecraftforge/client/model/IModel;)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #227,  2          // InterfaceMethod net/minecraftforge/client/model/IModel.process:(Lcom/google/common/collect/ImmutableMap;)Lnet/minecraftforge/client/model/IModel;
+         7: areturn
+}

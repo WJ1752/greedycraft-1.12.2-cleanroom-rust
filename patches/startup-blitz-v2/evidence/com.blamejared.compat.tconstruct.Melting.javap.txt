@@ -1,0 +1,211 @@
+Compiled from "Melting.java"
+public class com.blamejared.compat.tconstruct.Melting {
+  public static final com.google.common.collect.Multimap<crafttweaker.api.liquid.ILiquidStack, crafttweaker.api.item.IItemStack> REMOVED_RECIPES;
+
+  public static final java.util.List<net.minecraftforge.fml.common.registry.EntityEntry> REMOVED_ENTITIES;
+
+  public static final java.util.Map<net.minecraftforge.fml.common.registry.EntityEntry, net.minecraftforge.fluids.FluidStack> ADDED_ENTITIES;
+
+  private static boolean init;
+
+  public com.blamejared.compat.tconstruct.Melting();
+    Code:
+         0: aload_0
+         1: invokespecial #51                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private static void init();
+    Code:
+         0: getstatic     #55                 // Field init:Z
+         3: ifne          23
+         6: getstatic     #61                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+         9: new           #2                  // class com/blamejared/compat/tconstruct/Melting
+        12: dup
+        13: invokespecial #62                 // Method "<init>":()V
+        16: invokevirtual #68                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        19: iconst_1
+        20: putstatic     #55                 // Field init:Z
+        23: return
+
+  public static void addRecipe(crafttweaker.api.liquid.ILiquidStack, crafttweaker.api.item.IIngredient, int);
+    Code:
+         0: invokestatic  #74                 // Method init:()V
+         3: getstatic     #79                 // Field com/blamejared/ModTweaker.LATE_ADDITIONS:Ljava/util/List;
+         6: new           #22                 // class com/blamejared/compat/tconstruct/Melting$Add
+         9: dup
+        10: aload_0
+        11: invokestatic  #85                 // Method com/blamejared/mtlib/helpers/InputHelper.toFluid:(Lcrafttweaker/api/liquid/ILiquidStack;)Lnet/minecraftforge/fluids/FluidStack;
+        14: aload_1
+        15: iload_2
+        16: invokespecial #88                 // Method com/blamejared/compat/tconstruct/Melting$Add."<init>":(Lnet/minecraftforge/fluids/FluidStack;Lcrafttweaker/api/item/IIngredient;I)V
+        19: invokeinterface #94,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        24: pop
+        25: return
+
+  public static void addEntityMelting(crafttweaker.api.entity.IEntityDefinition, crafttweaker.api.liquid.ILiquidStack);
+    Code:
+         0: invokestatic  #74                 // Method init:()V
+         3: getstatic     #79                 // Field com/blamejared/ModTweaker.LATE_ADDITIONS:Ljava/util/List;
+         6: new           #19                 // class com/blamejared/compat/tconstruct/Melting$AddEntityMelting
+         9: dup
+        10: aload_0
+        11: invokeinterface #108,  1          // InterfaceMethod crafttweaker/api/entity/IEntityDefinition.getInternal:()Ljava/lang/Object;
+        16: checkcast     #110                // class net/minecraftforge/fml/common/registry/EntityEntry
+        19: aload_1
+        20: invokestatic  #85                 // Method com/blamejared/mtlib/helpers/InputHelper.toFluid:(Lcrafttweaker/api/liquid/ILiquidStack;)Lnet/minecraftforge/fluids/FluidStack;
+        23: invokespecial #113                // Method com/blamejared/compat/tconstruct/Melting$AddEntityMelting."<init>":(Lnet/minecraftforge/fml/common/registry/EntityEntry;Lnet/minecraftforge/fluids/FluidStack;)V
+        26: invokeinterface #94,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        31: pop
+        32: return
+
+  public static void removeRecipe(crafttweaker.api.liquid.ILiquidStack, crafttweaker.api.item.IItemStack);
+    Code:
+         0: invokestatic  #74                 // Method init:()V
+         3: new           #16                 // class com/blamejared/compat/tconstruct/Melting$Remove
+         6: dup
+         7: aload_0
+         8: aload_1
+         9: invokespecial #120                // Method com/blamejared/compat/tconstruct/Melting$Remove."<init>":(Lcrafttweaker/api/liquid/ILiquidStack;Lcrafttweaker/api/item/IItemStack;)V
+        12: invokestatic  #126                // Method crafttweaker/CraftTweakerAPI.apply:(Lcrafttweaker/IAction;)V
+        15: return
+
+  public static void removeEntityMelting(crafttweaker.api.entity.IEntityDefinition);
+    Code:
+         0: invokestatic  #74                 // Method init:()V
+         3: new           #13                 // class com/blamejared/compat/tconstruct/Melting$RemoveEntityMelting
+         6: dup
+         7: aload_0
+         8: invokeinterface #108,  1          // InterfaceMethod crafttweaker/api/entity/IEntityDefinition.getInternal:()Ljava/lang/Object;
+        13: checkcast     #110                // class net/minecraftforge/fml/common/registry/EntityEntry
+        16: invokespecial #132                // Method com/blamejared/compat/tconstruct/Melting$RemoveEntityMelting."<init>":(Lnet/minecraftforge/fml/common/registry/EntityEntry;)V
+        19: invokestatic  #126                // Method crafttweaker/CraftTweakerAPI.apply:(Lcrafttweaker/IAction;)V
+        22: return
+
+  public void onTinkerRegister(slimeknights.tconstruct.library.events.TinkerRegisterEvent$MeltingRegisterEvent);
+    Code:
+         0: aload_1
+         1: invokevirtual #138                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$MeltingRegisterEvent.getRecipe:()Ljava/lang/Object;
+         4: instanceof    #140                // class com/blamejared/compat/tconstruct/recipes/MeltingRecipeTweaker
+         7: ifeq          11
+        10: return
+        11: getstatic     #142                // Field REMOVED_RECIPES:Lcom/google/common/collect/Multimap;
+        14: invokeinterface #148,  1          // InterfaceMethod com/google/common/collect/Multimap.entries:()Ljava/util/Collection;
+        19: invokeinterface #154,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        24: astore_2
+        25: aload_2
+        26: invokeinterface #160,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        31: ifeq          142
+        34: aload_2
+        35: invokeinterface #163,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        40: checkcast     #30                 // class java/util/Map$Entry
+        43: astore_3
+        44: aload_1
+        45: invokevirtual #138                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$MeltingRegisterEvent.getRecipe:()Ljava/lang/Object;
+        48: checkcast     #165                // class slimeknights/tconstruct/library/smeltery/MeltingRecipe
+        51: invokevirtual #169                // Method slimeknights/tconstruct/library/smeltery/MeltingRecipe.getResult:()Lnet/minecraftforge/fluids/FluidStack;
+        54: aload_3
+        55: invokeinterface #172,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        60: checkcast     #174                // class crafttweaker/api/liquid/ILiquidStack
+        63: invokeinterface #175,  1          // InterfaceMethod crafttweaker/api/liquid/ILiquidStack.getInternal:()Ljava/lang/Object;
+        68: checkcast     #177                // class net/minecraftforge/fluids/FluidStack
+        71: invokevirtual #181                // Method net/minecraftforge/fluids/FluidStack.isFluidEqual:(Lnet/minecraftforge/fluids/FluidStack;)Z
+        74: ifeq          139
+        77: aload_3
+        78: invokeinterface #184,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        83: ifnull        134
+        86: aload_1
+        87: invokevirtual #138                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$MeltingRegisterEvent.getRecipe:()Ljava/lang/Object;
+        90: checkcast     #165                // class slimeknights/tconstruct/library/smeltery/MeltingRecipe
+        93: getfield      #187                // Field slimeknights/tconstruct/library/smeltery/MeltingRecipe.input:Lslimeknights/mantle/util/RecipeMatch;
+        96: iconst_1
+        97: aload_3
+        98: invokeinterface #184,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       103: checkcast     #189                // class crafttweaker/api/item/IItemStack
+       106: invokeinterface #190,  1          // InterfaceMethod crafttweaker/api/item/IItemStack.getInternal:()Ljava/lang/Object;
+       111: checkcast     #192                // class net/minecraft/item/ItemStack
+       114: invokestatic  #198                // Method net/minecraft/util/NonNullList.func_191197_a:(ILjava/lang/Object;)Lnet/minecraft/util/NonNullList;
+       117: invokevirtual #204                // Method slimeknights/mantle/util/RecipeMatch.matches:(Lnet/minecraft/util/NonNullList;)Ljava/util/Optional;
+       120: invokevirtual #209                // Method java/util/Optional.isPresent:()Z
+       123: ifeq          139
+       126: aload_1
+       127: iconst_1
+       128: invokevirtual #213                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$MeltingRegisterEvent.setCanceled:(Z)V
+       131: goto          139
+       134: aload_1
+       135: iconst_1
+       136: invokevirtual #213                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$MeltingRegisterEvent.setCanceled:(Z)V
+       139: goto          25
+       142: return
+
+  public void onTinkerRegister(slimeknights.tconstruct.library.events.TinkerRegisterEvent$EntityMeltingRegisterEvent);
+    Code:
+         0: iconst_1
+         1: istore_2
+         2: getstatic     #221                // Field ADDED_ENTITIES:Ljava/util/Map;
+         5: invokeinterface #225,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        10: invokeinterface #228,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        15: astore_3
+        16: aload_3
+        17: invokeinterface #160,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        22: ifeq          81
+        25: aload_3
+        26: invokeinterface #163,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        31: checkcast     #30                 // class java/util/Map$Entry
+        34: astore        4
+        36: aload_1
+        37: invokevirtual #229                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$EntityMeltingRegisterEvent.getRecipe:()Ljava/lang/Object;
+        40: checkcast     #231                // class java/lang/Class
+        43: aload         4
+        45: invokeinterface #172,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        50: checkcast     #110                // class net/minecraftforge/fml/common/registry/EntityEntry
+        53: invokevirtual #235                // Method net/minecraftforge/fml/common/registry/EntityEntry.getEntityClass:()Ljava/lang/Class;
+        56: invokevirtual #238                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+        59: ifeq          78
+        62: iconst_0
+        63: istore_2
+        64: aload_1
+        65: aload         4
+        67: invokeinterface #184,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        72: checkcast     #177                // class net/minecraftforge/fluids/FluidStack
+        75: invokevirtual #242                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$EntityMeltingRegisterEvent.setNewFluidStack:(Lnet/minecraftforge/fluids/FluidStack;)V
+        78: goto          16
+        81: iload_2
+        82: ifeq          137
+        85: getstatic     #244                // Field REMOVED_ENTITIES:Ljava/util/List;
+        88: invokeinterface #245,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        93: astore_3
+        94: aload_3
+        95: invokeinterface #160,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       100: ifeq          137
+       103: aload_3
+       104: invokeinterface #163,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       109: checkcast     #110                // class net/minecraftforge/fml/common/registry/EntityEntry
+       112: astore        4
+       114: aload         4
+       116: invokevirtual #235                // Method net/minecraftforge/fml/common/registry/EntityEntry.getEntityClass:()Ljava/lang/Class;
+       119: aload_1
+       120: invokevirtual #229                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$EntityMeltingRegisterEvent.getRecipe:()Ljava/lang/Object;
+       123: invokevirtual #238                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+       126: ifeq          134
+       129: aload_1
+       130: iconst_1
+       131: invokevirtual #246                // Method slimeknights/tconstruct/library/events/TinkerRegisterEvent$EntityMeltingRegisterEvent.setCanceled:(Z)V
+       134: goto          94
+       137: return
+
+  static {};
+    Code:
+         0: invokestatic  #258                // Method com/google/common/collect/LinkedListMultimap.create:()Lcom/google/common/collect/LinkedListMultimap;
+         3: putstatic     #142                // Field REMOVED_RECIPES:Lcom/google/common/collect/Multimap;
+         6: new           #260                // class java/util/LinkedList
+         9: dup
+        10: invokespecial #261                // Method java/util/LinkedList."<init>":()V
+        13: putstatic     #244                // Field REMOVED_ENTITIES:Ljava/util/List;
+        16: new           #263                // class java/util/LinkedHashMap
+        19: dup
+        20: invokespecial #264                // Method java/util/LinkedHashMap."<init>":()V
+        23: putstatic     #221                // Field ADDED_ENTITIES:Ljava/util/Map;
+        26: iconst_0
+        27: putstatic     #55                 // Field init:Z
+        30: return
+}

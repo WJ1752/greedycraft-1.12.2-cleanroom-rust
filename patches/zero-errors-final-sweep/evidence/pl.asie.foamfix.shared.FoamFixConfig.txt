@@ -1,0 +1,1072 @@
+Compiled from "FoamFixConfig.java"
+public class pl.asie.foamfix.shared.FoamFixConfig {
+  public boolean lwWeakenResourceCache;
+
+  public boolean lwRemovePackageManifestMap;
+
+  public boolean geDeduplicate;
+
+  public boolean clWipeModelCache;
+
+  public boolean clCleanRedundantModelRegistry;
+
+  public boolean clDynamicItemModels;
+
+  public boolean clCheapMinimumLighter;
+
+  public boolean clInitOptions;
+
+  public boolean clModelLoaderCleanup;
+
+  public boolean clDisableTextureAnimations;
+
+  public boolean geBlacklistLibraryTransformers;
+
+  public boolean geBlockPosPatch;
+
+  public boolean geFasterEntityLookup;
+
+  public boolean geFasterPropertyComparisons;
+
+  public boolean geFasterAirLookup;
+
+  public boolean geFasterEntityDataManager;
+
+  public boolean twDisableRedstoneLight;
+
+  public boolean geSmallPropertyStorage;
+
+  public boolean gePatchChunkSerialization;
+
+  public boolean twImmediateLightingUpdates;
+
+  public boolean gbPatchBeds;
+
+  public boolean geFasterHopper;
+
+  public boolean geFixWorldEntityCleanup;
+
+  public boolean clDeduplicateModels;
+
+  public boolean clDeduplicateIModels;
+
+  public boolean gbNotifyNonUnloadedWorlds;
+
+  public boolean gbForgeGCNonUnloaded;
+
+  public int gbWorldUnloadTime;
+
+  public boolean dbgCountModels;
+
+  public boolean expUnpackBakedQuads;
+
+  public boolean txEnable;
+
+  public boolean gbEnableWrapper;
+
+  public boolean gbWrapperCountNotifyBlock;
+
+  public boolean clClearCachesOnUnload;
+
+  public boolean clModelResourceLocationFastConstruct;
+
+  public int txFasterAnimation;
+
+  public int txMaxAnimationMipLevel;
+
+  public int txCacheAnimationMaxFrames;
+
+  public int geMobSpawnerCheckSpeed;
+
+  public int clDeduplicateStepEvery;
+
+  public boolean clSmallModelConditions;
+
+  public boolean neMicroOptimizations;
+
+  public boolean gbPatchFluids;
+
+  public boolean gbPatchFarmland;
+
+  public boolean gbPatchBopGrass;
+
+  public java.lang.String[] gbCustomRules;
+
+  public boolean clJeiCreativeSearch;
+
+  public int refreshTimes;
+
+  public int clDeduplicateRecursionLevel;
+
+  private final java.util.Set<net.minecraftforge.common.config.Property> applicableProperties;
+
+  private net.minecraftforge.common.config.Configuration config;
+
+  private boolean isCoremod;
+
+  public boolean isDeobfEnvironment;
+
+  public boolean geSmallLightingOptimize;
+
+  public boolean resourceDirty;
+
+  public pl.asie.foamfix.shared.FoamFixConfig();
+    Code:
+         0: aload_0
+         1: invokespecial #70                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iconst_0
+         6: putfield      #72                 // Field refreshTimes:I
+         9: aload_0
+        10: invokestatic  #78                 // Method com/google/common/collect/Sets.newIdentityHashSet:()Ljava/util/Set;
+        13: putfield      #80                 // Field applicableProperties:Ljava/util/Set;
+        16: aload_0
+        17: iconst_0
+        18: putfield      #82                 // Field geSmallLightingOptimize:Z
+        21: return
+
+  private boolean getBoolean(java.lang.String, java.lang.String, boolean, java.lang.String, boolean, boolean);
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         4: aload_2
+         5: aload_1
+         6: iload_3
+         7: invokevirtual #94                 // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;Z)Lnet/minecraftforge/common/config/Property;
+        10: astore        7
+        12: aload         7
+        14: iload_3
+        15: invokevirtual #100                // Method net/minecraftforge/common/config/Property.setDefaultValue:(Z)Lnet/minecraftforge/common/config/Property;
+        18: pop
+        19: aload         7
+        21: new           #102                // class java/lang/StringBuilder
+        24: dup
+        25: invokespecial #103                // Method java/lang/StringBuilder."<init>":()V
+        28: aload         4
+        30: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: ldc           #109                // String  [default:
+        35: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: iload_3
+        39: invokevirtual #112                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+        42: ldc           #114                // String ]
+        44: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        47: invokevirtual #118                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        50: invokevirtual #122                // Method net/minecraftforge/common/config/Property.setComment:(Ljava/lang/String;)V
+        53: aload         7
+        55: iload         5
+        57: invokevirtual #125                // Method net/minecraftforge/common/config/Property.setRequiresMcRestart:(Z)Lnet/minecraftforge/common/config/Property;
+        60: pop
+        61: aload         7
+        63: iload         6
+        65: invokevirtual #128                // Method net/minecraftforge/common/config/Property.setShowInGui:(Z)Lnet/minecraftforge/common/config/Property;
+        68: pop
+        69: aload         7
+        71: new           #102                // class java/lang/StringBuilder
+        74: dup
+        75: invokespecial #103                // Method java/lang/StringBuilder."<init>":()V
+        78: ldc           #130                // String foamfix.config.
+        80: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        83: aload_1
+        84: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        87: invokevirtual #118                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        90: invokevirtual #134                // Method net/minecraftforge/common/config/Property.setLanguageKey:(Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        93: pop
+        94: aload_0
+        95: getfield      #80                 // Field applicableProperties:Ljava/util/Set;
+        98: aload         7
+       100: invokeinterface #140,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       105: pop
+       106: aload         7
+       108: iload_3
+       109: invokevirtual #143                // Method net/minecraftforge/common/config/Property.getBoolean:(Z)Z
+       112: ireturn
+
+  private int getInt(java.lang.String, java.lang.String, int, int, int, java.lang.String, boolean, boolean);
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         4: aload_2
+         5: aload_1
+         6: iload_3
+         7: invokevirtual #157                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;I)Lnet/minecraftforge/common/config/Property;
+        10: astore        9
+        12: aload         9
+        14: iload         4
+        16: invokevirtual #161                // Method net/minecraftforge/common/config/Property.setMinValue:(I)Lnet/minecraftforge/common/config/Property;
+        19: pop
+        20: aload         9
+        22: iload         5
+        24: invokevirtual #164                // Method net/minecraftforge/common/config/Property.setMaxValue:(I)Lnet/minecraftforge/common/config/Property;
+        27: pop
+        28: aload         9
+        30: new           #102                // class java/lang/StringBuilder
+        33: dup
+        34: invokespecial #103                // Method java/lang/StringBuilder."<init>":()V
+        37: aload         6
+        39: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: ldc           #109                // String  [default:
+        44: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        47: iload_3
+        48: invokevirtual #167                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+        51: ldc           #169                // String , range:
+        53: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        56: iload         4
+        58: invokevirtual #167                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+        61: ldc           #171                // String -
+        63: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        66: iload         5
+        68: invokevirtual #167                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+        71: ldc           #114                // String ]
+        73: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        76: invokevirtual #118                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        79: invokevirtual #122                // Method net/minecraftforge/common/config/Property.setComment:(Ljava/lang/String;)V
+        82: aload         9
+        84: iload         7
+        86: invokevirtual #125                // Method net/minecraftforge/common/config/Property.setRequiresMcRestart:(Z)Lnet/minecraftforge/common/config/Property;
+        89: pop
+        90: aload         9
+        92: iload         8
+        94: invokevirtual #128                // Method net/minecraftforge/common/config/Property.setShowInGui:(Z)Lnet/minecraftforge/common/config/Property;
+        97: pop
+        98: aload         9
+       100: new           #102                // class java/lang/StringBuilder
+       103: dup
+       104: invokespecial #103                // Method java/lang/StringBuilder."<init>":()V
+       107: ldc           #130                // String foamfix.config.
+       109: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       112: aload_1
+       113: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       116: invokevirtual #118                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       119: invokevirtual #134                // Method net/minecraftforge/common/config/Property.setLanguageKey:(Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+       122: pop
+       123: aload_0
+       124: getfield      #80                 // Field applicableProperties:Ljava/util/Set;
+       127: aload         9
+       129: invokeinterface #140,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       134: pop
+       135: aload         9
+       137: iload_3
+       138: invokevirtual #174                // Method net/minecraftforge/common/config/Property.getInt:(I)I
+       141: ireturn
+
+  private double getDouble(java.lang.String, java.lang.String, double, double, double, java.lang.String, boolean, boolean);
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         4: aload_2
+         5: aload_1
+         6: dload_3
+         7: invokevirtual #182                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;D)Lnet/minecraftforge/common/config/Property;
+        10: astore        12
+        12: aload         12
+        14: dload         5
+        16: invokevirtual #185                // Method net/minecraftforge/common/config/Property.setMinValue:(D)Lnet/minecraftforge/common/config/Property;
+        19: pop
+        20: aload         12
+        22: dload         7
+        24: invokevirtual #187                // Method net/minecraftforge/common/config/Property.setMaxValue:(D)Lnet/minecraftforge/common/config/Property;
+        27: pop
+        28: aload         12
+        30: new           #102                // class java/lang/StringBuilder
+        33: dup
+        34: invokespecial #103                // Method java/lang/StringBuilder."<init>":()V
+        37: aload         9
+        39: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: ldc           #109                // String  [default:
+        44: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        47: dload_3
+        48: invokevirtual #190                // Method java/lang/StringBuilder.append:(D)Ljava/lang/StringBuilder;
+        51: ldc           #169                // String , range:
+        53: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        56: dload         5
+        58: invokevirtual #190                // Method java/lang/StringBuilder.append:(D)Ljava/lang/StringBuilder;
+        61: ldc           #171                // String -
+        63: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        66: dload         7
+        68: invokevirtual #190                // Method java/lang/StringBuilder.append:(D)Ljava/lang/StringBuilder;
+        71: ldc           #114                // String ]
+        73: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        76: invokevirtual #118                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        79: invokevirtual #122                // Method net/minecraftforge/common/config/Property.setComment:(Ljava/lang/String;)V
+        82: aload         12
+        84: iload         10
+        86: invokevirtual #125                // Method net/minecraftforge/common/config/Property.setRequiresMcRestart:(Z)Lnet/minecraftforge/common/config/Property;
+        89: pop
+        90: aload         12
+        92: iload         11
+        94: invokevirtual #128                // Method net/minecraftforge/common/config/Property.setShowInGui:(Z)Lnet/minecraftforge/common/config/Property;
+        97: pop
+        98: aload         12
+       100: new           #102                // class java/lang/StringBuilder
+       103: dup
+       104: invokespecial #103                // Method java/lang/StringBuilder."<init>":()V
+       107: ldc           #130                // String foamfix.config.
+       109: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       112: aload_1
+       113: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       116: invokevirtual #118                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       119: invokevirtual #134                // Method net/minecraftforge/common/config/Property.setLanguageKey:(Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+       122: pop
+       123: aload_0
+       124: getfield      #80                 // Field applicableProperties:Ljava/util/Set;
+       127: aload         12
+       129: invokeinterface #140,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       134: pop
+       135: aload         12
+       137: dload_3
+       138: invokevirtual #193                // Method net/minecraftforge/common/config/Property.getDouble:(D)D
+       141: dreturn
+
+  private boolean getBoolean(java.lang.String, java.lang.String, boolean, java.lang.String, boolean, boolean, java.lang.String);
+    Code:
+         0: aload         7
+         2: invokestatic  #201                // Method net/minecraftforge/fml/common/versioning/VersionParser.parseRange:(Ljava/lang/String;)Lnet/minecraftforge/fml/common/versioning/VersionRange;
+         5: astore        8
+         7: new           #203                // class net/minecraftforge/fml/common/versioning/DefaultArtifactVersion
+        10: dup
+        11: ldc           #205                // String Forge
+        13: aload         8
+        15: invokespecial #208                // Method net/minecraftforge/fml/common/versioning/DefaultArtifactVersion."<init>":(Ljava/lang/String;Lnet/minecraftforge/fml/common/versioning/VersionRange;)V
+        18: astore        9
+        20: aload         9
+        22: new           #203                // class net/minecraftforge/fml/common/versioning/DefaultArtifactVersion
+        25: dup
+        26: ldc           #205                // String Forge
+        28: invokestatic  #213                // Method net/minecraftforge/common/ForgeVersion.getVersion:()Ljava/lang/String;
+        31: invokespecial #216                // Method net/minecraftforge/fml/common/versioning/DefaultArtifactVersion."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        34: invokevirtual #220                // Method net/minecraftforge/fml/common/versioning/DefaultArtifactVersion.containsVersion:(Lnet/minecraftforge/fml/common/versioning/ArtifactVersion;)Z
+        37: ifeq          54
+        40: aload_0
+        41: aload_1
+        42: aload_2
+        43: iload_3
+        44: aload         4
+        46: iload         5
+        48: iload         6
+        50: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+        53: ireturn
+        54: iconst_0
+        55: ireturn
+
+  private java.lang.String[] getStringList(java.lang.String, java.lang.String, java.lang.String, boolean, boolean);
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         4: aload_2
+         5: aload_1
+         6: iconst_0
+         7: anewarray     #233                // class java/lang/String
+        10: invokevirtual #236                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        13: astore        6
+        15: aload         6
+        17: iconst_0
+        18: anewarray     #233                // class java/lang/String
+        21: invokevirtual #240                // Method net/minecraftforge/common/config/Property.setDefaultValues:([Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        24: pop
+        25: aload         6
+        27: aload_3
+        28: invokevirtual #122                // Method net/minecraftforge/common/config/Property.setComment:(Ljava/lang/String;)V
+        31: aload         6
+        33: iload         4
+        35: invokevirtual #125                // Method net/minecraftforge/common/config/Property.setRequiresMcRestart:(Z)Lnet/minecraftforge/common/config/Property;
+        38: pop
+        39: aload         6
+        41: iload         5
+        43: invokevirtual #128                // Method net/minecraftforge/common/config/Property.setShowInGui:(Z)Lnet/minecraftforge/common/config/Property;
+        46: pop
+        47: aload         6
+        49: new           #102                // class java/lang/StringBuilder
+        52: dup
+        53: invokespecial #103                // Method java/lang/StringBuilder."<init>":()V
+        56: ldc           #130                // String foamfix.config.
+        58: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        61: aload_1
+        62: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        65: invokevirtual #118                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        68: invokevirtual #134                // Method net/minecraftforge/common/config/Property.setLanguageKey:(Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        71: pop
+        72: aload_0
+        73: getfield      #80                 // Field applicableProperties:Ljava/util/Set;
+        76: aload         6
+        78: invokeinterface #140,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        83: pop
+        84: aload         6
+        86: invokevirtual #243                // Method net/minecraftforge/common/config/Property.getStringList:()[Ljava/lang/String;
+        89: areturn
+
+  public void reload();
+    Code:
+         0: aload_0
+         1: dup
+         2: getfield      #72                 // Field refreshTimes:I
+         5: iconst_1
+         6: iadd
+         7: putfield      #72                 // Field refreshTimes:I
+        10: aload_0
+        11: getfield      #246                // Field geDeduplicate:Z
+        14: istore_1
+        15: aload_0
+        16: getfield      #248                // Field clDeduplicateRecursionLevel:I
+        19: istore_2
+        20: aload_0
+        21: getfield      #250                // Field expUnpackBakedQuads:Z
+        24: istore_3
+        25: aload_0
+        26: getfield      #252                // Field clDeduplicateIModels:Z
+        29: istore        4
+        31: aload_0
+        32: getfield      #254                // Field clJeiCreativeSearch:Z
+        35: istore        5
+        37: aload_0
+        38: aload_0
+        39: ldc_w         #256                // String countListBakedModels
+        42: ldc_w         #258                // String debug
+        45: iconst_0
+        46: ldc_w         #260                // String Should FoamFix count and list baked models during deduplication, per mod?
+        49: iconst_0
+        50: iconst_0
+        51: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+        54: putfield      #262                // Field dbgCountModels:Z
+        57: aload_0
+        58: aload_0
+        59: ldc_w         #264                // String weakenResourceCache
+        62: ldc_w         #266                // String launchwrapper
+        65: iconst_1
+        66: ldc_w         #268                // String Weaken LaunchWrapper\'s byte[] resource cache to make it cleanuppable by the GC. Safe.
+        69: iconst_1
+        70: iconst_1
+        71: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+        74: putfield      #270                // Field lwWeakenResourceCache:Z
+        77: aload_0
+        78: aload_0
+        79: ldc_w         #272                // String removePackageManifestMap
+        82: ldc_w         #266                // String launchwrapper
+        85: iconst_1
+        86: ldc_w         #274                // String Remove Launchwrapper package manifest map (which is not used anyway).
+        89: iconst_1
+        90: iconst_1
+        91: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+        94: putfield      #276                // Field lwRemovePackageManifestMap:Z
+        97: aload_0
+        98: aload_0
+        99: ldc_w         #278                // String deduplicate
+       102: ldc_w         #280                // String general
+       105: iconst_1
+       106: ldc_w         #282                // String Enable deduplication of redundant objects in memory.
+       109: iconst_0
+       110: iconst_1
+       111: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       114: putfield      #246                // Field geDeduplicate:Z
+       117: aload_0
+       118: aload_0
+       119: ldc_w         #284                // String deduplicateModelsMaxRecursion
+       122: ldc_w         #286                // String client
+       125: bipush        9
+       127: iconst_1
+       128: ldc_w         #287                // int 2147483647
+       131: ldc_w         #289                // String The maximum amount of levels of recursion for the deduplication process. Smaller values will deduplicate less data, but make the process run faster.
+       134: iconst_0
+       135: iconst_1
+       136: invokespecial #291                // Method getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;ZZ)I
+       139: putfield      #248                // Field clDeduplicateRecursionLevel:I
+       142: aload_0
+       143: aload_0
+       144: ldc_w         #293                // String deduplicateModels
+       147: ldc_w         #286                // String client
+       150: iconst_1
+       151: ldc_w         #295                // String Deduplicates baked models. The original feature.
+       154: iconst_0
+       155: iconst_1
+       156: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       159: putfield      #297                // Field clDeduplicateModels:Z
+       162: aload_0
+       163: aload_0
+       164: ldc_w         #299                // String deduplicateModelBakers
+       167: ldc_w         #286                // String client
+       170: iconst_1
+       171: ldc_w         #301                // String Deduplicates IModels too. Takes a few seconds more, but shaves off another bit of RAM.
+       174: iconst_0
+       175: iconst_1
+       176: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       179: putfield      #252                // Field clDeduplicateIModels:Z
+       182: aload_0
+       183: aload_0
+       184: ldc_w         #303                // String clearDuplicateModelRegistry
+       187: ldc_w         #286                // String client
+       190: iconst_1
+       191: ldc_w         #305                // String Clears the baked models generated in the first pass *before* entering the second pass, instead of *after*. While this doesn\'t reduce memory usage in-game, it does reduce it noticeably during loading.
+       194: iconst_1
+       195: iconst_1
+       196: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       199: putfield      #307                // Field clCleanRedundantModelRegistry:Z
+       202: aload_0
+       203: aload_0
+       204: ldc_w         #309                // String unpackBakedQuads
+       207: ldc_w         #311                // String experimental
+       210: iconst_0
+       211: ldc_w         #313                // String Unpacks all baked quads. Increases RAM usage, but might speed some things up.
+       214: iconst_0
+       215: iconst_1
+       216: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       219: putfield      #250                // Field expUnpackBakedQuads:Z
+       222: aload_0
+       223: aload_0
+       224: ldc_w         #315                // String enableDebuggingWrapper
+       227: ldc_w         #317                // String ghostbuster
+       230: iconst_0
+       231: ldc_w         #319                // String Wrap ChunkProviderServers to be able to provide the /ghostbuster command for debugging ghost chunkloads.
+       234: iconst_1
+       235: iconst_1
+       236: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       239: putfield      #321                // Field gbEnableWrapper:Z
+       242: aload_0
+       243: aload_0
+       244: ldc_w         #323                // String wrapperShowsNeighborUpdates
+       247: ldc_w         #317                // String ghostbuster
+       250: iconst_0
+       251: ldc_w         #325                // String Should the /ghostbuster debugger show neighbor updates?
+       254: iconst_0
+       255: iconst_1
+       256: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       259: putfield      #327                // Field gbWrapperCountNotifyBlock:Z
+       262: aload_0
+       263: aload_0
+       264: ldc_w         #329                // String clearCachesOnWorldUnload
+       267: ldc_w         #286                // String client
+       270: iconst_1
+       271: ldc_w         #331                // String Clears caches on world unload a bit faster than usual. Prevents temporary memory leaks. More effective in Anarchy.
+       274: iconst_1
+       275: iconst_1
+       276: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       279: putfield      #333                // Field clClearCachesOnUnload:Z
+       282: aload_0
+       283: aload_0
+       284: ldc_w         #335                // String deduplicateModelsStepEvery
+       287: ldc_w         #286                // String client
+       290: iconst_1
+       291: iconst_1
+       292: sipush        10000
+       295: ldc_w         #337                // String Step every X models on the progress bar while deduplicating baked models.
+       298: iconst_0
+       299: iconst_0
+       300: invokespecial #291                // Method getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;ZZ)I
+       303: putfield      #339                // Field clDeduplicateStepEvery:I
+       306: aload_0
+       307: aload_0
+       308: ldc_w         #341                // String nonUnloadedWorldsForceGCOnCheck
+       311: ldc_w         #317                // String ghostbuster
+       314: iconst_0
+       315: ldc_w         #343                // String For FoamFix debugging/development purposes only.
+       318: iconst_0
+       319: iconst_0
+       320: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       323: putfield      #345                // Field gbForgeGCNonUnloaded:Z
+       326: aload_0
+       327: aload_0
+       328: ldc_w         #347                // String checkNonUnloadedWorldClients
+       331: ldc_w         #317                // String ghostbuster
+       334: iconst_1
+       335: ldc_w         #349                // String Checks if worlds do not unload after a specified amount of time, and notifies the user if that is the case.
+       338: iconst_1
+       339: iconst_1
+       340: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       343: putfield      #351                // Field gbNotifyNonUnloadedWorlds:Z
+       346: aload_0
+       347: aload_0
+       348: ldc_w         #353                // String checkNonUnloadedWorldTimeout
+       351: ldc_w         #317                // String ghostbuster
+       354: bipush        60
+       356: bipush        10
+       358: sipush        3600
+       361: ldc_w         #355                // String The amount of time FoamFix should wait for a world to be deemed non-unloaded.
+       364: iconst_1
+       365: iconst_1
+       366: invokespecial #291                // Method getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;ZZ)I
+       369: putfield      #357                // Field gbWorldUnloadTime:I
+       372: aload_0
+       373: getfield      #359                // Field isCoremod:Z
+       376: ifeq          403
+       379: aload_0
+       380: ldc_w         #361                // String forceDisable
+       383: ldc_w         #363                // String coremod
+       386: iconst_0
+       387: ldc_w         #365                // String Disables all coremod functionality.
+       390: iconst_1
+       391: iconst_1
+       392: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       395: ifeq          403
+       398: aload_0
+       399: iconst_0
+       400: putfield      #359                // Field isCoremod:Z
+       403: aload_0
+       404: getfield      #359                // Field isCoremod:Z
+       407: ifeq          1146
+       410: aload_0
+       411: getfield      #367                // Field txFasterAnimation:I
+       414: istore        6
+       416: aload_0
+       417: getfield      #369                // Field txCacheAnimationMaxFrames:I
+       420: istore        7
+       422: aload_0
+       423: getfield      #371                // Field txMaxAnimationMipLevel:I
+       426: istore        8
+       428: aload_0
+       429: getfield      #373                // Field clWipeModelCache:Z
+       432: istore        9
+       434: aload_0
+       435: aload_0
+       436: ldc_w         #375                // String mobSpawnerCheckSpeed
+       439: ldc_w         #363                // String coremod
+       442: bipush        10
+       444: iconst_1
+       445: sipush        200
+       448: ldc_w         #377                // String The amount of ticks per player presence check for mob spawners. Set to 1 to disable the patch and match vanilla behaviour.
+       451: iconst_1
+       452: iconst_1
+       453: invokespecial #291                // Method getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;ZZ)I
+       456: putfield      #379                // Field geMobSpawnerCheckSpeed:I
+       459: aload_0
+       460: aload_0
+       461: ldc_w         #381                // String patchFluids
+       464: ldc_w         #317                // String ghostbuster
+       467: iconst_1
+       468: ldc_w         #383                // String Should fluids be prevented from ghost chunkloading?
+       471: iconst_1
+       472: iconst_1
+       473: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       476: putfield      #385                // Field gbPatchFluids:Z
+       479: aload_0
+       480: aload_0
+       481: ldc_w         #387                // String patchFarmland
+       484: ldc_w         #317                // String ghostbuster
+       487: iconst_1
+       488: ldc_w         #389                // String Should farmland be prevented from ghost chunkloading?
+       491: iconst_1
+       492: iconst_1
+       493: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       496: putfield      #391                // Field gbPatchFarmland:Z
+       499: aload_0
+       500: aload_0
+       501: ldc_w         #393                // String patchBopGrass
+       504: ldc_w         #317                // String ghostbuster
+       507: iconst_1
+       508: ldc_w         #395                // String Should BoP grass be prevented from ghost chunkloading?
+       511: iconst_1
+       512: iconst_1
+       513: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       516: putfield      #397                // Field gbPatchBopGrass:Z
+       519: aload_0
+       520: aload_0
+       521: ldc_w         #399                // String patchBeds
+       524: ldc_w         #317                // String ghostbuster
+       527: iconst_1
+       528: ldc_w         #401                // String Should beds be prevented from ghost chunkloading?
+       531: iconst_1
+       532: iconst_1
+       533: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       536: putfield      #403                // Field gbPatchBeds:Z
+       539: aload_0
+       540: aload_0
+       541: ldc_w         #405                // String customPatchRulesRadius
+       544: ldc_w         #317                // String ghostbuster
+       547: ldc_w         #407                // String Custom patch rules. Format: \'className;methodName;accessAloadPos;posAloadPos;radius\'. An AloadPos is the position of the argument in the method - 1 for the first one, 2 for the second one, ...; the radius determines how many blocks have to be around the method for no early return. Untested - please use with care.
+       550: iconst_1
+       551: iconst_0
+       552: invokespecial #409                // Method getStringList:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)[Ljava/lang/String;
+       555: putfield      #411                // Field gbCustomRules:[Ljava/lang/String;
+       558: aload_0
+       559: aload_0
+       560: ldc_w         #413                // String patchChunkSerialization
+       563: ldc_w         #363                // String coremod
+       566: iconst_1
+       567: ldc_w         #415                // String Fix a bug in chunk serialization leading to crashes. Originally found and fixed by Aaron1011 of Sponge.
+       570: iconst_1
+       571: iconst_1
+       572: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       575: putfield      #417                // Field gePatchChunkSerialization:Z
+       578: aload_0
+       579: aload_0
+       580: ldc_w         #419                // String jeiCreativeSearch
+       583: ldc_w         #286                // String client
+       586: iconst_1
+       587: ldc_w         #421                // String Makes vanilla creative tab search use JEI\'s lookups - saves a lot of RAM *and* gives you fancy JEI features!
+       590: iconst_1
+       591: iconst_1
+       592: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       595: putfield      #254                // Field clJeiCreativeSearch:Z
+       598: aload_0
+       599: aload_0
+       600: ldc_w         #423                // String wipeModelCache
+       603: ldc_w         #286                // String client
+       606: iconst_1
+       607: ldc_w         #425                // String Wipes the IModel cache after baking is finished. Saves a lot of RAM, as most IModels will not be reloaded.
+       610: iconst_0
+       611: iconst_1
+       612: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       615: putfield      #373                // Field clWipeModelCache:Z
+       618: aload_0
+       619: aload_0
+       620: ldc_w         #427                // String enable
+       623: ldc_w         #429                // String textures
+       626: iconst_1
+       627: ldc_w         #431                // String If false, disables any patches from this category.
+       630: iconst_1
+       631: iconst_1
+       632: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       635: putfield      #433                // Field txEnable:Z
+       638: aload_0
+       639: aload_0
+       640: ldc_w         #435                // String fasterAnimation
+       643: ldc_w         #429                // String textures
+       646: iconst_1
+       647: iconst_0
+       648: iconst_2
+       649: ldc_w         #437                // String Controls the faster animation path. 0 - disable, 2 - force enable, 1 (default) - enable on devices which have been shown to benefit from it.
+       652: iconst_0
+       653: iconst_1
+       654: invokespecial #291                // Method getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;ZZ)I
+       657: putfield      #367                // Field txFasterAnimation:I
+       660: aload_0
+       661: aload_0
+       662: ldc_w         #439                // String maxAnimationFramesForCache
+       665: ldc_w         #429                // String textures
+       668: sipush        256
+       671: iconst_0
+       672: ldc_w         #287                // int 2147483647
+       675: ldc_w         #441                // String The maximum amount of frames an animation can have for it to be cached. If you have a lot of VRAM, set higher.
+       678: iconst_0
+       679: iconst_1
+       680: invokespecial #291                // Method getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;ZZ)I
+       683: putfield      #369                // Field txCacheAnimationMaxFrames:I
+       686: aload_0
+       687: aload_0
+       688: ldc_w         #443                // String maxAnimationMipLevel
+       691: ldc_w         #429                // String textures
+       694: iconst_m1
+       695: iconst_m1
+       696: iconst_4
+       697: ldc_w         #445                // String Set to a number to disable animation updates past that mip level. -1 means update all. Higher numbers update more levels. To disable animation updates altogether, use the option for it.
+       700: iconst_0
+       701: iconst_1
+       702: invokespecial #291                // Method getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;ZZ)I
+       705: putfield      #371                // Field txMaxAnimationMipLevel:I
+       708: aload_0
+       709: getfield      #72                 // Field refreshTimes:I
+       712: iconst_1
+       713: if_icmple     772
+       716: iload         9
+       718: aload_0
+       719: getfield      #373                // Field clWipeModelCache:Z
+       722: if_icmpne     752
+       725: iload         6
+       727: aload_0
+       728: getfield      #367                // Field txFasterAnimation:I
+       731: if_icmpne     752
+       734: iload         7
+       736: aload_0
+       737: getfield      #369                // Field txCacheAnimationMaxFrames:I
+       740: if_icmpne     752
+       743: iload         8
+       745: aload_0
+       746: getfield      #371                // Field txMaxAnimationMipLevel:I
+       749: if_icmpeq     757
+       752: aload_0
+       753: iconst_1
+       754: putfield      #447                // Field resourceDirty:Z
+       757: iload         6
+       759: aload_0
+       760: getfield      #367                // Field txFasterAnimation:I
+       763: if_icmpeq     772
+       766: getstatic     #453                // Field pl/asie/foamfix/FoamFix.proxy:Lpl/asie/foamfix/ProxyCommon;
+       769: invokevirtual #458                // Method pl/asie/foamfix/ProxyCommon.updateFasterAnimationFlag:()V
+       772: aload_0
+       773: aload_0
+       774: ldc_w         #460                // String disableTextureAnimations
+       777: ldc_w         #286                // String client
+       780: iconst_0
+       781: ldc_w         #462                // String Disables texture animations.
+       784: iconst_0
+       785: iconst_1
+       786: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       789: putfield      #464                // Field clDisableTextureAnimations:Z
+       792: aload_0
+       793: aload_0
+       794: ldc_w         #466                // String initOptions
+       797: ldc_w         #286                // String client
+       800: iconst_1
+       801: ldc_w         #468                // String Initialize the options.txt and forge.cfg files with rendering performance-friendly defaults if not present.
+       804: iconst_1
+       805: iconst_0
+       806: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       809: putfield      #470                // Field clInitOptions:Z
+       812: aload_0
+       813: iconst_0
+       814: putfield      #472                // Field clCheapMinimumLighter:Z
+       817: aload_0
+       818: aload_0
+       819: ldc_w         #474                // String immediateLightingUpdates
+       822: ldc_w         #476                // String tweaks
+       825: iconst_0
+       826: ldc_w         #478                // String Do not delay lighting updates over other types of updates.
+       829: iconst_1
+       830: iconst_1
+       831: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       834: putfield      #480                // Field twImmediateLightingUpdates:Z
+       837: aload_0
+       838: aload_0
+       839: ldc_w         #482                // String blacklistLibraryTransformers
+       842: ldc_w         #363                // String coremod
+       845: iconst_1
+       846: ldc_w         #484                // String Stops certain non-Minecraft-related libraries from being ASM transformed. You shouldn\'t be transforming those anyway.
+       849: iconst_1
+       850: iconst_1
+       851: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       854: putfield      #486                // Field geBlacklistLibraryTransformers:Z
+       857: aload_0
+       858: aload_0
+       859: ldc_w         #488                // String smallPropertyStorage
+       862: ldc_w         #363                // String coremod
+       865: iconst_1
+       866: ldc_w         #490                // String Replaces the default BlockState/ExtendedBlockState implementations with a far more memory-efficient variant.
+       869: iconst_1
+       870: iconst_1
+       871: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       874: putfield      #492                // Field geSmallPropertyStorage:Z
+       877: aload_0
+       878: aload_0
+       879: ldc_w         #494                // String optimizedBlockPos
+       882: ldc_w         #363                // String coremod
+       885: iconst_1
+       886: ldc_w         #496                // String Optimizes BlockPos mutable/immutable getters to run on the same variables, letting them be inlined and thus theoretically increasing performance.
+       889: iconst_1
+       890: iconst_1
+       891: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       894: putfield      #498                // Field geBlockPosPatch:Z
+       897: aload_0
+       898: aload_0
+       899: ldc_w         #500                // String dynamicItemModels
+       902: ldc_w         #363                // String coremod
+       905: iconst_1
+       906: ldc_w         #502                // String Make 3D forms of items be rendered dynamically and cached when necessary.
+       909: iconst_1
+       910: iconst_1
+       911: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       914: putfield      #504                // Field clDynamicItemModels:Z
+       917: aload_0
+       918: getfield      #506                // Field isDeobfEnvironment:Z
+       921: ifne          944
+       924: aload_0
+       925: aload_0
+       926: ldc_w         #508                // String fasterEntityLookup
+       929: ldc_w         #363                // String coremod
+       932: iconst_1
+       933: ldc_w         #510                // String Speeds up entity lookup by optimizing ClassInheritanceMultiMap.getByClass.
+       936: iconst_1
+       937: iconst_1
+       938: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       941: putfield      #512                // Field geFasterEntityLookup:Z
+       944: aload_0
+       945: aload_0
+       946: ldc_w         #514                // String fasterAirItemLookup
+       949: ldc_w         #363                // String coremod
+       952: iconst_1
+       953: ldc_w         #516                // String Optimizes ItemStack.isEmpty by removing a map lookup. Initially found by Aikar (Paper/0181).
+       956: iconst_1
+       957: iconst_1
+       958: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       961: putfield      #518                // Field geFasterAirLookup:Z
+       964: aload_0
+       965: aload_0
+       966: ldc_w         #520                // String fasterPropertyComparisons
+       969: ldc_w         #363                // String coremod
+       972: iconst_1
+       973: ldc_w         #522                // String Optimizes blockstate property equals and hashCode methods.
+       976: iconst_1
+       977: iconst_1
+       978: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+       981: putfield      #524                // Field geFasterPropertyComparisons:Z
+       984: aload_0
+       985: aload_0
+       986: ldc_w         #526                // String fasterEntityDataManager
+       989: ldc_w         #311                // String experimental
+       992: iconst_0
+       993: ldc_w         #528                // String Optimizes the backing map for EntityDataManager, saving memory *and* CPU time! May cause issues, however - please test and report back!
+       996: iconst_1
+       997: iconst_1
+       998: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+      1001: putfield      #530                // Field geFasterEntityDataManager:Z
+      1004: aload_0
+      1005: aload_0
+      1006: ldc_w         #532                // String fasterHopper
+      1009: ldc_w         #363                // String coremod
+      1012: iconst_1
+      1013: ldc_w         #534                // String Speeds up the hopper\'s calculations.
+      1016: iconst_1
+      1017: iconst_1
+      1018: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+      1021: putfield      #536                // Field geFasterHopper:Z
+      1024: aload_0
+      1025: aload_0
+      1026: ldc_w         #538                // String fixWorldEntityCleanup
+      1029: ldc_w         #363                // String coremod
+      1032: iconst_1
+      1033: ldc_w         #540                // String Fixes the server not removing unloaded entities/tile entities if no chunkloaders are active. Thanks to CreativeMD for finding this!
+      1036: iconst_1
+      1037: iconst_1
+      1038: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+      1041: putfield      #542                // Field geFixWorldEntityCleanup:Z
+      1044: aload_0
+      1045: aload_0
+      1046: ldc_w         #544                // String modelLoaderCleanup
+      1049: ldc_w         #286                // String client
+      1052: iconst_1
+      1053: ldc_w         #546                // String Remove unnecessary data from a pointlessly cached ModelLoader instance.
+      1056: iconst_1
+      1057: iconst_1
+      1058: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+      1061: putfield      #548                // Field clModelLoaderCleanup:Z
+      1064: aload_0
+      1065: aload_0
+      1066: ldc_w         #550                // String modelResourceLocationFastConstruct
+      1069: ldc_w         #286                // String client
+      1072: iconst_1
+      1073: ldc_w         #552                // String Faster/less memory-churning construction mechanism for ModelResourceLocation objects. Identified by malte0811 in FerriteCore - implemented in a distinct way.
+      1076: iconst_1
+      1077: iconst_1
+      1078: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+      1081: putfield      #554                // Field clModelResourceLocationFastConstruct:Z
+      1084: aload_0
+      1085: aload_0
+      1086: ldc_w         #556                // String smallModelConditions
+      1089: ldc_w         #286                // String client
+      1092: iconst_1
+      1093: ldc_w         #558                // String More optimized multipart model condition storage. Inspired by malte0811\'s research.
+      1096: iconst_1
+      1097: iconst_1
+      1098: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+      1101: putfield      #560                // Field clSmallModelConditions:Z
+      1104: aload_0
+      1105: ldc_w         #562                // String packetCompressionLevel
+      1108: ldc_w         #564                // String network
+      1111: iconst_m1
+      1112: iconst_m1
+      1113: bipush        9
+      1115: ldc_w         #566                // String Set the packet compression level, from 0 to 9. -1 preserves the default settings.
+      1118: iconst_1
+      1119: iconst_1
+      1120: invokespecial #291                // Method getInt:(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;ZZ)I
+      1123: putstatic     #571                // Field pl/asie/foamfix/shared/FoamFixShared.neDeflaterCompression:I
+      1126: aload_0
+      1127: aload_0
+      1128: ldc_w         #573                // String microOptimizations
+      1131: ldc_w         #564                // String network
+      1134: iconst_1
+      1135: ldc_w         #575                // String Enable micro-optimizations to reduce network churn, inspired by the Velocity project and Krypton mod.
+      1138: iconst_1
+      1139: iconst_1
+      1140: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+      1143: putfield      #577                // Field neMicroOptimizations:Z
+      1146: aload_0
+      1147: getfield      #72                 // Field refreshTimes:I
+      1150: iconst_1
+      1151: if_icmple     1201
+      1154: iload         5
+      1156: aload_0
+      1157: getfield      #254                // Field clJeiCreativeSearch:Z
+      1160: if_icmpeq     1172
+      1163: iload         4
+      1165: aload_0
+      1166: getfield      #252                // Field clDeduplicateIModels:Z
+      1169: if_icmpne     1196
+      1172: iload_1
+      1173: aload_0
+      1174: getfield      #246                // Field geDeduplicate:Z
+      1177: if_icmpne     1196
+      1180: iload_2
+      1181: aload_0
+      1182: getfield      #248                // Field clDeduplicateRecursionLevel:I
+      1185: if_icmpne     1196
+      1188: iload_3
+      1189: aload_0
+      1190: getfield      #250                // Field expUnpackBakedQuads:Z
+      1193: if_icmpeq     1201
+      1196: aload_0
+      1197: iconst_1
+      1198: putfield      #447                // Field resourceDirty:Z
+      1201: aload_0
+      1202: aload_0
+      1203: ldc_w         #579                // String disableRedstoneLight
+      1206: ldc_w         #476                // String tweaks
+      1209: iconst_0
+      1210: ldc_w         #581                // String Prevent redstone from causing light updates by removing its light level.
+      1213: iconst_1
+      1214: iconst_1
+      1215: invokespecial #222                // Method getBoolean:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZ)Z
+      1218: putfield      #583                // Field twDisableRedstoneLight:Z
+      1221: aload_0
+      1222: getfield      #359                // Field isCoremod:Z
+      1225: putstatic     #584                // Field pl/asie/foamfix/shared/FoamFixShared.isCoremod:Z
+      1228: aload_0
+      1229: getfield      #88                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+      1232: invokevirtual #587                // Method net/minecraftforge/common/config/Configuration.save:()V
+      1235: return
+
+  public void init(java.io.File, boolean);
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         4: ifnonnull     49
+         7: aload_0
+         8: new           #90                 // class net/minecraftforge/common/config/Configuration
+        11: dup
+        12: aload_1
+        13: invokespecial #601                // Method net/minecraftforge/common/config/Configuration."<init>":(Ljava/io/File;)V
+        16: putfield      #88                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        19: aload_0
+        20: iload_2
+        21: putfield      #359                // Field isCoremod:Z
+        24: aload_0
+        25: getstatic     #607                // Field net/minecraft/launchwrapper/Launch.blackboard:Ljava/util/Map;
+        28: ldc_w         #609                // String fml.deobfuscatedEnvironment
+        31: invokeinterface #614,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        36: checkcast     #616                // class java/lang/Boolean
+        39: invokevirtual #620                // Method java/lang/Boolean.booleanValue:()Z
+        42: putfield      #506                // Field isDeobfEnvironment:Z
+        45: aload_0
+        46: invokevirtual #622                // Method reload:()V
+        49: return
+
+  public net.minecraftforge.common.config.Configuration getConfig();
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         4: areturn
+
+  public boolean isApplicable(net.minecraftforge.common.config.Property);
+    Code:
+         0: aload_0
+         1: getfield      #80                 // Field applicableProperties:Ljava/util/Set;
+         4: aload_1
+         5: invokeinterface #631,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        10: ireturn
+
+  public net.minecraftforge.common.config.Property getProperty(java.lang.String, java.lang.String);
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+         4: aload_2
+         5: invokevirtual #638                // Method net/minecraftforge/common/config/Configuration.getCategory:(Ljava/lang/String;)Lnet/minecraftforge/common/config/ConfigCategory;
+         8: astore_3
+         9: aload_3
+        10: ifnull        27
+        13: aload_3
+        14: aload_1
+        15: invokevirtual #644                // Method net/minecraftforge/common/config/ConfigCategory.containsKey:(Ljava/lang/String;)Z
+        18: ifeq          27
+        21: aload_3
+        22: aload_1
+        23: invokevirtual #646                // Method net/minecraftforge/common/config/ConfigCategory.get:(Ljava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        26: areturn
+        27: aconst_null
+        28: areturn
+}

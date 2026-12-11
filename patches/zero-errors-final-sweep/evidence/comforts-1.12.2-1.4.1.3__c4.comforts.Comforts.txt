@@ -1,0 +1,74 @@
+Compiled from "Comforts.java"
+public class c4.comforts.Comforts {
+  public static final java.lang.String MODID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MODNAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MODVER;
+    descriptor: Ljava/lang/String;
+
+  public static c4.comforts.proxy.CommonProxy proxy;
+    descriptor: Lc4/comforts/proxy/CommonProxy;
+
+  public static c4.comforts.Comforts instance;
+    descriptor: Lc4/comforts/Comforts;
+
+  public static org.apache.logging.log4j.Logger logger;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public c4.comforts.Comforts();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #49                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #59                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModLog:()Lorg/apache/logging/log4j/Logger;
+         4: putstatic     #61                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         7: getstatic     #63                 // Field proxy:Lc4/comforts/proxy/CommonProxy;
+        10: aload_1
+        11: invokevirtual #67                 // Method c4/comforts/proxy/CommonProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        14: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #63                 // Field proxy:Lc4/comforts/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #73                 // Method c4/comforts/proxy/CommonProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         7: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #63                 // Field proxy:Lc4/comforts/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #78                 // Method c4/comforts/proxy/CommonProxy.postInit:(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+         7: return
+
+  public void onFingerPrintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #86                 // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+         3: getstatic     #92                 // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+         6: new           #94                 // class java/lang/StringBuilder
+         9: dup
+        10: invokespecial #95                 // Method java/lang/StringBuilder."<init>":()V
+        13: ldc           #97                 // String Invalid fingerprint detected! The file
+        15: invokevirtual #101                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        18: aload_1
+        19: invokevirtual #107                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        22: invokevirtual #113                // Method java/io/File.getName:()Ljava/lang/String;
+        25: invokevirtual #101                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        28: ldc           #115                // String  may have been tampered with. This version will NOT be supported by the author!
+        30: invokevirtual #101                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: invokevirtual #118                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        36: invokeinterface #123,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        41: return
+}

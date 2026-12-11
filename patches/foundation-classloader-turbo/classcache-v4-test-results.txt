@@ -1,0 +1,34 @@
+PASS ASM BasicVerifier + JVM -Xverify:all classes=6 methods=140
+PASS child URLClassLoader interface/delegate boundary without ClassCastException
+PASS exact pure allowlist, wrapper normalization and Mixin/EnderCore/unknown rejection
+[93m[13:26:50][m [36m[main|Foundation][m 1020gbFormat[93m[13:26:50][m [36m[main|Foundation][m 1043gbFormat[93m[13:26:50][m [36m[main|Foundation][m 1062gbFormatPASS net.minecraft findClass recording/playback, wrapped pure changes, obfuscated aliases and exact CodeSource
+PASS recording-only counters, all disqualifiers, no-op exclusion and top-five flush log
+PASS disabled by default: no I/O, worker, or recording state
+PASS record/flush/fresh-loader playback: behavior, CodeSource, manifest title/version
+PASS compact playback index: 10,003 entries, collisions, aliases, misses, manifest retention and v4 CodeSource
+PASS non-pure modifying transformer excluded and executed on reload
+PASS recursive superclass qualification and failed inner definition recovery
+PASS record overload guards, explicit qualification, and legacy API
+PASS fingerprint mismatch removes stale files and re-records (including same filename prefix)
+BENCH class-cache cold-ZIP+10-transformers=25.845ms playback=15.862ms speedup=1.629x classes=200 (fresh loaders; OS file cache uncontrolled)
+PASS real X.509 signers, timestamps, multiple signers, mixed unsigned URL, fingerprint bytes and playback memory
+PASS version 1 rejected, rebuilt as version 4, and replayed
+PASS version 2 rejected, rebuilt as version 4, and replayed
+PASS version 3 rejected, rebuilt as version 4, and replayed
+BENCH mmap reads=40000 bytesPerRead=4096 MemorySegment=4.585ms FileChannel.read=67.447ms speedup=14.710x (warm synthetic fixture)
+PASS mmap/channel equivalence, explicit/idempotent release, disableMmap, 800 concurrent hits, quiet/timeout automatic unmap and cleanup
+PASS asynchronous single startup flush, paused gameplay rewrites, shutdown/fresh playback and clean startup paths
+PASS ALL ClassCacheTests checks=302; JVM -Xverify:all enabled
+PASS ASM BasicVerifier candidate-foundation.jar classes=9
+PASS ASM BasicVerifier BetterFps-1.4.8.jar classes=3
+PASS PrefixMatcher randomized differential + null/Unicode/snapshot parity
+PASS BetterFps Mappings.is differential enums=40 + mutable name refresh; MathTransformer resolved
+PASS archive 1.12.2.jar classes=3310 authenticated=3310 metadata/bytes/closed handles
+PASS archive BetterFps-1.4.8.jar classes=83 authenticated=0 metadata/bytes/closed handles
+PASS global idle ZIP release, eager in-flight streams, connection/stream reopen and concurrent access
+PASS encoded path/entry names and post-retirement fallback
+PASS ActualClassLoader constructors/getClassBytes/code source/post-init release/close integration
+BENCH PrefixMatcher-128 baseline=39.8 ns/op patched=39.9 ns/op speedup=0.997x operations=80000 median=5 warmed-cache
+BENCH Mappings.is baseline=12.9 ns/op patched=38.5 ns/op speedup=0.335x operations=40000 median=5 warmed-cache
+BENCH unsigned-JAR-read baseline=21281.5 ns/op patched=18983.8 ns/op speedup=1.121x operations=3000 median=5 warmed-cache
+PASS ALL checks=21615; JVM -Xverify:all enabled; no game startup benchmark claimed

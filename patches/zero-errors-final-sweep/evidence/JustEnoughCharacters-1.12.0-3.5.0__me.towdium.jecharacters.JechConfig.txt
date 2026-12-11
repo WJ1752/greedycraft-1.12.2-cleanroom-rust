@@ -1,0 +1,254 @@
+Compiled from "JechConfig.java"
+public class me.towdium.jecharacters.JechConfig {
+  public static net.minecraftforge.common.config.Configuration config;
+    descriptor: Lnet/minecraftforge/common/config/Configuration;
+
+  public static java.lang.Object empty;
+    descriptor: Ljava/lang/Object;
+
+  public static java.lang.String[] listAdditionalString;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] listAdditionalRegExp;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] listAdditionalSuffix;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] listAdditionalStrsKt;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] listDefaultString;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] listDefaultRegExp;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] listDefaultSuffix;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] listDefaultStrsKt;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] listDumpClassFunc;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] listMethodBlacklist;
+    descriptor: [Ljava/lang/String;
+
+  public static boolean enableJEI;
+    descriptor: Z
+
+  public static boolean enablePsi;
+    descriptor: Z
+
+  public static boolean enableProjectEX;
+    descriptor: Z
+
+  public static boolean enableFuzzyZh2z;
+    descriptor: Z
+
+  public static boolean enableFuzzySh2s;
+    descriptor: Z
+
+  public static boolean enableFuzzyCh2c;
+    descriptor: Z
+
+  public static boolean enableFuzzyAng2an;
+    descriptor: Z
+
+  public static boolean enableFuzzyIng2in;
+    descriptor: Z
+
+  public static boolean enableFuzzyEng2en;
+    descriptor: Z
+
+  public static boolean enableFuzzyU2v;
+    descriptor: Z
+
+  public static boolean enableForceQuote;
+    descriptor: Z
+
+  public static boolean enableChatHelp;
+    descriptor: Z
+
+  public static boolean enableDumpClassName;
+    descriptor: Z
+
+  public static me.towdium.jecharacters.match.Keyboard keyboard;
+    descriptor: Lme/towdium/jecharacters/match/Keyboard;
+
+  public me.towdium.jecharacters.JechConfig();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #56                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void init(java.io.File);
+    descriptor: (Ljava/io/File;)V
+    Code:
+         0: new           #62                 // class net/minecraftforge/common/config/Configuration
+         3: dup
+         4: new           #64                 // class java/io/File
+         7: dup
+         8: aload_0
+         9: ldc           #66                 // String config/JustEnoughCharacters.cfg
+        11: invokespecial #69                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        14: ldc           #71                 // String 1.12.0-3.5.0
+        16: invokespecial #72                 // Method net/minecraftforge/common/config/Configuration."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        19: putstatic     #74                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        22: getstatic     #74                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        25: invokevirtual #77                 // Method net/minecraftforge/common/config/Configuration.load:()V
+        28: invokestatic  #80                 // Method initProperties:()V
+        31: invokestatic  #83                 // Method setValue:()V
+        34: invokestatic  #86                 // Method update:()V
+        37: invokestatic  #89                 // Method fetchOnline:()V
+        40: return
+
+  public static void update();
+    descriptor: ()V
+    Code:
+         0: invokestatic  #95                 // Method me/towdium/jecharacters/JechConfig$Item.values:()[Lme/towdium/jecharacters/JechConfig$Item;
+         3: astore_0
+         4: aload_0
+         5: arraylength
+         6: istore_1
+         7: iconst_0
+         8: istore_2
+         9: iload_2
+        10: iload_1
+        11: if_icmpge     28
+        14: aload_0
+        15: iload_2
+        16: aaload
+        17: astore_3
+        18: aload_3
+        19: invokevirtual #100                // Method me/towdium/jecharacters/JechConfig$Item.sync:()V
+        22: iinc          2, 1
+        25: goto          9
+        28: getstatic     #74                 // Field config:Lnet/minecraftforge/common/config/Configuration;
+        31: invokevirtual #103                // Method net/minecraftforge/common/config/Configuration.save:()V
+        34: return
+
+  public static void fetchOnline();
+    descriptor: ()V
+    Code:
+         0: new           #107                // class java/lang/Thread
+         3: dup
+         4: invokedynamic #125,  0            // InvokeDynamic #0:run:()Ljava/lang/Runnable;
+         9: invokespecial #128                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+        12: astore_0
+        13: aload_0
+        14: iconst_1
+        15: invokevirtual #132                // Method java/lang/Thread.setPriority:(I)V
+        18: aload_0
+        19: invokevirtual #135                // Method java/lang/Thread.start:()V
+        22: return
+
+  public static void setValue();
+    descriptor: ()V
+    Code:
+         0: getstatic     #140                // Field me/towdium/jecharacters/JechConfig$Item.LIST_DEFAULT_REGEXP:Lme/towdium/jecharacters/JechConfig$Item;
+         3: invokevirtual #144                // Method me/towdium/jecharacters/JechConfig$Item.getProperty:()Lnet/minecraftforge/common/config/Property;
+         6: getstatic     #140                // Field me/towdium/jecharacters/JechConfig$Item.LIST_DEFAULT_REGEXP:Lme/towdium/jecharacters/JechConfig$Item;
+         9: invokevirtual #148                // Method me/towdium/jecharacters/JechConfig$Item.getDefault:()Ljava/lang/Object;
+        12: checkcast     #149                // class "[Ljava/lang/String;"
+        15: checkcast     #149                // class "[Ljava/lang/String;"
+        18: invokevirtual #155                // Method net/minecraftforge/common/config/Property.set:([Ljava/lang/String;)V
+        21: getstatic     #158                // Field me/towdium/jecharacters/JechConfig$Item.LIST_DEFAULT_STRING:Lme/towdium/jecharacters/JechConfig$Item;
+        24: invokevirtual #144                // Method me/towdium/jecharacters/JechConfig$Item.getProperty:()Lnet/minecraftforge/common/config/Property;
+        27: getstatic     #158                // Field me/towdium/jecharacters/JechConfig$Item.LIST_DEFAULT_STRING:Lme/towdium/jecharacters/JechConfig$Item;
+        30: invokevirtual #148                // Method me/towdium/jecharacters/JechConfig$Item.getDefault:()Ljava/lang/Object;
+        33: checkcast     #149                // class "[Ljava/lang/String;"
+        36: checkcast     #149                // class "[Ljava/lang/String;"
+        39: invokevirtual #155                // Method net/minecraftforge/common/config/Property.set:([Ljava/lang/String;)V
+        42: return
+
+  public static void initProperties();
+    descriptor: ()V
+    Code:
+         0: invokestatic  #95                 // Method me/towdium/jecharacters/JechConfig$Item.values:()[Lme/towdium/jecharacters/JechConfig$Item;
+         3: astore_0
+         4: aload_0
+         5: arraylength
+         6: istore_1
+         7: iconst_0
+         8: istore_2
+         9: iload_2
+        10: iload_1
+        11: if_icmpge     29
+        14: aload_0
+        15: iload_2
+        16: aaload
+        17: astore_3
+        18: aload_3
+        19: invokevirtual #160                // Method me/towdium/jecharacters/JechConfig$Item.init:()Lnet/minecraftforge/common/config/Property;
+        22: pop
+        23: iinc          2, 1
+        26: goto          9
+        29: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: iconst_0
+         1: anewarray     #164                // class java/lang/String
+         4: putstatic     #166                // Field listAdditionalString:[Ljava/lang/String;
+         7: iconst_0
+         8: anewarray     #164                // class java/lang/String
+        11: putstatic     #168                // Field listAdditionalRegExp:[Ljava/lang/String;
+        14: iconst_0
+        15: anewarray     #164                // class java/lang/String
+        18: putstatic     #170                // Field listAdditionalSuffix:[Ljava/lang/String;
+        21: iconst_0
+        22: anewarray     #164                // class java/lang/String
+        25: putstatic     #172                // Field listAdditionalStrsKt:[Ljava/lang/String;
+        28: iconst_0
+        29: anewarray     #164                // class java/lang/String
+        32: putstatic     #174                // Field listDefaultString:[Ljava/lang/String;
+        35: iconst_0
+        36: anewarray     #164                // class java/lang/String
+        39: putstatic     #176                // Field listDefaultRegExp:[Ljava/lang/String;
+        42: iconst_0
+        43: anewarray     #164                // class java/lang/String
+        46: putstatic     #178                // Field listDefaultSuffix:[Ljava/lang/String;
+        49: iconst_0
+        50: anewarray     #164                // class java/lang/String
+        53: putstatic     #180                // Field listDefaultStrsKt:[Ljava/lang/String;
+        56: iconst_0
+        57: anewarray     #164                // class java/lang/String
+        60: putstatic     #182                // Field listDumpClassFunc:[Ljava/lang/String;
+        63: iconst_0
+        64: anewarray     #164                // class java/lang/String
+        67: putstatic     #184                // Field listMethodBlacklist:[Ljava/lang/String;
+        70: iconst_1
+        71: putstatic     #186                // Field enableJEI:Z
+        74: iconst_1
+        75: putstatic     #188                // Field enablePsi:Z
+        78: iconst_1
+        79: putstatic     #190                // Field enableProjectEX:Z
+        82: iconst_0
+        83: putstatic     #192                // Field enableFuzzyZh2z:Z
+        86: iconst_0
+        87: putstatic     #194                // Field enableFuzzySh2s:Z
+        90: iconst_0
+        91: putstatic     #196                // Field enableFuzzyCh2c:Z
+        94: iconst_0
+        95: putstatic     #198                // Field enableFuzzyAng2an:Z
+        98: iconst_0
+        99: putstatic     #200                // Field enableFuzzyIng2in:Z
+       102: iconst_0
+       103: putstatic     #202                // Field enableFuzzyEng2en:Z
+       106: iconst_0
+       107: putstatic     #204                // Field enableFuzzyU2v:Z
+       110: iconst_0
+       111: putstatic     #206                // Field enableForceQuote:Z
+       114: iconst_1
+       115: putstatic     #208                // Field enableChatHelp:Z
+       118: iconst_0
+       119: putstatic     #210                // Field enableDumpClassName:Z
+       122: getstatic     #215                // Field me/towdium/jecharacters/match/Keyboard.QUANPIN:Lme/towdium/jecharacters/match/Keyboard;
+       125: putstatic     #217                // Field keyboard:Lme/towdium/jecharacters/match/Keyboard;
+       128: return
+}

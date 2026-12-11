@@ -1,0 +1,270 @@
+Compiled from "ModCyclic.java"
+public class com.lothrazar.cyclicmagic.ModCyclic {
+  public static com.lothrazar.cyclicmagic.ModCyclic instance;
+    descriptor: Lcom/lothrazar/cyclicmagic/ModCyclic;
+
+  public static com.lothrazar.cyclicmagic.proxy.CommonProxy proxy;
+    descriptor: Lcom/lothrazar/cyclicmagic/proxy/CommonProxy;
+
+  public static com.lothrazar.cyclicmagic.ModLogger logger;
+    descriptor: Lcom/lothrazar/cyclicmagic/ModLogger;
+
+  public com.lothrazar.cyclicmagic.registry.EventRegistry events;
+    descriptor: Lcom/lothrazar/cyclicmagic/registry/EventRegistry;
+
+  public static net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper network;
+    descriptor: Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+
+  public static final com.lothrazar.cyclicmagic.ModCyclicCreativeTab TAB;
+    descriptor: Lcom/lothrazar/cyclicmagic/ModCyclicCreativeTab;
+
+  public static final net.minecraftforge.common.capabilities.Capability<com.lothrazar.cyclicmagic.capability.IPlayerExtendedProperties> CAPABILITYSTORAGE;
+    descriptor: Lnet/minecraftforge/common/capabilities/Capability;
+
+  public com.lothrazar.cyclicmagic.ModCyclic();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #59                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void onPreInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: new           #65                 // class com/lothrazar/cyclicmagic/ModLogger
+         3: dup
+         4: aload_1
+         5: invokevirtual #71                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModLog:()Lorg/apache/logging/log4j/Logger;
+         8: invokespecial #74                 // Method com/lothrazar/cyclicmagic/ModLogger."<init>":(Lorg/apache/logging/log4j/Logger;)V
+        11: putstatic     #76                 // Field logger:Lcom/lothrazar/cyclicmagic/ModLogger;
+        14: new           #78                 // class net/minecraftforge/common/config/Configuration
+        17: dup
+        18: new           #80                 // class java/io/File
+        21: dup
+        22: aload_1
+        23: invokevirtual #84                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModConfigurationDirectory:()Ljava/io/File;
+        26: ldc           #86                 // String cyclic_ores.cfg
+        28: invokespecial #89                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+        31: invokespecial #92                 // Method net/minecraftforge/common/config/Configuration."<init>":(Ljava/io/File;)V
+        34: putstatic     #98                 // Field com/lothrazar/cyclicmagic/registry/ConfigRegistry.oreConfig:Lnet/minecraftforge/common/config/Configuration;
+        37: new           #78                 // class net/minecraftforge/common/config/Configuration
+        40: dup
+        41: aload_1
+        42: invokevirtual #101                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSuggestedConfigurationFile:()Ljava/io/File;
+        45: invokespecial #92                 // Method net/minecraftforge/common/config/Configuration."<init>":(Ljava/io/File;)V
+        48: invokestatic  #105                // Method com/lothrazar/cyclicmagic/registry/ConfigRegistry.init:(Lnet/minecraftforge/common/config/Configuration;)V
+        51: getstatic     #76                 // Field logger:Lcom/lothrazar/cyclicmagic/ModLogger;
+        54: invokestatic  #109                // Method com/lothrazar/cyclicmagic/registry/ConfigRegistry.register:(Lcom/lothrazar/cyclicmagic/config/IHasConfig;)V
+        57: getstatic     #115                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        60: new           #117                // class com/lothrazar/cyclicmagic/item/cannon/ParticleEventManager
+        63: dup
+        64: invokespecial #118                // Method com/lothrazar/cyclicmagic/item/cannon/ParticleEventManager."<init>":()V
+        67: invokevirtual #123                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        70: getstatic     #129                // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+        73: ldc           #130                // String cyclicmagic
+        75: invokevirtual #134                // Method net/minecraftforge/fml/common/network/NetworkRegistry.newSimpleChannel:(Ljava/lang/String;)Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        78: putstatic     #136                // Field network:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        81: getstatic     #136                // Field network:Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;
+        84: invokestatic  #141                // Method com/lothrazar/cyclicmagic/registry/PacketRegistry.register:(Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;)V
+        87: invokestatic  #145                // Method com/lothrazar/cyclicmagic/registry/SoundRegistry.register:()V
+        90: invokestatic  #148                // Method com/lothrazar/cyclicmagic/registry/CapabilityRegistry.register:()V
+        93: invokestatic  #151                // Method com/lothrazar/cyclicmagic/registry/ReflectionRegistry.register:()V
+        96: invokestatic  #154                // Method com/lothrazar/cyclicmagic/registry/MaterialRegistry.register:()V
+        99: aload_0
+       100: new           #156                // class com/lothrazar/cyclicmagic/registry/EventRegistry
+       103: dup
+       104: invokespecial #157                // Method com/lothrazar/cyclicmagic/registry/EventRegistry."<init>":()V
+       107: putfield      #159                // Field events:Lcom/lothrazar/cyclicmagic/registry/EventRegistry;
+       110: aload_0
+       111: getfield      #159                // Field events:Lcom/lothrazar/cyclicmagic/registry/EventRegistry;
+       114: invokevirtual #162                // Method com/lothrazar/cyclicmagic/registry/EventRegistry.registerCoreEvents:()V
+       117: invokestatic  #166                // Method com/lothrazar/cyclicmagic/registry/ModuleRegistry.init:()V
+       120: invokestatic  #169                // Method com/lothrazar/cyclicmagic/registry/ModuleRegistry.registerAll:()V
+       123: invokestatic  #172                // Method com/lothrazar/cyclicmagic/CyclicContent.init:()V
+       126: invokestatic  #175                // Method com/lothrazar/cyclicmagic/registry/ConfigRegistry.syncAllConfig:()V
+       129: getstatic     #179                // Field com/lothrazar/cyclicmagic/registry/ModuleRegistry.modules:Ljava/util/List;
+       132: invokeinterface #185,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       137: astore_2
+       138: aload_2
+       139: invokeinterface #191,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       144: ifeq          166
+       147: aload_2
+       148: invokeinterface #195,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       153: checkcast     #197                // class com/lothrazar/cyclicmagic/module/ICyclicModule
+       156: astore_3
+       157: aload_3
+       158: invokeinterface #199,  1          // InterfaceMethod com/lothrazar/cyclicmagic/module/ICyclicModule.onPreInit:()V
+       163: goto          138
+       166: invokestatic  #200                // Method com/lothrazar/cyclicmagic/CyclicContent.register:()V
+       169: getstatic     #202                // Field proxy:Lcom/lothrazar/cyclicmagic/proxy/CommonProxy;
+       172: invokevirtual #207                // Method com/lothrazar/cyclicmagic/proxy/CommonProxy.preInit:()V
+       175: getstatic     #115                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       178: ldc           #209                // class com/lothrazar/cyclicmagic/registry/ItemRegistry
+       180: invokevirtual #123                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       183: getstatic     #115                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       186: ldc           #211                // class com/lothrazar/cyclicmagic/registry/BlockRegistry
+       188: invokevirtual #123                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       191: getstatic     #115                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       194: ldc           #213                // class com/lothrazar/cyclicmagic/registry/RecipeRegistry
+       196: invokevirtual #123                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       199: getstatic     #115                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       202: ldc           #143                // class com/lothrazar/cyclicmagic/registry/SoundRegistry
+       204: invokevirtual #123                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       207: getstatic     #115                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       210: ldc           #215                // class com/lothrazar/cyclicmagic/potion/PotionEffectRegistry
+       212: invokevirtual #123                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       215: getstatic     #115                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       218: ldc           #217                // class com/lothrazar/cyclicmagic/potion/PotionTypeRegistry
+       220: invokevirtual #123                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       223: getstatic     #115                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       226: ldc           #219                // class com/lothrazar/cyclicmagic/registry/EnchantRegistry
+       228: invokevirtual #123                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       231: getstatic     #115                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+       234: ldc           #221                // class com/lothrazar/cyclicmagic/registry/VillagerProfRegistry
+       236: invokevirtual #123                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+       239: return
+
+  public void onInit(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #179                // Field com/lothrazar/cyclicmagic/registry/ModuleRegistry.modules:Ljava/util/List;
+         3: invokeinterface #185,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         8: astore_2
+         9: aload_2
+        10: invokeinterface #191,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          37
+        18: aload_2
+        19: invokeinterface #195,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #197                // class com/lothrazar/cyclicmagic/module/ICyclicModule
+        27: astore_3
+        28: aload_3
+        29: invokeinterface #229,  1          // InterfaceMethod com/lothrazar/cyclicmagic/module/ICyclicModule.onInit:()V
+        34: goto          9
+        37: getstatic     #202                // Field proxy:Lcom/lothrazar/cyclicmagic/proxy/CommonProxy;
+        40: invokevirtual #230                // Method com/lothrazar/cyclicmagic/proxy/CommonProxy.init:()V
+        43: getstatic     #129                // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+        46: aload_0
+        47: new           #232                // class com/lothrazar/cyclicmagic/gui/ForgeGuiHandler
+        50: dup
+        51: invokespecial #233                // Method com/lothrazar/cyclicmagic/gui/ForgeGuiHandler."<init>":()V
+        54: invokevirtual #237                // Method net/minecraftforge/fml/common/network/NetworkRegistry.registerGuiHandler:(Ljava/lang/Object;Lnet/minecraftforge/fml/common/network/IGuiHandler;)V
+        57: invokestatic  #175                // Method com/lothrazar/cyclicmagic/registry/ConfigRegistry.syncAllConfig:()V
+        60: aload_0
+        61: getfield      #159                // Field events:Lcom/lothrazar/cyclicmagic/registry/EventRegistry;
+        64: invokevirtual #238                // Method com/lothrazar/cyclicmagic/registry/EventRegistry.registerAll:()V
+        67: invokestatic  #241                // Method com/lothrazar/cyclicmagic/registry/PermissionRegistry.register:()V
+        70: invokestatic  #244                // Method com/lothrazar/cyclicmagic/registry/InterModCommsRegistry.register:()V
+        73: getstatic     #202                // Field proxy:Lcom/lothrazar/cyclicmagic/proxy/CommonProxy;
+        76: invokevirtual #247                // Method com/lothrazar/cyclicmagic/proxy/CommonProxy.initColors:()V
+        79: return
+
+  public void onPostInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: getstatic     #179                // Field com/lothrazar/cyclicmagic/registry/ModuleRegistry.modules:Ljava/util/List;
+         3: invokeinterface #185,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         8: astore_2
+         9: aload_2
+        10: invokeinterface #191,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          37
+        18: aload_2
+        19: invokeinterface #195,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #197                // class com/lothrazar/cyclicmagic/module/ICyclicModule
+        27: astore_3
+        28: aload_3
+        29: invokeinterface #252,  1          // InterfaceMethod com/lothrazar/cyclicmagic/module/ICyclicModule.onPostInit:()V
+        34: goto          9
+        37: getstatic     #76                 // Field logger:Lcom/lothrazar/cyclicmagic/ModLogger;
+        40: invokevirtual #255                // Method com/lothrazar/cyclicmagic/ModLogger.runUnitTests:()Z
+        43: ifeq          49
+        46: invokestatic  #260                // Method com/lothrazar/cyclicmagic/util/UtilString.unitTests:()V
+        49: getstatic     #266                // Field com/lothrazar/cyclicmagic/module/MultiContent.projectiles:Ljava/util/ArrayList;
+        52: invokevirtual #269                // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+        55: astore_2
+        56: aload_2
+        57: invokeinterface #191,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        62: ifeq          93
+        65: aload_2
+        66: invokeinterface #195,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        71: checkcast     #271                // class com/lothrazar/cyclicmagic/item/core/BaseItemProjectile
+        74: astore_3
+        75: getstatic     #277                // Field net/minecraft/block/BlockDispenser.field_149943_a:Lnet/minecraft/util/registry/RegistryDefaulted;
+        78: aload_3
+        79: new           #279                // class com/lothrazar/cyclicmagic/module/dispenser/BehaviorProjectileThrowable
+        82: dup
+        83: aload_3
+        84: invokespecial #282                // Method com/lothrazar/cyclicmagic/module/dispenser/BehaviorProjectileThrowable."<init>":(Lcom/lothrazar/cyclicmagic/item/core/BaseItemProjectile;)V
+        87: invokevirtual #288                // Method net/minecraft/util/registry/RegistryDefaulted.func_82595_a:(Ljava/lang/Object;Ljava/lang/Object;)V
+        90: goto          56
+        93: return
+
+  public void onServerStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+    Code:
+         0: getstatic     #179                // Field com/lothrazar/cyclicmagic/registry/ModuleRegistry.modules:Ljava/util/List;
+         3: invokeinterface #185,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         8: astore_2
+         9: aload_2
+        10: invokeinterface #191,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          38
+        18: aload_2
+        19: invokeinterface #195,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #197                // class com/lothrazar/cyclicmagic/module/ICyclicModule
+        27: astore_3
+        28: aload_3
+        29: aload_1
+        30: invokeinterface #295,  2          // InterfaceMethod com/lothrazar/cyclicmagic/module/ICyclicModule.onServerStarting:(Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V
+        35: goto          9
+        38: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #76                 // Field logger:Lcom/lothrazar/cyclicmagic/ModLogger;
+         3: ifnull        84
+         6: aload_1
+         7: invokevirtual #303                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        10: ifnonnull     19
+        13: ldc_w         #305                // String
+        16: goto          45
+        19: new           #307                // class java/lang/StringBuilder
+        22: dup
+        23: invokespecial #308                // Method java/lang/StringBuilder."<init>":()V
+        26: aload_1
+        27: invokevirtual #303                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        30: invokevirtual #312                // Method java/io/File.getName:()Ljava/lang/String;
+        33: invokevirtual #316                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        36: ldc_w         #318                // String
+        39: invokevirtual #316                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: invokevirtual #321                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        45: astore_2
+        46: new           #307                // class java/lang/StringBuilder
+        49: dup
+        50: invokespecial #308                // Method java/lang/StringBuilder."<init>":()V
+        53: ldc_w         #325                // String CYCLIC: Invalid fingerprint detected! The file
+        56: invokevirtual #316                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        59: aload_2
+        60: invokevirtual #316                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        63: ldc_w         #327                // String may have been tampered with. This version will NOT be supported by the author!
+        66: invokevirtual #316                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        69: invokevirtual #321                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        72: astore_3
+        73: getstatic     #76                 // Field logger:Lcom/lothrazar/cyclicmagic/ModLogger;
+        76: aload_3
+        77: iconst_0
+        78: anewarray     #4                  // class java/lang/Object
+        81: invokevirtual #331                // Method com/lothrazar/cyclicmagic/ModLogger.log:(Ljava/lang/String;[Ljava/lang/Object;)V
+        84: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #338                // class com/lothrazar/cyclicmagic/ModCyclicCreativeTab
+         3: dup
+         4: invokespecial #339                // Method com/lothrazar/cyclicmagic/ModCyclicCreativeTab."<init>":()V
+         7: putstatic     #341                // Field TAB:Lcom/lothrazar/cyclicmagic/ModCyclicCreativeTab;
+        10: aconst_null
+        11: putstatic     #343                // Field CAPABILITYSTORAGE:Lnet/minecraftforge/common/capabilities/Capability;
+        14: invokestatic  #348                // Method net/minecraftforge/fluids/FluidRegistry.enableUniversalBucket:()V
+        17: return
+}

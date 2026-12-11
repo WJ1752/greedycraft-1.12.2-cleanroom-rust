@@ -1,0 +1,697 @@
+Compiled from "OredictMeltingIndex.java"
+public final class slimeknights.tconstruct.smeltery.OredictMeltingIndex extends slimeknights.mantle.util.RecipeMatchRegistry {
+  private static final java.lang.reflect.Field VANILLA_INGREDIENT_INPUTS;
+
+  private static final java.lang.reflect.Field ORE_INGREDIENT_INPUTS;
+
+  private static final java.lang.reflect.Field MELTING_REGISTRY;
+
+  private slimeknights.tconstruct.smeltery.OredictMeltingIndex$MatchIndex<slimeknights.tconstruct.library.smeltery.MeltingRecipe> melting;
+
+  private slimeknights.tconstruct.smeltery.OredictMeltingIndex$MatchIndex<slimeknights.mantle.util.RecipeMatch> ignored;
+
+  private slimeknights.tconstruct.smeltery.OredictMeltingIndex$OreIndex ores;
+
+  private boolean oresDirty;
+
+  private boolean meltingDirty;
+
+  private slimeknights.tconstruct.smeltery.OredictMeltingIndex$TrackedMeltingList tracked;
+
+  private boolean listening;
+
+  public slimeknights.tconstruct.smeltery.OredictMeltingIndex();
+    Code:
+         0: aload_0
+         1: invokespecial #19                 // Method slimeknights/mantle/util/RecipeMatchRegistry."<init>":()V
+         4: return
+
+  public static void begin(slimeknights.mantle.util.RecipeMatchRegistry);
+    Code:
+         0: getstatic     #25                 // Field MELTING_REGISTRY:Ljava/lang/reflect/Field;
+         3: ifnonnull     7
+         6: return
+         7: aload_0
+         8: checkcast     #2                  // class slimeknights/tconstruct/smeltery/OredictMeltingIndex
+        11: astore_1
+        12: getstatic     #25                 // Field MELTING_REGISTRY:Ljava/lang/reflect/Field;
+        15: aconst_null
+        16: invokevirtual #29                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        19: astore_2
+        20: aload_2
+        21: instanceof    #35                 // class java/util/List
+        24: ifne          28
+        27: return
+        28: new           #37                 // class slimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList
+        31: dup
+        32: aload_2
+        33: checkcast     #35                 // class java/util/List
+        36: aload_1
+        37: invokespecial #39                 // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList."<init>":(Ljava/util/List;Lslimeknights/tconstruct/smeltery/OredictMeltingIndex;)V
+        40: astore_3
+        41: getstatic     #25                 // Field MELTING_REGISTRY:Ljava/lang/reflect/Field;
+        44: aconst_null
+        45: aload_3
+        46: invokevirtual #42                 // Method java/lang/reflect/Field.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+        49: aload_1
+        50: aload_3
+        51: putfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        54: goto          58
+        57: astore_2
+        58: getstatic     #54                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        61: aload_1
+        62: invokevirtual #60                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        65: aload_1
+        66: iconst_1
+        67: putfield      #66                 // Field listening:Z
+        70: goto          74
+        73: astore_2
+        74: return
+      Exception table:
+         from    to  target type
+            12    27    57   Class java/lang/IllegalAccessException
+            12    27    57   Class java/lang/RuntimeException
+            28    54    57   Class java/lang/IllegalAccessException
+            28    54    57   Class java/lang/RuntimeException
+            58    70    73   Class java/lang/RuntimeException
+
+  public static void close(slimeknights.mantle.util.RecipeMatchRegistry);
+    Code:
+         0: aload_0
+         1: checkcast     #2                  // class slimeknights/tconstruct/smeltery/OredictMeltingIndex
+         4: astore_1
+         5: aload_1
+         6: getfield      #66                 // Field listening:Z
+         9: ifeq          24
+        12: getstatic     #54                 // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        15: aload_1
+        16: invokevirtual #69                 // Method net/minecraftforge/fml/common/eventhandler/EventBus.unregister:(Ljava/lang/Object;)V
+        19: aload_1
+        20: iconst_0
+        21: putfield      #66                 // Field listening:Z
+        24: aload_1
+        25: getfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        28: ifnonnull     32
+        31: return
+        32: getstatic     #25                 // Field MELTING_REGISTRY:Ljava/lang/reflect/Field;
+        35: aconst_null
+        36: invokevirtual #29                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        39: aload_1
+        40: getfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        43: if_acmpne     60
+        46: getstatic     #25                 // Field MELTING_REGISTRY:Ljava/lang/reflect/Field;
+        49: aconst_null
+        50: aload_1
+        51: getfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        54: getfield      #72                 // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList.delegate:Ljava/util/List;
+        57: invokevirtual #42                 // Method java/lang/reflect/Field.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+        60: aload_1
+        61: aconst_null
+        62: putfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        65: goto          85
+        68: astore_2
+        69: aload_1
+        70: aconst_null
+        71: putfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        74: goto          85
+        77: astore_3
+        78: aload_1
+        79: aconst_null
+        80: putfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        83: aload_3
+        84: athrow
+        85: return
+      Exception table:
+         from    to  target type
+            32    60    68   Class java/lang/IllegalAccessException
+            32    60    68   Class java/lang/RuntimeException
+            32    60    77   any
+
+  public void onOreRegistration(net.minecraftforge.oredict.OreDictionary$OreRegisterEvent);
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: putfield      #76                 // Field oresDirty:Z
+         5: aload_0
+         6: aconst_null
+         7: putfield      #79                 // Field ignored:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        10: aload_0
+        11: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        14: ifnull        37
+        17: aload_0
+        18: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        21: getfield      #82                 // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.dynamic:Ljava/util/List;
+        24: invokeinterface #87,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+        29: ifne          37
+        32: aload_0
+        33: iconst_1
+        34: putfield      #11                 // Field meltingDirty:Z
+        37: return
+
+  public static slimeknights.tconstruct.library.smeltery.MeltingRecipe getMelting(net.minecraft.item.ItemStack, slimeknights.mantle.util.RecipeMatchRegistry);
+    Code:
+         0: aload_1
+         1: checkcast     #2                  // class slimeknights/tconstruct/smeltery/OredictMeltingIndex
+         4: astore_2
+         5: aload_2
+         6: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+         9: ifnull        19
+        12: aload_2
+        13: getfield      #11                 // Field meltingDirty:Z
+        16: ifeq          23
+        19: aload_2
+        20: invokespecial #91                 // Method refreshMelting:()V
+        23: aload_2
+        24: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        27: aload_0
+        28: invokevirtual #94                 // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.candidates:(Lnet/minecraft/item/ItemStack;)Ljava/util/List;
+        31: invokeinterface #98,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        36: astore_3
+        37: aload_3
+        38: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        43: ifeq          84
+        46: aload_3
+        47: invokeinterface #107,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        52: checkcast     #111                // class slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry
+        55: astore        4
+        57: aload         4
+        59: getfield      #113                // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry.value:Ljava/lang/Object;
+        62: checkcast     #117                // class slimeknights/tconstruct/library/smeltery/MeltingRecipe
+        65: aload_0
+        66: invokevirtual #119                // Method slimeknights/tconstruct/library/smeltery/MeltingRecipe.matches:(Lnet/minecraft/item/ItemStack;)Z
+        69: ifeq          81
+        72: aload         4
+        74: getfield      #113                // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry.value:Ljava/lang/Object;
+        77: checkcast     #117                // class slimeknights/tconstruct/library/smeltery/MeltingRecipe
+        80: areturn
+        81: goto          37
+        84: aconst_null
+        85: areturn
+
+  public static void afterRegistration(slimeknights.mantle.util.RecipeMatchRegistry);
+    Code:
+         0: aload_0
+         1: checkcast     #2                  // class slimeknights/tconstruct/smeltery/OredictMeltingIndex
+         4: astore_1
+         5: aload_1
+         6: getfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+         9: ifnull        50
+        12: getstatic     #25                 // Field MELTING_REGISTRY:Ljava/lang/reflect/Field;
+        15: aconst_null
+        16: invokevirtual #29                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        19: aload_1
+        20: getfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        23: if_acmpeq     36
+        26: aload_1
+        27: aconst_null
+        28: putfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        31: aload_1
+        32: iconst_1
+        33: putfield      #11                 // Field meltingDirty:Z
+        36: goto          50
+        39: astore_2
+        40: aload_1
+        41: aconst_null
+        42: putfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        45: aload_1
+        46: iconst_1
+        47: putfield      #11                 // Field meltingDirty:Z
+        50: aload_1
+        51: getfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+        54: ifnonnull     64
+        57: aload_1
+        58: invokespecial #91                 // Method refreshMelting:()V
+        61: goto          128
+        64: aload_1
+        65: getfield      #66                 // Field listening:Z
+        68: ifne          128
+        71: aload_1
+        72: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        75: ifnull        128
+        78: aload_1
+        79: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        82: getfield      #82                 // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.dynamic:Ljava/util/List;
+        85: invokeinterface #98,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        90: astore_2
+        91: aload_2
+        92: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        97: ifeq          128
+       100: aload_2
+       101: invokeinterface #107,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       106: checkcast     #111                // class slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry
+       109: astore_3
+       110: aload_3
+       111: invokevirtual #123                // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry.unchanged:()Z
+       114: ifne          125
+       117: aload_1
+       118: iconst_1
+       119: putfield      #11                 // Field meltingDirty:Z
+       122: goto          128
+       125: goto          91
+       128: aload_1
+       129: getfield      #46                 // Field tracked:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$TrackedMeltingList;
+       132: ifnull        142
+       135: aload_1
+       136: getfield      #66                 // Field listening:Z
+       139: ifne          152
+       142: aload_1
+       143: aconst_null
+       144: putfield      #79                 // Field ignored:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+       147: aload_1
+       148: iconst_1
+       149: putfield      #76                 // Field oresDirty:Z
+       152: return
+      Exception table:
+         from    to  target type
+            12    36    39   Class java/lang/IllegalAccessException
+
+  public static java.util.Map<net.minecraftforge.fluids.Fluid, java.util.Set<org.apache.commons.lang3.tuple.Pair<java.lang.String, java.lang.Integer>>> oreFluids(java.util.Map<net.minecraftforge.fluids.Fluid, java.util.Set<org.apache.commons.lang3.tuple.Pair<java.lang.String, java.lang.Integer>>>, slimeknights.mantle.util.RecipeMatchRegistry, net.minecraft.item.crafting.Ingredient);
+    Code:
+         0: aload_2
+         1: invokevirtual #126                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+         4: ldc           #132                // class net/minecraft/item/crafting/Ingredient
+         6: if_acmpeq     20
+         9: aload_2
+        10: invokevirtual #126                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        13: ldc           #134                // class net/minecraftforge/oredict/OreIngredient
+        15: if_acmpeq     20
+        18: aload_0
+        19: areturn
+        20: aload_2
+        21: invokestatic  #136                // Method ingredientInputs:(Lnet/minecraft/item/crafting/Ingredient;)Ljava/util/List;
+        24: astore_3
+        25: aload_3
+        26: ifnonnull     31
+        29: aload_0
+        30: areturn
+        31: aload_1
+        32: checkcast     #2                  // class slimeknights/tconstruct/smeltery/OredictMeltingIndex
+        35: astore        4
+        37: aload         4
+        39: getfield      #140                // Field ores:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$OreIndex;
+        42: ifnull        53
+        45: aload         4
+        47: getfield      #76                 // Field oresDirty:Z
+        50: ifeq          92
+        53: aload         4
+        55: getfield      #140                // Field ores:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$OreIndex;
+        58: ifnull        73
+        61: aload         4
+        63: getfield      #140                // Field ores:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$OreIndex;
+        66: aload_0
+        67: invokevirtual #144                // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$OreIndex.unchanged:(Ljava/util/Map;)Z
+        70: ifne          86
+        73: aload         4
+        75: new           #145                // class slimeknights/tconstruct/smeltery/OredictMeltingIndex$OreIndex
+        78: dup
+        79: aload_0
+        80: invokespecial #149                // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$OreIndex."<init>":(Ljava/util/Map;)V
+        83: putfield      #140                // Field ores:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$OreIndex;
+        86: aload         4
+        88: iconst_0
+        89: putfield      #76                 // Field oresDirty:Z
+        92: aload         4
+        94: getfield      #140                // Field ores:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$OreIndex;
+        97: aload_3
+        98: invokevirtual #152                // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$OreIndex.candidates:(Ljava/util/List;)Ljava/util/Map;
+       101: areturn
+
+  private static java.lang.reflect.Field ingredientField(java.lang.Class<?>, java.lang.String...);
+    Code:
+         0: aload_1
+         1: astore_2
+         2: aload_2
+         3: arraylength
+         4: istore_3
+         5: iconst_0
+         6: istore        4
+         8: iload         4
+        10: iload_3
+        11: if_icmpge     45
+        14: aload_2
+        15: iload         4
+        17: aaload
+        18: astore        5
+        20: aload_0
+        21: aload         5
+        23: invokevirtual #155                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+        26: astore        6
+        28: aload         6
+        30: iconst_1
+        31: invokevirtual #161                // Method java/lang/reflect/Field.setAccessible:(Z)V
+        34: aload         6
+        36: areturn
+        37: astore        6
+        39: iinc          4, 1
+        42: goto          8
+        45: aconst_null
+        46: areturn
+      Exception table:
+         from    to  target type
+            20    36    37   Class java/lang/ReflectiveOperationException
+            20    36    37   Class java/lang/RuntimeException
+
+  private static java.util.List<net.minecraft.item.ItemStack> ingredientInputs(net.minecraft.item.crafting.Ingredient);
+    Code:
+         0: aload_0
+         1: invokevirtual #126                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+         4: ldc           #132                // class net/minecraft/item/crafting/Ingredient
+         6: if_acmpne     15
+         9: getstatic     #167                // Field VANILLA_INGREDIENT_INPUTS:Ljava/lang/reflect/Field;
+        12: goto          18
+        15: getstatic     #170                // Field ORE_INGREDIENT_INPUTS:Ljava/lang/reflect/Field;
+        18: astore_1
+        19: aload_1
+        20: ifnonnull     25
+        23: aconst_null
+        24: areturn
+        25: aload_1
+        26: aload_0
+        27: invokevirtual #29                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        30: astore_2
+        31: aload_2
+        32: instanceof    #173                // class "[Lnet/minecraft/item/ItemStack;"
+        35: ifeq          46
+        38: aload_2
+        39: checkcast     #173                // class "[Lnet/minecraft/item/ItemStack;"
+        42: invokestatic  #175                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        45: areturn
+        46: aload_2
+        47: instanceof    #35                 // class java/util/List
+        50: ifeq          60
+        53: aload_2
+        54: checkcast     #35                 // class java/util/List
+        57: goto          61
+        60: aconst_null
+        61: areturn
+        62: astore_2
+        63: aconst_null
+        64: areturn
+      Exception table:
+         from    to  target type
+            25    45    62   Class java/lang/IllegalAccessException
+            25    45    62   Class java/lang/RuntimeException
+            46    61    62   Class java/lang/IllegalAccessException
+            46    61    62   Class java/lang/RuntimeException
+
+  public java.util.Optional<slimeknights.mantle.util.RecipeMatch$Match> matches(net.minecraft.util.NonNullList<net.minecraft.item.ItemStack>);
+    Code:
+         0: aload_1
+         1: invokevirtual #181                // Method net/minecraft/util/NonNullList.size:()I
+         4: iconst_1
+         5: if_icmpeq     14
+         8: aload_0
+         9: aload_1
+        10: invokespecial #187                // Method slimeknights/mantle/util/RecipeMatchRegistry.matches:(Lnet/minecraft/util/NonNullList;)Ljava/util/Optional;
+        13: areturn
+        14: aload_0
+        15: getfield      #79                 // Field ignored:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        18: ifnonnull     73
+        21: aload_0
+        22: new           #83                 // class slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex
+        25: dup
+        26: aconst_null
+        27: invokespecial #190                // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex."<init>":(Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$1;)V
+        30: putfield      #79                 // Field ignored:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        33: aload_0
+        34: getfield      #193                // Field items:Ljava/util/PriorityQueue;
+        37: invokevirtual #197                // Method java/util/PriorityQueue.iterator:()Ljava/util/Iterator;
+        40: astore_2
+        41: aload_2
+        42: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        47: ifeq          73
+        50: aload_2
+        51: invokeinterface #107,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        56: checkcast     #200                // class slimeknights/mantle/util/RecipeMatch
+        59: astore_3
+        60: aload_0
+        61: getfield      #79                 // Field ignored:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        64: aload_3
+        65: aload_3
+        66: iconst_1
+        67: invokevirtual #202                // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.add:(Ljava/lang/Object;Lslimeknights/mantle/util/RecipeMatch;Z)V
+        70: goto          41
+        73: aload_0
+        74: getfield      #79                 // Field ignored:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        77: aload_1
+        78: iconst_0
+        79: invokevirtual #206                // Method net/minecraft/util/NonNullList.get:(I)Ljava/lang/Object;
+        82: checkcast     #209                // class net/minecraft/item/ItemStack
+        85: invokevirtual #94                 // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.candidates:(Lnet/minecraft/item/ItemStack;)Ljava/util/List;
+        88: invokeinterface #98,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        93: astore_2
+        94: aload_2
+        95: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       100: ifeq          140
+       103: aload_2
+       104: invokeinterface #107,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       109: checkcast     #111                // class slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry
+       112: astore_3
+       113: aload_3
+       114: getfield      #113                // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry.value:Ljava/lang/Object;
+       117: checkcast     #200                // class slimeknights/mantle/util/RecipeMatch
+       120: aload_1
+       121: invokevirtual #211                // Method slimeknights/mantle/util/RecipeMatch.matches:(Lnet/minecraft/util/NonNullList;)Ljava/util/Optional;
+       124: astore        4
+       126: aload         4
+       128: invokevirtual #212                // Method java/util/Optional.isPresent:()Z
+       131: ifeq          137
+       134: aload         4
+       136: areturn
+       137: goto          94
+       140: invokestatic  #217                // Method java/util/Optional.empty:()Ljava/util/Optional;
+       143: areturn
+
+  private void refreshMelting();
+    Code:
+         0: invokestatic  #221                // Method slimeknights/tconstruct/library/TinkerRegistry.getAllMeltingRecipies:()Ljava/util/List;
+         3: astore_1
+         4: aload_0
+         5: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+         8: ifnull        39
+        11: aload_0
+        12: getfield      #11                 // Field meltingDirty:Z
+        15: ifne          39
+        18: aload_0
+        19: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        22: getfield      #227                // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.entries:Ljava/util/List;
+        25: invokeinterface #230,  1          // InterfaceMethod java/util/List.size:()I
+        30: aload_1
+        31: invokeinterface #230,  1          // InterfaceMethod java/util/List.size:()I
+        36: if_icmple     43
+        39: iconst_1
+        40: goto          44
+        43: iconst_0
+        44: istore_2
+        45: iload_2
+        46: ifne          119
+        49: iconst_0
+        50: istore_3
+        51: iload_3
+        52: aload_0
+        53: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        56: getfield      #227                // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.entries:Ljava/util/List;
+        59: invokeinterface #230,  1          // InterfaceMethod java/util/List.size:()I
+        64: if_icmpge     119
+        67: aload_0
+        68: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+        71: getfield      #227                // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.entries:Ljava/util/List;
+        74: iload_3
+        75: invokeinterface #231,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        80: checkcast     #111                // class slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry
+        83: astore        4
+        85: aload         4
+        87: getfield      #113                // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry.value:Ljava/lang/Object;
+        90: aload_1
+        91: iload_3
+        92: invokeinterface #231,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        97: if_acmpne     108
+       100: aload         4
+       102: invokevirtual #123                // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchEntry.unchanged:()Z
+       105: ifne          113
+       108: iconst_1
+       109: istore_2
+       110: goto          119
+       113: iinc          3, 1
+       116: goto          51
+       119: iload_2
+       120: ifeq          135
+       123: aload_0
+       124: new           #83                 // class slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex
+       127: dup
+       128: aconst_null
+       129: invokespecial #190                // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex."<init>":(Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$1;)V
+       132: putfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+       135: aload_0
+       136: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+       139: getfield      #227                // Field slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.entries:Ljava/util/List;
+       142: invokeinterface #230,  1          // InterfaceMethod java/util/List.size:()I
+       147: istore_3
+       148: iload_3
+       149: aload_1
+       150: invokeinterface #230,  1          // InterfaceMethod java/util/List.size:()I
+       155: if_icmpge     205
+       158: aload_1
+       159: iload_3
+       160: invokeinterface #231,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       165: checkcast     #117                // class slimeknights/tconstruct/library/smeltery/MeltingRecipe
+       168: astore        4
+       170: aload_0
+       171: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+       174: aload         4
+       176: aload         4
+       178: getfield      #232                // Field slimeknights/tconstruct/library/smeltery/MeltingRecipe.input:Lslimeknights/mantle/util/RecipeMatch;
+       181: aload         4
+       183: invokevirtual #126                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       186: ldc           #117                // class slimeknights/tconstruct/library/smeltery/MeltingRecipe
+       188: if_acmpne     195
+       191: iconst_1
+       192: goto          196
+       195: iconst_0
+       196: invokevirtual #202                // Method slimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex.add:(Ljava/lang/Object;Lslimeknights/mantle/util/RecipeMatch;Z)V
+       199: iinc          3, 1
+       202: goto          148
+       205: aload_0
+       206: iconst_0
+       207: putfield      #11                 // Field meltingDirty:Z
+       210: return
+
+  private static boolean known(slimeknights.mantle.util.RecipeMatch);
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: iconst_0
+         5: ireturn
+         6: aload_0
+         7: invokevirtual #126                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        10: astore_1
+        11: aload_1
+        12: ldc           #236                // class slimeknights/mantle/util/RecipeMatch$Item
+        14: if_acmpeq     29
+        17: aload_1
+        18: ldc           #238                // class slimeknights/mantle/util/RecipeMatch$Oredict
+        20: if_acmpeq     29
+        23: aload_1
+        24: ldc           #240                // class slimeknights/mantle/util/RecipeMatch$ItemCombination
+        26: if_acmpne     33
+        29: iconst_1
+        30: goto          34
+        33: iconst_0
+        34: ireturn
+
+  private static java.util.IdentityHashMap<net.minecraft.item.Item, java.lang.Boolean> inputItems(java.util.List<net.minecraft.item.ItemStack>);
+    Code:
+         0: aload_0
+         1: ifnull        13
+         4: aload_0
+         5: invokeinterface #87,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+        10: ifeq          15
+        13: aconst_null
+        14: areturn
+        15: new           #242                // class java/util/IdentityHashMap
+        18: dup
+        19: invokespecial #244                // Method java/util/IdentityHashMap."<init>":()V
+        22: astore_1
+        23: aload_0
+        24: invokeinterface #98,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        29: astore_2
+        30: aload_2
+        31: invokeinterface #102,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        36: ifeq          77
+        39: aload_2
+        40: invokeinterface #107,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        45: checkcast     #209                // class net/minecraft/item/ItemStack
+        48: astore_3
+        49: aload_3
+        50: ifnull        60
+        53: aload_3
+        54: invokevirtual #245                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+        57: ifeq          62
+        60: aconst_null
+        61: areturn
+        62: aload_1
+        63: aload_3
+        64: invokevirtual #248                // Method net/minecraft/item/ItemStack.func_77973_b:()Lnet/minecraft/item/Item;
+        67: getstatic     #252                // Field java/lang/Boolean.TRUE:Ljava/lang/Boolean;
+        70: invokevirtual #258                // Method java/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        73: pop
+        74: goto          30
+        77: aload_1
+        78: invokevirtual #262                // Method java/util/IdentityHashMap.isEmpty:()Z
+        81: ifeq          88
+        84: aconst_null
+        85: goto          89
+        88: aload_1
+        89: areturn
+
+  static slimeknights.tconstruct.smeltery.OredictMeltingIndex$MatchIndex access$100(slimeknights.tconstruct.smeltery.OredictMeltingIndex);
+    Code:
+         0: aload_0
+         1: getfield      #15                 // Field melting:Lslimeknights/tconstruct/smeltery/OredictMeltingIndex$MatchIndex;
+         4: areturn
+
+  static boolean access$200(slimeknights.tconstruct.smeltery.OredictMeltingIndex);
+    Code:
+         0: aload_0
+         1: getfield      #11                 // Field meltingDirty:Z
+         4: ireturn
+
+  static boolean access$202(slimeknights.tconstruct.smeltery.OredictMeltingIndex, boolean);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: dup_x1
+         3: putfield      #11                 // Field meltingDirty:Z
+         6: ireturn
+
+  static boolean access$300(slimeknights.mantle.util.RecipeMatch);
+    Code:
+         0: aload_0
+         1: invokestatic  #7                  // Method known:(Lslimeknights/mantle/util/RecipeMatch;)Z
+         4: ireturn
+
+  static java.util.IdentityHashMap access$400(java.util.List);
+    Code:
+         0: aload_0
+         1: invokestatic  #1                  // Method inputItems:(Ljava/util/List;)Ljava/util/IdentityHashMap;
+         4: areturn
+
+  static {};
+    Code:
+         0: ldc           #132                // class net/minecraft/item/crafting/Ingredient
+         2: iconst_3
+         3: anewarray     #263                // class java/lang/String
+         6: dup
+         7: iconst_0
+         8: ldc_w         #265                // String field_193371_b
+        11: aastore
+        12: dup
+        13: iconst_1
+        14: ldc_w         #267                // String matchingStacks
+        17: aastore
+        18: dup
+        19: iconst_2
+        20: ldc_w         #269                // String b
+        23: aastore
+        24: invokestatic  #271                // Method ingredientField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+        27: putstatic     #167                // Field VANILLA_INGREDIENT_INPUTS:Ljava/lang/reflect/Field;
+        30: ldc           #134                // class net/minecraftforge/oredict/OreIngredient
+        32: iconst_1
+        33: anewarray     #263                // class java/lang/String
+        36: dup
+        37: iconst_0
+        38: ldc_w         #275                // String ores
+        41: aastore
+        42: invokestatic  #271                // Method ingredientField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+        45: putstatic     #170                // Field ORE_INGREDIENT_INPUTS:Ljava/lang/reflect/Field;
+        48: ldc           #222                // class slimeknights/tconstruct/library/TinkerRegistry
+        50: iconst_1
+        51: anewarray     #263                // class java/lang/String
+        54: dup
+        55: iconst_0
+        56: ldc_w         #276                // String meltingRegistry
+        59: aastore
+        60: invokestatic  #271                // Method ingredientField:(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;
+        63: putstatic     #25                 // Field MELTING_REGISTRY:Ljava/lang/reflect/Field;
+        66: return
+}

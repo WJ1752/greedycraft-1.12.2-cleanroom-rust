@@ -1,0 +1,81 @@
+Compiled from "CorpseComplex.java"
+public class c4.corpsecomplex.CorpseComplex {
+  public static final java.lang.String MODID;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MODNAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String MODVER;
+    descriptor: Ljava/lang/String;
+
+  public static c4.corpsecomplex.proxy.CommonProxy proxy;
+    descriptor: Lc4/corpsecomplex/proxy/CommonProxy;
+
+  public static c4.corpsecomplex.CorpseComplex instance;
+    descriptor: Lc4/corpsecomplex/CorpseComplex;
+
+  public static org.apache.logging.log4j.Logger logger;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+
+  public static boolean isEnderIOLoaded;
+    descriptor: Z
+
+  public c4.corpsecomplex.CorpseComplex();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #53                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #63                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModLog:()Lorg/apache/logging/log4j/Logger;
+         4: putstatic     #65                 // Field logger:Lorg/apache/logging/log4j/Logger;
+         7: getstatic     #67                 // Field proxy:Lc4/corpsecomplex/proxy/CommonProxy;
+        10: aload_1
+        11: invokevirtual #71                 // Method c4/corpsecomplex/proxy/CommonProxy.preInit:(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+        14: return
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: getstatic     #67                 // Field proxy:Lc4/corpsecomplex/proxy/CommonProxy;
+         3: aload_1
+         4: invokevirtual #77                 // Method c4/corpsecomplex/proxy/CommonProxy.init:(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+         7: ldc           #79                 // String enderio
+         9: invokestatic  #85                 // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+        12: ifeq          19
+        15: iconst_1
+        16: putstatic     #87                 // Field isEnderIOLoaded:Z
+        19: return
+
+  public void onFingerPrintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: getstatic     #95                 // Field net/minecraftforge/fml/common/FMLLog.log:Lorg/apache/logging/log4j/Logger;
+         3: getstatic     #101                // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+         6: new           #103                // class java/lang/StringBuilder
+         9: dup
+        10: invokespecial #104                // Method java/lang/StringBuilder."<init>":()V
+        13: ldc           #106                // String Invalid fingerprint detected! The file
+        15: invokevirtual #110                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        18: aload_1
+        19: invokevirtual #116                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        22: invokevirtual #122                // Method java/io/File.getName:()Ljava/lang/String;
+        25: invokevirtual #110                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        28: ldc           #124                // String  may have been tampered with. This version will NOT be supported by the author!
+        30: invokevirtual #110                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: invokevirtual #127                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        36: invokeinterface #132,  3          // InterfaceMethod org/apache/logging/log4j/Logger.log:(Lorg/apache/logging/log4j/Level;Ljava/lang/String;)V
+        41: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: iconst_0
+         1: putstatic     #87                 // Field isEnderIOLoaded:Z
+         4: return
+}

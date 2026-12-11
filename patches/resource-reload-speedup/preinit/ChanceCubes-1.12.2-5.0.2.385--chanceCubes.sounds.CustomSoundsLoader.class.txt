@@ -1,0 +1,387 @@
+Compiled from "CustomSoundsLoader.java"
+public class chanceCubes.sounds.CustomSoundsLoader {
+  private java.io.File folder;
+
+  private java.io.File dir;
+
+  private java.io.File zip;
+
+  private java.lang.String name;
+
+  private java.lang.String mcmeta;
+
+  private java.util.List<chanceCubes.sounds.CustomSoundsLoader$CustomFile> customsSounds;
+
+  private static java.util.List<net.minecraft.client.resources.IResourcePack> defaultResourcePacks;
+
+  private static com.google.gson.Gson gson;
+
+  public chanceCubes.sounds.CustomSoundsLoader(java.io.File, java.io.File, java.lang.String);
+    Code:
+         0: aload_0
+         1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #31                 // class java/util/ArrayList
+         8: dup
+         9: invokespecial #32                 // Method java/util/ArrayList."<init>":()V
+        12: putfield      #34                 // Field customsSounds:Ljava/util/List;
+        15: aload_0
+        16: aload_1
+        17: putfield      #36                 // Field folder:Ljava/io/File;
+        20: aload_0
+        21: aload_2
+        22: putfield      #38                 // Field dir:Ljava/io/File;
+        25: aload_0
+        26: new           #40                 // class java/io/File
+        29: dup
+        30: new           #42                 // class java/lang/StringBuilder
+        33: dup
+        34: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+        37: aload_0
+        38: getfield      #38                 // Field dir:Ljava/io/File;
+        41: invokevirtual #47                 // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+        44: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        47: ldc           #53                 // String .zip
+        49: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        52: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        55: invokespecial #59                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+        58: putfield      #61                 // Field zip:Ljava/io/File;
+        61: aload_0
+        62: aload_3
+        63: putfield      #63                 // Field name:Ljava/lang/String;
+        66: aload_0
+        67: ldc           #65                 // String {\"pack\":{\"pack_format\":1,\"description\":\"%s\"}}
+        69: iconst_1
+        70: anewarray     #4                  // class java/lang/Object
+        73: dup
+        74: iconst_0
+        75: aload_0
+        76: getfield      #63                 // Field name:Ljava/lang/String;
+        79: aastore
+        80: invokestatic  #71                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        83: putfield      #73                 // Field mcmeta:Ljava/lang/String;
+        86: return
+
+  public void addCustomSounds();
+    Code:
+         0: new           #80                 // class com/google/gson/JsonObject
+         3: dup
+         4: invokespecial #81                 // Method com/google/gson/JsonObject."<init>":()V
+         7: astore_1
+         8: new           #40                 // class java/io/File
+        11: dup
+        12: new           #42                 // class java/lang/StringBuilder
+        15: dup
+        16: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+        19: aload_0
+        20: getfield      #36                 // Field folder:Ljava/io/File;
+        23: invokevirtual #47                 // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+        26: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        29: ldc           #83                 // String /Sounds
+        31: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        34: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        37: invokespecial #59                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+        40: ldc           #85                 // String .ogg
+        42: invokestatic  #91                 // Method org/apache/commons/io/filefilter/FileFilterUtils.suffixFileFilter:(Ljava/lang/String;)Lorg/apache/commons/io/filefilter/IOFileFilter;
+        45: invokevirtual #95                 // Method java/io/File.listFiles:(Ljava/io/FileFilter;)[Ljava/io/File;
+        48: astore_2
+        49: aload_2
+        50: arraylength
+        51: istore_3
+        52: iconst_0
+        53: istore        4
+        55: iload         4
+        57: iload_3
+        58: if_icmpge     196
+        61: aload_2
+        62: iload         4
+        64: aaload
+        65: astore        5
+        67: aload         5
+        69: invokevirtual #100                // Method java/io/File.getName:()Ljava/lang/String;
+        72: iconst_0
+        73: aload         5
+        75: invokevirtual #100                // Method java/io/File.getName:()Ljava/lang/String;
+        78: bipush        46
+        80: invokevirtual #104                // Method java/lang/String.indexOf:(I)I
+        83: invokevirtual #108                // Method java/lang/String.substring:(II)Ljava/lang/String;
+        86: astore        6
+        88: aload_0
+        89: getfield      #34                 // Field customsSounds:Ljava/util/List;
+        92: new           #9                  // class chanceCubes/sounds/CustomSoundsLoader$CustomFile
+        95: dup
+        96: ldc           #110                // String assets/minecraft/sounds
+        98: aload         5
+       100: aconst_null
+       101: invokespecial #113                // Method chanceCubes/sounds/CustomSoundsLoader$CustomFile."<init>":(Ljava/lang/String;Ljava/io/File;LchanceCubes/sounds/CustomSoundsLoader$1;)V
+       104: invokeinterface #119,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       109: pop
+       110: new           #80                 // class com/google/gson/JsonObject
+       113: dup
+       114: invokespecial #81                 // Method com/google/gson/JsonObject."<init>":()V
+       117: astore        7
+       119: aload         7
+       121: ldc           #121                // String category
+       123: ldc           #123                // String block
+       125: invokevirtual #127                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+       128: new           #129                // class com/google/gson/JsonArray
+       131: dup
+       132: invokespecial #130                // Method com/google/gson/JsonArray."<init>":()V
+       135: astore        8
+       137: new           #80                 // class com/google/gson/JsonObject
+       140: dup
+       141: invokespecial #81                 // Method com/google/gson/JsonObject."<init>":()V
+       144: astore        9
+       146: aload         9
+       148: ldc           #131                // String name
+       150: aload         6
+       152: invokevirtual #127                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+       155: aload         9
+       157: ldc           #133                // String stream
+       159: iconst_0
+       160: invokestatic  #139                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       163: invokevirtual #142                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+       166: aload         8
+       168: aload         9
+       170: invokevirtual #145                // Method com/google/gson/JsonArray.add:(Lcom/google/gson/JsonElement;)V
+       173: aload         7
+       175: ldc           #147                // String sounds
+       177: aload         8
+       179: invokevirtual #150                // Method com/google/gson/JsonObject.add:(Ljava/lang/String;Lcom/google/gson/JsonElement;)V
+       182: aload_1
+       183: aload         6
+       185: aload         7
+       187: invokevirtual #150                // Method com/google/gson/JsonObject.add:(Ljava/lang/String;Lcom/google/gson/JsonElement;)V
+       190: iinc          4, 1
+       193: goto          55
+       196: aload_0
+       197: getfield      #34                 // Field customsSounds:Ljava/util/List;
+       200: new           #9                  // class chanceCubes/sounds/CustomSoundsLoader$CustomFile
+       203: dup
+       204: ldc           #152                // String assets/minecraft
+       206: new           #42                 // class java/lang/StringBuilder
+       209: dup
+       210: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+       213: aload_0
+       214: getfield      #36                 // Field folder:Ljava/io/File;
+       217: invokevirtual #47                 // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       220: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       223: ldc           #154                // String /Sounds/sounds.json
+       225: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       228: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       231: getstatic     #156                // Field gson:Lcom/google/gson/Gson;
+       234: aload_1
+       235: invokevirtual #162                // Method com/google/gson/Gson.toJson:(Lcom/google/gson/JsonElement;)Ljava/lang/String;
+       238: invokestatic  #168                // Method chanceCubes/util/FileUtil.writeToFile:(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+       241: aconst_null
+       242: invokespecial #113                // Method chanceCubes/sounds/CustomSoundsLoader$CustomFile."<init>":(Ljava/lang/String;Ljava/io/File;LchanceCubes/sounds/CustomSoundsLoader$1;)V
+       245: invokeinterface #119,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       250: pop
+       251: return
+
+  public void assemble();
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field dir:Ljava/io/File;
+         4: invokestatic  #184                // Method chanceCubes/util/FileUtil.safeDeleteDirectory:(Ljava/io/File;)V
+         7: aload_0
+         8: getfield      #38                 // Field dir:Ljava/io/File;
+        11: invokevirtual #188                // Method java/io/File.mkdirs:()Z
+        14: pop
+        15: aload_0
+        16: getfield      #38                 // Field dir:Ljava/io/File;
+        19: invokevirtual #47                 // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+        22: astore_1
+        23: new           #40                 // class java/io/File
+        26: dup
+        27: new           #42                 // class java/lang/StringBuilder
+        30: dup
+        31: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+        34: aload_1
+        35: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: ldc           #190                // String /pack.mcmeta
+        40: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        43: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        46: invokespecial #59                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+        49: astore_2
+        50: aload_2
+        51: aload_0
+        52: getfield      #73                 // Field mcmeta:Ljava/lang/String;
+        55: invokestatic  #194                // Method chanceCubes/util/FileUtil.writeNewFile:(Ljava/io/File;Ljava/lang/String;)V
+        58: aload_0
+        59: getfield      #34                 // Field customsSounds:Ljava/util/List;
+        62: invokeinterface #198,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        67: astore_3
+        68: aload_3
+        69: invokeinterface #203,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        74: ifeq          208
+        77: aload_3
+        78: invokeinterface #207,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        83: checkcast     #9                  // class chanceCubes/sounds/CustomSoundsLoader$CustomFile
+        86: astore        4
+        88: new           #40                 // class java/io/File
+        91: dup
+        92: new           #42                 // class java/lang/StringBuilder
+        95: dup
+        96: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+        99: aload_1
+       100: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       103: aload         4
+       105: invokestatic  #211                // Method chanceCubes/sounds/CustomSoundsLoader$CustomFile.access$100:(LchanceCubes/sounds/CustomSoundsLoader$CustomFile;)Ljava/lang/String;
+       108: ifnull        137
+       111: new           #42                 // class java/lang/StringBuilder
+       114: dup
+       115: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+       118: ldc           #213                // String /
+       120: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       123: aload         4
+       125: invokestatic  #211                // Method chanceCubes/sounds/CustomSoundsLoader$CustomFile.access$100:(LchanceCubes/sounds/CustomSoundsLoader$CustomFile;)Ljava/lang/String;
+       128: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       131: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       134: goto          139
+       137: ldc           #215                // String
+       139: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       142: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       145: invokespecial #59                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+       148: astore        5
+       150: aload         5
+       152: invokevirtual #188                // Method java/io/File.mkdirs:()Z
+       155: pop
+       156: aload         4
+       158: invokestatic  #219                // Method chanceCubes/sounds/CustomSoundsLoader$CustomFile.access$200:(LchanceCubes/sounds/CustomSoundsLoader$CustomFile;)Ljava/io/File;
+       161: new           #40                 // class java/io/File
+       164: dup
+       165: new           #42                 // class java/lang/StringBuilder
+       168: dup
+       169: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+       172: aload         5
+       174: invokevirtual #47                 // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       177: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       180: ldc           #213                // String /
+       182: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       185: aload         4
+       187: invokestatic  #219                // Method chanceCubes/sounds/CustomSoundsLoader$CustomFile.access$200:(LchanceCubes/sounds/CustomSoundsLoader$CustomFile;)Ljava/io/File;
+       190: invokevirtual #100                // Method java/io/File.getName:()Ljava/lang/String;
+       193: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       196: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       199: invokespecial #59                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+       202: invokestatic  #225                // Method org/apache/commons/io/FileUtils.copyFile:(Ljava/io/File;Ljava/io/File;)V
+       205: goto          68
+       208: aload_0
+       209: getfield      #38                 // Field dir:Ljava/io/File;
+       212: aload_0
+       213: getfield      #61                 // Field zip:Ljava/io/File;
+       216: invokestatic  #228                // Method chanceCubes/util/FileUtil.zipFolderContents:(Ljava/io/File;Ljava/io/File;)V
+       219: aload_0
+       220: getfield      #38                 // Field dir:Ljava/io/File;
+       223: invokestatic  #184                // Method chanceCubes/util/FileUtil.safeDeleteDirectory:(Ljava/io/File;)V
+       226: goto          239
+       229: astore_3
+       230: new           #230                // class java/lang/RuntimeException
+       233: dup
+       234: aload_3
+       235: invokespecial #233                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+       238: athrow
+       239: invokestatic  #239                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+       242: invokevirtual #243                // Method net/minecraftforge/fml/common/FMLCommonHandler.getEffectiveSide:()Lnet/minecraftforge/fml/relauncher/Side;
+       245: invokevirtual #248                // Method net/minecraftforge/fml/relauncher/Side.isClient:()Z
+       248: ifeq          441
+       251: getstatic     #250                // Field defaultResourcePacks:Ljava/util/List;
+       254: ifnonnull     293
+       257: ldc           #252                // class net/minecraft/client/Minecraft
+       259: invokestatic  #256                // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+       262: iconst_3
+       263: anewarray     #67                 // class java/lang/String
+       266: dup
+       267: iconst_0
+       268: ldc_w         #257                // String defaultResourcePacks
+       271: aastore
+       272: dup
+       273: iconst_1
+       274: ldc_w         #259                // String field_110449_ao
+       277: aastore
+       278: dup
+       279: iconst_2
+       280: ldc_w         #261                // String ap
+       283: aastore
+       284: invokestatic  #267                // Method net/minecraftforge/fml/relauncher/ReflectionHelper.getPrivateValue:(Ljava/lang/Class;Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/Object;
+       287: checkcast     #115                // class java/util/List
+       290: putstatic     #250                // Field defaultResourcePacks:Ljava/util/List;
+       293: new           #40                 // class java/io/File
+       296: dup
+       297: new           #42                 // class java/lang/StringBuilder
+       300: dup
+       301: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+       304: aload_0
+       305: getfield      #38                 // Field dir:Ljava/io/File;
+       308: invokevirtual #270                // Method java/io/File.getParent:()Ljava/lang/String;
+       311: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       314: ldc_w         #272                // String /Resourcepack/
+       317: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       320: aload_0
+       321: getfield      #61                 // Field zip:Ljava/io/File;
+       324: invokevirtual #100                // Method java/io/File.getName:()Ljava/lang/String;
+       327: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       330: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       333: invokespecial #59                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+       336: astore_3
+       337: aload_3
+       338: invokestatic  #275                // Method chanceCubes/util/FileUtil.safeDelete:(Ljava/io/File;)V
+       341: aload_0
+       342: getfield      #61                 // Field zip:Ljava/io/File;
+       345: aload_3
+       346: invokestatic  #225                // Method org/apache/commons/io/FileUtils.copyFile:(Ljava/io/File;Ljava/io/File;)V
+       349: aload_0
+       350: getfield      #61                 // Field zip:Ljava/io/File;
+       353: invokestatic  #275                // Method chanceCubes/util/FileUtil.safeDelete:(Ljava/io/File;)V
+       356: new           #40                 // class java/io/File
+       359: dup
+       360: new           #42                 // class java/lang/StringBuilder
+       363: dup
+       364: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+       367: aload_3
+       368: invokevirtual #270                // Method java/io/File.getParent:()Ljava/lang/String;
+       371: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       374: ldc_w         #277                // String /readme.txt
+       377: invokevirtual #51                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       380: invokevirtual #56                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       383: invokespecial #59                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+       386: ldc_w         #279                // String This is the resource pack for loading in custom sounds to chance cubes. Feel free to ignore this file and folder.
+       389: invokestatic  #194                // Method chanceCubes/util/FileUtil.writeNewFile:(Ljava/io/File;Ljava/lang/String;)V
+       392: getstatic     #250                // Field defaultResourcePacks:Ljava/util/List;
+       395: new           #281                // class net/minecraft/client/resources/FileResourcePack
+       398: dup
+       399: aload_3
+       400: invokespecial #283                // Method net/minecraft/client/resources/FileResourcePack."<init>":(Ljava/io/File;)V
+       403: invokeinterface #119,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       408: pop
+       409: invokestatic  #288                // Method net/minecraftforge/fml/client/FMLClientHandler.instance:()Lnet/minecraftforge/fml/client/FMLClientHandler;
+       412: iconst_1
+       413: anewarray     #290                // class net/minecraftforge/client/resource/IResourceType
+       416: dup
+       417: iconst_0
+       418: getstatic     #296                // Field net/minecraftforge/client/resource/VanillaResourceType.SOUNDS:Lnet/minecraftforge/client/resource/VanillaResourceType;
+       421: aastore
+       422: invokevirtual #300                // Method net/minecraftforge/fml/client/FMLClientHandler.refreshResources:([Lnet/minecraftforge/client/resource/IResourceType;)V
+       425: goto          441
+       428: astore_3
+       429: getstatic     #306                // Field chanceCubes/CCubesCore.logger:Lorg/apache/logging/log4j/Logger;
+       432: ldc_w         #308                // String Failed to inject the resource pack for the custom sounds in the Chance Cubes rewards:
+       435: aload_3
+       436: invokeinterface #314,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       441: return
+      Exception table:
+         from    to  target type
+            50   226   229   Class java/io/IOException
+           251   425   428   Class java/lang/Exception
+
+  static {};
+    Code:
+         0: new           #325                // class com/google/gson/GsonBuilder
+         3: dup
+         4: invokespecial #326                // Method com/google/gson/GsonBuilder."<init>":()V
+         7: invokevirtual #330                // Method com/google/gson/GsonBuilder.setPrettyPrinting:()Lcom/google/gson/GsonBuilder;
+        10: invokevirtual #334                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+        13: putstatic     #156                // Field gson:Lcom/google/gson/Gson;
+        16: return
+}

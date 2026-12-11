@@ -1,0 +1,1106 @@
+Compiled from "ShapedOreRecipe.java"
+public class net.minecraftforge.oredict.ShapedOreRecipe extends net.minecraftforge.registries.IForgeRegistryEntry$Impl<akt> implements net.minecraftforge.common.crafting.IShapedRecipe {
+  public static final int MAX_CRAFT_GRID_WIDTH;
+
+  public static final int MAX_CRAFT_GRID_HEIGHT;
+
+  protected aip output;
+
+  protected fi<akq> input;
+
+  protected int width;
+
+  protected int height;
+
+  protected boolean mirrored;
+
+  protected nf group;
+
+  public net.minecraftforge.oredict.ShapedOreRecipe(nf, aow, java.lang.Object...);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #47                 // class aip
+         5: dup
+         6: aload_2
+         7: invokespecial #50                 // Method aip."<init>":(Laow;)V
+        10: aload_3
+        11: invokespecial #53                 // Method "<init>":(Lnf;Laip;[Ljava/lang/Object;)V
+        14: return
+
+  public net.minecraftforge.oredict.ShapedOreRecipe(nf, ain, java.lang.Object...);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #47                 // class aip
+         5: dup
+         6: aload_2
+         7: invokespecial #63                 // Method aip."<init>":(Lain;)V
+        10: aload_3
+        11: invokespecial #53                 // Method "<init>":(Lnf;Laip;[Ljava/lang/Object;)V
+        14: return
+
+  public net.minecraftforge.oredict.ShapedOreRecipe(nf, aip, java.lang.Object...);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: invokestatic  #68                 // Method net/minecraftforge/common/crafting/CraftingHelper.parseShaped:([Ljava/lang/Object;)Lnet/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer;
+         7: invokespecial #71                 // Method "<init>":(Lnf;Laip;Lnet/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer;)V
+        10: return
+
+  public net.minecraftforge.oredict.ShapedOreRecipe(nf, aip, net.minecraftforge.common.crafting.CraftingHelper$ShapedPrimer);
+    Code:
+         0: aload_0
+         1: invokespecial #74                 // Method net/minecraftforge/registries/IForgeRegistryEntry$Impl."<init>":()V
+         4: aload_0
+         5: getstatic     #77                 // Field aip.a:Laip;
+         8: putfield      #79                 // Field output:Laip;
+        11: aload_0
+        12: aconst_null
+        13: putfield      #81                 // Field input:Lfi;
+        16: aload_0
+        17: iconst_0
+        18: putfield      #83                 // Field width:I
+        21: aload_0
+        22: iconst_0
+        23: putfield      #85                 // Field height:I
+        26: aload_0
+        27: iconst_1
+        28: putfield      #87                 // Field mirrored:Z
+        31: aload_0
+        32: aload_1
+        33: putfield      #89                 // Field group:Lnf;
+        36: aload_0
+        37: aload_2
+        38: invokevirtual #93                 // Method aip.l:()Laip;
+        41: putfield      #79                 // Field output:Laip;
+        44: aload_0
+        45: aload_3
+        46: getfield      #94                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.width:I
+        49: putfield      #83                 // Field width:I
+        52: aload_0
+        53: aload_3
+        54: getfield      #95                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.height:I
+        57: putfield      #85                 // Field height:I
+        60: aload_0
+        61: aload_3
+        62: getfield      #96                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.input:Lfi;
+        65: putfield      #81                 // Field input:Lfi;
+        68: aload_0
+        69: aload_3
+        70: getfield      #97                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.mirrored:Z
+        73: putfield      #87                 // Field mirrored:Z
+        76: return
+
+  public aip a(afy);
+    Code:
+         0: aload_0
+         1: getfield      #79                 // Field output:Laip;
+         4: invokevirtual #93                 // Method aip.l:()Laip;
+         7: areturn
+
+  public aip b();
+    Code:
+         0: aload_0
+         1: getfield      #79                 // Field output:Laip;
+         4: areturn
+
+  public boolean a(afy, amu);
+    Code:
+         0: iconst_0
+         1: istore_3
+         2: iload_3
+         3: aload_1
+         4: invokevirtual #110                // Method afy.j:()I
+         7: aload_0
+         8: getfield      #83                 // Field width:I
+        11: isub
+        12: if_icmpgt     79
+        15: iconst_0
+        16: istore        4
+        18: iload         4
+        20: aload_1
+        21: invokevirtual #113                // Method afy.i:()I
+        24: aload_0
+        25: getfield      #85                 // Field height:I
+        28: isub
+        29: if_icmpgt     73
+        32: aload_0
+        33: aload_1
+        34: iload_3
+        35: iload         4
+        37: iconst_0
+        38: invokevirtual #117                // Method checkMatch:(Lafy;IIZ)Z
+        41: ifeq          46
+        44: iconst_1
+        45: ireturn
+        46: aload_0
+        47: getfield      #87                 // Field mirrored:Z
+        50: ifeq          67
+        53: aload_0
+        54: aload_1
+        55: iload_3
+        56: iload         4
+        58: iconst_1
+        59: invokevirtual #117                // Method checkMatch:(Lafy;IIZ)Z
+        62: ifeq          67
+        65: iconst_1
+        66: ireturn
+        67: iinc          4, 1
+        70: goto          18
+        73: iinc          3, 1
+        76: goto          2
+        79: iconst_0
+        80: ireturn
+
+  protected boolean checkMatch(afy, int, int, boolean);
+    Code:
+         0: iconst_0
+         1: istore        5
+         3: iload         5
+         5: aload_1
+         6: invokevirtual #110                // Method afy.j:()I
+         9: if_icmpge     158
+        12: iconst_0
+        13: istore        6
+        15: iload         6
+        17: aload_1
+        18: invokevirtual #113                // Method afy.i:()I
+        21: if_icmpge     152
+        24: iload         5
+        26: iload_2
+        27: isub
+        28: istore        7
+        30: iload         6
+        32: iload_3
+        33: isub
+        34: istore        8
+        36: getstatic     #127                // Field akq.a:Lakq;
+        39: astore        9
+        41: iload         7
+        43: iflt          128
+        46: iload         8
+        48: iflt          128
+        51: iload         7
+        53: aload_0
+        54: getfield      #83                 // Field width:I
+        57: if_icmpge     128
+        60: iload         8
+        62: aload_0
+        63: getfield      #85                 // Field height:I
+        66: if_icmpge     128
+        69: iload         4
+        71: ifeq          106
+        74: aload_0
+        75: getfield      #81                 // Field input:Lfi;
+        78: aload_0
+        79: getfield      #83                 // Field width:I
+        82: iload         7
+        84: isub
+        85: iconst_1
+        86: isub
+        87: iload         8
+        89: aload_0
+        90: getfield      #83                 // Field width:I
+        93: imul
+        94: iadd
+        95: invokevirtual #133                // Method fi.get:(I)Ljava/lang/Object;
+        98: checkcast     #124                // class akq
+       101: astore        9
+       103: goto          128
+       106: aload_0
+       107: getfield      #81                 // Field input:Lfi;
+       110: iload         7
+       112: iload         8
+       114: aload_0
+       115: getfield      #83                 // Field width:I
+       118: imul
+       119: iadd
+       120: invokevirtual #133                // Method fi.get:(I)Ljava/lang/Object;
+       123: checkcast     #124                // class akq
+       126: astore        9
+       128: aload         9
+       130: aload_1
+       131: iload         5
+       133: iload         6
+       135: invokevirtual #137                // Method afy.c:(II)Laip;
+       138: invokevirtual #140                // Method akq.a:(Laip;)Z
+       141: ifne          146
+       144: iconst_0
+       145: ireturn
+       146: iinc          6, 1
+       149: goto          15
+       152: iinc          5, 1
+       155: goto          3
+       158: iconst_1
+       159: ireturn
+
+  public net.minecraftforge.oredict.ShapedOreRecipe setMirrored(boolean);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: putfield      #87                 // Field mirrored:Z
+         5: aload_0
+         6: areturn
+
+  public fi<akq> d();
+    Code:
+         0: aload_0
+         1: getfield      #81                 // Field input:Lfi;
+         4: areturn
+
+  public int getWidth();
+    Code:
+         0: aload_0
+         1: getfield      #83                 // Field width:I
+         4: ireturn
+
+  public int getRecipeWidth();
+    Code:
+         0: aload_0
+         1: invokevirtual #155                // Method getWidth:()I
+         4: ireturn
+
+  public int getHeight();
+    Code:
+         0: aload_0
+         1: getfield      #85                 // Field height:I
+         4: ireturn
+
+  public int getRecipeHeight();
+    Code:
+         0: aload_0
+         1: invokevirtual #159                // Method getHeight:()I
+         4: ireturn
+
+  public java.lang.String e();
+    Code:
+         0: aload_0
+         1: getfield      #89                 // Field group:Lnf;
+         4: ifnonnull     12
+         7: ldc           #163                // String
+         9: goto          19
+        12: aload_0
+        13: getfield      #89                 // Field group:Lnf;
+        16: invokevirtual #168                // Method nf.toString:()Ljava/lang/String;
+        19: areturn
+
+  public boolean a(int, int);
+    Code:
+         0: iload_1
+         1: aload_0
+         2: getfield      #83                 // Field width:I
+         5: if_icmplt     20
+         8: iload_2
+         9: aload_0
+        10: getfield      #85                 // Field height:I
+        13: if_icmplt     20
+        16: iconst_1
+        17: goto          21
+        20: iconst_0
+        21: ireturn
+
+  public static net.minecraftforge.oredict.ShapedOreRecipe factory(net.minecraftforge.common.crafting.JsonContext, com.google.gson.JsonObject);
+    Code:
+         0: aload_1
+         1: ldc           #176                // String group
+         3: ldc           #163                // String
+         5: invokestatic  #181                // Method rc.a:(Lcom/google/gson/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         8: astore_2
+         9: invokestatic  #187                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+        12: astore_3
+        13: aload_1
+        14: ldc           #189                // String key
+        16: invokestatic  #193                // Method rc.t:(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonObject;
+        19: invokevirtual #199                // Method com/google/gson/JsonObject.entrySet:()Ljava/util/Set;
+        22: invokeinterface #205,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        27: astore        4
+        29: aload         4
+        31: invokeinterface #211,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        36: ifeq          158
+        39: aload         4
+        41: invokeinterface #215,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        46: checkcast     #18                 // class java/util/Map$Entry
+        49: astore        5
+        51: aload         5
+        53: invokeinterface #218,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        58: checkcast     #170                // class java/lang/String
+        61: invokevirtual #221                // Method java/lang/String.length:()I
+        64: iconst_1
+        65: if_icmpeq     91
+        68: new           #223                // class com/google/gson/JsonSyntaxException
+        71: dup
+        72: aload         5
+        74: invokeinterface #218,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        79: checkcast     #170                // class java/lang/String
+        82: invokedynamic #235,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        87: invokespecial #238                // Method com/google/gson/JsonSyntaxException."<init>":(Ljava/lang/String;)V
+        90: athrow
+        91: ldc           #240                // String
+        93: aload         5
+        95: invokeinterface #218,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       100: invokevirtual #244                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       103: ifeq          116
+       106: new           #223                // class com/google/gson/JsonSyntaxException
+       109: dup
+       110: ldc           #246                // String Invalid key entry: \' \' is a reserved symbol.
+       112: invokespecial #238                // Method com/google/gson/JsonSyntaxException."<init>":(Ljava/lang/String;)V
+       115: athrow
+       116: aload_3
+       117: aload         5
+       119: invokeinterface #218,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       124: checkcast     #170                // class java/lang/String
+       127: invokevirtual #250                // Method java/lang/String.toCharArray:()[C
+       130: iconst_0
+       131: caload
+       132: invokestatic  #256                // Method java/lang/Character.valueOf:(C)Ljava/lang/Character;
+       135: aload         5
+       137: invokeinterface #259,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       142: checkcast     #261                // class com/google/gson/JsonElement
+       145: aload_0
+       146: invokestatic  #265                // Method net/minecraftforge/common/crafting/CraftingHelper.getIngredient:(Lcom/google/gson/JsonElement;Lnet/minecraftforge/common/crafting/JsonContext;)Lakq;
+       149: invokeinterface #269,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       154: pop
+       155: goto          29
+       158: aload_3
+       159: bipush        32
+       161: invokestatic  #256                // Method java/lang/Character.valueOf:(C)Ljava/lang/Character;
+       164: getstatic     #127                // Field akq.a:Lakq;
+       167: invokeinterface #269,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       172: pop
+       173: aload_1
+       174: ldc_w         #271                // String pattern
+       177: invokestatic  #275                // Method rc.u:(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonArray;
+       180: astore        4
+       182: aload         4
+       184: invokevirtual #280                // Method com/google/gson/JsonArray.size:()I
+       187: ifne          201
+       190: new           #223                // class com/google/gson/JsonSyntaxException
+       193: dup
+       194: ldc_w         #282                // String Invalid pattern: empty pattern not allowed
+       197: invokespecial #238                // Method com/google/gson/JsonSyntaxException."<init>":(Ljava/lang/String;)V
+       200: athrow
+       201: aload         4
+       203: invokevirtual #280                // Method com/google/gson/JsonArray.size:()I
+       206: anewarray     #170                // class java/lang/String
+       209: astore        5
+       211: iconst_0
+       212: istore        6
+       214: iload         6
+       216: aload         5
+       218: arraylength
+       219: if_icmpge     285
+       222: aload         4
+       224: iload         6
+       226: invokevirtual #287                // Method com/google/gson/JsonArray.get:(I)Lcom/google/gson/JsonElement;
+       229: iload         6
+       231: invokedynamic #292,  0            // InvokeDynamic #1:makeConcatWithConstants:(I)Ljava/lang/String;
+       236: invokestatic  #295                // Method rc.a:(Lcom/google/gson/JsonElement;Ljava/lang/String;)Ljava/lang/String;
+       239: astore        7
+       241: iload         6
+       243: ifle          272
+       246: aload         5
+       248: iconst_0
+       249: aaload
+       250: invokevirtual #221                // Method java/lang/String.length:()I
+       253: aload         7
+       255: invokevirtual #221                // Method java/lang/String.length:()I
+       258: if_icmpeq     272
+       261: new           #223                // class com/google/gson/JsonSyntaxException
+       264: dup
+       265: ldc_w         #297                // String Invalid pattern: each row must  be the same width
+       268: invokespecial #238                // Method com/google/gson/JsonSyntaxException."<init>":(Ljava/lang/String;)V
+       271: athrow
+       272: aload         5
+       274: iload         6
+       276: aload         7
+       278: aastore
+       279: iinc          6, 1
+       282: goto          214
+       285: new           #10                 // class net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer
+       288: dup
+       289: invokespecial #298                // Method net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer."<init>":()V
+       292: astore        6
+       294: aload         6
+       296: aload         5
+       298: iconst_0
+       299: aaload
+       300: invokevirtual #221                // Method java/lang/String.length:()I
+       303: putfield      #94                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.width:I
+       306: aload         6
+       308: aload         5
+       310: arraylength
+       311: putfield      #95                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.height:I
+       314: aload         6
+       316: aload_1
+       317: ldc_w         #299                // String mirrored
+       320: iconst_1
+       321: invokestatic  #302                // Method rc.a:(Lcom/google/gson/JsonObject;Ljava/lang/String;Z)Z
+       324: putfield      #97                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.mirrored:Z
+       327: aload         6
+       329: aload         6
+       331: getfield      #94                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.width:I
+       334: aload         6
+       336: getfield      #95                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.height:I
+       339: imul
+       340: getstatic     #127                // Field akq.a:Lakq;
+       343: invokestatic  #305                // Method fi.a:(ILjava/lang/Object;)Lfi;
+       346: putfield      #96                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.input:Lfi;
+       349: aload_3
+       350: invokeinterface #308,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+       355: invokestatic  #314                // Method com/google/common/collect/Sets.newHashSet:(Ljava/lang/Iterable;)Ljava/util/HashSet;
+       358: astore        7
+       360: aload         7
+       362: bipush        32
+       364: invokestatic  #256                // Method java/lang/Character.valueOf:(C)Ljava/lang/Character;
+       367: invokeinterface #317,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+       372: pop
+       373: iconst_0
+       374: istore        8
+       376: aload         5
+       378: astore        9
+       380: aload         9
+       382: arraylength
+       383: istore        10
+       385: iconst_0
+       386: istore        11
+       388: iload         11
+       390: iload         10
+       392: if_icmpge     508
+       395: aload         9
+       397: iload         11
+       399: aaload
+       400: astore        12
+       402: aload         12
+       404: invokevirtual #250                // Method java/lang/String.toCharArray:()[C
+       407: astore        13
+       409: aload         13
+       411: arraylength
+       412: istore        14
+       414: iconst_0
+       415: istore        15
+       417: iload         15
+       419: iload         14
+       421: if_icmpge     502
+       424: aload         13
+       426: iload         15
+       428: caload
+       429: istore        16
+       431: aload_3
+       432: iload         16
+       434: invokestatic  #256                // Method java/lang/Character.valueOf:(C)Ljava/lang/Character;
+       437: invokeinterface #324,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       442: checkcast     #124                // class akq
+       445: astore        17
+       447: aload         17
+       449: ifnonnull     467
+       452: new           #223                // class com/google/gson/JsonSyntaxException
+       455: dup
+       456: iload         16
+       458: invokedynamic #329,  0            // InvokeDynamic #2:makeConcatWithConstants:(C)Ljava/lang/String;
+       463: invokespecial #238                // Method com/google/gson/JsonSyntaxException."<init>":(Ljava/lang/String;)V
+       466: athrow
+       467: aload         6
+       469: getfield      #96                 // Field net/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer.input:Lfi;
+       472: iload         8
+       474: iinc          8, 1
+       477: aload         17
+       479: invokevirtual #333                // Method fi.set:(ILjava/lang/Object;)Ljava/lang/Object;
+       482: pop
+       483: aload         7
+       485: iload         16
+       487: invokestatic  #256                // Method java/lang/Character.valueOf:(C)Ljava/lang/Character;
+       490: invokeinterface #317,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+       495: pop
+       496: iinc          15, 1
+       499: goto          417
+       502: iinc          11, 1
+       505: goto          388
+       508: aload         7
+       510: invokeinterface #336,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+       515: ifne          536
+       518: new           #223                // class com/google/gson/JsonSyntaxException
+       521: dup
+       522: aload         7
+       524: invokestatic  #339                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       527: invokedynamic #342,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       532: invokespecial #238                // Method com/google/gson/JsonSyntaxException."<init>":(Ljava/lang/String;)V
+       535: athrow
+       536: aload_1
+       537: ldc_w         #343                // String result
+       540: invokestatic  #193                // Method rc.t:(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonObject;
+       543: aload_0
+       544: invokestatic  #347                // Method net/minecraftforge/common/crafting/CraftingHelper.getItemStack:(Lcom/google/gson/JsonObject;Lnet/minecraftforge/common/crafting/JsonContext;)Laip;
+       547: astore        9
+       549: new           #2                  // class net/minecraftforge/oredict/ShapedOreRecipe
+       552: dup
+       553: aload_2
+       554: invokevirtual #348                // Method java/lang/String.isEmpty:()Z
+       557: ifeq          564
+       560: aconst_null
+       561: goto          572
+       564: new           #165                // class nf
+       567: dup
+       568: aload_2
+       569: invokespecial #349                // Method nf."<init>":(Ljava/lang/String;)V
+       572: aload         9
+       574: aload         6
+       576: invokespecial #71                 // Method "<init>":(Lnf;Laip;Lnet/minecraftforge/common/crafting/CraftingHelper$ShapedPrimer;)V
+       579: areturn
+}
+Compiled from "ShapelessOreRecipe.java"
+public class net.minecraftforge.oredict.ShapelessOreRecipe extends net.minecraftforge.registries.IForgeRegistryEntry$Impl<akt> implements akt {
+  protected aip output;
+
+  protected fi<akq> input;
+
+  protected nf group;
+
+  protected boolean isSimple;
+
+  public net.minecraftforge.oredict.ShapelessOreRecipe(nf, aow, java.lang.Object...);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #30                 // class aip
+         5: dup
+         6: aload_2
+         7: invokespecial #33                 // Method aip."<init>":(Laow;)V
+        10: aload_3
+        11: invokespecial #36                 // Method "<init>":(Lnf;Laip;[Ljava/lang/Object;)V
+        14: return
+
+  public net.minecraftforge.oredict.ShapelessOreRecipe(nf, ain, java.lang.Object...);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #30                 // class aip
+         5: dup
+         6: aload_2
+         7: invokespecial #46                 // Method aip."<init>":(Lain;)V
+        10: aload_3
+        11: invokespecial #36                 // Method "<init>":(Lnf;Laip;[Ljava/lang/Object;)V
+        14: return
+
+  public net.minecraftforge.oredict.ShapelessOreRecipe(nf, fi<akq>, aip);
+    Code:
+         0: aload_0
+         1: invokespecial #52                 // Method net/minecraftforge/registries/IForgeRegistryEntry$Impl."<init>":()V
+         4: aload_0
+         5: getstatic     #55                 // Field aip.a:Laip;
+         8: putfield      #57                 // Field output:Laip;
+        11: aload_0
+        12: invokestatic  #62                 // Method fi.a:()Lfi;
+        15: putfield      #64                 // Field input:Lfi;
+        18: aload_0
+        19: iconst_1
+        20: putfield      #66                 // Field isSimple:Z
+        23: aload_0
+        24: aload_1
+        25: putfield      #68                 // Field group:Lnf;
+        28: aload_0
+        29: aload_3
+        30: invokevirtual #72                 // Method aip.l:()Laip;
+        33: putfield      #57                 // Field output:Laip;
+        36: aload_0
+        37: aload_2
+        38: putfield      #64                 // Field input:Lfi;
+        41: aload_2
+        42: invokevirtual #76                 // Method fi.iterator:()Ljava/util/Iterator;
+        45: astore        4
+        47: aload         4
+        49: invokeinterface #84,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        54: ifeq          86
+        57: aload         4
+        59: invokeinterface #88,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        64: checkcast     #90                 // class akq
+        67: astore        5
+        69: aload_0
+        70: dup
+        71: getfield      #66                 // Field isSimple:Z
+        74: aload         5
+        76: invokevirtual #92                 // Method akq.isSimple:()Z
+        79: iand
+        80: putfield      #66                 // Field isSimple:Z
+        83: goto          47
+        86: return
+
+  public net.minecraftforge.oredict.ShapelessOreRecipe(nf, aip, java.lang.Object...);
+    Code:
+         0: aload_0
+         1: invokespecial #52                 // Method net/minecraftforge/registries/IForgeRegistryEntry$Impl."<init>":()V
+         4: aload_0
+         5: getstatic     #55                 // Field aip.a:Laip;
+         8: putfield      #57                 // Field output:Laip;
+        11: aload_0
+        12: invokestatic  #62                 // Method fi.a:()Lfi;
+        15: putfield      #64                 // Field input:Lfi;
+        18: aload_0
+        19: iconst_1
+        20: putfield      #66                 // Field isSimple:Z
+        23: aload_0
+        24: aload_1
+        25: putfield      #68                 // Field group:Lnf;
+        28: aload_0
+        29: aload_2
+        30: invokevirtual #72                 // Method aip.l:()Laip;
+        33: putfield      #57                 // Field output:Laip;
+        36: aload_3
+        37: astore        4
+        39: aload         4
+        41: arraylength
+        42: istore        5
+        44: iconst_0
+        45: istore        6
+        47: iload         6
+        49: iload         5
+        51: if_icmpge     181
+        54: aload         4
+        56: iload         6
+        58: aaload
+        59: astore        7
+        61: aload         7
+        63: invokestatic  #101                // Method net/minecraftforge/common/crafting/CraftingHelper.getIngredient:(Ljava/lang/Object;)Lakq;
+        66: astore        8
+        68: aload         8
+        70: ifnull        100
+        73: aload_0
+        74: getfield      #64                 // Field input:Lfi;
+        77: aload         8
+        79: invokevirtual #105                // Method fi.add:(Ljava/lang/Object;)Z
+        82: pop
+        83: aload_0
+        84: dup
+        85: getfield      #66                 // Field isSimple:Z
+        88: aload         8
+        90: invokevirtual #92                 // Method akq.isSimple:()Z
+        93: iand
+        94: putfield      #66                 // Field isSimple:Z
+        97: goto          175
+       100: ldc           #109                // String Invalid shapeless ore recipe:
+       102: astore        9
+       104: aload_3
+       105: astore        10
+       107: aload         10
+       109: arraylength
+       110: istore        11
+       112: iconst_0
+       113: istore        12
+       115: iload         12
+       117: iload         11
+       119: if_icmpge     149
+       122: aload         10
+       124: iload         12
+       126: aaload
+       127: astore        13
+       129: aload         9
+       131: aload         13
+       133: invokestatic  #115                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       136: invokedynamic #127,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       141: astore        9
+       143: iinc          12, 1
+       146: goto          115
+       149: aload         9
+       151: aload_0
+       152: getfield      #57                 // Field output:Laip;
+       155: invokestatic  #115                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       158: invokedynamic #130,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       163: astore        9
+       165: new           #132                // class java/lang/RuntimeException
+       168: dup
+       169: aload         9
+       171: invokespecial #135                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+       174: athrow
+       175: iinc          6, 1
+       178: goto          47
+       181: return
+
+  public aip b();
+    Code:
+         0: aload_0
+         1: getfield      #57                 // Field output:Laip;
+         4: areturn
+
+  public aip a(afy);
+    Code:
+         0: aload_0
+         1: getfield      #57                 // Field output:Laip;
+         4: invokevirtual #72                 // Method aip.l:()Laip;
+         7: areturn
+
+  public boolean a(afy, amu);
+    Code:
+         0: iconst_0
+         1: istore_3
+         2: new           #148                // class aef
+         5: dup
+         6: invokespecial #149                // Method aef."<init>":()V
+         9: astore        4
+        11: invokestatic  #155                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+        14: astore        5
+        16: iconst_0
+        17: istore        6
+        19: iload         6
+        21: aload_1
+        22: invokevirtual #165                // Method afy.w_:()I
+        25: if_icmpge     81
+        28: aload_1
+        29: iload         6
+        31: invokevirtual #168                // Method afy.a:(I)Laip;
+        34: astore        7
+        36: aload         7
+        38: invokevirtual #170                // Method aip.b:()Z
+        41: ifne          75
+        44: iinc          3, 1
+        47: aload_0
+        48: getfield      #66                 // Field isSimple:Z
+        51: ifeq          65
+        54: aload         4
+        56: aload         7
+        58: iconst_1
+        59: invokevirtual #174                // Method aef.accountStack:(Laip;I)V
+        62: goto          75
+        65: aload         5
+        67: aload         7
+        69: invokeinterface #175,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        74: pop
+        75: iinc          6, 1
+        78: goto          19
+        81: iload_3
+        82: aload_0
+        83: getfield      #64                 // Field input:Lfi;
+        86: invokevirtual #178                // Method fi.size:()I
+        89: if_icmpeq     94
+        92: iconst_0
+        93: ireturn
+        94: aload_0
+        95: getfield      #66                 // Field isSimple:Z
+        98: ifeq          109
+       101: aload         4
+       103: aload_0
+       104: aconst_null
+       105: invokevirtual #181                // Method aef.a:(Lakt;Lit/unimi/dsi/fastutil/ints/IntList;)Z
+       108: ireturn
+       109: aload         5
+       111: aload_0
+       112: getfield      #64                 // Field input:Lfi;
+       115: invokestatic  #187                // Method net/minecraftforge/common/util/RecipeMatcher.findMatches:(Ljava/util/List;Ljava/util/List;)[I
+       118: ifnull        125
+       121: iconst_1
+       122: goto          126
+       125: iconst_0
+       126: ireturn
+
+  public fi<akq> d();
+    Code:
+         0: aload_0
+         1: getfield      #64                 // Field input:Lfi;
+         4: areturn
+
+  public java.lang.String e();
+    Code:
+         0: aload_0
+         1: getfield      #68                 // Field group:Lnf;
+         4: ifnonnull     12
+         7: ldc           #204                // String
+         9: goto          19
+        12: aload_0
+        13: getfield      #68                 // Field group:Lnf;
+        16: invokevirtual #207                // Method nf.toString:()Ljava/lang/String;
+        19: areturn
+
+  public boolean a(int, int);
+    Code:
+         0: iload_1
+         1: iload_2
+         2: imul
+         3: aload_0
+         4: getfield      #64                 // Field input:Lfi;
+         7: invokevirtual #178                // Method fi.size:()I
+        10: if_icmplt     17
+        13: iconst_1
+        14: goto          18
+        17: iconst_0
+        18: ireturn
+
+  public static net.minecraftforge.oredict.ShapelessOreRecipe factory(net.minecraftforge.common.crafting.JsonContext, com.google.gson.JsonObject);
+    Code:
+         0: aload_1
+         1: ldc           #213                // String group
+         3: ldc           #204                // String
+         5: invokestatic  #218                // Method rc.a:(Lcom/google/gson/JsonObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         8: astore_2
+         9: invokestatic  #62                 // Method fi.a:()Lfi;
+        12: astore_3
+        13: aload_1
+        14: ldc           #220                // String ingredients
+        16: invokestatic  #224                // Method rc.u:(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonArray;
+        19: invokevirtual #227                // Method com/google/gson/JsonArray.iterator:()Ljava/util/Iterator;
+        22: astore        4
+        24: aload         4
+        26: invokeinterface #84,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        31: ifeq          60
+        34: aload         4
+        36: invokeinterface #88,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        41: checkcast     #229                // class com/google/gson/JsonElement
+        44: astore        5
+        46: aload_3
+        47: aload         5
+        49: aload_0
+        50: invokestatic  #232                // Method net/minecraftforge/common/crafting/CraftingHelper.getIngredient:(Lcom/google/gson/JsonElement;Lnet/minecraftforge/common/crafting/JsonContext;)Lakq;
+        53: invokevirtual #105                // Method fi.add:(Ljava/lang/Object;)Z
+        56: pop
+        57: goto          24
+        60: aload_3
+        61: invokevirtual #235                // Method fi.isEmpty:()Z
+        64: ifeq          77
+        67: new           #237                // class com/google/gson/JsonParseException
+        70: dup
+        71: ldc           #239                // String No ingredients for shapeless recipe
+        73: invokespecial #240                // Method com/google/gson/JsonParseException."<init>":(Ljava/lang/String;)V
+        76: athrow
+        77: aload_1
+        78: ldc           #241                // String result
+        80: invokestatic  #245                // Method rc.t:(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonObject;
+        83: aload_0
+        84: invokestatic  #249                // Method net/minecraftforge/common/crafting/CraftingHelper.getItemStack:(Lcom/google/gson/JsonObject;Lnet/minecraftforge/common/crafting/JsonContext;)Laip;
+        87: astore        4
+        89: new           #2                  // class net/minecraftforge/oredict/ShapelessOreRecipe
+        92: dup
+        93: aload_2
+        94: invokevirtual #250                // Method java/lang/String.isEmpty:()Z
+        97: ifeq          104
+       100: aconst_null
+       101: goto          112
+       104: new           #78                 // class nf
+       107: dup
+       108: aload_2
+       109: invokespecial #255                // Method nf."<init>":(Ljava/lang/String;)V
+       112: aload_3
+       113: aload         4
+       115: invokespecial #257                // Method "<init>":(Lnf;Lfi;Laip;)V
+       118: areturn
+}
+Compiled from "OreIngredient.java"
+public class net.minecraftforge.oredict.OreIngredient extends akq {
+  private fi<aip> ores;
+
+  private it.unimi.dsi.fastutil.ints.IntList itemIds;
+
+  private aip[] array;
+
+  private int lastSizeA;
+
+  private int lastSizeL;
+
+  public net.minecraftforge.oredict.OreIngredient(java.lang.String);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokespecial #20                 // Method akq."<init>":(I)V
+         5: aload_0
+         6: aconst_null
+         7: putfield      #22                 // Field itemIds:Lit/unimi/dsi/fastutil/ints/IntList;
+        10: aload_0
+        11: aconst_null
+        12: putfield      #24                 // Field array:[Laip;
+        15: aload_0
+        16: iconst_m1
+        17: putfield      #26                 // Field lastSizeA:I
+        20: aload_0
+        21: iconst_m1
+        22: putfield      #28                 // Field lastSizeL:I
+        25: aload_0
+        26: aload_1
+        27: invokestatic  #34                 // Method net/minecraftforge/oredict/OreDictionary.getOres:(Ljava/lang/String;)Lfi;
+        30: putfield      #36                 // Field ores:Lfi;
+        33: return
+
+  public aip[] a();
+    Code:
+         0: aload_0
+         1: getfield      #24                 // Field array:[Laip;
+         4: ifnull        21
+         7: aload_0
+         8: getfield      #26                 // Field lastSizeA:I
+        11: aload_0
+        12: getfield      #36                 // Field ores:Lfi;
+        15: invokevirtual #49                 // Method fi.size:()I
+        18: if_icmpeq     114
+        21: invokestatic  #52                 // Method fi.a:()Lfi;
+        24: astore_1
+        25: aload_0
+        26: getfield      #36                 // Field ores:Lfi;
+        29: invokevirtual #56                 // Method fi.iterator:()Ljava/util/Iterator;
+        32: astore_2
+        33: aload_2
+        34: invokeinterface #62,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        39: ifeq          85
+        42: aload_2
+        43: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        48: checkcast     #68                 // class aip
+        51: astore_3
+        52: aload_3
+        53: invokevirtual #71                 // Method aip.j:()I
+        56: sipush        32767
+        59: if_icmpne     76
+        62: aload_3
+        63: invokevirtual #75                 // Method aip.c:()Lain;
+        66: getstatic     #81                 // Field ahp.g:Lahp;
+        69: aload_1
+        70: invokevirtual #86                 // Method ain.a:(Lahp;Lfi;)V
+        73: goto          82
+        76: aload_1
+        77: aload_3
+        78: invokevirtual #90                 // Method fi.add:(Ljava/lang/Object;)Z
+        81: pop
+        82: goto          33
+        85: aload_0
+        86: aload_1
+        87: aload_1
+        88: invokevirtual #49                 // Method fi.size:()I
+        91: anewarray     #68                 // class aip
+        94: invokevirtual #94                 // Method fi.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+        97: checkcast     #95                 // class "[Laip;"
+       100: putfield      #24                 // Field array:[Laip;
+       103: aload_0
+       104: aload_0
+       105: getfield      #36                 // Field ores:Lfi;
+       108: invokevirtual #49                 // Method fi.size:()I
+       111: putfield      #26                 // Field lastSizeA:I
+       114: aload_0
+       115: getfield      #24                 // Field array:[Laip;
+       118: areturn
+
+  public it.unimi.dsi.fastutil.ints.IntList b();
+    Code:
+         0: aload_0
+         1: getfield      #22                 // Field itemIds:Lit/unimi/dsi/fastutil/ints/IntList;
+         4: ifnull        21
+         7: aload_0
+         8: getfield      #28                 // Field lastSizeL:I
+        11: aload_0
+        12: getfield      #36                 // Field ores:Lfi;
+        15: invokevirtual #49                 // Method fi.size:()I
+        18: if_icmpeq     180
+        21: aload_0
+        22: new           #102                // class it/unimi/dsi/fastutil/ints/IntArrayList
+        25: dup
+        26: aload_0
+        27: getfield      #36                 // Field ores:Lfi;
+        30: invokevirtual #49                 // Method fi.size:()I
+        33: invokespecial #103                // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":(I)V
+        36: putfield      #22                 // Field itemIds:Lit/unimi/dsi/fastutil/ints/IntList;
+        39: aload_0
+        40: getfield      #36                 // Field ores:Lfi;
+        43: invokevirtual #56                 // Method fi.iterator:()Ljava/util/Iterator;
+        46: astore_1
+        47: aload_1
+        48: invokeinterface #62,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        53: ifeq          157
+        56: aload_1
+        57: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        62: checkcast     #68                 // class aip
+        65: astore_2
+        66: aload_2
+        67: invokevirtual #71                 // Method aip.j:()I
+        70: sipush        32767
+        73: if_icmpne     140
+        76: invokestatic  #52                 // Method fi.a:()Lfi;
+        79: astore_3
+        80: aload_2
+        81: invokevirtual #75                 // Method aip.c:()Lain;
+        84: getstatic     #81                 // Field ahp.g:Lahp;
+        87: aload_3
+        88: invokevirtual #86                 // Method ain.a:(Lahp;Lfi;)V
+        91: aload_3
+        92: invokevirtual #56                 // Method fi.iterator:()Ljava/util/Iterator;
+        95: astore        4
+        97: aload         4
+        99: invokeinterface #62,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       104: ifeq          137
+       107: aload         4
+       109: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       114: checkcast     #68                 // class aip
+       117: astore        5
+       119: aload_0
+       120: getfield      #22                 // Field itemIds:Lit/unimi/dsi/fastutil/ints/IntList;
+       123: aload         5
+       125: invokestatic  #108                // Method aef.b:(Laip;)I
+       128: invokeinterface #113,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+       133: pop
+       134: goto          97
+       137: goto          154
+       140: aload_0
+       141: getfield      #22                 // Field itemIds:Lit/unimi/dsi/fastutil/ints/IntList;
+       144: aload_2
+       145: invokestatic  #108                // Method aef.b:(Laip;)I
+       148: invokeinterface #113,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+       153: pop
+       154: goto          47
+       157: aload_0
+       158: getfield      #22                 // Field itemIds:Lit/unimi/dsi/fastutil/ints/IntList;
+       161: getstatic     #119                // Field it/unimi/dsi/fastutil/ints/IntComparators.NATURAL_COMPARATOR:Lit/unimi/dsi/fastutil/ints/IntComparator;
+       164: invokeinterface #123,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.sort:(Lit/unimi/dsi/fastutil/ints/IntComparator;)V
+       169: aload_0
+       170: aload_0
+       171: getfield      #36                 // Field ores:Lfi;
+       174: invokevirtual #49                 // Method fi.size:()I
+       177: putfield      #28                 // Field lastSizeL:I
+       180: aload_0
+       181: getfield      #22                 // Field itemIds:Lit/unimi/dsi/fastutil/ints/IntList;
+       184: areturn
+
+  public boolean a(aip);
+    Code:
+         0: aload_1
+         1: ifnonnull     6
+         4: iconst_0
+         5: ireturn
+         6: aload_0
+         7: getfield      #36                 // Field ores:Lfi;
+        10: invokevirtual #56                 // Method fi.iterator:()Ljava/util/Iterator;
+        13: astore_2
+        14: aload_2
+        15: invokeinterface #62,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        20: ifeq          47
+        23: aload_2
+        24: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        29: checkcast     #68                 // class aip
+        32: astore_3
+        33: aload_3
+        34: aload_1
+        35: iconst_0
+        36: invokestatic  #130                // Method net/minecraftforge/oredict/OreDictionary.itemMatches:(Laip;Laip;Z)Z
+        39: ifeq          44
+        42: iconst_1
+        43: ireturn
+        44: goto          14
+        47: iconst_0
+        48: ireturn
+
+  protected void invalidate();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #22                 // Field itemIds:Lit/unimi/dsi/fastutil/ints/IntList;
+         5: aload_0
+         6: aconst_null
+         7: putfield      #24                 // Field array:[Laip;
+        10: return
+
+  public boolean isSimple();
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public boolean apply(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #68                 // class aip
+         5: invokevirtual #138                // Method a:(Laip;)Z
+         8: ireturn
+}

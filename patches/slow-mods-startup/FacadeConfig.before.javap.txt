@@ -1,0 +1,256 @@
+Compiled from "FacadeConfig.java"
+public class appeng.core.FacadeConfig {
+  private static final java.lang.String CONFIG_VERSION;
+
+  private static final java.lang.String CONFIG_COMMON_KEY;
+
+  private static final java.lang.String CONFIG_COMMON_COMMENT;
+
+  private static final java.lang.String CONFIG_COMMON_ALLOW_TILEENTITIES_KEY;
+
+  private static final java.lang.String CONFIG_COMMON_ALLOW_TILEENTITIES_COMMENT;
+
+  private static final java.lang.String CONFIG_FACADES_KEY;
+
+  private static final java.lang.String CONFIG_FACADES_COMMENT;
+
+  private static appeng.core.FacadeConfig instance;
+
+  private final boolean allowTileEntityFacades;
+
+  private final it.unimi.dsi.fastutil.objects.Object2IntMap<net.minecraft.util.ResourceLocation> whiteList;
+
+  private appeng.core.FacadeConfig(boolean, it.unimi.dsi.fastutil.objects.Object2IntMap<net.minecraft.util.ResourceLocation>);
+    Code:
+       0: aload_0
+       1: invokespecial #48                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #50                 // Field allowTileEntityFacades:Z
+       9: aload_0
+      10: aload_2
+      11: putfield      #52                 // Field whiteList:Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+      14: return
+
+  public static void init(java.io.File);
+    Code:
+       0: new           #57                 // class net/minecraftforge/common/config/Configuration
+       3: dup
+       4: aload_0
+       5: ldc           #19                 // String 1
+       7: invokespecial #60                 // Method net/minecraftforge/common/config/Configuration."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      10: invokestatic  #64                 // Method migrate:(Lnet/minecraftforge/common/config/Configuration;)Lnet/minecraftforge/common/config/Configuration;
+      13: astore_1
+      14: aload_1
+      15: ldc           #22                 // String common
+      17: ldc           #28                 // String allowTileEntityFacades
+      19: iconst_0
+      20: ldc           #31                 // String Unsupported: Allows whitelisting TileEntity as facades. Could work, have render issues, or corrupt your world. USE AT YOUR OWN RISK.
+      22: invokevirtual #68                 // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+      25: iconst_1
+      26: invokevirtual #72                 // Method net/minecraftforge/common/config/Property.setRequiresMcRestart:(Z)Lnet/minecraftforge/common/config/Property;
+      29: iconst_0
+      30: invokevirtual #75                 // Method net/minecraftforge/common/config/Property.setShowInGui:(Z)Lnet/minecraftforge/common/config/Property;
+      33: invokevirtual #79                 // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+      36: istore_2
+      37: new           #81                 // class it/unimi/dsi/fastutil/objects/Object2IntArrayMap
+      40: dup
+      41: invokespecial #82                 // Method it/unimi/dsi/fastutil/objects/Object2IntArrayMap."<init>":()V
+      44: astore_3
+      45: aload_1
+      46: ldc           #34                 // String facades
+      48: invokevirtual #86                 // Method net/minecraftforge/common/config/Configuration.getCategory:(Ljava/lang/String;)Lnet/minecraftforge/common/config/ConfigCategory;
+      51: invokevirtual #92                 // Method net/minecraftforge/common/config/ConfigCategory.getChildren:()Ljava/util/Set;
+      54: astore        4
+      56: aload         4
+      58: invokeinterface #98,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      63: astore        5
+      65: aload         5
+      67: invokeinterface #107,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      72: ifeq          182
+      75: aload         5
+      77: invokeinterface #111,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      82: checkcast     #88                 // class net/minecraftforge/common/config/ConfigCategory
+      85: astore        6
+      87: aload         6
+      89: invokevirtual #115                // Method net/minecraftforge/common/config/ConfigCategory.getName:()Ljava/lang/String;
+      92: astore        7
+      94: aload         6
+      96: invokevirtual #119                // Method net/minecraftforge/common/config/ConfigCategory.getValues:()Ljava/util/Map;
+      99: astore        8
+     101: aload         8
+     103: invokeinterface #122,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     108: invokeinterface #98,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     113: astore        9
+     115: aload         9
+     117: invokeinterface #107,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     122: ifeq          179
+     125: aload         9
+     127: invokeinterface #111,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     132: checkcast     #7                  // class java/util/Map$Entry
+     135: astore        10
+     137: aload_3
+     138: new           #126                // class net/minecraft/util/ResourceLocation
+     141: dup
+     142: aload         7
+     144: aload         10
+     146: invokeinterface #129,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     151: checkcast     #124                // class java/lang/String
+     154: invokespecial #132                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+     157: aload         10
+     159: invokeinterface #135,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     164: checkcast     #14                 // class net/minecraftforge/common/config/Property
+     167: invokevirtual #139                // Method net/minecraftforge/common/config/Property.getInt:()I
+     170: invokeinterface #143,  3          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2IntMap.put:(Ljava/lang/Object;I)I
+     175: pop
+     176: goto          115
+     179: goto          65
+     182: aload_1
+     183: invokevirtual #146                // Method net/minecraftforge/common/config/Configuration.hasChanged:()Z
+     186: ifeq          193
+     189: aload_1
+     190: invokevirtual #149                // Method net/minecraftforge/common/config/Configuration.save:()V
+     193: new           #2                  // class appeng/core/FacadeConfig
+     196: dup
+     197: iload_2
+     198: aload_3
+     199: invokespecial #151                // Method "<init>":(ZLit/unimi/dsi/fastutil/objects/Object2IntMap;)V
+     202: putstatic     #153                // Field instance:Lappeng/core/FacadeConfig;
+     205: return
+
+  private static net.minecraftforge.common.config.Configuration migrate(net.minecraftforge.common.config.Configuration);
+    Code:
+       0: aload_0
+       1: invokevirtual #173                // Method net/minecraftforge/common/config/Configuration.getLoadedConfigVersion:()Ljava/lang/String;
+       4: ifnonnull     50
+       7: aload_0
+       8: invokevirtual #176                // Method net/minecraftforge/common/config/Configuration.getCategoryNames:()Ljava/util/Set;
+      11: invokeinterface #98,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      16: astore_1
+      17: aload_1
+      18: invokeinterface #107,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      23: ifeq          50
+      26: aload_1
+      27: invokeinterface #111,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      32: checkcast     #124                // class java/lang/String
+      35: astore_2
+      36: aload_0
+      37: aload_2
+      38: invokevirtual #86                 // Method net/minecraftforge/common/config/Configuration.getCategory:(Ljava/lang/String;)Lnet/minecraftforge/common/config/ConfigCategory;
+      41: astore_3
+      42: aload_0
+      43: aload_3
+      44: invokevirtual #180                // Method net/minecraftforge/common/config/Configuration.removeCategory:(Lnet/minecraftforge/common/config/ConfigCategory;)V
+      47: goto          17
+      50: aload_0
+      51: ldc           #22                 // String common
+      53: invokevirtual #184                // Method net/minecraftforge/common/config/Configuration.hasCategory:(Ljava/lang/String;)Z
+      56: ifne          70
+      59: aload_0
+      60: ldc           #22                 // String common
+      62: invokevirtual #86                 // Method net/minecraftforge/common/config/Configuration.getCategory:(Ljava/lang/String;)Lnet/minecraftforge/common/config/ConfigCategory;
+      65: ldc           #25                 // String Settings applied to all facades.\n\nBy default full blocks with no tile entity and a model do not need whitelisting.\nThis will only be read once during client startup.
+      67: invokevirtual #188                // Method net/minecraftforge/common/config/ConfigCategory.setComment:(Ljava/lang/String;)V
+      70: aload_0
+      71: ldc           #34                 // String facades
+      73: invokevirtual #184                // Method net/minecraftforge/common/config/Configuration.hasCategory:(Ljava/lang/String;)Z
+      76: ifne          198
+      79: aload_0
+      80: ldc           #34                 // String facades
+      82: invokevirtual #86                 // Method net/minecraftforge/common/config/Configuration.getCategory:(Ljava/lang/String;)Lnet/minecraftforge/common/config/ConfigCategory;
+      85: astore_1
+      86: aload_1
+      87: ldc           #37                 // String A way to explicitly handle certain blocks as facades.\n\nBlocks can be added by their resource location under the following rules.\n - One category per domain like minecraft or appliedenergistics2\n - One key per id. E.g. glass in case of minecraft:glass\n - An integer value ranging from 0 to 16 representing the metadata 0-15 and 16 as wildcard for all - Multiple entries for the same id but different metadata are possible when needed
+      89: invokevirtual #188                // Method net/minecraftforge/common/config/ConfigCategory.setComment:(Ljava/lang/String;)V
+      92: new           #88                 // class net/minecraftforge/common/config/ConfigCategory
+      95: dup
+      96: ldc           #190                // String minecraft
+      98: aload_1
+      99: invokespecial #193                // Method net/minecraftforge/common/config/ConfigCategory."<init>":(Ljava/lang/String;Lnet/minecraftforge/common/config/ConfigCategory;)V
+     102: astore_2
+     103: aload_2
+     104: ldc           #195                // String glass
+     106: new           #14                 // class net/minecraftforge/common/config/Property
+     109: dup
+     110: ldc           #195                // String glass
+     112: ldc           #197                // String 16
+     114: getstatic     #201                // Field net/minecraftforge/common/config/Property$Type.INTEGER:Lnet/minecraftforge/common/config/Property$Type;
+     117: invokespecial #204                // Method net/minecraftforge/common/config/Property."<init>":(Ljava/lang/String;Ljava/lang/String;Lnet/minecraftforge/common/config/Property$Type;)V
+     120: invokevirtual #207                // Method net/minecraftforge/common/config/ConfigCategory.put:(Ljava/lang/String;Lnet/minecraftforge/common/config/Property;)Lnet/minecraftforge/common/config/Property;
+     123: pop
+     124: aload_2
+     125: ldc           #209                // String stained_glass
+     127: new           #14                 // class net/minecraftforge/common/config/Property
+     130: dup
+     131: ldc           #209                // String stained_glass
+     133: ldc           #197                // String 16
+     135: getstatic     #201                // Field net/minecraftforge/common/config/Property$Type.INTEGER:Lnet/minecraftforge/common/config/Property$Type;
+     138: invokespecial #204                // Method net/minecraftforge/common/config/Property."<init>":(Ljava/lang/String;Ljava/lang/String;Lnet/minecraftforge/common/config/Property$Type;)V
+     141: invokevirtual #207                // Method net/minecraftforge/common/config/ConfigCategory.put:(Ljava/lang/String;Lnet/minecraftforge/common/config/Property;)Lnet/minecraftforge/common/config/Property;
+     144: pop
+     145: new           #88                 // class net/minecraftforge/common/config/ConfigCategory
+     148: dup
+     149: ldc           #211                // String appliedenergistics2
+     151: aload_1
+     152: invokespecial #193                // Method net/minecraftforge/common/config/ConfigCategory."<init>":(Ljava/lang/String;Lnet/minecraftforge/common/config/ConfigCategory;)V
+     155: astore_3
+     156: aload_3
+     157: ldc           #213                // String quartz_glass
+     159: new           #14                 // class net/minecraftforge/common/config/Property
+     162: dup
+     163: ldc           #213                // String quartz_glass
+     165: ldc           #197                // String 16
+     167: getstatic     #201                // Field net/minecraftforge/common/config/Property$Type.INTEGER:Lnet/minecraftforge/common/config/Property$Type;
+     170: invokespecial #204                // Method net/minecraftforge/common/config/Property."<init>":(Ljava/lang/String;Ljava/lang/String;Lnet/minecraftforge/common/config/Property$Type;)V
+     173: invokevirtual #207                // Method net/minecraftforge/common/config/ConfigCategory.put:(Ljava/lang/String;Lnet/minecraftforge/common/config/Property;)Lnet/minecraftforge/common/config/Property;
+     176: pop
+     177: aload_3
+     178: ldc           #215                // String quartz_vibrant_glass
+     180: new           #14                 // class net/minecraftforge/common/config/Property
+     183: dup
+     184: ldc           #215                // String quartz_vibrant_glass
+     186: ldc           #197                // String 16
+     188: getstatic     #201                // Field net/minecraftforge/common/config/Property$Type.INTEGER:Lnet/minecraftforge/common/config/Property$Type;
+     191: invokespecial #204                // Method net/minecraftforge/common/config/Property."<init>":(Ljava/lang/String;Ljava/lang/String;Lnet/minecraftforge/common/config/Property$Type;)V
+     194: invokevirtual #207                // Method net/minecraftforge/common/config/ConfigCategory.put:(Ljava/lang/String;Lnet/minecraftforge/common/config/Property;)Lnet/minecraftforge/common/config/Property;
+     197: pop
+     198: aload_0
+     199: areturn
+
+  public static appeng.core.FacadeConfig instance();
+    Code:
+       0: getstatic     #153                // Field instance:Lappeng/core/FacadeConfig;
+       3: areturn
+
+  public boolean allowTileEntityFacades();
+    Code:
+       0: aload_0
+       1: getfield      #50                 // Field allowTileEntityFacades:Z
+       4: ireturn
+
+  public boolean isWhiteListed(net.minecraft.block.Block, int);
+    Code:
+       0: aload_0
+       1: getfield      #52                 // Field whiteList:Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+       4: aload_1
+       5: invokevirtual #227                // Method net/minecraft/block/Block.getRegistryName:()Lnet/minecraft/util/ResourceLocation;
+       8: invokeinterface #230,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2IntMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      13: checkcast     #232                // class java/lang/Integer
+      16: astore_3
+      17: aload_3
+      18: ifnull        44
+      21: aload_3
+      22: invokevirtual #235                // Method java/lang/Integer.intValue:()I
+      25: iload_2
+      26: if_icmpeq     38
+      29: aload_3
+      30: invokevirtual #235                // Method java/lang/Integer.intValue:()I
+      33: bipush        16
+      35: if_icmpne     42
+      38: iconst_1
+      39: goto          43
+      42: iconst_0
+      43: ireturn
+      44: iconst_0
+      45: ireturn
+}

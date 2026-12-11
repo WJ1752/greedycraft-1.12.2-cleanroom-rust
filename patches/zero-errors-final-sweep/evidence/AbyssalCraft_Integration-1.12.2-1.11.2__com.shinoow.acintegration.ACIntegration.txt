@@ -1,0 +1,527 @@
+Compiled from "ACIntegration.java"
+public class com.shinoow.acintegration.ACIntegration {
+  public static final java.lang.String version;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String modid;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String name;
+    descriptor: Ljava/lang/String;
+
+  public static net.minecraftforge.fml.common.ModMetadata metadata;
+    descriptor: Lnet/minecraftforge/fml/common/ModMetadata;
+
+  public static com.shinoow.acintegration.ACIntegration instance;
+    descriptor: Lcom/shinoow/acintegration/ACIntegration;
+
+  public static net.minecraftforge.common.config.Configuration cfg;
+    descriptor: Lnet/minecraftforge/common/config/Configuration;
+
+  public static boolean loadTC;
+    descriptor: Z
+
+  public static boolean loadEE3;
+    descriptor: Z
+
+  public static boolean tcItems;
+    descriptor: Z
+
+  public static boolean loadMT;
+    descriptor: Z
+
+  public static boolean loadPE;
+    descriptor: Z
+
+  public static boolean tcWarpDims;
+    descriptor: Z
+
+  public static boolean tcWarpMobs;
+    descriptor: Z
+
+  public static boolean tcWarpPE;
+    descriptor: Z
+
+  public static boolean loadTiCon;
+    descriptor: Z
+
+  public static boolean loadBQ;
+    descriptor: Z
+
+  public static boolean loadGS;
+    descriptor: Z
+
+  public static boolean loadBW;
+    descriptor: Z
+
+  public static net.minecraft.item.Item dust;
+    descriptor: Lnet/minecraft/item/Item;
+
+  public static final net.minecraft.creativetab.CreativeTabs tabItems;
+    descriptor: Lnet/minecraft/creativetab/CreativeTabs;
+
+  public com.shinoow.acintegration.ACIntegration();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #81                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #91                 // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getModMetadata:()Lnet/minecraftforge/fml/common/ModMetadata;
+         4: putstatic     #93                 // Field metadata:Lnet/minecraftforge/fml/common/ModMetadata;
+         7: getstatic     #93                 // Field metadata:Lnet/minecraftforge/fml/common/ModMetadata;
+        10: new           #95                 // class java/lang/StringBuilder
+        13: dup
+        14: invokespecial #96                 // Method java/lang/StringBuilder."<init>":()V
+        17: getstatic     #93                 // Field metadata:Lnet/minecraftforge/fml/common/ModMetadata;
+        20: getfield      #101                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+        23: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: ldc           #107                // String \n\n��6Supporters:
+        28: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        31: aload_0
+        32: invokespecial #111                // Method getSupporterList:()Ljava/lang/String;
+        35: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: ldc           #113                // String ��r
+        40: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        43: invokevirtual #116                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        46: putfield      #101                // Field net/minecraftforge/fml/common/ModMetadata.description:Ljava/lang/String;
+        49: getstatic     #122                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/fml/common/eventhandler/EventBus;
+        52: aload_0
+        53: invokevirtual #128                // Method net/minecraftforge/fml/common/eventhandler/EventBus.register:(Ljava/lang/Object;)V
+        56: new           #130                // class net/minecraftforge/common/config/Configuration
+        59: dup
+        60: aload_1
+        61: invokevirtual #134                // Method net/minecraftforge/fml/common/event/FMLPreInitializationEvent.getSuggestedConfigurationFile:()Ljava/io/File;
+        64: invokespecial #137                // Method net/minecraftforge/common/config/Configuration."<init>":(Ljava/io/File;)V
+        67: putstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+        70: invokestatic  #142                // Method syncConfig:()V
+        73: new           #144                // class com/shinoow/abyssalcraft/lib/item/ItemMetadata
+        76: dup
+        77: ldc           #145                // String dust
+        79: iconst_3
+        80: anewarray     #147                // class java/lang/String
+        83: dup
+        84: iconst_0
+        85: ldc           #149                // String abyssalnite
+        87: aastore
+        88: dup
+        89: iconst_1
+        90: ldc           #151                // String coralium
+        92: aastore
+        93: dup
+        94: iconst_2
+        95: ldc           #153                // String dreadium
+        97: aastore
+        98: invokespecial #156                // Method com/shinoow/abyssalcraft/lib/item/ItemMetadata."<init>":(Ljava/lang/String;[Ljava/lang/String;)V
+       101: getstatic     #158                // Field tabItems:Lnet/minecraft/creativetab/CreativeTabs;
+       104: invokevirtual #162                // Method com/shinoow/abyssalcraft/lib/item/ItemMetadata.func_77637_a:(Lnet/minecraft/creativetab/CreativeTabs;)Lnet/minecraft/item/Item;
+       107: putstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+       110: aload_0
+       111: invokespecial #167                // Method registerIntegrations:()V
+       114: return
+
+  public void Init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    Code:
+         0: new           #173                // class net/minecraft/item/ItemStack
+         3: dup
+         4: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+         7: iconst_1
+         8: iconst_0
+         9: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        12: new           #173                // class net/minecraft/item/ItemStack
+        15: dup
+        16: getstatic     #181                // Field com/shinoow/abyssalcraft/api/item/ACItems.abyssalnite_ingot:Lnet/minecraft/item/Item;
+        19: invokespecial #184                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+        22: ldc           #185                // float 3.0f
+        24: invokestatic  #191                // Method net/minecraftforge/fml/common/registry/GameRegistry.addSmelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V
+        27: new           #173                // class net/minecraft/item/ItemStack
+        30: dup
+        31: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+        34: iconst_1
+        35: iconst_1
+        36: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        39: new           #173                // class net/minecraft/item/ItemStack
+        42: dup
+        43: getstatic     #194                // Field com/shinoow/abyssalcraft/api/item/ACItems.refined_coralium_ingot:Lnet/minecraft/item/Item;
+        46: invokespecial #184                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+        49: ldc           #185                // float 3.0f
+        51: invokestatic  #191                // Method net/minecraftforge/fml/common/registry/GameRegistry.addSmelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V
+        54: new           #173                // class net/minecraft/item/ItemStack
+        57: dup
+        58: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+        61: iconst_1
+        62: iconst_2
+        63: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        66: new           #173                // class net/minecraft/item/ItemStack
+        69: dup
+        70: getstatic     #197                // Field com/shinoow/abyssalcraft/api/item/ACItems.dreadium_ingot:Lnet/minecraft/item/Item;
+        73: invokespecial #184                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;)V
+        76: ldc           #185                // float 3.0f
+        78: invokestatic  #191                // Method net/minecraftforge/fml/common/registry/GameRegistry.addSmelting:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V
+        81: new           #173                // class net/minecraft/item/ItemStack
+        84: dup
+        85: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+        88: iconst_1
+        89: iconst_0
+        90: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        93: new           #173                // class net/minecraft/item/ItemStack
+        96: dup
+        97: getstatic     #200                // Field com/shinoow/abyssalcraft/api/item/ACItems.crystal_shard:Lnet/minecraft/item/Item;
+       100: iconst_4
+       101: bipush        12
+       103: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       106: ldc           #201                // float 0.1f
+       108: invokestatic  #206                // Method com/shinoow/abyssalcraft/api/AbyssalCraftAPI.addSingleCrystallization:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V
+       111: new           #173                // class net/minecraft/item/ItemStack
+       114: dup
+       115: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+       118: iconst_1
+       119: iconst_1
+       120: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       123: new           #173                // class net/minecraft/item/ItemStack
+       126: dup
+       127: getstatic     #200                // Field com/shinoow/abyssalcraft/api/item/ACItems.crystal_shard:Lnet/minecraft/item/Item;
+       130: iconst_4
+       131: bipush        13
+       133: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       136: ldc           #201                // float 0.1f
+       138: invokestatic  #206                // Method com/shinoow/abyssalcraft/api/AbyssalCraftAPI.addSingleCrystallization:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V
+       141: new           #173                // class net/minecraft/item/ItemStack
+       144: dup
+       145: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+       148: iconst_1
+       149: iconst_2
+       150: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       153: new           #173                // class net/minecraft/item/ItemStack
+       156: dup
+       157: getstatic     #200                // Field com/shinoow/abyssalcraft/api/item/ACItems.crystal_shard:Lnet/minecraft/item/Item;
+       160: iconst_4
+       161: bipush        14
+       163: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+       166: ldc           #201                // float 0.1f
+       168: invokestatic  #206                // Method com/shinoow/abyssalcraft/api/AbyssalCraftAPI.addSingleCrystallization:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;F)V
+       171: invokestatic  #211                // Method net/minecraftforge/fml/common/FMLCommonHandler.instance:()Lnet/minecraftforge/fml/common/FMLCommonHandler;
+       174: invokevirtual #215                // Method net/minecraftforge/fml/common/FMLCommonHandler.getEffectiveSide:()Lnet/minecraftforge/fml/relauncher/Side;
+       177: invokevirtual #221                // Method net/minecraftforge/fml/relauncher/Side.isClient:()Z
+       180: ifeq          197
+       183: getstatic     #226                // Field net/minecraftforge/client/ClientCommandHandler.instance:Lnet/minecraftforge/client/ClientCommandHandler;
+       186: new           #228                // class com/shinoow/acintegration/command/RitualCommand
+       189: dup
+       190: invokespecial #229                // Method com/shinoow/acintegration/command/RitualCommand."<init>":()V
+       193: invokevirtual #233                // Method net/minecraftforge/client/ClientCommandHandler.func_71560_a:(Lnet/minecraft/command/ICommand;)Lnet/minecraft/command/ICommand;
+       196: pop
+       197: return
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    Code:
+         0: return
+
+  public void onFingerprintViolation(net.minecraftforge.fml.common.event.FMLFingerprintViolationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLFingerprintViolationEvent;)V
+    Code:
+         0: ldc           #51                 // String AbyssalCraft Integration
+         2: getstatic     #245                // Field org/apache/logging/log4j/Level.WARN:Lorg/apache/logging/log4j/Level;
+         5: new           #95                 // class java/lang/StringBuilder
+         8: dup
+         9: invokespecial #96                 // Method java/lang/StringBuilder."<init>":()V
+        12: ldc           #247                // String Invalid fingerprint detected! The file
+        14: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        17: aload_1
+        18: invokevirtual #252                // Method net/minecraftforge/fml/common/event/FMLFingerprintViolationEvent.getSource:()Ljava/io/File;
+        21: invokevirtual #257                // Method java/io/File.getName:()Ljava/lang/String;
+        24: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        27: ldc_w         #259                // String  may have been tampered with. This version will NOT be supported by the author!
+        30: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: invokevirtual #116                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        36: iconst_0
+        37: anewarray     #4                  // class java/lang/Object
+        40: invokestatic  #265                // Method net/minecraftforge/fml/common/FMLLog.log:(Ljava/lang/String;Lorg/apache/logging/log4j/Level;Ljava/lang/String;[Ljava/lang/Object;)V
+        43: return
+
+  private void registerIntegrations();
+    descriptor: ()V
+    Code:
+         0: getstatic     #271                // Field com/shinoow/acintegration/integrations/tinkers/ACTiCon.instance:Lcom/shinoow/acintegration/integrations/tinkers/ACTiCon;
+         3: invokevirtual #274                // Method com/shinoow/acintegration/integrations/tinkers/ACTiCon.canLoad:()Z
+         6: ifeq          15
+         9: getstatic     #271                // Field com/shinoow/acintegration/integrations/tinkers/ACTiCon.instance:Lcom/shinoow/acintegration/integrations/tinkers/ACTiCon;
+        12: invokevirtual #276                // Method com/shinoow/acintegration/integrations/tinkers/ACTiCon.preInit:()V
+        15: getstatic     #281                // Field com/shinoow/acintegration/integrations/minetweaker/ACMT.instance:Lcom/shinoow/acintegration/integrations/minetweaker/ACMT;
+        18: invokevirtual #282                // Method com/shinoow/acintegration/integrations/minetweaker/ACMT.canLoad:()Z
+        21: ifeq          30
+        24: getstatic     #281                // Field com/shinoow/acintegration/integrations/minetweaker/ACMT.instance:Lcom/shinoow/acintegration/integrations/minetweaker/ACMT;
+        27: invokevirtual #283                // Method com/shinoow/acintegration/integrations/minetweaker/ACMT.preInit:()V
+        30: getstatic     #288                // Field com/shinoow/acintegration/integrations/thaumcraft/ACTC.instance:Lcom/shinoow/acintegration/integrations/thaumcraft/ACTC;
+        33: invokevirtual #289                // Method com/shinoow/acintegration/integrations/thaumcraft/ACTC.canLoad:()Z
+        36: ifeq          45
+        39: getstatic     #288                // Field com/shinoow/acintegration/integrations/thaumcraft/ACTC.instance:Lcom/shinoow/acintegration/integrations/thaumcraft/ACTC;
+        42: invokevirtual #290                // Method com/shinoow/acintegration/integrations/thaumcraft/ACTC.preInit:()V
+        45: return
+
+  public void onConfigChanged(net.minecraftforge.fml.client.event.ConfigChangedEvent$OnConfigChangedEvent);
+    descriptor: (Lnet/minecraftforge/fml/client/event/ConfigChangedEvent$OnConfigChangedEvent;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #296                // Method net/minecraftforge/fml/client/event/ConfigChangedEvent$OnConfigChangedEvent.getModID:()Ljava/lang/String;
+         4: ldc           #50                 // String acintegration
+         6: invokevirtual #300                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         9: ifeq          15
+        12: invokestatic  #142                // Method syncConfig:()V
+        15: return
+
+  public void registerItems(net.minecraftforge.event.RegistryEvent$Register<net.minecraft.item.Item>);
+    descriptor: (Lnet/minecraftforge/event/RegistryEvent$Register;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #308                // Method net/minecraftforge/event/RegistryEvent$Register.getRegistry:()Lnet/minecraftforge/registries/IForgeRegistry;
+         4: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+         7: new           #310                // class net/minecraft/util/ResourceLocation
+        10: dup
+        11: ldc           #50                 // String acintegration
+        13: ldc           #145                // String dust
+        15: invokespecial #313                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        18: invokevirtual #319                // Method net/minecraft/item/Item.setRegistryName:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+        21: invokeinterface #324,  2          // InterfaceMethod net/minecraftforge/registries/IForgeRegistry.register:(Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+        26: ldc_w         #326                // String dustAbyssalnite
+        29: new           #173                // class net/minecraft/item/ItemStack
+        32: dup
+        33: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+        36: iconst_1
+        37: iconst_0
+        38: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        41: invokestatic  #332                // Method net/minecraftforge/oredict/OreDictionary.registerOre:(Ljava/lang/String;Lnet/minecraft/item/ItemStack;)V
+        44: ldc_w         #334                // String dustLiquifiedCoralium
+        47: new           #173                // class net/minecraft/item/ItemStack
+        50: dup
+        51: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+        54: iconst_1
+        55: iconst_1
+        56: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        59: invokestatic  #332                // Method net/minecraftforge/oredict/OreDictionary.registerOre:(Ljava/lang/String;Lnet/minecraft/item/ItemStack;)V
+        62: ldc_w         #336                // String dustDreadium
+        65: new           #173                // class net/minecraft/item/ItemStack
+        68: dup
+        69: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+        72: iconst_1
+        73: iconst_2
+        74: invokespecial #176                // Method net/minecraft/item/ItemStack."<init>":(Lnet/minecraft/item/Item;II)V
+        77: invokestatic  #332                // Method net/minecraftforge/oredict/OreDictionary.registerOre:(Ljava/lang/String;Lnet/minecraft/item/ItemStack;)V
+        80: return
+
+  public void registerModels(net.minecraftforge.client.event.ModelRegistryEvent);
+    descriptor: (Lnet/minecraftforge/client/event/ModelRegistryEvent;)V
+    Code:
+         0: iconst_3
+         1: anewarray     #147                // class java/lang/String
+         4: dup
+         5: iconst_0
+         6: ldc           #149                // String abyssalnite
+         8: aastore
+         9: dup
+        10: iconst_1
+        11: ldc           #151                // String coralium
+        13: aastore
+        14: dup
+        15: iconst_2
+        16: ldc           #153                // String dreadium
+        18: aastore
+        19: astore_2
+        20: aload_2
+        21: arraylength
+        22: anewarray     #310                // class net/minecraft/util/ResourceLocation
+        25: astore_3
+        26: iconst_0
+        27: istore        4
+        29: iload         4
+        31: aload_2
+        32: arraylength
+        33: if_icmpge     78
+        36: aload_3
+        37: iload         4
+        39: new           #310                // class net/minecraft/util/ResourceLocation
+        42: dup
+        43: ldc           #50                 // String acintegration
+        45: new           #95                 // class java/lang/StringBuilder
+        48: dup
+        49: invokespecial #96                 // Method java/lang/StringBuilder."<init>":()V
+        52: ldc_w         #349                // String dust_
+        55: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        58: aload_2
+        59: iload         4
+        61: aaload
+        62: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        65: invokevirtual #116                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        68: invokespecial #313                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        71: aastore
+        72: iinc          4, 1
+        75: goto          29
+        78: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+        81: aload_3
+        82: invokestatic  #355                // Method net/minecraft/client/renderer/block/model/ModelBakery.registerItemVariants:(Lnet/minecraft/item/Item;[Lnet/minecraft/util/ResourceLocation;)V
+        85: iconst_0
+        86: istore        4
+        88: iload         4
+        90: aload_2
+        91: arraylength
+        92: if_icmpge     142
+        95: getstatic     #164                // Field dust:Lnet/minecraft/item/Item;
+        98: iload         4
+       100: new           #357                // class net/minecraft/client/renderer/block/model/ModelResourceLocation
+       103: dup
+       104: new           #95                 // class java/lang/StringBuilder
+       107: dup
+       108: invokespecial #96                 // Method java/lang/StringBuilder."<init>":()V
+       111: ldc_w         #359                // String acintegration:dust_
+       114: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       117: aload_2
+       118: iload         4
+       120: aaload
+       121: invokevirtual #105                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       124: invokevirtual #116                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       127: ldc_w         #361                // String inventory
+       130: invokespecial #362                // Method net/minecraft/client/renderer/block/model/ModelResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       133: invokestatic  #368                // Method net/minecraftforge/client/model/ModelLoader.setCustomModelResourceLocation:(Lnet/minecraft/item/Item;ILnet/minecraft/client/renderer/block/model/ModelResourceLocation;)V
+       136: iinc          4, 1
+       139: goto          88
+       142: return
+
+  private static void syncConfig();
+    descriptor: ()V
+    Code:
+         0: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+         3: ldc_w         #375                // String general
+         6: ldc_w         #377                // String Thaumcraft Integration
+         9: iconst_1
+        10: ldc_w         #379                // String Whether or not to load the Thaumcraft integration. Disabling this will override any other part of said integration.
+        13: invokevirtual #383                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        16: invokevirtual #388                // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+        19: putstatic     #390                // Field loadTC:Z
+        22: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+        25: ldc_w         #375                // String general
+        28: ldc_w         #392                // String MineTweaker Integration
+        31: iconst_1
+        32: ldc_w         #394                // String Whether or not to load the MineTweaker integration.
+        35: invokevirtual #383                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        38: invokevirtual #388                // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+        41: putstatic     #396                // Field loadMT:Z
+        44: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+        47: ldc_w         #375                // String general
+        50: ldc_w         #398                // String ProjectE Integration
+        53: iconst_1
+        54: ldc_w         #400                // String Whether or not to load the ProjectE integration
+        57: invokevirtual #383                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        60: invokevirtual #388                // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+        63: putstatic     #402                // Field loadPE:Z
+        66: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+        69: ldc_w         #375                // String general
+        72: ldc_w         #404                // String Thaumcraft Warp: Dimensions
+        75: iconst_1
+        76: ldc_w         #406                // String Toggles wheter or not to gain additional warp from being inside AbyssalCraft dimensions
+        79: invokevirtual #383                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+        82: invokevirtual #388                // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+        85: putstatic     #408                // Field tcWarpDims:Z
+        88: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+        91: ldc_w         #375                // String general
+        94: ldc_w         #410                // String Thaumcraft Warp: Mobs
+        97: iconst_1
+        98: ldc_w         #412                // String Toggles wheter or not to gain additional warp from attacking/being attacked by AbyssalCraft mobs
+       101: invokevirtual #383                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+       104: invokevirtual #388                // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+       107: putstatic     #414                // Field tcWarpMobs:Z
+       110: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+       113: ldc_w         #375                // String general
+       116: ldc_w         #416                // String Thaumcraft Warp: PE
+       119: iconst_1
+       120: ldc_w         #418                // String Toggles whether or not you gain additional warp through failing rituals and Disruptions
+       123: invokevirtual #383                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+       126: invokevirtual #388                // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+       129: putstatic     #420                // Field tcWarpPE:Z
+       132: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+       135: ldc_w         #375                // String general
+       138: ldc_w         #422                // String Tinkers\' Construct
+       141: iconst_1
+       142: ldc_w         #424                // String Whether or not to load the Tinkers\' Construct integration.
+       145: invokevirtual #383                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+       148: invokevirtual #388                // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+       151: putstatic     #426                // Field loadTiCon:Z
+       154: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+       157: ldc_w         #375                // String general
+       160: ldc_w         #428                // String Game Stages
+       163: iconst_1
+       164: ldc_w         #430                // String Whether or not to load the Game Stages integration.
+       167: invokevirtual #383                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+       170: invokevirtual #388                // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+       173: putstatic     #432                // Field loadGS:Z
+       176: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+       179: ldc_w         #375                // String general
+       182: ldc_w         #434                // String Bewitchment
+       185: iconst_1
+       186: ldc_w         #436                // String Whether or not to load the Bewitchment integration.
+       189: invokevirtual #383                // Method net/minecraftforge/common/config/Configuration.get:(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lnet/minecraftforge/common/config/Property;
+       192: invokevirtual #388                // Method net/minecraftforge/common/config/Property.getBoolean:()Z
+       195: putstatic     #438                // Field loadBW:Z
+       198: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+       201: invokevirtual #441                // Method net/minecraftforge/common/config/Configuration.hasChanged:()Z
+       204: ifeq          213
+       207: getstatic     #139                // Field cfg:Lnet/minecraftforge/common/config/Configuration;
+       210: invokevirtual #444                // Method net/minecraftforge/common/config/Configuration.save:()V
+       213: return
+
+  private java.lang.String getSupporterList();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc_w         #448                // String
+         3: astore_2
+         4: new           #450                // class java/io/BufferedReader
+         7: dup
+         8: new           #452                // class java/io/InputStreamReader
+        11: dup
+        12: new           #454                // class java/net/URL
+        15: dup
+        16: ldc_w         #456                // String https://raw.githubusercontent.com/Shinoow/AbyssalCraft/master/supporters.txt
+        19: invokespecial #459                // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        22: invokevirtual #463                // Method java/net/URL.openStream:()Ljava/io/InputStream;
+        25: invokespecial #466                // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        28: invokespecial #469                // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        31: astore_1
+        32: aload_1
+        33: invokevirtual #472                // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        36: astore_2
+        37: aload_1
+        38: invokevirtual #475                // Method java/io/BufferedReader.close:()V
+        41: goto          64
+        44: astore_3
+        45: ldc           #51                 // String AbyssalCraft Integration
+        47: getstatic     #478                // Field org/apache/logging/log4j/Level.ERROR:Lorg/apache/logging/log4j/Level;
+        50: ldc_w         #480                // String Failed to fetch supporter list, using local version!
+        53: iconst_0
+        54: anewarray     #4                  // class java/lang/Object
+        57: invokestatic  #265                // Method net/minecraftforge/fml/common/FMLLog.log:(Ljava/lang/String;Lorg/apache/logging/log4j/Level;Ljava/lang/String;[Ljava/lang/Object;)V
+        60: ldc_w         #482                // String Gentlemangamer2015
+        63: astore_2
+        64: aload_2
+        65: areturn
+      Exception table:
+         from    to  target type
+             4    41    44   Class java/io/IOException
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class com/shinoow/acintegration/ACIntegration
+         3: dup
+         4: invokespecial #488                // Method "<init>":()V
+         7: putstatic     #490                // Field instance:Lcom/shinoow/acintegration/ACIntegration;
+        10: new           #26                 // class com/shinoow/acintegration/ACIntegration$1
+        13: dup
+        14: ldc           #50                 // String acintegration
+        16: invokespecial #491                // Method com/shinoow/acintegration/ACIntegration$1."<init>":(Ljava/lang/String;)V
+        19: putstatic     #158                // Field tabItems:Lnet/minecraft/creativetab/CreativeTabs;
+        22: return
+}

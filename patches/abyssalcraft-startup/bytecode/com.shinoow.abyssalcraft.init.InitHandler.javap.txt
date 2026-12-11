@@ -1,0 +1,38 @@
+Compiled from "InitHandler.java"
+public class com.shinoow.abyssalcraft.init.InitHandler implements com.shinoow.abyssalcraft.init.ILifeCycleHandler {
+  private java.lang.String getSupporterList();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc_w         #2133               // String
+         3: astore_2
+         4: new           #2135               // class java/io/BufferedReader
+         7: dup
+         8: new           #2137               // class java/io/InputStreamReader
+        11: dup
+        12: new           #2139               // class java/net/URL
+        15: dup
+        16: ldc_w         #2141               // String https://raw.githubusercontent.com/Shinoow/AbyssalCraft/master/supporters.txt
+        19: invokespecial #2142               // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        22: invokevirtual #2146               // Method java/net/URL.openStream:()Ljava/io/InputStream;
+        25: invokespecial #2149               // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        28: invokespecial #2152               // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        31: astore_1
+        32: aload_1
+        33: invokevirtual #2155               // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        36: astore_2
+        37: aload_1
+        38: invokevirtual #2158               // Method java/io/BufferedReader.close:()V
+        41: goto          59
+        44: astore_3
+        45: ldc_w         #2160               // String Failed to fetch supporter list, using local version!
+        48: iconst_0
+        49: anewarray     #4                  // class java/lang/Object
+        52: invokestatic  #1936               // Method com/shinoow/abyssalcraft/common/util/ACLogger.severe:(Ljava/lang/String;[Ljava/lang/Object;)V
+        55: ldc_w         #2162               // String Gentlemangamer2015
+        58: astore_2
+        59: aload_2
+        60: areturn
+      Exception table:
+         from    to  target type
+             4    41    44   Class java/io/IOException
+

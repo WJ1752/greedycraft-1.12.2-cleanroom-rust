@@ -1,0 +1,93 @@
+Compiled from "FramedTextureModel.java"
+public class xyz.phanta.fluiddrawers.client.model.FramedTextureModel$Loader implements net.minecraftforge.client.model.ICustomModelLoader {
+  public xyz.phanta.fluiddrawers.client.model.FramedTextureModel$Loader();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void func_110549_a(net.minecraft.client.resources.IResourceManager);
+    descriptor: (Lnet/minecraft/client/resources/IResourceManager;)V
+    Code:
+         0: return
+
+  public boolean accepts(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Z
+    Code:
+         0: aload_1
+         1: invokestatic  #30                 // Method io/github/phantamanta44/libnine/client/model/L9Models.getRealModelLocation:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+         4: invokestatic  #36                 // Method io/github/phantamanta44/libnine/util/helper/ResourceUtils.getAsJson:(Lnet/minecraft/util/ResourceLocation;)Lcom/google/gson/JsonElement;
+         7: invokevirtual #42                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+        10: astore_2
+        11: aload_2
+        12: ldc           #44                 // String 9s
+        14: invokevirtual #50                 // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+        17: ifeq          41
+        20: aload_2
+        21: ldc           #44                 // String 9s
+        23: invokevirtual #54                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        26: invokevirtual #58                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+        29: ldc           #60                 // String fluiddrawers:framed
+        31: invokevirtual #66                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        34: ifeq          41
+        37: iconst_1
+        38: goto          42
+        41: iconst_0
+        42: ireturn
+        43: astore_2
+        44: iconst_0
+        45: ireturn
+      Exception table:
+         from    to  target type
+             0    42    43   Class java/lang/Exception
+
+  public net.minecraftforge.client.model.IModel loadModel(net.minecraft.util.ResourceLocation) throws java.lang.Exception;
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/client/model/IModel;
+    Code:
+         0: aload_1
+         1: invokestatic  #30                 // Method io/github/phantamanta44/libnine/client/model/L9Models.getRealModelLocation:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/util/ResourceLocation;
+         4: invokestatic  #36                 // Method io/github/phantamanta44/libnine/util/helper/ResourceUtils.getAsJson:(Lnet/minecraft/util/ResourceLocation;)Lcom/google/gson/JsonElement;
+         7: invokevirtual #42                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+        10: astore_2
+        11: new           #68                 // class net/minecraft/util/ResourceLocation
+        14: dup
+        15: aload_2
+        16: ldc           #78                 // String backing
+        18: invokevirtual #54                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        21: invokevirtual #58                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+        24: invokespecial #81                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        27: astore_3
+        28: aload_2
+        29: ldc           #83                 // String default_textures
+        31: invokevirtual #86                 // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+        34: astore        4
+        36: new           #9                  // class xyz/phanta/fluiddrawers/client/model/FramedTextureModel
+        39: dup
+        40: aload_3
+        41: aload_3
+        42: invokestatic  #91                 // Method net/minecraftforge/client/model/ModelLoaderRegistry.getModel:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/client/model/IModel;
+        45: new           #68                 // class net/minecraft/util/ResourceLocation
+        48: dup
+        49: aload         4
+        51: ldc           #93                 // String front
+        53: invokevirtual #54                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        56: invokevirtual #58                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+        59: invokespecial #81                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        62: new           #68                 // class net/minecraft/util/ResourceLocation
+        65: dup
+        66: aload         4
+        68: ldc           #95                 // String side
+        70: invokevirtual #54                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        73: invokevirtual #58                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+        76: invokespecial #81                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        79: new           #68                 // class net/minecraft/util/ResourceLocation
+        82: dup
+        83: aload         4
+        85: ldc           #97                 // String trim
+        87: invokevirtual #54                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        90: invokevirtual #58                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+        93: invokespecial #81                 // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        96: invokespecial #100                // Method xyz/phanta/fluiddrawers/client/model/FramedTextureModel."<init>":(Lnet/minecraft/util/ResourceLocation;Lnet/minecraftforge/client/model/IModel;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/util/ResourceLocation;)V
+        99: areturn
+}

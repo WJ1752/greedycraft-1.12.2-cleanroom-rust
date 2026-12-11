@@ -1,0 +1,357 @@
+Compiled from "RenderHelper.java"
+public final class cofh.core.util.helpers.RenderHelper {
+  public static final double RENDER_OFFSET;
+    descriptor: D
+
+  public static final net.minecraft.util.ResourceLocation MC_BLOCK_SHEET;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  public static final net.minecraft.util.ResourceLocation MC_FONT_DEFAULT;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  public static final net.minecraft.util.ResourceLocation MC_FONT_ALTERNATE;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  public static final net.minecraft.util.ResourceLocation MC_ITEM_GLINT;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+
+  private cofh.core.util.helpers.RenderHelper();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #18                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static net.minecraft.client.renderer.texture.TextureManager engine();
+    descriptor: ()Lnet/minecraft/client/renderer/texture/TextureManager;
+    Code:
+         0: invokestatic  #28                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: getfield      #32                 // Field net/minecraft/client/Minecraft.field_71446_o:Lnet/minecraft/client/renderer/texture/TextureManager;
+         6: areturn
+
+  public static net.minecraft.client.renderer.texture.TextureMap textureMap();
+    descriptor: ()Lnet/minecraft/client/renderer/texture/TextureMap;
+    Code:
+         0: invokestatic  #28                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #37                 // Method net/minecraft/client/Minecraft.func_147117_R:()Lnet/minecraft/client/renderer/texture/TextureMap;
+         6: areturn
+
+  public static net.minecraft.client.renderer.Tessellator tessellator();
+    descriptor: ()Lnet/minecraft/client/renderer/Tessellator;
+    Code:
+         0: invokestatic  #44                 // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+         3: areturn
+
+  public static net.minecraft.client.renderer.RenderItem renderItem();
+    descriptor: ()Lnet/minecraft/client/renderer/RenderItem;
+    Code:
+         0: invokestatic  #28                 // Method net/minecraft/client/Minecraft.func_71410_x:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #49                 // Method net/minecraft/client/Minecraft.func_175599_af:()Lnet/minecraft/client/renderer/RenderItem;
+         6: areturn
+
+  public static void setGLColorFromInt(int);
+    descriptor: (I)V
+    Code:
+         0: iload_0
+         1: bipush        16
+         3: ishr
+         4: sipush        255
+         7: iand
+         8: i2f
+         9: ldc           #52                 // float 255.0f
+        11: fdiv
+        12: fstore_1
+        13: iload_0
+        14: bipush        8
+        16: ishr
+        17: sipush        255
+        20: iand
+        21: i2f
+        22: ldc           #52                 // float 255.0f
+        24: fdiv
+        25: fstore_2
+        26: iload_0
+        27: sipush        255
+        30: iand
+        31: i2f
+        32: ldc           #52                 // float 255.0f
+        34: fdiv
+        35: fstore_3
+        36: fload_1
+        37: fload_2
+        38: fload_3
+        39: fconst_1
+        40: invokestatic  #58                 // Method net/minecraft/client/renderer/GlStateManager.func_179131_c:(FFFF)V
+        43: return
+
+  public static void resetColor();
+    descriptor: ()V
+    Code:
+         0: fconst_1
+         1: fconst_1
+         2: fconst_1
+         3: fconst_1
+         4: invokestatic  #58                 // Method net/minecraft/client/renderer/GlStateManager.func_179131_c:(FFFF)V
+         7: return
+
+  public static void renderIcon(net.minecraft.client.renderer.texture.TextureAtlasSprite, double);
+    descriptor: (Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;D)V
+    Code:
+         0: invokestatic  #44                 // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+         3: invokevirtual #71                 // Method net/minecraft/client/renderer/Tessellator.func_178180_c:()Lnet/minecraft/client/renderer/BufferBuilder;
+         6: astore_3
+         7: aload_3
+         8: bipush        7
+        10: getstatic     #77                 // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181707_g:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+        13: invokevirtual #83                 // Method net/minecraft/client/renderer/BufferBuilder.func_181668_a:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+        16: aload_3
+        17: dconst_0
+        18: ldc2_w        #84                 // double 16.0d
+        21: dload_1
+        22: invokevirtual #89                 // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        25: aload_0
+        26: invokevirtual #95                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94209_e:()F
+        29: f2d
+        30: aload_0
+        31: invokevirtual #98                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94210_h:()F
+        34: f2d
+        35: invokevirtual #102                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        38: pop
+        39: aload_3
+        40: ldc2_w        #84                 // double 16.0d
+        43: ldc2_w        #84                 // double 16.0d
+        46: dload_1
+        47: invokevirtual #89                 // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        50: aload_0
+        51: invokevirtual #105                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94212_f:()F
+        54: f2d
+        55: aload_0
+        56: invokevirtual #98                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94210_h:()F
+        59: f2d
+        60: invokevirtual #102                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        63: pop
+        64: aload_3
+        65: ldc2_w        #84                 // double 16.0d
+        68: dconst_0
+        69: dload_1
+        70: invokevirtual #89                 // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        73: aload_0
+        74: invokevirtual #105                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94212_f:()F
+        77: f2d
+        78: aload_0
+        79: invokevirtual #108                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+        82: f2d
+        83: invokevirtual #102                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        86: pop
+        87: aload_3
+        88: dconst_0
+        89: dconst_0
+        90: dload_1
+        91: invokevirtual #89                 // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        94: aload_0
+        95: invokevirtual #95                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94209_e:()F
+        98: f2d
+        99: aload_0
+       100: invokevirtual #108                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+       103: f2d
+       104: invokevirtual #102                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       107: pop
+       108: invokestatic  #44                 // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+       111: invokevirtual #111                // Method net/minecraft/client/renderer/Tessellator.func_78381_a:()V
+       114: return
+
+  public static void renderIcon(double, double, double, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int);
+    descriptor: (DDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;II)V
+    Code:
+         0: invokestatic  #44                 // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+         3: invokevirtual #71                 // Method net/minecraft/client/renderer/Tessellator.func_178180_c:()Lnet/minecraft/client/renderer/BufferBuilder;
+         6: astore        9
+         8: aload         9
+        10: bipush        7
+        12: getstatic     #77                 // Field net/minecraft/client/renderer/vertex/DefaultVertexFormats.field_181707_g:Lnet/minecraft/client/renderer/vertex/VertexFormat;
+        15: invokevirtual #83                 // Method net/minecraft/client/renderer/BufferBuilder.func_181668_a:(ILnet/minecraft/client/renderer/vertex/VertexFormat;)V
+        18: aload         9
+        20: dload_0
+        21: dload_2
+        22: iload         8
+        24: i2d
+        25: dadd
+        26: dload         4
+        28: invokevirtual #89                 // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        31: aload         6
+        33: invokevirtual #95                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94209_e:()F
+        36: f2d
+        37: aload         6
+        39: invokevirtual #98                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94210_h:()F
+        42: f2d
+        43: invokevirtual #102                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        46: pop
+        47: aload         9
+        49: dload_0
+        50: iload         7
+        52: i2d
+        53: dadd
+        54: dload_2
+        55: iload         8
+        57: i2d
+        58: dadd
+        59: dload         4
+        61: invokevirtual #89                 // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        64: aload         6
+        66: invokevirtual #105                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94212_f:()F
+        69: f2d
+        70: aload         6
+        72: invokevirtual #98                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94210_h:()F
+        75: f2d
+        76: invokevirtual #102                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+        79: pop
+        80: aload         9
+        82: dload_0
+        83: iload         7
+        85: i2d
+        86: dadd
+        87: dload_2
+        88: dload         4
+        90: invokevirtual #89                 // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+        93: aload         6
+        95: invokevirtual #105                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94212_f:()F
+        98: f2d
+        99: aload         6
+       101: invokevirtual #108                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+       104: f2d
+       105: invokevirtual #102                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       108: pop
+       109: aload         9
+       111: dload_0
+       112: dload_2
+       113: dload         4
+       115: invokevirtual #89                 // Method net/minecraft/client/renderer/BufferBuilder.func_181662_b:(DDD)Lnet/minecraft/client/renderer/BufferBuilder;
+       118: aload         6
+       120: invokevirtual #95                 // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94209_e:()F
+       123: f2d
+       124: aload         6
+       126: invokevirtual #108                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.func_94206_g:()F
+       129: f2d
+       130: invokevirtual #102                // Method net/minecraft/client/renderer/BufferBuilder.func_187315_a:(DD)Lnet/minecraft/client/renderer/BufferBuilder;
+       133: pop
+       134: invokestatic  #44                 // Method net/minecraft/client/renderer/Tessellator.func_178181_a:()Lnet/minecraft/client/renderer/Tessellator;
+       137: invokevirtual #111                // Method net/minecraft/client/renderer/Tessellator.func_78381_a:()V
+       140: return
+
+  public static net.minecraft.client.renderer.texture.TextureAtlasSprite getFluidTexture(net.minecraftforge.fluids.Fluid);
+    descriptor: (Lnet/minecraftforge/fluids/Fluid;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: ifnonnull     8
+         4: getstatic     #129                // Field net/minecraftforge/fluids/FluidRegistry.LAVA:Lnet/minecraftforge/fluids/Fluid;
+         7: astore_0
+         8: aload_0
+         9: invokevirtual #135                // Method net/minecraftforge/fluids/Fluid.getStill:()Lnet/minecraft/util/ResourceLocation;
+        12: invokestatic  #139                // Method getTexture:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        15: areturn
+
+  public static net.minecraft.client.renderer.texture.TextureAtlasSprite getFluidTexture(net.minecraftforge.fluids.FluidStack);
+    descriptor: (Lnet/minecraftforge/fluids/FluidStack;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: ifnull        15
+         4: aload_0
+         5: invokevirtual #147                // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+         8: aload_0
+         9: invokevirtual #150                // Method net/minecraftforge/fluids/Fluid.getStill:(Lnet/minecraftforge/fluids/FluidStack;)Lnet/minecraft/util/ResourceLocation;
+        12: ifnonnull     27
+        15: new           #143                // class net/minecraftforge/fluids/FluidStack
+        18: dup
+        19: getstatic     #129                // Field net/minecraftforge/fluids/FluidRegistry.LAVA:Lnet/minecraftforge/fluids/Fluid;
+        22: iconst_1
+        23: invokespecial #153                // Method net/minecraftforge/fluids/FluidStack."<init>":(Lnet/minecraftforge/fluids/Fluid;I)V
+        26: astore_0
+        27: aload_0
+        28: invokevirtual #147                // Method net/minecraftforge/fluids/FluidStack.getFluid:()Lnet/minecraftforge/fluids/Fluid;
+        31: aload_0
+        32: invokevirtual #150                // Method net/minecraftforge/fluids/Fluid.getStill:(Lnet/minecraftforge/fluids/FluidStack;)Lnet/minecraft/util/ResourceLocation;
+        35: invokestatic  #139                // Method getTexture:(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        38: areturn
+
+  public static void bindTexture(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)V
+    Code:
+         0: invokestatic  #158                // Method engine:()Lnet/minecraft/client/renderer/texture/TextureManager;
+         3: aload_0
+         4: invokevirtual #163                // Method net/minecraft/client/renderer/texture/TextureManager.func_110577_a:(Lnet/minecraft/util/ResourceLocation;)V
+         7: return
+
+  public static void setBlockTextureSheet();
+    descriptor: ()V
+    Code:
+         0: getstatic     #167                // Field MC_BLOCK_SHEET:Lnet/minecraft/util/ResourceLocation;
+         3: invokestatic  #169                // Method bindTexture:(Lnet/minecraft/util/ResourceLocation;)V
+         6: return
+
+  public static void setDefaultFontTextureSheet();
+    descriptor: ()V
+    Code:
+         0: getstatic     #172                // Field MC_FONT_DEFAULT:Lnet/minecraft/util/ResourceLocation;
+         3: invokestatic  #169                // Method bindTexture:(Lnet/minecraft/util/ResourceLocation;)V
+         6: return
+
+  public static net.minecraft.client.renderer.texture.TextureAtlasSprite getTexture(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: invokestatic  #175                // Method textureMap:()Lnet/minecraft/client/renderer/texture/TextureMap;
+         3: aload_0
+         4: invokevirtual #180                // Method net/minecraft/client/renderer/texture/TextureMap.func_110572_b:(Ljava/lang/String;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         7: areturn
+
+  public static net.minecraft.client.renderer.texture.TextureAtlasSprite getTexture(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+    Code:
+         0: aload_0
+         1: invokevirtual #188                // Method net/minecraft/util/ResourceLocation.toString:()Ljava/lang/String;
+         4: invokestatic  #190                // Method getTexture:(Ljava/lang/String;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         7: areturn
+
+  public static void setSGAFontTextureSheet();
+    descriptor: ()V
+    Code:
+         0: getstatic     #193                // Field MC_FONT_ALTERNATE:Lnet/minecraft/util/ResourceLocation;
+         3: invokestatic  #169                // Method bindTexture:(Lnet/minecraft/util/ResourceLocation;)V
+         6: return
+
+  public static void enableGUIStandardItemLighting();
+    descriptor: ()V
+    Code:
+         0: invokestatic  #199                // Method net/minecraft/client/renderer/RenderHelper.func_74520_c:()V
+         3: return
+
+  public static void enableStandardItemLighting();
+    descriptor: ()V
+    Code:
+         0: invokestatic  #203                // Method net/minecraft/client/renderer/RenderHelper.func_74519_b:()V
+         3: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #184                // class net/minecraft/util/ResourceLocation
+         3: dup
+         4: ldc           #206                // String textures/atlas/blocks.png
+         6: invokespecial #209                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+         9: putstatic     #167                // Field MC_BLOCK_SHEET:Lnet/minecraft/util/ResourceLocation;
+        12: new           #184                // class net/minecraft/util/ResourceLocation
+        15: dup
+        16: ldc           #211                // String textures/font/ascii.png
+        18: invokespecial #209                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        21: putstatic     #172                // Field MC_FONT_DEFAULT:Lnet/minecraft/util/ResourceLocation;
+        24: new           #184                // class net/minecraft/util/ResourceLocation
+        27: dup
+        28: ldc           #213                // String textures/font/ascii_sga.png
+        30: invokespecial #209                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        33: putstatic     #193                // Field MC_FONT_ALTERNATE:Lnet/minecraft/util/ResourceLocation;
+        36: new           #184                // class net/minecraft/util/ResourceLocation
+        39: dup
+        40: ldc           #215                // String textures/misc/enchanted_item_glint.png
+        42: invokespecial #209                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+        45: putstatic     #217                // Field MC_ITEM_GLINT:Lnet/minecraft/util/ResourceLocation;
+        48: return
+}

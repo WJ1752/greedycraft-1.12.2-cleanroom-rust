@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #![forbid(unsafe_code)]
 
-use crate::scan::scan;
+use crate::scan::{CHUNK, Scan, scan, scan_file};
 use std::collections::BTreeMap;
 use std::fs;
 use std::io;
@@ -98,10 +98,11 @@ fn classify(slug: &str) -> Option<(&'static str, &'static str)> {
     })
 }
 
-struct Job {
-    path: PathBuf,
-    name: String,
-    jar: bool,
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) struct Job {
+    pub(crate) path: PathBuf,
+    pub(crate) name: String,
+    pub(crate) jar: bool,
 }
 
 fn discover(root: &Path, prefix: &str, jar: bool, jobs: &mut Vec<Job>) -> io::Result<()> {
@@ -155,20 +156,40 @@ pub fn fnv1a64_file(path: &Path) -> io::Result<u64> {
 
 fn run(mods: &Path, scripts: Option<PathBuf>, threads: usize) -> io::Result<PreflightReport> {
     let start = Instant::now();
+    let jobs = discover_jobs(mods, scripts.as_deref())?;
+    let results = parallel_jobs(&jobs, threads, |_, job, buffer| {
+        scan_file(&mut fs::File::open(&job.path)?, job.jar, false, buffer)
+    })?;
+    let mut report = summarize(&jobs, results);
+    finish_report(&mut report, start);
+    Ok(report)
+}
+
+pub(crate) fn discover_jobs(mods: &Path, scripts: Option<&Path>) -> io::Result<Vec<Job>> {
     let mut jobs = Vec::new();
     discover(mods, "mods", true, &mut jobs)?;
     if let Some(dir) = scripts
         && dir.try_exists()?
     {
-        discover(&dir, "scripts", false, &mut jobs)?;
+        discover(dir, "scripts", false, &mut jobs)?;
     }
     jobs.sort_unstable_by(|a, b| a.name.cmp(&b.name));
+    Ok(jobs)
+}
+
+/// Shared bounded scanner/warming scheduler; each worker reuses its read buffer.
+pub(crate) fn parallel_jobs<T: Send>(
+    jobs: &[Job],
+    threads: usize,
+    process: impl Fn(usize, &Job, &mut [u8]) -> io::Result<T> + Sync,
+) -> io::Result<Vec<T>> {
     let limit = if threads == 0 {
         thread::available_parallelism().map_or(1, usize::from)
     } else {
         threads
     };
     let next = AtomicUsize::new(0);
+    let process = &process;
     let mut results = thread::scope(|scope| -> io::Result<Vec<_>> {
         let mut workers = Vec::new();
         for _ in 0..limit.clamp(1, 32).min(jobs.len()) {
@@ -176,10 +197,11 @@ fn run(mods: &Path, scripts: Option<PathBuf>, threads: usize) -> io::Result<Pref
                 scope,
                 || -> io::Result<Vec<_>> {
                     let mut finished = Vec::new();
+                    let mut buffer = vec![0; CHUNK];
                     loop {
                         let i = next.fetch_add(1, Ordering::Relaxed);
                         let Some(job) = jobs.get(i) else { break };
-                        let result = scan(&job.path, job.jar, false)
+                        let result = process(i, job, &mut buffer)
                             .map_err(|e| io::Error::new(e.kind(), format!("{}: {e}", job.name)))?;
                         finished.push((i, result));
                     }
@@ -198,9 +220,12 @@ fn run(mods: &Path, scripts: Option<PathBuf>, threads: usize) -> io::Result<Pref
         Ok(all)
     })?;
     results.sort_unstable_by_key(|(i, _)| *i);
+    Ok(results.into_iter().map(|(_, result)| result).collect())
+}
+
+pub(crate) fn summarize(jobs: &[Job], results: Vec<Scan>) -> PreflightReport {
     let mut report = PreflightReport::default();
-    for (i, result) in results {
-        let job = &jobs[i];
+    for (job, result) in jobs.iter().zip(results) {
         report.total_bytes_warmed += result.bytes;
         report.digests.insert(job.name.clone(), result.hash);
         if job.jar {
@@ -237,12 +262,15 @@ fn run(mods: &Path, scripts: Option<PathBuf>, threads: usize) -> io::Result<Pref
         }
     }
     report.duplicate_slugs.retain(|_, paths| paths.len() > 1);
+    report
+}
+
+pub(crate) fn finish_report(report: &mut PreflightReport, start: Instant) {
     let elapsed = start.elapsed();
     report.elapsed_ms = elapsed.as_millis();
     if !elapsed.is_zero() {
         report.throughput_mb_s = report.total_bytes_warmed as f64 / 1e6 / elapsed.as_secs_f64();
     }
-    Ok(report)
 }
 
 #[cfg(test)]

@@ -1,0 +1,168 @@
+Classfile jar:file:///F:/��������Ŀ/GCR/.cache/repo-greedycraft-1.12.2-cleanroom-rust/instance/game/mods/StellarCore-1.6.11.jar!/github/kasuminova/stellarcore/mixin/minecraft/texturemap/MixinTextureMapLoadedSprites.class
+  Last modified 1980��2��1��; size 2107 bytes
+  SHA-256 checksum 0dbbdae50183c4baa4dce9c1f33771e4ebc98cb49ac587568d8dbd70d61256d8
+  Compiled from "MixinTextureMapLoadedSprites.java"
+public class github.kasuminova.stellarcore.mixin.minecraft.texturemap.MixinTextureMapLoadedSprites
+  minor version: 0
+  major version: 52
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #2                          // github/kasuminova/stellarcore/mixin/minecraft/texturemap/MixinTextureMapLoadedSprites
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 3, attributes: 2
+Constant pool:
+   #1 = Utf8               github/kasuminova/stellarcore/mixin/minecraft/texturemap/MixinTextureMapLoadedSprites
+   #2 = Class              #1             // github/kasuminova/stellarcore/mixin/minecraft/texturemap/MixinTextureMapLoadedSprites
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               MixinTextureMapLoadedSprites.java
+   #6 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+   #7 = Utf8               value
+   #8 = Utf8               Lnet/minecraft/client/renderer/texture/TextureMap;
+   #9 = Utf8               loadedSprites
+  #10 = Utf8               Ljava/util/Set;
+  #11 = Utf8               Ljava/util/Set<Lnet/minecraft/util/ResourceLocation;>;
+  #12 = Utf8               Lorg/spongepowered/asm/mixin/Final;
+  #13 = Utf8               Lorg/spongepowered/asm/mixin/Shadow;
+  #14 = Utf8               remap
+  #15 = Integer            0
+  #16 = Utf8               Lorg/spongepowered/asm/mixin/Mutable;
+  #17 = Utf8               <init>
+  #18 = Utf8               ()V
+  #19 = NameAndType        #17:#18        // "<init>":()V
+  #20 = Methodref          #4.#19         // java/lang/Object."<init>":()V
+  #21 = Utf8               this
+  #22 = Utf8               Lgithub/kasuminova/stellarcore/mixin/minecraft/texturemap/MixinTextureMapLoadedSprites;
+  #23 = Utf8               stellar_core$initializeLoadedSpriteLocations
+  #24 = Utf8               (Ljava/lang/String;Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+  #25 = Utf8               Lorg/spongepowered/asm/mixin/injection/Inject;
+  #26 = Utf8               method
+  #27 = Utf8               <init>(Ljava/lang/String;Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;Z)V
+  #28 = Utf8               at
+  #29 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+  #30 = Utf8               RETURN
+  #31 = Utf8               require
+  #32 = Integer            1
+  #33 = Utf8               it/unimi/dsi/fastutil/objects/ObjectOpenHashSet
+  #34 = Class              #33            // it/unimi/dsi/fastutil/objects/ObjectOpenHashSet
+  #35 = Methodref          #34.#19        // it/unimi/dsi/fastutil/objects/ObjectOpenHashSet."<init>":()V
+  #36 = NameAndType        #9:#10         // loadedSprites:Ljava/util/Set;
+  #37 = Fieldref           #2.#36         // github/kasuminova/stellarcore/mixin/minecraft/texturemap/MixinTextureMapLoadedSprites.loadedSprites:Ljava/util/Set;
+  #38 = Utf8               basePathIn
+  #39 = Utf8               Ljava/lang/String;
+  #40 = Utf8               iconCreatorIn
+  #41 = Utf8               Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;
+  #42 = Utf8               skipFirst
+  #43 = Utf8               Z
+  #44 = Utf8               ci
+  #45 = Utf8               Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+  #46 = Utf8               stellar_core$releaseLoadedSpriteLocations
+  #47 = Utf8               (Lnet/minecraft/client/resources/IResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+  #48 = Utf8               loadTextureAtlas
+  #49 = Utf8               (I)V
+  #50 = NameAndType        #17:#49        // "<init>":(I)V
+  #51 = Methodref          #34.#50        // it/unimi/dsi/fastutil/objects/ObjectOpenHashSet."<init>":(I)V
+  #52 = Utf8               resourceManager
+  #53 = Utf8               Lnet/minecraft/client/resources/IResourceManager;
+  #54 = Utf8               Signature
+  #55 = Utf8               RuntimeVisibleAnnotations
+  #56 = Utf8               Code
+  #57 = Utf8               LineNumberTable
+  #58 = Utf8               LocalVariableTable
+  #59 = Utf8               SourceFile
+  #60 = Utf8               RuntimeInvisibleAnnotations
+{
+  private java.util.Set<net.minecraft.util.ResourceLocation> loadedSprites;
+    descriptor: Ljava/util/Set;
+    flags: (0x0002) ACC_PRIVATE
+    Signature: #11                          // Ljava/util/Set<Lnet/minecraft/util/ResourceLocation;>;
+    RuntimeVisibleAnnotations:
+      0: #12()
+        org.spongepowered.asm.mixin.Final
+      1: #13(#14=Z#15)
+        org.spongepowered.asm.mixin.Shadow(
+          remap=false
+        )
+      2: #16()
+        org.spongepowered.asm.mixin.Mutable
+
+  public github.kasuminova.stellarcore.mixin.minecraft.texturemap.MixinTextureMapLoadedSprites();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 19: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lgithub/kasuminova/stellarcore/mixin/minecraft/texturemap/MixinTextureMapLoadedSprites;
+
+  private void stellar_core$initializeLoadedSpriteLocations(java.lang.String, net.minecraft.client.renderer.texture.ITextureMapPopulator, boolean, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    descriptor: (Ljava/lang/String;Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=5, args_size=5
+         0: aload_0
+         1: new           #34                 // class it/unimi/dsi/fastutil/objects/ObjectOpenHashSet
+         4: dup
+         5: invokespecial #35                 // Method it/unimi/dsi/fastutil/objects/ObjectOpenHashSet."<init>":()V
+         8: putfield      #37                 // Field loadedSprites:Ljava/util/Set;
+        11: return
+      LineNumberTable:
+        line 30: 0
+        line 31: 11
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Lgithub/kasuminova/stellarcore/mixin/minecraft/texturemap/MixinTextureMapLoadedSprites;
+            0      12     1 basePathIn   Ljava/lang/String;
+            0      12     2 iconCreatorIn   Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;
+            0      12     3 skipFirst   Z
+            0      12     4    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+    RuntimeVisibleAnnotations:
+      0: #25(#26=[s#27],#28=[@#29(#7=s#30)],#31=I#32)
+        org.spongepowered.asm.mixin.injection.Inject(
+          method=["<init>(Ljava/lang/String;Lnet/minecraft/client/renderer/texture/ITextureMapPopulator;Z)V"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="RETURN"
+          )]
+          require=1
+        )
+
+  private void stellar_core$releaseLoadedSpriteLocations(net.minecraft.client.resources.IResourceManager, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    descriptor: (Lnet/minecraft/client/resources/IResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: new           #34                 // class it/unimi/dsi/fastutil/objects/ObjectOpenHashSet
+         4: dup
+         5: iconst_0
+         6: invokespecial #51                 // Method it/unimi/dsi/fastutil/objects/ObjectOpenHashSet."<init>":(I)V
+         9: putfield      #37                 // Field loadedSprites:Ljava/util/Set;
+        12: return
+      LineNumberTable:
+        line 36: 0
+        line 37: 12
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0  this   Lgithub/kasuminova/stellarcore/mixin/minecraft/texturemap/MixinTextureMapLoadedSprites;
+            0      13     1 resourceManager   Lnet/minecraft/client/resources/IResourceManager;
+            0      13     2    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+    RuntimeVisibleAnnotations:
+      0: #25(#26=[s#48],#28=[@#29(#7=s#30)],#31=I#32)
+        org.spongepowered.asm.mixin.injection.Inject(
+          method=["loadTextureAtlas"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="RETURN"
+          )]
+          require=1
+        )
+}
+SourceFile: "MixinTextureMapLoadedSprites.java"
+RuntimeInvisibleAnnotations:
+  0: #6(#7=[c#8])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/renderer/texture/TextureMap;]
+    )

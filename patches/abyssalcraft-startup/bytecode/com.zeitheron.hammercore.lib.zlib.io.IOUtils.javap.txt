@@ -1,0 +1,55 @@
+Compiled from "IOUtils.java"
+public class com.zeitheron.hammercore.lib.zlib.io.IOUtils {
+  public static java.lang.Object downloadjsonOrLoadFromInternal(java.lang.String, java.lang.String) throws com.zeitheron.hammercore.lib.zlib.error.JSONException;
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokestatic  #48                 // Method ioget:(Ljava/lang/String;)Ljava/lang/String;
+         4: astore_2
+         5: aload_2
+         6: invokevirtual #58                 // Method java/lang/String.isEmpty:()Z
+         9: ifeq          30
+        12: new           #54                 // class java/lang/String
+        15: dup
+        16: invokestatic  #64                 // Method com/zeitheron/hammercore/utils/classes/ClassWrapper.getCallerClass:()Ljava/lang/Class;
+        19: aload_1
+        20: invokevirtual #70                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+        23: invokestatic  #74                 // Method pipeOut:(Ljava/io/InputStream;)[B
+        26: invokespecial #77                 // Method java/lang/String."<init>":([B)V
+        29: astore_2
+        30: aload_2
+        31: invokevirtual #58                 // Method java/lang/String.isEmpty:()Z
+        34: ifeq          41
+        37: aconst_null
+        38: goto          52
+        41: new           #30                 // class com/zeitheron/hammercore/lib/zlib/json/JSONTokener
+        44: dup
+        45: aload_2
+        46: invokespecial #37                 // Method com/zeitheron/hammercore/lib/zlib/json/JSONTokener."<init>":(Ljava/lang/String;)V
+        49: invokevirtual #41                 // Method com/zeitheron/hammercore/lib/zlib/json/JSONTokener.nextValue:()Ljava/lang/Object;
+        52: areturn
+
+  public static java.lang.String ioget(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+         0: new           #54                 // class java/lang/String
+         3: dup
+         4: aload_0
+         5: invokestatic  #117                // Method downloadData:(Ljava/lang/String;)[B
+         8: invokespecial #77                 // Method java/lang/String."<init>":([B)V
+        11: areturn
+
+  public static byte[] pipeOut(java.io.InputStream);
+    descriptor: (Ljava/io/InputStream;)[B
+    Code:
+         0: new           #160                // class java/io/ByteArrayOutputStream
+         3: dup
+         4: invokespecial #161                // Method java/io/ByteArrayOutputStream."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: aload_1
+        10: invokestatic  #203                // Method pipeData:(Ljava/io/InputStream;Ljava/io/OutputStream;)V
+        13: aload_1
+        14: invokevirtual #169                // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+        17: areturn
+

@@ -1,0 +1,63 @@
+Worker5 ConArm contract (before implementation)
+
+Registration-time existence filtering loses overlays installed by a later pack reload:
+ClientProxy.registerModels is ModelRegistryEvent-only; modifier locations persist,
+while ModifierModelLoader reload clears its cache and StellarCore resets cacheLoaded.
+
+Runtime helper: c4.conarm.client.utils.OptionalArmorModifierModels
+  register(IModifier, ResourceLocation): same descriptor as ModelRegisterUtil;
+    mark exact implicit conarm default, then delegate original registration.
+  getReaderForTextureDefinition(ResourceLocation): same descriptor as
+    ModelHelper.getReaderForResource(ResourceLocation). Required/unmarked locations
+    delegate original getReaderForResource (preserving main's prefix normalization).
+    Marked definitions use current Minecraft resource manager every load. Only
+    getResource FileNotFoundException permits an absent optional definition.
+    Stream creation/read and JSON parsing stay outside that catch.
+
+MAIN WIRING REQUIRED, outside Worker5 write scope:
+Within ModelHelper.loadTexturesFromJson(ResourceLocation) ONLY, replace its single
+  INVOKESTATIC ModelHelper.getReaderForResource(ResourceLocation)Reader
+with
+  INVOKESTATIC c4/conarm/client/utils/OptionalArmorModifierModels
+      .getReaderForTextureDefinition(ResourceLocation)Reader
+Do not replace ModelHelper.getReaderForResource itself (required delegation).
+Both vanilla and StellarCore modifier paths call loadTexturesFromJson.
+
+Worker5 emits only changed ConArm ClientProxy/helper class entries; does not
+rewrite any shipped JAR, common ModelHelper, path normalization, or git state.
+
+DELIVERY COMPLETE (2026-12-10)
+
+Verified artifact: artifacts/conarm-entries.jar
+Manifest: artifacts/conarm-entries.json (verified=true; per-entry SHA-256 included)
+Artifact SHA-256: e37c1aeae9987186872d27eac657f58e547a5e1b1bc5d0a9421f97bef681d3a1
+Exact integration entries (Java 8, major 52; no helper inner classes):
+  c4/conarm/proxy/ClientProxy.class
+  c4/conarm/client/utils/OptionalArmorModifierModels.class
+
+Empty texture definition is {"textures":{}}. The real ModelTextureDeserializer
+requires the textures entry, so a bare {} is invalid. Default registration uses
+the modifier identifier verbatim; it must not append another _armor suffix.
+
+Build from the recorded input baseline, at repository root:
+  python -B patches/tconstruct-thermaltinkering-fixes/conarm/build.py
+The default JDK is the installed Java 25 runtime-epsilon; javac uses --release 8.
+The build reuses JeiFoamPatchIO, its existing Java 8 adapter, installed ASM and
+shared named-resource API fixtures read-only. Only the two entries above ship.
+
+test-results.txt: 605 assertions passed with -Xverify:all. The regression runs
+the original registration delegate, real ModelHelper texture parser and
+ModelTextureDeserializer, and the original vanilla/StellarCore cache and reload
+consumer bodies in isolated test shells. It covers 57 actual optional misses,
+89 shipped valid modifier definitions (all 30 ConArm models), late pack addition
+and removal, replacing the current resource manager, 8 concurrent StellarCore
+loads, explicit/required/unmarked misses, non-FileNotFound lookup IO, stream
+open/read FileNotFound and IO, malformed JSON, and closing readers on failure.
+Only unrelated initialization, the enabled parallel-loader setting, named game
+API fixtures, and test log capture are supplied by the regression harness.
+
+All preserved-input hash comparisons finished successfully before notifying
+main that integration/install may start. No subsequent protected JAR reads,
+baseline comparisons, installations, signature changes, or git writes by Worker5.
+Main owns the single ModelHelper call wiring, all signature/fingerprint metadata
+work, fingerprint event severity, and model path normalization.

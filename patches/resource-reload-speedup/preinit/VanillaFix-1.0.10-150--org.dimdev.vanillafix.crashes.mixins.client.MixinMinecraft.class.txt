@@ -1,0 +1,893 @@
+Compiled from "MixinMinecraft.java"
+public abstract class org.dimdev.vanillafix.crashes.mixins.client.MixinMinecraft implements net.minecraft.util.IThreadListener,net.minecraft.profiler.ISnooperInfo,org.dimdev.vanillafix.crashes.IPatchedMinecraft {
+  private static org.apache.logging.log4j.Logger field_147123_G;
+
+  volatile boolean field_71425_J;
+
+  private boolean field_71434_R;
+
+  private net.minecraft.crash.CrashReport field_71433_S;
+
+  private long field_83002_am;
+
+  public static byte[] field_71444_a;
+
+  public net.minecraft.client.renderer.RenderGlobal field_71438_f;
+
+  public net.minecraft.client.settings.GameSettings field_71474_y;
+
+  public net.minecraft.client.gui.GuiIngame field_71456_v;
+
+  public net.minecraft.client.renderer.EntityRenderer field_71460_t;
+
+  private java.util.Queue<java.util.concurrent.FutureTask<?>> field_152351_aB;
+
+  private boolean field_184129_aV;
+
+  private net.minecraft.server.integrated.IntegratedServer field_71437_Z;
+
+  private boolean field_71455_al;
+
+  public net.minecraft.client.gui.GuiScreen field_71462_r;
+
+  public int field_71443_c;
+
+  public int field_71440_d;
+
+  public net.minecraft.client.renderer.texture.TextureManager field_71446_o;
+
+  public net.minecraft.client.gui.FontRenderer field_71466_p;
+
+  private int field_71429_W;
+
+  private net.minecraft.client.shader.Framebuffer field_147124_at;
+
+  private net.minecraft.client.resources.IReloadableResourceManager field_110451_am;
+
+  private net.minecraft.client.audio.SoundHandler field_147127_av;
+
+  private java.util.List<net.minecraft.client.resources.IResourcePack> field_110449_ao;
+
+  private net.minecraft.client.resources.LanguageManager field_135017_as;
+
+  private net.minecraft.client.resources.data.MetadataSerializer field_110452_an;
+
+  public net.minecraft.client.LoadingScreenRenderer field_71461_s;
+
+  private boolean crashIntegratedServerNextTick;
+
+  private int clientCrashCount;
+
+  private int serverCrashCount;
+
+  public org.dimdev.vanillafix.crashes.mixins.client.MixinMinecraft();
+    Code:
+         0: aload_0
+         1: invokespecial #85                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iconst_0
+         6: putfield      #87                 // Field clientCrashCount:I
+         9: aload_0
+        10: iconst_0
+        11: putfield      #89                 // Field serverCrashCount:I
+        14: return
+
+  private void func_71384_a() throws org.lwjgl.LWJGLException, java.io.IOException;
+    Code:
+         0: return
+
+  private void func_71411_J() throws java.io.IOException;
+    Code:
+         0: return
+
+  public void func_147108_a(net.minecraft.client.gui.GuiScreen);
+    Code:
+         0: return
+
+  public net.minecraft.crash.CrashReport func_71396_d(net.minecraft.crash.CrashReport);
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public void func_71405_e();
+    Code:
+         0: return
+
+  public abstract net.minecraft.client.network.NetHandlerPlayClient func_147114_u();
+
+  public static long func_71386_F();
+    Code:
+         0: lconst_0
+         1: lreturn
+
+  public abstract void func_71403_a(net.minecraft.client.multiplayer.WorldClient);
+
+  public abstract net.minecraft.client.gui.toasts.GuiToast func_193033_an();
+
+  protected abstract void func_175609_am() throws org.lwjgl.LWJGLException;
+
+  public abstract void func_110436_a();
+
+  public abstract net.minecraft.client.renderer.texture.TextureManager func_110434_K();
+
+  public abstract void func_175601_h();
+
+  protected abstract void func_71361_d(java.lang.String);
+
+  public void func_99999_d();
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: putfield      #129                // Field field_71425_J:Z
+         5: aload_0
+         6: invokespecial #131                // Method func_71384_a:()V
+         9: goto          30
+        12: astore_1
+        13: aload_1
+        14: ldc           #133                // String Initializing game
+        16: invokestatic  #139                // Method net/minecraft/crash/CrashReport.func_85055_a:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/crash/CrashReport;
+        19: astore_2
+        20: aload_0
+        21: aload_0
+        22: aload_2
+        23: invokevirtual #141                // Method func_71396_d:(Lnet/minecraft/crash/CrashReport;)Lnet/minecraft/crash/CrashReport;
+        26: invokevirtual #145                // Method displayInitErrorScreen:(Lnet/minecraft/crash/CrashReport;)V
+        29: return
+        30: aload_0
+        31: getfield      #129                // Field field_71425_J:Z
+        34: ifeq          211
+        37: aload_0
+        38: getfield      #147                // Field field_71434_R:Z
+        41: ifeq          51
+        44: aload_0
+        45: getfield      #149                // Field field_71433_S:Lnet/minecraft/crash/CrashReport;
+        48: ifnonnull     168
+        51: aload_0
+        52: invokespecial #151                // Method func_71411_J:()V
+        55: goto          30
+        58: astore_1
+        59: aload_0
+        60: dup
+        61: getfield      #87                 // Field clientCrashCount:I
+        64: iconst_1
+        65: iadd
+        66: putfield      #87                 // Field clientCrashCount:I
+        69: aload_0
+        70: aload_1
+        71: invokevirtual #155                // Method net/minecraft/util/ReportedException.func_71575_a:()Lnet/minecraft/crash/CrashReport;
+        74: invokevirtual #141                // Method func_71396_d:(Lnet/minecraft/crash/CrashReport;)Lnet/minecraft/crash/CrashReport;
+        77: pop
+        78: aload_0
+        79: aload_1
+        80: invokevirtual #155                // Method net/minecraft/util/ReportedException.func_71575_a:()Lnet/minecraft/crash/CrashReport;
+        83: invokevirtual #158                // Method addInfoToCrash:(Lnet/minecraft/crash/CrashReport;)V
+        86: aload_0
+        87: invokevirtual #161                // Method resetGameState:()V
+        90: getstatic     #163                // Field field_147123_G:Lorg/apache/logging/log4j/Logger;
+        93: ldc           #165                // String Reported exception thrown!
+        95: aload_1
+        96: invokeinterface #171,  3          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       101: aload_0
+       102: aload_1
+       103: invokevirtual #155                // Method net/minecraft/util/ReportedException.func_71575_a:()Lnet/minecraft/crash/CrashReport;
+       106: invokevirtual #174                // Method displayCrashScreen:(Lnet/minecraft/crash/CrashReport;)V
+       109: goto          30
+       112: astore_1
+       113: aload_0
+       114: dup
+       115: getfield      #87                 // Field clientCrashCount:I
+       118: iconst_1
+       119: iadd
+       120: putfield      #87                 // Field clientCrashCount:I
+       123: new           #135                // class net/minecraft/crash/CrashReport
+       126: dup
+       127: ldc           #176                // String Unexpected error
+       129: aload_1
+       130: invokespecial #178                // Method net/minecraft/crash/CrashReport."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       133: astore_2
+       134: aload_0
+       135: aload_2
+       136: invokevirtual #141                // Method func_71396_d:(Lnet/minecraft/crash/CrashReport;)Lnet/minecraft/crash/CrashReport;
+       139: pop
+       140: aload_0
+       141: aload_2
+       142: invokevirtual #158                // Method addInfoToCrash:(Lnet/minecraft/crash/CrashReport;)V
+       145: aload_0
+       146: invokevirtual #161                // Method resetGameState:()V
+       149: getstatic     #163                // Field field_147123_G:Lorg/apache/logging/log4j/Logger;
+       152: ldc           #180                // String Unreported exception thrown!
+       154: aload_1
+       155: invokeinterface #171,  3          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       160: aload_0
+       161: aload_2
+       162: invokevirtual #174                // Method displayCrashScreen:(Lnet/minecraft/crash/CrashReport;)V
+       165: goto          30
+       168: aload_0
+       169: dup
+       170: getfield      #89                 // Field serverCrashCount:I
+       173: iconst_1
+       174: iadd
+       175: putfield      #89                 // Field serverCrashCount:I
+       178: aload_0
+       179: aload_0
+       180: getfield      #149                // Field field_71433_S:Lnet/minecraft/crash/CrashReport;
+       183: invokevirtual #158                // Method addInfoToCrash:(Lnet/minecraft/crash/CrashReport;)V
+       186: aload_0
+       187: invokevirtual #183                // Method func_71398_f:()V
+       190: aload_0
+       191: aload_0
+       192: getfield      #149                // Field field_71433_S:Lnet/minecraft/crash/CrashReport;
+       195: invokevirtual #174                // Method displayCrashScreen:(Lnet/minecraft/crash/CrashReport;)V
+       198: aload_0
+       199: iconst_0
+       200: putfield      #147                // Field field_71434_R:Z
+       203: aload_0
+       204: aconst_null
+       205: putfield      #149                // Field field_71433_S:Lnet/minecraft/crash/CrashReport;
+       208: goto          30
+       211: aload_0
+       212: invokevirtual #185                // Method func_71405_e:()V
+       215: goto          233
+       218: astore_1
+       219: aload_0
+       220: invokevirtual #185                // Method func_71405_e:()V
+       223: goto          233
+       226: astore_3
+       227: aload_0
+       228: invokevirtual #185                // Method func_71405_e:()V
+       231: aload_3
+       232: athrow
+       233: return
+      Exception table:
+         from    to  target type
+             5     9    12   Class java/lang/Throwable
+            51    55    58   Class net/minecraft/util/ReportedException
+            51    55   112   Class java/lang/Throwable
+            30   211   218   Class net/minecraft/util/MinecraftError
+            30   211   226   any
+
+  public void addInfoToCrash(net.minecraft.crash.CrashReport);
+    Code:
+         0: aload_1
+         1: invokevirtual #194                // Method net/minecraft/crash/CrashReport.func_85056_g:()Lnet/minecraft/crash/CrashReportCategory;
+         4: ldc           #196                // String Client Crashes Since Restart
+         6: aload_0
+         7: invokedynamic #215,  0            // InvokeDynamic #0:call:(Lorg/dimdev/vanillafix/crashes/mixins/client/MixinMinecraft;)Lnet/minecraft/crash/ICrashReportDetail;
+        12: invokevirtual #221                // Method net/minecraft/crash/CrashReportCategory.func_189529_a:(Ljava/lang/String;Lnet/minecraft/crash/ICrashReportDetail;)V
+        15: aload_1
+        16: invokevirtual #194                // Method net/minecraft/crash/CrashReport.func_85056_g:()Lnet/minecraft/crash/CrashReportCategory;
+        19: ldc           #223                // String Integrated Server Crashes Since Restart
+        21: aload_0
+        22: invokedynamic #228,  0            // InvokeDynamic #1:call:(Lorg/dimdev/vanillafix/crashes/mixins/client/MixinMinecraft;)Lnet/minecraft/crash/ICrashReportDetail;
+        27: invokevirtual #221                // Method net/minecraft/crash/CrashReportCategory.func_189529_a:(Ljava/lang/String;Lnet/minecraft/crash/ICrashReportDetail;)V
+        30: return
+
+  public void displayInitErrorScreen(net.minecraft.crash.CrashReport);
+    Code:
+         0: aload_1
+         1: invokestatic  #233                // Method org/dimdev/vanillafix/crashes/CrashUtils.outputReport:(Lnet/minecraft/crash/CrashReport;)V
+         4: ldc           #235                // class org/dimdev/vanillafix/VanillaFix
+         6: invokevirtual #241                // Method java/lang/Class.getProtectionDomain:()Ljava/security/ProtectionDomain;
+         9: invokevirtual #247                // Method java/security/ProtectionDomain.getCodeSource:()Ljava/security/CodeSource;
+        12: invokevirtual #253                // Method java/security/CodeSource.getLocation:()Ljava/net/URL;
+        15: astore_2
+        16: aload_2
+        17: invokevirtual #258                // Method java/net/URL.getProtocol:()Ljava/lang/String;
+        20: ldc_w         #260                // String jar
+        23: invokevirtual #266                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        26: ifeq          54
+        29: new           #255                // class java/net/URL
+        32: dup
+        33: aload_2
+        34: invokevirtual #269                // Method java/net/URL.getFile:()Ljava/lang/String;
+        37: iconst_0
+        38: aload_2
+        39: invokevirtual #269                // Method java/net/URL.getFile:()Ljava/lang/String;
+        42: bipush        33
+        44: invokevirtual #273                // Method java/lang/String.indexOf:(I)I
+        47: invokevirtual #277                // Method java/lang/String.substring:(II)Ljava/lang/String;
+        50: invokespecial #279                // Method java/net/URL."<init>":(Ljava/lang/String;)V
+        53: astore_2
+        54: new           #281                // class java/io/File
+        57: dup
+        58: aload_2
+        59: invokevirtual #285                // Method java/net/URL.toURI:()Ljava/net/URI;
+        62: invokespecial #288                // Method java/io/File."<init>":(Ljava/net/URI;)V
+        65: astore_3
+        66: aload_0
+        67: getfield      #290                // Field field_110449_ao:Ljava/util/List;
+        70: aload_3
+        71: invokevirtual #294                // Method java/io/File.isDirectory:()Z
+        74: ifeq          88
+        77: new           #296                // class net/minecraft/client/resources/FolderResourcePack
+        80: dup
+        81: aload_3
+        82: invokespecial #299                // Method net/minecraft/client/resources/FolderResourcePack."<init>":(Ljava/io/File;)V
+        85: goto          96
+        88: new           #303                // class net/minecraft/client/resources/FileResourcePack
+        91: dup
+        92: aload_3
+        93: invokespecial #304                // Method net/minecraft/client/resources/FileResourcePack."<init>":(Ljava/io/File;)V
+        96: invokeinterface #309,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       101: pop
+       102: goto          118
+       105: astore_2
+       106: getstatic     #163                // Field field_147123_G:Lorg/apache/logging/log4j/Logger;
+       109: ldc_w         #311                // String Failed to load VanillaFix resource pack
+       112: aload_2
+       113: invokeinterface #314,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       118: aload_0
+       119: new           #316                // class net/minecraft/client/resources/SimpleReloadableResourceManager
+       122: dup
+       123: aload_0
+       124: getfield      #318                // Field field_110452_an:Lnet/minecraft/client/resources/data/MetadataSerializer;
+       127: invokespecial #321                // Method net/minecraft/client/resources/SimpleReloadableResourceManager."<init>":(Lnet/minecraft/client/resources/data/MetadataSerializer;)V
+       130: putfield      #323                // Field field_110451_am:Lnet/minecraft/client/resources/IReloadableResourceManager;
+       133: aload_0
+       134: new           #325                // class net/minecraft/client/renderer/texture/TextureManager
+       137: dup
+       138: aload_0
+       139: getfield      #323                // Field field_110451_am:Lnet/minecraft/client/resources/IReloadableResourceManager;
+       142: invokespecial #328                // Method net/minecraft/client/renderer/texture/TextureManager."<init>":(Lnet/minecraft/client/resources/IResourceManager;)V
+       145: putfield      #330                // Field field_71446_o:Lnet/minecraft/client/renderer/texture/TextureManager;
+       148: aload_0
+       149: getfield      #323                // Field field_110451_am:Lnet/minecraft/client/resources/IReloadableResourceManager;
+       152: aload_0
+       153: getfield      #330                // Field field_71446_o:Lnet/minecraft/client/renderer/texture/TextureManager;
+       156: invokeinterface #336,  2          // InterfaceMethod net/minecraft/client/resources/IReloadableResourceManager.func_110542_a:(Lnet/minecraft/client/resources/IResourceManagerReloadListener;)V
+       161: aload_0
+       162: new           #338                // class net/minecraft/client/resources/LanguageManager
+       165: dup
+       166: aload_0
+       167: getfield      #318                // Field field_110452_an:Lnet/minecraft/client/resources/data/MetadataSerializer;
+       170: aload_0
+       171: getfield      #340                // Field field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+       174: getfield      #346                // Field net/minecraft/client/settings/GameSettings.field_74363_ab:Ljava/lang/String;
+       177: invokespecial #349                // Method net/minecraft/client/resources/LanguageManager."<init>":(Lnet/minecraft/client/resources/data/MetadataSerializer;Ljava/lang/String;)V
+       180: putfield      #351                // Field field_135017_as:Lnet/minecraft/client/resources/LanguageManager;
+       183: aload_0
+       184: getfield      #323                // Field field_110451_am:Lnet/minecraft/client/resources/IReloadableResourceManager;
+       187: aload_0
+       188: getfield      #351                // Field field_135017_as:Lnet/minecraft/client/resources/LanguageManager;
+       191: invokeinterface #336,  2          // InterfaceMethod net/minecraft/client/resources/IReloadableResourceManager.func_110542_a:(Lnet/minecraft/client/resources/IResourceManagerReloadListener;)V
+       196: aload_0
+       197: invokevirtual #353                // Method func_110436_a:()V
+       200: aload_0
+       201: new           #355                // class net/minecraft/client/gui/FontRenderer
+       204: dup
+       205: aload_0
+       206: getfield      #340                // Field field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+       209: new           #357                // class net/minecraft/util/ResourceLocation
+       212: dup
+       213: ldc_w         #359                // String textures/font/ascii.png
+       216: invokespecial #360                // Method net/minecraft/util/ResourceLocation."<init>":(Ljava/lang/String;)V
+       219: aload_0
+       220: getfield      #330                // Field field_71446_o:Lnet/minecraft/client/renderer/texture/TextureManager;
+       223: iconst_0
+       224: invokespecial #363                // Method net/minecraft/client/gui/FontRenderer."<init>":(Lnet/minecraft/client/settings/GameSettings;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/renderer/texture/TextureManager;Z)V
+       227: putfield      #365                // Field field_71466_p:Lnet/minecraft/client/gui/FontRenderer;
+       230: aload_0
+       231: getfield      #323                // Field field_110451_am:Lnet/minecraft/client/resources/IReloadableResourceManager;
+       234: aload_0
+       235: getfield      #365                // Field field_71466_p:Lnet/minecraft/client/gui/FontRenderer;
+       238: invokeinterface #336,  2          // InterfaceMethod net/minecraft/client/resources/IReloadableResourceManager.func_110542_a:(Lnet/minecraft/client/resources/IResourceManagerReloadListener;)V
+       243: aload_0
+       244: new           #367                // class net/minecraft/client/audio/SoundHandler
+       247: dup
+       248: aload_0
+       249: getfield      #323                // Field field_110451_am:Lnet/minecraft/client/resources/IReloadableResourceManager;
+       252: aload_0
+       253: getfield      #340                // Field field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+       256: invokespecial #370                // Method net/minecraft/client/audio/SoundHandler."<init>":(Lnet/minecraft/client/resources/IResourceManager;Lnet/minecraft/client/settings/GameSettings;)V
+       259: putfield      #372                // Field field_147127_av:Lnet/minecraft/client/audio/SoundHandler;
+       262: aload_0
+       263: getfield      #323                // Field field_110451_am:Lnet/minecraft/client/resources/IReloadableResourceManager;
+       266: aload_0
+       267: getfield      #372                // Field field_147127_av:Lnet/minecraft/client/audio/SoundHandler;
+       270: invokeinterface #336,  2          // InterfaceMethod net/minecraft/client/resources/IReloadableResourceManager.func_110542_a:(Lnet/minecraft/client/resources/IResourceManagerReloadListener;)V
+       275: aload_0
+       276: iconst_1
+       277: putfield      #129                // Field field_71425_J:Z
+       280: invokestatic  #377                // Method net/minecraftforge/fml/client/SplashProgress.pause:()V
+       283: goto          287
+       286: astore_2
+       287: aload_0
+       288: new           #379                // class org/dimdev/vanillafix/crashes/GuiInitErrorScreen
+       291: dup
+       292: aload_1
+       293: invokespecial #381                // Method org/dimdev/vanillafix/crashes/GuiInitErrorScreen."<init>":(Lnet/minecraft/crash/CrashReport;)V
+       296: invokespecial #384                // Method runGUILoop:(Lnet/minecraft/client/gui/GuiScreen;)V
+       299: goto          336
+       302: astore_2
+       303: getstatic     #163                // Field field_147123_G:Lorg/apache/logging/log4j/Logger;
+       306: ldc_w         #386                // String An uncaught exception occured while displaying the init error screen, making normal report instead
+       309: aload_2
+       310: invokeinterface #314,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       315: aload_0
+       316: aload_1
+       317: invokevirtual #389                // Method func_71377_b:(Lnet/minecraft/crash/CrashReport;)V
+       320: aload_1
+       321: invokevirtual #393                // Method net/minecraft/crash/CrashReport.func_71497_f:()Ljava/io/File;
+       324: ifnull        331
+       327: iconst_m1
+       328: goto          333
+       331: bipush        -2
+       333: invokestatic  #399                // Method java/lang/System.exit:(I)V
+       336: return
+      Exception table:
+         from    to  target type
+             4   102   105   Class java/lang/Throwable
+           280   283   286   Class java/lang/Throwable
+             4   299   302   Class java/lang/Throwable
+
+  private void runGUILoop(net.minecraft.client.gui.GuiScreen) throws java.io.IOException;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #406                // Method func_147108_a:(Lnet/minecraft/client/gui/GuiScreen;)V
+         5: aload_0
+         6: getfield      #129                // Field field_71425_J:Z
+         9: ifeq          293
+        12: aload_0
+        13: getfield      #408                // Field field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+        16: ifnull        293
+        19: aload_0
+        20: getfield      #408                // Field field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+        23: instanceof    #410                // class net/minecraft/client/gui/GuiMainMenu
+        26: ifne          293
+        29: ldc_w         #412                // String custommainmenu
+        32: invokestatic  #418                // Method net/minecraftforge/fml/common/Loader.isModLoaded:(Ljava/lang/String;)Z
+        35: ifeq          48
+        38: aload_0
+        39: getfield      #408                // Field field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+        42: instanceof    #420                // class lumien/custommainmenu/gui/GuiCustom
+        45: ifne          293
+        48: invokestatic  #425                // Method org/lwjgl/opengl/Display.isCreated:()Z
+        51: ifeq          64
+        54: invokestatic  #428                // Method org/lwjgl/opengl/Display.isCloseRequested:()Z
+        57: ifeq          64
+        60: iconst_0
+        61: invokestatic  #399                // Method java/lang/System.exit:(I)V
+        64: aload_0
+        65: sipush        10000
+        68: putfield      #430                // Field field_71429_W:I
+        71: aload_0
+        72: getfield      #408                // Field field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+        75: invokevirtual #435                // Method net/minecraft/client/gui/GuiScreen.func_146269_k:()V
+        78: aload_0
+        79: getfield      #408                // Field field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+        82: invokevirtual #438                // Method net/minecraft/client/gui/GuiScreen.func_73876_c:()V
+        85: invokestatic  #443                // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+        88: sipush        16640
+        91: invokestatic  #446                // Method net/minecraft/client/renderer/GlStateManager.func_179086_m:(I)V
+        94: aload_0
+        95: getfield      #448                // Field field_147124_at:Lnet/minecraft/client/shader/Framebuffer;
+        98: iconst_1
+        99: invokevirtual #454                // Method net/minecraft/client/shader/Framebuffer.func_147610_a:(Z)V
+       102: invokestatic  #457                // Method net/minecraft/client/renderer/GlStateManager.func_179098_w:()V
+       105: iconst_0
+       106: iconst_0
+       107: aload_0
+       108: getfield      #459                // Field field_71443_c:I
+       111: aload_0
+       112: getfield      #461                // Field field_71440_d:I
+       115: invokestatic  #465                // Method net/minecraft/client/renderer/GlStateManager.func_179083_b:(IIII)V
+       118: new           #467                // class net/minecraft/client/gui/ScaledResolution
+       121: dup
+       122: aload_0
+       123: checkcast     #469                // class net/minecraft/client/Minecraft
+       126: invokespecial #472                // Method net/minecraft/client/gui/ScaledResolution."<init>":(Lnet/minecraft/client/Minecraft;)V
+       129: astore_2
+       130: sipush        256
+       133: invokestatic  #446                // Method net/minecraft/client/renderer/GlStateManager.func_179086_m:(I)V
+       136: sipush        5889
+       139: invokestatic  #475                // Method net/minecraft/client/renderer/GlStateManager.func_179128_n:(I)V
+       142: invokestatic  #478                // Method net/minecraft/client/renderer/GlStateManager.func_179096_D:()V
+       145: dconst_0
+       146: aload_2
+       147: invokevirtual #482                // Method net/minecraft/client/gui/ScaledResolution.func_78327_c:()D
+       150: aload_2
+       151: invokevirtual #485                // Method net/minecraft/client/gui/ScaledResolution.func_78324_d:()D
+       154: dconst_0
+       155: ldc2_w        #486                // double 1000.0d
+       158: ldc2_w        #488                // double 3000.0d
+       161: invokestatic  #493                // Method net/minecraft/client/renderer/GlStateManager.func_179130_a:(DDDDDD)V
+       164: sipush        5888
+       167: invokestatic  #475                // Method net/minecraft/client/renderer/GlStateManager.func_179128_n:(I)V
+       170: invokestatic  #478                // Method net/minecraft/client/renderer/GlStateManager.func_179096_D:()V
+       173: fconst_0
+       174: fconst_0
+       175: ldc_w         #494                // float -2000.0f
+       178: invokestatic  #498                // Method net/minecraft/client/renderer/GlStateManager.func_179109_b:(FFF)V
+       181: sipush        256
+       184: invokestatic  #446                // Method net/minecraft/client/renderer/GlStateManager.func_179086_m:(I)V
+       187: aload_2
+       188: invokevirtual #502                // Method net/minecraft/client/gui/ScaledResolution.func_78326_a:()I
+       191: istore_3
+       192: aload_2
+       193: invokevirtual #505                // Method net/minecraft/client/gui/ScaledResolution.func_78328_b:()I
+       196: istore        4
+       198: invokestatic  #510                // Method org/lwjgl/input/Mouse.getX:()I
+       201: iload_3
+       202: imul
+       203: aload_0
+       204: getfield      #459                // Field field_71443_c:I
+       207: idiv
+       208: istore        5
+       210: iload         4
+       212: invokestatic  #513                // Method org/lwjgl/input/Mouse.getY:()I
+       215: iload         4
+       217: imul
+       218: aload_0
+       219: getfield      #461                // Field field_71440_d:I
+       222: idiv
+       223: isub
+       224: iconst_1
+       225: isub
+       226: istore        6
+       228: aload_0
+       229: getfield      #408                // Field field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+       232: iload         5
+       234: iload         6
+       236: fconst_0
+       237: invokevirtual #517                // Method net/minecraft/client/gui/GuiScreen.func_73863_a:(IIF)V
+       240: aload_0
+       241: getfield      #448                // Field field_147124_at:Lnet/minecraft/client/shader/Framebuffer;
+       244: invokevirtual #520                // Method net/minecraft/client/shader/Framebuffer.func_147609_e:()V
+       247: invokestatic  #523                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+       250: invokestatic  #443                // Method net/minecraft/client/renderer/GlStateManager.func_179094_E:()V
+       253: aload_0
+       254: getfield      #448                // Field field_147124_at:Lnet/minecraft/client/shader/Framebuffer;
+       257: aload_0
+       258: getfield      #459                // Field field_71443_c:I
+       261: aload_0
+       262: getfield      #461                // Field field_71440_d:I
+       265: invokevirtual #527                // Method net/minecraft/client/shader/Framebuffer.func_147615_c:(II)V
+       268: invokestatic  #523                // Method net/minecraft/client/renderer/GlStateManager.func_179121_F:()V
+       271: aload_0
+       272: invokevirtual #529                // Method func_175601_h:()V
+       275: invokestatic  #534                // Method java/lang/Thread.yield:()V
+       278: bipush        60
+       280: invokestatic  #537                // Method org/lwjgl/opengl/Display.sync:(I)V
+       283: aload_0
+       284: ldc_w         #539                // String VanillaFix GUI Loop
+       287: invokevirtual #541                // Method func_71361_d:(Ljava/lang/String;)V
+       290: goto          5
+       293: return
+
+  public void displayCrashScreen(net.minecraft.crash.CrashReport);
+    Code:
+         0: aload_1
+         1: invokestatic  #233                // Method org/dimdev/vanillafix/crashes/CrashUtils.outputReport:(Lnet/minecraft/crash/CrashReport;)V
+         4: aload_0
+         5: iconst_0
+         6: putfield      #147                // Field field_71434_R:Z
+         9: aload_0
+        10: ldc2_w        #549                // long -1l
+        13: putfield      #552                // Field field_83002_am:J
+        16: aload_0
+        17: iconst_0
+        18: putfield      #554                // Field crashIntegratedServerNextTick:Z
+        21: aload_0
+        22: getfield      #340                // Field field_71474_y:Lnet/minecraft/client/settings/GameSettings;
+        25: iconst_0
+        26: putfield      #557                // Field net/minecraft/client/settings/GameSettings.field_74330_P:Z
+        29: aload_0
+        30: getfield      #559                // Field field_71456_v:Lnet/minecraft/client/gui/GuiIngame;
+        33: invokevirtual #565                // Method net/minecraft/client/gui/GuiIngame.func_146158_b:()Lnet/minecraft/client/gui/GuiNewChat;
+        36: iconst_1
+        37: invokevirtual #570                // Method net/minecraft/client/gui/GuiNewChat.func_146231_a:(Z)V
+        40: aload_0
+        41: new           #572                // class org/dimdev/vanillafix/crashes/GuiCrashScreen
+        44: dup
+        45: aload_1
+        46: invokespecial #573                // Method org/dimdev/vanillafix/crashes/GuiCrashScreen."<init>":(Lnet/minecraft/crash/CrashReport;)V
+        49: invokespecial #384                // Method runGUILoop:(Lnet/minecraft/client/gui/GuiScreen;)V
+        52: goto          89
+        55: astore_2
+        56: getstatic     #163                // Field field_147123_G:Lorg/apache/logging/log4j/Logger;
+        59: ldc_w         #575                // String An uncaught exception occured while displaying the crash screen, making normal report instead
+        62: aload_2
+        63: invokeinterface #314,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        68: aload_0
+        69: aload_1
+        70: invokevirtual #389                // Method func_71377_b:(Lnet/minecraft/crash/CrashReport;)V
+        73: aload_1
+        74: invokevirtual #393                // Method net/minecraft/crash/CrashReport.func_71497_f:()Ljava/io/File;
+        77: ifnull        84
+        80: iconst_m1
+        81: goto          86
+        84: bipush        -2
+        86: invokestatic  #399                // Method java/lang/System.exit:(I)V
+        89: return
+      Exception table:
+         from    to  target type
+             0    52    55   Class java/lang/Throwable
+
+  public void func_71377_b(net.minecraft.crash.CrashReport);
+    Code:
+         0: aload_1
+         1: invokestatic  #233                // Method org/dimdev/vanillafix/crashes/CrashUtils.outputReport:(Lnet/minecraft/crash/CrashReport;)V
+         4: return
+
+  public void resetGameState();
+    Code:
+         0: iconst_m1
+         1: istore_1
+         2: getstatic     #577                // Field field_71444_a:[B
+         5: ifnull        19
+         8: getstatic     #577                // Field field_71444_a:[B
+        11: arraylength
+        12: istore_1
+        13: iconst_0
+        14: newarray       byte
+        16: putstatic     #577                // Field field_71444_a:[B
+        19: goto          23
+        22: astore_2
+        23: invokestatic  #582                // Method org/dimdev/vanillafix/crashes/StateManager.resetStates:()V
+        26: aload_0
+        27: invokevirtual #584                // Method func_147114_u:()Lnet/minecraft/client/network/NetHandlerPlayClient;
+        30: ifnull        53
+        33: aload_0
+        34: invokevirtual #584                // Method func_147114_u:()Lnet/minecraft/client/network/NetHandlerPlayClient;
+        37: invokevirtual #590                // Method net/minecraft/client/network/NetHandlerPlayClient.func_147298_b:()Lnet/minecraft/network/NetworkManager;
+        40: new           #592                // class net/minecraft/util/text/TextComponentString
+        43: dup
+        44: ldc_w         #594                // String [VanillaFix] Client crashed
+        47: invokespecial #595                // Method net/minecraft/util/text/TextComponentString."<init>":(Ljava/lang/String;)V
+        50: invokevirtual #601                // Method net/minecraft/network/NetworkManager.func_150718_a:(Lnet/minecraft/util/text/ITextComponent;)V
+        53: aload_0
+        54: aconst_null
+        55: invokevirtual #603                // Method func_71403_a:(Lnet/minecraft/client/multiplayer/WorldClient;)V
+        58: aload_0
+        59: getfield      #605                // Field field_71460_t:Lnet/minecraft/client/renderer/EntityRenderer;
+        62: invokevirtual #610                // Method net/minecraft/client/renderer/EntityRenderer.func_147702_a:()Z
+        65: ifeq          75
+        68: aload_0
+        69: getfield      #605                // Field field_71460_t:Lnet/minecraft/client/renderer/EntityRenderer;
+        72: invokevirtual #613                // Method net/minecraft/client/renderer/EntityRenderer.func_181022_b:()V
+        75: aload_0
+        76: getfield      #615                // Field field_152351_aB:Ljava/util/Queue;
+        79: invokeinterface #620,  1          // InterfaceMethod java/util/Queue.clear:()V
+        84: invokestatic  #625                // Method org/dimdev/utils/GlUtil.resetState:()V
+        87: iload_1
+        88: iconst_m1
+        89: if_icmpeq     102
+        92: iload_1
+        93: newarray       byte
+        95: putstatic     #577                // Field field_71444_a:[B
+        98: goto          102
+       101: astore_2
+       102: invokestatic  #628                // Method java/lang/System.gc:()V
+       105: goto          131
+       108: astore_1
+       109: getstatic     #163                // Field field_147123_G:Lorg/apache/logging/log4j/Logger;
+       112: ldc_w         #630                // String Failed to reset state after a crash
+       115: aload_1
+       116: invokeinterface #314,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       121: invokestatic  #582                // Method org/dimdev/vanillafix/crashes/StateManager.resetStates:()V
+       124: invokestatic  #625                // Method org/dimdev/utils/GlUtil.resetState:()V
+       127: goto          131
+       130: astore_2
+       131: return
+      Exception table:
+         from    to  target type
+             2    19    22   Class java/lang/Throwable
+            92    98   101   Class java/lang/Throwable
+             0   105   108   Class java/lang/Throwable
+           121   127   130   Class java/lang/Throwable
+
+  public void func_71398_f();
+    Code:
+         0: aload_0
+         1: invokevirtual #161                // Method resetGameState:()V
+         4: return
+
+  private long checkForF3C(net.minecraft.client.Minecraft);
+    Code:
+         0: bipush        61
+         2: invokestatic  #649                // Method org/lwjgl/input/Keyboard.isKeyDown:(I)Z
+         5: ifeq          31
+         8: bipush        46
+        10: invokestatic  #649                // Method org/lwjgl/input/Keyboard.isKeyDown:(I)Z
+        13: ifeq          31
+        16: aload_0
+        17: invokestatic  #651                // Method func_71386_F:()J
+        20: putfield      #552                // Field field_83002_am:J
+        23: aload_0
+        24: iconst_1
+        25: putfield      #653                // Field field_184129_aV:Z
+        28: goto          38
+        31: aload_0
+        32: ldc2_w        #549                // long -1l
+        35: putfield      #552                // Field field_83002_am:J
+        38: aload_0
+        39: getfield      #552                // Field field_83002_am:J
+        42: lconst_0
+        43: lcmp
+        44: ifle          162
+        47: invokestatic  #651                // Method func_71386_F:()J
+        50: aload_0
+        51: getfield      #552                // Field field_83002_am:J
+        54: lsub
+        55: lconst_0
+        56: lcmp
+        57: iflt          162
+        60: invokestatic  #656                // Method net/minecraft/client/gui/GuiScreen.func_146272_n:()Z
+        63: ifeq          116
+        66: invokestatic  #659                // Method net/minecraft/client/gui/GuiScreen.func_175283_s:()Z
+        69: ifeq          95
+        72: aload_0
+        73: getfield      #661                // Field field_71455_al:Z
+        76: ifeq          162
+        79: aload_0
+        80: getfield      #663                // Field field_71437_Z:Lnet/minecraft/server/integrated/IntegratedServer;
+        83: invokedynamic #672,  0            // InvokeDynamic #2:run:()Ljava/lang/Runnable;
+        88: invokevirtual #678                // Method net/minecraft/server/integrated/IntegratedServer.func_152344_a:(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
+        91: pop
+        92: goto          162
+        95: aload_0
+        96: getfield      #615                // Field field_152351_aB:Ljava/util/Queue;
+        99: invokedynamic #685,  0            // InvokeDynamic #3:call:()Ljava/util/concurrent/Callable;
+       104: invokestatic  #691                // Method com/google/common/util/concurrent/ListenableFutureTask.create:(Ljava/util/concurrent/Callable;)Lcom/google/common/util/concurrent/ListenableFutureTask;
+       107: invokeinterface #692,  2          // InterfaceMethod java/util/Queue.add:(Ljava/lang/Object;)Z
+       112: pop
+       113: goto          162
+       116: invokestatic  #659                // Method net/minecraft/client/gui/GuiScreen.func_175283_s:()Z
+       119: ifeq          137
+       122: aload_0
+       123: getfield      #661                // Field field_71455_al:Z
+       126: ifeq          162
+       129: aload_0
+       130: iconst_1
+       131: putfield      #554                // Field crashIntegratedServerNextTick:Z
+       134: goto          162
+       137: new           #125                // class net/minecraft/util/ReportedException
+       140: dup
+       141: new           #135                // class net/minecraft/crash/CrashReport
+       144: dup
+       145: ldc_w         #694                // String Manually triggered client-side debug crash
+       148: new           #123                // class java/lang/Throwable
+       151: dup
+       152: invokespecial #695                // Method java/lang/Throwable."<init>":()V
+       155: invokespecial #178                // Method net/minecraft/crash/CrashReport."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       158: invokespecial #696                // Method net/minecraft/util/ReportedException."<init>":(Lnet/minecraft/crash/CrashReport;)V
+       161: athrow
+       162: ldc2_w        #549                // long -1l
+       165: lreturn
+
+  private boolean isKeyDownF3(int);
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public boolean shouldCrashIntegratedServerNextTick();
+    Code:
+         0: aload_0
+         1: getfield      #554                // Field crashIntegratedServerNextTick:Z
+         4: ireturn
+
+  public void makeErrorNotification(net.minecraft.crash.CrashReport);
+    Code:
+         0: getstatic     #707                // Field org/dimdev/vanillafix/ModConfig.crashes:Lorg/dimdev/vanillafix/ModConfig$Crashes;
+         3: getfield      #710                // Field org/dimdev/vanillafix/ModConfig$Crashes.replaceErrorNotifications:Z
+         6: ifeq          35
+         9: aload_0
+        10: invokevirtual #712                // Method func_193033_an:()Lnet/minecraft/client/gui/toasts/GuiToast;
+        13: ldc_w         #714                // class org/dimdev/vanillafix/crashes/ProblemToast
+        16: getstatic     #720                // Field net/minecraft/client/gui/toasts/IToast.field_193655_b:Ljava/lang/Object;
+        19: invokevirtual #726                // Method net/minecraft/client/gui/toasts/GuiToast.func_192990_a:(Ljava/lang/Class;Ljava/lang/Object;)Lnet/minecraft/client/gui/toasts/IToast;
+        22: checkcast     #714                // class org/dimdev/vanillafix/crashes/ProblemToast
+        25: astore_2
+        26: aload_2
+        27: ifnull        35
+        30: aload_2
+        31: iconst_1
+        32: putfield      #729                // Field org/dimdev/vanillafix/crashes/ProblemToast.hide:Z
+        35: aload_0
+        36: invokevirtual #712                // Method func_193033_an:()Lnet/minecraft/client/gui/toasts/GuiToast;
+        39: new           #714                // class org/dimdev/vanillafix/crashes/ProblemToast
+        42: dup
+        43: aload_1
+        44: invokespecial #730                // Method org/dimdev/vanillafix/crashes/ProblemToast."<init>":(Lnet/minecraft/crash/CrashReport;)V
+        47: invokevirtual #734                // Method net/minecraft/client/gui/toasts/GuiToast.func_192988_a:(Lnet/minecraft/client/gui/toasts/IToast;)V
+        50: return
+
+  private void checkForCtrlI(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: invokestatic  #743                // Method net/minecraft/client/gui/GuiScreen.func_146271_m:()Z
+         3: ifeq          71
+         6: invokestatic  #656                // Method net/minecraft/client/gui/GuiScreen.func_146272_n:()Z
+         9: ifne          71
+        12: invokestatic  #659                // Method net/minecraft/client/gui/GuiScreen.func_175283_s:()Z
+        15: ifne          71
+        18: bipush        23
+        20: invokestatic  #649                // Method org/lwjgl/input/Keyboard.isKeyDown:(I)Z
+        23: ifeq          71
+        26: aload_0
+        27: invokevirtual #712                // Method func_193033_an:()Lnet/minecraft/client/gui/toasts/GuiToast;
+        30: ldc_w         #714                // class org/dimdev/vanillafix/crashes/ProblemToast
+        33: getstatic     #720                // Field net/minecraft/client/gui/toasts/IToast.field_193655_b:Ljava/lang/Object;
+        36: invokevirtual #726                // Method net/minecraft/client/gui/toasts/GuiToast.func_192990_a:(Ljava/lang/Class;Ljava/lang/Object;)Lnet/minecraft/client/gui/toasts/IToast;
+        39: checkcast     #714                // class org/dimdev/vanillafix/crashes/ProblemToast
+        42: astore_2
+        43: aload_2
+        44: ifnull        71
+        47: aload_2
+        48: iconst_1
+        49: putfield      #729                // Field org/dimdev/vanillafix/crashes/ProblemToast.hide:Z
+        52: aload_0
+        53: new           #745                // class org/dimdev/vanillafix/crashes/GuiWarningScreen
+        56: dup
+        57: aload_2
+        58: getfield      #747                // Field org/dimdev/vanillafix/crashes/ProblemToast.report:Lnet/minecraft/crash/CrashReport;
+        61: aload_0
+        62: getfield      #408                // Field field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+        65: invokespecial #750                // Method org/dimdev/vanillafix/crashes/GuiWarningScreen."<init>":(Lnet/minecraft/crash/CrashReport;Lnet/minecraft/client/gui/GuiScreen;)V
+        68: invokevirtual #406                // Method func_147108_a:(Lnet/minecraft/client/gui/GuiScreen;)V
+        71: return
+
+  public void showWarningScreen(net.minecraft.crash.CrashReport);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: aload_1
+         3: invokedynamic #760,  0            // InvokeDynamic #4:run:(Lorg/dimdev/vanillafix/crashes/mixins/client/MixinMinecraft;Lnet/minecraft/crash/CrashReport;)Ljava/lang/Runnable;
+         8: invokevirtual #761                // Method func_152344_a:(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
+        11: pop
+        12: return
+
+  private void lambda$showWarningScreen$4(net.minecraft.crash.CrashReport);
+    Code:
+         0: aload_0
+         1: new           #745                // class org/dimdev/vanillafix/crashes/GuiWarningScreen
+         4: dup
+         5: aload_1
+         6: aload_0
+         7: getfield      #408                // Field field_71462_r:Lnet/minecraft/client/gui/GuiScreen;
+        10: invokespecial #750                // Method org/dimdev/vanillafix/crashes/GuiWarningScreen."<init>":(Lnet/minecraft/crash/CrashReport;Lnet/minecraft/client/gui/GuiScreen;)V
+        13: invokevirtual #406                // Method func_147108_a:(Lnet/minecraft/client/gui/GuiScreen;)V
+        16: return
+
+  private static java.lang.Object lambda$checkForF3C$3() throws java.lang.Exception;
+    Code:
+         0: new           #125                // class net/minecraft/util/ReportedException
+         3: dup
+         4: new           #135                // class net/minecraft/crash/CrashReport
+         7: dup
+         8: ldc_w         #765                // String Manually triggered client-side scheduled task exception
+        11: new           #123                // class java/lang/Throwable
+        14: dup
+        15: invokespecial #695                // Method java/lang/Throwable."<init>":()V
+        18: invokespecial #178                // Method net/minecraft/crash/CrashReport."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        21: invokespecial #696                // Method net/minecraft/util/ReportedException."<init>":(Lnet/minecraft/crash/CrashReport;)V
+        24: athrow
+
+  private static void lambda$checkForF3C$2();
+    Code:
+         0: new           #125                // class net/minecraft/util/ReportedException
+         3: dup
+         4: new           #135                // class net/minecraft/crash/CrashReport
+         7: dup
+         8: ldc_w         #767                // String Manually triggered server-side scheduled task exception
+        11: new           #123                // class java/lang/Throwable
+        14: dup
+        15: invokespecial #695                // Method java/lang/Throwable."<init>":()V
+        18: invokespecial #178                // Method net/minecraft/crash/CrashReport."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        21: invokespecial #696                // Method net/minecraft/util/ReportedException."<init>":(Lnet/minecraft/crash/CrashReport;)V
+        24: athrow
+
+  private java.lang.String lambda$addInfoToCrash$1() throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: getfield      #89                 // Field serverCrashCount:I
+         4: invokestatic  #771                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+         7: areturn
+
+  private java.lang.String lambda$addInfoToCrash$0() throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: getfield      #87                 // Field clientCrashCount:I
+         4: invokestatic  #771                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+         7: areturn
+}

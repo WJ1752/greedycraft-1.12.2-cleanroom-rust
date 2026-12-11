@@ -1,0 +1,965 @@
+Compiled from "PlayerChunkMap.java"
+public class ou {
+  private static final com.google.common.base.Predicate<oq> a;
+    descriptor: Lcom/google/common/base/Predicate;
+
+  private static final com.google.common.base.Predicate<oq> b;
+    descriptor: Lcom/google/common/base/Predicate;
+
+  private final oo c;
+    descriptor: Loo;
+
+  private final java.util.List<oq> d;
+    descriptor: Ljava/util/List;
+
+  private final it.unimi.dsi.fastutil.longs.Long2ObjectMap<ot> e;
+    descriptor: Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;
+
+  private final java.util.Set<ot> f;
+    descriptor: Ljava/util/Set;
+
+  private final java.util.List<ot> g;
+    descriptor: Ljava/util/List;
+
+  private final java.util.List<ot> h;
+    descriptor: Ljava/util/List;
+
+  private final java.util.List<ot> i;
+    descriptor: Ljava/util/List;
+
+  private int j;
+    descriptor: I
+
+  private long k;
+    descriptor: J
+
+  private boolean l;
+    descriptor: Z
+
+  private boolean m;
+    descriptor: Z
+
+  public ou(oo);
+    descriptor: (Loo;)V
+    Code:
+         0: aload_0
+         1: invokespecial #46                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #52                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+         8: putfield      #54                 // Field d:Ljava/util/List;
+        11: aload_0
+        12: new           #56                 // class it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap
+        15: dup
+        16: sipush        4096
+        19: invokespecial #59                 // Method it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap."<init>":(I)V
+        22: putfield      #61                 // Field e:Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;
+        25: aload_0
+        26: invokestatic  #67                 // Method com/google/common/collect/Sets.newHashSet:()Ljava/util/HashSet;
+        29: putfield      #69                 // Field f:Ljava/util/Set;
+        32: aload_0
+        33: invokestatic  #73                 // Method com/google/common/collect/Lists.newLinkedList:()Ljava/util/LinkedList;
+        36: putfield      #75                 // Field g:Ljava/util/List;
+        39: aload_0
+        40: invokestatic  #73                 // Method com/google/common/collect/Lists.newLinkedList:()Ljava/util/LinkedList;
+        43: putfield      #77                 // Field h:Ljava/util/List;
+        46: aload_0
+        47: invokestatic  #52                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+        50: putfield      #79                 // Field i:Ljava/util/List;
+        53: aload_0
+        54: iconst_1
+        55: putfield      #81                 // Field l:Z
+        58: aload_0
+        59: iconst_1
+        60: putfield      #83                 // Field m:Z
+        63: aload_0
+        64: aload_1
+        65: putfield      #85                 // Field c:Loo;
+        68: aload_0
+        69: aload_1
+        70: invokevirtual #91                 // Method oo.u:()Lnet/minecraft/server/MinecraftServer;
+        73: invokevirtual #97                 // Method net/minecraft/server/MinecraftServer.am:()Lpl;
+        76: invokevirtual #103                // Method pl.s:()I
+        79: invokevirtual #105                // Method a:(I)V
+        82: return
+
+  public oo a();
+    descriptor: ()Loo;
+    Code:
+         0: aload_0
+         1: getfield      #85                 // Field c:Loo;
+         4: areturn
+
+  public java.util.Iterator<axw> b();
+    descriptor: ()Ljava/util/Iterator;
+    Code:
+         0: aload_0
+         1: getfield      #79                 // Field i:Ljava/util/List;
+         4: invokeinterface #116,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_1
+        10: new           #11                 // class ou$3
+        13: dup
+        14: aload_0
+        15: aload_1
+        16: invokespecial #119                // Method ou$3."<init>":(Lou;Ljava/util/Iterator;)V
+        19: areturn
+
+  public void c();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: getfield      #85                 // Field c:Loo;
+         4: invokevirtual #125                // Method oo.R:()J
+         7: lstore_1
+         8: lload_1
+         9: aload_0
+        10: getfield      #127                // Field k:J
+        13: lsub
+        14: ldc2_w        #128                // long 8000l
+        17: lcmp
+        18: ifle          72
+        21: aload_0
+        22: lload_1
+        23: putfield      #127                // Field k:J
+        26: iconst_0
+        27: istore_3
+        28: iload_3
+        29: aload_0
+        30: getfield      #79                 // Field i:Ljava/util/List;
+        33: invokeinterface #132,  1          // InterfaceMethod java/util/List.size:()I
+        38: if_icmpge     72
+        41: aload_0
+        42: getfield      #79                 // Field i:Ljava/util/List;
+        45: iload_3
+        46: invokeinterface #136,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        51: checkcast     #138                // class ot
+        54: astore        4
+        56: aload         4
+        58: invokevirtual #140                // Method ot.d:()V
+        61: aload         4
+        63: invokevirtual #142                // Method ot.c:()V
+        66: iinc          3, 1
+        69: goto          28
+        72: aload_0
+        73: getfield      #69                 // Field f:Ljava/util/Set;
+        76: invokeinterface #148,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+        81: ifne          131
+        84: aload_0
+        85: getfield      #69                 // Field f:Ljava/util/Set;
+        88: invokeinterface #149,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        93: astore_3
+        94: aload_3
+        95: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       100: ifeq          122
+       103: aload_3
+       104: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       109: checkcast     #138                // class ot
+       112: astore        4
+       114: aload         4
+       116: invokevirtual #140                // Method ot.d:()V
+       119: goto          94
+       122: aload_0
+       123: getfield      #69                 // Field f:Ljava/util/Set;
+       126: invokeinterface #161,  1          // InterfaceMethod java/util/Set.clear:()V
+       131: aload_0
+       132: getfield      #81                 // Field l:Z
+       135: ifeq          168
+       138: lload_1
+       139: ldc2_w        #162                // long 4l
+       142: lrem
+       143: lconst_0
+       144: lcmp
+       145: ifne          168
+       148: aload_0
+       149: iconst_0
+       150: putfield      #81                 // Field l:Z
+       153: aload_0
+       154: getfield      #77                 // Field h:Ljava/util/List;
+       157: new           #9                  // class ou$4
+       160: dup
+       161: aload_0
+       162: invokespecial #166                // Method ou$4."<init>":(Lou;)V
+       165: invokestatic  #172                // Method java/util/Collections.sort:(Ljava/util/List;Ljava/util/Comparator;)V
+       168: aload_0
+       169: getfield      #83                 // Field m:Z
+       172: ifeq          207
+       175: lload_1
+       176: ldc2_w        #162                // long 4l
+       179: lrem
+       180: ldc2_w        #173                // long 2l
+       183: lcmp
+       184: ifne          207
+       187: aload_0
+       188: iconst_0
+       189: putfield      #83                 // Field m:Z
+       192: aload_0
+       193: getfield      #75                 // Field g:Ljava/util/List;
+       196: new           #7                  // class ou$5
+       199: dup
+       200: aload_0
+       201: invokespecial #175                // Method ou$5."<init>":(Lou;)V
+       204: invokestatic  #172                // Method java/util/Collections.sort:(Ljava/util/List;Ljava/util/Comparator;)V
+       207: aload_0
+       208: getfield      #77                 // Field h:Ljava/util/List;
+       211: invokeinterface #176,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       216: ifne          341
+       219: invokestatic  #181                // Method java/lang/System.nanoTime:()J
+       222: ldc2_w        #182                // long 50000000l
+       225: ladd
+       226: lstore_3
+       227: bipush        49
+       229: istore        5
+       231: aload_0
+       232: getfield      #77                 // Field h:Ljava/util/List;
+       235: invokeinterface #116,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       240: astore        6
+       242: aload         6
+       244: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       249: ifeq          341
+       252: aload         6
+       254: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       259: checkcast     #138                // class ot
+       262: astore        7
+       264: aload         7
+       266: invokevirtual #186                // Method ot.f:()Laxw;
+       269: ifnonnull     338
+       272: aload         7
+       274: getstatic     #188                // Field b:Lcom/google/common/base/Predicate;
+       277: invokevirtual #191                // Method ot.a:(Lcom/google/common/base/Predicate;)Z
+       280: istore        8
+       282: aload         7
+       284: iload         8
+       286: invokevirtual #194                // Method ot.a:(Z)Z
+       289: ifeq          338
+       292: aload         6
+       294: invokeinterface #197,  1          // InterfaceMethod java/util/Iterator.remove:()V
+       299: aload         7
+       301: invokevirtual #199                // Method ot.b:()Z
+       304: ifeq          319
+       307: aload_0
+       308: getfield      #75                 // Field g:Ljava/util/List;
+       311: aload         7
+       313: invokeinterface #202,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+       318: pop
+       319: iinc          5, -1
+       322: iload         5
+       324: iflt          341
+       327: invokestatic  #181                // Method java/lang/System.nanoTime:()J
+       330: lload_3
+       331: lcmp
+       332: ifle          338
+       335: goto          341
+       338: goto          242
+       341: aload_0
+       342: getfield      #75                 // Field g:Ljava/util/List;
+       345: invokeinterface #176,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       350: ifne          417
+       353: bipush        81
+       355: istore_3
+       356: aload_0
+       357: getfield      #75                 // Field g:Ljava/util/List;
+       360: invokeinterface #116,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       365: astore        4
+       367: aload         4
+       369: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       374: ifeq          417
+       377: aload         4
+       379: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       384: checkcast     #138                // class ot
+       387: astore        5
+       389: aload         5
+       391: invokevirtual #199                // Method ot.b:()Z
+       394: ifeq          414
+       397: aload         4
+       399: invokeinterface #197,  1          // InterfaceMethod java/util/Iterator.remove:()V
+       404: iinc          3, -1
+       407: iload_3
+       408: ifge          414
+       411: goto          417
+       414: goto          367
+       417: aload_0
+       418: getfield      #54                 // Field d:Ljava/util/List;
+       421: invokeinterface #176,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       426: ifeq          454
+       429: aload_0
+       430: getfield      #85                 // Field c:Loo;
+       433: getfield      #205                // Field oo.s:Laym;
+       436: astore_3
+       437: aload_3
+       438: invokevirtual #209                // Method aym.e:()Z
+       441: ifne          454
+       444: aload_0
+       445: getfield      #85                 // Field c:Loo;
+       448: invokevirtual #213                // Method oo.r:()Lon;
+       451: invokevirtual #217                // Method on.b:()V
+       454: return
+
+  public boolean a(int, int);
+    descriptor: (II)Z
+    Code:
+         0: iload_1
+         1: iload_2
+         2: invokestatic  #230                // Method d:(II)J
+         5: lstore_3
+         6: aload_0
+         7: getfield      #61                 // Field e:Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;
+        10: lload_3
+        11: invokeinterface #235,  3          // InterfaceMethod it/unimi/dsi/fastutil/longs/Long2ObjectMap.get:(J)Ljava/lang/Object;
+        16: ifnull        23
+        19: iconst_1
+        20: goto          24
+        23: iconst_0
+        24: ireturn
+
+  public ot b(int, int);
+    descriptor: (II)Lot;
+    Code:
+         0: aload_0
+         1: getfield      #61                 // Field e:Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;
+         4: iload_1
+         5: iload_2
+         6: invokestatic  #230                // Method d:(II)J
+         9: invokeinterface #235,  3          // InterfaceMethod it/unimi/dsi/fastutil/longs/Long2ObjectMap.get:(J)Ljava/lang/Object;
+        14: checkcast     #138                // class ot
+        17: areturn
+
+  private ot c(int, int);
+    descriptor: (II)Lot;
+    Code:
+         0: iload_1
+         1: iload_2
+         2: invokestatic  #230                // Method d:(II)J
+         5: lstore_3
+         6: aload_0
+         7: getfield      #61                 // Field e:Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;
+        10: lload_3
+        11: invokeinterface #235,  3          // InterfaceMethod it/unimi/dsi/fastutil/longs/Long2ObjectMap.get:(J)Ljava/lang/Object;
+        16: checkcast     #138                // class ot
+        19: astore        5
+        21: aload         5
+        23: ifnonnull     103
+        26: new           #138                // class ot
+        29: dup
+        30: aload_0
+        31: iload_1
+        32: iload_2
+        33: invokespecial #244                // Method ot."<init>":(Lou;II)V
+        36: astore        5
+        38: aload_0
+        39: getfield      #61                 // Field e:Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;
+        42: lload_3
+        43: aload         5
+        45: invokeinterface #248,  4          // InterfaceMethod it/unimi/dsi/fastutil/longs/Long2ObjectMap.put:(JLjava/lang/Object;)Ljava/lang/Object;
+        50: pop
+        51: aload_0
+        52: getfield      #79                 // Field i:Ljava/util/List;
+        55: aload         5
+        57: invokeinterface #251,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        62: pop
+        63: aload         5
+        65: invokevirtual #186                // Method ot.f:()Laxw;
+        68: ifnonnull     83
+        71: aload_0
+        72: getfield      #77                 // Field h:Ljava/util/List;
+        75: aload         5
+        77: invokeinterface #251,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        82: pop
+        83: aload         5
+        85: invokevirtual #199                // Method ot.b:()Z
+        88: ifne          103
+        91: aload_0
+        92: getfield      #75                 // Field g:Ljava/util/List;
+        95: aload         5
+        97: invokeinterface #251,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       102: pop
+       103: aload         5
+       105: areturn
+
+  public void a(et);
+    descriptor: (Let;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #257                // Method et.p:()I
+         4: iconst_4
+         5: ishr
+         6: istore_2
+         7: aload_1
+         8: invokevirtual #259                // Method et.r:()I
+        11: iconst_4
+        12: ishr
+        13: istore_3
+        14: aload_0
+        15: iload_2
+        16: iload_3
+        17: invokevirtual #261                // Method b:(II)Lot;
+        20: astore        4
+        22: aload         4
+        24: ifnull        50
+        27: aload         4
+        29: aload_1
+        30: invokevirtual #257                // Method et.p:()I
+        33: bipush        15
+        35: iand
+        36: aload_1
+        37: invokevirtual #264                // Method et.q:()I
+        40: aload_1
+        41: invokevirtual #259                // Method et.r:()I
+        44: bipush        15
+        46: iand
+        47: invokevirtual #267                // Method ot.a:(III)V
+        50: return
+
+  public void a(oq);
+    descriptor: (Loq;)V
+    Code:
+         0: aload_1
+         1: getfield      #275                // Field oq.p:D
+         4: d2i
+         5: iconst_4
+         6: ishr
+         7: istore_2
+         8: aload_1
+         9: getfield      #277                // Field oq.r:D
+        12: d2i
+        13: iconst_4
+        14: ishr
+        15: istore_3
+        16: aload_1
+        17: aload_1
+        18: getfield      #275                // Field oq.p:D
+        21: putfield      #279                // Field oq.d:D
+        24: aload_1
+        25: aload_1
+        26: getfield      #277                // Field oq.r:D
+        29: putfield      #281                // Field oq.e:D
+        32: iload_2
+        33: aload_0
+        34: getfield      #283                // Field j:I
+        37: isub
+        38: istore        4
+        40: iload         4
+        42: iload_2
+        43: aload_0
+        44: getfield      #283                // Field j:I
+        47: iadd
+        48: if_icmpgt     94
+        51: iload_3
+        52: aload_0
+        53: getfield      #283                // Field j:I
+        56: isub
+        57: istore        5
+        59: iload         5
+        61: iload_3
+        62: aload_0
+        63: getfield      #283                // Field j:I
+        66: iadd
+        67: if_icmpgt     88
+        70: aload_0
+        71: iload         4
+        73: iload         5
+        75: invokevirtual #285                // Method c:(II)Lot;
+        78: aload_1
+        79: invokevirtual #287                // Method ot.a:(Loq;)V
+        82: iinc          5, 1
+        85: goto          59
+        88: iinc          4, 1
+        91: goto          40
+        94: aload_0
+        95: getfield      #54                 // Field d:Ljava/util/List;
+        98: aload_1
+        99: invokeinterface #251,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       104: pop
+       105: aload_0
+       106: invokevirtual #289                // Method e:()V
+       109: return
+
+  public void b(oq);
+    descriptor: (Loq;)V
+    Code:
+         0: aload_1
+         1: getfield      #279                // Field oq.d:D
+         4: d2i
+         5: iconst_4
+         6: ishr
+         7: istore_2
+         8: aload_1
+         9: getfield      #281                // Field oq.e:D
+        12: d2i
+        13: iconst_4
+        14: ishr
+        15: istore_3
+        16: iload_2
+        17: aload_0
+        18: getfield      #283                // Field j:I
+        21: isub
+        22: istore        4
+        24: iload         4
+        26: iload_2
+        27: aload_0
+        28: getfield      #283                // Field j:I
+        31: iadd
+        32: if_icmpgt     87
+        35: iload_3
+        36: aload_0
+        37: getfield      #283                // Field j:I
+        40: isub
+        41: istore        5
+        43: iload         5
+        45: iload_3
+        46: aload_0
+        47: getfield      #283                // Field j:I
+        50: iadd
+        51: if_icmpgt     81
+        54: aload_0
+        55: iload         4
+        57: iload         5
+        59: invokevirtual #261                // Method b:(II)Lot;
+        62: astore        6
+        64: aload         6
+        66: ifnull        75
+        69: aload         6
+        71: aload_1
+        72: invokevirtual #293                // Method ot.b:(Loq;)V
+        75: iinc          5, 1
+        78: goto          43
+        81: iinc          4, 1
+        84: goto          24
+        87: aload_0
+        88: getfield      #54                 // Field d:Ljava/util/List;
+        91: aload_1
+        92: invokeinterface #202,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+        97: pop
+        98: aload_0
+        99: invokevirtual #289                // Method e:()V
+       102: return
+
+  private boolean a(int, int, int, int, int);
+    descriptor: (IIIII)Z
+    Code:
+         0: iload_1
+         1: iload_3
+         2: isub
+         3: istore        6
+         5: iload_2
+         6: iload         4
+         8: isub
+         9: istore        7
+        11: iload         6
+        13: iload         5
+        15: ineg
+        16: if_icmplt     26
+        19: iload         6
+        21: iload         5
+        23: if_icmple     30
+        26: iconst_0
+        27: goto          50
+        30: iload         7
+        32: iload         5
+        34: ineg
+        35: if_icmplt     49
+        38: iload         7
+        40: iload         5
+        42: if_icmpgt     49
+        45: iconst_1
+        46: goto          50
+        49: iconst_0
+        50: ireturn
+
+  public void c(oq);
+    descriptor: (Loq;)V
+    Code:
+         0: aload_1
+         1: getfield      #275                // Field oq.p:D
+         4: d2i
+         5: iconst_4
+         6: ishr
+         7: istore_2
+         8: aload_1
+         9: getfield      #277                // Field oq.r:D
+        12: d2i
+        13: iconst_4
+        14: ishr
+        15: istore_3
+        16: aload_1
+        17: getfield      #279                // Field oq.d:D
+        20: aload_1
+        21: getfield      #275                // Field oq.p:D
+        24: dsub
+        25: dstore        4
+        27: aload_1
+        28: getfield      #281                // Field oq.e:D
+        31: aload_1
+        32: getfield      #277                // Field oq.r:D
+        35: dsub
+        36: dstore        6
+        38: dload         4
+        40: dload         4
+        42: dmul
+        43: dload         6
+        45: dload         6
+        47: dmul
+        48: dadd
+        49: dstore        8
+        51: dload         8
+        53: ldc2_w        #300                // double 64.0d
+        56: dcmpg
+        57: iflt          245
+        60: aload_1
+        61: getfield      #279                // Field oq.d:D
+        64: d2i
+        65: iconst_4
+        66: ishr
+        67: istore        10
+        69: aload_1
+        70: getfield      #281                // Field oq.e:D
+        73: d2i
+        74: iconst_4
+        75: ishr
+        76: istore        11
+        78: aload_0
+        79: getfield      #283                // Field j:I
+        82: istore        12
+        84: iload_2
+        85: iload         10
+        87: isub
+        88: istore        13
+        90: iload_3
+        91: iload         11
+        93: isub
+        94: istore        14
+        96: iload         13
+        98: ifne          106
+       101: iload         14
+       103: ifeq          245
+       106: iload_2
+       107: iload         12
+       109: isub
+       110: istore        15
+       112: iload         15
+       114: iload_2
+       115: iload         12
+       117: iadd
+       118: if_icmpgt     225
+       121: iload_3
+       122: iload         12
+       124: isub
+       125: istore        16
+       127: iload         16
+       129: iload_3
+       130: iload         12
+       132: iadd
+       133: if_icmpgt     219
+       136: aload_0
+       137: iload         15
+       139: iload         16
+       141: iload         10
+       143: iload         11
+       145: iload         12
+       147: invokevirtual #303                // Method a:(IIIII)Z
+       150: ifne          165
+       153: aload_0
+       154: iload         15
+       156: iload         16
+       158: invokevirtual #285                // Method c:(II)Lot;
+       161: aload_1
+       162: invokevirtual #287                // Method ot.a:(Loq;)V
+       165: aload_0
+       166: iload         15
+       168: iload         13
+       170: isub
+       171: iload         16
+       173: iload         14
+       175: isub
+       176: iload_2
+       177: iload_3
+       178: iload         12
+       180: invokevirtual #303                // Method a:(IIIII)Z
+       183: ifne          213
+       186: aload_0
+       187: iload         15
+       189: iload         13
+       191: isub
+       192: iload         16
+       194: iload         14
+       196: isub
+       197: invokevirtual #261                // Method b:(II)Lot;
+       200: astore        17
+       202: aload         17
+       204: ifnull        213
+       207: aload         17
+       209: aload_1
+       210: invokevirtual #293                // Method ot.b:(Loq;)V
+       213: iinc          16, 1
+       216: goto          127
+       219: iinc          15, 1
+       222: goto          112
+       225: aload_1
+       226: aload_1
+       227: getfield      #275                // Field oq.p:D
+       230: putfield      #279                // Field oq.d:D
+       233: aload_1
+       234: aload_1
+       235: getfield      #277                // Field oq.r:D
+       238: putfield      #281                // Field oq.e:D
+       241: aload_0
+       242: invokevirtual #289                // Method e:()V
+       245: return
+
+  public boolean a(oq, int, int);
+    descriptor: (Loq;II)Z
+    Code:
+         0: aload_0
+         1: iload_2
+         2: iload_3
+         3: invokevirtual #261                // Method b:(II)Lot;
+         6: astore        4
+         8: aload         4
+        10: ifnull        34
+        13: aload         4
+        15: aload_1
+        16: invokevirtual #314                // Method ot.d:(Loq;)Z
+        19: ifeq          34
+        22: aload         4
+        24: invokevirtual #315                // Method ot.e:()Z
+        27: ifeq          34
+        30: iconst_1
+        31: goto          35
+        34: iconst_0
+        35: ireturn
+
+  public void a(int);
+    descriptor: (I)V
+    Code:
+         0: iload_1
+         1: iconst_3
+         2: bipush        32
+         4: invokestatic  #320                // Method rk.a:(III)I
+         7: istore_1
+         8: iload_1
+         9: aload_0
+        10: getfield      #283                // Field j:I
+        13: if_icmpeq     245
+        16: iload_1
+        17: aload_0
+        18: getfield      #283                // Field j:I
+        21: isub
+        22: istore_2
+        23: aload_0
+        24: getfield      #54                 // Field d:Ljava/util/List;
+        27: invokestatic  #323                // Method com/google/common/collect/Lists.newArrayList:(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+        30: invokevirtual #326                // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+        33: astore_3
+        34: aload_3
+        35: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        40: ifeq          236
+        43: aload_3
+        44: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        49: checkcast     #272                // class oq
+        52: astore        4
+        54: aload         4
+        56: getfield      #275                // Field oq.p:D
+        59: d2i
+        60: iconst_4
+        61: ishr
+        62: istore        5
+        64: aload         4
+        66: getfield      #277                // Field oq.r:D
+        69: d2i
+        70: iconst_4
+        71: ishr
+        72: istore        6
+        74: iload_2
+        75: ifle          150
+        78: iload         5
+        80: iload_1
+        81: isub
+        82: istore        7
+        84: iload         7
+        86: iload         5
+        88: iload_1
+        89: iadd
+        90: if_icmpgt     147
+        93: iload         6
+        95: iload_1
+        96: isub
+        97: istore        8
+        99: iload         8
+       101: iload         6
+       103: iload_1
+       104: iadd
+       105: if_icmpgt     141
+       108: aload_0
+       109: iload         7
+       111: iload         8
+       113: invokevirtual #285                // Method c:(II)Lot;
+       116: astore        9
+       118: aload         9
+       120: aload         4
+       122: invokevirtual #314                // Method ot.d:(Loq;)Z
+       125: ifne          135
+       128: aload         9
+       130: aload         4
+       132: invokevirtual #287                // Method ot.a:(Loq;)V
+       135: iinc          8, 1
+       138: goto          99
+       141: iinc          7, 1
+       144: goto          84
+       147: goto          233
+       150: iload         5
+       152: aload_0
+       153: getfield      #283                // Field j:I
+       156: isub
+       157: istore        7
+       159: iload         7
+       161: iload         5
+       163: aload_0
+       164: getfield      #283                // Field j:I
+       167: iadd
+       168: if_icmpgt     233
+       171: iload         6
+       173: aload_0
+       174: getfield      #283                // Field j:I
+       177: isub
+       178: istore        8
+       180: iload         8
+       182: iload         6
+       184: aload_0
+       185: getfield      #283                // Field j:I
+       188: iadd
+       189: if_icmpgt     227
+       192: aload_0
+       193: iload         7
+       195: iload         8
+       197: iload         5
+       199: iload         6
+       201: iload_1
+       202: invokevirtual #303                // Method a:(IIIII)Z
+       205: ifne          221
+       208: aload_0
+       209: iload         7
+       211: iload         8
+       213: invokevirtual #285                // Method c:(II)Lot;
+       216: aload         4
+       218: invokevirtual #293                // Method ot.b:(Loq;)V
+       221: iinc          8, 1
+       224: goto          180
+       227: iinc          7, 1
+       230: goto          159
+       233: goto          34
+       236: aload_0
+       237: iload_1
+       238: putfield      #283                // Field j:I
+       241: aload_0
+       242: invokevirtual #289                // Method e:()V
+       245: return
+
+  private void e();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: putfield      #81                 // Field l:Z
+         5: aload_0
+         6: iconst_1
+         7: putfield      #83                 // Field m:Z
+        10: return
+
+  public static int b(int);
+    descriptor: (I)I
+    Code:
+         0: iload_0
+         1: bipush        16
+         3: imul
+         4: bipush        16
+         6: isub
+         7: ireturn
+
+  private static long d(int, int);
+    descriptor: (II)J
+    Code:
+         0: iload_0
+         1: i2l
+         2: ldc2_w        #330                // long 2147483647l
+         5: ladd
+         6: iload_1
+         7: i2l
+         8: ldc2_w        #330                // long 2147483647l
+        11: ladd
+        12: bipush        32
+        14: lshl
+        15: lor
+        16: lreturn
+
+  public void a(ot);
+    descriptor: (Lot;)V
+    Code:
+         0: aload_0
+         1: getfield      #69                 // Field f:Ljava/util/Set;
+         4: aload_1
+         5: invokeinterface #333,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        10: pop
+        11: return
+
+  public void b(ot);
+    descriptor: (Lot;)V
+    Code:
+         0: aload_1
+         1: invokevirtual #337                // Method ot.a:()Lamn;
+         4: astore_2
+         5: aload_2
+         6: getfield      #341                // Field amn.a:I
+         9: aload_2
+        10: getfield      #343                // Field amn.b:I
+        13: invokestatic  #230                // Method d:(II)J
+        16: lstore_3
+        17: aload_1
+        18: invokevirtual #142                // Method ot.c:()V
+        21: aload_0
+        22: getfield      #61                 // Field e:Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;
+        25: lload_3
+        26: invokeinterface #345,  3          // InterfaceMethod it/unimi/dsi/fastutil/longs/Long2ObjectMap.remove:(J)Ljava/lang/Object;
+        31: pop
+        32: aload_0
+        33: getfield      #79                 // Field i:Ljava/util/List;
+        36: aload_1
+        37: invokeinterface #202,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+        42: pop
+        43: aload_0
+        44: getfield      #69                 // Field f:Ljava/util/Set;
+        47: aload_1
+        48: invokeinterface #346,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+        53: pop
+        54: aload_0
+        55: getfield      #75                 // Field g:Ljava/util/List;
+        58: aload_1
+        59: invokeinterface #202,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+        64: pop
+        65: aload_0
+        66: getfield      #77                 // Field h:Ljava/util/List;
+        69: aload_1
+        70: invokeinterface #202,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+        75: pop
+        76: aload_1
+        77: invokevirtual #186                // Method ot.f:()Laxw;
+        80: astore        5
+        82: aload         5
+        84: ifnull        99
+        87: aload_0
+        88: invokevirtual #348                // Method a:()Loo;
+        91: invokevirtual #213                // Method oo.r:()Lon;
+        94: aload         5
+        96: invokevirtual #351                // Method on.a:(Laxw;)V
+        99: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #15                 // class ou$1
+         3: dup
+         4: invokespecial #359                // Method ou$1."<init>":()V
+         7: putstatic     #361                // Field a:Lcom/google/common/base/Predicate;
+        10: new           #13                 // class ou$2
+        13: dup
+        14: invokespecial #362                // Method ou$2."<init>":()V
+        17: putstatic     #188                // Field b:Lcom/google/common/base/Predicate;
+        20: return
+}
